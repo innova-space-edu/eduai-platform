@@ -191,3 +191,23 @@ if (packageJson.dependencies?.pptxgenjs) {
 }
 
 console.log("Nube EduAI: interfaz pública equivalente, catálogo global, alias corto, carga directa, descarga y uso compartido correctos")
+
+
+const batchUpload = read("components/repository/batch-upload.tsx")
+for (const client of [page, publicAccessClient]) {
+  requireText(client, "useState<BatchFile[]>([])", "cola de archivos")
+  requireText(client, "<BatchUpload rows={files}", "selector múltiple compartido")
+  requireText(client, "validateBatchFiles(files)", "validación por archivo")
+  requireText(client, "current.filter((item) => item.id !== row.id)", "retirar únicamente archivos guardados")
+  requireText(client, 'role="status"', "estado de avance accesible")
+  forbidText(client, "event.target.files?.[0]", "selector limitado a un archivo")
+}
+requireText(batchUpload, 'type="file" multiple', "selección de varios archivos")
+requireText(batchUpload, "event.dataTransfer.files", "arrastrar archivos")
+requireText(batchUpload, "value={row.title}", "título individual")
+requireText(batchUpload, "MAX_REPOSITORY_FILE_SIZE", "límite por archivo")
+requireText(page, "row?.title ?? form.title", "títulos independientes en catálogo interno")
+requireText(publicAccessClient, "title: row.title.trim()", "títulos independientes para moderación")
+requireText(publicAccessClient, "if (!storagePath)", "reintento de registro sin volver a cargar")
+requireText(publicAccessClient, "prepareResponse.status === 429", "respeto de límite público")
+console.log("[repository-batch] contratos de carga múltiple verificados")
