@@ -32,6 +32,7 @@ import {
   Youtube,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import BatchUpload, { validateBatchFiles, type BatchFile } from "@/components/repository/batch-upload"
 import {
   LEVEL_SUGGESTIONS,
   MATERIAL_TYPES,
@@ -151,7 +152,8 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
   const supabase = useMemo(() => createClient(), [])
   const [mode, setMode] = useState<RepositorySourceType>("file")
   const [form, setForm] = useState<RepositoryFormValues>(INITIAL_FORM)
-  const [file, setFile] = useState<File | null>(null)
+  const [files, setFiles] = useState<BatchFile[]>([])
+  const [progress, setProgress] = useState("")
   const [youtubeUrl, setYoutubeUrl] = useState("")
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
@@ -160,7 +162,8 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
     if (!open) return
     setMode("file")
     setForm(INITIAL_FORM)
-    setFile(null)
+    setFiles([])
+    setProgress("")
     setYoutubeUrl("")
     setError("")
   }, [open])
@@ -173,15 +176,16 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
 
   const submit = async (event: FormEvent) => {
     event.preventDefault()
+    if (submitting) return
     setError("")
+    setProgress("")
 
-    const title = form.title.trim()
     const subject = form.subject.trim()
     const educationalLevel = form.educationalLevel.trim()
     const year = Number.parseInt(form.year, 10)
     const questionCount = Number.parseInt(form.questionCount || "0", 10)
 
-    if (!title || !subject || !educationalLevel) {
+    if ((mode === "youtube" && !form.title.trim()) || !subject || !educationalLevel) {
       setError("Completa título, asignatura y nivel educativo.")
       return
     }
@@ -193,13 +197,13 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
       setError("La cantidad de preguntas debe ser 0 o un número mayor.")
       return
     }
-    if (mode === "file" && !file) {
-      setError("Selecciona un archivo para subir.")
-      return
-    }
-    if (file && file.size > MAX_REPOSITORY_FILE_SIZE) {
-      setError("El archivo supera el máximo permitido de 100 MB.")
-      return
+    if (mode === "file") {
+      const validationError = validateBatchFiles(files)
+      if (validationError) { setError(validationError); return }
+      if (files.some((row) => row.file.size > MAX_REPOSITORY_FILE_SIZE)) {
+        setError("El archivo supera el máximo permitido de 100 MB.")
+        return
+      }
     }
 
     const youtubeId = mode === "youtube" ? parseYouTubeVideoId(youtubeUrl) : null
@@ -209,9 +213,17 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
     }
 
     setSubmitting(true)
-    let uploadedPath: string | null = null
-
+    const queue = mode === "file" ? files : [null]
+    let completed = 0
+    let failed = 0
     try {
+      for (let index = 0; index < queue.length; index++) {
+        const row = queue[index]
+        const file = row?.file ?? null
+        const title = (row?.title ?? form.title).trim()
+        setProgress("Procesando " + (index + 1) + " de " + queue.length)
+        let uploadedPath: string | null = null
+        try {
       if (mode === "file" && file) {
         const safeName = normalizeStorageName(file.name)
         uploadedPath = `${userId}/${year}/${crypto.randomUUID()}-${safeName}`
@@ -274,13 +286,23 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
         .single()
 
       if (insertError) throw insertError
-      onCreated(data as RepositoryItem)
-      onClose()
-    } catch (caught) {
-      if (uploadedPath) {
-        await supabase.storage.from(REPOSITORY_BUCKET).remove([uploadedPath])
+          uploadedPath = null
+          onCreated(data as RepositoryItem)
+          completed++
+          if (row) setFiles((current) => current.filter((item) => item.id !== row.id))
+        } catch (caught) {
+          if (uploadedPath) {
+            await supabase.storage.from(REPOSITORY_BUCKET).remove([uploadedPath]).catch(() => undefined)
+          }
+          failed++
+          const message = caught instanceof Error ? caught.message : (caught && typeof caught === "object" && "message" in caught ? String(caught.message) : "No se pudo guardar el material.")
+          if (row) setFiles((current) => current.map((item) => item.id === row.id ? { ...item, error: message } : item))
+          else setError(message)
+        }
       }
-      setError(caught instanceof Error ? caught.message : "No se pudo guardar el material.")
+      setProgress(completed + " guardado(s) de " + queue.length)
+      if (!failed) onClose()
+      else if (mode === "file") setError("No se guardaron " + failed + " archivo(s). Corrige los errores y vuelve a intentar solo los pendientes.")
     } finally {
       setSubmitting(false)
     }
@@ -294,12 +316,13 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
             <h2 id="repository-upload-title" className="text-lg font-bold text-slate-900">Agregar al repositorio</h2>
             <p className="text-xs text-slate-500">Los materiales serán públicos para usuarios de EduAI.</p>
           </div>
-          <button type="button" onClick={onClose} className="rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Cerrar">
+          <button type="button" onClick={onClose} disabled={submitting} className="rounded-xl p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Cerrar">
             <X size={18} />
           </button>
         </div>
 
         <form onSubmit={submit} className="space-y-5 p-6">
+          <fieldset disabled={submitting} className="min-w-0 space-y-5">
           <div className="grid grid-cols-2 rounded-2xl bg-slate-100 p-1">
             <button type="button" onClick={() => setMode("file")} className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${mode === "file" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500"}`}>
               <Upload size={16} /> Archivo
@@ -310,13 +333,7 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
           </div>
 
           {mode === "file" ? (
-            <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center transition hover:border-blue-400 hover:bg-blue-50/40">
-              <Upload size={24} className="mb-2 text-blue-600" />
-              <span className="text-sm font-semibold text-slate-800">Seleccionar archivo</span>
-              <span className="mt-1 text-xs text-slate-500">PDF, Word, Excel, PowerPoint, imágenes y otros formatos · máximo 100 MB</span>
-              {file && <span className="mt-3 max-w-full truncate rounded-full bg-white px-3 py-1 text-xs font-medium text-blue-700 shadow-sm">{file.name} · {formatBytes(file.size)}</span>}
-              <input type="file" className="sr-only" onChange={(event) => setFile(event.target.files?.[0] || null)} />
-            </label>
+            <BatchUpload rows={files} onChange={setFiles} disabled={submitting} />
           ) : (
             <label className="block">
               <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Enlace de YouTube</span>
@@ -328,10 +345,10 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
           )}
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <label className="sm:col-span-2">
+            {mode === "youtube" && <label className="sm:col-span-2">
               <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Título</span>
               <input required value={form.title} onChange={(event) => updateForm("title", event.target.value)} className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100" />
-            </label>
+            </label>}
 
             <label>
               <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Asignatura</span>
@@ -363,6 +380,8 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
             </label>
           </div>
 
+          </fieldset>
+          {progress && <p role="status" className="text-sm font-semibold text-blue-700">{progress}</p>}
           {error && (
             <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-700">
               <AlertCircle size={17} className="mt-0.5 shrink-0" />
@@ -372,9 +391,9 @@ function UploadDialog({ open, onClose, onCreated, userId }: UploadDialogProps) {
 
           <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-4">
             <button type="button" onClick={onClose} disabled={submitting} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 disabled:opacity-50">Cancelar</button>
-            <button type="submit" disabled={submitting} className="flex min-w-36 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="submit" disabled={submitting || (mode === "file" && !files.length)} className="flex min-w-36 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60">
               {submitting ? <Loader2 size={16} className="animate-spin" /> : mode === "file" ? <Upload size={16} /> : <Youtube size={16} />}
-              {submitting ? "Guardando..." : mode === "file" ? "Subir archivo" : "Agregar video"}
+              {submitting ? "Guardando..." : mode === "file" ? "Subir archivos (" + files.length + ")" : "Agregar video"}
             </button>
           </div>
         </form>
