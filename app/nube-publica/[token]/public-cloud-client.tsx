@@ -32,6 +32,7 @@ import {
   Youtube,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import BatchUpload, { validateBatchFiles, type BatchFile } from "@/components/repository/batch-upload"
 import {
   COURSE_OPTIONS,
   MATERIAL_TYPES,
@@ -264,7 +265,8 @@ export default function PublicCloudClient({ token }: { token: string }) {
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState("")
   const [uploadMode, setUploadMode] = useState<RepositorySourceType>("file")
-  const [file, setFile] = useState<File | null>(null)
+  const [files, setFiles] = useState<BatchFile[]>([])
+  const [progress, setProgress] = useState("")
   const [youtubeUrl, setYoutubeUrl] = useState("")
   const [form, setForm] = useState<UploadForm>(INITIAL_FORM)
   const [accessCopied, setAccessCopied] = useState(false)
@@ -361,7 +363,8 @@ export default function PublicCloudClient({ token }: { token: string }) {
 
   const openUpload = () => {
     setForm(INITIAL_FORM)
-    setFile(null)
+    setFiles([])
+    setProgress("")
     setYoutubeUrl("")
     setUploadMode("file")
     setUploadError("")
@@ -385,9 +388,13 @@ export default function PublicCloudClient({ token }: { token: string }) {
     setUploadError("")
     setUploadSuccess("")
 
-    if (!form.title.trim() || !form.subject.trim() || !form.educationalLevel.trim()) return setUploadError("Completa título, curso y asignatura.")
-    if (uploadMode === "file" && !file) return setUploadError("Selecciona un archivo.")
-    if (file && file.size > MAX_REPOSITORY_FILE_SIZE) return setUploadError("El archivo supera el máximo de 100 MB.")
+    setProgress("")
+    if ((uploadMode === "youtube" && !form.title.trim()) || !form.subject.trim() || !form.educationalLevel.trim()) return setUploadError("Completa título, curso y asignatura.")
+    if (uploadMode === "file") {
+      const validationError = validateBatchFiles(files)
+      if (validationError) return setUploadError(validationError)
+      if (files.some((row) => row.file.size > MAX_REPOSITORY_FILE_SIZE)) return setUploadError("El archivo supera el máximo de 100 MB.")
+    }
     if (uploadMode === "youtube" && !parseYouTubeVideoId(youtubeUrl)) return setUploadError("Ingresa un enlace válido de YouTube.")
 
     setUploading(true)
@@ -409,8 +416,17 @@ export default function PublicCloudClient({ token }: { token: string }) {
         })
         const data = await response.json().catch(() => null)
         if (!response.ok) throw new Error(data?.error || "No fue posible registrar el video.")
-      } else if (file) {
-        const prepareResponse = await fetch(endpoint, {
+        setUploadSuccess("Material enviado a revisión. Aparecerá en la nube si un administrador lo aprueba.")
+      } else {
+        let completed = 0
+        for (let index = 0; index < files.length; index++) {
+          const row = files[index]
+          const file = row.file
+          let storagePath = row.storagePath
+          setProgress("Procesando " + (index + 1) + " de " + files.length)
+          try {
+            if (!storagePath) {
+              const prepareResponse = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -422,16 +438,24 @@ export default function PublicCloudClient({ token }: { token: string }) {
           }),
         })
         const prepared = await prepareResponse.json().catch(() => null)
+        if (prepareResponse.status === 429) {
+          setUploadError("Límite de envíos públicos alcanzado. Los archivos pendientes se mantienen en la lista.")
+          break
+        }
         if (!prepareResponse.ok) throw new Error(prepared?.error || "No fue posible preparar la carga.")
+        if (typeof prepared?.storagePath !== "string" || typeof prepared?.uploadToken !== "string") throw new Error("No fue posible obtener una autorización válida de carga.")
 
-        const storagePath = prepared.storagePath
+        const preparedPath: string = prepared.storagePath
         const { error: uploadError } = await supabase.storage
           .from(REPOSITORY_BUCKET)
-          .uploadToSignedUrl(storagePath, prepared.uploadToken, file, {
+          .uploadToSignedUrl(preparedPath, prepared.uploadToken, file, {
             contentType: file.type || "application/octet-stream",
             cacheControl: "3600",
           })
         if (uploadError) throw uploadError
+        storagePath = preparedPath
+        setFiles((current) => current.map((item) => item.id === row.id ? { ...item, storagePath: preparedPath } : item))
+            }
 
         const finalizeResponse = await fetch(endpoint, {
           method: "PUT",
@@ -441,7 +465,7 @@ export default function PublicCloudClient({ token }: { token: string }) {
             fileName: file.name,
             fileSize: file.size,
             mimeType: file.type || "application/octet-stream",
-            title: form.title,
+            title: row.title.trim(),
             subject: form.subject,
             educationalLevel: form.educationalLevel,
             year: form.year,
@@ -451,8 +475,20 @@ export default function PublicCloudClient({ token }: { token: string }) {
         })
         const finalized = await finalizeResponse.json().catch(() => null)
         if (!finalizeResponse.ok) throw new Error(finalized?.error || "No fue posible registrar el material.")
+            completed++
+            setFiles((current) => current.filter((item) => item.id !== row.id))
+          } catch (caught) {
+            const message = caught instanceof Error ? caught.message : (caught && typeof caught === "object" && "message" in caught ? String(caught.message) : "No fue posible subir el material.")
+            setFiles((current) => current.map((item) => item.id === row.id ? { ...item, storagePath, error: message } : item))
+          }
+        }
+        setProgress(completed + " enviado(s) a revisión de " + files.length)
+        if (completed === files.length) {
+          setUploadSuccess(completed + " archivo(s) enviados a revisión. Aparecerán en la nube si un administrador los aprueba.")
+        } else {
+          setUploadError((current) => current || "Quedaron archivos pendientes. Corrige los errores y vuelve a intentar solo los pendientes.")
+        }
       }
-      setUploadSuccess("Material enviado a revisión. Aparecerá en la nube si un administrador lo aprueba.")
     } catch (caught) {
       setUploadError(caught instanceof Error ? caught.message : "No fue posible subir el material.")
     } finally {
@@ -585,7 +621,8 @@ export default function PublicCloudClient({ token }: { token: string }) {
             </div>
 
             <form onSubmit={submitUpload} className="space-y-5 p-6">
-              <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900"><strong>Envío sujeto a revisión.</strong> Un administrador debe aprobarlo para que aparezca en el catálogo. Si tienes cuenta, <a href="/repositorio" className="underline">entra a Nube EduAI</a> para subir material directamente.</div>
+              <fieldset disabled={uploading || Boolean(uploadSuccess)} className="min-w-0 space-y-5">
+              <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 text-blue-900"><strong>Envío sujeto a revisión.</strong> Un administrador debe aprobar cada archivo para que aparezca en el catálogo. Se mantienen los límites de envío del acceso público. Si tienes cuenta, <a href="/repositorio" className="underline">entra a Nube EduAI</a> para subir material directamente.</div>
 
               <div className="grid grid-cols-2 rounded-2xl bg-slate-100 p-1">
                 <button type="button" onClick={() => setUploadMode("file")} className={`flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${uploadMode === "file" ? "bg-white text-blue-700 shadow-sm" : "text-slate-500"}`}><Upload size={16} /> Archivo</button>
@@ -593,13 +630,13 @@ export default function PublicCloudClient({ token }: { token: string }) {
               </div>
 
               {uploadMode === "file" ? (
-                <label className="flex min-h-32 cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 px-5 py-6 text-center transition hover:border-blue-400 hover:bg-blue-50/40"><Upload size={24} className="mb-2 text-blue-600" /><span className="text-sm font-semibold text-slate-800">Seleccionar archivo</span><span className="mt-1 text-xs text-slate-500">PDF, Word, Excel, PowerPoint, imágenes y otros formatos · máximo 100 MB</span>{file && <span className="mt-3 max-w-full truncate rounded-full bg-white px-3 py-1 text-xs font-medium text-blue-700 shadow-sm">{file.name} · {formatBytes(file.size)}</span>}<input type="file" className="sr-only" onChange={(event) => setFile(event.target.files?.[0] || null)} /></label>
+                <BatchUpload rows={files} onChange={setFiles} disabled={uploading || Boolean(uploadSuccess)} />
               ) : (
                 <label className="block"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Enlace de YouTube</span><input value={youtubeUrl} onChange={(event) => setYoutubeUrl(event.target.value)} placeholder="https://www.youtube.com/watch?v=..." className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none transition focus:border-red-400 focus:ring-4 focus:ring-red-100" /></label>
               )}
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <label className="sm:col-span-2"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Título</span><input required value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100" /></label>
+                {uploadMode === "youtube" && <label className="sm:col-span-2"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Título</span><input required value={form.title} onChange={(event) => setForm((current) => ({ ...current, title: event.target.value }))} className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100" /></label>}
 
                 <label><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Curso</span><select value={form.educationalLevel} onChange={(event) => setForm((current) => ({ ...current, educationalLevel: event.target.value, subject: "" }))} className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100">{COURSE_OPTIONS.map((course) => <option key={course} value={course}>{course}</option>)}</select></label>
 
@@ -612,10 +649,12 @@ export default function PublicCloudClient({ token }: { token: string }) {
                 <label className="sm:col-span-2"><span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500">Cantidad de preguntas <span className="normal-case font-normal">(opcional)</span></span><input type="number" min="0" value={form.questionCount} onChange={(event) => setForm((current) => ({ ...current, questionCount: event.target.value }))} className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none focus:border-blue-400 focus:ring-4 focus:ring-blue-100" /></label>
               </div>
 
+              </fieldset>
+              {progress && <p role="status" className="text-sm font-semibold text-blue-700">{progress}</p>}
               {uploadError && <div className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"><AlertCircle size={18} className="mt-0.5 shrink-0" />{uploadError}</div>}
               {uploadSuccess && <div className="flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-700"><Check size={18} className="mt-0.5 shrink-0" />{uploadSuccess}</div>}
 
-              <div className="flex justify-end gap-3"><button type="button" onClick={() => setUploadOpen(false)} disabled={uploading} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">{uploadSuccess ? "Cerrar" : "Cancelar"}</button><button type="submit" disabled={uploading || Boolean(uploadSuccess)} className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-black text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700 disabled:opacity-50">{uploading ? <Loader2 size={17} className="animate-spin" /> : <Upload size={17} />}{uploading ? "Enviando…" : "Enviar a revisión"}</button></div>
+              <div className="flex justify-end gap-3"><button type="button" onClick={() => setUploadOpen(false)} disabled={uploading} className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50">{uploadSuccess ? "Cerrar" : "Cancelar"}</button><button type="submit" disabled={uploading || Boolean(uploadSuccess) || (uploadMode === "file" && !files.length)} className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-black text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700 disabled:opacity-50">{uploading ? <Loader2 size={17} className="animate-spin" /> : <Upload size={17} />}{uploading ? "Enviando…" : uploadMode === "file" ? "Enviar a revisión (" + files.length + ")" : "Enviar a revisión"}</button></div>
             </form>
           </div>
         </div>
