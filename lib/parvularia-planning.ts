@@ -1,3 +1,5 @@
+import { instructionalDates, calendarDate, type CalendarOptions } from "@/lib/chile-school-calendar"
+
 export type ParvulariaPlanningHorizon = "diaria" | "semanal" | "quincenal" | "mensual" | "semestral"
 
 export interface ParvulariaPlanningRow {
@@ -186,57 +188,18 @@ function shortDayLabel(date: Date) {
 export function buildParvulariaPeriodGuide(
   start: string,
   end: string,
-  planningHorizon: ParvulariaPlanningHorizon
+  planningHorizon: ParvulariaPlanningHorizon,
+  options: CalendarOptions = {}
 ) {
-  const first = parseIsoDate(start)
-  const last = parseIsoDate(end || start)
-  if (!first || !last || last < first) return ""
-
-  if (planningHorizon === "diaria") return `Experiencia de la jornada: ${shortDayLabel(first)}.`
-
-  const days: Date[] = []
-  for (let cursor = new Date(first.getTime()); cursor <= last && days.length < 370; cursor = addDays(cursor, 1)) {
-    days.push(new Date(cursor.getTime()))
-  }
-
-  if (planningHorizon === "semanal" || planningHorizon === "quincenal") {
-    const weekdays = days.filter((date) => {
-      const weekday = date.getUTCDay()
-      return weekday !== 0 && weekday !== 6
-    })
-    return [
-      "Genera una experiencia distinta y concreta para cada día hábil del período (lunes a viernes).",
-      ...weekdays.map((date, index) => `${index + 1}. ${shortDayLabel(date)}`),
-      "Si existe un feriado institucional, el docente podrá editar esa fecha posteriormente; no dejes días hábiles sin experiencia.",
-    ].join("\n")
-  }
-
-  if (planningHorizon === "mensual") {
-    const weeks: string[] = []
-    let week = 1
-    for (let index = 0; index < days.length; index += 7) {
-      const slice = days.slice(index, index + 7)
-      if (!slice.length) continue
-      weeks.push(`Semana ${week}: ${shortDayLabel(slice[0])} a ${shortDayLabel(slice[slice.length - 1])}`)
-      week += 1
-    }
-    return [
-      "Organiza el mes por semanas y, dentro de cada semana, propone experiencias concretas para los días hábiles.",
-      ...weeks,
-    ].join("\n")
-  }
-
-  const months: string[] = []
-  const seen = new Set<string>()
-  for (const date of days) {
-    const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}`
-    if (seen.has(key)) continue
-    seen.add(key)
-    months.push(new Intl.DateTimeFormat("es-CL", { timeZone: "UTC", month: "long", year: "numeric" }).format(date))
-  }
+  const dates = instructionalDates(start, planningHorizon === "diaria" ? start : end || start, options)
+  if (!dates.length) return ""
+  const days = dates.map(value => calendarDate(value)!)
+  if (planningHorizon === "diaria") return `Experiencia de la jornada: ${shortDayLabel(days[0])}.`
+  const required = planningHorizon === "semanal" || planningHorizon === "quincenal"
   return [
-    "Organiza el semestre por meses y semanas, mostrando progresión de experiencias y OA sin convertirlo en bloques horarios.",
-    ...months.map((month, index) => `${index + 1}. ${month.charAt(0).toUpperCase() + month.slice(1)}`),
+    required ? "Genera una experiencia distinta y concreta para cada fecha hábil autorizada." : "Organiza por meses y semanas, usando exclusivamente las fechas hábiles autorizadas.",
+    ...days.map((d,index) => `${index+1}. ${shortDayLabel(d)}`),
+    "No agregues experiencias en fines de semana, feriados, recesos o fechas que no figuren en esta lista.",
   ].join("\n")
 }
 
