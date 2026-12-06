@@ -177,7 +177,7 @@ function rowValues(row: ParvulariaPlanningRow) {
   ]
 }
 
-export async function exportParvulariaPlanningPdf(content: string) {
+export async function exportParvulariaPlanningPdf(content: string, download = true) {
   const planning = parseParvulariaPlanningDocument(content)
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: [355.6, 215.9] })
   const pageWidth = doc.internal.pageSize.getWidth()
@@ -252,5 +252,6 @@ export async function exportParvulariaPlanningPdf(content: string) {
     .toLowerCase()
     .slice(0, 70)
 
-  doc.save(`${safe || "planificacion-parvularia"}.pdf`)
+  if (download) doc.save(`${safe || "planificacion-parvularia"}.pdf`)
+  return doc
 }
