@@ -11,7 +11,7 @@ export interface SchoolPlanningPdfMeta {
   establishment?: string
   city?: string
   baseCurricular?: string
-  schedule?: Array<{ month: string; week: number }>
+  schedule?: Array<{ month: string; week: number; dates?: string[] }>
   oaByWeek?: Array<{ oas: Array<{ code: string; text: string }> }>
   preferContentRows?: boolean
 }
@@ -162,7 +162,7 @@ export function buildSchoolPlanningRenderRows(
     const oa = meta.preferContentRows ? row.oa : officialOA || row.oa
 
     return {
-      week: cleanSchoolPlanningCell(week),
+      week: scheduled?.dates?.length ? `${scheduled.month} · semana ${scheduled.week}\n${scheduled.dates.map(date => date.slice(8) + "/" + date.slice(5,7)).join(", ")}` : cleanSchoolPlanningCell(week),
       oa: cleanSchoolPlanningCell(oa),
       indicators: cleanSchoolPlanningCell(row.indicators),
       objective: cleanSchoolPlanningCell(row.objective),
