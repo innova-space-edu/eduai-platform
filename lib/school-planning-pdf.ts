@@ -273,7 +273,7 @@ function drawTableHeader(doc: jsPDF, meta: SchoolPlanningPdfMeta, x: number, y: 
   return y + colsHeight
 }
 
-export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, content: string) {
+export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, content: string, download = true) {
   const rows = buildSchoolPlanningRenderRows(meta, content)
 
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" })
@@ -346,5 +346,6 @@ export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, conte
     .replace(/^-+|-+$/g, "")
     .toLowerCase()
 
-  doc.save(`planificacion-${safe}.pdf`)
+  if (download) doc.save(`planificacion-${safe}.pdf`)
+  return doc
 }
