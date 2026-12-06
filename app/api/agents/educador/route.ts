@@ -1470,7 +1470,7 @@ REGLAS:
   const anioPlanificacion = clampNumber(cfg.anioPlanificacion, new Date().getFullYear(), 2020, 2100)
   let weeklyOAPlan = ensureWeeklyOAPlan(cfg.weeklyOAPlan)
   const region = normalizeChileRegion(cfg.regionCalendario) || (ciudad.toLowerCase() === "antofagasta" ? "antofagasta" : undefined)
-  const calendarOptions: CalendarOptions = { region, commune: ciudad, jec: typeof cfg.jecCalendario === "boolean" ? cfg.jecCalendario : undefined, school: isBasicaMedia }
+  const calendarOptions: CalendarOptions = { region, commune: ciudad, jec: typeof cfg.jecCalendario === "boolean" ? cfg.jecCalendario : undefined, school: isBasicaMedia ? true : undefined }
   const datedCalendar = cfg.regionCalendario !== undefined || cfg.fechaInicioPlanificacion !== undefined
   const periodLabel = getSchoolPlanningPeriodLabel(tiempoPlanificacion, periodoId, mes)
   const isStructuredParvularia = nivel === "parvularia" && mode === "planificar"
