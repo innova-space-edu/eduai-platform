@@ -1394,9 +1394,23 @@ export default function PlanningPreviewEditorPage() {
       for (let index = 0; index < current.pages.length; index += 1) {
         const page = current.pages[index]
         const node = pageRefs.current.get(page.id)
-        if (!node) continue
+        if (!node) throw new Error("No se pudo preparar una página para exportación.")
         const dimensions = getPlanningPageDimensions(page.paper, page.orientation)
+        await Promise.all(Array.from(node.querySelectorAll("img")).map(async (image) => {
+          if (image.decode) await image.decode()
+        }))
         const dataUrl = await toPng(node, {
+          width: dimensions.width,
+          height: dimensions.height,
+          style: {
+            width: `${dimensions.width}px`,
+            height: `${dimensions.height}px`,
+            transform: "none",
+            transformOrigin: "top left",
+            boxShadow: "none",
+            borderColor: "transparent",
+            backgroundImage: "none",
+          },
           pixelRatio: 2,
           cacheBust: true,
           backgroundColor: page.background,
