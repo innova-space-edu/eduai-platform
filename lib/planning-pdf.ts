@@ -171,7 +171,7 @@ function parseBlocks(content: string) {
             .trim()
             .slice(1, -1)
             .split("|")
-            .map((cell) => stripMarkdown(cell.trim()))
+            .map((cell) => cell.trim().replace(/<br\s*\/?\s*>/gi, "\n").split("\n").map(stripMarkdown).join("\n"))
         )
         i += 1
       }
@@ -350,8 +350,8 @@ function drawTable(doc: jsPDF, rows: string[][], x: number, y: number, width: nu
     doc.setFont("helvetica", header ? "bold" : "normal")
     doc.setFontSize(fontSize)
     return Array.from({ length: colCount }, (_, index) =>
-      stripMarkdown(row[index] || "").split("\n").flatMap(line =>
-        line.trim() ? doc.splitTextToSize(line, colWidth - padding * 2) as string[] : [""]))
+      (row[index] || "").split("\n").flatMap(line =>
+        line.trim() ? doc.splitTextToSize(stripMarkdown(line), colWidth - padding * 2) as string[] : [""]))
   }
   const header = measure(rows[0], true)
   const headerCount = Math.max(...header.map(cell => cell.length))
@@ -421,7 +421,7 @@ function shouldSkipDuplicate(blockText: string | undefined, meta: PlanningPdfMet
   return Boolean(a && b && (a === b || b.includes(a) || a.includes(b)))
 }
 
-export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string) {
+export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string, download = true) {
   const doc = new jsPDF({ unit: "mm", format: "a4" })
   const pageWidth = doc.internal.pageSize.getWidth()
   const pageHeight = doc.internal.pageSize.getHeight()
@@ -521,5 +521,6 @@ export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string) 
   drawFooter(doc, meta, pdfDesignFooterLabel(design))
 
   const fileName = `${safe(meta.title || "planificacion").toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi, "-")}.pdf`
-  doc.save(fileName)
+  if (download) doc.save(fileName)
+  return doc
 }
