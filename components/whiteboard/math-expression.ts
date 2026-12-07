@@ -96,3 +96,24 @@ export function expressionModel(raw:string):MathModel|null{
  if(arithmetic){const ops={"+":"+","-":"-","*":"×","/":"÷"} as const;return supported({...base,type:"arithmetic",a:Number(arithmetic[1]),b:Number(arithmetic[3]),operation:ops[arithmetic[2] as keyof typeof ops]})}
  return null
 }
+
+export function editableFormula(m:MathModel):string|null{
+ const signed=(n:number)=>n<0?String(n):"+"+n
+ const op=m.operation==="×"?"*":m.operation==="÷"?"/":m.operation
+ switch(m.type){
+ case "function":return "y="+(m.expression||"sin(x)")
+ case "linear":return "y="+m.a+"x"+signed(m.b)
+ case "quadratic":return "y="+m.a+"x^2"+signed(m.b)+"x"+signed(m.c)
+ case "equation":return m.a+"x"+signed(m.b)+"="+m.c
+ case "system":return m.a+"x"+signed(m.b)+"y="+m.c+";"+m.d+"x"+signed(m.e??0)+"y="+(m.f??0)
+ case "arithmetic":return m.a+op+m.b
+ case "fraction-op":return "("+m.a+"/"+m.b+")"+op+"("+m.c+"/"+m.d+")"
+ default:return null
+ }
+}
+export function editFormulaModel(old:MathModel,raw:string):MathModel|null{
+ const next=expressionModel(raw)
+ if(!next)return null
+ if(old.type==="function"&&next.type==="function")return {...next,a:old.a,b:old.b}
+ return next
+}
