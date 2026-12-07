@@ -1,3 +1,4 @@
+import { CALENDAR_VERSION, normalizeChileRegion, instructionalDates, calendarPrompt, invalidScheduledDates } from "@/lib/chile-school-calendar"
 import { planningIdentity } from "@/lib/ai/planning-identity"
 import { reusePlanning, rememberPlanning, planningReferences } from "@/lib/ai/planning-library"
 import { assertAICapabilityAllowed } from "@/lib/ai/access-policy"
@@ -30,6 +31,10 @@ interface PlanificadorCurricularConfig {
   unidadId?: string
   selectedOAIds?: string[]
   tiempoPlanificacion?: TiempoPlanificacion
+  regionCalendario?: string
+  fechaInicioPlanificacion?: string
+  fechaFinPlanificacion?: string
+  jecCalendario?: boolean
   periodoId?: string
   periodoLabel?: string
   sesiones?: number
@@ -228,6 +233,11 @@ export async function POST(req: NextRequest) {
   const selectedOAIds = ensureArray(cfg.selectedOAIds)
   const tiempo = isTiempoPlanificacion(cfg.tiempoPlanificacion) ? cfg.tiempoPlanificacion : "semestral"
   const horizon = getPlanningHorizonConfig(tiempo)
+  const calendarOptions = { region: normalizeChileRegion(cfg.regionCalendario), jec: cfg.jecCalendario, school: nivel !== "parvularia" ? true : undefined }
+  const start = cfg.fechaInicioPlanificacion || ""
+  const end = tiempo === "diaria" ? start : cfg.fechaFinPlanificacion || start
+  const dates = start ? instructionalDates(start, end, calendarOptions) : []
+  if (start && !dates.length) return NextResponse.json({error:"El período no contiene días lectivos."},{status:400})
   const periodoLabel = typeof cfg.periodoLabel === "string" && cfg.periodoLabel.trim()
     ? cfg.periodoLabel.trim()
     : horizon.periodOptions[0]?.label || horizon.label
@@ -252,7 +262,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: typed.message, code: typed.code }, { status: typed.status || 403 })
   }
   const documentIdentity = planningIdentity({ module: `planner-${tiempo}`,
-    config: cfg as unknown as Record<string, unknown>, resolved: { nivel, curso, asignatura, tiempo, selectedOAIds, unidadId, periodoLabel, sesiones, duracionMinutos },
+    config: cfg as unknown as Record<string, unknown>, resolved: { nivel, curso, asignatura, tiempo, selectedOAIds, unidadId, periodoLabel, sesiones, duracionMinutos, calendarVersion: CALENDAR_VERSION, dates },
     message, history: history.filter(isChatHistoryItem), curriculum: getOAs(nivel, curso, asignatura).map((oa) => ({ id: oa.id, text: oa.texto })) })
   const reusableDocument = await reusePlanning({ supabase, userId: user.id, identity: documentIdentity, forceNew: forceNewGeneration })
   if (reusableDocument) return NextResponse.json(reusableDocument)
@@ -263,6 +273,8 @@ export async function POST(req: NextRequest) {
 
 MISIÓN:
 Generar planificación ${tiempo} para educación chilena usando datos curriculares reales disponibles en el repositorio EduAI.
+
+${start ? calendarPrompt(start,end,calendarOptions) : "No programes clases en sábados, domingos ni feriados. Si no hay fechas explícitas, organiza los tramos sin inventar fechas de clase."}
 
 REGLAS CRÍTICAS:
 1. No inventes Objetivos de Aprendizaje oficiales.
@@ -333,6 +345,7 @@ ${formatInstruction}`
       supabase,
     })
 
+    if (start && invalidScheduledDates(result.data, dates).length) return NextResponse.json({error:"La IA incluyó fechas no lectivas. Vuelve a generar.",code:"PLANNING_CALENDAR_RETRY",retryable:true},{status:422})
     const documentResponse = {
       text: result.data,
       optimization: { version: 2, gatewayRequests: 1, freshResults: result.reused ? 0 : 1,
