@@ -1,10 +1,12 @@
+import { ModelFrame, fitSceneText, CenteredGrid } from "./model-visuals"
+import React from "react"
 import { cubeSection, fractionOperation, linearSystem, datasetSummary } from "./advanced-math"
 import { compileMathExpression } from "./math-expression"
 import type { MathModel } from "./smart-math"
 const fmt=(n:number)=>Number(n.toPrecision(5)).toString()
 export function MathAdvancedArt({model:m,width:w,height:h}:{model:MathModel;width:number;height:number}){
- const title=(s:string,y=25)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={Math.min(18,w/25)} fill="#0f172a">{s}</text>
- const base=<rect width={w} height={h} rx={14} fill="white" stroke="#cbd5e1"/>
+ const title=(s:string,y=25)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={fitSceneText(s,Math.min(18,w/25),w-24)} fill="#0f172a">{s}</text>
+ const base=<ModelFrame width={w} height={h}/>
  if(m.type==="fraction-op"){
   const result=fractionOperation(m.a,m.b,m.c,m.d,m.operation)
   const frac=(a:number,b:number,x:number)=><g><text x={x} y={h*.35} textAnchor="middle" fontSize={30}>{a}</text><line x1={x-27} x2={x+27} y1={h*.42} y2={h*.42} stroke="#0f172a" strokeWidth={2}/><text x={x} y={h*.57} textAnchor="middle" fontSize={30}>{b}</text></g>
@@ -44,7 +46,7 @@ export function MathAdvancedArt({model:m,width:w,height:h}:{model:MathModel;widt
  return <g>{base}{title(m.type==="system"?`${m.a}x + (${m.b})y = ${m.c} ; ${m.d}x + (${m.e??0})y = ${m.f??0}`:`y = ${(m.expression||"").slice(0,48)}`)}
  {title(m.type==="system"?solution.kind==="unique"?`x=${fmt(solution.x)} · y=${fmt(solution.y)}`:solution.kind==="none"?"Sin solución":"Infinitas soluciones":error,46)}
  <svg x={20} y={55} width={gw} height={gh} viewBox={`0 0 ${gw} ${gh}`} overflow="hidden">
- {Array.from({length:13},(_,i)=><g key={i}><line x1={i*gw/12} x2={i*gw/12} y1={0} y2={gh} stroke={i===6?"#64748b":"#e2e8f0"}/><line x1={0} x2={gw} y1={i*gh/12} y2={i*gh/12} stroke={i===6?"#64748b":"#e2e8f0"}/></g>)}
+ <CenteredGrid width={gw} height={gh} xRange={range} yRange={yr}/>
  {m.type==="system"?<g>{line(m.a,m.b,m.c,"#2563eb")}{line(m.d,m.e??0,m.f??0,"#16a34a")}{solution.kind==="unique"&&<circle cx={px(solution.x)} cy={py(solution.y)} r={5} fill="#dc2626"/>}</g>:<path d={graph} fill="none" stroke="#2563eb" strokeWidth={3}/>}
  </svg></g>
 }

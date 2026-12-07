@@ -1,9 +1,11 @@
+import { ModelFrame, fitSceneText } from "./model-visuals"
+import React from "react"
 import { constructionToCanvas, constructionLayout, defaultPoints, distance, angleAt, triangleProperties, pythagoras } from "./construction-math"
 import type { MathModel } from "./smart-math"
 const fmt=(n:number)=>Number(n.toFixed(2)).toString()
 export function MathConstructionArt({model:m,width:w,height:h}:{model:MathModel;width:number;height:number}){
- const title=(s:string,y=25)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={Math.min(19,w/22)} fill="#0f172a">{s}</text>
- const base=<rect width={w} height={h} rx={14} fill="white" stroke="#cbd5e1"/>
+ const title=(s:string,y=25)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={fitSceneText(s,Math.min(19,w/22),w-24)} fill="#0f172a">{s}</text>
+ const base=<ModelFrame width={w} height={h}/>
  const raw=m.points||defaultPoints(),[a,b,c]=raw.map(p=>constructionToCanvas(p,w,h)),{scale}=constructionLayout(w,h)
  const line=(p:{x:number;y:number},q:{x:number;y:number},color="#2563eb")=><line x1={p.x} x2={q.x} y1={p.y} y2={q.y} stroke={color} strokeWidth={3}/>
  const labels=(n:number)=>[a,b,c].slice(0,n).map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r={4} fill="#1d4ed8"/><text x={p.x+10} y={p.y-10} fontSize={14} fontWeight={700}>{String.fromCharCode(65+i)}</text></g>)

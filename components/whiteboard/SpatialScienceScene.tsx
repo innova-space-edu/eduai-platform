@@ -1,8 +1,9 @@
+import { SceneText } from "./model-visuals"
 import React from "react"
 import { cellBodies,heartBodies,ellipsoidMesh,project3,crystalSites,transferState } from "./spatial-science"
 import type { MathModel } from "./smart-math"
 const ink="#334155",blue="#2563eb",green="#16a34a"
-const label=(text:string,x:number,y:number,size=13,color=ink)=><text x={x} y={y} textAnchor="middle" fill={color} fontSize={size}>{text}</text>
+const label=(text:string,x:number,y:number,size=13,color=ink)=><SceneText text={text} x={x} y={y} size={size} color={color} available={Math.max(65,Math.min(520,2*Math.min(x,560-x)-8))} weight={y<=27?700:400}/>
 const line=(x1:number,y1:number,x2:number,y2:number,color=ink,width=2)=><line {...{x1,y1,x2,y2}} stroke={color} strokeWidth={width} strokeLinecap="round"/>
 function shade(hex:string,light:number){const n=parseInt(hex.slice(1),16);return "#"+[n>>16&255,n>>8&255,n&255].map(c=>Math.round(c*light).toString(16).padStart(2,"0")).join("")}
 export function SpatialScienceScene({model:m}:{model:MathModel}){

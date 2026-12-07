@@ -1,8 +1,10 @@
+import { ModelFrame, fitSceneText, CenteredGrid } from "./model-visuals"
+import React from "react"
 import { binomialDistribution, graphPath, integralValue, mathValue, secantValue, transformPoint, type MathModel } from "./smart-math"
 const fmt=(n:number)=>Number(n.toFixed(3)).toString()
 export function MathExtendedArt({model:m,width:w,height:h}:{model:MathModel;width:number;height:number}){
- const title=(s:string,y=26)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={Math.min(20,w/21)} fill="#0f172a">{s}</text>
- const base=<rect width={w} height={h} rx={14} fill="white" stroke="#cbd5e1"/>
+ const title=(s:string,y=26)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={fitSceneText(s,Math.min(20,w/21),w-24)} fill="#0f172a">{s}</text>
+ const base=<ModelFrame width={w} height={h}/>
  if(m.type==="histogram"||m.type==="probability"){
   const probability=m.type==="probability",values=probability?binomialDistribution(m.a,m.b):[m.a,m.b,m.c,m.d],max=Math.max(.0001,...values),bw=(w-64)/values.length
   return <g>{base}{title(probability?`Binomial: n=${m.a}, p=${fmt(m.b)}`:"Histograma · intervalos de igual amplitud")}
@@ -41,7 +43,7 @@ export function MathExtendedArt({model:m,width:w,height:h}:{model:MathModel;widt
  // SVG clipping path uses a unique id derived from the outer object in the caller.
  return <g>{base}{title(m.type==="integral"?`Integral de 0 a ${fmt(m.d)} = ${fmt(integralValue(m))}`:`h = ${fmt(sec.h)} · pendiente secante = ${fmt(sec.slope)}`)}
  <svg x={20} y={45} width={gw} height={gh} viewBox={`0 0 ${gw} ${gh}`} overflow="hidden">
-   {Array.from({length:13},(_,i)=><g key={i}><line x1={i*gw/12} x2={i*gw/12} y1={0} y2={gh} stroke={i===6?"#64748b":"#e2e8f0"}/><line x1={0} x2={gw} y1={i*gh/12} y2={i*gh/12} stroke={i===6?"#64748b":"#e2e8f0"}/></g>)}
+   <CenteredGrid width={gw} height={gh}/>
    {m.type==="integral"&&<path d={`M ${px(start)} ${py(0)} L ${curve.join(" L ")} L ${px(end)} ${py(0)} Z`} fill="#60a5fa" fillOpacity=".4"/>}
    <path d={graphPath(m,gw,gh)} fill="none" stroke="#2563eb" strokeWidth={3}/>
    {m.type==="secant"&&<g><line x1={px(-6)} x2={px(6)} y1={py(sec.y0+sec.slope*(-6-m.d))} y2={py(sec.y0+sec.slope*(6-m.d))} stroke="#16a34a" strokeWidth={2} strokeDasharray="7 4"/><circle cx={px(m.d+sec.h)} cy={py(sec.y1)} r={5} fill="#16a34a"/></g>}

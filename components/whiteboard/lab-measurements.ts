@@ -1,10 +1,11 @@
-export type MeasurementKind="lab-mix"|"lab-density"
+export type MeasurementKind="lab-mix"|"lab-density"|"lab-heat"
 type Key="a"|"b"|"c"|"d"
 type Parameter={key:Key;label:string;min:number;max:number;step:number;initial:number}
 const p=(key:Key,label:string,min:number,max:number,step:number,initial:number):Parameter=>({key,label,min,max,step,initial})
 export const measurementDefinitions:{kind:MeasurementKind;subject:"Química"|"Física";label:string;parameters:Parameter[]}[]=[
  {kind:"lab-mix",subject:"Química",label:"Mesa virtual · preparar una dilución",parameters:[p("a","Solución patrón añadida (mL)",0,100,5,0),p("b","Agua añadida (mL)",0,100,5,0),p("c","Posición del dosificador",85,475,5,85),p("d","Dosis (mL)",5,20,5,10)]},
- {kind:"lab-density",subject:"Física",label:"Mesa virtual · masa y densidad",parameters:[p("a","Material",0,2,1,0),p("b","Volumen de la muestra (cm³)",5,30,1,15),p("c","Posición horizontal de muestra",100,450,5,100),p("d","Agua inicial (mL)",30,60,5,40)]}
+ {kind:"lab-density",subject:"Física",label:"Mesa virtual · masa y densidad",parameters:[p("a","Material",0,2,1,0),p("b","Volumen de la muestra (cm³)",5,30,1,15),p("c","Posición horizontal de muestra",100,450,5,100),p("d","Agua inicial (mL)",30,60,5,40)]},
+ {kind:"lab-heat",subject:"Física",label:"Calorimetría · mezcla de agua",parameters:[p("a","Masa de agua fría (g)",50,200,10,100),p("b","Temperatura fría (°C)",5,30,1,20),p("c","Masa de agua caliente (g)",50,200,10,100),p("d","Temperatura caliente (°C)",35,90,1,60)]}
 ]
 export const measurementKinds=new Set<string>(measurementDefinitions.map(x=>x.kind))
 export const densityMaterials=[{name:"Aluminio",density:2.70,color:"#94a3b8"},{name:"Hierro",density:7.87,color:"#64748b"},{name:"Cobre",density:8.96,color:"#c87941"}] as const
@@ -25,6 +26,10 @@ export function densityResult(a:number,b:number,c:number,d:number){
  return {material:material.name,density:material.density,mass:material.density*b,scale:weighing?material.density*b:0,initial:d,final:d+(immersed?b:0),immersed,weighing}
 }
 export function sampleGeometry(a:number,b:number,c:number,d:number){const q=densityResult(a,b,c,d),size=24*Math.cbrt(b/15);return {size,y:q.immersed?Math.min(240-size/2,240-q.final*1.2+size/2+4):q.weighing?197-size/2:100}}
+export function heatResult(a:number,b:number,c:number,d:number){
+ const equilibrium=(a*b+c*d)/(a+c),qCold=a*4.184*(equilibrium-b),qHot=c*4.184*(equilibrium-d)
+ return {equilibrium,qCold,qHot,mass:a+c}
+}
 export type LabMeasurement={parameters:[number,number,number,number];result:string;unit:string}
 export function normalizeMeasurements(value:unknown):LabMeasurement[]|undefined{
  if(!Array.isArray(value))return undefined
@@ -45,6 +50,7 @@ export function captureMeasurement(m:{type:string;a:number;b:number;c:number;d:n
   if(q.concentration===null)return null
   return {parameters,result:q.concentration.toFixed(4),unit:"mol/L"}
  }
+ if(m.type==="lab-heat")return {parameters,result:heatResult(m.a,m.b,m.c,m.d).equilibrium.toFixed(2),unit:"°C"}
  if(m.type==="lab-density"){
   const q=densityResult(m.a,m.b,m.c,m.d)
   if(!q.weighing&&!q.immersed)return null
@@ -56,4 +62,19 @@ export function captureMeasurement(m:{type:string;a:number;b:number;c:number;d:n
 export function measurementsCsv(rows:LabMeasurement[],headers:string[]){
  const cell=(s:string)=>'"'+(/^[=+@\-\t\r]/.test(s)&&!/^-[0-9]+(?:\.[0-9]+)?$/.test(s)?"'"+s:s).replace(/"/g,'""')+'"'
  return [headers.map(cell).join(";"),...rows.map(r=>[...r.parameters.map(String),r.result,r.unit].map(cell).join(";"))].join("\r\n")
+}
+
+export type MeasurementPoint={x:number;y:number;row:number}
+export function measurementSeries(kind:string,rows:LabMeasurement[],axis:number,unit:string){
+ const points:MeasurementPoint[]=[]
+ for(let i=0;i<rows.length;i++){
+  const r=rows[i],x=axis===-1?i+1:r.parameters[axis],y=Number(r.result)
+  if(r.unit===unit&&r.result.trim()!==""&&Number.isFinite(x)&&Number.isFinite(y))points.push({x,y,row:i+1})
+ }
+ const ordered=points.slice().sort((a,b)=>a.x-b.x||a.row-b.row)
+ return {points:ordered,unit,kind}
+}
+export function measurementBounds(points:MeasurementPoint[]){
+ const extent=(values:number[])=>{if(!values.length)return [0,1] as const;const lo=Math.min(...values),hi=Math.max(...values);const pad=lo===hi?Math.max(1,Math.abs(lo)*.1):(hi-lo)*.08;return [lo-pad,hi+pad] as const}
+ return {x:extent(points.map(p=>p.x)),y:extent(points.map(p=>p.y))}
 }
