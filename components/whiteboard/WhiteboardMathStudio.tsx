@@ -2,7 +2,8 @@
 
 import SketchPanel, { Formula } from "./SketchPanel"
 import { inkBounds, recognizeSketch } from "./sketch"
-import { smartShape, mathTemplates, normalizeMath, pinchTransform, type MathModel } from "./smart-math"
+import { smartShape, mathTemplates, normalizeMath, pinchTransform, mathHandles, dragMathHandle, mathParameters, type MathModel } from "./smart-math"
+import { compileMathExpression, expressionModel } from "./math-expression"
 import { MathInteractiveArt } from "./MathInteractiveArt"
 import { center, edgeCount, extrudePolygon, getPolyhedron, solidFaces } from "./polyhedra"
 
@@ -26,7 +27,7 @@ const button = "inline-flex h-9 items-center justify-center gap-1.5 rounded-xl p
 type Point = { x: number; y: number }
 type Vec3 = { x: number; y: number; z: number }
 type Stroke = { id: string; points: Point[]; color: string; width: number; opacity: number }
-type Tool = "select" | "pen" | "marker" | "eraser" | "sketch" | "smart"
+type Tool = "select" | "pen" | "marker" | "eraser" | "sketch" | "smart" | "formula"
 type Background = "plain" | "ruled" | "grid" | "dots" | "black" | "blue"
 type Tab = "background" | "2d" | "3d" | "graphs" | "media"
 type AiVisualMode = "image" | "sticker"
@@ -48,7 +49,7 @@ type Block = Item | Settings
 type Page = { id: string; title: string; strokes: Stroke[]; blocks: Block[]; activeBlockId: string | null; canvasHeight: number; createdAt: string; updatedAt: string }
 type Notebook = { id: string; title: string; folder: string; pages: Page[]; activePageId: string; createdAt: string; updatedAt: string; cloudSyncedAt?: string | null }
 type Saved = { id: string; title: string; folder: string; pageCount: number; updatedAt: string; source: "cloud" | "local" }
-type Interaction = { mode: "drag" | "resize" | "rotate"; item: Item; start: Point; page: Page }
+type Interaction = { mode: "drag" | "resize" | "rotate" | "math-handle" | "vertex"; handle?:string; item: Item; start: Point; page: Page }
 
 const backgrounds: { id: Background; label: string }[] = [
   { id: "plain", label: "Blanco" }, { id: "ruled", label: "Clásico" }, { id: "grid", label: "Cuadrícula" },
@@ -300,10 +301,8 @@ function GraphArt({ item }: { item: GraphItem }) {
   return <g fill="none">{Array.from({length:11},(_,i)=><line key={`v${i}`} x1={m+i*pw/10} y1={m} x2={m+i*pw/10} y2={m+ph} stroke={grid}/>)}{Array.from({length:9},(_,i)=><line key={`h${i}`} x1={m} y1={m+i*ph/8} x2={m+pw} y2={m+i*ph/8} stroke={grid}/>)}<line x1={m} y1={oy} x2={m+pw} y2={oy} stroke="#ef4444" strokeWidth={3}/><line x1={ox} y1={m} x2={ox} y2={m+ph} stroke="#16a34a" strokeWidth={3}/></g>
 }
 function compileExpression(expression: string) {
-  const text = expression.trim().toLowerCase(), words = text.match(/[a-z]+/g) || [], allowed = new Set(["x","y","sin","cos","tan","sqrt","abs","exp","log","pi"])
-  if (!text || !/^[0-9a-z+\-*/^().,\s]+$/.test(text) || words.some((word) => !allowed.has(word))) return (x: number, y: number) => x * x + y * y
-  const js = text.replace(/\^/g, "**").replace(/\b(sin|cos|tan|sqrt|abs|exp|log)\b/g, "Math.$1").replace(/\bpi\b/g, "Math.PI")
-  try { const fn = new Function("x", "y", `"use strict"; return (${js});`) as (x:number,y:number)=>number; return (x:number,y:number) => { const value = Number(fn(x,y)); return Number.isFinite(value) ? Math.max(-3, Math.min(3, value)) : 0 } } catch { return (x: number, y: number) => x * x + y * y }
+  const fn=compileMathExpression(expression)
+  return (x:number,y:number)=>{const value=fn(x,y);return Number.isFinite(value)?Math.max(-3,Math.min(3,value)):NaN}
 }
 function Plot3DArt({ item, parent }: { item: Plot3DItem; parent: GraphItem }) {
   const w = parent.width, h = parent.height, rotation = parent, project = (p: Vec3) => project3D(p,w,h,rotation), color = item.color, sw = item.strokeWidth
@@ -311,10 +310,12 @@ function Plot3DArt({ item, parent }: { item: Plot3DItem; parent: GraphItem }) {
   if (item.plot === "curve") { const points = Array.from({ length: 90 }, (_, i) => { const t = -Math.PI * 2 + i * Math.PI * 4 / 89; return project({ x: Math.cos(t) * .72, y: t / (Math.PI * 2) * .9, z: Math.sin(t) * .72 }) }); return <polyline points={points.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke={color} strokeWidth={sw} /> }
   if (item.plot === "points") { return <g fill={color}>{Array.from({ length: 22 }, (_, i) => { const x = Math.sin(i * 7.1) * .95, y = Math.cos(i * 4.7) * .85, z = Math.sin(i * 2.3) * .8, p = project({x,y,z}); return <circle key={i} cx={p.x} cy={p.y} r={4.5} /> })}</g> }
   if (item.plot === "solid") { const vertices = [{x:-.5,y:-.5,z:-.5},{x:.5,y:-.5,z:-.5},{x:.5,y:.5,z:-.5},{x:-.5,y:.5,z:-.5},{x:-.5,y:-.5,z:.5},{x:.5,y:-.5,z:.5},{x:.5,y:.5,z:.5},{x:-.5,y:.5,z:.5}], edges: [number, number][] = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]; return <g fill="none" stroke={color} strokeWidth={sw}>{edges.map(([a,b],i) => { const p=project(vertices[a]), q=project(vertices[b]); return <line key={i} x1={p.x} y1={p.y} x2={q.x} y2={q.y} /> })}</g> }
-  const fn = compileExpression(item.expression), lines: Point[][] = []
+  let fn:(x:number,y:number)=>number
+  try{fn=compileExpression(item.expression)}catch{return <text x={w/2} y={h/2} fontSize={16} textAnchor="middle" fill="#b91c1c">Expresión inválida</text>}
+  const lines: Point[][] = []
   for (let row = 0; row <= 10; row++) { const y = -1.4 + row * .28; lines.push(Array.from({ length: 31 }, (_, i) => { const x = -1.4 + i * 2.8 / 30; return project({ x: x / 1.4, y: fn(x,y) / 3, z: y / 1.4 }) })) }
   for (let column = 0; column <= 10; column++) { const x = -1.4 + column * .28; lines.push(Array.from({ length: 31 }, (_, i) => { const y = -1.4 + i * 2.8 / 30; return project({ x: x / 1.4, y: fn(x,y) / 3, z: y / 1.4 }) })) }
-  return <g fill="none" stroke={color} strokeWidth={Math.max(1.2, sw * .55)} strokeOpacity={.92}>{lines.map((line,i) => <polyline key={i} points={line.map((p) => `${p.x},${p.y}`).join(" ")} />)}</g>
+  return <g fill="none" stroke={color} strokeWidth={Math.max(1.2, sw * .55)} strokeOpacity={.92}>{lines.map((line,i) => <path key={i} d={line.reduce((d,p,j)=>Number.isFinite(p.x)&&Number.isFinite(p.y)?d+((j&&Number.isFinite(line[j-1].x)&&Number.isFinite(line[j-1].y))?" L ":" M ")+p.x+" "+p.y:d,"")} />)}</g>
 }
 function BackgroundLayer({ background, height }: { background: Background; height: number }) {
   const base = background === "black" ? "#0b1220" : background === "blue" ? "#0b2a52" : "#fff", dark = background === "black" || background === "blue"
@@ -338,6 +339,11 @@ export default function WhiteboardMathStudio() {
   const pointers=useRef(new Map<number,Point>())
   const pinch=useRef<{item:Item;start:[Point,Point]}|null>(null)
   const strokePointer=useRef<number|null>(null)
+  const formulaIds=useRef<{pageId:string;ids:string[]}>({pageId:"",ids:[]})
+  const formulaRequest=useRef<AbortController|null>(null)
+  const [formulaOpen,setFormulaOpen]=useState(false),[formulaDraft,setFormulaDraft]=useState(""),[formulaStatus,setFormulaStatus]=useState(""),[formulaBusy,setFormulaBusy]=useState(false)
+  const formulaModel=useMemo(()=>expressionModel(formulaDraft),[formulaDraft])
+  useEffect(()=>{formulaIds.current={pageId:page.id,ids:[]};setFormulaDraft("");setFormulaStatus("");setFormulaBusy(false);return()=>{formulaRequest.current?.abort()}},[page.id])
   const animationFrame=useRef<number|null>(null)
   const [foldPreview,setFoldPreview]=useState<{id:string;amount:number}|null>(null)
   useEffect(()=>{setFoldPreview(null);return()=>{if(animationFrame.current!==null){cancelAnimationFrame(animationFrame.current);animationFrame.current=null}}},[page.id])
@@ -431,6 +437,26 @@ export default function WhiteboardMathStudio() {
     return ()=>clearTimeout(timer)
   },[tool,page,activeStroke,interaction,commit])
   const addMath=(model:MathModel)=>{const o=origin();addItem({id:id(),kind:"math",model:{...model},...o,width:560,height:350,opacity:1,createdAt:now(),parentId:null})}
+  const recognizeFormula=async()=>{
+    if(formulaBusy||activeStroke||interaction)return
+    const ids=formulaIds.current.pageId===page.id?formulaIds.current.ids:[]
+    const recent=page.strokes.filter(stroke=>ids.includes(stroke.id))
+    if(!recent.length){setFormulaStatus("Primero escribe la fórmula con la herramienta Fórmula manuscrita.");return}
+    if(recent.length>64){setFormulaStatus("Escribe una sola fórmula de hasta 64 trazos.");return}
+    const controller=new AbortController()
+    formulaRequest.current?.abort();formulaRequest.current=controller
+    setFormulaBusy(true);setFormulaStatus("Reconociendo…")
+    const timer=setTimeout(()=>controller.abort(),25000)
+    try{
+      const response=await fetch("/api/whiteboard/recognize",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studioFormula:true,strokes:recent.map(({id,points})=>({id,points:points.length>120?Array.from({length:120},(_,i)=>points[Math.round(i*(points.length-1)/119)]):points}))}),signal:controller.signal})
+      const data=await response.json()
+      if(!response.ok||!data.latex)throw Error(data.error||"No fue posible reconocer la fórmula. Escribe o corrige el texto.")
+      if(controller.signal.aborted)return
+      setFormulaDraft(String(data.latex).slice(0,160))
+      setFormulaStatus("Revisa la transcripción antes de insertar. Los trazos originales se conservan.")
+    }catch(error){if(!controller.signal.aborted)setFormulaStatus(error instanceof Error?error.message:"Reconocimiento no disponible.")}
+    finally{clearTimeout(timer);if(formulaRequest.current===controller){setFormulaBusy(false);if(controller.signal.aborted)setFormulaStatus("Reconocimiento cancelado o sin respuesta.")}}
+  }
   const addItem = (item: Item) => { commit((p) => ({ ...p, blocks: [...p.blocks, item], activeBlockId: item.id })); setTool("select") }
   const placement = (parentId: string | null, desiredWidth: number, desiredHeight: number) => { if (!parentId) { const o = origin(); return { x:o.x, y:o.y, width:desiredWidth, height:desiredHeight, parentId:null } } const parent = itemMap.get(parentId); if (!parent) { const o=origin(); return { x:o.x,y:o.y,width:desiredWidth,height:desiredHeight,parentId:null } } const width = Math.min(desiredWidth, Math.max(70,parent.width*.72)), height = Math.min(desiredHeight,Math.max(60,parent.height*.65)); return { x:Math.max(12,(parent.width-width)/2), y:Math.max(12,(parent.height-height)/2), width,height,parentId } }
   const addShape = (shape: ShapeName, parentId: string | null = null) => { const is3d = is3DShape(shape), line = ["line", "arrow", "vector", "angle"].includes(shape), p = placement(parentId, line ? 360 : is3d ? 300 : 250, line ? 150 : is3d ? 260 : 220); addItem({ id:id(),kind:"shape",shape,...p,stroke:background === "black" || background === "blue" ? "#f8fafc" : "#2563eb",fill:is3d || line ? "transparent" : "#dbeafe",strokeWidth:4,opacity:1,createdAt:now(),rotationX:18,rotationY:-24,rotationZ:0 }) }
@@ -572,6 +598,18 @@ export default function WhiteboardMathStudio() {
         return
       }
       if(pinch.current)return
+      if(interaction.mode==="math-handle"||interaction.mode==="vertex"){
+        const original=interaction.item,pos=absolutePosition(original),local={x:p.x-pos.x,y:p.y-pos.y}
+        if(original.kind==="math"&&interaction.mode==="math-handle"){
+          const model=dragMathHandle(original.model,interaction.handle||"",local,original.width,original.height)
+          noHistory(current=>({...current,blocks:current.blocks.map(b=>b.id===original.id&&b.kind==="math"?{...b,model}:b)}))
+        }else if(original.kind==="shape"&&original.sketchPoints&&interaction.mode==="vertex"){
+          const angle=-original.rotationZ*Math.PI/180,cx=original.width/2,cy=original.height/2,dx=local.x-cx,dy=local.y-cy
+          const x=Math.max(0,Math.min(1,(cx+dx*Math.cos(angle)-dy*Math.sin(angle))/original.width)),y=Math.max(0,Math.min(1,(cy+dx*Math.sin(angle)+dy*Math.cos(angle))/original.height))
+          noHistory(current=>({...current,blocks:current.blocks.map(b=>b.id===original.id&&b.kind==="shape"?{...b,sketchPoints:original.sketchPoints!.map((q,i)=>i===Number(interaction.handle)?{x,y}:q)}:b)}))
+        }
+        return
+      }
       const dx=p.x-interaction.start.x,dy=p.y-interaction.start.y
       const original=interaction.item.kind==="shape"||interaction.item.kind==="graph"?interaction.item:null
       noHistory((current)=>({
@@ -607,6 +645,11 @@ export default function WhiteboardMathStudio() {
   if(strokePointer.current!==event.pointerId)return
   strokePointer.current=null
   if(event.type!=="pointercancel"&&activeStroke?.points.length&&activeStroke.points.length>1){
+    if(tool==="formula"){
+      const previous=formulaIds.current.pageId===page.id?formulaIds.current.ids:[]
+      formulaIds.current={pageId:page.id,ids:[...previous,activeStroke.id]}
+      setFormulaOpen(true)
+    }
     if(tool==="smart"){
       const previous=smartIds.current.pageId===page.id?smartIds.current.ids:[]
       const bounds=inkBounds([activeStroke.points]),recent=page.strokes.filter(s=>previous.includes(s.id))
@@ -616,17 +659,17 @@ export default function WhiteboardMathStudio() {
     commit(p=>({...p,strokes:[...p.strokes,activeStroke]}))
   }
   setActiveStroke(null) }
-  const beginItem = (event: ReactPointerEvent<SVGGElement | SVGRectElement>, item: Item, mode: Interaction["mode"]) => {
+  const beginItem = (event: ReactPointerEvent<SVGGElement | SVGRectElement>, item: Item, mode: Interaction["mode"], handle?:string) => {
     if(tool!=="select"&&!(directTouch&&event.pointerType==="touch"&&(tool==="pen"||tool==="smart")))return
     if(strokePointer.current!==null||event.button!==0)return
     event.stopPropagation()
-    if(interaction&&interaction.item.id!==item.id)return
+    if(interaction&&(interaction.item.id!==item.id||interaction.mode==="math-handle"||interaction.mode==="vertex"))return
     if(pointers.current.size>=2)return
     svgRef.current?.setPointerCapture(event.pointerId)
     pointers.current.set(event.pointerId,point(event))
     if(interaction&&pointers.current.size===2){pinch.current={item:clone(item),start:[...pointers.current.values()] as [Point,Point]};return}
     noHistory(p=>({...p,activeBlockId:item.id}))
-    setInteraction({mode,item:clone(item),start:point(event),page:clone(page)})
+    setInteraction({mode,handle,item:clone(item),start:point(event),page:clone(page)})
   }
   const undo = () => { smartIds.current={pageId:"",ids:[]}; const previous=undoStack.at(-1); if(!previous)return; setUndoStack((s)=>s.slice(0,-1)); setRedoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(previous)) }
   const redo = () => { smartIds.current={pageId:"",ids:[]}; const next=redoStack.at(-1); if(!next)return; setRedoStack((s)=>s.slice(0,-1)); setUndoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(next)) }
@@ -687,7 +730,8 @@ export default function WhiteboardMathStudio() {
     const visual = item.kind==="math"?<MathInteractiveArt model={item.model} width={item.width} height={item.height} id={item.id}/>:item.kind==="shape"?<ShapeArt item={displayItem as ShapeItem}/>:item.kind==="graph"?<g><rect width={item.width} height={item.height} rx={12} fill={item.fill} stroke="#e2e8f0"/><GraphArt item={item}/></g>:item.kind==="plot3d" && parent?.kind==="graph"?<Plot3DArt item={item} parent={parent}/>:item.kind==="image"?<image href={item.src} width={item.width} height={item.height} preserveAspectRatio="xMidYMid meet"/>:item.kind==="text"?<foreignObject width={item.width} height={item.height}><div style={{width:"100%",height:"100%",overflow:"hidden",whiteSpace:"pre-wrap",overflowWrap:"anywhere",color:item.color,fontSize:item.fontSize,fontWeight:item.fontWeight,lineHeight:1.25,textAlign:item.align,padding:8}}>{item.formula ? <Formula source={item.text} /> : item.text}</div></foreignObject>:null
     return <g key={item.id} transform={`translate(${item.x} ${item.y})`} opacity={item.opacity}><defs><clipPath id={clipId}><rect x={4} y={4} width={Math.max(1,item.width-8)} height={Math.max(1,item.height-8)} rx={14}/></clipPath></defs><g transform={flatRotation?`rotate(${flatRotation} ${item.width/2} ${item.height/2})`:undefined} pointerEvents={interactive?"all":"none"} onPointerDown={(e)=>beginItem(e,item,"drag")} className={interactive?"cursor-move":""}><rect width={item.width} height={item.height} fill="transparent"/>{visual}{children.length>0&&<g clipPath={`url(#${clipId})`}>{children.map((child)=>renderItem(child,item))}</g>}</g></g>
   }
-  const selectionOverlay = selected ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})${selected.kind==="shape"&&!is3DShape(selected.shape)?` rotate(${selected.rotationZ} ${selected.width/2} ${selected.height/2})`:""}`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}<rect x={selected.width-10} y={selected.height-10} width={22} height={22} rx={5} fill="#2563eb" stroke="#fff" strokeWidth={3} className="cursor-nwse-resize" onPointerDown={(e)=>beginItem(e,selected,"resize")}/></g>})():null
+  const selectionOverlay = selected ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})${selected.kind==="shape"&&!is3DShape(selected.shape)?` rotate(${selected.rotationZ} ${selected.width/2} ${selected.height/2})`:""}`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}{selected.kind==="math"&&mathHandles(selected.model,selected.width,selected.height).map(handle=><g key={handle.key} transform={`translate(${handle.x} ${handle.y})`} onPointerDown={e=>beginItem(e,selected,"math-handle",handle.key)} className="cursor-grab"><title>{handle.label}</title><circle r={20} fill="transparent"/><circle r={8} fill="#16a34a" stroke="white" strokeWidth={2}/></g>)}
+    {selected.kind==="shape"&&selected.sketchPoints&&["polygon","line","vector"].includes(selected.shape)&&selected.sketchPoints.map((p,i)=><g key={i} transform={`translate(${p.x*selected.width} ${p.y*selected.height})`} onPointerDown={e=>beginItem(e,selected,"vertex",String(i))} className="cursor-grab"><title>Vértice {i+1}</title><circle r={20} fill="transparent"/><circle r={7} fill="#16a34a" stroke="white" strokeWidth={2}/></g>)}<rect x={selected.width-10} y={selected.height-10} width={22} height={22} rx={5} fill="#2563eb" stroke="#fff" strokeWidth={3} className="cursor-nwse-resize" onPointerDown={(e)=>beginItem(e,selected,"resize")}/></g>})():null
   const tabs:[Tab,string,ReactNode][]=[["background","Fondos",<Palette size={14}/>],["2d","2D",<Shapes size={14}/>],["3d","3D",<Box size={14}/>],["graphs","Gráficos",<Grid3X3 size={14}/>],["media","Contenido",<ImageIcon size={14}/>]]
   const selectedChildren = selected ? childrenOf(selected.id).length : 0
 
@@ -695,14 +739,22 @@ export default function WhiteboardMathStudio() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur"><div className="mx-auto flex max-w-[1900px] items-center justify-between gap-3 px-4 py-2.5"><div className="flex min-w-0 items-center gap-3"><button onClick={()=>router.back()} className={`${button} border border-slate-200 bg-white text-slate-700`}><ArrowLeft size={15}/>Volver</button><div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-xl text-white">✍️</div><div><h1 className="text-sm font-bold">Cuaderno digital interactivo</h1><p className="hidden text-xs text-slate-500 sm:block">Lienzo libre con objetos, contenido interno y herramientas espaciales</p></div></div><button onClick={()=>setExpanded((v)=>!v)} className={`${button} border border-slate-200 bg-white text-slate-700`}>{expanded?<Minimize2 size={15}/>:<Expand size={15}/>} {expanded?"Reducir":"Expandir"}</button></div></header>
     <main className={`mx-auto flex max-w-[1900px] flex-col gap-3 px-3 py-3 sm:px-4 ${expanded?"h-[calc(100vh-61px)]":""}`}>
       <div className="sticky top-[61px] z-30 flex flex-wrap items-center gap-2 rounded-xl border bg-white p-2 shadow-sm">
-        {([["select","Mover",<MousePointer2 size={18}/>],["pen","Lápiz",<Brush size={18}/>],["smart","Trazo inteligente",<Sparkles size={18}/>],["marker","Destacador",<Highlighter size={18}/>],["eraser","Borrador",<Eraser size={18}/>],["sketch","Boceto manual",<Shapes size={18}/>]] as [Tool,string,ReactNode][]).map(([key,label,icon])=><button key={key} type="button" aria-pressed={tool===key} onClick={()=>{smartIds.current={pageId:"",ids:[]};setTool(key)}} className={`${button} h-11 ${tool===key?"bg-blue-600 text-white":"bg-slate-50 text-slate-700"}`}>{icon}{label}</button>)}
+        {([["select","Mover",<MousePointer2 size={18}/>],["pen","Lápiz",<Brush size={18}/>],["smart","Trazo inteligente",<Sparkles size={18}/>],["formula","Fórmula manuscrita",<Type size={18}/>],["marker","Destacador",<Highlighter size={18}/>],["eraser","Borrador",<Eraser size={18}/>],["sketch","Boceto manual",<Shapes size={18}/>]] as [Tool,string,ReactNode][]).map(([key,label,icon])=><button key={key} type="button" aria-pressed={tool===key} onClick={()=>{smartIds.current={pageId:"",ids:[]};setTool(key);if(key==="formula"){formulaIds.current={pageId:page.id,ids:[]};setFormulaOpen(true);setFormulaStatus("Escribe una fórmula y pulsa Reconocer.")}}} className={`${button} h-11 ${tool===key?"bg-blue-600 text-white":"bg-slate-50 text-slate-700"}`}>{icon}{label}</button>)}
         <details className="relative"><summary className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-xs font-semibold"><Palette size={17}/><span className="h-4 w-4 rounded-full border" style={{background:color}}/>Estilo<ChevronDown size={14}/></summary><div className="absolute left-0 top-full z-50 mt-2 w-64 space-y-3 rounded-xl border bg-white p-4 shadow-lg"><div className="flex flex-wrap gap-2">{["#0f172a","#2563eb","#16a34a","#dc2626","#f59e0b","#7c3aed","#ffffff"].map(c=><button key={c} aria-label={`Color ${c}`} aria-pressed={color===c} onClick={()=>setColor(c)} className="h-8 w-8 rounded-full border" style={{background:c,outline:color===c?"2px solid #2563eb":"none"}}/>)}</div><label className="flex items-center justify-between text-xs">Personalizado<input type="color" value={color} onChange={e=>setColor(e.target.value)}/></label><label className="block text-xs">Grosor · {width}<input type="range" min={2} max={18} value={width} onChange={e=>setWidth(Number(e.target.value))} className="w-full"/></label></div></details>
         <details className="relative"><summary className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-xs font-semibold"><Grid3X3 size={17}/>Matemática<ChevronDown size={14}/></summary><div className="absolute left-0 top-full z-50 mt-2 grid w-64 grid-cols-2 gap-2 rounded-xl border bg-white p-3 shadow-lg">{mathTemplates.map(([key,label,model])=><button key={key} onClick={()=>{addMath(model);setPanelOpen(true)}} className="rounded-lg border p-3 text-left text-xs font-semibold hover:bg-blue-50">{label}</button>)}{tabs.map(([key,label,icon])=><button key={key} onClick={()=>{setTab(key);setPanelOpen(true)}} className="flex items-center gap-2 rounded-lg border p-3 text-xs font-semibold">{icon}{label}</button>)}</div></details>
+        <button onClick={()=>setFormulaOpen(v=>!v)} className={`${button} border`}>Fórmula / gráfica</button>
         <button onClick={()=>setDirectTouch(v=>!v)} aria-pressed={directTouch} className={`${button} h-11 ${directTouch?"bg-emerald-100 text-emerald-800":"border"}`}>Tacto {directTouch?"activo":"desactivado"}</button>
         <button onClick={undo} disabled={!undoStack.length} className={button} title="Deshacer"><Undo2 size={18}/></button><button onClick={redo} disabled={!redoStack.length} className={button} title="Rehacer"><Redo2 size={18}/></button>
         <button onClick={()=>setPanelOpen(v=>!v)} className={`${button} border`}>Propiedades</button>
         <button onClick={()=>queueSave({...notebook,updatedAt:now()},0)} className={`${button} ml-auto bg-blue-600 text-white`}><Save size={16}/>Guardar</button>
       </div>
+      {formulaOpen&&<div className="flex flex-wrap items-center gap-2 rounded-xl border bg-white p-3">
+        <label className="min-w-[220px] flex-1 text-xs font-bold">Fórmula editable<input value={formulaDraft} onChange={e=>setFormulaDraft(e.target.value)} maxLength={160} placeholder="y=x^2-3, 2x+3=11, 8+3" className="mt-1 w-full rounded-lg border p-2 text-sm"/></label>
+        <button type="button" disabled={formulaBusy} onClick={()=>void recognizeFormula()} className={`${button} border`}>{formulaBusy?"Reconociendo…":"Reconocer manuscrito (IA)"}</button>
+        <button type="button" disabled={!formulaModel||formulaBusy} onClick={()=>{if(formulaModel){addMath(formulaModel);setPanelOpen(true);setFormulaStatus("Objeto interactivo insertado.")}}} className={`${button} bg-blue-600 text-white`}>Insertar objeto</button>
+        <button type="button" onClick={()=>{formulaRequest.current?.abort();setFormulaOpen(false)}} className={button}>Cerrar</button>
+        <p className="basis-full text-xs text-slate-600" role="status">{formulaStatus||"Escribe la fórmula o usa reconocimiento opcional. La conversión local admite operaciones, ecuaciones lineales y funciones polinómicas de grado ≤2."}{formulaDraft&&!formulaModel?" · No es una expresión compatible con el modelo interactivo.":""}</p>
+      </div>}
       <section data-whiteboard-layout="left-sidebar" className={`grid min-h-0 flex-1 gap-3 ${panelOpen?"xl:grid-cols-[210px_350px_minmax(0,1fr)]":"xl:grid-cols-[210px_minmax(0,1fr)]"}`}>
           <aside data-whiteboard-sidebar="left" className="flex min-h-[600px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm xl:col-start-1 xl:row-start-1">
             <div className="space-y-2 border-b border-slate-200 p-3">
@@ -760,7 +812,7 @@ export default function WhiteboardMathStudio() {
     <p className="text-center text-[9px] text-violet-500">El recurso se agrega directamente al cuaderno.</p>
   </div>}
 </div><div className="my-3 h-px bg-slate-200"/><button onClick={()=>importRef.current?.click()} className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left"><FileJson size={18}/><span className="text-xs font-bold">Importar material</span></button><button onClick={exportJson} className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left"><Download size={18}/><span className="text-xs font-bold">Exportar cuaderno editable</span></button><div className="grid grid-cols-2 gap-2"><button onClick={()=>void exportPage("png")} disabled={exporting} className={`${button} border border-slate-200`}><ImageIcon size={14}/>PNG</button><button onClick={()=>void exportPage("pdf")} disabled={exporting} className={`${button} border border-slate-200`}><FileText size={14}/>PDF</button></div></div>}
-          {selected&&<div className="mt-5 space-y-3 rounded-2xl border border-blue-200 bg-blue-50/60 p-3"><div className="flex justify-between"><div><p className="text-[10px] font-black uppercase text-blue-600">Elemento seleccionado</p><p className="text-xs font-bold">{selected.kind} {selectedChildren?`· ${selectedChildren} dentro`:""}</p></div><Layers size={17} className="text-blue-600"/></div>{selected.kind==="math"&&<div className="space-y-3 rounded-xl border bg-white p-3"><p className="font-bold text-xs">Parámetros dinámicos</p>{(selected.model.type==="arithmetic"||selected.model.type==="vectors")&&<label className="block text-xs">Operación<select value={selected.model.operation} onChange={e=>patchSelected({model:{...selected.model,operation:e.target.value as MathModel["operation"]}} as Partial<MathItem>)} className="w-full rounded border p-2">{(selected.model.type==="vectors"?["+","-"]:["+","-","×","÷"]).map(op=><option key={op}>{op}</option>)}</select></label>}{(["a","b","c","d"] as const).filter(k=>k==="a"||k==="b"||(k==="c"&&["quadratic","trig","vectors","equation","tangent"].includes(selected.model.type))||(k==="d"&&["vectors","tangent"].includes(selected.model.type))).map(k=><label key={k} className="block text-xs font-semibold">{selected.model.type==="fraction"?(k==="a"?"Numerador":"Denominador"):selected.model.type==="vectors"?({a:"uₓ",b:"uᵧ",c:"vₓ",d:"vᵧ"}[k]):selected.model.type==="tangent"&&k==="d"?"Punto de tangencia x₀":k}: {selected.model[k]}<input type="range" min={selected.model.type==="fraction"?(k==="a"?0:1):selected.model.type==="tangent"&&k==="d"?-6:-20} max={selected.model.type==="fraction"?12:selected.model.type==="tangent"&&k==="d"?6:20} step={selected.model.type==="fraction"||selected.model.type==="arithmetic"||selected.model.type==="vectors"?1:.25} value={selected.model[k]} onChange={e=>{const model=normalizeMath({...selected.model,[k]:Number(e.target.value)});if(model)patchSelected({model} as Partial<MathItem>)}} className="w-full"/></label>)}</div>}{selected.kind==="text"&&<><textarea value={selected.text} onChange={(e)=>patchSelected({text:e.target.value} as Partial<TextItem>)} rows={4} className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs"/><label className="block text-[10px] font-bold">Tamaño<input type="range" min={12} max={96} value={selected.fontSize} onChange={(e)=>patchSelected({fontSize:Number(e.target.value)} as Partial<TextItem>)} className="w-full"/></label></>}{selected.kind==="shape"&&<div className="grid grid-cols-2 gap-2"><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Borde<input type="color" value={selected.stroke} onChange={(e)=>patchSelected({stroke:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Relleno<input type="color" value={selected.fill==="transparent"?"#ffffff":selected.fill} onChange={(e)=>patchSelected({fill:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label></div>}{selected.kind==="plot3d"&&<><label className="block text-[10px] font-bold">Color<input type="color" value={selected.color} onChange={(e)=>patchSelected({color:e.target.value} as Partial<Plot3DItem>)} className="h-8 w-full"/></label>{selected.plot==="surface"&&<textarea value={selected.expression} onChange={(e)=>patchSelected({expression:e.target.value} as Partial<Plot3DItem>)} rows={2} className="w-full rounded-xl border bg-white p-2 text-xs"/>}</>}{selected.kind === "shape" && selected.shape === "polygon" && selected.sketchPoints && (
+          {selected&&<div className="mt-5 space-y-3 rounded-2xl border border-blue-200 bg-blue-50/60 p-3"><div className="flex justify-between"><div><p className="text-[10px] font-black uppercase text-blue-600">Elemento seleccionado</p><p className="text-xs font-bold">{selected.kind} {selectedChildren?`· ${selectedChildren} dentro`:""}</p></div><Layers size={17} className="text-blue-600"/></div>{selected.kind==="math"&&<div className="space-y-3 rounded-xl border bg-white p-3"><p className="font-bold text-xs">Parámetros dinámicos</p>{(selected.model.type==="arithmetic"||selected.model.type==="vectors")&&<label className="block text-xs">Operación<select value={selected.model.operation} onChange={e=>patchSelected({model:{...selected.model,operation:e.target.value as MathModel["operation"]}} as Partial<MathItem>)} className="w-full rounded border p-2">{(selected.model.type==="vectors"?["+","-"]:["+","-","×","÷"]).map(op=><option key={op}>{op}</option>)}</select></label>}{mathParameters(selected.model).map(({key,label,min,max,step})=><label key={key} className="block text-xs font-semibold">{label}: {selected.model[key]}<input type="range" min={min} max={max} step={step} value={selected.model[key]} onChange={e=>{const model=normalizeMath({...selected.model,[key]:Number(e.target.value)});if(model)patchSelected({model} as Partial<MathItem>)}} className="w-full"/></label>)}<p className="text-[10px] text-slate-500">Arrastra los puntos verdes del lienzo para modificar la gráfica o el vector.</p></div>}{selected.kind==="text"&&<><textarea value={selected.text} onChange={(e)=>patchSelected({text:e.target.value} as Partial<TextItem>)} rows={4} className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs"/><label className="block text-[10px] font-bold">Tamaño<input type="range" min={12} max={96} value={selected.fontSize} onChange={(e)=>patchSelected({fontSize:Number(e.target.value)} as Partial<TextItem>)} className="w-full"/></label></>}{selected.kind==="shape"&&<div className="grid grid-cols-2 gap-2"><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Borde<input type="color" value={selected.stroke} onChange={(e)=>patchSelected({stroke:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Relleno<input type="color" value={selected.fill==="transparent"?"#ffffff":selected.fill} onChange={(e)=>patchSelected({fill:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label></div>}{selected.kind==="plot3d"&&<><label className="block text-[10px] font-bold">Color<input type="color" value={selected.color} onChange={(e)=>patchSelected({color:e.target.value} as Partial<Plot3DItem>)} className="h-8 w-full"/></label>{selected.plot==="surface"&&<textarea value={selected.expression} onChange={(e)=>patchSelected({expression:e.target.value} as Partial<Plot3DItem>)} rows={2} className="w-full rounded-xl border bg-white p-2 text-xs"/>}</>}{selected.kind === "shape" && selected.shape === "polygon" && selected.sketchPoints && (
             <label className="flex items-center gap-2 text-xs font-semibold">
               <input type="checkbox" checked={selected.showParts ?? false} onChange={event => patchSelected({ showParts: event.target.checked })} />
               Mostrar {selected.sketchPoints.length} vértices
