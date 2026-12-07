@@ -1,4 +1,4 @@
-import { scienceDefinitions, scienceDefinition, normalizeScience, type ScienceKind } from "./science-models"
+import { scienceDefinitions, scienceDefinition, normalizeScience, scienceHandles, dragScienceHandle, type ScienceKind } from "./science-models"
 import { constructionKinds, normalizeConstruction, defaultPoints, constructionToCanvas, canvasToConstruction, type ConstructionKind } from "./construction-math"
 import { inkBounds, recognizeSketch } from "./sketch"
 export type Point={x:number;y:number}
@@ -113,6 +113,7 @@ export function vectorLayout(m:MathModel,w:number,h:number){
  return {ox:w/2,oy:36+(h-65)/2,scale:Math.min(w-40,h-65)/(2*range)}
 }
 export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
+ if(scienceDefinition(m.type))return scienceHandles(m,w,h)
  if(m.points&&constructionKinds.includes(m.type as ConstructionKind)){return m.points.slice(0,m.type==="ruler"||m.type==="compass"?2:3).map((p,i)=>({...constructionToCanvas(p,w,h),key:"construction-"+i,label:"Punto "+String.fromCharCode(65+i)}))}
  const graph=(x:number,y:number,key:string,label:string):MathHandle=>({key,label,x:20+(w-40)*(x+6)/12,y:45+(h-65)*(6-y)/12})
  if(m.type==="vectors"){const {ox,oy,scale}=vectorLayout(m,w,h),r=vectorResult(m);return [{key:"u",label:"Extremo de u",x:ox+m.a*scale,y:oy-m.b*scale},{key:"v",label:"Extremo de u ± v",x:ox+r.x*scale,y:oy-r.y*scale}]}
@@ -123,6 +124,7 @@ export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
  return []
 }
 export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number):MathModel{
+ if(key==="science-control"){const values=dragScienceHandle(m,p,w,h);return values?{...m,...values}:m}
  if(key.startsWith("construction-")&&m.points){const i=Number(key.slice(13));return normalizeMath({...m,points:m.points.map((q,j)=>i===j?canvasToConstruction(p,w,h):q)})||m}
  const round=(n:number)=>Math.round(n*4)/4
  const x=round((p.x-20)*12/(w-40)-6),y=round(6-(p.y-45)*12/(h-65))
