@@ -83,12 +83,23 @@ export function recognizeSketch(paths: Point[][]): Sketch | null {
   const corners = simplify([...outline.slice(0, -1), outline[0]], tolerance).slice(0, -1)
   // The pen can start on an edge instead of at a corner.
   if (corners.length > 3 && segmentDistance(corners[0], corners.at(-1)!, corners[1]) <= tolerance) corners.shift()
-  // A smooth loop stays close to the fitted ellipse throughout the stroke.
-  const radialErrors = outline.map(point => Math.abs(1 - Math.hypot(
-    2 * (point.x - bounds.x) / bounds.width - 1,
-    2 * (point.y - bounds.y) / bounds.height - 1,
-  )))
-  if (corners.length >= 6 && radialErrors.every(error => error < .22)) return { kind: "ellipse" }
+  // Sample by arc length, so a slow pen on one irregular edge does not bias the fit.
+  const cumulative=[0]
+  for(let i=1;i<outline.length;i++)cumulative.push(cumulative[i-1]+distance(outline[i-1],outline[i]))
+  const length=cumulative.at(-1)||0
+  const samples:Point[]=[];let j=1
+  if(length>0)for(let i=0;i<64;i++){
+    const target=length*i/63
+    while(j<cumulative.length-1&&cumulative[j]<target)j++
+    const t=(target-cumulative[j-1])/Math.max(1e-9,cumulative[j]-cumulative[j-1])
+    samples.push({x:outline[j-1].x+(outline[j].x-outline[j-1].x)*t,y:outline[j-1].y+(outline[j].y-outline[j-1].y)*t})
+  }
+  const normalized=samples.map(point=>({x:2*(point.x-bounds.x)/bounds.width-1,y:2*(point.y-bounds.y)/bounds.height-1}))
+  const radialErrors=normalized.map(p=>Math.abs(1-Math.hypot(p.x,p.y)))
+  let turn=0,totalTurn=0
+  for(let i=1;i<normalized.length;i++){const a=normalized[i-1],b=normalized[i];const d=Math.atan2(a.x*b.y-a.y*b.x,a.x*b.x+a.y*b.y);turn+=d;totalTurn+=Math.abs(d)}
+  // Require one winding around the center, not a scribble or a figure-eight.
+  if(corners.length>=6&&radialErrors.length&&radialErrors.filter(e=>e<=.30).length>=60&&radialErrors.reduce((sum,e)=>sum+e,0)/radialErrors.length<=.17&&Math.abs(turn)>5.5&&totalTurn<7.5)return {kind:"ellipse"}
   if (corners.length < 3 || corners.length > 32) return null
   const area = Math.abs(corners.reduce((sum, point, i) => {
     const next = corners[(i + 1) % corners.length]
