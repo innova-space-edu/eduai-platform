@@ -1,5 +1,8 @@
+import { defaultPoints, constructionToCanvas, canvasToConstruction, angleAt, triangleProperties, pythagoras } from "../components/whiteboard/construction-math"
+import { cubeSection, fractionOperation, linearSystem, parseDataset, datasetSummary } from "../components/whiteboard/advanced-math"
+import { compileMathExpression, expressionModel } from "../components/whiteboard/math-expression"
 import {strict as assert} from "node:assert"
-import {smartShape, mathTemplates, normalizeMath, arithmeticValue, mathValue, graphPath, pinchTransform, equationSolution, vectorResult, tangentValue} from "../components/whiteboard/smart-math"
+import {smartShape, mathTemplates, normalizeMath, arithmeticValue, mathValue, graphPath, pinchTransform, equationSolution, vectorResult, tangentValue, integralValue, secantValue, binomialDistribution, transformPoint, mathHandles, dragMathHandle, polygonMetrics, practiceExercise, mathParameters} from "../components/whiteboard/smart-math"
 const p=(x:number,y:number)=>({x,y})
 const square=[p(20,20),p(120,20),p(120,120),p(20,120),p(20,20)]
 assert.equal(smartShape([square])?.kind,"polygon")
@@ -37,3 +40,85 @@ assert.equal(tangentValue(tan,1),1)
 assert.equal(tangentValue(tan,2),3)
 assert(!/NaN|Infinity/.test(graphPath(tan,400,300,true)))
 console.log("[whiteboard-smart-math] recognition, arithmetic, graphs, validation and touch transforms OK")
+
+const close=(a:number,b:number)=>assert(Math.abs(a-b)<1e-8,`${a} != ${b}`)
+assert.equal(compileMathExpression("x^2+y^2")(2,3),13)
+assert.equal(compileMathExpression("-2^2")(0),-4)
+assert.equal(compileMathExpression("2^3^2")(0),512)
+assert.throws(()=>compileMathExpression("constructor"))
+assert.throws(()=>compileMathExpression("x;alert(1)"))
+assert.throws(()=>compileMathExpression("x.y"))
+assert.throws(()=>compileMathExpression("sin("))
+assert.equal(expressionModel("y=x^2-3")?.c,-3)
+assert.equal(expressionModel("f(x)=-2x+3")?.a,-2)
+assert.deepEqual(equationSolution(expressionModel("2x+3=11")!),{kind:"unique",x:4})
+assert.deepEqual(equationSolution(expressionModel("2x+3=x+7")!),{kind:"unique",x:4})
+assert.equal(arithmeticValue(expressionModel("8×3")!),24)
+assert.equal(expressionModel("y=x^3")?.type,"function")
+assert.equal(expressionModel("y=100x"),null)
+assert.equal(expressionModel("2x+3=11=2"),null)
+const get=(key:string)=>mathTemplates.find(([k])=>k===key)![2]
+close(integralValue({...get("integral"),a:1,b:0,c:0,d:3}),9)
+close(integralValue({...get("integral"),a:1,b:0,c:0,d:-3}),-9)
+close(secantValue({...get("secant"),a:1,b:.1,d:2}).slope,4.1)
+close(binomialDistribution(8,.5).reduce((sum,p)=>sum+p,0),1)
+assert.equal(binomialDistribution(8,0)[0],1)
+assert.equal(binomialDistribution(8,1)[8],1)
+const transformed=transformPoint({x:1,y:0},{...get("transform"),a:2,b:90})
+close(transformed.x,0);close(transformed.y,2)
+const vm=get("vectors"),handles=mathHandles(vm,560,350)
+assert.equal(handles.length,2)
+assert.deepEqual(dragMathHandle(vm,"u",handles[0],560,350),vm)
+const tm=get("tangent"),th=mathHandles(tm,560,350)[0]
+assert.equal(dragMathHandle(tm,"point",th,560,350).d,tm.d)
+assert.deepEqual(polygonMetrics([{x:0,y:0},{x:3,y:0},{x:3,y:4},{x:0,y:4}]),{area:12,perimeter:14})
+for(let i=0;i<20;i++){const e=practiceExercise(i),answer=equationSolution(expressionModel(e.question)!);assert.deepEqual(answer,{kind:"unique",x:e.answer})}
+for(const [key,,model] of mathTemplates){assert(normalizeMath(model),key);assert(mathParameters(model).length>0||mathHandles(model,560,350).length>0,key)}
+console.log("[whiteboard-dynamics] safe parser, formulas, calculus, vectors, transformations, probability, practice and geometry OK")
+
+assert.equal(compileMathExpression("2x(x+1)",false)(3),24)
+assert.throws(()=>compileMathExpression("x+y",false))
+assert.equal(expressionModel("y=sin(x)")?.type,"function")
+assert.equal(expressionModel("y=1/x")?.type,"function")
+assert.equal(expressionModel("1/2/3/4"),null)
+assert.equal(expressionModel("1/2+1/3")?.type,"fraction-op")
+assert.equal(expressionModel("\\frac{1}{2}+\\frac{1}{3}")?.type,"fraction-op")
+assert.deepEqual(fractionOperation(1,2,1,3,"+"),{numerator:5,denominator:6})
+assert.deepEqual(fractionOperation(1,2,1,3,"-"),{numerator:1,denominator:6})
+assert.deepEqual(fractionOperation(1,2,1,3,"÷"),{numerator:3,denominator:2})
+assert.equal(fractionOperation(1,2,0,3,"÷"),null)
+const sys=expressionModel("x+y=5;x-y=1")!
+assert.equal(sys.type,"system")
+assert.deepEqual(linearSystem(sys.a,sys.b,sys.c,sys.d,sys.e!,sys.f!),{kind:"unique",x:3,y:2})
+assert.deepEqual(linearSystem(1,1,2,2,2,4),{kind:"all"})
+assert.deepEqual(linearSystem(1,1,2,2,2,5),{kind:"none"})
+assert.deepEqual(linearSystem(0,0,1,0,0,0),{kind:"none"})
+close(cubeSection(4,0,0,0).area,16)
+close(cubeSection(4,0,0,45).area,16*Math.SQRT2)
+assert.equal(cubeSection(4,0,45,Math.acos(1/Math.sqrt(3))*180/Math.PI).points.length,6)
+assert.equal(cubeSection(4,1,45,45).points.length,1)
+const dataset=parseDataset("1 2 3 4 5")!
+assert.equal(parseDataset("1 abc"),null)
+assert.equal(parseDataset("1e9"),null)
+assert.equal(parseDataset(Array(101).fill("1").join(" ")),null)
+const stats=datasetSummary(dataset,4)!
+close(stats.mean,3);close(stats.median,3);close(stats.sd,Math.sqrt(2))
+assert.equal(stats.counts.reduce((a,b)=>a+b,0),5)
+assert.equal(datasetSummary([5,5,5],4)?.counts[0],3)
+assert.deepEqual(normalizeMath(get("dataset"))?.data,get("dataset").data)
+assert.equal(normalizeMath(get("oblique"))?.d,45)
+console.log("[whiteboard-advanced] functions, fractions, systems, cube sections and datasets OK")
+
+assert.equal(expressionModel("\\begin{cases}x+y=5\\\\x-y=1\\end{cases}")?.type,"system")
+assert.equal(expressionModel("\\frac{3}{4}")?.type,"fraction-op")
+
+const pts=[{x:0,y:0},{x:3,y:0},{x:0,y:4}]
+const tp=triangleProperties(pts)
+close(tp.area,6);close(tp.perimeter,12)
+close(tp.angles.reduce<number>((sum,v)=>sum+(v??0),0),180)
+assert.equal(angleAt(pts[1],pts[0],pts[2]),90)
+assert.equal(angleAt(pts[0],pts[0],pts[2]),null)
+assert.deepEqual(pythagoras(3,4),{a2:9,b2:16,c:5,c2:25})
+for(const key of ["ruler","compass","protractor","triangle"]){const m=get(key);assert.equal(normalizeMath(m)?.points?.length,3);const handles=mathHandles(m,560,350);const dest={x:1,y:1},next=dragMathHandle(m,handles[0].key,constructionToCanvas(dest,560,350),560,350);assert.deepEqual(next.points?.[0],dest);assert.deepEqual(next.points?.[1],defaultPoints()[1])}
+assert.deepEqual(canvasToConstruction(constructionToCanvas({x:2,y:-1},560,350),560,350),{x:2,y:-1})
+console.log("[whiteboard-construction] instruments, angle, triangle, Pythagoras and touch controls OK")

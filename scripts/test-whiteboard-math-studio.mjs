@@ -77,13 +77,19 @@ check(!page.includes("Generar imagen para tus apuntes"), "El generador IA todav�
 check(!page.includes('setShowAi(true)} className="flex w-full'), "El botón antiguo del modal IA sigue presente")
 
 for (const removedFeature of [
-  "/api/whiteboard/solve",
   "MathRenderer",
   "segmentStrokes",
   "runMath(\"solve\")",
   "Editar LaTeX",
 ]) check(!page.includes(removedFeature), `La interfaz aún depende de la función retirada: ${removedFeature}`)
 
+// The old automatic solver remains removed; only the explicit practice action may call it.
+check(page.includes("studioPractice:true"), "Falta la generación de ejercicios bajo demanda")
+check(page.includes("generatePractice"), "Falta acción explícita para ejercicios IA")
+const solve = read("app/api/whiteboard/solve/route.ts")
+check(solve.includes('body?.studioPractice===true'), "Falta separación de práctica del solucionador anterior")
+check(solve.includes('profile.ageBand!=="adult"') && solve.includes('!privacy.ai_generation'), "La práctica IA debe exigir edad y permiso")
+check(solve.includes("equationSolution(model)"), "La respuesta IA debe calcularse localmente")
 const notebooks = read("app/api/whiteboard/notebooks/route.ts")
 check(notebooks.includes("whiteboard_notebooks"), "No existe persistencia de cuadernos")
 check(notebooks.includes("whiteboard_pages"), "No existe persistencia de páginas")

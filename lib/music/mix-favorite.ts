@@ -86,7 +86,7 @@ export function inferredMixSong(track: EduMusicTrack, searchQuery = ""): MixSong
       } else if (query && normalizedTitle.startsWith(query + " ") && searchQuery.trim().length <= 85) {
         artist = searchQuery.trim();
         title = raw.slice(searchQuery.trim().length).replace(/^\s*[-–—:]\s*/, "").trim();
-      } else if (validArtist(channel) && (topicChannel || !/\b(?:lyrics?|letra|music channel|records|playlist|fan club|remix)\b/i.test(channel))) {
+      } else if (validArtist(channel) && topicChannel) {
         artist = channel;
         title = raw;
       }
@@ -156,7 +156,10 @@ export function chooseMixRequests(learned: MixSong[], artists: string[], avoidAr
   })).sort((a,b) => a.rank-b.rank);
   const chosen: MixRequest[] = [];
   const limit = Math.max(1, Math.min(10, count));
+  const personal = learned.filter(song => song.origin === "played" && validArtist(song.artist) && !avoid.has(normalizeArtist(song.artist)) && !recent.has(normalizeArtist(song.artist))).sort((a,b)=>(b.playCount||0)-(a.playCount||0)||(b.lastPlayedAt||0)-(a.lastPlayedAt||0))[0];
+  if (personal) chosen.push({artist:personal.artist,title:"canciones",mode:"artist"});
   for (const item of ranked) {
+    if (chosen.some(song => normalizeArtist(song.artist) === normalizeArtist(item.artist))) continue;
     if (chosen.length >= limit) break;
     chosen.push({ artist: item.artist, title: "canciones", mode: "artist" });
   }

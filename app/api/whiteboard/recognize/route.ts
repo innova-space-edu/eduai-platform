@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { getEduAIAccessProfile } from "@/lib/ai/access-policy"
 import { getGeminiTextKeys } from "@/lib/image-config"
 import { latexToReadableText, normalizeLatexSource } from "@/lib/exam/latex-response"
 import { blockSvg, segmentStrokes } from "@/lib/whiteboard/geometry"
@@ -27,6 +28,7 @@ const MAX_PREVIEW_BYTES = 3 * 1024 * 1024
 const recognitionCache = new Map<string, { expiresAt: number; payload: RecognizedValue }>()
 
 type RecognizeBody = {
+  studioFormula?: boolean
   strokes?: WhiteboardStroke[]
   blockImages?: Record<string, string>
 }
@@ -368,12 +370,21 @@ export async function POST(request: Request) {
     if (!user) return NextResponse.json({ error: "Debes iniciar sesión para usar la pizarra." }, { status: 401, headers: NO_CACHE })
 
     const body = (await request.json()) as RecognizeBody
+    if(body?.studioFormula===true){
+      // The optional studio recognition sends handwriting to configured providers.
+      // Local mathematics remains available without cloud consent.
+      const access=await getEduAIAccessProfile(supabase,user.id)
+      const {data:privacy,error}=await supabase.from("eduai_privacy_choices").select("policy_version,terms_acknowledged_at,data_warning_acknowledged_at,ai_generation").eq("user_id",user.id).maybeSingle()
+      if(error||access.ageBand!=="adult"||access.accessTier==="restricted"||privacy?.policy_version!=="2026-10-11-v1"||!privacy.terms_acknowledged_at||!privacy.data_warning_acknowledged_at||!privacy.ai_generation)return NextResponse.json({error:"El reconocimiento en nube requiere acceso adulto y permiso de IA. Puedes escribir la fórmula manualmente."},{status:403,headers:NO_CACHE})
+      if(!Array.isArray(body.strokes)||body.strokes.length>64)return NextResponse.json({error:"Escribe una fórmula de hasta 64 trazos."},{status:400,headers:NO_CACHE})
+    }
     const strokes = cleanStrokes(body?.strokes)
     if (!strokes.length) {
       return NextResponse.json({ blocks: [], latex: "", recognitionAvailable: true }, { headers: NO_CACHE })
     }
 
     const segmented = segmentStrokes(strokes).slice(0, MAX_BLOCKS)
+    if(body?.studioFormula&&segmented.length!==1)return NextResponse.json({error:"Escribe una sola expresión en una línea, o corrígela en el campo de fórmula."},{status:422,headers:NO_CACHE})
     const images = body?.blockImages && typeof body.blockImages === "object" ? body.blockImages : {}
     const blocks = await mapWithConcurrency(segmented, 3, (block) => recognizeBlock(block, images[block.id]))
     const latex = blocks.filter((block) => block.latex).map((block) => block.latex).join(" \\\\ ")
