@@ -124,7 +124,7 @@ export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
  return []
 }
 export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number):MathModel{
- if(key==="science-control"){const values=dragScienceHandle(m,p,w,h);return values?{...m,...values}:m}
+ if(key.startsWith("science-")){const values=dragScienceHandle(m,p,w,h,key);return values?{...m,...values}:m}
  if(key.startsWith("construction-")&&m.points){const i=Number(key.slice(13));return normalizeMath({...m,points:m.points.map((q,j)=>i===j?canvasToConstruction(p,w,h):q)})||m}
  const round=(n:number)=>Math.round(n*4)/4
  const x=round((p.x-20)*12/(w-40)-6),y=round(6-(p.y-45)*12/(h-65))
