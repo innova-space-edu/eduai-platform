@@ -4,8 +4,8 @@ type Parameter={key:Key;label:string;min:number;max:number;step:number;initial:n
 type Definition={kind:SpatialKind;subject:"Física"|"Química"|"Biología";label:string;parameters:Parameter[];animation?:{key:Key;from:number;to:number}}
 const p=(key:Key,label:string,min:number,max:number,step:number,initial:number):Parameter=>({key,label,min,max,step,initial})
 export const spatialDefinitions:Definition[]=[
- {kind:"cell-space",subject:"Biología",label:"Célula espacial · corte y organelos",parameters:[p("a","Tipo de célula",0,1,1,0),p("b","Giro horizontal (°)",-180,180,5,25),p("c","Giro vertical (°)",-75,75,5,15),p("d","Separación de organelos",0,1,.05,0)],animation:{key:"b",from:-180,to:180}},
- {kind:"heart-space",subject:"Biología",label:"Corazón espacial · cuatro cavidades",parameters:[p("a","Vista: corte / cavidades separadas",0,1,1,0),p("b","Giro horizontal (°)",-180,180,5,25),p("c","Giro vertical (°)",-75,75,5,10),p("d","Fase del latido (visual)",0,1,.025,0)],animation:{key:"d",from:0,to:1}},
+ {kind:"cell-space",subject:"Biología",label:"Célula espacial · organelos y envoltura",parameters:[p("a","Tipo de célula",0,1,1,0),p("b","Giro horizontal (°)",-180,180,5,25),p("c","Giro vertical (°)",-75,75,5,15),p("d","Separación de organelos",0,1,.05,0)],animation:{key:"b",from:-180,to:180}},
+ {kind:"heart-space",subject:"Biología",label:"Corazón espacial · cuatro cavidades",parameters:[p("a","Vista: cavidades próximas / separadas",0,1,1,0),p("b","Giro horizontal (°)",-180,180,5,25),p("c","Giro vertical (°)",-75,75,5,10),p("d","Fase del latido (visual)",0,1,.025,0)],animation:{key:"d",from:0,to:1}},
  {kind:"crystal-space",subject:"Química",label:"Red cristalina · celda y coordinación",parameters:[p("a","Estructura",0,2,1,1),p("b","Giro horizontal (°)",-180,180,5,30),p("c","Giro vertical (°)",-75,75,5,20),p("d","Separación visual de la red",0,1,.05,0)],animation:{key:"b",from:-180,to:180}},
  {kind:"lab-transfer",subject:"Química",label:"Mesa virtual · pipeta y transferencia",parameters:[p("a","Volumen en vaso fuente (mL)",0,100,5,100),p("b","Volumen en vaso receptor (mL)",0,100,5,0),p("c","Posición de la pipeta",100,480,5,120),p("d","Posición del receptor",290,480,5,390)]}
 ]
@@ -62,7 +62,7 @@ export function crystalSites(kind:number,spread:number){
  return Array.from({length:27},(_,i)=>{const x=i%3-1,y=Math.floor(i/3)%3-1,z=Math.floor(i/9)-1;return {p:[x*.82*scale,y*.82*scale,z*.82*scale] as Vec3,element:(x+y+z)%2===0?"Cl":"Na"}})
 }
 export function normalizeTransfer(a:number,b:number){
- const source=Math.max(0,Math.min(100,a)),receiver=Math.max(0,Math.min(100-source,Math.max(90-source,b)))
+ const source=Math.max(0,Math.min(100,Math.round((Number.isFinite(a)?a:100)/5)*5)),receiver=Math.max(0,Math.min(100-source,Math.max(90-source,Math.round((Number.isFinite(b)?b:0)/5)*5)))
  return {a:source,b:receiver}
 }
 export function transferState(a:number,b:number){const v=normalizeTransfer(a,b);return {source:v.a,receiver:v.b,pipette:100-v.a-v.b,total:100}}
