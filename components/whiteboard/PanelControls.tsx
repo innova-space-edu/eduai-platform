@@ -1,0 +1,22 @@
+"use client"
+import { useState, type ReactNode } from "react"
+import { ChevronDown } from "lucide-react"
+
+// Native disclosure preserves mounted inputs and their drafts while the group is closed.
+// The selected object owns the component key; switching objects starts with relevant defaults.
+export function PanelSection({title,children,initialOpen=false,meta}:{title:string;children:ReactNode;initialOpen?:boolean;meta?:string}){
+ const [open,setOpen]=useState(initialOpen)
+ return <details data-panel-section={title} open={open} onToggle={e=>setOpen(e.currentTarget.open)} className="group min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white">
+  <summary className="flex min-h-10 cursor-pointer list-none items-center gap-2 px-3 py-2 text-left text-xs font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 [&::-webkit-details-marker]:hidden">
+   <span className="min-w-0 flex-1 break-words">{title}</span>{meta&&<span className="shrink-0 text-[10px] font-normal text-slate-500">{meta}</span>}<ChevronDown size={15} aria-hidden="true" className="shrink-0 text-slate-500 transition-transform group-open:rotate-180"/>
+  </summary>
+  <div className="min-w-0 space-y-2 border-t border-slate-100 p-2.5 text-xs">{children}</div>
+ </details>
+}
+export type PanelOption={value:string;label:string}
+export function PanelAction({label,options,actionLabel,onAction,disabled=false}:{label:string;options:PanelOption[];actionLabel:string;onAction:(value:string)=>void;disabled?:boolean}){
+ const [draft,setDraft]=useState("")
+ const value=options.some(o=>o.value===draft)?draft:""
+ return <div className="space-y-1.5"><label className="block text-xs font-medium text-slate-700">{label}<select value={value} onChange={e=>setDraft(e.target.value)} disabled={disabled||!options.length} className="mt-1 min-h-10 w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-2 text-xs focus:border-blue-500 focus:outline-none"><option value="">Seleccionar…</option>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
+ <button type="button" disabled={!value||disabled} onClick={()=>{if(!value||disabled)return;onAction(value);setDraft("")}} className="min-h-9 w-full rounded-md bg-blue-600 px-2 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-40">{actionLabel}</button></div>
+}
