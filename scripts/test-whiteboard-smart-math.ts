@@ -1,3 +1,7 @@
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { ScienceArt } from "../components/whiteboard/ScienceArt"
+import { moleculeNames, moleculeModel, projectMolecule, motionScale, reactionScale, refractionArc, cellPartName } from "../components/whiteboard/science-quality"
 import { advancedDefinitions, projectile, pendulum, spring, friction, lens, parallel, field, orbit, magnetic, dilution, kinetics, punnett, neutralization, massBalance, respiration, normalizeLabNotes, experimentGuide } from "../components/whiteboard/advanced-science"
 import {isObjectTap,isDoubleObjectTap,tapMoved,type ObjectGesture} from "../components/whiteboard/object-gestures"
 import { scienceDefinitions, normalizeScience, motion, force, wave, refraction, circuit, shells, reaction, osmoticDirection } from "../components/whiteboard/science-models"
@@ -223,3 +227,36 @@ for(const def of advancedDefinitions){
  if(def.animation){for(const v of [def.animation.from,def.animation.to]){const normalized=normalizeMath({...model,[def.animation.key]:v});assert(normalized,def.kind);assert(Number.isFinite(normalized![def.animation.key]))}}
 }
 console.log("[whiteboard-advanced-science] 27 new models, calculations, guided activities and persisted reports OK")
+
+assert.equal(moleculeNames.length,8)
+for(let i=0;i<moleculeNames.length;i++){
+ const mol=moleculeModel(i)
+ assert(mol.atoms.length>=2)
+ for(const [a,b,n] of mol.bonds){assert(a>=0&&b>=0&&a<mol.atoms.length&&b<mol.atoms.length&&n>=1&&n<=3)}
+ for(const fill of [false,true])for(const angle of [-180,0,90,180]){
+  const points=projectMolecule(mol,angle,45,fill)
+  assert(points.every(p=>[p.x,p.y,p.z,p.r].every(Number.isFinite)))
+ }
+}
+assert.equal(moleculeModel(6).atoms.length,9)
+assert.equal(moleculeModel(7).atoms.length,12)
+assert.equal(cellPartName(true,3),"Cloroplastos")
+assert.equal(cellPartName(false,3),"Ribosomas")
+assert.equal(motionScale(2,1),70)
+assert.equal(reactionScale(4,3),4)
+assert.equal(reactionScale(10,1),10)
+close(refractionArc(90,50,"incident").x,230)
+let renderCount=0
+const render=(model:Parameters<typeof ScienceArt>[0]["model"],id:string)=>renderToStaticMarkup(createElement("svg",null,createElement(ScienceArt,{model,width:560,height:350,id})))
+for(const [kind,,base] of scienceTemplates){
+ const def=scienceDefinitions.find(d=>d.kind===kind)!
+ const cases=[base,...def.parameters.flatMap(p=>[normalizeMath({...base,[p.key]:p.min})!,normalizeMath({...base,[p.key]:p.max})!])]
+ for(const model of cases){
+  const html=render(model,"regression-"+renderCount++)
+  assert(!/NaN|Infinity|Simulación no disponible|Modelo no disponible/.test(html),kind)
+  assert(html.includes("<svg"),kind)
+ }
+}
+const sample=scienceTemplates.find(([k])=>k==="molecule")![2]
+assert.notEqual(render(sample,"a"),render(sample,"b"))
+console.log("[whiteboard-visual-quality] "+renderCount+" rendered science variants, 8 molecules, shared axes and unique gradients OK")
