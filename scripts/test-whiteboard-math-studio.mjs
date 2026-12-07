@@ -21,6 +21,7 @@ const requiredFiles = [
 for (const file of requiredFiles) check(exists(file), `Falta el archivo requerido: ${file}`)
 
 const page = read("components/whiteboard/WhiteboardMathStudio.tsx")
+check(page.trimStart().startsWith('"use client"'),"La directiva client debe preceder a las importaciones")
 for (const feature of [
   "Cuaderno digital interactivo",
   "shapes2d",
