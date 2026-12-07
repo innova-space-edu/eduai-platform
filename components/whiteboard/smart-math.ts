@@ -1,3 +1,4 @@
+import { normalizeLabNotes, type LabNotes } from "./advanced-science"
 import { scienceDefinitions, scienceDefinition, normalizeScience, scienceHandles, dragScienceHandle, type ScienceKind } from "./science-models"
 import { constructionKinds, normalizeConstruction, defaultPoints, constructionToCanvas, canvasToConstruction, type ConstructionKind } from "./construction-math"
 import { inkBounds, recognizeSketch } from "./sketch"
@@ -24,7 +25,7 @@ export function smartShape(paths:Point[][]):{kind:SmartShape;points?:Point[]}|nu
   return null
 }
 export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"|ConstructionKind|ScienceKind
-export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];operation:"+"|"-"|"×"|"÷"}
+export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];labNotes?:LabNotes;operation:"+"|"-"|"×"|"÷"}
 export const mathTemplates:[MathKind,string,MathModel][]=[
  ["arithmetic","Operaciones",{type:"arithmetic",a:8,b:3,c:0,d:0,operation:"+"}],
  ["fraction","Fracciones",{type:"fraction",a:3,b:4,c:0,d:0,operation:"+"}],
@@ -56,7 +57,7 @@ export function normalizeMath(value:unknown):MathModel|null{
  const v=value as Partial<MathModel>|null
  if(!v)return null
  const science=normalizeScience(String(v.type),v)
- if(science)return {type:v.type as ScienceKind,...science,operation:"+"}
+ if(science){const labNotes=normalizeLabNotes(v.labNotes);return {type:v.type as ScienceKind,...science,operation:"+",...(labNotes?{labNotes}:{})}}
  if(!mathTemplates.some(([k])=>k===v.type))return null
  const clamp=(x:unknown,f:number)=>typeof x==="number"&&Number.isFinite(x)?Math.max(-20,Math.min(20,x)):f
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)

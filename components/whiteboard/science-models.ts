@@ -1,4 +1,5 @@
-export type ScienceKind="motion"|"forces"|"wave"|"refraction"|"circuit"|"atom"|"molecule"|"reaction"|"cell"|"osmosis"|"mitosis"
+import { advancedDefinitions, type AdvancedKind } from "./advanced-science"
+export type ScienceKind="motion"|"forces"|"wave"|"refraction"|"circuit"|"atom"|"molecule"|"reaction"|"cell"|"osmosis"|"mitosis"|AdvancedKind
 type Key="a"|"b"|"c"|"d"
 export type ScienceParameter={key:Key;label:string;min:number;max:number;step:number;initial:number}
 type Definition={kind:ScienceKind;subject:"Física"|"Química"|"Biología";label:string;parameters:ScienceParameter[];animation?:{key:Key;from:number;to:number}}
@@ -14,7 +15,8 @@ export const scienceDefinitions:Definition[]=[
  {kind:"reaction",subject:"Química",label:"Reactivo limitante: síntesis de agua",parameters:[p("a","H₂ inicial (mol)",0,10,.5,4),p("b","O₂ inicial (mol)",0,10,.5,3),p("c","Avance relativo",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
  {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada (0–4)",0,4,1,0)]},
  {kind:"osmosis",subject:"Biología",label:"Ósmosis: modelo cualitativo",parameters:[p("a","Soluto interno (u. relativas)",0,10,1,3),p("b","Soluto externo (u. relativas)",0,10,1,7),p("c","Progreso visual",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
- {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:{key:"a",from:0,to:4}}
+ {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:{key:"a",from:0,to:4}},
+ ...advancedDefinitions
 ]
 export const scienceKinds=new Set<string>(scienceDefinitions.map(d=>d.kind))
 export function scienceDefinition(kind:string){return scienceDefinitions.find(d=>d.kind===kind)}
@@ -54,6 +56,8 @@ export function scienceHandles(m:Scene,w:number,h:number){
  return handles
 }
 export function scienceTrack(m:Scene){
+ const advanced=advancedDefinitions.find(d=>d.kind===m.type)
+ if(advanced){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return {x:350,y:53,length:170,value:m[p.key]-p.min,max:p.max-p.min,label:p.label,key:p.key,min:p.min}}
  if(m.type==="wave")return {x:350,y:53,length:170,value:m.d,max:10,label:"Tiempo"}
  if(m.type==="circuit")return {x:350,y:53,length:170,value:m.a,max:24,label:"Voltaje"}
  if(m.type==="atom")return {x:350,y:53,length:170,value:m.a-1,max:17,label:"Número atómico"}
@@ -64,6 +68,8 @@ export function scienceTrack(m:Scene){
 export function dragScienceHandle(m:Scene,p:Position,w:number,h:number,key="science-control"){
  const q=toScene(p,w,h)
  const track=scienceTrack(m),value=track?Math.max(0,Math.min(track.max,(q.x-track.x)*track.max/track.length)):0
+ const advanced=advancedDefinitions.find(d=>d.kind===m.type)
+ if(advanced&&key==="science-track"){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return normalizeScience(m.type,{...m,[p.key]:p.min+value})}
  const patch=key==="science-applied"&&m.type==="forces"?{b:(q.x-340)/1.6}:key==="science-opposed"&&m.type==="forces"?{c:(220-q.x)/1.6}:key==="science-angle"&&m.type==="refraction"?{c:Math.atan2(280-q.x,175-q.y)*180/Math.PI}:key==="science-cell"&&m.type==="cell"?{b:(q.y-93)/48}:key==="science-track"&&track?m.type==="wave"?{d:value}:m.type==="circuit"?{a:value}:m.type==="atom"?{a:value+1}:{c:value}:m.type==="molecule"?{b:(q.x-475)*180/50,c:(120-q.y)*90/40}:m.type==="motion"?{c:(q.x-42)/48.3}:m.type==="mitosis"?{a:(q.x-90)/95}:{}
  return normalizeScience(m.type,{...m,...patch})
 }
