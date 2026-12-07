@@ -1,3 +1,4 @@
+import { cubeSection, fractionOperation, linearSystem, parseDataset, datasetSummary } from "../components/whiteboard/advanced-math"
 import { compileMathExpression, expressionModel } from "../components/whiteboard/math-expression"
 import {strict as assert} from "node:assert"
 import {smartShape, mathTemplates, normalizeMath, arithmeticValue, mathValue, graphPath, pinchTransform, equationSolution, vectorResult, tangentValue, integralValue, secantValue, binomialDistribution, transformPoint, mathHandles, dragMathHandle, polygonMetrics, practiceExercise, mathParameters} from "../components/whiteboard/smart-math"
@@ -52,7 +53,7 @@ assert.equal(expressionModel("f(x)=-2x+3")?.a,-2)
 assert.deepEqual(equationSolution(expressionModel("2x+3=11")!),{kind:"unique",x:4})
 assert.deepEqual(equationSolution(expressionModel("2x+3=x+7")!),{kind:"unique",x:4})
 assert.equal(arithmeticValue(expressionModel("8×3")!),24)
-assert.equal(expressionModel("y=x^3"),null)
+assert.equal(expressionModel("y=x^3")?.type,"function")
 assert.equal(expressionModel("y=100x"),null)
 assert.equal(expressionModel("2x+3=11=2"),null)
 const get=(key:string)=>mathTemplates.find(([k])=>k===key)![2]
@@ -73,3 +74,36 @@ assert.deepEqual(polygonMetrics([{x:0,y:0},{x:3,y:0},{x:3,y:4},{x:0,y:4}]),{area
 for(let i=0;i<20;i++){const e=practiceExercise(i),answer=equationSolution(expressionModel(e.question)!);assert.deepEqual(answer,{kind:"unique",x:e.answer})}
 for(const [key,,model] of mathTemplates){assert(normalizeMath(model),key);assert(mathParameters(model).length>0,key)}
 console.log("[whiteboard-dynamics] safe parser, formulas, calculus, vectors, transformations, probability, practice and geometry OK")
+
+assert.equal(compileMathExpression("2x(x+1)",false)(3),24)
+assert.throws(()=>compileMathExpression("x+y",false))
+assert.equal(expressionModel("y=sin(x)")?.type,"function")
+assert.equal(expressionModel("y=1/x")?.type,"function")
+assert.equal(expressionModel("1/2/3/4"),null)
+assert.equal(expressionModel("1/2+1/3")?.type,"fraction-op")
+assert.equal(expressionModel("\\frac{1}{2}+\\frac{1}{3}")?.type,"fraction-op")
+assert.deepEqual(fractionOperation(1,2,1,3,"+"),{numerator:5,denominator:6})
+assert.deepEqual(fractionOperation(1,2,1,3,"-"),{numerator:1,denominator:6})
+assert.deepEqual(fractionOperation(1,2,1,3,"÷"),{numerator:3,denominator:2})
+assert.equal(fractionOperation(1,2,0,3,"÷"),null)
+const sys=expressionModel("x+y=5;x-y=1")!
+assert.equal(sys.type,"system")
+assert.deepEqual(linearSystem(sys.a,sys.b,sys.c,sys.d,sys.e!,sys.f!),{kind:"unique",x:3,y:2})
+assert.deepEqual(linearSystem(1,1,2,2,2,4),{kind:"all"})
+assert.deepEqual(linearSystem(1,1,2,2,2,5),{kind:"none"})
+assert.deepEqual(linearSystem(0,0,1,0,0,0),{kind:"none"})
+close(cubeSection(4,0,0,0).area,16)
+close(cubeSection(4,0,0,45).area,16*Math.SQRT2)
+assert.equal(cubeSection(4,0,45,Math.acos(1/Math.sqrt(3))*180/Math.PI).points.length,6)
+assert.equal(cubeSection(4,1,45,45).points.length,1)
+const dataset=parseDataset("1 2 3 4 5")!
+assert.equal(parseDataset("1 abc"),null)
+assert.equal(parseDataset("1e9"),null)
+assert.equal(parseDataset(Array(101).fill("1").join(" ")),null)
+const stats=datasetSummary(dataset,4)!
+close(stats.mean,3);close(stats.median,3);close(stats.sd,Math.sqrt(2))
+assert.equal(stats.counts.reduce((a,b)=>a+b,0),5)
+assert.equal(datasetSummary([5,5,5],4)?.counts[0],3)
+assert.deepEqual(normalizeMath(get("dataset"))?.data,get("dataset").data)
+assert.equal(normalizeMath(get("oblique"))?.d,45)
+console.log("[whiteboard-advanced] functions, fractions, systems, cube sections and datasets OK")
