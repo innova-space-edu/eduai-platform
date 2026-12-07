@@ -152,7 +152,7 @@ export async function proxy(request: NextRequest) {
     const { data: lockedAge, error: ageError } = await createFamilyAdminClient().from("family_age_status")
       .select("declared_birth_date,captured_at").eq("user_id", user.id).maybeSingle()
     const familyGateOn = shouldEnforceFamilyConsent(
-      user.created_at, lockedAge?.captured_at, process.env.EDUAI_FAMILY_CONSENT_ENFORCE === "true",
+      user.created_at, lockedAge?.captured_at, true,
     )
     const dob = ageError ? "" : String(lockedAge?.declared_birth_date || "")
     const born = new Date(dob + "T00:00:00")
@@ -162,6 +162,12 @@ export async function proxy(request: NextRequest) {
     const isFamilyPage = pathname.startsWith("/autorizacion-familiar") ||
       pathname === "/autorizacion-pendiente" || pathname.startsWith("/api/family-consent") ||
       pathname === "/consentimiento" || (pathname === "/api/privacy/self" && request.method === "GET")
+    const ageKnown = Boolean(dob) && !Number.isNaN(born.getTime())
+    const isLegalOrAuth = ["/login","/register","/privacidad","/terminos","/seguridad","/gobernanza-ia"].includes(pathname)
+    if (familyGateOn && !ageKnown && !isFamilyPage && !isLegalOrAuth) {
+      if (pathname.startsWith("/api/")) return NextResponse.json({error:"Completa tu fecha de nacimiento y condiciones de acceso.",action:"/consentimiento"},{status:403})
+      return NextResponse.redirect(new URL("/consentimiento",request.url))
+    }
     if (familyGateOn && minor && !isFamilyPage) {
       try {
         const db = createFamilyAdminClient()
