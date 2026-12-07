@@ -69,7 +69,8 @@ export function neutralization(acid:number,va:number,base:number,vb:number){
 }
 export function massBalance(carbon:number,oxygen:number,progress:number){const x=Math.min(carbon,oxygen)*progress;return {carbon:carbon-x,oxygen:oxygen-x,co2:x,initial:12*carbon+32*oxygen,final:12*(carbon-x)+32*(oxygen-x)+44*x}}
 export function respiration(glucose:number,oxygen:number,progress:number){const x=Math.min(glucose,oxygen/6)*progress;return {glucose:glucose-x,oxygen:oxygen-6*x,co2:6*x,water:6*x}}
-export function experimentGuide(def:{label:string;parameters:Parameter[]}){
+export function experimentGuide(def:{kind?:string;label:string;parameters:Parameter[]}){
+ if(def.kind==="lab-transfer")return {question:"¿Se conserva el volumen total al transferir agua entre los vasos?",variables:"Independiente: número de transferencias. Dependiente: volumen en cada vaso y en la pipeta. Controladas: capacidad y volumen total inicial.",procedure:"1. Restablece la mesa a 100 mL.\n2. Sitúa la pipeta sobre el vaso fuente y aspira 5 mL.\n3. Arrastra la pipeta al receptor y dispensa.\n4. Repite tres veces. Registra los tres volúmenes después de cada operación y verifica la suma."}
  const variable=def.parameters[0]?.label||"parámetro"
  return {question:"¿Cómo cambia el resultado de "+def.label.toLowerCase()+" al variar "+variable.toLowerCase()+"?",variables:"Independiente: "+variable+". Dependiente: resultado indicado en el modelo. Controladas: los demás parámetros.",procedure:"1. Registra el valor inicial y el resultado.\n2. Cambia solo "+variable.toLowerCase()+" en tres valores diferentes.\n3. Registra los resultados y compara la tendencia.\n4. Restablece los parámetros y contrasta con tu hipótesis."}
 }
