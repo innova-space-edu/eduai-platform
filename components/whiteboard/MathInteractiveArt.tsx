@@ -1,6 +1,8 @@
-import { arithmeticValue, graphPath, equationSolution, vectorResult, mathValue, type MathModel } from "./smart-math"
+import { MathExtendedArt } from "./MathExtendedArt"
+import { arithmeticValue, graphPath, equationSolution, vectorResult, mathValue, vectorLayout, type MathModel } from "./smart-math"
 
 export function MathInteractiveArt({model:m,width:w,height:h,id}:{model:MathModel;width:number;height:number;id:string}){
+ if(["integral","secant","transform","histogram","probability","section"].includes(m.type))return <MathExtendedArt model={m} width={w} height={h}/>
  const fs=Math.max(12,Math.min(25,w/19)),pad=20
  const label=(s:string,y:number)=> <text x={w/2} y={y} textAnchor="middle" fontSize={fs} fontWeight={700} fill="#0f172a">{s}</text>
  const fmt=(n:number)=>Number(n.toFixed(3)).toString()
@@ -28,7 +30,7 @@ export function MathInteractiveArt({model:m,width:w,height:h,id}:{model:MathMode
    return <g><rect width={w} height={h} rx={14} fill="#fff" stroke="#cbd5e1"/>{label(`${fmt(m.a)}x + (${fmt(m.b)}) = ${fmt(m.c)}`,h*.18)}<line x1={w*.12} x2={w*.88} y1={h*.27} y2={h*.27} stroke="#cbd5e1"/>{label(`Restar (${fmt(m.b)}) en ambos lados`,h*.41)}{label(`${fmt(m.a)}x = ${fmt(m.c-m.b)}`,h*.57)}{m.a!==0&&label(`Dividir ambos lados por ${fmt(m.a)}`,h*.72)}<rect x={w*.1} y={h*.78} width={w*.8} height={h*.16} rx={10} fill="#dbeafe"/>{label(answer,h*.89)}</g>
  }
  if(m.type==="vectors"){
-   const result=vectorResult(m),range=Math.max(4,Math.abs(m.a),Math.abs(m.b),Math.abs(result.x),Math.abs(result.y))+1,scale=Math.min(graphW,graphH)/(2*range),ox=w/2,oy=36+graphH/2
+   const result=vectorResult(m),{scale,ox,oy}=vectorLayout(m,w,h)
    const line=(x1:number,y1:number,x2:number,y2:number,color:string,key:string)=> <line key={key} x1={ox+x1*scale} y1={oy-y1*scale} x2={ox+x2*scale} y2={oy-y2*scale} stroke={color} strokeWidth={3} markerEnd={`url(#arrow-${id}-${key})`}/>
    return <g><rect width={w} height={h} rx={14} fill="#fff" stroke="#cbd5e1"/>
     {label(`u=(${m.a}, ${m.b}) ${result.sign<0?"−":"+"} v=(${m.c}, ${m.d}) = (${result.x}, ${result.y})`,24)}
