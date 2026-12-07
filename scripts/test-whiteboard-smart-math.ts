@@ -1,3 +1,5 @@
+import { scienceDefinitions, normalizeScience, motion, force, wave, refraction, circuit, shells, reaction, osmoticDirection } from "../components/whiteboard/science-models"
+import { scienceTemplates } from "../components/whiteboard/smart-math"
 import { defaultPoints, constructionToCanvas, canvasToConstruction, angleAt, triangleProperties, pythagoras } from "../components/whiteboard/construction-math"
 import { cubeSection, fractionOperation, linearSystem, parseDataset, datasetSummary } from "../components/whiteboard/advanced-math"
 import { compileMathExpression, expressionModel } from "../components/whiteboard/math-expression"
@@ -122,3 +124,28 @@ assert.deepEqual(pythagoras(3,4),{a2:9,b2:16,c:5,c2:25})
 for(const key of ["ruler","compass","protractor","triangle"]){const m=get(key);assert.equal(normalizeMath(m)?.points?.length,3);const handles=mathHandles(m,560,350);const dest={x:1,y:1},next=dragMathHandle(m,handles[0].key,constructionToCanvas(dest,560,350),560,350);assert.deepEqual(next.points?.[0],dest);assert.deepEqual(next.points?.[1],defaultPoints()[1])}
 assert.deepEqual(canvasToConstruction(constructionToCanvas({x:2,y:-1},560,350),560,350),{x:2,y:-1})
 console.log("[whiteboard-construction] instruments, angle, triangle, Pythagoras and touch controls OK")
+
+assert.equal(scienceDefinitions.length,11)
+for(const [kind,,model] of scienceTemplates){
+ assert.deepEqual(normalizeMath(model),model,kind)
+ assert(mathParameters(model).length>0,kind)
+}
+assert.deepEqual(motion(2,1,3),{x:10.5,v:5})
+assert.equal(force(5,30,10),4)
+close(wave(1,2,1,0,.5),1)
+close(refraction(1,1.5,30)!,Math.asin(1/3)*180/Math.PI)
+assert.equal(refraction(1.5,1,60),null)
+assert.deepEqual(circuit(12,4,8),{i:1,v1:4,v2:8,p:12})
+assert.deepEqual(shells(8,-2),[2,8,0])
+assert.deepEqual(reaction(4,3,1),{h:0,o:1,water:4,limiting:"H₂"})
+assert.equal(osmoticDirection(3,7),"Sale agua")
+assert.equal(osmoticDirection(7,3),"Entra agua")
+assert.equal(normalizeScience("mitosis",{a:2.8})?.a,3)
+assert.equal(normalizeScience("atom",{a:1,c:2})?.c,1)
+for(const kind of ["molecule","motion","mitosis"]){
+ const model=scienceTemplates.find(([k])=>k===kind)![2]
+ const handle=mathHandles(model,640,350)[0]
+ assert(handle,kind)
+ assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind)
+}
+console.log("[whiteboard-science] 11 models, physics, stoichiometry, biology and touch controls OK")
