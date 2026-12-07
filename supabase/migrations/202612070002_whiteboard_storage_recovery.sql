@@ -139,3 +139,40 @@ grant select, insert, update, delete on public.whiteboard_notebooks to authentic
 grant select, insert, update, delete on public.whiteboard_pages to authenticated;
 grant select, insert, delete on public.whiteboard_recognition_runs to authenticated;
 grant select, insert, delete on public.whiteboard_solution_runs to authenticated;
+
+-- Atomic notebook save, with RLS still enforced for the caller.
+create or replace function public.save_whiteboard_notebook(p_notebook jsonb)
+returns void language plpgsql security invoker set search_path='' as $$
+declare
+  v_user uuid := auth.uid();
+  v_id uuid := (p_notebook->>'id')::uuid;
+  v_page jsonb;
+  v_index integer := 0;
+begin
+  if v_user is null then raise exception 'Autenticación requerida' using errcode='28000';end if;
+  if jsonb_typeof(p_notebook->'pages') is distinct from 'array' then raise exception 'Páginas inválidas';end if;
+  if jsonb_array_length(p_notebook->'pages') not between 1 and 80 then raise exception 'Número de páginas inválido';end if;
+  if not exists(select 1 from jsonb_array_elements(p_notebook->'pages') as e where e->>'id'=p_notebook->>'activePageId') then raise exception 'Página activa inválida';end if;
+  insert into public.whiteboard_notebooks(id,user_id,title,active_page_id,settings,created_at,updated_at)
+  values(v_id,v_user,p_notebook->>'title',(p_notebook->>'activePageId')::uuid,jsonb_build_object('folder',coalesce(p_notebook->>'folder','Mis cuadernos')),(p_notebook->>'createdAt')::timestamptz,now())
+  on conflict(id) do update set title=excluded.title,active_page_id=excluded.active_page_id,settings=excluded.settings,updated_at=now();
+  -- Temporarily move positions out of the valid input range, so deletion/reordering
+  -- never collides even on installations with the old non-deferrable constraint.
+  delete from public.whiteboard_pages where notebook_id=v_id and user_id=v_user
+    and not exists(select 1 from jsonb_array_elements(p_notebook->'pages') as e where (e->>'id')::uuid=whiteboard_pages.id);
+  update public.whiteboard_pages set page_order=page_order+100000 where notebook_id=v_id and user_id=v_user;
+  for v_page in select value from jsonb_array_elements(p_notebook->'pages') loop
+    if jsonb_typeof(v_page->'strokes') is distinct from 'array' or jsonb_typeof(v_page->'blocks') is distinct from 'array' then raise exception 'Contenido inválido';end if;
+    if jsonb_array_length(v_page->'strokes')>900 or jsonb_array_length(v_page->'blocks')>80 then raise exception 'Límite por página excedido';end if;
+    insert into public.whiteboard_pages(id,notebook_id,user_id,title,page_order,strokes,blocks,active_block_id,canvas_height,created_at,updated_at)
+    values((v_page->>'id')::uuid,v_id,v_user,v_page->>'title',v_index,v_page->'strokes',v_page->'blocks',v_page->>'activeBlockId',(v_page->>'canvasHeight')::integer,(v_page->>'createdAt')::timestamptz,now())
+    on conflict(id) do update set title=excluded.title,page_order=excluded.page_order,strokes=excluded.strokes,blocks=excluded.blocks,active_block_id=excluded.active_block_id,canvas_height=excluded.canvas_height,updated_at=now()
+    where whiteboard_pages.notebook_id=v_id and whiteboard_pages.user_id=v_user;
+    if not found then raise exception 'Página pertenece a otro cuaderno';end if;
+    v_index:=v_index+1;
+  end loop;
+  if (select count(*) from public.whiteboard_pages where notebook_id=v_id and user_id=v_user)<>v_index then raise exception 'Identificadores duplicados';end if;
+end;
+$$;
+revoke all on function public.save_whiteboard_notebook(jsonb) from public,anon;
+grant execute on function public.save_whiteboard_notebook(jsonb) to authenticated;
