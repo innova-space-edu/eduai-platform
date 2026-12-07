@@ -1,3 +1,4 @@
+import React from "react"
 import { projectile,pendulum,spring,friction,lens,parallel,field,orbit,magnetic,dilution,kinetics,punnett,neutralization,massBalance,respiration } from "./advanced-science"
 import type { MathModel } from "./smart-math"
 const f=(v:number)=>Number(v.toPrecision(4)).toString()
@@ -34,9 +35,11 @@ export function AdvancedScienceScene({model:m}:{model:MathModel}){
   return <g>{title(standing?"Onda estacionaria · extremos fijos":"Superposición de dos ondas")}{line(35,120,525,120)}{line(35,250,525,250)}{path(t=>[35+490*t,120-23*u(t)],blue)}{!standing&&path(t=>[35+490*t,120-23*v(t)],orange)}{path(t=>[35+490*t,250-23*(standing?u(t):u(t)+v(t))],green)}{footer(standing?"λ = "+f(2*b/a)+" m · modo normal "+a:"Amplitud resultante = "+f(2*a*Math.abs(Math.cos(c*Math.PI/360))))}</g>
  }
  if(m.type==="lens"){
-  const focal=d?-a:a,s=lens(focal,b,c),scale=Math.min(3.4,215/Math.max(b,Math.abs(s?.image||0),a)),ys=Math.min(10,92/Math.max(c,Math.abs(s?.height||0))),ox=280,oy=205,obj=ox-b*scale,top=oy-c*ys
-  return <g>{title(d?"Lente divergente":"Lente convergente")}{line(30,oy,530,oy)}{line(ox,80,ox,310,blue,4)}{arrow(obj,oy,obj,top,green)}{[-1,1].map(k=><circle key={k} cx={ox+k*a*scale} cy={oy} r={4} fill={orange}/>)}{line(obj,top,ox,top,red)}{line(obj,top,ox,oy,purple)}
-  {s?<g>{line(ox,top,ox+s.image*scale,oy-s.height*ys,red)}{line(ox,oy,ox+s.image*scale,oy-s.height*ys,purple)}{arrow(ox+s.image*scale,oy,ox+s.image*scale,oy-s.height*ys,orange)}</g>:<g>{line(ox,top,510,top+(510-ox)*(oy-top)/Math.max(1,a*scale),red)}{line(ox,oy,510,oy+(510-ox)*(oy-top)/Math.max(1,a*scale),purple)}</g>}{footer(s?"Imagen "+(s.image>0?"real":"virtual")+" · di = "+f(s.image)+" cm · M = "+f(s.magnification):"Objeto en el foco: imagen al infinito")}</g>
+ const focal=d?-a:a,s=lens(focal,b,c),scale=Math.min(3.4,215/Math.max(b,Math.abs(s?.image||0),a)),ys=Math.min(10,92/Math.max(c,Math.abs(s?.height||0))),ox=280,oy=205,obj=ox-b*scale,top=oy-c*ys
+ const slope1=(oy-top)/(focal*scale),slope2=(oy-top)/(b*scale)
+ const ray=(y:number,slope:number,col:string)=>{const dx=Math.min(245,slope>0?(310-y)/slope:slope<0?(y-78)/(-slope):245);return line(ox,y,ox+Math.max(0,dx),y+Math.max(0,dx)*slope,col)}
+ return <g>{title(d?"Lente divergente":"Lente convergente")}{line(30,oy,530,oy)}<path d={d?"M265 80 Q285 195 265 310 H295 Q275 195 295 80Z":"M280 80 Q245 195 280 310 Q315 195 280 80Z"} fill="#dbeafe" stroke={blue} strokeWidth="2" opacity=".85"/>{arrow(obj,oy,obj,top,green)}{[-1,1].map(k=><g key={k}><circle cx={ox+k*a*scale} cy={oy} r={4} fill={orange}/>{label("F",ox+k*a*scale,oy+18,11)}</g>)}{line(obj,top,ox,top,red)}{line(obj,top,ox,oy,purple)}{ray(top,slope1,red)}{ray(oy,slope2,purple)}
+ {s&&<g>{s.image<0&&<g strokeDasharray="5 4">{line(ox,top,ox+s.image*scale,oy-s.height*ys,red)}{line(ox,oy,ox+s.image*scale,oy-s.height*ys,purple)}</g>}{arrow(ox+s.image*scale,oy,ox+s.image*scale,oy-s.height*ys,orange)}</g>}{footer(s?"Imagen "+(s.image>0?"real":"virtual")+" · di = "+f(s.image)+" cm · M = "+f(s.magnification):"Objeto en el foco: imagen al infinito")}</g>
  }
  if(m.type==="parallel"){
   const s=parallel(a,b,c)
@@ -70,7 +73,7 @@ export function AdvancedScienceScene({model:m}:{model:MathModel}){
  }
  if(m.type==="heart"){
   const beat=1-.08*Math.cos(2*Math.PI*c)
-  return <g>{title("Corazón · circulación y ciclo cardíaco")}<g transform={`translate(280 185) scale(${beat})`}><path d="M0 115 C-100 42 -145 -30 -95 -83 C-60 -115 -10 -100 0 -65 C30 -110 85 -115 105 -60 C145 15 75 77 0 115Z" fill="#fee2e2" stroke="#991b1b" strokeWidth="3"/><path d="M-6 -66 V82 M-85 -16 H-6 M8 -16 H87" stroke="#991b1b" strokeWidth="3"/><ellipse cx={-48} cy={-46} rx={36} ry={28} fill="#93c5fd"/><ellipse cx={-48} cy={30} rx={36} ry={45} fill="#60a5fa"/><ellipse cx={49} cy={-46} rx={36} ry={28} fill="#fca5a5"/><ellipse cx={49} cy={30} rx={36} ry={45} fill="#f87171"/>{label("AD",-48,-42)}{label("VD",-48,34)}{label("AI",49,-42)}{label("VI",49,34)}{arrow(-48,-25,-48,8,blue)}{arrow(49,-25,49,8,red)}</g>{label("Sangre venosa",105,95,12,blue)}{label("Sangre arterial",455,95,12,red)}{footer("Gasto cardíaco = "+f(a*b/1000)+" L/min · esquema frontal simplificado")}</g>
+  return <g>{title("Corazón · circulación y ciclo cardíaco")}<g transform={`translate(280 185) scale(${beat})`}><path d="M35 -78 V-117 Q35 -135 65 -135 H92" stroke="#ef4444" strokeWidth="20" strokeLinecap="round" fill="none"/><path d="M-48 -72 V-116" stroke="#60a5fa" strokeWidth="18" strokeLinecap="round"/><path d="M-24 -10 V-85 Q-24 -104 -54 -104 H-95" stroke="#60a5fa" strokeWidth="14" fill="none" strokeLinecap="round"/><path d="M0 115 C-100 42 -145 -30 -95 -83 C-60 -115 -10 -100 0 -65 C30 -110 85 -115 105 -60 C145 15 75 77 0 115Z" fill="#fee2e2" stroke="#991b1b" strokeWidth="3"/><path d="M-6 -66 V82 M-85 -16 H-6 M8 -16 H87" stroke="#991b1b" strokeWidth="3"/><ellipse cx={-48} cy={-46} rx={36} ry={28} fill="#93c5fd"/><ellipse cx={-48} cy={30} rx={36} ry={45} fill="#60a5fa"/><ellipse cx={49} cy={-46} rx={36} ry={28} fill="#fca5a5"/><ellipse cx={49} cy={30} rx={36} ry={45} fill="#f87171"/>{label("AD",-48,-42)}{label("VD",-48,34)}{label("AI",49,-42)}{label("VI",49,34)}{arrow(-48,-25,-48,8,blue)}{arrow(49,-25,49,8,red)}</g>{label("Vena cava / AD",97,96,12,blue)}{label("Aorta / VI",464,96,12,red)}{label("AD → VD → pulmones",105,291,11,blue)}{label("Pulmones → AI → VI",450,291,11,red)}{footer("Gasto cardíaco = "+f(a*b/1000)+" L/min · esquema frontal simplificado")}</g>
  }
  if(m.type==="lung"){
   const phase=(1-Math.cos(c*2*Math.PI))/2,scale=1+phase*.10
