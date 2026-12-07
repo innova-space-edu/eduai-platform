@@ -1,5 +1,5 @@
 import React from "react"
-import { mixResult,densityResult,densityMaterials } from "./lab-measurements"
+import { mixResult,densityResult,densityMaterials,sampleGeometry } from "./lab-measurements"
 import type { MathModel } from "./smart-math"
 const label=(s:string,x:number,y:number,size=13,color="#334155")=><text x={x} y={y} textAnchor="middle" fontSize={size} fill={color}>{s}</text>
 const f=(n:number)=>Number(n.toFixed(3)).toString()
@@ -16,7 +16,7 @@ export function LabMeasurementScene({model:m}:{model:MathModel}){
  <g transform={`translate(${c} 0)`}><rect x="-17" y="73" width="34" height="20" rx="5" fill="#475569"/><path d="M-8 93 V104 L0 117 L8 104 V93Z" fill="#bae6fd" stroke="#64748b"/><circle cx="0" cy="66" r="5" fill="#16a34a"/>{label(d+" mL",28,87,10)}</g>
  {label(q.concentration===null?"Sin mezcla":`C = ${f(q.concentration)} mol/L · n = ${f(q.moles)} mol`,280,311,14,"#1e40af")}{label("200 mL totales entre los tres vasos · dosificador ideal",280,337,11)}</g>
  }
- const q=densityResult(a,b,c,d),size=24*Math.cbrt(b/15),y=q.immersed?203:q.weighing?174:100
+ const q=densityResult(a,b,c,d),{size,y}=sampleGeometry(a,b,c,d)
  return <g>{label("Masa y densidad · desplazamiento de agua",280,25,18)}{label("Muestra sólida ideal · inmersión completa",280,48,12)}
  <rect x="38" y="204" width="124" height="46" rx="10" fill="#64748b"/><rect x="53" y="215" width="94" height="24" rx="4" fill="#e0f2fe"/>{label(f(q.scale)+" g",100,232,15)}<rect x="30" y="197" width="140" height="9" rx="4" fill="#94a3b8"/>{label("Balanza",100,274,13)}
  <Vessel x={450} y={120} v={q.final} capacity={100} name="Probeta ideal" color="#60a5fa"/>
