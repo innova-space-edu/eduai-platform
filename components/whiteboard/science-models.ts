@@ -41,15 +41,29 @@ type Scene=Record<Key,number>&{type:string}
 function toCanvas(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350);return {x:(w-560*scale)/2+p.x*scale,y:(h-350*scale)/2+p.y*scale}}
 function toScene(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350);return {x:(p.x-(w-560*scale)/2)/scale,y:(p.y-(h-350*scale)/2)/scale}}
 export function scienceHandles(m:Scene,w:number,h:number){
- let pos:Position|null=null,label=""
- if(m.type==="molecule"){pos={x:475+m.b/180*50,y:120-m.c/90*40};label="Girar molécula"}
- if(m.type==="motion"){const range=Math.max(1,...Array.from({length:101},(_,i)=>Math.abs(motion(m.a,m.b,i/10).x)));pos={x:42+m.c*48.3,y:235-motion(m.a,m.b,m.c).x/range*70};label="Tiempo del movimiento"}
- if(m.type==="mitosis"){pos={x:90+m.a*95,y:311};label="Etapa celular"}
- if(!pos)return []
- return [{key:"science-control",label,...toCanvas(pos,w,h)}]
+ const handles:{key:string;label:string;x:number;y:number}[]=[]
+ const add=(key:string,label:string,pos:Position)=>handles.push({key,label,...toCanvas(pos,w,h)})
+ if(m.type==="molecule")add("science-control","Girar molécula",{x:475+m.b/180*50,y:120-m.c/90*40})
+ if(m.type==="motion"){const range=Math.max(1,...Array.from({length:101},(_,i)=>Math.abs(motion(m.a,m.b,i/10).x)));add("science-control","Tiempo del movimiento",{x:42+m.c*48.3,y:235-motion(m.a,m.b,m.c).x/range*70})}
+ if(m.type==="mitosis")add("science-control","Etapa celular",{x:90+m.a*95,y:311})
+ if(m.type==="forces"){add("science-applied","Fuerza aplicada",{x:340+m.b*1.6,y:168});add("science-opposed","Fuerza opuesta",{x:220-m.c*1.6,y:215})}
+ if(m.type==="refraction")add("science-angle","Ángulo de incidencia",{x:280-120*Math.sin(m.c*Math.PI/180),y:175-120*Math.cos(m.c*Math.PI/180)})
+ if(m.type==="cell")add("science-cell","Seleccionar estructura",{x:394,y:93+48*m.b})
+ const track=scienceTrack(m)
+ if(track)add("science-track",track.label,{x:track.x+track.length*track.value/track.max,y:track.y})
+ return handles
 }
-export function dragScienceHandle(m:Scene,p:Position,w:number,h:number){
+export function scienceTrack(m:Scene){
+ if(m.type==="wave")return {x:350,y:53,length:170,value:m.d,max:10,label:"Tiempo"}
+ if(m.type==="circuit")return {x:350,y:53,length:170,value:m.a,max:24,label:"Voltaje"}
+ if(m.type==="atom")return {x:350,y:53,length:170,value:m.a-1,max:17,label:"Número atómico"}
+ if(m.type==="reaction")return {x:350,y:77,length:170,value:m.c,max:1,label:"Avance"}
+ if(m.type==="osmosis")return {x:350,y:53,length:170,value:m.c,max:1,label:"Progreso"}
+ return null
+}
+export function dragScienceHandle(m:Scene,p:Position,w:number,h:number,key="science-control"){
  const q=toScene(p,w,h)
- const patch=m.type==="molecule"?{b:(q.x-475)*180/50,c:(120-q.y)*90/40}:m.type==="motion"?{c:(q.x-42)/48.3}:m.type==="mitosis"?{a:(q.x-90)/95}:{}
+ const track=scienceTrack(m),value=track?Math.max(0,Math.min(track.max,(q.x-track.x)*track.max/track.length)):0
+ const patch=key==="science-applied"&&m.type==="forces"?{b:(q.x-340)/1.6}:key==="science-opposed"&&m.type==="forces"?{c:(220-q.x)/1.6}:key==="science-angle"&&m.type==="refraction"?{c:Math.atan2(280-q.x,175-q.y)*180/Math.PI}:key==="science-cell"&&m.type==="cell"?{b:(q.y-93)/48}:key==="science-track"&&track?m.type==="wave"?{d:value}:m.type==="circuit"?{a:value}:m.type==="atom"?{a:value+1}:{c:value}:m.type==="molecule"?{b:(q.x-475)*180/50,c:(120-q.y)*90/40}:m.type==="motion"?{c:(q.x-42)/48.3}:m.type==="mitosis"?{a:(q.x-90)/95}:{}
  return normalizeScience(m.type,{...m,...patch})
 }

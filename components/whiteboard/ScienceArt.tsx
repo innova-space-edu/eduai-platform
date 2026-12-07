@@ -1,4 +1,4 @@
-import { motion,force,wave,refraction,circuit,elements,shells,reaction,osmoticDirection,mitosisStages,scienceDefinition } from "./science-models"
+import { motion,force,wave,refraction,circuit,elements,shells,reaction,osmoticDirection,mitosisStages,scienceDefinition,scienceTrack } from "./science-models"
 import type { MathModel } from "./smart-math"
 
 const f=(n:number)=>Number(n.toFixed(2)).toString()
@@ -8,6 +8,7 @@ export function ScienceArt({model:m,width:w,height:h}:{model:MathModel;width:num
  const title=(s:string,y=27)=>label(s,280,y,18)
  const line=(x1:number,y1:number,x2:number,y2:number,stroke="#64748b",sw=2)=><line {...{x1,y1,x2,y2,stroke}} strokeWidth={sw} strokeLinecap="round"/>
  const arrow=(x1:number,y1:number,x2:number,y2:number,color:string)=>{const t=Math.atan2(y2-y1,x2-x1);return <g>{line(x1,y1,x2,y2,color,3)}<path d={`M ${x2-9*Math.cos(t-.5)} ${y2-9*Math.sin(t-.5)} L ${x2} ${y2} L ${x2-9*Math.cos(t+.5)} ${y2-9*Math.sin(t+.5)}`} fill="none" stroke={color} strokeWidth={3}/></g>}
+ const track=scienceTrack(m)
  const body=()=>{
  if(m.type==="motion"){
  const state=motion(a,b,c),samples=Array.from({length:101},(_,i)=>motion(a,b,i/10).x),range=Math.max(1,...samples.map(Math.abs)),pos=280+state.x/range*235
@@ -110,5 +111,5 @@ export function ScienceArt({model:m,width:w,height:h}:{model:MathModel;width:num
  }
  return title("Modelo no disponible")
  }
- return <g><rect width={w} height={h} rx={14} fill="#ffffff" stroke="#cbd5e1"/><svg width={w} height={h} viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-label={def?.label||"Simulación científica"}>{body()}</svg></g>
+ return <g><rect width={w} height={h} rx={14} fill="#ffffff" stroke="#cbd5e1"/><svg width={w} height={h} viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-label={def?.label||"Simulación científica"}>{body()}{track&&<g><rect x={track.x-10} y={track.y-14} width={track.length+20} height={28} rx={7} fill="white" opacity=".9"/>{line(track.x,track.y,track.x+track.length,track.y,"#94a3b8",2)}<circle cx={track.x+track.length*track.value/track.max} cy={track.y} r={5} fill={colors.green}/>{label(track.label,track.x+track.length/2,track.y-8,10)}</g>}</svg></g>
 }
