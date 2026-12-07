@@ -38,7 +38,7 @@ export function MathAdvancedArt({model:m,width:w,height:h}:{model:MathModel;widt
  const px=(x:number)=>gw*(x+range)/(2*range),py=(y:number)=>gh*(yr-y)/(2*yr)
  let graph="",error=""
  if(m.type==="function"){
-  try{const f=compileMathExpression(m.expression||"");let prev:number|null=null;for(let i=0;i<=320;i++){const x=-range+i*2*range/320,y=f(x);if(!Number.isFinite(y)||Math.abs(y)>yr*2){prev=null;continue}graph+=(prev===null||Math.abs(y-prev)>yr?" M ":" L ")+px(x).toFixed(2)+" "+py(y).toFixed(2);prev=y}}catch{error="Expresión inválida"}
+  try{const f=compileMathExpression(m.expression||"",false);let prev:number|null=null;for(let i=0;i<=320;i++){const x=-range+i*2*range/320,y=f(x);if(!Number.isFinite(y)||Math.abs(y)>yr*2){prev=null;continue}graph+=(prev===null||Math.abs(y-prev)>yr?" M ":" L ")+px(x).toFixed(2)+" "+py(y).toFixed(2);prev=y}}catch{error="Expresión inválida"}
  }
  const line=(a:number,b:number,c:number,color:string)=>b!==0?<line x1={px(-range)} x2={px(range)} y1={py((c+a*range)/b)} y2={py((c-a*range)/b)} stroke={color} strokeWidth={3}/>:a!==0?<line x1={px(c/a)} x2={px(c/a)} y1={0} y2={gh} stroke={color} strokeWidth={3}/>:null
  return <g>{base}{title(m.type==="system"?`${m.a}x + (${m.b})y = ${m.c} ; ${m.d}x + (${m.e??0})y = ${m.f??0}`:`y = ${(m.expression||"").slice(0,48)}`)}
