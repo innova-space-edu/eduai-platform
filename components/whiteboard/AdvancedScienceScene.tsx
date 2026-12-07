@@ -1,4 +1,4 @@
-import { projectile,pendulum,spring,friction,lens,parallel,field,orbit,magnetic,dilution,kinetics,punnett } from "./advanced-science"
+import { projectile,pendulum,spring,friction,lens,parallel,field,orbit,magnetic,dilution,kinetics,punnett,neutralization,massBalance,respiration } from "./advanced-science"
 import type { MathModel } from "./smart-math"
 const f=(v:number)=>Number(v.toPrecision(4)).toString()
 const blue="#2563eb",green="#16a34a",red="#dc2626",orange="#d97706",purple="#7c3aed"
@@ -73,8 +73,8 @@ export function AdvancedScienceScene({model:m}:{model:MathModel}){
   return <g>{title("Corazón · circulación y ciclo cardíaco")}<g transform={`translate(280 185) scale(${beat})`}><path d="M0 115 C-100 42 -145 -30 -95 -83 C-60 -115 -10 -100 0 -65 C30 -110 85 -115 105 -60 C145 15 75 77 0 115Z" fill="#fee2e2" stroke="#991b1b" strokeWidth="3"/><path d="M-6 -66 V82 M-85 -16 H-6 M8 -16 H87" stroke="#991b1b" strokeWidth="3"/><ellipse cx={-48} cy={-46} rx={36} ry={28} fill="#93c5fd"/><ellipse cx={-48} cy={30} rx={36} ry={45} fill="#60a5fa"/><ellipse cx={49} cy={-46} rx={36} ry={28} fill="#fca5a5"/><ellipse cx={49} cy={30} rx={36} ry={45} fill="#f87171"/>{label("AD",-48,-42)}{label("VD",-48,34)}{label("AI",49,-42)}{label("VI",49,34)}{arrow(-48,-25,-48,8,blue)}{arrow(49,-25,49,8,red)}</g>{label("Sangre venosa",105,95,12,blue)}{label("Sangre arterial",455,95,12,red)}{footer("Gasto cardíaco = "+f(a*b/1000)+" L/min · esquema frontal simplificado")}</g>
  }
  if(m.type==="lung"){
-  const phase=(1-Math.cos(c*2*Math.PI))/2,scale=1+phase*.17
-  return <g>{title("Ventilación pulmonar · modelo de volumen")}<path d="M280 75 V135 L220 175 M280 135 L340 175" stroke="#64748b" strokeWidth="14" strokeLinecap="round" fill="none"/>{[-1,1].map(k=><g key={k} transform={`translate(${280+k*86} 207) scale(${scale})`}><ellipse rx={73} ry={100} fill="#fecdd3" stroke="#be123c" strokeWidth="2"/><path d="M0 -60 V55 M0 -10 l-42 32 M0 -10 l42 32" stroke="#be123c" strokeWidth="4" fill="none"/></g>)}<path d={`M100 310 Q280 ${255+phase*52} 460 310`} stroke="#64748b" strokeWidth={5} fill="none"/>{footer("Ventilación minuto = "+f(a*b/1000)+" L/min · volumen corriente desplazado = "+f(a*phase)+" mL")}</g>
+  const phase=(1-Math.cos(c*2*Math.PI))/2,scale=1+phase*.10
+  return <g>{title("Ventilación pulmonar · modelo de volumen")}<path d="M280 75 V135 L220 175 M280 135 L340 175" stroke="#64748b" strokeWidth="14" strokeLinecap="round" fill="none"/>{[-1,1].map(k=><g key={k} transform={`translate(${280+k*86} 195) scale(${scale})`}><ellipse rx={73} ry={100} fill="#fecdd3" stroke="#be123c" strokeWidth="2"/><path d="M0 -60 V55 M0 -10 l-42 32 M0 -10 l42 32" stroke="#be123c" strokeWidth="4" fill="none"/></g>)}<path d={`M100 310 Q280 ${255+phase*52} 460 310`} stroke="#64748b" strokeWidth={5} fill="none"/>{footer("Ventilación minuto = "+f(a*b/1000)+" L/min · volumen corriente desplazado = "+f(a*phase)+" mL")}</g>
  }
  if(m.type==="dna"){
   const colors=["#2563eb","#f97316","#16a34a","#a855f7"],bases=["A","T","G","C"],p=(i:number,k:number)=>{const theta=i*.6+b*Math.PI/180+k*Math.PI;return [280+Math.cos(theta)*(72+c*50),85+i*220/(a-1),Math.sin(theta)]}
@@ -98,6 +98,20 @@ export function AdvancedScienceScene({model:m}:{model:MathModel}){
  if(m.type==="digestion"){
   const pts=[[280,91],[280,142],[325,192],[280,260],[280,305]],names=["Boca","Esófago","Estómago","Intestino delgado","Intestino grueso / salida"]
   return <g>{title("Recorrido del alimento · "+names[a])}<ellipse cx={280} cy={91} rx={33} ry={13} fill="#fecaca" stroke={red}/><path d="M280 105 V160 Q360 145 355 200 Q350 235 280 230 V250" stroke="#be123c" strokeWidth="20" fill="none" strokeLinecap="round"/><path d="M220 235 H340 V300 H220Z" stroke="#d97706" strokeWidth="12" fill="none" strokeLinejoin="round"/><path d="M245 250 h70 l-70 13 h70 l-70 13 h70" fill="none" stroke="#fbbf24" strokeWidth={8}/><circle cx={pts[a][0]} cy={pts[a][1]} r={9} fill={green}/>{footer("Esquema anatómico no a escala · etapas, no tiempos reales")}</g>
+ }
+ if(m.type==="neutralization"){
+ const result=neutralization(a,b,c,d),color=result.ph<6?"#fb7185":result.ph>8?"#60a5fa":"#86efac"
+ return <g>{title("Laboratorio virtual · ácido fuerte + base fuerte")}{line(155,80,155,275,"#64748b",5)}{line(100,275,210,275,"#64748b",5)}<rect x={215} y={73} width={24} height={115} rx={5} fill="#e0f2fe" stroke={blue}/><rect x={218} y={76+d*.9} width={18} height={Math.max(0,109-d*.9)} fill="#93c5fd"/>{line(227,188,227,202,blue,2)}<circle cx={227} cy={209+d%3*5} r={3} fill={blue}/><path d="M185 220 L195 295 Q227 309 259 295 L269 220" fill="none" stroke="#64748b" strokeWidth={3}/><path d="M190 243 H264 L255 293 Q227 302 199 293Z" fill={color} opacity=".75"/>{label("pH = "+f(result.ph),402,130,22)}{label("Equivalencia: "+f(result.equivalence)+" mL",402,156)}{label("Base agregada: "+d+" mL",402,180)}{footer("Modelo ideal a 25 °C, sin actividad iónica; color ilustrativo")}</g>
+ }
+ if(m.type==="mass-balance"||m.type==="respiration"){
+ const mass=m.type==="mass-balance",v=mass?massBalance(a,b,c):respiration(a,b,c)
+ const amounts=mass&&"carbon" in v?[["C",v.carbon],["O₂",v.oxygen],["CO₂",v.co2]]:"glucose" in v?[["C₆H₁₂O₆",v.glucose],["O₂",v.oxygen],["CO₂",v.co2],["H₂O",v.water]]:[]
+ const max=Math.max(1,a,b,...amounts.map(q=>Number(q[1]))),bw=420/amounts.length
+ return <g>{title(mass?"C + O₂ → CO₂":"C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O")}{line(70,290,490,290)}{amounts.map(([name,value],i)=>{const height=170*Number(value)/max;return <g key={i}><rect x={70+i*bw+12} y={290-height} width={bw-24} height={height} fill={[orange,blue,green,purple][i]} rx={4}/>{label(f(Number(value))+" mol",70+(i+.5)*bw,281-height)}{label(String(name),70+(i+.5)*bw,312)}</g>})}{footer(mass&&"initial" in v?"Masa inicial "+f(v.initial)+" g · masa final "+f(v.final)+" g (masas molares redondeadas)":"Balance global idealizado; no representa las etapas bioquímicas")}</g>
+ }
+ if(m.type==="skeleton"){
+ const color=(region:number)=>a===region?orange:"#94a3b8"
+ return <g>{title("Esqueleto humano · "+["Cráneo","Columna vertebral","Caja torácica","Extremidades superiores","Extremidades inferiores"][a])}<ellipse cx={280} cy={95} rx={27} ry={34} fill="#f8fafc" stroke={color(0)} strokeWidth={4}/><path d="M265 107 Q280 120 295 107" stroke={color(0)} fill="none"/>{Array.from({length:13},(_,i)=><rect key={i} x={274} y={128+i*8} width={12} height={7} rx={2} fill="#f8fafc" stroke={color(1)} strokeWidth={2}/>)}{Array.from({length:5},(_,i)=><path key={i} d={`M280 ${142+i*12} Q${222-i*2} ${128+i*13} ${235+i*2} ${160+i*10} M280 ${142+i*12} Q${338+i*2} ${128+i*13} ${325-i*2} ${160+i*10}`} fill="none" stroke={color(2)} strokeWidth={4}/>)}{[-1,1].map(k=><g key={k}>{line(280,139,280+k*48,145,color(3),8)}{line(280+k*48,145,280+k*70,198,color(3),8)}{line(280+k*70,198,280+k*87,241,color(3),7)}{line(280+k*18,235,280+k*25,278,color(4),10)}{line(280+k*25,278,280+k*29,321,color(4),8)}</g>)}<path d="M252 215 Q280 239 308 215 L303 244 Q280 258 257 244Z" fill="#f8fafc" stroke={color(4)} strokeWidth={4}/>{footer("Esquema regional, no atlas anatómico ni recuento de huesos")}</g>
  }
  return title("Simulación no disponible")
 }
