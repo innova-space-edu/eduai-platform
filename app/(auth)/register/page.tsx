@@ -69,7 +69,7 @@ export default function RegisterPage() {
     if (Number.isNaN(parsedBirth.getTime()) || parsedBirth > new Date()) {
       setError("La fecha de nacimiento no es válida"); setLoading(false); return
     }
-    if (isUnder18(birthDate) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guardianEmail.trim())) { setError("Indica un correo válido del representante del menor."); setLoading(false); return }
+    if (isUnder18(birthDate) && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guardianEmail.trim()) || guardianEmail.trim().toLowerCase() === email.trim().toLowerCase())) { setError("Indica un correo válido del representante, diferente del tuyo."); setLoading(false); return }
     if (!acceptedTerms || !acknowledgedDataWarning) { setError("Debes reconocer las condiciones necesarias y la advertencia sobre datos personales."); setLoading(false); return }
     if (isUnder18(birthDate) && Object.values(optionalChoices).some(Boolean)) { setError("Los permisos opcionales de menores requieren validación separada."); setLoading(false); return }
 
@@ -141,7 +141,7 @@ export default function RegisterPage() {
       router.push("/login?registered=1")
     } else {
       if (isUnder18(birthDate)) {
-        const invitation = await fetch("/api/family-consent/self/invite", {method:"POST"}).catch(() => null)
+        const invitation = await fetch("/api/family-consent/self/invite", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({guardianEmail:guardianEmail.trim()})}).catch(() => null)
         if (!invitation?.ok) setError("Cuenta creada, pero el envío familiar aún no pudo confirmarse. El acceso estará restringido.")
         router.push("/autorizacion-pendiente")
       } else router.push("/dashboard")
