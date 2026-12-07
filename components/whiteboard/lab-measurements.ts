@@ -24,6 +24,7 @@ export function densityResult(a:number,b:number,c:number,d:number){
  const weighing=Math.abs(c-100)<=30,immersed=Math.abs(c-450)<=30
  return {material:material.name,density:material.density,mass:material.density*b,scale:weighing?material.density*b:0,initial:d,final:d+(immersed?b:0),immersed,weighing}
 }
+export function sampleGeometry(a:number,b:number,c:number,d:number){const q=densityResult(a,b,c,d),size=24*Math.cbrt(b/15);return {size,y:q.immersed?Math.min(240-size/2,240-q.final*1.2+size/2+4):q.weighing?197-size/2:100}}
 export type LabMeasurement={parameters:[number,number,number,number];result:string;unit:string}
 export function normalizeMeasurements(value:unknown):LabMeasurement[]|undefined{
  if(!Array.isArray(value))return undefined
