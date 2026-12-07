@@ -1,3 +1,5 @@
+import { AdvancedScienceScene } from "./AdvancedScienceScene"
+import { advancedKinds } from "./advanced-science"
 import { motion,force,wave,refraction,circuit,elements,shells,reaction,osmoticDirection,mitosisStages,scienceDefinition,scienceTrack } from "./science-models"
 import type { MathModel } from "./smart-math"
 
@@ -111,5 +113,5 @@ export function ScienceArt({model:m,width:w,height:h}:{model:MathModel;width:num
  }
  return title("Modelo no disponible")
  }
- return <g><rect width={w} height={h} rx={14} fill="#ffffff" stroke="#cbd5e1"/><svg width={w} height={h} viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-label={def?.label||"Simulación científica"}>{body()}{track&&<g><rect x={track.x-10} y={track.y-14} width={track.length+20} height={28} rx={7} fill="white" opacity=".9"/>{line(track.x,track.y,track.x+track.length,track.y,"#94a3b8",2)}<circle cx={track.x+track.length*track.value/track.max} cy={track.y} r={5} fill={colors.green}/>{label(track.label,track.x+track.length/2,track.y-8,10)}</g>}</svg></g>
+ return <g><rect width={w} height={h} rx={14} fill="#ffffff" stroke="#cbd5e1"/><svg width={w} height={h} viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-label={def?.label||"Simulación científica"}>{advancedKinds.has(m.type)?<AdvancedScienceScene model={m}/>:body()}{track&&<g><rect x={track.x-10} y={track.y-14} width={track.length+20} height={28} rx={7} fill="white" opacity=".9"/>{line(track.x,track.y,track.x+track.length,track.y,"#94a3b8",2)}<circle cx={track.x+track.length*track.value/track.max} cy={track.y} r={5} fill={colors.green}/>{label(track.label,track.x+track.length/2,track.y-8,10)}</g>}</svg></g>
 }
