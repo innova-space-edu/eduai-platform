@@ -1,5 +1,5 @@
 import React from "react"
-import { mixResult,densityResult,densityMaterials,sampleGeometry } from "./lab-measurements"
+import { mixResult,densityResult,densityMaterials,sampleGeometry,heatResult } from "./lab-measurements"
 import type { MathModel } from "./smart-math"
 const label=(s:string,x:number,y:number,size=13,color="#334155")=><text x={x} y={y} textAnchor="middle" fontSize={size} fill={color}>{s}</text>
 const f=(n:number)=>Number(n.toFixed(3)).toString()
@@ -9,6 +9,15 @@ function Vessel({x,y,v,capacity,name,color}:{x:number;y:number;v:number;capacity
 }
 export function LabMeasurementScene({model:m}:{model:MathModel}){
  const {a,b,c,d}=m
+ if(m.type==="lab-heat"){
+ const q=heatResult(a,b,c,d)
+ const thermometer=(x:number,temp:number)=> <g><rect x={x-5} y={77} width={10} height={88} rx={5} fill="#fff" stroke="#64748b"/><rect x={x-2.5} y={162-temp*.83} width={5} height={temp*.83} rx={2.5} fill="#dc2626"/><circle cx={x} cy={166} r={8} fill="#dc2626" stroke="#991b1b"/>{label(f(temp)+" °C",x,65,13,"#991b1b")}</g>
+ return <g>{label("Calorimetría · equilibrio térmico ideal",280,25,18)}{label("Agua + agua · sin pérdidas ni calor del recipiente",280,45,11)}
+ <Vessel x={85} y={120} v={a} capacity={200} name="Agua fría (mL aprox.)" color="#60a5fa"/><Vessel x={475} y={120} v={c} capacity={200} name="Agua caliente (mL aprox.)" color="#f87171"/><Vessel x={280} y={120} v={q.mass} capacity={400} name="Mezcla (mL aprox.)" color="#a78bfa"/>
+ {thermometer(85,b)}{thermometer(475,d)}{thermometer(280,q.equilibrium)}
+ <path d="M145 183 h58 l-10 -7 m10 7 l-10 7 M415 183 h-58 l10 -7 m-10 7 l10 7" stroke="#64748b" strokeWidth="2" fill="none"/>
+ {label("T final = "+f(q.equilibrium)+" °C",280,307,15,"#1e40af")}{label("Q fría = "+f(q.qCold/1000)+" kJ · Q caliente = "+f(q.qHot/1000)+" kJ",280,328,12)}{label("ΣQ = 0 · c = 4,184 J/(g·°C) · ρ ≈ 1 g/mL",280,344,10)}</g>
+ }
  if(m.type==="lab-mix"){
  const q=mixResult(a,b)
  return <g>{label("Preparación de una dilución",280,25,18)}{label("Patrón 1 mol/L · agua sin soluto · volúmenes aditivos",280,49,12)}
