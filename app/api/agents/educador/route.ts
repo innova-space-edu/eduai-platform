@@ -36,6 +36,7 @@ import {
 } from "@/lib/school-planning-profiles"
 import { buildConnectedOAContext, resolveOAConnection } from "@/lib/planner-oa-bridge"
 import { expectedSchoolWeekLabel, getSchoolPlanningPeriodLabel, normalizeSchoolWeekLabel, schoolPlanningMonthLabel, validateSchoolPlanningWeeks } from "@/lib/school-planning-template"
+import { CALENDAR_VERSION, normalizeChileRegion, instructionalDates, calendarPrompt, chileToday, invalidScheduledDates, type CalendarOptions } from "@/lib/chile-school-calendar"
 import { buildParvulariaDateLabel, buildParvulariaPeriodGuide, parseParvulariaPlanningDocument, parvulariaHorizonLabel, serializeParvulariaPlanningDocument } from "@/lib/parvularia-planning"
 import bcepReference from "@/data/mineduc/parvularia/common/bcep_2018_reference.json"
 import { buildParvulariaKnowledgeContext, evaluateParvulariaNovelty, rememberParvulariaGeneration } from "@/lib/parvularia-knowledge"
@@ -93,6 +94,10 @@ interface EducadorConfig {
   establecimiento?: string
   ciudad?: string
   periodoId?: string
+  regionCalendario?: string
+  jecCalendario?: boolean
+  fechaInicioPlanificacion?: string
+  fechaFinPlanificacion?: string
   anioPlanificacion?: number
   weeklyOAPlan?: Array<{ key?: string; month?: string; week?: number; oaIds?: string[] }>
   parvulariaJourneyNucleos?: string[]
@@ -177,7 +182,7 @@ function ensureParvulariaJourneyNucleos(value: unknown, fallback: string): strin
   })
 }
 
-type WeeklyOAConfig = { key: string; month: string; week: number; oaIds: string[] }
+type WeeklyOAConfig = { key: string; month: string; week: number; oaIds: string[]; dates?: string[] }
 
 function ensureWeeklyOAPlan(value: unknown): WeeklyOAConfig[] {
   if (!Array.isArray(value)) return []
@@ -206,7 +211,7 @@ function buildWeeklyOAContext(params: {
       const indicators = oa.indicadores?.length ? ` Indicadores curriculares disponibles: ${oa.indicadores.join(" / ")}` : ""
       return `${oa.codigoOficial || oa.id}: ${oa.texto}${indicators}`
     }).join(" || ")
-    return `- ${schoolPlanningMonthLabel(week.month)} · semana ${week.week}: ${oaText || "SIN OA"}`
+    return `- ${schoolPlanningMonthLabel(week.month)} · semana ${week.week}${week.dates ? ` · fechas lectivas: ${week.dates.join(", ")}` : ""}: ${oaText || "SIN OA"}`
   }).join("\n")
 }
 
@@ -1463,19 +1468,27 @@ REGLAS:
   const ciudad = typeof cfg.ciudad === "string" && cfg.ciudad.trim() ? cfg.ciudad.trim() : "ANTOFAGASTA"
   const periodoId = typeof cfg.periodoId === "string" && cfg.periodoId.trim() ? cfg.periodoId.trim() : mes
   const anioPlanificacion = clampNumber(cfg.anioPlanificacion, new Date().getFullYear(), 2020, 2100)
-  const weeklyOAPlan = ensureWeeklyOAPlan(cfg.weeklyOAPlan)
+  let weeklyOAPlan = ensureWeeklyOAPlan(cfg.weeklyOAPlan)
+  const region = normalizeChileRegion(cfg.regionCalendario) || (ciudad.toLowerCase() === "antofagasta" ? "antofagasta" : undefined)
+  const calendarOptions: CalendarOptions = { region, commune: ciudad, jec: typeof cfg.jecCalendario === "boolean" ? cfg.jecCalendario : undefined, school: isBasicaMedia ? true : undefined }
+  const datedCalendar = cfg.regionCalendario !== undefined || cfg.fechaInicioPlanificacion !== undefined
   const periodLabel = getSchoolPlanningPeriodLabel(tiempoPlanificacion, periodoId, mes)
   const isStructuredParvularia = nivel === "parvularia" && mode === "planificar"
   const educadoraParvularia = typeof cfg.educadoraParvularia === "string" ? cfg.educadoraParvularia.trim() : ""
   const asistentesParvularia = typeof cfg.asistentesParvularia === "string" ? cfg.asistentesParvularia.trim() : ""
   const fechaInicioParvularia = typeof cfg.fechaInicioParvularia === "string" ? cfg.fechaInicioParvularia.trim() : ""
   const fechaFinParvularia = typeof cfg.fechaFinParvularia === "string" ? cfg.fechaFinParvularia.trim() : ""
-  const parvulariaFechas = buildParvulariaDateLabel(fechaInicioParvularia, fechaFinParvularia || fechaInicioParvularia)
+  const startDate = isStructuredParvularia ? fechaInicioParvularia : cfg.fechaInicioPlanificacion || chileToday()
+  const endDate = tiempoPlanificacion === "diaria" ? startDate : isStructuredParvularia ? fechaFinParvularia : cfg.fechaFinPlanificacion || startDate
+  const allowedDates = !isInstitutionalMacro ? instructionalDates(startDate, endDate, calendarOptions) : []
+  if (mode === "planificar" && !isInstitutionalMacro && (isStructuredParvularia || datedCalendar) && !allowedDates.length) return NextResponse.json({error:"El período no contiene días lectivos válidos. Elige otras fechas."},{status:400})
+  const parvulariaFechas = buildParvulariaDateLabel(allowedDates[0] || fechaInicioParvularia, allowedDates.at(-1) || fechaFinParvularia || fechaInicioParvularia)
   const parvulariaPeriodGuide = isStructuredParvularia && tiempoPlanificacion !== "anual"
     ? buildParvulariaPeriodGuide(
         fechaInicioParvularia,
         fechaFinParvularia || fechaInicioParvularia,
-        tiempoPlanificacion as "diaria" | "semanal" | "quincenal" | "mensual" | "semestral"
+        tiempoPlanificacion as "diaria" | "semanal" | "quincenal" | "mensual" | "semestral",
+        calendarOptions
       )
     : ""
 
@@ -1546,13 +1559,15 @@ REGLAS:
       return NextResponse.json({ error: "Completa profesor/a y horas semanales para generar el cronograma institucional." }, { status: 400 })
     }
 
-    const scheduleValidation = validateSchoolPlanningWeeks(weeklyOAPlan, tiempoPlanificacion, periodoId, mes)
+    const scheduleValidation = validateSchoolPlanningWeeks(weeklyOAPlan, tiempoPlanificacion, periodoId, mes, datedCalendar ? { ...calendarOptions, year: anioPlanificacion } : undefined)
     if (!scheduleValidation.valid) {
       return NextResponse.json({ error: scheduleValidation.error || "La distribución semanal no corresponde al período solicitado." }, { status: 400 })
     }
 
     const availableOA = getPlannerOAOptions({ nivel, curso, asignatura })
     const validOAIds = new Set(availableOA.map((oa) => oa.id))
+    if (datedCalendar) weeklyOAPlan = weeklyOAPlan.map((week, index) => ({...week, dates: scheduleValidation.expected[index]?.dates}))
+    if (!weeklyOAPlan.length) return NextResponse.json({error:"El período no tiene semanas lectivas."},{status:400})
     const invalidWeek = weeklyOAPlan.find((week) => !week.oaIds.length || week.oaIds.some((id) => !validOAIds.has(id)))
     if (invalidWeek) {
       return NextResponse.json({ error: `La semana ${invalidWeek.key} tiene OA vacíos o no válidos para ${curso} · ${asignatura}.` }, { status: 400 })
@@ -1582,7 +1597,7 @@ REGLAS:
   const documentIdentity = planningIdentity({
     module: `educador-${outputIntent}`,
     config: cfg as unknown as Record<string, unknown>,
-    resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: designTemplateId || null },
+    resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: designTemplateId || null, calendarVersion: CALENDAR_VERSION, allowedDates, region },
     message, history: history.filter(isChatHistoryItem),
     curriculum: [
       getOAs(nivel, curso, asignatura).map((oa) => ({ id: oa.id, text: oa.texto })),
@@ -1613,6 +1628,8 @@ REGLAS:
   const systemPrompt = `Eres APl, el Agente Planificador Curricular de EduAI, especializado en el curriculum oficial chileno del MINEDUC.
 
 Tu mision: generar planificaciones docentes completas, rigurosas, detalladas y directamente usables en el aula chilena real.
+
+${datedCalendar && !isInstitutionalMacro ? calendarPrompt(startDate, endDate, calendarOptions) : "No asignar actividades a sábados, domingos ni feriados chilenos."}
 
 ${topicInstruction()}
 ${buildPlanningProfilePrompt(planningProfile)}
@@ -2163,7 +2180,7 @@ REGLAS CURRICULARES:
 6. Mantén progresión pedagógica entre semanas y evita repetir literalmente indicadores u objetivos si la progresión exige profundización.
 7. Respeta el tipo de planificación seleccionado (clase, ABP/STEAM, feria, taller, campaña, salida, etc.) y distribuye sus etapas o hitos en las semanas pertinentes, siempre dentro de las cuatro columnas institucionales.
 8. No uses estructura inicio-desarrollo-cierre, minutos, rúbricas, recursos, adaptaciones, conclusiones ni secciones adicionales.
-9. No agregues ni quites semanas. Respeta exactamente el orden de la distribución entregada.
+9. No agregues ni quites semanas. Respeta exactamente el orden de la distribución entregada. Las fechas lectivas enumeradas por semana son las únicas permitidas; no asignes actividades a días excluidos.
 10. No uses el carácter "|" dentro de una celda. Separa elementos internos únicamente con <br>.
 11. Entrega la respuesta completa aunque sea extensa.
 
@@ -2176,7 +2193,7 @@ FORMATO DE SALIDA OBLIGATORIO:
 [una fila por cada semana de la distribución, en el mismo orden]
 
 REGLAS DE LAS CELDAS:
-- SEMANA / FECHA: escribe "Marzo<br>1" en la primera semana del mes y solo "2", "3", "4" en las siguientes semanas del mismo mes.
+- SEMANA / FECHA: escribe "Marzo<br>1" únicamente si el número de semana es 1; en las demás filas escribe exactamente el número de semana indicado (puede ser 2, 3, 4, 5 o 6).
 - OA: código oficial + texto completo del OA. Si hay más de uno, sepáralos con <br><br>.
 - INDICADORES DE EVALUACIÓN: cada indicador inicia con "• " y se separa con <br>.
 - OBJETIVO DE LA CLASE: cada objetivo o actividad inicia con "• " y se separa con <br>.
@@ -2841,6 +2858,14 @@ REGLAS DE LAS CELDAS:
       }
     }
 
+    if (outputIntent === "planificacion" && (datedCalendar || isStructuredParvularia)) {
+      const dates = isInstitutionalMacro ? weeklyOAPlan.flatMap(week => week.dates || []) : allowedDates
+      const checkText = isStructuredParvularia ? parseParvulariaPlanningDocument(result.text).filas.map(row => row.experienciaAprendizaje).join("\n") : result.text
+      const invalid = invalidScheduledDates(checkText, dates)
+      if (invalid.length) {
+        return NextResponse.json({error: `La IA incluyó fechas no lectivas (${invalid.slice(0,8).join(", ")}). Vuelve a generar para corregir el calendario.`, code:"PLANNING_CALENDAR_RETRY", retryable:true},{status:422})
+      }
+    }
     if (isStructuredParvularia) {
       await rememberParvulariaGeneration({
         supabase,

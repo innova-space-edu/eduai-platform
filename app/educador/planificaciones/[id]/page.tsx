@@ -127,7 +127,7 @@ function buildSavedInstitutionalMeta(item: SavedPlanning): SchoolPlanningPdfMeta
     establishment: String(saved.establecimiento || "Colegio Providencia"),
     city: String(saved.ciudad || "ANTOFAGASTA"),
     baseCurricular: `Base curricular utilizada: ${subject} ${course}, Currículum Nacional MINEDUC. Planificación organizada para ${periodLabel.toLowerCase()} con los OA seleccionados.`,
-    schedule: weeklyOAPlan.map((week) => ({ month: week.month, week: week.week })),
+    schedule: weeklyOAPlan.map((week) => ({ month: week.month, week: week.week, dates: week.dates })),
     oaByWeek: weeklyOAPlan.map((week) => ({
       oas: week.oaIds.flatMap((id) => {
         const oa = byId.get(id)

@@ -12,6 +12,7 @@ import { exportSchoolPlanningPdf, type SchoolPlanningPdfMeta } from "@/lib/schoo
 import SchoolPlanningPreview from "@/components/educador/SchoolPlanningPreview"
 import ParvulariaPlanningPreview from "@/components/educador/ParvulariaPlanningPreview"
 import { exportParvulariaPlanningPdf } from "@/lib/parvularia-planning-pdf"
+import { CHILE_REGIONS, chileToday, schoolCalendarYear, instructionalDates, schoolCalendarStatus, type ChileRegion } from "@/lib/chile-school-calendar"
 import { buildParvulariaDateLabel, calculateParvulariaEndDate, type ParvulariaPlanningHorizon } from "@/lib/parvularia-planning"
 import {
   buildPlanningHorizonText,
@@ -116,6 +117,10 @@ interface Config {
   establecimiento: string
   ciudad: string
   periodoId: string
+  regionCalendario: ChileRegion
+  jecCalendario: boolean
+  fechaInicioPlanificacion: string
+  fechaFinPlanificacion: string
   anioPlanificacion: number
   weeklyOAPlan: SchoolPlanningWeek[]
   parvulariaJourneyNucleos: string[]
@@ -153,14 +158,14 @@ export default function PlannerPage() {
   const router = useRouter()
   const supabase = useMemo(() => createClient(), [])
   const month = new Date().toLocaleString("es-CL", { month: "long" }).toLowerCase()
-  const today = new Date().toLocaleDateString("en-CA")
+  const today = chileToday()
   const [step, setStep] = useState(1)
   const [planMode, setPlanMode] = useState<PlanModeId>("clase")
   const [config, setConfig] = useState<Config>({
     nivel: "parvularia", curso: COURSES.parvularia[0], asignatura: initialSubject("parvularia", COURSES.parvularia[0]),
     contexto: "", mes: month, unidadId: "", selectedOAIds: [], selectedOATIds: [], tiempoPlanificacion: "diaria",
     sesiones: 1, duracionMinutos: 30, profesor: "", horasSemanales: "", establecimiento: "Colegio Providencia", ciudad: "ANTOFAGASTA",
-    periodoId: SCHOOL_YEAR_MONTHS.includes(month as (typeof SCHOOL_YEAR_MONTHS)[number]) ? month : "marzo", anioPlanificacion: new Date().getFullYear(), weeklyOAPlan: [],
+    periodoId: SCHOOL_YEAR_MONTHS.includes(month as (typeof SCHOOL_YEAR_MONTHS)[number]) ? month : "marzo", anioPlanificacion: schoolCalendarYear(), weeklyOAPlan: [], regionCalendario: "antofagasta", jecCalendario: true, fechaInicioPlanificacion: today, fechaFinPlanificacion: today,
     parvulariaJourneyNucleos: [
       initialSubject("parvularia", COURSES.parvularia[0]),
       initialSubject("parvularia", COURSES.parvularia[0]),
@@ -309,9 +314,9 @@ export default function PlannerPage() {
     }
     setConfig((previous) => ({
       ...previous,
-      weeklyOAPlan: buildSchoolWeekPlan(previous.tiempoPlanificacion, previous.periodoId, previous.mes, previous.weeklyOAPlan),
+      weeklyOAPlan: buildSchoolWeekPlan(previous.tiempoPlanificacion, previous.periodoId, previous.mes, previous.weeklyOAPlan, { year: previous.anioPlanificacion, region: previous.regionCalendario, jec: previous.jecCalendario, commune: previous.ciudad }),
     }))
-  }, [config.nivel, config.tiempoPlanificacion, config.periodoId, config.mes])
+  }, [config.nivel, config.tiempoPlanificacion, config.periodoId, config.mes, config.anioPlanificacion, config.regionCalendario, config.jecCalendario, config.ciudad])
 
   function selectMode(next: PlanMode) {
     setPlanMode(next.id)
@@ -494,7 +499,13 @@ export default function PlannerPage() {
     if (target >= 2 && institutionalMacro && (!config.profesor.trim() || !config.horasSemanales.trim())) return setStatus("Completa profesor/a y horas semanales para el formato institucional.")
     if (target >= 2 && isParvularia && (!config.educadoraParvularia.trim() || !config.asistentesParvularia.trim() || !config.fechaInicioParvularia)) return setStatus("Completa educadora de párvulos, asistentes y fecha de inicio.")
     if (target >= 2 && isParvularia && config.tiempoPlanificacion !== "diaria" && !config.fechaFinParvularia) return setStatus("Completa la fecha de término del período.")
+    if (target >= 2 && !institutionalMacro) {
+      const start = isParvularia ? config.fechaInicioParvularia : config.fechaInicioPlanificacion
+      const end = config.tiempoPlanificacion === "diaria" ? start : isParvularia ? config.fechaFinParvularia : config.fechaFinPlanificacion
+      if (!instructionalDates(start, end, { region: config.regionCalendario, commune: config.ciudad, jec: config.jecCalendario, school: isParvularia ? undefined : true }).length) return setStatus("El período no contiene días lectivos. Selecciona otras fechas.")
+    }
     if (target >= 4 && institutionalMacro) {
+      if (!config.weeklyOAPlan.length) return setStatus("El período seleccionado no contiene semanas lectivas.")
       const incomplete = config.weeklyOAPlan.filter((week) => week.oaIds.length === 0)
       if (incomplete.length) return setStatus(`Asigna al menos un OA a cada semana. Faltan ${incomplete.length} semana(s).`)
     }
@@ -516,7 +527,7 @@ export default function PlannerPage() {
     if (institutionalMacro) {
       const distribution = config.weeklyOAPlan.map((week) => {
         const oaText = week.oaIds.map((id) => oaOptions.find((oa) => oa.id === id)).filter(Boolean).map((oa) => `${oa!.codigoOficial || oa!.id}: ${oa!.texto}`).join(" | ")
-        return `${schoolPlanningMonthLabel(week.month)} · semana ${week.week}: ${oaText}`
+        return `${schoolPlanningMonthLabel(week.month)} · semana ${week.week} (${week.dates?.join(", ") || "sin fechas"}): ${oaText}`
       }).join("\n")
       return [
         `Genera el cronograma institucional ${periodLabel} para ${config.curso}, ${config.asignatura}.`,
@@ -691,7 +702,7 @@ export default function PlannerPage() {
       establishment: config.establecimiento,
       city: config.ciudad,
       baseCurricular: `Base curricular utilizada: ${config.asignatura} ${config.curso}, Currículum Nacional MINEDUC. Planificación organizada para ${periodLabel.toLowerCase()} con los OA seleccionados.`,
-      schedule: config.weeklyOAPlan.map((week) => ({ month: week.month, week: week.week })),
+      schedule: config.weeklyOAPlan.map((week) => ({ month: week.month, week: week.week, dates: week.dates })),
       oaByWeek: config.weeklyOAPlan.map((week) => ({
         oas: week.oaIds
           .map((id) => oaOptions.find((oa) => oa.id === id))
@@ -740,12 +751,13 @@ export default function PlannerPage() {
         <div><Label required>{config.nivel === "parvularia" ? "Núcleo base" : "Asignatura"}</Label><select value={config.asignatura} onChange={(e) => { const value = e.target.value; setConfig((p) => ({ ...p, asignatura: value, unidadId: "", selectedOAIds: [], selectedOATIds: [], parvulariaJourneyNucleos: p.nivel === "parvularia" ? [value, value, value] : p.parvulariaJourneyNucleos, parvulariaJourneyOAIds: p.nivel === "parvularia" ? [[], [], []] : p.parvulariaJourneyOAIds, parvulariaJourneyOATIds: p.nivel === "parvularia" ? [[], [], []] : p.parvulariaJourneyOATIds, weeklyOAPlan: [] })) }} className={inputClass}>{subjects.map((item) => <option key={item}>{item}</option>)}</select></div>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
-        <div><Label>Horizonte</Label><select value={config.tiempoPlanificacion} onChange={(e) => { const value = e.target.value as TiempoPlanificacion; setConfig((p) => { const leavingInstitutionalMacro = (p.nivel === "basica" || p.nivel === "media") && isSchoolPlanningMacro(p.tiempoPlanificacion) && !isSchoolPlanningMacro(value); return ({ ...p, tiempoPlanificacion: value, periodoId: value === "mensual" ? p.mes : value === "semestral" ? (["julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"].includes(p.mes) ? "segundo-semestre" : "primer-semestre") : value === "anual" ? "anio-escolar" : p.periodoId, fechaFinParvularia: p.nivel === "parvularia" && value !== "anual" ? calculateParvulariaEndDate(p.fechaInicioParvularia, value as ParvulariaPlanningHorizon) : p.fechaFinParvularia, selectedOAIds: leavingInstitutionalMacro ? [] : p.selectedOAIds, weeklyOAPlan: [] }) }) }} className={inputClass}><option value="diaria">Diaria</option><option value="semanal">Semanal</option>{isParvularia && <option value="quincenal">Quincenal</option>}<option value="mensual">Mensual</option><option value="semestral">Semestral</option>{isBasicaMedia && <option value="anual">Anual</option>}</select></div>
+        <div><Label>Horizonte</Label><select value={config.tiempoPlanificacion} onChange={(e) => { const value = e.target.value as TiempoPlanificacion; setConfig((p) => { const leavingInstitutionalMacro = (p.nivel === "basica" || p.nivel === "media") && isSchoolPlanningMacro(p.tiempoPlanificacion) && !isSchoolPlanningMacro(value); return ({ ...p, tiempoPlanificacion: value, periodoId: value === "mensual" ? p.mes : value === "semestral" ? (["julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"].includes(p.mes) ? "segundo-semestre" : "primer-semestre") : value === "anual" ? "anio-escolar" : p.periodoId, fechaFinParvularia: p.nivel === "parvularia" && value !== "anual" ? calculateParvulariaEndDate(p.fechaInicioParvularia, value as ParvulariaPlanningHorizon) : p.fechaFinParvularia, fechaFinPlanificacion: value === "diaria" || value === "semanal" ? calculateParvulariaEndDate(p.fechaInicioPlanificacion, value) : p.fechaFinPlanificacion, selectedOAIds: leavingInstitutionalMacro ? [] : p.selectedOAIds, weeklyOAPlan: [] }) }) }} className={inputClass}><option value="diaria">Diaria</option><option value="semanal">Semanal</option>{isParvularia && <option value="quincenal">Quincenal</option>}<option value="mensual">Mensual</option><option value="semestral">Semestral</option>{isBasicaMedia && <option value="anual">Anual</option>}</select></div>
         {!isParvularia && !institutionalMacro && <><div><Label>Sesiones</Label><input type="number" min={1} max={30} value={config.sesiones} onChange={(e) => setConfig((p) => ({ ...p, sesiones: Math.max(1, Number(e.target.value || 1)) }))} className={inputClass} /></div><div><Label>Minutos por sesión</Label><input type="number" min={15} max={240} step={5} value={config.duracionMinutos} onChange={(e) => setConfig((p) => ({ ...p, duracionMinutos: Math.max(15, Number(e.target.value || 45)) }))} className={inputClass} /></div></>}
         {institutionalMacro && config.tiempoPlanificacion === "mensual" && <div><Label required>Mes</Label><select value={config.periodoId} onChange={(e) => setConfig((p) => ({ ...p, periodoId: e.target.value, mes: e.target.value, weeklyOAPlan: [] }))} className={inputClass}>{SCHOOL_YEAR_MONTHS.map((item) => <option key={item} value={item}>{schoolPlanningMonthLabel(item)}</option>)}</select></div>}
         {institutionalMacro && config.tiempoPlanificacion === "semestral" && <div><Label required>Periodo</Label><select value={config.periodoId} onChange={(e) => setConfig((p) => ({ ...p, periodoId: e.target.value, weeklyOAPlan: [] }))} className={inputClass}>{SCHOOL_SEMESTER_OPTIONS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></div>}
         {institutionalMacro && config.tiempoPlanificacion === "anual" && <div><Label>Periodo</Label><div className="rounded-xl border-2 border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold text-slate-700">Año escolar · marzo a diciembre</div></div>}
       </div>
+      <div className="rounded-2xl border-2 border-slate-300 bg-slate-50 p-4 space-y-3"><p className="font-black">Calendario lectivo chileno</p><div className="grid gap-3 md:grid-cols-2"><div><Label>Región</Label><select value={config.regionCalendario} onChange={e => setConfig(p => ({ ...p, regionCalendario: e.target.value as ChileRegion, weeklyOAPlan: [] }))} className={inputClass}>{CHILE_REGIONS.map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></div>{!isParvularia && <div><Label>Jornada escolar</Label><select value={config.jecCalendario ? "jec" : "sin-jec"} onChange={e => setConfig(p => ({ ...p, jecCalendario: e.target.value === "jec", weeklyOAPlan: [] }))} className={inputClass}><option value="jec">Con JEC</option><option value="sin-jec">Sin JEC</option></select></div>}{!institutionalMacro && !isParvularia && <><div><Label required>Fecha de inicio</Label><input type="date" value={config.fechaInicioPlanificacion} onChange={e => setConfig(p => ({ ...p, fechaInicioPlanificacion: e.target.value, fechaFinPlanificacion: calculateParvulariaEndDate(e.target.value, p.tiempoPlanificacion as ParvulariaPlanningHorizon) }))} className={inputClass}/></div>{config.tiempoPlanificacion !== "diaria" && <div><Label required>Fecha de término</Label><input type="date" min={config.fechaInicioPlanificacion} value={config.fechaFinPlanificacion} onChange={e => setConfig(p => ({...p, fechaFinPlanificacion: e.target.value}))} className={inputClass}/></div>}</>}</div><p className="text-xs text-slate-600">{schoolCalendarStatus(institutionalMacro ? config.anioPlanificacion : Number((isParvularia ? config.fechaInicioParvularia : config.fechaInicioPlanificacion).slice(0,4)), config.regionCalendario)} Se excluyen fines de semana y feriados.</p></div>
       {isParvularia && <div className="rounded-2xl border-2 border-rose-300 bg-rose-50 p-5">
         <div className="mb-4"><p className="font-black text-rose-950">Datos de la plantilla parvularia</p><p className="mt-1 text-sm text-rose-900">Estos datos aparecerán en el encabezado del documento, igual que en la planificación de referencia.</p></div>
         <div className="grid gap-4 md:grid-cols-2">
@@ -902,7 +914,7 @@ export default function PlannerPage() {
         {Object.entries(weeklyPlanByMonth).map(([monthName, weeks]) => <div key={monthName} className="overflow-hidden rounded-2xl border-2 border-slate-300">
           <div className="bg-[#fce4d6] px-4 py-3"><p className="font-black">{schoolPlanningMonthLabel(monthName)}</p><p className="text-xs text-slate-700">Selecciona al menos un OA por semana.</p></div>
           <div className="divide-y divide-slate-200">{weeks.map((week) => <div key={week.key} className="p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black">Semana {week.week}</p><span className={`rounded-full px-2.5 py-1 text-xs font-black ${week.oaIds.length ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>{week.oaIds.length ? `${week.oaIds.length} OA asignado(s)` : "Falta OA"}</span></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><p className="font-black">Semana {week.week}{week.dates?.length ? ` · ${week.dates.map(d => d.slice(8)).join(", ")} (${week.dates.length} días lectivos)` : ""}</p><span className={`rounded-full px-2.5 py-1 text-xs font-black ${week.oaIds.length ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>{week.oaIds.length ? `${week.oaIds.length} OA asignado(s)` : "Falta OA"}</span></div>
             <div className="mt-3 flex flex-wrap gap-2">{selectedOA.map((oa) => { const active = week.oaIds.includes(oa.id); return <button key={oa.id} type="button" onClick={() => toggleWeekOA(week.key, oa.id)} className={`rounded-xl border-2 px-3 py-2 text-left text-xs font-bold transition ${active ? "border-emerald-700 bg-emerald-50 text-emerald-900" : "border-slate-300 bg-white text-slate-700 hover:border-emerald-500"}`}><span className="mr-1">{active ? "✓" : "+"}</span>{oa.codigoOficial || oa.id}</button> })}</div>
           </div>)}</div>
         </div>)}

@@ -171,7 +171,7 @@ function parseBlocks(content: string) {
             .trim()
             .slice(1, -1)
             .split("|")
-            .map((cell) => stripMarkdown(cell.trim()))
+            .map((cell) => cell.trim().replace(/<br\s*\/?\s*>/gi, "\n").split("\n").map(stripMarkdown).join("\n"))
         )
         i += 1
       }
@@ -338,37 +338,60 @@ function drawListPanel(doc: jsPDF, rows: string[][], x: number, y: number, width
 
 function drawTable(doc: jsPDF, rows: string[][], x: number, y: number, width: number) {
   if (!rows.length) return y
-  const colCount = Math.min(Math.max(...rows.map((row) => row.length)), 5)
-  const colWidth = width / Math.max(colCount, 1)
-
-  rows.forEach((row, rowIndex) => {
-    const normalized = [...row].slice(0, colCount)
-    while (normalized.length < colCount) normalized.push("")
-
-    const heights = normalized.map((cell) => {
-      doc.setFont("helvetica", rowIndex === 0 ? "bold" : "normal")
-      doc.setFontSize(8.4)
-      const lines = doc.splitTextToSize(stripMarkdown(cell), colWidth - 6) as string[]
-      return Math.max(12, lines.length * 4.4 + 6)
-    })
-
-    const rowHeight = Math.max(...heights)
-    y = ensurePage(doc, y, rowHeight + 6)
-
-    normalized.forEach((cell, colIndex) => {
+  const colCount = Math.max(1, ...rows.map((row) => row.length))
+  const colWidth = width / colCount
+  // Do not silently drop columns. Reject a table too wide to remain readable.
+  if (colWidth < 12) throw new Error("La tabla tiene demasiadas columnas para el tamaño de página.")
+  const fontSize = Math.min(8.4, Math.max(6.5, colWidth * 0.3))
+  const lineHeight = fontSize * 0.48
+  const padding = Math.min(3, colWidth / 6)
+  const bottom = doc.internal.pageSize.getHeight() - 16
+  const measure = (row: string[], header: boolean) => {
+    doc.setFont("helvetica", header ? "bold" : "normal")
+    doc.setFontSize(fontSize)
+    return Array.from({ length: colCount }, (_, index) =>
+      (row[index] || "").split("\n").flatMap(line =>
+        line.trim() ? doc.splitTextToSize(stripMarkdown(line), colWidth - padding * 2) as string[] : [""]))
+  }
+  const header = measure(rows[0], true)
+  const headerCount = Math.max(...header.map(cell => cell.length))
+  const heightFor = (count: number) => Math.max(10, count * lineHeight + 6)
+  const drawChunk = (cells: string[][], offset: number, count: number, rowIndex: number) => {
+    const height = heightFor(count)
+    cells.forEach((cell, colIndex) => {
       const cellX = x + colIndex * colWidth
       const fill = rowIndex === 0 ? COLORS.softBlue : rowIndex % 2 === 0 ? COLORS.white : COLORS.page
-      drawRoundedBox(doc, cellX, y, colWidth - 1.4, rowHeight, fill, COLORS.line, 3)
+      drawRoundedBox(doc, cellX, y, colWidth - 1, height, fill, COLORS.line, 1.5)
       doc.setFont("helvetica", rowIndex === 0 ? "bold" : "normal")
-      doc.setFontSize(8.4)
+      doc.setFontSize(fontSize)
       setText(doc, rowIndex === 0 ? COLORS.ink : COLORS.body)
-      const lines = doc.splitTextToSize(stripMarkdown(cell), colWidth - 6) as string[]
-      doc.text(lines, cellX + 3, y + 5.2)
+      cell.slice(offset, offset + count).forEach((line, index) => {
+        doc.text(line, cellX + padding, y + 4.5 + index * lineHeight)
+      })
     })
-
-    y += rowHeight + 2
+    y += height + 2
+  }
+  const nextPage = (repeatHeader: boolean) => {
+    y = ensurePage(doc, bottom, 1)
+    if (repeatHeader && heightFor(headerCount) + 12 <= bottom - y) drawChunk(header, 0, headerCount, 0)
+  }
+  rows.forEach((row, rowIndex) => {
+    const cells = rowIndex === 0 ? header : measure(row, false)
+    const total = Math.max(...cells.map(cell => cell.length))
+    let offset = 0
+    while (offset < total) {
+      let available = Math.floor((bottom - y - 8) / lineHeight)
+      if (available < 1 || bottom - y < 12) {
+        nextPage(rowIndex !== 0)
+        available = Math.floor((bottom - y - 8) / lineHeight)
+      }
+      const count = Math.min(total - offset, available)
+      if (count < 1 || heightFor(count) + 2 > bottom - y) throw new Error("No hay espacio para continuar la tabla.")
+      drawChunk(cells, offset, count, rowIndex)
+      offset += count
+      if (offset < total) nextPage(rowIndex !== 0)
+    }
   })
-
   return y + 2
 }
 
@@ -398,7 +421,7 @@ function shouldSkipDuplicate(blockText: string | undefined, meta: PlanningPdfMet
   return Boolean(a && b && (a === b || b.includes(a) || a.includes(b)))
 }
 
-export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string) {
+export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string, download = true) {
   const doc = new jsPDF({ unit: "mm", format: "a4" })
   const pageWidth = doc.internal.pageSize.getWidth()
   const pageHeight = doc.internal.pageSize.getHeight()
@@ -498,5 +521,6 @@ export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string) 
   drawFooter(doc, meta, pdfDesignFooterLabel(design))
 
   const fileName = `${safe(meta.title || "planificacion").toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi, "-")}.pdf`
-  doc.save(fileName)
+  if (download) doc.save(fileName)
+  return doc
 }

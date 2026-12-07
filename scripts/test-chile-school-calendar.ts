@@ -1,0 +1,45 @@
+import { strict as assert } from "node:assert"
+import { chileHolidays, closedReason, instructionalDates, invalidScheduledDates, CHILE_REGIONS, hasHolidayCoverage } from "../lib/chile-school-calendar"
+import { buildParvulariaPeriodGuide } from "../lib/parvularia-planning"
+import { buildSchoolWeekPlan, validateSchoolPlanningWeeks } from "../lib/school-planning-template"
+
+for (const year of [2026,2027,2028,2029,2030]) {
+  assert(hasHolidayCoverage(year))
+  assert(chileHolidays(year).has(year + "-12-25"))
+}
+for (const d of ["2027-01-01","2027-03-26","2027-05-21","2027-06-21","2027-06-28","2027-09-17","2027-10-11","2027-12-08"]) assert(chileHolidays(2027).has(d),d)
+assert.equal(chileHolidays(2027).size,17)
+assert(chileHolidays(2028).has("2028-06-20"))
+assert(chileHolidays(2029).has("2029-09-17"))
+assert(chileHolidays(2030).has("2030-09-20"))
+assert(chileHolidays(2027,"arica").has("2027-06-07"))
+assert(!chileHolidays(2027,"antofagasta").has("2027-06-07"))
+assert(chileHolidays(2027,"nuble","Chillán").has("2027-08-20"))
+assert(!chileHolidays(2027,"nuble","San Carlos").has("2027-08-20"))
+const ant = {year:2027,region:"antofagasta",jec:true,school:true} as const
+assert.deepEqual(instructionalDates("2027-09-13","2027-09-19",ant),["2027-09-13","2027-09-14","2027-09-15","2027-09-16"])
+assert.deepEqual(instructionalDates("2027-07-05","2027-07-20",ant),[])
+assert.deepEqual(instructionalDates("2027-07-19","2027-07-23",ant),["2027-07-21","2027-07-22","2027-07-23"])
+assert(closedReason("2027-03-02",ant))
+assert(closedReason("2027-12-06",ant))
+assert(!closedReason("2027-12-06",{...ant,jec:false}))
+for (const [region] of CHILE_REGIONS) assert(closedReason("2027-07-16",{region}),region)
+assert(closedReason("2027-08-03",{region:"araucania"}))
+assert(!closedReason("2027-08-04",{region:"araucania"}))
+assert(!buildParvulariaPeriodGuide("2027-09-17","2027-09-17","diaria"))
+const guide=buildParvulariaPeriodGuide("2027-09-13","2027-09-19","semanal",ant)
+assert(!/viernes|sábado|domingo/i.test(guide.replace(/fines de semana, feriados, recesos o fechas que no figuren en esta lista\./,"")))
+assert(guide.includes("Lunes"))
+const first=buildSchoolWeekPlan("semestral","primer-semestre","marzo",[],ant)
+const second=buildSchoolWeekPlan("semestral","segundo-semestre","marzo",[],ant)
+const a=first.flatMap(w=>w.dates||[]), b=second.flatMap(w=>w.dates||[])
+assert(a.includes("2027-07-02"))
+assert(b.includes("2027-07-21"))
+assert(!a.some(day=>b.includes(day)))
+assert([...a,...b].every(day=>!closedReason(day,ant)))
+assert(validateSchoolPlanningWeeks(first,"semestral","primer-semestre","marzo",ant).valid)
+assert(!validateSchoolPlanningWeeks(first.slice(1),"semestral","primer-semestre","marzo",ant).valid)
+assert.deepEqual(invalidScheduledDates("Lunes 13 de septiembre: actividad",["2027-09-13"]),[])
+assert.equal(invalidScheduledDates("Viernes 17 de septiembre: evaluación",["2027-09-13"]).length,1)
+assert.equal(invalidScheduledDates("Actividad 2027-09-18",["2027-09-13"]).length,1)
+console.log("[school-calendar] Feriados 2026–2030, 16 regiones, recesos, semanas reales y validación OK")

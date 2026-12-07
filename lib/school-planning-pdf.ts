@@ -11,7 +11,7 @@ export interface SchoolPlanningPdfMeta {
   establishment?: string
   city?: string
   baseCurricular?: string
-  schedule?: Array<{ month: string; week: number }>
+  schedule?: Array<{ month: string; week: number; dates?: string[] }>
   oaByWeek?: Array<{ oas: Array<{ code: string; text: string }> }>
   preferContentRows?: boolean
 }
@@ -162,7 +162,7 @@ export function buildSchoolPlanningRenderRows(
     const oa = meta.preferContentRows ? row.oa : officialOA || row.oa
 
     return {
-      week: cleanSchoolPlanningCell(week),
+      week: scheduled?.dates?.length ? `${scheduled.month} · semana ${scheduled.week}\n${scheduled.dates.map(date => date.slice(8) + "/" + date.slice(5,7)).join(", ")}` : cleanSchoolPlanningCell(week),
       oa: cleanSchoolPlanningCell(oa),
       indicators: cleanSchoolPlanningCell(row.indicators),
       objective: cleanSchoolPlanningCell(row.objective),
@@ -171,10 +171,10 @@ export function buildSchoolPlanningRenderRows(
 }
 
 function wrapCell(doc: jsPDF, value: string, width: number) {
-  const logicalLines = cleanSchoolPlanningCell(value).split("\n").filter((line) => line.trim().length > 0)
+  const logicalLines = cleanSchoolPlanningCell(value).split("\n")
   const result: string[] = []
   for (const line of logicalLines.length ? logicalLines : [""]) {
-    const wrapped = doc.splitTextToSize(line, width) as string[]
+    const wrapped = line.trim() ? doc.splitTextToSize(line, width) as string[] : [""]
     result.push(...wrapped)
   }
   return result.length ? result : [""]
@@ -187,7 +187,7 @@ function drawCell(
   width: number,
   height: number,
   text: string,
-  options: { bold?: boolean; center?: boolean; fill?: [number, number, number]; fontSize?: number } = {}
+  options: { bold?: boolean; center?: boolean; fill?: [number, number, number]; fontSize?: number; lines?: string[] } = {}
 ) {
   if (options.fill) {
     doc.setFillColor(...options.fill)
@@ -200,7 +200,7 @@ function drawCell(
   doc.setFontSize(options.fontSize || 6.2)
   doc.setTextColor(...BLACK)
 
-  const lines = wrapCell(doc, text, width - 3.4)
+  const lines = options.lines || wrapCell(doc, text, width - 3.4)
   const fontSize = options.fontSize || 6.2
   const lineHeight = fontSize * 0.43
   const textBlockHeight = lines.length * lineHeight
@@ -218,19 +218,10 @@ function drawCell(
   })
 }
 
-function calculateRowHeight(doc: jsPDF, row: SchoolPlanningPdfRow, widths: number[]) {
-  const values = [row.week, row.oa, row.indicators, row.objective]
-  const fontSizes = [6.6, 6.1, 6.1, 6.1]
-
-  const requiredHeights = values.map((value, index) => {
-    doc.setFont("helvetica", index === 0 ? "bold" : "normal")
-    doc.setFontSize(fontSizes[index])
-    const lines = wrapCell(doc, value, widths[index] - 3.4)
-    const lineHeight = fontSizes[index] * 0.43
-    return lines.length * lineHeight + 4.6
-  })
-
-  return Math.max(11, ...requiredHeights)
+function measureCell(doc: jsPDF, value: string, width: number, fontSize: number, bold = false) {
+  doc.setFont("helvetica", bold ? "bold" : "normal")
+  doc.setFontSize(fontSize)
+  return wrapCell(doc, value, width - 3.4)
 }
 
 function drawInstitutionHeader(doc: jsPDF, meta: SchoolPlanningPdfMeta, x: number, width: number) {
@@ -249,10 +240,8 @@ function drawInstitutionHeader(doc: jsPDF, meta: SchoolPlanningPdfMeta, x: numbe
 }
 
 function drawTableHeader(doc: jsPDF, meta: SchoolPlanningPdfMeta, x: number, y: number, width: number, widths: number[]) {
-  const titleHeight = 7.2
-  const periodHeight = 6.3
-  const metaHeight = 6.4
-  const colsHeight = 7.0
+  const titleHeight = Math.max(8, measureCell(doc, `CRONOGRAMA ${meta.year}`, width, 13.6, true).length * 13.6 * 0.43 + 3)
+  const periodHeight = Math.max(8, measureCell(doc, meta.periodLabel, width, 11.3, true).length * 11.3 * 0.43 + 3)
 
   drawCell(doc, x, y, width, titleHeight, `CRONOGRAMA ${meta.year}`, { bold: true, center: true, fontSize: 13.6 })
   y += titleHeight
@@ -265,24 +254,26 @@ function drawTableHeader(doc: jsPDF, meta: SchoolPlanningPdfMeta, x: number, y: 
     `HORAS: ${meta.hours || ""}`,
     `CURSO: ${meta.course || ""}`,
   ]
+  const metaHeight = Math.max(8, ...metaValues.map((value, index) => measureCell(doc, value, widths[index], 8).length * 8 * 0.43 + 4.6))
   let cursorX = x
   metaValues.forEach((value, index) => {
-    drawCell(doc, cursorX, y, widths[index], metaHeight, value, { fontSize: 6.6 })
+    drawCell(doc, cursorX, y, widths[index], metaHeight, value, { fontSize: 8 })
     cursorX += widths[index]
   })
   y += metaHeight
 
   const headers = ["SEMANA\nFECHA", "OA", "INDICADORES DE EVALUACIÓN", "OBJETIVO DE LA CLASE"]
+  const colsHeight = Math.max(9, ...headers.map((value, index) => measureCell(doc, value, widths[index], 8.5, true).length * 8.5 * 0.43 + 3))
   cursorX = x
   headers.forEach((value, index) => {
-    drawCell(doc, cursorX, y, widths[index], colsHeight, value, { bold: true, center: true, fill: LILAC, fontSize: 7.0 })
+    drawCell(doc, cursorX, y, widths[index], colsHeight, value, { bold: true, center: true, fill: LILAC, fontSize: 8.5 })
     cursorX += widths[index]
   })
 
   return y + colsHeight
 }
 
-export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, content: string) {
+export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, content: string, download = true) {
   const rows = buildSchoolPlanningRenderRows(meta, content)
 
   const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" })
@@ -295,38 +286,58 @@ export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, conte
   drawInstitutionHeader(doc, meta, marginX, tableWidth)
   let y = drawTableHeader(doc, meta, marginX, 18.5, tableWidth, widths)
 
-  rows.forEach((row, index) => {
-    const height = calculateRowHeight(doc, row, widths)
-    if (y + height > pageHeight - 10) {
-      doc.addPage("a4", "landscape")
-      drawInstitutionHeader(doc, meta, marginX, tableWidth)
-      y = drawTableHeader(doc, meta, marginX, 18.5, tableWidth, widths)
-    }
+  const bottom = pageHeight - 10
+  const tableTop = y
+  const fontSizes = [8.5, 8.2, 8.2, 8.2]
+  const lineHeight = Math.max(...fontSizes) * 0.43
+  const nextPage = () => {
+    doc.addPage("a4", "landscape")
+    drawInstitutionHeader(doc, meta, marginX, tableWidth)
+    const top = drawTableHeader(doc, meta, marginX, 18.5, tableWidth, widths)
+    if (bottom - top < lineHeight + 5) throw new Error("El encabezado no deja espacio para el contenido.")
+    return top
+  }
+  if (bottom - y < lineHeight + 5) throw new Error("El encabezado no deja espacio para el contenido.")
 
+  for (const row of rows) {
     const values = [row.week, row.oa, row.indicators, row.objective]
-    let cursorX = marginX
-    values.forEach((value, colIndex) => {
-      drawCell(doc, cursorX, y, widths[colIndex], height, value, {
-        bold: colIndex === 0,
-        center: colIndex === 0,
-        fontSize: colIndex === 0 ? 6.6 : 6.1,
-      })
-      cursorX += widths[colIndex]
-    })
-    y += height
-
-    if (index === rows.length - 1) {
-      const base = meta.baseCurricular || `Base curricular utilizada: ${meta.subject} ${meta.course}, Currículum Nacional MINEDUC. Planificación organizada según los OA seleccionados para el período.`
-      if (y + 6 > pageHeight - 5) {
-        doc.addPage("a4", "landscape")
-        y = 7
+    const lines = values.map((value, index) => measureCell(doc, value, widths[index], fontSizes[index], index === 0))
+    const total = Math.max(...lines.map((cell) => cell.length))
+    let offset = 0
+    while (offset < total) {
+      let available = Math.floor((bottom - y - 5) / lineHeight)
+      if (available < 2 || (offset === 0 && total > available && total <= Math.floor((bottom - tableTop - 5) / lineHeight))) {
+        y = nextPage()
+        available = Math.floor((bottom - y - 5) / lineHeight)
       }
-      doc.setFont("helvetica", "italic")
-      doc.setFontSize(5.4)
-      doc.setTextColor(...BLACK)
-      doc.text(doc.splitTextToSize(base, tableWidth), marginX, y + 3.2)
+      const count = Math.min(total - offset, available)
+      if (count < 1) throw new Error("No hay espacio para continuar la tabla.")
+      const height = count * lineHeight + 5
+      let cursorX = marginX
+      lines.forEach((cell, colIndex) => {
+        drawCell(doc, cursorX, y, widths[colIndex], height, "", {
+          bold: colIndex === 0,
+          center: colIndex === 0,
+          fontSize: fontSizes[colIndex],
+          lines: cell.slice(offset, offset + count),
+        })
+        cursorX += widths[colIndex]
+      })
+      y += height
+      offset += count
+      if (offset < total) y = nextPage()
     }
-  })
+  }
+
+  const base = meta.baseCurricular || `Base curricular utilizada: ${meta.subject} ${meta.course}, Currículum Nacional MINEDUC. Planificación organizada según los OA seleccionados para el período.`
+  doc.setFont("helvetica", "italic")
+  doc.setFontSize(7)
+  doc.setTextColor(...BLACK)
+  for (const line of doc.splitTextToSize(base, tableWidth) as string[]) {
+    if (y + 4 > bottom) { doc.addPage("a4", "landscape"); y = 7 }
+    doc.text(line, marginX, y + 3.2)
+    y += 3.5
+  }
 
   const safe = `${meta.subject}-${meta.course}-${meta.year}`
     .normalize("NFD")
@@ -335,5 +346,6 @@ export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, conte
     .replace(/^-+|-+$/g, "")
     .toLowerCase()
 
-  doc.save(`planificacion-${safe}.pdf`)
+  if (download) doc.save(`planificacion-${safe}.pdf`)
+  return doc
 }

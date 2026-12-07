@@ -1,4 +1,5 @@
 import type { TiempoPlanificacion } from "@/lib/planificador-curriculum"
+import { instructionalDates, calendarDate, winterRecess, type CalendarOptions } from "@/lib/chile-school-calendar"
 
 export type SchoolPlanningHorizon = Extract<TiempoPlanificacion, "mensual" | "semestral" | "anual">
 
@@ -7,6 +8,7 @@ export interface SchoolPlanningWeek {
   month: string
   week: number
   oaIds: string[]
+  dates?: string[]
 }
 
 export const SCHOOL_YEAR_MONTHS = [
@@ -76,10 +78,35 @@ export function buildSchoolWeekPlan(
   horizon: TiempoPlanificacion,
   periodoId: string,
   fallbackMonth = "marzo",
-  previous: SchoolPlanningWeek[] = []
+  previous: SchoolPlanningWeek[] = [],
+  calendar?: CalendarOptions & { year: number }
 ): SchoolPlanningWeek[] {
   const previousByKey = new Map(previous.map((item) => [item.key, item]))
   const months = getSchoolPlanningMonths(horizon, periodoId, fallbackMonth)
+  // Preserve legacy saved chronograms when no calendar was provided.
+  if (calendar) {
+    const year = calendar.year
+    const recess = winterRecess(year, calendar.region)
+    const actualMonths = horizon === "semestral" && recess && periodoId !== "segundo-semestre" && recess.start.slice(5,7) === "07" ? [...months, "julio"] : months
+    return actualMonths.flatMap(month => {
+      const monthIndex = SCHOOL_YEAR_MONTHS.indexOf(month as typeof SCHOOL_YEAR_MONTHS[number]) + 3
+      if (monthIndex < 3) return []
+      const prefix = `${year}-${String(monthIndex).padStart(2,"0")}`
+      const end = new Date(Date.UTC(year,monthIndex,0)).getUTCDate()
+      const firstDay = calendarDate(`${prefix}-01`)!
+      const mondayOffset = (firstDay.getUTCDay()+6)%7
+      const dates = instructionalDates(`${prefix}-01`,`${prefix}-${end}`,{...calendar,school:true}).filter(value => {
+        if(!recess||horizon!=="semestral") return true
+        return periodoId==="segundo-semestre" ? value>recess.end : value<recess.start
+      })
+      const groups = new Map<number,string[]>()
+      for (const day of dates) {
+        const week = 1+Math.floor((Number(day.slice(-2))-1+mondayOffset)/7)
+        groups.set(week,[...(groups.get(week)||[]),day])
+      }
+      return [...groups].map(([week, dates])=>{const key=`${month}-${week}`;return {key,month,week,dates,oaIds:previousByKey.get(key)?.oaIds||[]}})
+    })
+  }
   return months.flatMap((month) =>
     [1, 2, 3, 4].map((week) => {
       const key = `${month}-${week}`
@@ -113,9 +140,10 @@ export function validateSchoolPlanningWeeks(
   actual: SchoolPlanningWeek[],
   horizon: TiempoPlanificacion,
   periodoId: string,
-  fallbackMonth = "marzo"
+  fallbackMonth = "marzo",
+  calendar?: CalendarOptions & { year: number }
 ) {
-  const expected = buildSchoolWeekPlan(horizon, periodoId, fallbackMonth)
+  const expected = buildSchoolWeekPlan(horizon, periodoId, fallbackMonth, [], calendar)
   if (actual.length !== expected.length) {
     return { valid: false, error: `Se esperaban ${expected.length} semanas y se recibieron ${actual.length}.`, expected }
   }

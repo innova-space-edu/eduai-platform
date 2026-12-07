@@ -2,6 +2,7 @@
 
 import { toPng } from "html-to-image"
 import { jsPDF } from "jspdf"
+import { buildVisualPlanningDocx, type VisualPlanningPage } from "@/lib/planning-visual-docx"
 import { useRouter } from "next/navigation"
 import {
   useCallback,
@@ -1380,7 +1381,34 @@ export default function PlanningPreviewEditorPage() {
     })
   }, [updateSelected])
 
-  const exportPdf = useCallback(async () => {
+  const captureVisualPage = useCallback(async (page: PlanningPreviewPage): Promise<VisualPlanningPage> => {
+    const node = pageRefs.current.get(page.id)
+    if (!node) throw new Error("No se pudo preparar una página para exportación.")
+    const dimensions = getPlanningPageDimensions(page.paper, page.orientation)
+    await Promise.all(Array.from(node.querySelectorAll("img")).map(async (image) => {
+      if (image.decode) await image.decode()
+    }))
+    const dataUrl = await toPng(node, {
+      width: dimensions.width,
+      height: dimensions.height,
+      style: {
+        width: `${dimensions.width}px`,
+        height: `${dimensions.height}px`,
+        transform: "none",
+        transformOrigin: "top left",
+        boxShadow: "none",
+        borderColor: "transparent",
+        backgroundImage: "none",
+      },
+      pixelRatio: 2,
+      cacheBust: true,
+      backgroundColor: page.background,
+      filter: (element) => !(element instanceof HTMLElement && element.dataset.editorChrome === "true"),
+    })
+    return { ...dimensions, dataUrl }
+  }, [])
+
+  const exportVisual = useCallback(async (format: "pdf" | "docx") => {
     const current = documentRef.current
     if (!current || exporting) return
     setExporting(true)
@@ -1389,42 +1417,33 @@ export default function PlanningPreviewEditorPage() {
     setEditingId("")
     try {
       await window.document.fonts?.ready
-      await new Promise((resolve) => window.setTimeout(resolve, 120))
-      let pdf: jsPDF | null = null
-      for (let index = 0; index < current.pages.length; index += 1) {
-        const page = current.pages[index]
-        const node = pageRefs.current.get(page.id)
-        if (!node) continue
-        const dimensions = getPlanningPageDimensions(page.paper, page.orientation)
-        const dataUrl = await toPng(node, {
-          pixelRatio: 2,
-          cacheBust: true,
-          backgroundColor: page.background,
-          filter: (element) => !(element instanceof HTMLElement && element.dataset.editorChrome === "true"),
-        })
-        if (!pdf) {
-          pdf = new jsPDF({
-            orientation: dimensions.width > dimensions.height ? "landscape" : "portrait",
-            unit: "px",
-            format: [dimensions.width, dimensions.height],
-            compress: true,
-            hotfixes: ["px_scaling"],
-          })
-        } else {
-          pdf.addPage([dimensions.width, dimensions.height], dimensions.width > dimensions.height ? "landscape" : "portrait")
+      await new Promise<void>(resolve => window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve())))
+      const pages: VisualPlanningPage[] = []
+      for (const page of current.pages) pages.push(await captureVisualPage(page))
+      if (!pages.length) throw new Error("No hay páginas para exportar.")
+      const name = safeFileName(current.title)
+      if (format === "docx") {
+        const bytes = new Uint8Array(buildVisualPlanningDocx(pages))
+        downloadBlob(new Blob([bytes.buffer], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), `${name}.docx`)
+      } else {
+        let pdf: jsPDF | null = null
+        for (const { width, height, dataUrl } of pages) {
+          const orientation = width > height ? "landscape" : "portrait"
+          if (!pdf) pdf = new jsPDF({ orientation, unit: "px", format: [width, height], compress: true, hotfixes: ["px_scaling"] })
+          else pdf.addPage([width, height], orientation)
+          pdf.addImage(dataUrl, "PNG", 0, 0, width, height, undefined, "FAST")
         }
-        pdf.addImage(dataUrl, "PNG", 0, 0, dimensions.width, dimensions.height, undefined, "FAST")
+        pdf?.save(`${name}.pdf`)
       }
-      pdf?.save(`${safeFileName(current.title)}.pdf`)
-      flash("PDF descargado")
+      flash(format === "docx" ? "Word visual descargado" : "PDF descargado")
     } catch (error) {
-      console.error("Error al exportar PDF:", error)
-      flash("No se pudo generar el PDF")
+      console.error("Error al exportar planificación:", error)
+      flash(format === "docx" ? "No se pudo generar Word" : "No se pudo generar el PDF")
     } finally {
       setExporting(false)
       setSelectedIds(previousSelection)
     }
-  }, [exporting, flash])
+  }, [exporting, flash, captureVisualPage])
 
   const exportWord = useCallback(() => {
     const current = documentRef.current
@@ -1954,8 +1973,10 @@ export default function PlanningPreviewEditorPage() {
         </section>
         <section className={styles.panelSection}>
           <h3>Descargar</h3>
-          <button className={styles.pdfButton} disabled={exporting} onClick={exportPdf}>{exporting ? "Generando PDF…" : "📄 Descargar PDF"}</button>
-          <button className={styles.wordButton} onClick={exportWord}>📝 Descargar Word (.doc)</button>
+          <button className={styles.pdfButton} disabled={exporting} onClick={() => exportVisual("pdf")}>{exporting ? "Exportando…" : "📄 Descargar PDF"}</button>
+          <button className={styles.wordButton} disabled={exporting} onClick={() => exportVisual("docx")}>📝 Word visual (.docx)</button>
+          <p className="text-xs text-slate-500">Conserva el diseño exacto como imágenes de página. Para editar texto, usa la opción compatible.</p>
+          <button className={styles.toolButton} disabled={exporting} onClick={exportWord}>Word editable (.doc, diseño aproximado)</button>
           <button className={styles.toolButton} onClick={() => window.print()}>🖨️ Imprimir</button>
         </section>
         <section className={styles.panelSection}>
