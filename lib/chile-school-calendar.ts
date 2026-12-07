@@ -55,7 +55,7 @@ export function chileHolidays(year: number, region?: ChileRegion, commune?: stri
 }
 export type CalendarOptions = { region?: ChileRegion; commune?: string; jec?: boolean; school?: boolean; extraClosed?: string[] }
 type Recess = { start:string; end:string }
-function winterRecess(year:number,region?:ChileRegion): Recess | undefined {
+export function winterRecess(year:number,region?:ChileRegion): Recess | undefined {
   if(year===2026 && region==="antofagasta")return {start:"2026-07-06",end:"2026-07-17"}
   if(year!==2027||!region)return undefined
   if(region==="arica"||region==="tarapaca")return {start:"2027-07-12",end:"2027-07-27"}
@@ -67,7 +67,7 @@ export function schoolCalendarStatus(year:number,region?:ChileRegion): string {
   if(year===2027&&region==="antofagasta")return "Calendario regional 2027 publicado (régimen semestral; verificar adecuaciones del establecimiento)."
   if(year===2027&&region)return "Receso regional 2027 publicado; confirmar término de clases y jornadas especiales de la resolución regional."
   if(year===2026&&region==="antofagasta")return "Receso regional 2026 verificado; confirmar demás ajustes del establecimiento."
-  return "Calendario escolar regional pendiente de verificar; feriados legales conocidos, sin inventar vacaciones."
+  return hasHolidayCoverage(year) ? "Calendario escolar regional pendiente de verificar; feriados legales proyectados, sin inventar vacaciones." : "Año sin cobertura completa de feriados: requiere actualización del calendario."
 }
 export function closedReason(value:string,options:CalendarOptions={}):string|null {
   const d=calendarDate(value)
@@ -97,6 +97,20 @@ export function instructionalDates(start:string,end:string,options:CalendarOptio
     if(!closedReason(value,options))days.push(value)
   }
   return days
+}
+export function invalidScheduledDates(text: string, allowed: string[]): string[] {
+  const accepted = new Set(allowed)
+  const invalid = new Set<string>()
+  const months = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+  for (const match of text.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)) if (!accepted.has(match[0])) invalid.add(match[0])
+  for (const match of text.matchAll(/\b(lunes|martes|mi[eé]rcoles|jueves|viernes|s[aá]bado|domingo)\s+(\d{1,2})(?:\s+de\s+|[-/])([a-záéíóúñ]+|\d{1,2})\b/gi)) {
+    const m = /^\d+$/.test(match[3]) ? Number(match[3]) : months.indexOf(match[3].toLowerCase()) + 1
+    const key = String(m).padStart(2,"0") + "-" + String(Number(match[2])).padStart(2,"0")
+    const named = match[1].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    const names = ["domingo","lunes","martes","miercoles","jueves","viernes","sabado"]
+    if (!allowed.some(d => d.slice(5) === key && names[calendarDate(d)!.getUTCDay()] === named)) invalid.add(match[0])
+  }
+  return [...invalid]
 }
 export function calendarPrompt(start:string,end:string,options:CalendarOptions={}):string {
   const days=instructionalDates(start,end,options)
