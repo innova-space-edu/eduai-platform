@@ -1,3 +1,4 @@
+import React from "react"
 import { motionScale,reactionScale,refractionArc,moleculeModel,projectMolecule,cellPartName,mitosisDescriptions } from "./science-quality"
 import { AdvancedScienceScene } from "./AdvancedScienceScene"
 import { advancedKinds } from "./advanced-science"
