@@ -1,4 +1,4 @@
-import { motion, force, circuit, reaction, refraction } from "./science-models"
+import { motion, force, circuit, reaction, refraction } from "./science-calculations"
 import { projectile, pendulum, spring, friction, parallel, orbit, magnetic, dilution, kinetics, neutralization, massBalance, respiration, punnett } from "./advanced-science"
 import { transferState } from "./spatial-science"
 export type MeasurementKind="lab-mix"|"lab-density"|"lab-heat"
