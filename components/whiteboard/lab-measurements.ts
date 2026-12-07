@@ -1,0 +1,58 @@
+export type MeasurementKind="lab-mix"|"lab-density"
+type Key="a"|"b"|"c"|"d"
+type Parameter={key:Key;label:string;min:number;max:number;step:number;initial:number}
+const p=(key:Key,label:string,min:number,max:number,step:number,initial:number):Parameter=>({key,label,min,max,step,initial})
+export const measurementDefinitions:{kind:MeasurementKind;subject:"Química"|"Física";label:string;parameters:Parameter[]}[]=[
+ {kind:"lab-mix",subject:"Química",label:"Mesa virtual · preparar una dilución",parameters:[p("a","Solución patrón añadida (mL)",0,100,5,0),p("b","Agua añadida (mL)",0,100,5,0),p("c","Posición del dosificador",85,475,5,85),p("d","Dosis (mL)",5,20,5,10)]},
+ {kind:"lab-density",subject:"Física",label:"Mesa virtual · masa y densidad",parameters:[p("a","Material",0,2,1,0),p("b","Volumen de la muestra (cm³)",5,30,1,15),p("c","Posición horizontal de muestra",100,450,5,100),p("d","Agua inicial (mL)",30,60,5,40)]}
+]
+export const measurementKinds=new Set<string>(measurementDefinitions.map(x=>x.kind))
+export const densityMaterials=[{name:"Aluminio",density:2.70,color:"#94a3b8"},{name:"Hierro",density:7.87,color:"#64748b"},{name:"Cobre",density:8.96,color:"#c87941"}] as const
+export function mixResult(a:number,b:number){
+ const total=a+b
+ return {stockLeft:100-a,waterLeft:100-b,volume:total,moles:a/1000,concentration:total===0?null:a/total,totalLiquid:200}
+}
+// Stock concentration 1 mol/L. Ideal additive volumes, no chemical reaction.
+export function addMixDose(a:number,b:number,x:number,dose:number){
+ const step=Math.max(5,Math.min(20,Math.round(dose/5)*5))
+ if(Math.abs(x-85)<=25)return {a:a+Math.min(100-a,step),b}
+ if(Math.abs(x-475)<=25)return {a,b:b+Math.min(100-b,step)}
+ return {a,b}
+}
+export function densityResult(a:number,b:number,c:number,d:number){
+ const material=densityMaterials[Math.max(0,Math.min(2,Math.round(a)))]
+ const weighing=Math.abs(c-100)<=30,immersed=Math.abs(c-450)<=30
+ return {material:material.name,density:material.density,mass:material.density*b,scale:weighing?material.density*b:0,initial:d,final:d+(immersed?b:0),immersed,weighing}
+}
+export type LabMeasurement={parameters:[number,number,number,number];result:string;unit:string}
+export function normalizeMeasurements(value:unknown):LabMeasurement[]|undefined{
+ if(!Array.isArray(value))return undefined
+ const rows:LabMeasurement[]=[]
+ for(const item of value.slice(0,30)){
+  if(!item||typeof item!=="object")continue
+  const v=item as Record<string,unknown>
+  if(!Array.isArray(v.parameters)||v.parameters.length!==4||!v.parameters.every(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)<=1000000))continue
+  if(typeof v.result!=="string"||typeof v.unit!=="string")continue
+  rows.push({parameters:[...v.parameters] as LabMeasurement["parameters"],result:v.result.slice(0,160),unit:v.unit.slice(0,32)})
+ }
+ return rows.length?rows:undefined
+}
+export function captureMeasurement(m:{type:string;a:number;b:number;c:number;d:number}):LabMeasurement|null{
+ const parameters:[number,number,number,number]=[m.a,m.b,m.c,m.d]
+ if(m.type==="lab-mix"){
+  const q=mixResult(m.a,m.b)
+  if(q.concentration===null)return null
+  return {parameters,result:q.concentration.toFixed(4),unit:"mol/L"}
+ }
+ if(m.type==="lab-density"){
+  const q=densityResult(m.a,m.b,m.c,m.d)
+  if(!q.weighing&&!q.immersed)return null
+  return {parameters,result:(q.weighing?q.scale:q.final).toFixed(2),unit:q.weighing?"g":"mL"}
+ }
+ return null
+}
+// Numeric measurements and trusted labels only. Quote cells and neutralize formula prefixes.
+export function measurementsCsv(rows:LabMeasurement[],headers:string[]){
+ const cell=(s:string)=>'"'+(/^[=+@\-\t\r]/.test(s)&&!/^-[0-9]+(?:\.[0-9]+)?$/.test(s)?"'"+s:s).replace(/"/g,'""')+'"'
+ return [headers.map(cell).join(";"),...rows.map(r=>[...r.parameters.map(String),r.result,r.unit].map(cell).join(";"))].join("\r\n")
+}
