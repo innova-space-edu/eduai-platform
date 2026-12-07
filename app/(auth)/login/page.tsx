@@ -6,8 +6,6 @@ import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
 import { Zap, Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react"
 import LegalFooter from "@/components/legal/LegalFooter"
-import { PRIVACY_TERMS_VERSION } from "@/components/legal/PrivacyConsentPanel"
-import { hasLegacyConsentGrace } from "@/lib/family-consent/transition"
 
 export default function LoginPage() {
   const [email, setEmail]                 = useState("")
@@ -25,37 +23,10 @@ export default function LoginPage() {
     const supabase = createClient()
     const { data: signedIn, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) { setError("Email o contraseña incorrectos"); setLoading(false); return }
-    // Preferencias persistentes: solo pedir aceptación cuando falte la versión vigente.
-    const legacyGrace = hasLegacyConsentGrace(signedIn.user?.created_at)
-    if (!legacyGrace) {
-      const { data: consent, error: consentError } = await supabase.from("eduai_privacy_choices")
-        .select("policy_version,terms_acknowledged_at,data_warning_acknowledged_at")
-        .eq("user_id", signedIn.user!.id).maybeSingle()
-      if (consentError) {
-        await supabase.auth.signOut()
-        setError("No fue posible verificar tus preferencias. Intenta nuevamente.")
-        setLoading(false)
-        return
-      }
-      if (consent?.policy_version !== PRIVACY_TERMS_VERSION ||
-          !consent?.terms_acknowledged_at || !consent?.data_warning_acknowledged_at) {
-        const status=await fetch("/api/privacy/self",{cache:"no-store"}).then(async res=>res.ok?res.json():null).catch(()=>null)
-        if(status?.isAdmin===true){router.push("/consentimiento?return=admin");return}
-        router.push("/consentimiento")
-        return
-      }
-    }
-    const dob = String(signedIn.user?.user_metadata?.birth_date || "")
-    const date = new Date(dob + "T00:00:00")
-    const today = new Date()
-    const minor = !dob || Number.isNaN(date.getTime()) ||
-      date > new Date(today.getFullYear() - 18,today.getMonth(),today.getDate())
-    if (minor && !legacyGrace) {
-      const status=await fetch("/api/privacy/self",{cache:"no-store"}).then(async res=>res.ok?res.json():null).catch(()=>null)
-      if(status?.isAdmin===true){router.push("/admin");return}
-      router.push("/autorizacion-pendiente")
-      return
-    }
+    const status=await fetch("/api/privacy/self",{cache:"no-store"}).then(async res=>res.ok?res.json():null).catch(()=>null)
+    if(!status){setError("No fue posible verificar tu acceso. Intenta nuevamente.");setLoading(false);return}
+    if(!status.ageKnown||!status.accepted){router.push("/consentimiento");return}
+    if(status.minorRestricted&&!status.familyApproved){router.push("/autorizacion-pendiente");return}
     router.push("/dashboard")
   }
 
