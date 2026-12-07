@@ -72,8 +72,10 @@ const plotTemplates: [Plot3DKind, string, string][] = [
   ["vector", "Vector 3D", "0"], ["points", "Nube de puntos", "0"], ["solid", "Figura dentro", "0"],
 ]
 const is3DShape = (shape: ShapeName) => shape === "extrusion" || shapes3d.some(([name]) => name === shape)
-const isContainer = (item: Item | null): item is ShapeItem | GraphItem => Boolean(item && ((item.kind === "shape" && is3DShape(item.shape)) || (item.kind === "graph" && item.graph === "axes3d")))
-const isRotatable = (item: Item | null): item is ShapeItem | GraphItem => isContainer(item)
+type SpatialShape = ShapeItem & {shape:"extrusion"|"cube"|"prism"|"pyramid"|"tetrahedron"|"triangular-prism"|"cylinder"|"cone"|"sphere"}
+type SpatialGraph = GraphItem & {graph:"axes3d"}
+const isContainer = (item: Item | null): item is SpatialShape | SpatialGraph => Boolean(item && ((item.kind === "shape" && is3DShape(item.shape)) || (item.kind === "graph" && item.graph === "axes3d")))
+const isRotatable = (item: Item | null): item is SpatialShape | SpatialGraph => isContainer(item)
 const now = () => new Date().toISOString()
 function id() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID()
@@ -338,7 +340,7 @@ export default function WhiteboardMathStudio() {
   const strokePointer=useRef<number|null>(null)
   const animationFrame=useRef<number|null>(null)
   const [foldPreview,setFoldPreview]=useState<{id:string;amount:number}|null>(null)
-  useEffect(()=>()=>{if(animationFrame.current!==null)cancelAnimationFrame(animationFrame.current)},[page.id])
+  useEffect(()=>{setFoldPreview(null);return()=>{if(animationFrame.current!==null){cancelAnimationFrame(animationFrame.current);animationFrame.current=null}}},[page.id])
   const [sketchBox, setSketchBox] = useState<{ pageId: string; bounds: ReturnType<typeof inkBounds> } | null>(null)
   const [inkSelection, setInkSelection] = useState<{ pageId: string; ids: Set<string> } | null>(null)
   const selectedInk = useMemo(() => inkSelection?.pageId === page.id
@@ -566,7 +568,7 @@ export default function WhiteboardMathStudio() {
       if(pinch.current&&pointers.current.size===2){
         const [a,b]=[...pointers.current.values()],original=pinch.current.item,t=pinchTransform(...pinch.current.start,a,b)
         const w=Math.max(50,Math.min(2000,original.width*t.scale)),h=Math.max(40,Math.min(2000,original.height*t.scale))
-        noHistory(current=>({...current,blocks:current.blocks.map(block=>block.id!==original.id||block.kind==="page-settings"?block:{...block,x:Math.max(0,original.x+t.dx+(original.width-w)/2),y:Math.max(0,original.y+t.dy+(original.height-h)/2),width:w,height:h,...(isRotatable(original)?{rotationZ:original.rotationZ+t.angle,rotationX:original.rotationX-t.dy*.35,rotationY:original.rotationY+t.dx*.35}:original.kind==="shape"?{rotationZ:original.rotationZ+t.angle}:{})})}))
+        noHistory(current=>({...current,blocks:current.blocks.map(block=>block.id!==original.id||block.kind==="page-settings"?block:{...block,x:Math.max(0,original.x+t.dx+(original.width-w)/2),y:Math.max(0,original.y+t.dy+(original.height-h)/2),width:w,height:h,...(original.kind==="shape"||original.kind==="graph"?{rotationZ:original.rotationZ+t.angle,...(isRotatable(original)?{rotationX:original.rotationX-t.dy*.35,rotationY:original.rotationY+t.dx*.35}:{})}:{})})}))
         return
       }
       if(pinch.current)return
@@ -626,8 +628,8 @@ export default function WhiteboardMathStudio() {
     noHistory(p=>({...p,activeBlockId:item.id}))
     setInteraction({mode,item:clone(item),start:point(event),page:clone(page)})
   }
-  const undo = () => { const previous=undoStack.at(-1); if(!previous)return; setUndoStack((s)=>s.slice(0,-1)); setRedoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(previous)) }
-  const redo = () => { const next=redoStack.at(-1); if(!next)return; setRedoStack((s)=>s.slice(0,-1)); setUndoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(next)) }
+  const undo = () => { smartIds.current={pageId:"",ids:[]}; const previous=undoStack.at(-1); if(!previous)return; setUndoStack((s)=>s.slice(0,-1)); setRedoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(previous)) }
+  const redo = () => { smartIds.current={pageId:"",ids:[]}; const next=redoStack.at(-1); if(!next)return; setRedoStack((s)=>s.slice(0,-1)); setUndoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(next)) }
   const patchSelected = (patch: Partial<Item>) => { if(selected) commit((p)=>({...p,blocks:p.blocks.map((b)=>b.id===selected.id && b.kind!=="page-settings" ? {...b,...patch} as Item : b)})) }
   const descendantIds = (rootId:string) => { const result=new Set([rootId]); let changed=true; while(changed){changed=false; for(const item of items) if(item.parentId && result.has(item.parentId) && !result.has(item.id)){result.add(item.id);changed=true}} return result }
   const deleteSelected = () => { if(!selected)return; const remove=descendantIds(selected.id); commit((p)=>({...p,blocks:p.blocks.filter((b)=>!remove.has(b.id)),activeBlockId:null})) }
