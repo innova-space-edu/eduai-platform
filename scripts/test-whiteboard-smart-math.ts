@@ -1,5 +1,5 @@
 import { EditableGraphArt } from "../components/whiteboard/GraphWorkspace"
-import { normalizeGraphConfig,newSeries,compileSeries,parseCoordinateText,sampleSeries,graphPathSegments,normalizeDimensions,geometryMetrics,geometryRatio,freePlacement,histogramLayout } from "../components/whiteboard/graph-workspace"
+import { normalizeGraphConfig,newSeries,compileSeries,parseCoordinateText,sampleSeries,graphPathSegments,normalizeDimensions,geometryMetrics,geometryRatio,freePlacement,histogramLayout,editableVertices,mathGroups } from "../components/whiteboard/graph-workspace"
 import { MathInteractiveArt } from "../components/whiteboard/MathInteractiveArt"
 import { fitSceneText } from "../components/whiteboard/model-visuals"
 import {heatResult,measurementSeries,measurementBounds} from "../components/whiteboard/lab-measurements"
@@ -401,3 +401,12 @@ assert.equal(mathHandles(histogram,560,350).length,4)
 for(const handle of mathHandles(histogram,560,350))assert.deepEqual(dragMathHandle(histogram,handle.key,handle,560,350),histogram)
 assert.equal(dragMathHandle(histogram,"hist-a",{x:layout.left+layout.bw/2,y:layout.top},560,350).a,20)
 console.log("[whiteboard-math-workspace] "+graphVariants+" graph variants, coordinate data, parameterized functions, geometry and direct histogram editing OK")
+
+assert.deepEqual([...mathGroups.flatMap(g=>[...g.keys])].sort(),mathTemplates.map(([k])=>k).sort())
+for(const shape of ["rectangle","square","triangle","diamond","pentagon","hexagon","star","line","vector"]){
+ const pts=editableVertices(shape,250,220)
+ assert(pts.length>=2&&pts.every(p=>p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1),shape)
+}
+assert.equal(editableVertices("pentagon",250,220).length,5)
+assert.equal(editableVertices("circle",250,220).length,0)
+console.log("[whiteboard-geometry-catalog] all 24 math tools categorized and vertex conversions valid")
