@@ -1,8 +1,10 @@
+import { ModelFrame, fitSceneText } from "./model-visuals"
+import React from "react"
 import { binomialDistribution, graphPath, integralValue, mathValue, secantValue, transformPoint, type MathModel } from "./smart-math"
 const fmt=(n:number)=>Number(n.toFixed(3)).toString()
 export function MathExtendedArt({model:m,width:w,height:h}:{model:MathModel;width:number;height:number}){
- const title=(s:string,y=26)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={Math.min(20,w/21)} fill="#0f172a">{s}</text>
- const base=<rect width={w} height={h} rx={14} fill="white" stroke="#cbd5e1"/>
+ const title=(s:string,y=26)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={fitSceneText(s,Math.min(20,w/21),w-24)} fill="#0f172a">{s}</text>
+ const base=<ModelFrame width={w} height={h}/>
  if(m.type==="histogram"||m.type==="probability"){
   const probability=m.type==="probability",values=probability?binomialDistribution(m.a,m.b):[m.a,m.b,m.c,m.d],max=Math.max(.0001,...values),bw=(w-64)/values.length
   return <g>{base}{title(probability?`Binomial: n=${m.a}, p=${fmt(m.b)}`:"Histograma · intervalos de igual amplitud")}
