@@ -336,6 +336,9 @@ export default function WhiteboardMathStudio() {
   const pointers=useRef(new Map<number,Point>())
   const pinch=useRef<{item:Item;start:[Point,Point]}|null>(null)
   const strokePointer=useRef<number|null>(null)
+  const animationFrame=useRef<number|null>(null)
+  const [foldPreview,setFoldPreview]=useState<{id:string;amount:number}|null>(null)
+  useEffect(()=>()=>{if(animationFrame.current!==null)cancelAnimationFrame(animationFrame.current)},[page.id])
   const [sketchBox, setSketchBox] = useState<{ pageId: string; bounds: ReturnType<typeof inkBounds> } | null>(null)
   const [inkSelection, setInkSelection] = useState<{ pageId: string; ids: Set<string> } | null>(null)
   const selectedInk = useMemo(() => inkSelection?.pageId === page.id
@@ -414,7 +417,7 @@ export default function WhiteboardMathStudio() {
     if(!recent.length)return
     const timer=setTimeout(()=>{
       const candidate=smartShape(recent.map(stroke=>stroke.points))
-      if(!candidate){smartIds.current={pageId:page.id,ids:[]};return}
+      if(!candidate)return
       const bounds=inkBounds(recent.map(stroke=>stroke.points))
       const x=Math.max(0,bounds.x-8),y=Math.max(0,bounds.y-8),width=Math.max(60,bounds.width+16),height=Math.max(60,bounds.height+16)
       const base={id:id(),x,y,width,height,opacity:1,createdAt:now(),parentId:null,rotationX:18,rotationY:-24,rotationZ:0}
@@ -632,6 +635,23 @@ export default function WhiteboardMathStudio() {
   const reorder = (forward:boolean) => { if(!selected)return; commit((p)=>{ const settings=p.blocks.filter((b)=>b.kind==="page-settings"), visual=p.blocks.filter((b):b is Item=>b.kind!=="page-settings"), siblings=visual.filter((b)=>(b.parentId||null)===(selected.parentId||null)), i=siblings.findIndex((b)=>b.id===selected.id),j=forward?i+1:i-1; if(i<0||j<0||j>=siblings.length)return p; const target=siblings[j], ai=visual.findIndex((b)=>b.id===selected.id), bi=visual.findIndex((b)=>b.id===target.id); [visual[ai],visual[bi]]=[visual[bi],visual[ai]]; return {...p,blocks:[...settings,...visual]} }) }
   const selectedModel = selected?.kind === "shape" ? shapeModel(selected) : undefined
 
+  const animateFold=()=>{
+    if(selected?.kind!=="shape"||!selectedModel||selected.shape==="extrusion")return
+    if(animationFrame.current!==null)cancelAnimationFrame(animationFrame.current)
+    const itemId=selected.id,pageId=page.id,from=selected.solidMode==="net"?selected.unfolding??1:0,to=from>.5?0:1
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){patchSelected({solidMode:to?"net":"solid",unfolding:to});return}
+    const start=performance.now()
+    let last=0
+    const tick=(time:number)=>{
+      const t=Math.min(1,(time-start)/1250),e=t*t*(3-2*t)
+      if(time-last>32||t===1){setFoldPreview({id:itemId,amount:from+(to-from)*e});last=time}
+      if(t<1){animationFrame.current=requestAnimationFrame(tick);return}
+      animationFrame.current=null;setFoldPreview(null)
+      updatePage(pageId,current=>({...current,blocks:current.blocks.map(b=>b.id===itemId&&b.kind==="shape"?{...b,solidMode:to?"net":"solid",unfolding:to}:b)}))
+      setUndoStack(stack=>[...stack.slice(-79),clone(page)]);setRedoStack([])
+    }
+    animationFrame.current=requestAnimationFrame(tick)
+  }
   const rotatePreset = (rotationX:number,rotationY:number,rotationZ:number) => patchSelected({rotationX,rotationY,rotationZ} as Partial<ShapeItem | GraphItem>)
 
   const clearPage = () => {
@@ -660,7 +680,8 @@ export default function WhiteboardMathStudio() {
 
   const renderItem = (item:Item, parent:Item|null=null):ReactNode => {
     const children=childrenOf(item.id), clipId=`clip-${item.id}`, interactive=tool==="select"||(directTouch&&(tool==="pen"||tool==="smart"))
-    const visual = item.kind==="math"?<MathInteractiveArt model={item.model} width={item.width} height={item.height} id={item.id}/>:item.kind==="shape"?<ShapeArt item={item}/>:item.kind==="graph"?<g><rect width={item.width} height={item.height} rx={12} fill={item.fill} stroke="#e2e8f0"/><GraphArt item={item}/></g>:item.kind==="plot3d" && parent?.kind==="graph"?<Plot3DArt item={item} parent={parent}/>:item.kind==="image"?<image href={item.src} width={item.width} height={item.height} preserveAspectRatio="xMidYMid meet"/>:item.kind==="text"?<foreignObject width={item.width} height={item.height}><div style={{width:"100%",height:"100%",overflow:"hidden",whiteSpace:"pre-wrap",overflowWrap:"anywhere",color:item.color,fontSize:item.fontSize,fontWeight:item.fontWeight,lineHeight:1.25,textAlign:item.align,padding:8}}>{item.formula ? <Formula source={item.text} /> : item.text}</div></foreignObject>:null
+    const displayItem=item.kind==="shape"&&foldPreview?.id===item.id?{...item,solidMode:"net" as const,unfolding:foldPreview.amount}:item
+    const visual = item.kind==="math"?<MathInteractiveArt model={item.model} width={item.width} height={item.height} id={item.id}/>:item.kind==="shape"?<ShapeArt item={displayItem as ShapeItem}/>:item.kind==="graph"?<g><rect width={item.width} height={item.height} rx={12} fill={item.fill} stroke="#e2e8f0"/><GraphArt item={item}/></g>:item.kind==="plot3d" && parent?.kind==="graph"?<Plot3DArt item={item} parent={parent}/>:item.kind==="image"?<image href={item.src} width={item.width} height={item.height} preserveAspectRatio="xMidYMid meet"/>:item.kind==="text"?<foreignObject width={item.width} height={item.height}><div style={{width:"100%",height:"100%",overflow:"hidden",whiteSpace:"pre-wrap",overflowWrap:"anywhere",color:item.color,fontSize:item.fontSize,fontWeight:item.fontWeight,lineHeight:1.25,textAlign:item.align,padding:8}}>{item.formula ? <Formula source={item.text} /> : item.text}</div></foreignObject>:null
     return <g key={item.id} transform={`translate(${item.x} ${item.y})`} opacity={item.opacity}><defs><clipPath id={clipId}><rect x={4} y={4} width={Math.max(1,item.width-8)} height={Math.max(1,item.height-8)} rx={14}/></clipPath></defs><g pointerEvents={interactive?"all":"none"} onPointerDown={(e)=>beginItem(e,item,"drag")} className={interactive?"cursor-move":""}><rect width={item.width} height={item.height} fill="transparent"/>{visual}{children.length>0&&<g clipPath={`url(#${clipId})`}>{children.map((child)=>renderItem(child,item))}</g>}</g></g>
   }
   const selectionOverlay = selected ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}<rect x={selected.width-10} y={selected.height-10} width={22} height={22} rx={5} fill="#2563eb" stroke="#fff" strokeWidth={3} className="cursor-nwse-resize" onPointerDown={(e)=>beginItem(e,selected,"resize")}/></g>})():null
@@ -741,7 +762,7 @@ export default function WhiteboardMathStudio() {
               <input type="checkbox" checked={selected.showParts ?? false} onChange={event => patchSelected({ showParts: event.target.checked })} />
               Mostrar {selected.sketchPoints.length} vértices
             </label>
-          )}{selected.kind === "shape" && selectedModel && (
+          )}{selected.kind==="shape"&&selectedModel&&selected.shape!=="extrusion"&&<button type="button" onClick={animateFold} className={`${button} w-full bg-indigo-600 text-white`}>Animar plegado / desplegado</button>}{selected.kind === "shape" && selectedModel && (
             <fieldset className="space-y-2 rounded-2xl border border-indigo-200 bg-white p-3">
               <legend className="px-1 text-xs font-bold text-indigo-700">Explorar sólido</legend>
               <p className="text-xs text-slate-700">
