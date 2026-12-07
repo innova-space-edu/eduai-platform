@@ -1,3 +1,6 @@
+import { motion, force, circuit, reaction, refraction } from "./science-models"
+import { projectile, pendulum, spring, friction, parallel, orbit, magnetic, dilution, kinetics, neutralization, massBalance, respiration, punnett } from "./advanced-science"
+import { transferState } from "./spatial-science"
 export type MeasurementKind="lab-mix"|"lab-density"|"lab-heat"
 type Key="a"|"b"|"c"|"d"
 type Parameter={key:Key;label:string;min:number;max:number;step:number;initial:number}
@@ -56,7 +59,33 @@ export function captureMeasurement(m:{type:string;a:number;b:number;c:number;d:n
   if(!q.weighing&&!q.immersed)return null
   return {parameters,result:(q.weighing?q.scale:q.final).toFixed(2),unit:q.weighing?"g":"mL"}
  }
- return null
+ const {a,b,c,d}=m
+ const numeric=(value:number|null,unit:string):LabMeasurement|null=>value!==null&&Number.isFinite(value)?{parameters,result:Number(value.toPrecision(7)).toString(),unit}:null
+ switch(m.type){
+ case "motion":return numeric(motion(a,b,c).x,"m")
+ case "forces":return numeric(force(a,b,c),"m/s²")
+ case "wave":return numeric(b*c,"m/s")
+ case "refraction":return numeric(refraction(a,b,c),"°")
+ case "circuit":return numeric(circuit(a,b,c).i,"A")
+ case "parallel":return numeric(parallel(a,b,c).total,"A")
+ case "projectile":return numeric(projectile(a,b,c,d).x,"m")
+ case "pendulum":return numeric(pendulum(a,b,c).period,"s")
+ case "spring":return numeric(spring(a,b,c,d).x,"m")
+ case "friction":return numeric(friction(a,b,c,d).v,"m/s")
+ case "gravity":return numeric(orbit(a,b).speed,"m/s")
+ case "magnetism":return numeric(magnetic(a,b),"T")
+ case "reaction":return numeric(reaction(a,b,c).water,"mol")
+ case "ph":return numeric(a,"pH")
+ case "dilution":return numeric(dilution(a,b,c).concentration,"mol/L")
+ case "kinetics":return numeric(kinetics(a,b,c),"mol/L")
+ case "neutralization":return numeric(neutralization(a,b,c,d).ph,"pH")
+ case "mass-balance":return numeric(massBalance(a,b,c).final,"g")
+ case "respiration":return numeric(respiration(a,b,c).co2,"mol")
+ case "heart":case "lung":return numeric(a*b/1000,"L/min")
+ case "punnett":return numeric(punnett(a,b).dominant*100,"%")
+ case "lab-transfer":return numeric(transferState(a,b).receiver,"mL")
+ default:return null
+ }
 }
 // Numeric measurements and trusted labels only. Quote cells and neutralize formula prefixes.
 export function measurementsCsv(rows:LabMeasurement[],headers:string[]){
