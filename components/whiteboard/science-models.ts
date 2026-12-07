@@ -35,3 +35,21 @@ export function shells(z:number,charge:number){let e=z-charge;return [2,8,8].map
 export function reaction(h:number,o:number,progress:number){const max=Math.min(h/2,o),extent=max*progress;return {h:h-2*extent,o:o-extent,water:2*extent,limiting:Math.abs(h/2-o)<1e-9?"Proporción estequiométrica":h/2<o?"H₂":"O₂"}}
 export function osmoticDirection(inside:number,outside:number){return inside===outside?"Equilibrio dinámico":inside<outside?"Sale agua":"Entra agua"}
 export const mitosisStages=["Interfase (antes de mitosis)","Profase","Metafase","Anafase","Telofase y citocinesis"]
+
+type Position={x:number;y:number}
+type Scene=Record<Key,number>&{type:string}
+function toCanvas(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350);return {x:(w-560*scale)/2+p.x*scale,y:(h-350*scale)/2+p.y*scale}}
+function toScene(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350);return {x:(p.x-(w-560*scale)/2)/scale,y:(p.y-(h-350*scale)/2)/scale}}
+export function scienceHandles(m:Scene,w:number,h:number){
+ let pos:Position|null=null,label=""
+ if(m.type==="molecule"){pos={x:475+m.b/180*50,y:120-m.c/90*40};label="Girar molécula"}
+ if(m.type==="motion"){const range=Math.max(1,...Array.from({length:101},(_,i)=>Math.abs(motion(m.a,m.b,i/10).x)));pos={x:42+m.c*48.3,y:235-motion(m.a,m.b,m.c).x/range*70};label="Tiempo del movimiento"}
+ if(m.type==="mitosis"){pos={x:90+m.a*95,y:311};label="Etapa celular"}
+ if(!pos)return []
+ return [{key:"science-control",label,...toCanvas(pos,w,h)}]
+}
+export function dragScienceHandle(m:Scene,p:Position,w:number,h:number){
+ const q=toScene(p,w,h)
+ const patch=m.type==="molecule"?{b:(q.x-475)*180/50,c:(120-q.y)*90/40}:m.type==="motion"?{c:(q.x-42)/48.3}:m.type==="mitosis"?{a:(q.x-90)/95}:{}
+ return normalizeScience(m.type,{...m,...patch})
+}
