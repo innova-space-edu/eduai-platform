@@ -65,7 +65,7 @@ export function ScienceArt({model:m,width:w,height:h}:{model:MathModel;width:num
  return <g>{title(["H₂O · angular (104,5°)","CO₂ · lineal (180°)","CH₄ · tetraédrica (109,5°)"][a])}
  {points.slice(1).map((p,i)=><g key={i}>{line(280,180,p.x,p.y,"#94a3b8",a===1?11:8)}{a===1&&line(280,184,p.x,p.y+4,"#334155",2)}</g>)}
  {[...points].sort((p,q)=>p.z-q.z).map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r={(p.e==="H"?19:29)*(1+p.z*.15)} fill={palette[p.e]} stroke="#64748b" strokeWidth={1.5}/><circle cx={p.x-7} cy={p.y-8} r={7} fill="white" opacity=".35"/>{label(p.e,p.x,p.y+5,14,p.e==="H"?"#334155":"white")}</g>)}
- {label("Modelo de bolas y enlaces; no está a escala",280,337,12)}
+ {label("Modelo de bolas y enlaces; no está a escala",280,337,12)}<rect x={415} y={70} width={120} height={100} rx={8} fill="#f1f5f9" stroke="#cbd5e1"/>{line(425,120,525,120,"#94a3b8",1)}{line(475,80,475,160,"#94a3b8",1)}{label("Giro táctil",475,63,12)}<circle cx={475+b/180*50} cy={120-c/90*40} r={5} fill={colors.green}/>
  </g>
  }
  if(m.type==="reaction"){
@@ -90,7 +90,7 @@ export function ScienceArt({model:m,width:w,height:h}:{model:MathModel;width:num
  </g>
  }
  if(m.type==="osmosis"){
- const dir=osmoticDirection(a,b),sign=Math.sign(a-b)
+ const dir=osmoticDirection(a,b),sign=Math.sign(b-a)
  return <g>{title(dir)}<rect x={65} y={65} width={430} height={235} rx={12} fill="#e0f2fe" stroke="#64748b"/><path d="M280 65 V300" stroke="#2563eb" strokeWidth="4" strokeDasharray="6 6"/>
  {[a,b].map((n,i)=>Array.from({length:n},(_,j)=><circle key={i+":"+j} cx={100+215*i+j%4*40} cy={105+Math.floor(j/4)*56} r={6} fill="#7c3aed"/>))}
  {sign!==0&&arrow(280-sign*(40+c*65),185,280+sign*(40+c*65),185,colors.blue)}{label("Interior: "+a,172,90)}{label("Exterior: "+b,388,90)}
@@ -105,7 +105,7 @@ export function ScienceArt({model:m,width:w,height:h}:{model:MathModel;width:num
  {stage===4?<g>{[205,355].map(x=><g key={x}><ellipse cx={x} cy={182} rx={86} ry={103} fill="#dbeafe" stroke="#2563eb"/><circle cx={x} cy={182} r={38} fill="#c4b5fd"/>{[0,1,2].map(i=><g key={i}>{chromatid(x-14+i*15,182)}</g>)}</g>)}</g>:<g><ellipse cx={280} cy={182} rx={150} ry={115} fill="#dbeafe" stroke="#2563eb" strokeWidth={2}/>
  {stage<2&&<circle cx={280} cy={182} r={65} fill="#ede9fe" stroke="#94a3b8" strokeDasharray={stage===1?"5 4":undefined}/>}
  {stage===0?<path d="M245 165 q35 -30 70 5 t-65 25 t55 15" stroke="#7c3aed" strokeWidth={3} fill="none"/>:stage===1?[0,1,2].map(i=><g key={i}>{chromosome(245+i*35,185,i*25)}</g>):<g>{[0,1,2].map(i=><g key={i}>{line(155,182,280,145+i*35,"#94a3b8",1)}{line(405,182,280,145+i*35,"#94a3b8",1)}{stage===2?chromosome(280,145+i*35):<>{chromatid(220,145+i*35)}<g transform="translate(560 0) scale(-1 1)">{chromatid(220,145+i*35)}</g></>}</g>)}</g>}</g>}
- {label("Esquema de tres cromosomas; no representa tiempos reales",280,337,12)}
+ {line(90,311,470,311,"#94a3b8",2)}{Array.from({length:5},(_,i)=><circle key={i} cx={90+i*95} cy={311} r={i===stage?6:3} fill={i===stage?colors.green:"#94a3b8"}/>)}{label("Esquema de tres cromosomas; no representa tiempos reales",280,337,12)}
  </g>
  }
  return title("Modelo no disponible")
