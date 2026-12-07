@@ -1,3 +1,4 @@
+import {measurementDefinitions,mixResult,addMixDose,densityResult,sampleGeometry,captureMeasurement,normalizeMeasurements,measurementsCsv} from "../components/whiteboard/lab-measurements"
 import { spatialDefinitions,rotate3,project3,ellipsoidMesh,cellBodies,heartBodies,crystalSites,transferState,transferAction,normalizeTransfer } from "../components/whiteboard/spatial-science"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
@@ -132,7 +133,7 @@ for(const key of ["ruler","compass","protractor","triangle"]){const m=get(key);a
 assert.deepEqual(canvasToConstruction(constructionToCanvas({x:2,y:-1},560,350),560,350),{x:2,y:-1})
 console.log("[whiteboard-construction] instruments, angle, triangle, Pythagoras and touch controls OK")
 
-assert.equal(scienceDefinitions.length,42)
+assert.equal(scienceDefinitions.length,44)
 assert.equal(advancedDefinitions.length,27)
 for(const [kind,,model] of scienceTemplates){
  assert.deepEqual(normalizeMath(model),model,kind)
@@ -156,7 +157,7 @@ for(const kind of ["molecule","motion","mitosis"]){
  assert(handle,kind)
  assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind)
 }
-console.log("[whiteboard-science] 42 models, physics, stoichiometry, biology and touch controls OK")
+console.log("[whiteboard-science] 44 models, physics, stoichiometry, biology and touch controls OK")
 
 const gesture:ObjectGesture={pageId:"page1",itemId:"a",pointerType:"touch",pointerId:1,x:100,y:100,time:100,moved:false,multi:false}
 const released={x:104,y:105,time:180}
@@ -301,3 +302,35 @@ const moved=dragMathHandle(transfer,"science-pipette",{x:390,y:57},560,350)
 assert.equal(moved.c,390);assert.equal(moved.d,390)
 assert.equal(moved.a,100);assert.equal(moved.b,0)
 console.log("[whiteboard-spatial-lab] four new models, mesh rotations, crystal sites, independent instruments and 20 conserved transfers OK")
+
+assert.equal(measurementDefinitions.length,2)
+assert.equal(mixResult(0,0).concentration,null)
+assert.deepEqual(addMixDose(0,0,280,10),{a:0,b:0})
+assert.deepEqual(addMixDose(95,0,85,20),{a:100,b:0})
+assert.deepEqual(addMixDose(0,95,475,20),{a:0,b:100})
+let mixture={a:0,b:0}
+for(let i=0;i<10;i++){
+ mixture=addMixDose(mixture.a,mixture.b,85,10)
+ mixture=addMixDose(mixture.a,mixture.b,475,10)
+ const q=mixResult(mixture.a,mixture.b)
+ assert.equal(q.stockLeft+q.waterLeft+q.volume,200)
+ close(q.concentration!,.5)
+ close(q.moles,mixture.a/1000)
+}
+assert.deepEqual(mixture,{a:100,b:100})
+for(let a=0;a<3;a++)for(const b of [5,15,30])for(const d of [30,40,60]){
+ const weighed=densityResult(a,b,100,d),immersed=densityResult(a,b,450,d)
+ close(weighed.scale/(immersed.final-immersed.initial),weighed.density)
+ assert.equal(immersed.scale,0);assert(immersed.final<=100)
+ const geometry=sampleGeometry(a,b,450,d)
+ assert(geometry.y-geometry.size/2>=240-immersed.final*1.2-1e-9)
+}
+const mixModel=scienceTemplates.find(([k])=>k==="lab-mix")![2]
+const record=captureMeasurement({...mixModel,a:20,b:30})!
+assert.equal(record.result,"0.4000")
+assert.equal(captureMeasurement(mixModel),null)
+assert.deepEqual(normalizeMath({...mixModel,measurements:[record]})?.measurements,[record])
+assert.equal(normalizeMeasurements(Array(40).fill(record))?.length,30)
+assert.equal(normalizeMeasurements([{parameters:[NaN,0,0,0],result:"x",unit:"x"}]),undefined)
+assert(measurementsCsv([{...record,result:"=1+1"}],["A","B","C","D","Resultado","Unidad"]).includes("'=1+1"))
+console.log("[whiteboard-measurement-lab] dilution, displacement, recorded data, capacity and CSV safety OK")
