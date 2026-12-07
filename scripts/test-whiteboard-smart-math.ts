@@ -1,3 +1,4 @@
+import { advancedDefinitions, projectile, pendulum, spring, friction, lens, parallel, field, orbit, magnetic, dilution, kinetics, punnett, neutralization, massBalance, respiration, normalizeLabNotes, experimentGuide } from "../components/whiteboard/advanced-science"
 import {isObjectTap,isDoubleObjectTap,tapMoved,type ObjectGesture} from "../components/whiteboard/object-gestures"
 import { scienceDefinitions, normalizeScience, motion, force, wave, refraction, circuit, shells, reaction, osmoticDirection } from "../components/whiteboard/science-models"
 import { scienceTemplates } from "../components/whiteboard/smart-math"
@@ -126,7 +127,8 @@ for(const key of ["ruler","compass","protractor","triangle"]){const m=get(key);a
 assert.deepEqual(canvasToConstruction(constructionToCanvas({x:2,y:-1},560,350),560,350),{x:2,y:-1})
 console.log("[whiteboard-construction] instruments, angle, triangle, Pythagoras and touch controls OK")
 
-assert.equal(scienceDefinitions.length,11)
+assert.equal(scienceDefinitions.length,38)
+assert.equal(advancedDefinitions.length,27)
 for(const [kind,,model] of scienceTemplates){
  assert.deepEqual(normalizeMath(model),model,kind)
  assert(mathParameters(model).length>0,kind)
@@ -149,7 +151,7 @@ for(const kind of ["molecule","motion","mitosis"]){
  assert(handle,kind)
  assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind)
 }
-console.log("[whiteboard-science] 11 models, physics, stoichiometry, biology and touch controls OK")
+console.log("[whiteboard-science] 38 models, physics, stoichiometry, biology and touch controls OK")
 
 const gesture:ObjectGesture={pageId:"page1",itemId:"a",pointerType:"touch",pointerId:1,x:100,y:100,time:100,moved:false,multi:false}
 const released={x:104,y:105,time:180}
@@ -184,3 +186,40 @@ for(const [kind,,model] of scienceTemplates){
  for(const handle of handles)assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind+":"+handle.key)
 }
 console.log("[whiteboard-object-edit] double tap, preserved formulas, rough loops and direct scientific parameters OK")
+
+const flight=projectile(20,45,0,1)
+close(flight.range,400/9.81);close(flight.y,0)
+close(projectile(0,0,10,1).duration,Math.sqrt(20/9.81))
+close(pendulum(1,12,0).period,2*Math.PI/Math.sqrt(9.81))
+for(const t of [0,.2,1,3.9]){const q=spring(1,20,.3,t);close(q.kinetic+q.potential,.9)}
+close(friction(2,.5,5,10).v,0)
+close(friction(2,0,5,10).x,50)
+assert.deepEqual(lens(10,20,4),{image:20,height:-4,magnification:-1})
+assert.equal(lens(10,10,4),null)
+assert(lens(-10,20,4)!.image<0)
+assert.deepEqual(parallel(12,6,12),{r:4,i1:2,i2:1,total:3})
+close(field(2,2,2,0)!.ex,0);assert.equal(field(2,-2,2,1),null)
+assert(orbit(1,2).period>orbit(1,1.1).period)
+close(magnetic(5,5),2e-5)
+assert.deepEqual(dilution(1,50,50),{moles:.05,concentration:.5,volume:100})
+close(kinetics(1,.2,Math.LN2/.2),.5)
+assert.deepEqual(punnett(1,1),{cells:["AA","Aa","Aa","aa"],dominant:.75})
+assert.equal(punnett(2,2).dominant,0)
+close(neutralization(.1,25,.1,25).ph,7)
+assert(neutralization(.1,25,.1,0).ph<7)
+assert(neutralization(.1,25,.1,50).ph>7)
+for(const progress of [0,.25,.5,1]){const q=massBalance(3,4,progress);close(q.initial,q.final)}
+assert.deepEqual(respiration(1,6,1),{glucose:0,oxygen:0,co2:6,water:6})
+const labModel=scienceTemplates.find(([k])=>k==="projectile")![2]
+const report={...labModel,labNotes:{hypothesis:"Aumenta la altura",observations:"Prueba 1"}}
+assert.deepEqual(normalizeMath(report),report)
+assert.equal(normalizeLabNotes({unknown:"x"}),undefined)
+assert.equal(normalizeLabNotes({question:"x".repeat(2000)})?.question?.length,1200)
+assert.equal(normalizeLabNotes({question:" "}),undefined)
+for(const def of advancedDefinitions){
+ const model=scienceTemplates.find(([k])=>k===def.kind)![2]
+ const guide=experimentGuide(def)
+ assert(guide.question&&guide.variables&&guide.procedure,def.kind)
+ if(def.animation){for(const v of [def.animation.from,def.animation.to]){const normalized=normalizeMath({...model,[def.animation.key]:v});assert(normalized,def.kind);assert(Number.isFinite(normalized![def.animation.key]))}}
+}
+console.log("[whiteboard-advanced-science] 27 new models, calculations, guided activities and persisted reports OK")
