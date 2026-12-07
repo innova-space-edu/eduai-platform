@@ -21,8 +21,8 @@ export function smartShape(paths:Point[][]):{kind:SmartShape;points?:Point[]}|nu
   if(candidate?.kind==="polygon"&&candidate.points&&candidate.points.length>=3&&candidate.points.length<=6&&Math.min(bounds.width,bounds.height)>=55)return candidate
   return null
 }
-export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"
-export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;operation:"+"|"-"|"×"|"÷"}
+export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"
+export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];operation:"+"|"-"|"×"|"÷"}
 export const mathTemplates:[MathKind,string,MathModel][]=[
  ["arithmetic","Operaciones",{type:"arithmetic",a:8,b:3,c:0,d:0,operation:"+"}],
  ["fraction","Fracciones",{type:"fraction",a:3,b:4,c:0,d:0,operation:"+"}],
@@ -37,7 +37,12 @@ export const mathTemplates:[MathKind,string,MathModel][]=[
  ["transform","Homotecia y simetría",{type:"transform",a:1.5,b:0,c:0,d:0,operation:"+"}],
  ["histogram","Histograma de frecuencias",{type:"histogram",a:3,b:7,c:5,d:2,operation:"+"}],
  ["probability","Distribución binomial",{type:"probability",a:8,b:.5,c:3,d:0,operation:"+"}],
- ["section","Corte de un cubo",{type:"section",a:4,b:0,c:0,d:0,operation:"+"}]
+ ["section","Corte horizontal de cubo",{type:"section",a:4,b:0,c:0,d:0,operation:"+"}],
+ ["oblique","Corte oblicuo de cubo",{type:"oblique",a:4,b:0,c:45,d:45,operation:"+"}],
+ ["fraction-op","Operaciones con fracciones",{type:"fraction-op",a:1,b:2,c:1,d:3,operation:"+"}],
+ ["system","Sistema de dos ecuaciones",{type:"system",a:1,b:1,c:5,d:1,e:-1,f:1,operation:"+"}],
+ ["dataset","Datos y estadísticas",{type:"dataset",a:5,b:0,c:0,d:0,data:[2,4,4,5,7,8,10],operation:"+"}],
+ ["function","Función personalizada",{type:"function",a:6,b:6,c:0,d:0,expression:"sin(x)",operation:"+"}]
 ]
 export function normalizeMath(value:unknown):MathModel|null{
  const v=value as Partial<MathModel>|null
@@ -46,6 +51,11 @@ export function normalizeMath(value:unknown):MathModel|null{
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)
  const c=clamp(v.c,0),d=clamp(v.d,type==="vectors"?2:0)
  const bounded=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n))
+ if(type==="fraction-op")return {type,a:Math.round(a),b:bounded(Math.round(b),1,20),c:Math.round(c),d:bounded(Math.round(d),1,20),operation:["+", "-", "×", "÷"].includes(v.operation||"")?v.operation!:"+"}
+ if(type==="system")return {type,a,b,c,d,e:clamp(v.e,1),f:clamp(v.f,0),operation:"+"}
+ if(type==="dataset")return {type,a:bounded(Math.round(a),1,12),b:0,c:0,d:0,data:Array.isArray(v.data)?v.data.filter(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)<=1e6).slice(0,100):[],operation:"+"}
+ if(type==="function")return {type,a:bounded(a,1,20),b:bounded(b,1,20),c:0,d:0,expression:typeof v.expression==="string"?v.expression.slice(0,160):"sin(x)",operation:"+"}
+ if(type==="oblique")return {type,a:bounded(a,.5,10),b:bounded(b,-1,1),c:bounded(typeof v.c==="number"&&Number.isFinite(v.c)?v.c:0,-180,180),d:bounded(typeof v.d==="number"&&Number.isFinite(v.d)?v.d:0,0,90),operation:"+"}
  return {type,a:type==="fraction"?bounded(Math.round(a),0,12):type==="histogram"?bounded(Math.round(a),0,20):type==="probability"?bounded(Math.round(a),1,20):type==="section"?bounded(a,.5,10):type==="transform"?bounded(a,-3,3):a,b:type==="fraction"?bounded(Math.round(b),1,12):type==="probability"?bounded(b,0,1):type==="histogram"?bounded(Math.round(b),0,20):type==="secant"?bounded(b,.05,4):type==="section"?bounded(b,-1,1):type==="transform"?bounded(typeof v.b==="number"&&Number.isFinite(v.b)?v.b:0,-180,180):b,c:type==="histogram"?bounded(Math.round(c),0,20):type==="probability"?bounded(Math.round(c),0,bounded(Math.round(a),1,20)):c,d:type==="histogram"?bounded(Math.round(d),0,20):type==="integral"||type==="tangent"||type==="secant"?bounded(d,-6,6):d,operation:["+", "-", "×", "÷"].includes(v.operation||"")?v.operation!:"+"}
 }
 export function arithmeticValue(m:MathModel):number|null{
@@ -110,7 +120,7 @@ export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number)
  return normalizeMath({...m,...patch})||m
 }
 
-type Parameter={key:"a"|"b"|"c"|"d";label:string;min:number;max:number;step:number}
+type Parameter={key:"a"|"b"|"c"|"d"|"e"|"f";label:string;min:number;max:number;step:number}
 export function mathParameters(m:MathModel):Parameter[]{
  const p=(key:Parameter["key"],label:string,min=-20,max=20,step=.25):Parameter=>({key,label,min,max,step})
  switch(m.type){
@@ -126,6 +136,11 @@ export function mathParameters(m:MathModel):Parameter[]{
  case "transform":return [p("a","Razón de homotecia",-3,3,.1),p("b","Ángulo de giro",-180,180,5),p("c","Reflexión (-1 = sí; 0 = no)",-1,0,1)]
  case "histogram":return [p("a","Frecuencia [0,5)",0,20,1),p("b","Frecuencia [5,10)",0,20,1),p("c","Frecuencia [10,15)",0,20,1),p("d","Frecuencia [15,20)",0,20,1)]
  case "probability":return [p("a","Ensayos n",1,20,1),p("b","Probabilidad p",0,1,.05),p("c","Éxitos k",0,m.a,1)]
+ case "fraction-op":return [p("a","Numerador 1",-20,20,1),p("b","Denominador 1",1,20,1),p("c","Numerador 2",-20,20,1),p("d","Denominador 2",1,20,1)]
+ case "system":return [p("a","Coeficiente x₁"),p("b","Coeficiente y₁"),p("c","Resultado 1"),p("d","Coeficiente x₂"),p("e","Coeficiente y₂"),p("f","Resultado 2")]
+ case "dataset":return [p("a","Número de intervalos",1,12,1)]
+ case "function":return [p("a","Rango horizontal",1,20,1),p("b","Rango vertical",1,20,1)]
+ case "oblique":return [p("a","Arista",.5,10,.25),p("b","Posición del plano",-1,1,.05),p("c","Azimut",-180,180,5),p("d","Inclinación",0,90,5)]
  case "section":return [p("a","Arista del cubo",.5,10,.25),p("b","Altura relativa del corte",-1,1,.05)]
  }
 }
