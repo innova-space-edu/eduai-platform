@@ -45,41 +45,9 @@ function cleanNotebook(value: any): WhiteboardNotebook | null {
   }
 }
 
-async function upsertNotebook(supabase: Awaited<ReturnType<typeof createClient>>, userId: string, notebook: WhiteboardNotebook) {
-  const { error: notebookError } = await supabase.from("whiteboard_notebooks").upsert({
-    id: notebook.id,
-    user_id: userId,
-    title: notebook.title,
-    active_page_id: notebook.activePageId,
-    settings: { folder: notebook.folder || "Mis cuadernos" },
-    created_at: notebook.createdAt,
-    updated_at: notebook.updatedAt,
-  }, { onConflict: "id" })
-  if (notebookError) throw notebookError
-
-  const pageRows = notebook.pages.map((page, index) => ({
-    id: page.id,
-    notebook_id: notebook.id,
-    user_id: userId,
-    title: page.title,
-    page_order: index,
-    strokes: page.strokes,
-    blocks: page.blocks,
-    active_block_id: page.activeBlockId,
-    canvas_height: page.canvasHeight,
-    created_at: page.createdAt,
-    updated_at: page.updatedAt,
-  }))
-  const { error: pagesError } = await supabase.from("whiteboard_pages").upsert(pageRows, { onConflict: "id" })
-  if (pagesError) throw pagesError
-
-  const keepIds = notebook.pages.map((page) => page.id)
-  const { data: existing } = await supabase.from("whiteboard_pages").select("id").eq("notebook_id", notebook.id)
-  const removeIds = (existing || []).map((row: { id: string }) => row.id).filter((id: string) => !keepIds.includes(id))
-  if (removeIds.length) {
-    const { error: deleteError } = await supabase.from("whiteboard_pages").delete().in("id", removeIds)
-    if (deleteError) throw deleteError
-  }
+async function upsertNotebook(supabase: Awaited<ReturnType<typeof createClient>>, notebook: WhiteboardNotebook) {
+  const { error } = await supabase.rpc("save_whiteboard_notebook", {p_notebook:notebook})
+  if(error)throw new Error("No fue posible sincronizar el cuaderno. La copia local se conserva.")
 }
 
 export async function GET() {
@@ -129,7 +97,7 @@ export async function POST(request: Request) {
     }
     const notebook = cleanNotebook(body?.notebook)
     if (!notebook) return NextResponse.json({ error: "El cuaderno no tiene un formato válido." }, { status: 400, headers: NO_CACHE })
-    await upsertNotebook(supabase, user.id, notebook)
+    await upsertNotebook(supabase, notebook)
     return NextResponse.json({ notebook: { ...notebook, cloudSyncedAt: new Date().toISOString() } }, { headers: NO_CACHE })
   } catch (error) {
     console.error("[whiteboard/notebooks/post]", error)
