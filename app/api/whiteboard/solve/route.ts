@@ -2,6 +2,9 @@ import { NextResponse } from "next/server"
 import type { SupabaseClient } from "@supabase/supabase-js"
 import { runAIText } from "@/lib/ai/gateway"
 import { createClient } from "@/lib/supabase/server"
+import { getEduAIAccessProfile } from "@/lib/ai/access-policy"
+import { expressionModel } from "@/components/whiteboard/math-expression"
+import { equationSolution } from "@/components/whiteboard/smart-math"
 import {
   callPythonMathEngine,
   normalizeLatexForDisplay,
@@ -178,6 +181,19 @@ export async function POST(request: Request) {
     if (!user) return NextResponse.json({ error: "Debes iniciar sesión para usar el motor matemático." }, { status: 401, headers: NO_CACHE })
 
     const body = await request.json()
+    if(body?.studioPractice===true){
+      const profile=await getEduAIAccessProfile(supabase,user.id)
+      const {data:privacy,error}=await supabase.from("eduai_privacy_choices").select("policy_version,terms_acknowledged_at,data_warning_acknowledged_at,ai_generation").eq("user_id",user.id).maybeSingle()
+      if(error||profile.ageBand!=="adult"||profile.accessTier==="restricted"||privacy?.policy_version!=="2026-10-11-v1"||!privacy.terms_acknowledged_at||!privacy.data_warning_acknowledged_at||!privacy.ai_generation)return NextResponse.json({error:"La generación mediante IA requiere perfil adulto y permiso de IA. La práctica local sigue disponible."},{status:403,headers:NO_CACHE})
+      const level=body.level==="advanced"?"intermedio":"inicial"
+      const response=await runAIText({messages:[{role:"system",content:"Genera una sola ecuación lineal en x con solución única. Devuelve JSON con la clave question. Usa solo números enteros, x, +, - y =. Coeficientes y constantes entre -20 y 20. No incluyas respuesta ni datos personales."},{role:"user",content:"Nivel: "+level}],capability:"text",maxOutputTokens:180,context:{userId:user.id,module:"whiteboard-practice",reusePolicy:"exact_private",visibility:"private"},supabase})
+      const question=cleanText(parseJson(response.data)?.question,100)
+      const model=expressionModel(question)
+      if(!model||model.type!=="equation")return NextResponse.json({error:"No se obtuvo un ejercicio compatible. Usa otro desafío local."},{status:422,headers:NO_CACHE})
+      const solution=equationSolution(model)
+      if(solution.kind!=="unique"||!Number.isFinite(solution.x)||Math.abs(solution.x)>100)return NextResponse.json({error:"No se obtuvo una solución única dentro del rango admitido."},{status:422,headers:NO_CACHE})
+      return NextResponse.json({exercise:{question,answer:solution.x,hint:"Agrupa los términos con x y las constantes en lados opuestos. Divide por el coeficiente de x."}},{headers:NO_CACHE})
+    }
     const latex = normalizeLatexForDisplay(cleanText(body?.latex, 8000))
     const lines = cleanLines(body?.lines)
     const mode: WhiteboardSolveMode = MODES.has(body?.mode) ? body.mode : "solve"
