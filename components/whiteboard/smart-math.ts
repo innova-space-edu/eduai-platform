@@ -46,7 +46,7 @@ export function normalizeMath(value:unknown):MathModel|null{
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)
  const c=clamp(v.c,0),d=clamp(v.d,type==="vectors"?2:0)
  const bounded=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n))
- return {type,a:type==="fraction"?bounded(Math.round(a),0,12):type==="histogram"?bounded(Math.round(a),0,20):type==="probability"?bounded(Math.round(a),1,20):type==="section"?bounded(a,.5,10):type==="transform"?bounded(a,-3,3):a,b:type==="fraction"?bounded(Math.round(b),1,12):type==="probability"?bounded(b,0,1):type==="histogram"?bounded(Math.round(b),0,20):type==="secant"?bounded(b,.05,4):type==="section"?bounded(b,-1,1):b,c:type==="histogram"?bounded(Math.round(c),0,20):type==="probability"?bounded(Math.round(c),0,bounded(Math.round(a),1,20)):c,d:type==="histogram"?bounded(Math.round(d),0,20):type==="integral"||type==="tangent"||type==="secant"?bounded(d,-6,6):d,operation:["+", "-", "×", "÷"].includes(v.operation||"")?v.operation!:"+"}
+ return {type,a:type==="fraction"?bounded(Math.round(a),0,12):type==="histogram"?bounded(Math.round(a),0,20):type==="probability"?bounded(Math.round(a),1,20):type==="section"?bounded(a,.5,10):type==="transform"?bounded(a,-3,3):a,b:type==="fraction"?bounded(Math.round(b),1,12):type==="probability"?bounded(b,0,1):type==="histogram"?bounded(Math.round(b),0,20):type==="secant"?bounded(b,.05,4):type==="section"?bounded(b,-1,1):type==="transform"?bounded(typeof v.b==="number"&&Number.isFinite(v.b)?v.b:0,-180,180):b,c:type==="histogram"?bounded(Math.round(c),0,20):type==="probability"?bounded(Math.round(c),0,bounded(Math.round(a),1,20)):c,d:type==="histogram"?bounded(Math.round(d),0,20):type==="integral"||type==="tangent"||type==="secant"?bounded(d,-6,6):d,operation:["+", "-", "×", "÷"].includes(v.operation||"")?v.operation!:"+"}
 }
 export function arithmeticValue(m:MathModel):number|null{
  switch(m.operation){case "+":return m.a+m.b;case "-":return m.a-m.b;case "×":return m.a*m.b;case "÷":return m.b===0?null:m.a/m.b}
@@ -82,4 +82,30 @@ export function graphPath(m:MathModel,w:number,h:number,tangent=false){
 export function pinchTransform(a:Point,b:Point,c:Point,d:Point){
  const old=Math.max(8,distance(a,b)),scale=Math.max(.2,Math.min(5,distance(c,d)/old))
  return {scale,dx:(c.x+d.x-a.x-b.x)/2,dy:(c.y+d.y-a.y-b.y)/2,angle:((Math.atan2(d.y-c.y,d.x-c.x)-Math.atan2(b.y-a.y,b.x-a.x))*180/Math.PI+540)%360-180}
+}
+
+export type MathHandle={key:string;x:number;y:number;label:string}
+export function vectorLayout(m:MathModel,w:number,h:number){
+ const r=vectorResult(m),range=Math.max(4,Math.abs(m.a),Math.abs(m.b),Math.abs(r.x),Math.abs(r.y))+1
+ return {ox:w/2,oy:36+(h-65)/2,scale:Math.min(w-40,h-65)/(2*range)}
+}
+export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
+ const graph=(x:number,y:number,key:string,label:string):MathHandle=>({key,label,x:20+(w-40)*(x+6)/12,y:45+(h-65)*(6-y)/12})
+ if(m.type==="vectors"){const {ox,oy,scale}=vectorLayout(m,w,h),r=vectorResult(m);return [{key:"u",label:"Extremo de u",x:ox+m.a*scale,y:oy-m.b*scale},{key:"v",label:"Extremo de u ± v",x:ox+r.x*scale,y:oy-r.y*scale}]}
+ if(m.type==="tangent"||m.type==="secant")return [graph(m.d,mathValue(m,m.d),"point","Punto sobre la curva")].filter(p=>p.y>=45&&p.y<=h-20)
+ if(m.type==="integral")return [graph(m.d,0,"bound","Límite de integración")]
+ if(m.type==="linear")return [graph(0,m.b,"intercept","Ordenada al origen"),graph(1,m.a+m.b,"slope","Pendiente")].filter(p=>p.y>=45&&p.y<=h-20)
+ if(m.type==="quadratic"&&m.a!==0){const x=-m.b/(2*m.a);return [graph(x,mathValue(m,x),"vertex","Vértice")].filter(p=>p.x>=20&&p.x<=w-20&&p.y>=45&&p.y<=h-20)}
+ return []
+}
+export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number):MathModel{
+ const round=(n:number)=>Math.round(n*4)/4
+ const x=round((p.x-20)*12/(w-40)-6),y=round(6-(p.y-45)*12/(h-65))
+ let patch:Partial<MathModel>={}
+ if(m.type==="vectors"){const {ox,oy,scale}=vectorLayout(m,w,h),r=vectorResult(m),u=round((p.x-ox)/scale),v=round((oy-p.y)/scale);patch=key==="u"?{a:u,b:v}:{c:(u-m.a)*r.sign,d:(v-m.b)*r.sign}}
+ else if(key==="bound"||key==="point")patch={d:Math.max(-6,Math.min(6,x))}
+ else if(key==="intercept")patch={b:y}
+ else if(key==="slope")patch={a:y-m.b}
+ else if(key==="vertex")patch={b:-2*m.a*x,c:y+m.a*x*x}
+ return normalizeMath({...m,...patch})||m
 }
