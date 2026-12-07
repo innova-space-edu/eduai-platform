@@ -22,13 +22,13 @@ export function SpatialScienceScene({model:m}:{model:MathModel}){
   {[...points].sort((p,q)=>p.z-q.z).map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r={p.element==="Na"?9:15} fill={p.element==="Cl"?"#22c55e":p.element==="Na"?"#6366f1":p.element==="Cs"?"#f59e0b":"#60a5fa"} stroke="#475569"/><circle cx={p.x-4} cy={p.y-4} r={3.5} fill="white" opacity=".55"/>{label(p.element,p.x,p.y+3,8,"#fff")}</g>)}
   {label(a===1?"Na⁺ / Cl⁻":a===2?"Cs⁺ / Cl⁻":"Átomos equivalentes",460,195,12)}{label("Geometría idealizada · no tamaños iónicos reales",280,338,11)}</g>
  }
- const cell=m.type==="cell-space",plant=cell&&a===1,bodies=cell?cellBodies(plant,d):heartBodies(a===1,d),faces=bodies.flatMap(body=>ellipsoidMesh(body,b,c,12,18)).sort((p,q)=>p.depth-q.depth)
+ const cell=m.type==="cell-space",plant=cell&&a===1,bodies=cell?cellBodies(plant,d):heartBodies(a===1,d),faces=bodies.flatMap(body=>ellipsoidMesh(body,b,c,m.bioStyle==="schematic"?8:m.bioStyle==="realistic"?12:14,m.bioStyle==="schematic"?12:m.bioStyle==="realistic"?18:22)).sort((p,q)=>p.depth-q.depth)
  // Show the cell envelope as a wireframe, leaving organelles visible from every direction.
  const wire=Array.from({length:3},(_,axis)=>Array.from({length:49},(_,i)=>{const t=2*Math.PI*i/48,p:[number,number,number]=axis===0?[0,1.28*Math.cos(t),1.08*Math.sin(t)]:axis===1?[1.48*Math.cos(t),0,1.08*Math.sin(t)]:[1.48*Math.cos(t),1.28*Math.sin(t),0];const q=project3(p,b,c);return (i?"L":"M")+q.x+" "+q.y}).join(" "))
  const legend=bodies.filter((item,i)=>bodies.findIndex(x=>x.name===item.name)===i)
  return <g>{label(cell?(plant?"Célula vegetal espacial":"Célula animal espacial"):"Corazón · cuatro cavidades en 3D",280,25,17)}
  {cell&&<ellipse cx={220} cy={181} rx={138} ry={116} fill={plant?"#dcfce7":"#dbeafe"} opacity=".22"/>}{cell&&wire.map((path,i)=><path key={i} d={path} stroke={plant?"#16a34a":"#64748b"} strokeOpacity=".5" fill="none" strokeWidth="2.5"/>)}
- {faces.map((p,i)=><polygon key={i} points={p.points} fill={shade(p.color,p.light)} fillOpacity={p.opacity} stroke={shade(p.color,p.light)} strokeWidth=".5"/>)}
+ {faces.map((p,i)=><polygon key={i} points={p.points} fill={shade(p.color,p.light)} fillOpacity={p.opacity} stroke={shade(p.color,p.light)} strokeWidth={m.bioStyle==="schematic"?.65:.25}/>)}
  {legend.map((body,i)=><g key={body.name}><circle cx={401} cy={181+i*17} r={5} fill={body.color}/><text x={411} y={185+i*17} fontSize="11" fill={ink}>{body.name}</text></g>)}
  {label(cell?"Envoltura transparente · organelos simplificados":"Cavidades aisladas; no reproduce válvulas ni flujo",280,338,11)}</g>
 }
