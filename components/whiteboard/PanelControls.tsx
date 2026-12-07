@@ -1,5 +1,5 @@
 "use client"
-import { useState, type ReactNode } from "react"
+import React, { useState, type ReactNode } from "react"
 import { ChevronDown } from "lucide-react"
 
 // Native disclosure preserves mounted inputs and their drafts while the group is closed.
