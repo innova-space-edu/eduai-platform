@@ -1,3 +1,5 @@
+import { EditableGraphArt } from "../components/whiteboard/GraphWorkspace"
+import { normalizeGraphConfig,newSeries,compileSeries,parseCoordinateText,sampleSeries,graphPathSegments,normalizeDimensions,geometryMetrics,geometryRatio,freePlacement,histogramLayout } from "../components/whiteboard/graph-workspace"
 import { MathInteractiveArt } from "../components/whiteboard/MathInteractiveArt"
 import { fitSceneText } from "../components/whiteboard/model-visuals"
 import {heatResult,measurementSeries,measurementBounds} from "../components/whiteboard/lab-measurements"
@@ -365,3 +367,37 @@ for(const [kind,,model] of mathTemplates){
 }
 assert.equal(mathVisualCount,mathTemplates.length*3)
 console.log("[whiteboard-all-model-quality] "+mathVisualCount+" math size variants and "+renderCount+" scientific parameter variants rendered OK")
+
+const graphFunction={...newSeries("function"),expression:"a*x^2+b*x+c",a:2,b:3,c:4}
+close(compileSeries(graphFunction)(2),18)
+close(compileSeries({...graphFunction,expression:"a*x+b*y+c"},true)(2,3),17)
+assert.throws(()=>compileSeries({...graphFunction,expression:"globalThis.alert(1)"}))
+assert.deepEqual(parseCoordinateText("0; 2\n1; 4\n2; 6",2),[[0,2],[1,4],[2,6]])
+assert.throws(()=>parseCoordinateText("0; 2; 3",2))
+assert.throws(()=>parseCoordinateText("NaN; 1",2))
+assert.deepEqual(parseCoordinateText("1; 2; 3",3),[[1,2,3]])
+const graphState=normalizeGraphConfig("science",{title:"Medición",xLabel:"Tiempo (s)",yLabel:"Masa (g)",series:[graphFunction,{...newSeries("points"),points:[[0,1],[1,2]]}]})
+assert.deepEqual(normalizeGraphConfig("science",JSON.parse(JSON.stringify(graphState))),graphState)
+assert.equal(normalizeGraphConfig("axes2d",{series:Array(20).fill(graphFunction)}).series.length,8)
+const dis=sampleSeries({...graphFunction,expression:"1/x"},-6,6,-6,6)
+assert(dis.some(p=>!Number.isFinite(p[1])))
+assert((graphPathSegments(dis,(x,y)=>({x,y}),12).match(/M/g)||[]).length>=2)
+let graphVariants=0
+for(const kind of ["axes2d","science","polar","number-line"] as const)for(const [width,height] of [[520,390],[240,180],[960,600]]) {
+ const config=normalizeGraphConfig(kind,{series:[graphFunction,{...newSeries("points"),points:[[0,1],[1,2]]},newSeries("line"),newSeries("bar")]})
+ const html=renderToStaticMarkup(createElement("svg",null,createElement(EditableGraphArt,{config,kind,width,height,id:"graph-quality-"+graphVariants++})))
+ assert(!/NaN|Infinity/.test(html),kind)
+ assert(html.includes("editable-graph"),kind)
+}
+const dims=normalizeDimensions({a:4,b:3,c:2,show:true})!
+assert.equal(geometryMetrics("rectangle",dims),"Área 12 · Perímetro 14")
+assert.equal(geometryMetrics("prism",dims),"Volumen 24 · Superficie 52")
+assert.equal(geometryRatio("square",dims),1)
+assert.equal(geometryRatio("rectangle",dims),4/3)
+const placement=freePlacement({x:100,y:80,width:560,height:350},[{x:100,y:80,width:560,height:350}],1400,1050)
+assert(placement.x>=686||placement.y>=456||placement.x+560+26<=100)
+const histogram=mathTemplates.find(([k])=>k==="histogram")![2],layout=histogramLayout(560,350)
+assert.equal(mathHandles(histogram,560,350).length,4)
+for(const handle of mathHandles(histogram,560,350))assert.deepEqual(dragMathHandle(histogram,handle.key,handle,560,350),histogram)
+assert.equal(dragMathHandle(histogram,"hist-a",{x:layout.left+layout.bw/2,y:layout.top},560,350).a,20)
+console.log("[whiteboard-math-workspace] "+graphVariants+" graph variants, coordinate data, parameterized functions, geometry and direct histogram editing OK")
