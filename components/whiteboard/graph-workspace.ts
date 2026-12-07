@@ -1,14 +1,14 @@
 import { compileMathExpression } from "./math-expression"
 export type GraphKind="axes2d"|"axes3d"|"polar"|"number-line"|"science"
 export type GraphSeries={kind:"function"|"points"|"line"|"bar";name:string;color:string;expression:string;a:number;b:number;c:number;points:[number,number][]}
-export type GraphConfig={title:string;xLabel:string;yLabel:string;xMin:number;xMax:number;yMin:number;yMax:number;grid:boolean;series:GraphSeries[]}
+export type GraphConfig={title:string;xLabel:string;yLabel:string;zLabel:string;extent3d:number;xMin:number;xMax:number;yMin:number;yMax:number;grid:boolean;series:GraphSeries[]}
 const clamp=(v:unknown,lo:number,hi:number,f:number)=>typeof v==="number"&&Number.isFinite(v)?Math.max(lo,Math.min(hi,v)):f
 const str=(v:unknown,f:string,max=80)=>typeof v==="string"?v.slice(0,max):f
 export const graphColors=["#2563eb","#059669","#dc2626","#7c3aed","#d97706","#0891b2"]
-export function compileSeries(s:GraphSeries){
+export function compileSeries(s:GraphSeries,allowY=false){
  // Substitute only standalone parameter tokens; the original bounded parser rejects all other identifiers.
- const expression=s.expression.toLowerCase().replace(/[a-z]+/g,t=>t==="a"||t==="b"||t==="c"?"("+String(s[t])+")":t)
- return compileMathExpression(expression,false)
+ const expression=s.expression.toLowerCase().replace(/[a-z]+/g,t=>t==="a"||t==="b"||t==="c"?"("+String(Number(s[t].toFixed(6)))+")":t)
+ return compileMathExpression(expression,allowY)
 }
 export function newSeries(kind:GraphSeries["kind"],index=0):GraphSeries{return {kind,name:kind==="function"?"Función "+(index+1):"Serie "+(index+1),color:graphColors[index%graphColors.length],expression:"a*x+b",a:1,b:0,c:0,points:[[0,0],[1,2],[2,3]]}}
 export function normalizeGraphConfig(kind:GraphKind,value:unknown):GraphConfig{
@@ -16,7 +16,7 @@ export function normalizeGraphConfig(kind:GraphKind,value:unknown):GraphConfig{
  const range=(min:unknown,max:unknown,lo:number,hi:number)=>{const a=clamp(min,-1000,1000,lo),b=clamp(max,-1000,1000,hi);return b-a>=.01?[a,b]:[lo,hi]}
  const [xMin,xMax]=range(v.xMin,v.xMax,positive?0:-6,positive?10:6),[yMin,yMax]=range(v.yMin,v.yMax,positive?0:-6,positive?10:6)
  const series:GraphSeries[]=Array.isArray(v.series)?v.series.slice(0,8).flatMap((r,i)=>{if(!r||!["function","points","line","bar"].includes(r.kind))return [];const d=newSeries(r.kind,i);return [{...d,name:str(r.name,d.name,40),color:typeof r.color==="string"&&/^#[0-9a-f]{6}$/i.test(r.color)?r.color:d.color,expression:str(r.expression,d.expression,160),a:clamp(r.a,-100,100,1),b:clamp(r.b,-100,100,0),c:clamp(r.c,-100,100,0),points:parseCoordinates(r.points,2,200) as [number,number][]}] }):[]
- return {title:str(v.title,""),xLabel:str(v.xLabel,kind==="polar"?"θ (°)":"x",40),yLabel:str(v.yLabel,kind==="polar"?"r":"y",40),xMin,xMax,yMin,yMax,grid:v.grid!==false,series}
+ return {title:str(v.title,""),xLabel:str(v.xLabel,kind==="polar"?"θ (°)":"x",40),yLabel:str(v.yLabel,kind==="polar"?"r":"y",40),zLabel:str(v.zLabel,"z",40),extent3d:clamp(v.extent3d,1,100,1),xMin,xMax,yMin,yMax,grid:v.grid!==false,series}
 }
 export function parseCoordinates(value:unknown,dimension:number,limit=200):number[][]{
  if(!Array.isArray(value))return []
@@ -60,3 +60,12 @@ export function geometryMetrics(shape:string,d:GeometryDimensions){
 }
 export const dimensionShapes=["square","rectangle","circle","ellipse","triangle","diamond","cube","prism","sphere","cylinder","cone","pyramid"]
 export function geometryRatio(shape:string,d:GeometryDimensions){if(["square","circle"].includes(shape))return 1;if(["rectangle","ellipse","triangle","diamond"].includes(shape))return d.a/d.b;return null}
+
+export function freePlacement(item:{x:number;y:number;width:number;height:number},occupied:{x:number;y:number;width:number;height:number}[],pageWidth:number,pageHeight:number){
+ const gap=26,w=item.width,h=item.height,start=Math.max(20,item.y)
+ const fits=(x:number,y:number)=>x+w<=pageWidth-16&&occupied.every(q=>x+w+gap<=q.x||x>=q.x+q.width+gap||y+h+gap<=q.y||y>=q.y+q.height+gap)
+ if(fits(item.x,start))return {x:item.x,y:start}
+ for(let y=start;y<=Math.max(start,pageHeight-h);y+=Math.max(45,Math.min(100,h/3)))for(let x=30;x+w<=pageWidth-16;x+=Math.max(45,Math.min(100,w/3)))if(fits(x,y))return {x,y}
+ return {x:30,y:Math.max(start,...occupied.map(q=>q.y+q.height+gap))}
+}
+export function histogramLayout(w:number,h:number){return {left:48,right:w-20,top:76,bottom:h-43,max:20,bw:(w-68)/4}}
