@@ -11,7 +11,7 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  const title=(s:string,y=27)=>label(s,280,y,18)
  const line=(x1:number,y1:number,x2:number,y2:number,stroke="#64748b",sw=2)=><line {...{x1,y1,x2,y2,stroke}} strokeWidth={sw} strokeLinecap="round"/>
  const arrow=(x1:number,y1:number,x2:number,y2:number,color:string)=>{const t=Math.atan2(y2-y1,x2-x1);return <g>{line(x1,y1,x2,y2,color,3)}<path d={`M ${x2-9*Math.cos(t-.5)} ${y2-9*Math.sin(t-.5)} L ${x2} ${y2} L ${x2-9*Math.cos(t+.5)} ${y2-9*Math.sin(t+.5)}`} fill="none" stroke={color} strokeWidth={3}/></g>}
- const uid="sci-"+id.replace(/[^a-zA-Z0-9_-]/g,""),paint=(name:string)=>"url(#"+uid+"-"+name+")"
+ const uid="sci-"+Array.from(id).map(ch=>ch.codePointAt(0)!.toString(16)).join("-"),paint=(name:string)=>"url(#"+uid+"-"+name+")"
  const track=scienceTrack(m)
  const body=()=>{
  if(m.type==="motion"){
@@ -38,7 +38,7 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  </g>
  }
  if(m.type==="wave"){
- const curve=Array.from({length:201},(_,i)=>{const x=i/20;return (i?"L":"M")+" "+(40+x*48)+" "+(180-38*wave(a,b,c,d,x))}).join(" ")
+ const curve=Array.from({length:201},(_,i)=>{const x=i/20;return (i?"L":"M")+" "+(40+x*48)+" "+(180-37*wave(a,b,c,d,x))}).join(" ")
  return <g>{title("Onda transversal · y(x,t)")}
  {label("v = "+f(b*c)+" m/s",100,56,14,colors.blue)}{label("T = "+f(1/c)+" s",228,56,13)}
  <rect x={40} y={67} width={480} height={226} rx={7} fill="#f8fafc"/>
@@ -61,7 +61,7 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  const q=circuit(a,b,c)
  return <g>{title("Circuito en serie · ley de Ohm")}{label("I = "+f(q.i)+" A",105,55,15,colors.blue)}{label("P = "+f(q.p)+" W",245,55,13)}
  <path d="M90 105 H145 M215 105 H345 M415 105 H470 V265 H90 V205 M90 165 V105" fill="none" stroke="#475569" strokeWidth="4" strokeLinejoin="round"/>
- {[{x:145,r:b,v:q.v1},{x:345,r:c,v:q.v2}].map((p,i)=><g key={i}><rect x={p.x} y={87} width={70} height={36} rx={6} fill={paint("amber")} stroke="#b45309"/>{[12,20,48,56].map((x,j)=><path key={j} d={`M${p.x+x} 88 V122`} stroke={["#78350f","#334155","#b45309","#64748b"][j]} strokeWidth="3"/>)}{label(f(p.r)+" Ω",p.x+35,145,13)}{label("ΔV = "+f(p.v)+" V",p.x+35,164,12,colors.blue)}</g>)}
+ {[{x:145,r:b,v:q.v1},{x:345,r:c,v:q.v2}].map((p,i)=><g key={i}><rect x={p.x} y={87} width={70} height={36} rx={6} fill={paint("amber")} stroke="#b45309"/>{label("R"+(i+1),p.x+35,110,14,"#78350f")}{label(f(p.r)+" Ω",p.x+35,145,13)}{label("ΔV = "+f(p.v)+" V",p.x+35,164,12,colors.blue)}</g>)}
  {line(65,165,115,165,"#334155",4)}{line(76,205,104,205,"#334155",4)}{label("+",57,165,14)}{label("−",64,210,14)}{label(f(a)+" V",148,194)}
  {q.i>0&&<g>{arrow(260,105,315,105,colors.blue)}{arrow(470,175,470,225,colors.blue)}{arrow(350,265,260,265,colors.blue)}</g>}{label("R total = "+f(b+c)+" Ω · V = "+f(q.v1)+" + "+f(q.v2)+" V",280,315,14)}{label("Corriente convencional · componentes ideales",280,337,11)}
  </g>
@@ -70,7 +70,7 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  const rings=shells(a,c)
  return <g>{title(`${elements[a]} · Z = ${a} · A = ${a+b} · carga = ${c}`)}
  {rings.map((count,i)=><g key={i}><circle cx={190} cy={185} r={48+37*i} fill="none" stroke="#cbd5e1" strokeWidth="1.6"/>{Array.from({length:count},(_,j)=>{const t=2*Math.PI*j/count+i*.5;return <circle key={j} cx={190+(48+37*i)*Math.cos(t)} cy={185+(48+37*i)*Math.sin(t)} r={7} fill={paint("blue")} stroke="#1d4ed8"/>})}</g>)}
- <circle cx={190} cy={185} r={35} fill={paint("nucleus")} stroke="#9333ea" strokeWidth="2"/>{Array.from({length:12},(_,i)=><circle key={i} cx={190+Math.cos(i*2.4)*Math.sqrt(i)*7} cy={185+Math.sin(i*2.4)*Math.sqrt(i)*7} r={7} fill={i%2?paint("blue"):paint("red")} opacity=".85"/>)}{label("Núcleo",190,189,11,"white")}
+ <circle cx={190} cy={185} r={35} fill={paint("nucleus")} stroke="#9333ea" strokeWidth="2"/>{Array.from({length:a+b},(_,i)=>{const radius=30*Math.sqrt(i/Math.max(1,a+b));return <circle key={i} cx={190+Math.cos(i*2.4)*radius} cy={185+Math.sin(i*2.4)*radius} r={Math.min(7,34/Math.sqrt(Math.max(1,a+b)))} fill={i<a?paint("red"):paint("carbon")} opacity=".85"/>})}{label("Núcleo",190,189,11,"white")}
  <rect x={345} y={85} width={185} height={210} rx={12} fill="#f8fafc" stroke="#e2e8f0"/>
  {[[a+" protones",colors.red],[b+" neutrones","#64748b"],[(a-c)+" electrones",colors.blue],["Capas: "+rings.join(" · "),colors.purple]].map(([name,col],i)=><g key={i}><circle cx={360} cy={114+i*43} r={5} fill={String(col)}/>{label(String(name),439,119+i*43,14)}</g>)}
  {label("Modelo de Bohr simplificado · tamaños y distancias no a escala",280,337,11)}
@@ -119,7 +119,7 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  {[a,b].map((n,i)=>Array.from({length:n},(_,j)=><circle key={i+":"+j} cx={100+215*i+j%4*40} cy={164+Math.floor(j/4)*48} r={7} fill={paint("purple")} stroke="#7c3aed"/>))}
  {Array.from({length:10},(_,i)=>{const t=(i/10+c*.65)%1;return <circle key={i} cx={sign===0?180+i*22:280+sign*(t-.5)*210} cy={202+(i%3)*24} r={4} fill="#0284c7" opacity=".65"/>})}
  {sign!==0?arrow(280-sign*(38+c*28),147,280+sign*(38+c*28),147,colors.blue):<g>{arrow(225,146,335,146,colors.blue)}{arrow(335,160,225,160,colors.blue)}</g>}
- {label("Interior · "+a,166,99,13)}{label("Exterior · "+b,394,99,13)}{label("● Soluto (retenido)     ● Agua (permeable)",280,315,12)}{label("Cambio de niveles ilustrativo; no es un cálculo de equilibrio",280,337,11)}
+ {label("Interior · "+a,166,99,13)}{label("Exterior · "+b,394,99,13)}<circle cx={134} cy={311} r={5} fill="#7c3aed"/>{label("Soluto retenido",190,315,12)}<circle cx={314} cy={311} r={4} fill="#0284c7"/>{label("Agua permeable",380,315,12)}{label("Cambio de niveles ilustrativo; no es un cálculo de equilibrio",280,337,11)}
  </g>
  }
  if(m.type==="mitosis"){
