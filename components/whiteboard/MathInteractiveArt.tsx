@@ -1,4 +1,4 @@
-import { ModelFrame, fitSceneText } from "./model-visuals"
+import { ModelFrame, fitSceneText, CenteredGrid } from "./model-visuals"
 import React from "react"
 import { ScienceArt } from "./ScienceArt"
 import { scienceKinds } from "./science-models"
@@ -51,10 +51,10 @@ export function MathInteractiveArt({model:m,width:w,height:h,id}:{model:MathMode
  const equation=m.type==="linear"?`y = ${fmt(m.a)}x + (${fmt(m.b)})`:(m.type==="quadratic"||m.type==="tangent")?`y = ${fmt(m.a)}x² + (${fmt(m.b)})x + (${fmt(m.c)})`:`y = ${fmt(m.a)} sen(${fmt(m.b)}x) + (${fmt(m.c)})`
  return <g><ModelFrame width={w} height={h}/>{label(equation,28)}
   <g transform={`translate(${pad} 45)`}>
-   {Array.from({length:13},(_,i)=><g key={i}><line x1={i*graphW/12} y1={0} x2={i*graphW/12} y2={graphH} stroke={i===6?"#64748b":"#e2e8f0"}/><line x1={0} y1={i*graphH/12} x2={graphW} y2={i*graphH/12} stroke={i===6?"#64748b":"#e2e8f0"}/></g>)}
+   <CenteredGrid width={graphW} height={graphH}/>
    <path d={graphPath(m,graphW,graphH)} fill="none" stroke="#2563eb" strokeWidth={3} strokeLinejoin="round"/>
    {m.type==="tangent"&&<g><path d={graphPath(m,graphW,graphH,true)} fill="none" stroke="#16a34a" strokeWidth={2.5} strokeDasharray="7 4"/>{Math.abs(m.d)<=6&&Math.abs(mathValue(m,m.d))<=6&&<circle cx={graphW/2+m.d*graphW/12} cy={graphH/2-mathValue(m,m.d)*graphH/12} r={6} fill="#16a34a"/>}<text x={8} y={18} fontSize={12} fill="#166534">Pendiente: {fmt(2*m.a*m.d+m.b)}</text></g>}
-   <text x={graphW-10} y={graphH/2-8} fontSize={12}>x</text><text x={graphW/2+8} y={12} fontSize={12}>y</text>
+   
   </g>
  </g>
 }
