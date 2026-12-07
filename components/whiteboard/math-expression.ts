@@ -68,12 +68,17 @@ function systemRow(raw:string):[number,number,number]|null{
  const c=Number(sides[1]);return [a,b,c].every(v=>Number.isFinite(v)&&Math.abs(v)<=20)?[a,b,c]:null
 }
 export function expressionModel(raw:string):MathModel|null{
- const s=clean(raw).toLowerCase().replace(/\\frac\{([+-]?\d+)\}\{([+-]?\d+)\}/g,"($1/$2)")
+ const cases=raw.trim().replace(/^\$+|\$+$/g,"")
+ const systemLatex=/^\\begin\{(?:cases|aligned)\}([\s\S]+)\\end\{(?:cases|aligned)\}$/.exec(cases)
+ const prepared=systemLatex?systemLatex[1].replace(/\\\\/g,";").replace(/&/g,""):raw
+ const s=clean(prepared).toLowerCase().replace(/\\frac\{([+-]?\d+)\}\{([+-]?\d+)\}/g,"($1/$2)")
  if(!s||s.length>120)return null
  const base={a:0,b:0,c:0,d:0,operation:"+" as const}
  const supported=(m:MathModel)=>[m.a,m.b,m.c,m.d].every(n=>Number.isFinite(n)&&Math.abs(n)<=20)?m:null
  const rows=s.split(";")
  if(rows.length===2){const l=systemRow(rows[0]),r=systemRow(rows[1]);return l&&r?{...base,type:"system",a:l[0],b:l[1],c:l[2],d:r[0],e:r[1],f:r[2]}:null}
+ const single=/^\(([+-]?\d+\/[+-]?\d+)\)$/.exec(s)
+ if(single){const l=fractionLiteral(single[1]);return l?{...base,type:"fraction-op",a:l[0],b:l[1],c:0,d:1}:null}
  const frac=/^\(?([+-]?\d+\/[+-]?\d+)\)?([+\-*\/])\(?([+-]?\d+\/[+-]?\d+)\)?$/.exec(s)
  if(frac){if(frac[2]==="/"&&!/^\([^()]+\)\/\([^()]+\)$/.test(s))return null;const l=fractionLiteral(frac[1]),r=fractionLiteral(frac[3]);const ops={"+":"+","-":"-","*":"×","/":"÷"} as const;return l&&r?{...base,type:"fraction-op",a:l[0],b:l[1],c:r[0],d:r[1],operation:ops[frac[2] as keyof typeof ops]}:null}
  const fn=/^(?:y|f\(x\))=(.+)$/.exec(s)
