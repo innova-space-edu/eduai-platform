@@ -1,8 +1,10 @@
+import { MathConstructionArt } from "./MathConstructionArt"
 import { MathAdvancedArt } from "./MathAdvancedArt"
 import { MathExtendedArt } from "./MathExtendedArt"
 import { arithmeticValue, graphPath, equationSolution, vectorResult, mathValue, vectorLayout, type MathModel } from "./smart-math"
 
 export function MathInteractiveArt({model:m,width:w,height:h,id}:{model:MathModel;width:number;height:number;id:string}){
+ if(["ruler","compass","protractor","triangle","pythagoras"].includes(m.type))return <MathConstructionArt model={m} width={w} height={h}/>
  if(["fraction-op","system","dataset","function","oblique"].includes(m.type))return <MathAdvancedArt model={m} width={w} height={h}/>
  if(["integral","secant","transform","histogram","probability","section"].includes(m.type))return <MathExtendedArt model={m} width={w} height={h}/>
  const fs=Math.max(12,Math.min(25,w/19)),pad=20
