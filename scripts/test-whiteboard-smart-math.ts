@@ -1,3 +1,5 @@
+import { MathInteractiveArt } from "../components/whiteboard/MathInteractiveArt"
+import { fitSceneText } from "../components/whiteboard/model-visuals"
 import {heatResult,measurementSeries,measurementBounds} from "../components/whiteboard/lab-measurements"
 import {measurementDefinitions,mixResult,addMixDose,densityResult,sampleGeometry,captureMeasurement,normalizeMeasurements,measurementsCsv} from "../components/whiteboard/lab-measurements"
 import { spatialDefinitions,rotate3,project3,ellipsoidMesh,cellBodies,heartBodies,crystalSites,transferState,transferAction,normalizeTransfer } from "../components/whiteboard/spatial-science"
@@ -350,3 +352,16 @@ assert.deepEqual(points.map(p=>p.x),[0,40])
 assert.equal(points.length,2)
 const bounds=measurementBounds([{x:1,y:1,row:1}]);assert(bounds.x[1]>bounds.x[0]&&bounds.y[1]>bounds.y[0])
 console.log("[whiteboard-experimental-analysis] calorimetry energy conservation, chart units and finite bounds OK")
+
+assert.equal(fitSceneText("x",18,520),18)
+assert(fitSceneText("Una descripción científica extensa ".repeat(4),18,300)<18)
+let mathVisualCount=0
+for(const [kind,,model] of mathTemplates){
+ for(const [width,height] of [[560,350],[280,180],[960,600]]){
+  const html=renderToStaticMarkup(createElement("svg",null,createElement(MathInteractiveArt,{model,width,height,id:"math-quality-"+mathVisualCount++})))
+  assert(!/NaN|Infinity/.test(html),kind+":"+width)
+  assert(html.includes("<rect"),kind)
+ }
+}
+assert.equal(mathVisualCount,mathTemplates.length*3)
+console.log("[whiteboard-all-model-quality] "+mathVisualCount+" math size variants and "+renderCount+" scientific parameter variants rendered OK")
