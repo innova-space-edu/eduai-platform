@@ -1,3 +1,4 @@
+import { constructionKinds, normalizeConstruction, defaultPoints, constructionToCanvas, canvasToConstruction, type ConstructionKind } from "./construction-math"
 import { inkBounds, recognizeSketch } from "./sketch"
 export type Point={x:number;y:number}
 export type SmartShape="polygon"|"ellipse"|"line"|"axes"|"cube"|"vector"
@@ -21,8 +22,8 @@ export function smartShape(paths:Point[][]):{kind:SmartShape;points?:Point[]}|nu
   if(candidate?.kind==="polygon"&&candidate.points&&candidate.points.length>=3&&candidate.points.length<=6&&Math.min(bounds.width,bounds.height)>=55)return candidate
   return null
 }
-export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"
-export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];operation:"+"|"-"|"×"|"÷"}
+export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"|ConstructionKind
+export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];operation:"+"|"-"|"×"|"÷"}
 export const mathTemplates:[MathKind,string,MathModel][]=[
  ["arithmetic","Operaciones",{type:"arithmetic",a:8,b:3,c:0,d:0,operation:"+"}],
  ["fraction","Fracciones",{type:"fraction",a:3,b:4,c:0,d:0,operation:"+"}],
@@ -42,7 +43,12 @@ export const mathTemplates:[MathKind,string,MathModel][]=[
  ["fraction-op","Operaciones con fracciones",{type:"fraction-op",a:1,b:2,c:1,d:3,operation:"+"}],
  ["system","Sistema de dos ecuaciones",{type:"system",a:1,b:1,c:5,d:1,e:-1,f:1,operation:"+"}],
  ["dataset","Datos y estadísticas",{type:"dataset",a:5,b:0,c:0,d:0,data:[2,4,4,5,7,8,10],operation:"+"}],
- ["function","Función personalizada",{type:"function",a:6,b:6,c:0,d:0,expression:"sin(x)",operation:"+"}]
+ ["function","Función personalizada",{type:"function",a:6,b:6,c:0,d:0,expression:"sin(x)",operation:"+"}],
+ ["ruler","Regla virtual",{type:"ruler",a:0,b:0,c:0,d:0,points:defaultPoints(),operation:"+"}],
+ ["compass","Compás virtual",{type:"compass",a:0,b:0,c:0,d:0,points:defaultPoints(),operation:"+"}],
+ ["protractor","Transportador virtual",{type:"protractor",a:0,b:0,c:0,d:0,points:defaultPoints(),operation:"+"}],
+ ["triangle","Triángulo dinámico",{type:"triangle",a:0,b:0,c:0,d:0,points:defaultPoints(),operation:"+"}],
+ ["pythagoras","Teorema de Pitágoras",{type:"pythagoras",a:3,b:4,c:1,d:0,operation:"+"}]
 ]
 export function normalizeMath(value:unknown):MathModel|null{
  const v=value as Partial<MathModel>|null
@@ -51,6 +57,8 @@ export function normalizeMath(value:unknown):MathModel|null{
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)
  const c=clamp(v.c,0),d=clamp(v.d,type==="vectors"?2:0)
  const bounded=(n:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,n))
+ if(type==="pythagoras")return {type,a:bounded(a,1,5),b:bounded(b,1,5),c:bounded(c,0,1),d:0,operation:"+"}
+ if(constructionKinds.includes(type as ConstructionKind))return {type,a:0,b:0,c:0,d:0,points:normalizeConstruction(v.points)||defaultPoints(),operation:"+"}
  if(type==="fraction-op")return {type,a:Math.round(a),b:bounded(Math.round(b),1,20),c:Math.round(c),d:bounded(Math.round(d),1,20),operation:["+", "-", "×", "÷"].includes(v.operation||"")?v.operation!:"+"}
  if(type==="system")return {type,a,b,c,d,e:clamp(v.e,1),f:clamp(v.f,0),operation:"+"}
  if(type==="dataset")return {type,a:bounded(Math.round(a),1,12),b:0,c:0,d:0,data:Array.isArray(v.data)?v.data.filter(x=>typeof x==="number"&&Number.isFinite(x)&&Math.abs(x)<=1e6).slice(0,100):[],operation:"+"}
@@ -100,6 +108,7 @@ export function vectorLayout(m:MathModel,w:number,h:number){
  return {ox:w/2,oy:36+(h-65)/2,scale:Math.min(w-40,h-65)/(2*range)}
 }
 export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
+ if(m.points&&constructionKinds.includes(m.type as ConstructionKind)){return m.points.slice(0,m.type==="ruler"||m.type==="compass"?2:3).map((p,i)=>({...constructionToCanvas(p,w,h),key:"construction-"+i,label:"Punto "+String.fromCharCode(65+i)}))}
  const graph=(x:number,y:number,key:string,label:string):MathHandle=>({key,label,x:20+(w-40)*(x+6)/12,y:45+(h-65)*(6-y)/12})
  if(m.type==="vectors"){const {ox,oy,scale}=vectorLayout(m,w,h),r=vectorResult(m);return [{key:"u",label:"Extremo de u",x:ox+m.a*scale,y:oy-m.b*scale},{key:"v",label:"Extremo de u ± v",x:ox+r.x*scale,y:oy-r.y*scale}]}
  if(m.type==="tangent"||m.type==="secant")return [graph(m.d,mathValue(m,m.d),"point","Punto sobre la curva")].filter(p=>p.y>=45&&p.y<=h-20)
@@ -109,6 +118,7 @@ export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
  return []
 }
 export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number):MathModel{
+ if(key.startsWith("construction-")&&m.points){const i=Number(key.slice(13));return normalizeMath({...m,points:m.points.map((q,j)=>i===j?canvasToConstruction(p,w,h):q)})||m}
  const round=(n:number)=>Math.round(n*4)/4
  const x=round((p.x-20)*12/(w-40)-6),y=round(6-(p.y-45)*12/(h-65))
  let patch:Partial<MathModel>={}
@@ -141,6 +151,8 @@ export function mathParameters(m:MathModel):Parameter[]{
  case "dataset":return [p("a","Número de intervalos",1,12,1)]
  case "function":return [p("a","Rango horizontal",1,20,1),p("b","Rango vertical",1,20,1)]
  case "oblique":return [p("a","Arista",.5,10,.25),p("b","Posición del plano",-1,1,.05),p("c","Azimut",-180,180,5),p("d","Inclinación",0,90,5)]
+ case "ruler":case "compass":case "protractor":case "triangle":return []
+ case "pythagoras":return [p("a","Cateto a",1,5,.25),p("b","Cateto b",1,5,.25),p("c","Mostrar cuadrados",0,1,1)]
  case "section":return [p("a","Arista del cubo",.5,10,.25),p("b","Altura relativa del corte",-1,1,.05)]
  }
 }
