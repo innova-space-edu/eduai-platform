@@ -1,8 +1,9 @@
+import {isObjectTap,isDoubleObjectTap,tapMoved,type ObjectGesture} from "../components/whiteboard/object-gestures"
 import { scienceDefinitions, normalizeScience, motion, force, wave, refraction, circuit, shells, reaction, osmoticDirection } from "../components/whiteboard/science-models"
 import { scienceTemplates } from "../components/whiteboard/smart-math"
 import { defaultPoints, constructionToCanvas, canvasToConstruction, angleAt, triangleProperties, pythagoras } from "../components/whiteboard/construction-math"
 import { cubeSection, fractionOperation, linearSystem, parseDataset, datasetSummary } from "../components/whiteboard/advanced-math"
-import { compileMathExpression, expressionModel } from "../components/whiteboard/math-expression"
+import { compileMathExpression, expressionModel, editableFormula, editFormulaModel } from "../components/whiteboard/math-expression"
 import {strict as assert} from "node:assert"
 import {smartShape, mathTemplates, normalizeMath, arithmeticValue, mathValue, graphPath, pinchTransform, equationSolution, vectorResult, tangentValue, integralValue, secantValue, binomialDistribution, transformPoint, mathHandles, dragMathHandle, polygonMetrics, practiceExercise, mathParameters} from "../components/whiteboard/smart-math"
 const p=(x:number,y:number)=>({x,y})
@@ -149,3 +150,37 @@ for(const kind of ["molecule","motion","mitosis"]){
  assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind)
 }
 console.log("[whiteboard-science] 11 models, physics, stoichiometry, biology and touch controls OK")
+
+const gesture:ObjectGesture={pageId:"page1",itemId:"a",pointerType:"touch",pointerId:1,x:100,y:100,time:100,moved:false,multi:false}
+const released={x:104,y:105,time:180}
+assert(isObjectTap(gesture,released,false))
+assert(!isObjectTap({...gesture,moved:true},released,false))
+assert(!isObjectTap({...gesture,multi:true},released,false))
+assert(!isObjectTap({...gesture,cancelled:true},released,false))
+assert(!isObjectTap(gesture,released,true))
+assert(!isObjectTap(gesture,{...released,time:600},false))
+assert(tapMoved(gesture,{x:111,y:100}))
+assert(isDoubleObjectTap(gesture,{...gesture,time:400,x:115}))
+assert(!isDoubleObjectTap(gesture,{...gesture,time:600}))
+assert(!isDoubleObjectTap(gesture,{...gesture,time:300,itemId:"b"}))
+assert(!isDoubleObjectTap(gesture,{...gesture,time:300,pageId:"page2"}))
+assert(!isDoubleObjectTap(gesture,{...gesture,time:300,pointerType:"mouse"}))
+assert(!isDoubleObjectTap(gesture,{...gesture,time:300,x:150}))
+for(const key of ["arithmetic","linear","quadratic","equation","system","fraction-op","function"]){
+ const model=get(key),formula=editableFormula(model)
+ assert(formula,key);assert.deepEqual(normalizeMath(editFormulaModel(model,formula)),normalizeMath(model),key)
+}
+const original={...get("function"),a:12,b:8}
+const updated=editFormulaModel(original,"y=cos(x)")!
+assert.equal(updated.expression,"cos(x)");assert.equal(updated.a,12);assert.equal(updated.b,8)
+assert.equal(editFormulaModel(original,"y=alert(1)"),null)
+const rough=Array.from({length:49},(_,i)=>{const t=i*Math.PI/24,r=60*(1+.06*Math.cos(3*t)+.035*Math.sin(5*t));return p(100+r*Math.cos(t),100+.88*r*Math.sin(t))})
+assert.equal(smartShape([rough])?.kind,"ellipse")
+const figureEight=Array.from({length:65},(_,i)=>{const t=i*Math.PI/32;return p(100+60*Math.sin(t),100+50*Math.sin(2*t))})
+assert.notEqual(smartShape([figureEight])?.kind,"ellipse")
+for(const [kind,,model] of scienceTemplates){
+ const handles=mathHandles(model,640,350)
+ assert(handles.length>0,kind)
+ for(const handle of handles)assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind+":"+handle.key)
+}
+console.log("[whiteboard-object-edit] double tap, preserved formulas, rough loops and direct scientific parameters OK")
