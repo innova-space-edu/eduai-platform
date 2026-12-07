@@ -69,3 +69,20 @@ export function freePlacement(item:{x:number;y:number;width:number;height:number
  return {x:30,y:Math.max(start,...occupied.map(q=>q.y+q.height+gap))}
 }
 export function histogramLayout(w:number,h:number){return {left:48,right:w-20,top:76,bottom:h-43,max:20,bw:(w-68)/4}}
+
+export function editableVertices(shape:string,w:number,h:number,d?:GeometryDimensions){
+ const ratio=d?geometryRatio(shape,d):null,iw=Math.max(1,w-10),ih=Math.max(1,h-10),ww=ratio?Math.min(iw,ih*ratio):shape==="square"?Math.min(iw,ih):iw,hh=ratio?Math.min(ih,iw/ratio):shape==="square"?Math.min(iw,ih):ih
+ const map=(x:number,y:number)=>({x:(w/2+(x-.5)*ww)/w,y:(h/2+(y-.5)*hh)/h})
+ if(shape==="rectangle"||shape==="square")return [[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>map(x,y))
+ if(shape==="triangle")return [[.5,0],[1,1],[0,1]].map(([x,y])=>map(x,y))
+ if(shape==="diamond")return [[.5,0],[1,.5],[.5,1],[0,.5]].map(([x,y])=>map(x,y))
+ if(shape==="pentagon"||shape==="hexagon"||shape==="star"){const n=shape==="pentagon"?5:shape==="hexagon"?6:10,r=Math.min(w,h);return Array.from({length:n},(_,i)=>{const angle=-Math.PI/2+i*2*Math.PI/n,radius=shape==="star"?(i%2?.22:.47)*r:r/2-5;return {x:(w/2+radius*Math.cos(angle))/w,y:(h/2+radius*Math.sin(angle))/h}})}
+ if(shape==="line"||shape==="vector")return [{x:8/w,y:.58},{x:1-8/w,y:.58}]
+ return []
+}
+export const mathGroups=[
+ {label:"Aritmética y álgebra",keys:["arithmetic","fraction","fraction-op","equation","system"]},
+ {label:"Funciones y cálculo",keys:["linear","quadratic","trig","function","tangent","secant","integral"]},
+ {label:"Geometría y vectores",keys:["vectors","transform","section","oblique","triangle","pythagoras","ruler","compass","protractor"]},
+ {label:"Probabilidad y estadística",keys:["histogram","probability","dataset"]}
+] as const
