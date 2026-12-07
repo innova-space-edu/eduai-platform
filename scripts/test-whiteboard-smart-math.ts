@@ -1,5 +1,5 @@
 import {strict as assert} from "node:assert"
-import {smartShape, mathTemplates, normalizeMath, arithmeticValue, mathValue, graphPath, pinchTransform} from "../components/whiteboard/smart-math"
+import {smartShape, mathTemplates, normalizeMath, arithmeticValue, mathValue, graphPath, pinchTransform, equationSolution, vectorResult, tangentValue} from "../components/whiteboard/smart-math"
 const p=(x:number,y:number)=>({x,y})
 const square=[p(20,20),p(120,20),p(120,120),p(20,120),p(20,20)]
 assert.equal(smartShape([square])?.kind,"polygon")
@@ -24,4 +24,16 @@ assert.equal(mathValue(q,2),1)
 assert(!/NaN|Infinity/.test(graphPath(q,400,300)))
 const t=pinchTransform(p(0,0),p(20,0),p(0,0),p(0,40))
 assert.equal(t.scale,2);assert.equal(t.angle,90)
+const eq=mathTemplates.find(([k])=>k==="equation")![2]
+assert.deepEqual(equationSolution(eq),{kind:"unique",x:4})
+assert.deepEqual(equationSolution({...eq,a:0,b:11}),{kind:"all"})
+assert.deepEqual(equationSolution({...eq,a:0}),{kind:"none"})
+const vec=mathTemplates.find(([k])=>k==="vectors")![2]
+assert.deepEqual(vectorResult(vec),{x:4,y:4,sign:1})
+assert.deepEqual(vectorResult({...vec,operation:"-"}),{x:2,y:0,sign:-1})
+assert.equal(normalizeMath({type:"vectors",a:3,b:2,c:1,operation:"+"})?.d,2)
+const tan=mathTemplates.find(([k])=>k==="tangent")![2]
+assert.equal(tangentValue(tan,1),1)
+assert.equal(tangentValue(tan,2),3)
+assert(!/NaN|Infinity/.test(graphPath(tan,400,300,true)))
 console.log("[whiteboard-smart-math] recognition, arithmetic, graphs, validation and touch transforms OK")
