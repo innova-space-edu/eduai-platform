@@ -1,4 +1,4 @@
-import { measurementDefinitions, densityResult, type MeasurementKind } from "./lab-measurements"
+import { measurementDefinitions, sampleGeometry, type MeasurementKind } from "./lab-measurements"
 import { spatialDefinitions, spatialKinds, normalizeTransfer, type SpatialKind } from "./spatial-science"
 import { motionScale, moleculeNames } from "./science-quality"
 import { advancedDefinitions, type AdvancedKind } from "./advanced-science"
@@ -52,7 +52,7 @@ export function scienceHandles(m:Scene,w:number,h:number){
  const handles:{key:string;label:string;x:number;y:number}[]=[]
  const add=(key:string,label:string,pos:Position)=>handles.push({key,label,...toCanvas(pos,w,h)})
  if(m.type==="lab-mix")add("science-doser","Mover dosificador",{x:m.c,y:66})
- if(m.type==="lab-density"){const q=densityResult(m.a,m.b,m.c,m.d);add("science-sample","Mover muestra",{x:m.c,y:(q.immersed?203:q.weighing?174:100)-22})}
+ if(m.type==="lab-density"){const q=sampleGeometry(m.a,m.b,m.c,m.d);add("science-sample","Mover muestra",{x:m.c,y:q.y-22})}
  if(m.type==="lab-transfer"){add("science-pipette","Mover pipeta",{x:m.c,y:57});add("science-receiver","Mover vaso receptor",{x:m.d,y:139})}
  else if(spatialKinds.has(m.type))add("science-spatial-rotate","Girar modelo espacial",{x:467+m.b/180*50,y:120-m.c/75*36})
  if(m.type==="molecule")add("science-control","Girar molécula",{x:475+m.b/180*50,y:120-m.c/90*40})
