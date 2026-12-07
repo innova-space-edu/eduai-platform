@@ -107,3 +107,6 @@ assert.equal(datasetSummary([5,5,5],4)?.counts[0],3)
 assert.deepEqual(normalizeMath(get("dataset"))?.data,get("dataset").data)
 assert.equal(normalizeMath(get("oblique"))?.d,45)
 console.log("[whiteboard-advanced] functions, fractions, systems, cube sections and datasets OK")
+
+assert.equal(expressionModel("\\begin{cases}x+y=5\\\\x-y=1\\end{cases}")?.type,"system")
+assert.equal(expressionModel("\\frac{3}{4}")?.type,"fraction-op")
