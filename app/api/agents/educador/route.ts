@@ -36,7 +36,7 @@ import {
 } from "@/lib/school-planning-profiles"
 import { buildConnectedOAContext, resolveOAConnection } from "@/lib/planner-oa-bridge"
 import { expectedSchoolWeekLabel, getSchoolPlanningPeriodLabel, normalizeSchoolWeekLabel, schoolPlanningMonthLabel, validateSchoolPlanningWeeks } from "@/lib/school-planning-template"
-import { CALENDAR_VERSION, normalizeChileRegion, instructionalDates, calendarPrompt, chileToday, type CalendarOptions } from "@/lib/chile-school-calendar"
+import { CALENDAR_VERSION, normalizeChileRegion, instructionalDates, calendarPrompt, chileToday, invalidScheduledDates, type CalendarOptions } from "@/lib/chile-school-calendar"
 import { buildParvulariaDateLabel, buildParvulariaPeriodGuide, parseParvulariaPlanningDocument, parvulariaHorizonLabel, serializeParvulariaPlanningDocument } from "@/lib/parvularia-planning"
 import bcepReference from "@/data/mineduc/parvularia/common/bcep_2018_reference.json"
 import { buildParvulariaKnowledgeContext, evaluateParvulariaNovelty, rememberParvulariaGeneration } from "@/lib/parvularia-knowledge"
@@ -2858,6 +2858,14 @@ REGLAS DE LAS CELDAS:
       }
     }
 
+    if (outputIntent === "planificacion" && (datedCalendar || isStructuredParvularia)) {
+      const dates = isInstitutionalMacro ? weeklyOAPlan.flatMap(week => week.dates || []) : allowedDates
+      const checkText = isStructuredParvularia ? parseParvulariaPlanningDocument(result.text).filas.map(row => row.experienciaAprendizaje).join("\n") : result.text
+      const invalid = invalidScheduledDates(checkText, dates)
+      if (invalid.length) {
+        return NextResponse.json({error: `La IA incluyó fechas no lectivas (${invalid.slice(0,8).join(", ")}). Vuelve a generar para corregir el calendario.`, code:"PLANNING_CALENDAR_RETRY", retryable:true},{status:422})
+      }
+    }
     if (isStructuredParvularia) {
       await rememberParvulariaGeneration({
         supabase,
