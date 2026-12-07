@@ -1,3 +1,5 @@
+import { PanelSection, PanelAction } from "../components/whiteboard/PanelControls"
+import { sciencePanelGroups } from "../components/whiteboard/panel-catalog"
 import { EditableGraphArt } from "../components/whiteboard/GraphWorkspace"
 import { normalizeGraphConfig,newSeries,compileSeries,parseCoordinateText,sampleSeries,graphPathSegments,normalizeDimensions,geometryMetrics,geometryRatio,freePlacement,histogramLayout,editableVertices,mathGroups } from "../components/whiteboard/graph-workspace"
 import { MathInteractiveArt } from "../components/whiteboard/MathInteractiveArt"
@@ -410,3 +412,15 @@ for(const shape of ["rectangle","square","triangle","diamond","pentagon","hexago
 assert.equal(editableVertices("pentagon",250,220).length,5)
 assert.equal(editableVertices("circle",250,220).length,0)
 console.log("[whiteboard-geometry-catalog] all 24 math tools categorized and vertex conversions valid")
+
+const catalogKeys=sciencePanelGroups.flatMap(g=>[...g.keys])
+assert.equal(new Set(catalogKeys).size,catalogKeys.length)
+assert.deepEqual(catalogKeys.slice().sort(),scienceDefinitions.map(d=>d.kind).sort())
+for(const g of sciencePanelGroups)for(const key of g.keys)assert.equal(scienceDefinitions.find(d=>d.kind===key)?.subject,g.subject)
+const openPanel=renderToStaticMarkup(createElement(PanelSection,{title:"Parámetros",initialOpen:true,children:createElement("input",{defaultValue:5})}))
+const closedPanel=renderToStaticMarkup(createElement(PanelSection,{title:"Apariencia",children:createElement("input",{defaultValue:8})}))
+assert(openPanel.includes('open=""')&&openPanel.includes("value=\"5\""))
+assert(!closedPanel.includes('open=""')&&closedPanel.includes("value=\"8\""))
+const actionPanel=renderToStaticMarkup(createElement(PanelAction,{label:"Tipo",options:[{value:"vector",label:"Vector"}],actionLabel:"Insertar",onAction:()=>{throw Error("No action on render")}}))
+assert(actionPanel.includes("<select")&&actionPanel.includes("disabled")&&actionPanel.includes("Vector"))
+console.log("[whiteboard-compact-panels] 45 scientific models organized, disclosure defaults and inert action selection OK")
