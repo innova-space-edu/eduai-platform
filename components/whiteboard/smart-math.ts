@@ -129,3 +129,14 @@ export function mathParameters(m:MathModel):Parameter[]{
  case "section":return [p("a","Arista del cubo",.5,10,.25),p("b","Altura relativa del corte",-1,1,.05)]
  }
 }
+
+export function polygonMetrics(points:Point[]){
+ if(points.length<3)return {area:0,perimeter:0}
+ let sum=0,perimeter=0
+ for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];sum+=a.x*b.y-b.x*a.y;perimeter+=Math.hypot(b.x-a.x,b.y-a.y)}
+ return {area:Math.abs(sum)/2,perimeter}
+}
+export function practiceExercise(index:number){
+ const i=Math.max(0,Math.floor(index))%20,a=i%5+2,x=i%4+1,b=i%3+2,c=a*x+b
+ return {question:`${a}x + ${b} = ${c}`,answer:x,hint:`Resta ${b} a ambos lados y divide por ${a}.`}
+}
