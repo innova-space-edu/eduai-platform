@@ -1,3 +1,4 @@
+import { SceneText } from "./model-visuals"
 import React from "react"
 import { projectile,pendulum,spring,friction,lens,parallel,field,orbit,magnetic,dilution,kinetics,punnett,neutralization,massBalance,respiration } from "./advanced-science"
 import type { MathModel } from "./smart-math"
@@ -5,7 +6,7 @@ const f=(v:number)=>Number(v.toPrecision(4)).toString()
 const blue="#2563eb",green="#16a34a",red="#dc2626",orange="#d97706",purple="#7c3aed"
 export function AdvancedScienceScene({model:m}:{model:MathModel}){
  const {a,b,c,d}=m
- const label=(s:string,x:number,y:number,size=13,color="#0f172a")=><text x={x} y={y} textAnchor="middle" fontSize={size} fill={color}>{s}</text>
+ const label=(s:string,x:number,y:number,size=13,color="#0f172a")=><SceneText text={s} x={x} y={y} size={size} color={color} available={Math.max(65,Math.min(520,2*Math.min(x,560-x)-8))} weight={y<=27?700:400}/>
  const title=(s:string)=>label(s,280,25,17)
  const footer=(s:string)=>label(s,280,338,12)
  const line=(x1:number,y1:number,x2:number,y2:number,color="#64748b",width=2)=><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={width} strokeLinecap="round"/>
