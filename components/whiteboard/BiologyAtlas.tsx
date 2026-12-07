@@ -4,12 +4,11 @@ import { cellPartName,mitosisDescriptions } from "./science-quality"
 import { mitosisStages,osmoticDirection } from "./science-models"
 import type { MathModel } from "./smart-math"
 
-export const atlasKinds=new Set<string>(["cell","osmosis","mitosis","meiosis","dna","heart","lung","neuron","digestion","skeleton","photosynthesis"])
+export const atlasKinds=new Set<string>(["cell","osmosis","mitosis","meiosis","dna"])
 const ink="#334155"
 const label=(s:string,x:number,y:number,size=12,color=ink,available=140,weight=400)=><SceneText text={s} x={x} y={y} size={size} color={color} available={available} weight={weight}/>
 const title=(s:string)=>label(s,280,25,18,"#17342f",530,700)
 const footer=(s:string)=>label(s,280,338,11,"#475569",520)
-const fmt=(v:number)=>Number(v.toPrecision(4)).toString()
 const oval=(i:number,n:number,rx:number,ry:number)=>{const t=i*2.399963229728653,r=Math.sqrt((i+.5)/n);return [Math.cos(t)*rx*r,Math.sin(t)*ry*r]}
 const radial=[["cyto","#f9fdf9","#c9e4da","#6eafa4"],["plant","#f4fae0","#c7e5a0","#6da16d"],["nucleus","#fff4fc","#b99bd6","#60428a"],["nucleolus","#e7c7f3","#9254b2","#4b275c"],["mito","#fff0b8","#edaa68","#a14337"],["chloroplast","#e9f7ae","#6eb75c","#245f42"],["vacuole","#f1fcff","#b4e0e5","#68aeb7"],["golgi","#fff2ca","#e6b078","#ad674e"],["vesicle","#fff1d7","#dda97f","#9d644c"],["lung","#ffe9e7","#d5949e","#97455d"],["muscle","#f9c6b3","#b75357","#753040"],["artery","#ffe3cf","#e46767","#8b253a"],["vein","#dceaff","#709bce","#315989"],["nerve","#fff2d3","#d3a975","#976340"],["myelin","#fffaf1","#e9e2d2","#aa9f87"],["bone","#fffdf3","#e6d8bd","#998465"],["chromosome","#f6d1f8","#a87bc9","#623e86"],["water","#f6fdff","#9bdaeb","#388eb7"],["baseA","#b7f0cf","#3ab67d","#12734c"],["baseT","#ffe3b1","#df9a44","#98571d"],["baseG","#b9defb","#5196cd","#255982"],["baseC","#efd4fa","#b26cca","#774695"]]
 export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
@@ -54,7 +53,7 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  for(let i=0;i<a;i++){const p=pos(i,0),q=pos(i,1),idx=i%4,j=idx^1,mid=(p.x+q.x)/2,gap=3+c*45
  const end1=mid+(p.x<q.x?-gap:gap),end2=mid+(p.x<q.x?gap:-gap)
  pieces.push({z:(p.z+q.z)/2,key:"pair"+i,node:<g>{[p,q].map((v,k)=><path key={k} d={`M${v.x} ${v.y} H${k?end2:end1}`} stroke={paint(colors[k?j:idx])} strokeWidth="9" strokeLinecap="round"/>)}{c<.15&&Array.from({length:idx<2?2:3},(_,n)=><path key={n} d={`M${mid-4} ${p.y-2+n*2} h8`} stroke="#725b80" strokeDasharray="1.5 1.5"/> )}</g>})
- for(const [k,v] of [p,q].entries())pieces.push({z:v.z+.03,key:"atom"+i+"-"+k,node:<g><circle cx={v.x} cy={v.y} r={5.8+v.z} fill={paint(k?"baseT":"baseG")} stroke="#fff" strokeWidth=".6"/>{detailed&&label(letters[k?j:idx],v.x,v.y+3,7,"#fff",12,700)}</g>})
+ for(const [k,v] of [p,q].entries())pieces.push({z:v.z+.03,key:"atom"+i+"-"+k,node:<g><circle cx={v.x} cy={v.y} r={5.8+v.z} fill={paint(colors[k?j:idx])} stroke="#fff" strokeWidth=".6"/>{detailed&&label(letters[k?j:idx],v.x,v.y+3,7,"#fff",12,700)}</g>})
  }
  return <g>{title("ADN · estructura molecular ilustrada")}<ellipse cx="244" cy="311" rx="115" ry="7" fill="#385b65" opacity=".12"/>{pieces.sort((p,q)=>p.z-q.z).map(p=><g key={p.key}>{p.node}</g>)}{[["A","T"],["G","C"]].map(([x,y],i)=><g key={x}><rect x="408" y={126+i*45} width="123" height="36" rx="8" fill="#fff" stroke="#d4e3dd"/>{label(x+" — "+y,469,142+i*45,14,ink,110,700)}{label((i?3:2)+" puentes de H",469,155+i*45,10,ink,110)}</g>)}{label("Azúcar–fosfato",465,235,11,ink,125)}{label(c>0?"Separación ilustrativa":"≈10,5 pares/vuelta",465,253,10,ink,125)}{footer("Modelo B-ADN simplificado · secuencia de ejemplo; separación no simula replicación")}</g>}
  const chromosome=(x:number,y:number,rot:number,single=false,color="chromosome",size=1)=><g transform={`translate(${x} ${y}) rotate(${rot}) scale(${size})`}><path d={single?"M-7 -17 Q5 0 -7 17":"M-9 -18 Q-3 -9 0 0 T9 18 M9 -18 Q3 -9 0 0 T-9 18"} fill="none" stroke={paint(color)} strokeWidth="8" strokeLinecap="round"/><circle r="3" fill="#f6d4a9" stroke="#93665b" strokeWidth=".5"/></g>

@@ -434,3 +434,24 @@ assert.equal(captureMeasurement(scienceTemplates.find(([k])=>k==="circuit")![2])
 assert.equal(captureMeasurement(scienceTemplates.find(([k])=>k==="lab-transfer")![2])?.result,"0")
 assert.equal(scienceTemplates.filter(([k,,m])=>captureMeasurement(k==="lab-mix"?{...m,a:20}:m)!==null).length,26)
 console.log("[science-integral] circuit animation and quantitative recording coverage OK")
+
+const atlasKindsTest=["cell","osmosis","mitosis","meiosis","dna","heart","lung","neuron","digestion","skeleton","photosynthesis"]
+for(const kind of atlasKindsTest){
+ const m=scienceTemplates.find(([k])=>k===kind)![2]
+ const realistic=normalizeMath({...m,bioStyle:"realistic"})!,detailed=normalizeMath({...m,bioStyle:"detailed"})!,schematic=normalizeMath({...m,bioStyle:"schematic"})!
+ assert.equal(realistic.bioStyle,"realistic",kind)
+ assert.equal(detailed.bioStyle,"detailed",kind)
+ assert.equal(schematic.bioStyle,"schematic",kind)
+ assert.equal(normalizeMath({...m,bioStyle:"invalid"})?.bioStyle,undefined,kind)
+ const a=render(realistic,"bio-"+kind),b=render(detailed,"bio-"+kind),c=render(schematic,"bio-"+kind)
+ assert(a.includes('data-biology-atlas="'+kind+'"')&&b.includes('data-biology-atlas="'+kind+'"'),kind)
+ assert(!c.includes("data-biology-atlas"),kind)
+ assert(!/NaN|Infinity/.test(a+b+c),kind)
+ assert.notEqual(a,c,kind)
+ assert.deepEqual(normalizeMath(JSON.parse(JSON.stringify(detailed))),detailed,kind)
+}
+for(const kind of ["cell-space","heart-space"]){
+ const m=scienceTemplates.find(([k])=>k===kind)![2]
+ for(const style of ["schematic","realistic","detailed"] as const){const model=normalizeMath({...m,bioStyle:style})!;assert.equal(model.bioStyle,style);assert(!/NaN|Infinity/.test(render(model,"spatial-"+kind+style)))}
+}
+console.log("[biology-atlas] 11 illustrated models, 2 spatial detail modes, preserved parameters and persisted styles OK")
