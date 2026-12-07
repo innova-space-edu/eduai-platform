@@ -17,10 +17,17 @@ export async function GET() {
     const birth=String(age.data?.declared_birth_date||"")
     const date=new Date(birth+"T00:00:00")
     const now=new Date()
-    const minorRestricted=!birth||Number.isNaN(date.getTime())||date>new Date(now.getFullYear()-18,now.getMonth(),now.getDate())
+    const ageKnown=Boolean(birth)&&!Number.isNaN(date.getTime())
+    const minorRestricted=!ageKnown||date>new Date(now.getFullYear()-18,now.getMonth(),now.getDate())
+    let familyApproved=false
+    if(ageKnown&&minorRestricted){
+      const {data:family,error:familyError}=await admin.from("family_authorization_requests").select("status,decisions,document_version").eq("platform","eduai").eq("student_user_id",user.id).in("status",["approved","revoked"]).order("updated_at",{ascending:false}).limit(1).maybeSingle()
+      if(familyError)return privateResponse({error:"No fue posible consultar la autorización familiar."},503)
+      familyApproved=family?.status==="approved"&&family.document_version==="family-2026-10-v1"&&family.decisions?.platform_access===true
+    }
     const row=privacy.data
     const accepted=row?.policy_version==="2026-10-11-v1"&&Boolean(row.terms_acknowledged_at&&row.data_warning_acknowledged_at)
-    return privateResponse({acceptedAt:row?.terms_acknowledged_at||null,accepted,required:!accepted&&!hasLegacyConsentGrace(user.created_at),minorRestricted,isAdmin:Boolean(role.data),choices:{ai_generation:row?.ai_generation===true,ai_documents:row?.ai_documents===true,ai_voice:row?.ai_voice===true,optional_analytics:row?.optional_analytics===true}})
+    return privateResponse({acceptedAt:row?.terms_acknowledged_at||null,accepted,required:!accepted&&!hasLegacyConsentGrace(user.created_at),minorRestricted,ageKnown,familyApproved,isAdmin:Boolean(role.data),choices:{ai_generation:row?.ai_generation===true,ai_documents:row?.ai_documents===true,ai_voice:row?.ai_voice===true,optional_analytics:row?.optional_analytics===true}})
   } catch {
     return privateResponse({error:"No fue posible consultar tus condiciones."},503)
   }
