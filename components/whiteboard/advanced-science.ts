@@ -1,5 +1,5 @@
 // All quantities are bounded by the existing science-model normalization.
-export type AdvancedKind="projectile"|"pendulum"|"spring"|"friction"|"interference"|"standing"|"lens"|"parallel"|"electric-field"|"gravity"|"ph"|"dilution"|"kinetics"|"bonding"|"heart"|"lung"|"dna"|"punnett"|"photosynthesis"|"meiosis"|"neuron"|"magnetism"|"digestion"
+export type AdvancedKind="projectile"|"pendulum"|"spring"|"friction"|"interference"|"standing"|"lens"|"parallel"|"electric-field"|"gravity"|"ph"|"dilution"|"kinetics"|"bonding"|"heart"|"lung"|"dna"|"punnett"|"photosynthesis"|"meiosis"|"neuron"|"magnetism"|"digestion"|"neutralization"|"mass-balance"|"respiration"|"skeleton"
 type Key="a"|"b"|"c"|"d"
 type Parameter={key:Key;label:string;min:number;max:number;step:number;initial:number}
 type Definition={kind:AdvancedKind;subject:"Física"|"Química"|"Biología";label:string;parameters:Parameter[];animation?:{key:Key;from:number;to:number}}
@@ -28,7 +28,11 @@ export const advancedDefinitions:Definition[]=[
  {kind:"photosynthesis",subject:"Biología",label:"Fotosíntesis: factores limitantes",parameters:[p("a","Luz relativa",0,100,5,70),p("b","CO₂ relativo",0,100,5,60),p("c","Agua relativa",0,100,5,80)]},
  {kind:"meiosis",subject:"Biología",label:"Meiosis y reducción cromosómica",parameters:[p("a","Etapa: 0 inicial / 1 meiosis I / 2 meiosis II",0,2,1,0)],animation:sweep("a",0,2)},
  {kind:"neuron",subject:"Biología",label:"Neurona: propagación del impulso",parameters:[p("a","Progreso del impulso",0,1,.025,0),p("b","Mielina: 0 no / 1 sí",0,1,1,1)],animation:sweep("a",0,1)},
- {kind:"digestion",subject:"Biología",label:"Sistema digestivo: recorrido del alimento",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:sweep("a",0,4)}
+ {kind:"digestion",subject:"Biología",label:"Sistema digestivo: recorrido del alimento",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:sweep("a",0,4)},
+ {kind:"neutralization",subject:"Química",label:"Laboratorio virtual: neutralización",parameters:[p("a","Ácido fuerte (mol/L)",.01,.1,.01,.1),p("b","Volumen ácido (mL)",10,50,5,25),p("c","Base fuerte (mol/L)",.01,.1,.01,.1),p("d","Volumen base añadido (mL)",0,100,1,0)],animation:sweep("d",0,100)},
+ {kind:"mass-balance",subject:"Química",label:"Balance y conservación de masa",parameters:[p("a","Mol de carbono inicial",1,8,1,3),p("b","Mol de oxígeno inicial",1,8,1,4),p("c","Avance relativo",0,1,.05,0)],animation:sweep("c",0,1)},
+ {kind:"respiration",subject:"Biología",label:"Respiración celular: balance global",parameters:[p("a","Glucosa disponible (mol)",0,5,.5,1),p("b","Oxígeno disponible (mol)",0,30,1,6),p("c","Avance relativo",0,1,.05,0)],animation:sweep("c",0,1)},
+ {kind:"skeleton",subject:"Biología",label:"Esqueleto humano: regiones principales",parameters:[p("a","Región: 0 cráneo / 1 columna / 2 tórax / 3 brazos / 4 piernas",0,4,1,0)]}
 ]
 export const advancedKinds=new Set<string>(advancedDefinitions.map(d=>d.kind))
 export const G=9.81
@@ -56,4 +60,16 @@ export function normalizeLabNotes(value:unknown):LabNotes|undefined{
  const result:LabNotes={}
  for(const key of labNotesFields){const v=(value as Record<string,unknown>)[key];if(typeof v==="string"&&v.trim())result[key]=v.slice(0,1200)}
  return Object.keys(result).length?result:undefined
+}
+
+export function neutralization(acid:number,va:number,base:number,vb:number){
+ const excess=(acid*va-base*vb)/(va+vb)
+ const hydrogen=(excess>=0?excess+Math.hypot(excess,2e-7):4e-14/(Math.hypot(excess,2e-7)-excess))/2
+ return {ph:-Math.log10(hydrogen),equivalence:acid*va/base}
+}
+export function massBalance(carbon:number,oxygen:number,progress:number){const x=Math.min(carbon,oxygen)*progress;return {carbon:carbon-x,oxygen:oxygen-x,co2:x,initial:12*carbon+32*oxygen,final:12*(carbon-x)+32*(oxygen-x)+44*x}}
+export function respiration(glucose:number,oxygen:number,progress:number){const x=Math.min(glucose,oxygen/6)*progress;return {glucose:glucose-x,oxygen:oxygen-6*x,co2:6*x,water:6*x}}
+export function experimentGuide(def:{label:string;parameters:Parameter[]}){
+ const variable=def.parameters[0]?.label||"parámetro"
+ return {question:"¿Cómo cambia el resultado de "+def.label.toLowerCase()+" al variar "+variable.toLowerCase()+"?",variables:"Independiente: "+variable+". Dependiente: resultado indicado en el modelo. Controladas: los demás parámetros.",procedure:"1. Registra el valor inicial y el resultado.\n2. Cambia solo "+variable.toLowerCase()+" en tres valores diferentes.\n3. Registra los resultados y compara la tendencia.\n4. Restablece los parámetros y contrasta con tu hipótesis."}
 }
