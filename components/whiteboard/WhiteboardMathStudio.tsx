@@ -1,7 +1,7 @@
-import { sciencePanelGroups } from "./panel-catalog"
-import { PanelSection, PanelAction } from "./PanelControls"
 "use client"
 
+import { sciencePanelGroups } from "./panel-catalog"
+import { PanelSection, PanelAction } from "./PanelControls"
 import { EditableGraphArt, GraphEditor, CoordinateEditor } from "./GraphWorkspace"
 import { normalizeGraphConfig, normalizeDimensions, geometryMetrics, geometryRatio, dimensionShapes, editableVertices, mathGroups, parseCoordinates, freePlacement, compileSeries, newSeries, type GraphConfig, type GeometryDimensions } from "./graph-workspace"
 import SketchPanel, { Formula } from "./SketchPanel"
