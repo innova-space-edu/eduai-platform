@@ -156,3 +156,58 @@ end;
 $$;
 revoke all on function public.declare_eduai_legacy_age(date) from public,anon;
 grant execute on function public.declare_eduai_legacy_age(date) to authenticated;
+
+-- Serialize self-service sends across tabs. The service-role route authenticates
+-- the session first; only that server can reserve an invitation.
+create or replace function public.reserve_eduai_guardian_invitation(
+  p_user_id uuid,p_email text,p_token_sha256 text
+) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  v_birth date;
+  v_user_email text;
+  v_previous public.family_authorization_requests%rowtype;
+  v_decision public.family_authorization_requests%rowtype;
+  v_id uuid;
+begin
+  select email into v_user_email from auth.users where id=p_user_id for update;
+  if not found then raise exception 'Cuenta no disponible' using errcode='28000'; end if;
+  select declared_birth_date into v_birth from public.family_age_status where user_id=p_user_id;
+  if v_birth is null or v_birth <= (current_date-interval '18 years')::date then
+    raise exception 'Se requiere una cuenta de menor de edad' using errcode='42501';
+  end if;
+  if p_email is null or length(p_email)>254 or p_email !~ '^[^[:space:]@]+@[^[:space:]@]+[.][^[:space:]@]+$'
+    or lower(p_email)=lower(v_user_email) or p_token_sha256 !~ '^[a-f0-9]{64}$' then
+    raise exception 'Destinatario o token inválido' using errcode='22023';
+  end if;
+  if not exists(select 1 from public.eduai_privacy_choices where user_id=p_user_id
+    and policy_version='2026-10-11-v1' and terms_acknowledged_at is not null and data_warning_acknowledged_at is not null) then
+    return jsonb_build_object('status','terms_required');
+  end if;
+  select * into v_decision from public.family_authorization_requests
+    where student_user_id=p_user_id and platform='eduai' and status in ('approved','revoked')
+    order by updated_at desc limit 1;
+  if v_decision.status='approved' and v_decision.document_version='family-2026-10-v1'
+    and v_decision.decisions->>'platform_access'='true' then
+    return jsonb_build_object('status','approved');
+  end if;
+  select * into v_previous from public.family_authorization_requests where student_user_id=p_user_id and platform='eduai'
+    order by issued_at desc limit 1;
+  if v_previous.status='submitted' then return jsonb_build_object('status','submitted'); end if;
+  if v_previous.status='invited' and v_previous.expires_at>now()
+    and (v_previous.issued_at>now()-interval '10 minutes'
+      or (lower(v_previous.guardian_email)=lower(p_email) and v_previous.issued_at>now()-interval '24 hours')) then
+    return jsonb_build_object('status','recent');
+  end if;
+  if (select count(*) from public.family_authorization_requests where student_user_id=p_user_id and platform='eduai'
+    and issued_at>now()-interval '24 hours')>=3 then return jsonb_build_object('status','rate_limited'); end if;
+  -- Old unsubmitted links are invalidated when the user corrects/resends the address.
+  update public.family_authorization_requests set status='rejected',decision_note='Invitación sustituida por una nueva solicitud del titular',updated_at=now()
+    where student_user_id=p_user_id and platform='eduai' and status='invited';
+  insert into public.family_authorization_requests(student_user_id,platform,institution_name,guardian_email,token_sha256,document_version,status,expires_at,issued_by)
+    values(p_user_id,'eduai','Innova Space Edu SpA',lower(p_email),p_token_sha256,'family-2026-10-v1','invited',now()+interval '7 days',p_user_id)
+    returning id into v_id;
+  return jsonb_build_object('status','reserved','id',v_id);
+end;
+$$;
+revoke all on function public.reserve_eduai_guardian_invitation(uuid,text,text) from public,anon,authenticated;
+grant execute on function public.reserve_eduai_guardian_invitation(uuid,text,text) to service_role;
