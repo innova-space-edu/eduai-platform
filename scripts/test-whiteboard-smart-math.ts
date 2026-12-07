@@ -1,3 +1,4 @@
+import { defaultPoints, constructionToCanvas, canvasToConstruction, angleAt, triangleProperties, pythagoras } from "../components/whiteboard/construction-math"
 import { cubeSection, fractionOperation, linearSystem, parseDataset, datasetSummary } from "../components/whiteboard/advanced-math"
 import { compileMathExpression, expressionModel } from "../components/whiteboard/math-expression"
 import {strict as assert} from "node:assert"
@@ -72,7 +73,7 @@ const tm=get("tangent"),th=mathHandles(tm,560,350)[0]
 assert.equal(dragMathHandle(tm,"point",th,560,350).d,tm.d)
 assert.deepEqual(polygonMetrics([{x:0,y:0},{x:3,y:0},{x:3,y:4},{x:0,y:4}]),{area:12,perimeter:14})
 for(let i=0;i<20;i++){const e=practiceExercise(i),answer=equationSolution(expressionModel(e.question)!);assert.deepEqual(answer,{kind:"unique",x:e.answer})}
-for(const [key,,model] of mathTemplates){assert(normalizeMath(model),key);assert(mathParameters(model).length>0,key)}
+for(const [key,,model] of mathTemplates){assert(normalizeMath(model),key);assert(mathParameters(model).length>0||mathHandles(model,560,350).length>0,key)}
 console.log("[whiteboard-dynamics] safe parser, formulas, calculus, vectors, transformations, probability, practice and geometry OK")
 
 assert.equal(compileMathExpression("2x(x+1)",false)(3),24)
@@ -110,3 +111,14 @@ console.log("[whiteboard-advanced] functions, fractions, systems, cube sections 
 
 assert.equal(expressionModel("\\begin{cases}x+y=5\\\\x-y=1\\end{cases}")?.type,"system")
 assert.equal(expressionModel("\\frac{3}{4}")?.type,"fraction-op")
+
+const pts=[{x:0,y:0},{x:3,y:0},{x:0,y:4}]
+const tp=triangleProperties(pts)
+close(tp.area,6);close(tp.perimeter,12)
+close(tp.angles.reduce<number>((sum,v)=>sum+(v??0),0),180)
+assert.equal(angleAt(pts[1],pts[0],pts[2]),90)
+assert.equal(angleAt(pts[0],pts[0],pts[2]),null)
+assert.deepEqual(pythagoras(3,4),{a2:9,b2:16,c:5,c2:25})
+for(const key of ["ruler","compass","protractor","triangle"]){const m=get(key);assert.equal(normalizeMath(m)?.points?.length,3);const handles=mathHandles(m,560,350);const dest={x:1,y:1},next=dragMathHandle(m,handles[0].key,constructionToCanvas(dest,560,350),560,350);assert.deepEqual(next.points?.[0],dest);assert.deepEqual(next.points?.[1],defaultPoints()[1])}
+assert.deepEqual(canvasToConstruction(constructionToCanvas({x:2,y:-1},560,350),560,350),{x:2,y:-1})
+console.log("[whiteboard-construction] instruments, angle, triangle, Pythagoras and touch controls OK")
