@@ -191,7 +191,7 @@ function PolyhedronArt({ item, model }: { item: ShapeItem; model: NonNullable<Re
   const bottom = Math.min(...vertices.map(vertex => vertex.y))
   const top = Math.max(...vertices.map(vertex => vertex.y))
   const margin = Math.min(18, width * .18, height * .18)
-  const scale = Math.min((width - 2 * margin) / (right - left), (height - 2 * margin) / (top - bottom))
+  const scale = Math.min((width - 2 * margin) / Math.max(.000001,right - left), (height - 2 * margin) / Math.max(.000001,top - bottom))
   const point = (vertex: Vec3) => ({
     x: width / 2 + (vertex.x - (left + right) / 2) * scale,
     y: height / 2 - (vertex.y - (bottom + top) / 2) * scale,
@@ -247,6 +247,8 @@ function shapeModel(item: ShapeItem) {
 
 function ShapeArt({ item }: { item: ShapeItem }) {
   const { width:w,height:h,stroke,fill,strokeWidth:sw,shape }=item
+  const ratio=item.dimensions?geometryRatio(shape,item.dimensions):null
+  if(ratio&&!item.sketchPoints){const iw=Math.max(1,w-10),ih=Math.max(1,h-10),dw=Math.min(iw,ih*ratio)+10,dh=Math.min(ih,iw/ratio)+10;if(Math.abs(dw-w)>.01||Math.abs(dh-h)>.01)return <g transform={`translate(${(w-dw)/2} ${(h-dh)/2})`}><ShapeArt item={{...item,width:dw,height:dh,dimensions:undefined}}/></g>}
   const p={fill,stroke,strokeWidth:sw,vectorEffect:"non-scaling-stroke" as const}
   if (item.sketchPoints && ["polygon", "line", "vector"].includes(shape)) {
     const points = item.sketchPoints.map(point => ({ x: point.x * w, y: point.y * h }))
@@ -275,7 +277,7 @@ function ShapeArt({ item }: { item: ShapeItem }) {
 
   const tint=fill==="transparent"?"#bfdbfe":fill
   const gradientId=`solid-gradient-${item.id}`, sphereId=`sphere-gradient-${item.id}`
-  const point=(value:Vec3)=>{const d=item.dimensions;if(d&&(shape==="cylinder"||shape==="cone")){const factor=d.b/(2*d.a),den=Math.max(1,factor);value={x:value.x/den,y:value.y*factor/den,z:value.z/den}}return segment(value,value,w,h,item).p1}
+  const point=(value:Vec3)=>{const d=item.dimensions;if(d&&(shape==="cylinder"||shape==="cone")){const factor=d.b/(2*d.a)*(shape==="cylinder"?.88/.82:.92/.93),den=Math.max(1,factor);value={x:value.x/den,y:value.y*factor/den,z:value.z/den}}return segment(value,value,w,h,item).p1}
   const path=(points:Vec3[])=>points.map((value,index)=>{const q=point(value);return `${index?"L":"M"} ${q.x.toFixed(2)} ${q.y.toFixed(2)}`}).join(" ")
   const edge=(a:Vec3,b:Vec3,key:string|number,dashed=false)=>{const {p1,p2}=segment(a,b,w,h,item);return <line key={key} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={stroke} strokeWidth={sw} strokeDasharray={dashed?"8 7":undefined} strokeLinecap="round" vectorEffect="non-scaling-stroke"/>}
   const loop=(points:Vec3[],key:string,opacity=1)=> <path key={key} d={path([...points,points[0]])} fill="none" stroke={stroke} strokeWidth={Math.max(1.2,sw*(opacity<1?.55:.78))} strokeOpacity={opacity} vectorEffect="non-scaling-stroke"/>
@@ -285,11 +287,11 @@ function ShapeArt({ item }: { item: ShapeItem }) {
   if (shape === "extrusion" || shape === "polygon") return null
   if(shape==="cylinder"){
     const ring=(y:number)=>Array.from({length:49},(_,i)=>{const angle=i*Math.PI*2/48;return{x:Math.cos(angle)*.88,y,z:Math.sin(angle)*.88}})
-    const top=ring(-.82),bottom=ring(.82)
+    const top=ring(.82),bottom=ring(-.82)
     return <g><defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={.72}/><stop offset=".55" stopColor={tint} stopOpacity={.3}/><stop offset="1" stopColor={stroke} stopOpacity={.14}/></linearGradient></defs><path d={path([...top,...bottom.slice().reverse(),top[0]])} fill={`url(#${gradientId})`} opacity={.7}/>{loop(top,"top")}{loop(bottom,"bottom")}{[0,6,12,18,24,30,36,42].map((i)=>edge(top[i],bottom[i],`side-${i}`,i>18&&i<42))}</g>
   }
   if(shape==="cone"){
-    const base=Array.from({length:49},(_,i)=>{const angle=i*Math.PI*2/48;return{x:Math.cos(angle)*.92,y:.78,z:Math.sin(angle)*.92}}),apex:Vec3={x:0,y:-1.08,z:0}
+    const base=Array.from({length:49},(_,i)=>{const angle=i*Math.PI*2/48;return{x:Math.cos(angle)*.92,y:-.78,z:Math.sin(angle)*.92}}),apex:Vec3={x:0,y:1.08,z:0}
     return <g><defs><linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={.75}/><stop offset=".55" stopColor={tint} stopOpacity={.3}/><stop offset="1" stopColor={stroke} stopOpacity={.15}/></linearGradient></defs><path d={path([apex,...base,apex])} fill={`url(#${gradientId})`} opacity={.72}/>{loop(base,"base")}{[0,8,16,24,32,40].map((i)=>edge(apex,base[i],`ray-${i}`,i>16&&i<40))}</g>
   }
   const latitudes=[-.72,-.42,0,.42,.72].map((latitude)=>Array.from({length:49},(_,i)=>{const angle=i*Math.PI*2/48,r=Math.cos(latitude);return{x:r*Math.cos(angle),y:Math.sin(latitude),z:r*Math.sin(angle)}}))
@@ -297,7 +299,7 @@ function ShapeArt({ item }: { item: ShapeItem }) {
   return <g data-shape-render="sphere-shell"><defs><radialGradient id={sphereId} cx="35%" cy="28%" r="72%"><stop offset="0" stopColor="#fff" stopOpacity={.92}/><stop offset=".42" stopColor={tint} stopOpacity={.38}/><stop offset="1" stopColor={stroke} stopOpacity={.2}/></radialGradient></defs><circle cx={w/2} cy={h/2} r={Math.min(w,h)*.43} fill={`url(#${sphereId})`} stroke={stroke} strokeWidth={sw}/>{latitudes.map((points,index)=>loop(points,`lat-${index}`,index===2?.9:.48))}{meridians.map((points,index)=><path key={`meridian-${index}`} d={path(points)} fill="none" stroke={stroke} strokeWidth={Math.max(1,sw*.52)} strokeOpacity={index%2?.38:.68}/>) }<ellipse cx={w*.39} cy={h*.34} rx={Math.min(w,h)*.1} ry={Math.min(w,h)*.055} fill="#fff" opacity={.36} transform={`rotate(-28 ${w*.39} ${h*.34})`}/></g>
 }
 function GraphArt({ item }: { item: GraphItem }) {
-  const {width:w,height:h,graph}=item,grid="#cbd5e1"
+  const {width:w,height:h,graph}=item
   if(graph!=="axes3d")return <EditableGraphArt config={normalizeGraphConfig(graph,item.config)} kind={graph} width={w} height={h} id={item.id}/>
   if(graph==="axes3d"){
     const lines:{a:Vec3;b:Vec3;color:string;width:number;opacity:number;dash?:string}[]=[]
@@ -306,7 +308,7 @@ function GraphArt({ item }: { item: GraphItem }) {
     for(const y of c)for(const z of c)cube.push([{x:-1,y,z},{x:1,y,z}])
     for(const x of c)for(const z of c)cube.push([{x,y:-1,z},{x,y:1,z}])
     for(const x of c)for(const y of c)cube.push([{x,y,z:-1},{x,y,z:1}])
-    const axes:[Vec3,Vec3,string,string][]=[[{x:-1.28,y:0,z:0},{x:1.38,y:0,z:0},"#ef4444","X"],[{x:0,y:-1.28,z:0},{x:0,y:1.38,z:0},"#16a34a","Y"],[{x:0,y:0,z:-1.28},{x:0,y:0,z:1.38},"#2563eb","Z"]]
+    const axes:[Vec3,Vec3,string,string][]=[[{x:-1.28,y:0,z:0},{x:1.38,y:0,z:0},"#ef4444","X"],[{x:0,y:-1.28,z:0},{x:0,y:1.38,z:0},"#16a34a","Z"],[{x:0,y:0,z:1.28},{x:0,y:0,z:-1.38},"#2563eb","Y"]]
     return <g data-graph-render="rotatable-3d" fill="none"><defs><radialGradient id={`graph-origin-${item.id}`}><stop offset="0" stopColor="#fff"/><stop offset="1" stopColor="#6366f1"/></radialGradient></defs>{lines.map((line,index)=>{const{p1,p2}=segment(line.a,line.b,w,h,item);return <line key={index} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={line.color} strokeWidth={line.width} strokeOpacity={line.opacity}/>})}{cube.map(([a,b],index)=>{const{p1,p2}=segment(a,b,w,h,item);return <line key={`cube-${index}`} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="#64748b" strokeWidth={1.6} strokeOpacity={.52} strokeDasharray={index%3===0?"7 6":undefined}/>})}{axes.map(([a,b,color,label])=>{const{p1,p2}=segment(a,b,w,h,item);return <g key={label}><line x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={color} strokeWidth={4.2} strokeLinecap="round"/><circle cx={p2.x} cy={p2.y} r={5} fill={color}/><text x={p2.x+8} y={p2.y-8} fill={color} fontWeight={900} fontSize={17}>{label}</text></g>})}<circle cx={w/2} cy={h/2} r={7} fill={`url(#graph-origin-${item.id})`} stroke="#fff" strokeWidth={2}/></g>
   }
   return null
@@ -314,10 +316,10 @@ function GraphArt({ item }: { item: GraphItem }) {
 
 function compileExpression(expression: string) {
   const fn=compileMathExpression(expression)
-  return (x:number,y:number)=>{const value=fn(x,y);return Number.isFinite(value)?Math.max(-3,Math.min(3,value)):NaN}
+  return (x:number,y:number)=>{const value=fn(x,y);return Number.isFinite(value)&&Math.abs(value)<=1?value:NaN}
 }
 function Plot3DArt({ item, parent }: { item: Plot3DItem; parent: GraphItem }) {
-  const w = parent.width, h = parent.height, rotation = parent, project = (p: Vec3) => project3D(p,w,h,rotation), color = item.color, sw = item.strokeWidth
+  const w = parent.width, h = parent.height, rotation = parent, project = (p: Vec3) => project3D({x:p.x,y:p.z,z:-p.y},w,h,rotation), color = item.color, sw = item.strokeWidth
   if (item.plot === "line" || item.plot === "vector") { const rows=item.coordinates?.length===2?item.coordinates:[[-1,-.7,-.5],[1,.8,.75]],a=project({x:rows[0][0],y:rows[0][1],z:rows[0][2]}),b=project({x:rows[1][0],y:rows[1][1],z:rows[1][2]}); return <g fill="none" stroke={color} strokeWidth={sw}><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />{item.plot === "vector" && <polyline points={`${b.x-18},${b.y-5} ${b.x},${b.y} ${b.x-8},${b.y+17}`} />}</g> }
   if (item.plot === "curve") { const points = Array.from({ length: 90 }, (_, i) => { const t = -Math.PI * 2 + i * Math.PI * 4 / 89; return project({ x: Math.cos(t) * .72, y: t / (Math.PI * 2) * .9, z: Math.sin(t) * .72 }) }); return <polyline points={points.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke={color} strokeWidth={sw} /> }
   if (item.plot === "points") { return <g fill={color}>{(item.coordinates??Array.from({ length:22 },(_,i)=>[Math.sin(i*7.1)*.95,Math.cos(i*4.7)*.85,Math.sin(i*2.3)*.8])).map(([x,y,z],i)=>{const p=project({x,y,z}); return <circle key={i} cx={p.x} cy={p.y} r={4.5} /> })}</g> }
@@ -325,8 +327,8 @@ function Plot3DArt({ item, parent }: { item: Plot3DItem; parent: GraphItem }) {
   let fn:(x:number,y:number)=>number
   try{fn=compileExpression(item.expression)}catch{return <text x={w/2} y={h/2} fontSize={16} textAnchor="middle" fill="#b91c1c">Expresión inválida</text>}
   const lines: Point[][] = []
-  for (let row = 0; row <= 10; row++) { const y = -1.4 + row * .28; lines.push(Array.from({ length: 31 }, (_, i) => { const x = -1.4 + i * 2.8 / 30; return project({ x: x / 1.4, y: fn(x,y) / 3, z: y / 1.4 }) })) }
-  for (let column = 0; column <= 10; column++) { const x = -1.4 + column * .28; lines.push(Array.from({ length: 31 }, (_, i) => { const y = -1.4 + i * 2.8 / 30; return project({ x: x / 1.4, y: fn(x,y) / 3, z: y / 1.4 }) })) }
+  for (let row = 0; row <= 10; row++) { const y = -1 + row * .2; lines.push(Array.from({ length: 31 }, (_, i) => { const x = -1 + i * 2 / 30; return project({ x, y, z: fn(x,y) }) })) }
+  for (let column = 0; column <= 10; column++) { const x = -1 + column * .2; lines.push(Array.from({ length: 31 }, (_, i) => { const y = -1 + i * 2 / 30; return project({ x, y, z: fn(x,y) }) })) }
   return <g fill="none" stroke={color} strokeWidth={Math.max(1.2, sw * .55)} strokeOpacity={.92}>{lines.map((line,i) => <path key={i} d={line.reduce((d,p,j)=>Number.isFinite(p.x)&&Number.isFinite(p.y)?d+((j&&Number.isFinite(line[j-1].x)&&Number.isFinite(line[j-1].y))?" L ":" M ")+p.x+" "+p.y:d,"")} />)}</g>
 }
 function BackgroundLayer({ background, height }: { background: Background; height: number }) {
