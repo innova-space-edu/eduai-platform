@@ -51,6 +51,7 @@ function toScene(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350)
 export function scienceHandles(m:Scene,w:number,h:number){
  const handles:{key:string;label:string;x:number;y:number}[]=[]
  const add=(key:string,label:string,pos:Position)=>handles.push({key,label,...toCanvas(pos,w,h)})
+ if(m.type==="lab-heat")add("science-heat","Temperatura caliente",{x:475,y:162-m.d*.83})
  if(m.type==="lab-mix")add("science-doser","Mover dosificador",{x:m.c,y:66})
  if(m.type==="lab-density"){const q=sampleGeometry(m.a,m.b,m.c,m.d);add("science-sample","Mover muestra",{x:m.c,y:q.y-22})}
  if(m.type==="lab-transfer"){add("science-pipette","Mover pipeta",{x:m.c,y:57});add("science-receiver","Mover vaso receptor",{x:m.d,y:139})}
@@ -80,6 +81,7 @@ export function dragScienceHandle(m:Scene,p:Position,w:number,h:number,key="scie
  const track=scienceTrack(m),value=track?Math.max(0,Math.min(track.max,(q.x-track.x)*track.max/track.length)):0
  const advanced=advancedDefinitions.find(d=>d.kind===m.type)
  if(advanced&&key==="science-track"){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return normalizeScience(m.type,{...m,[p.key]:p.min+value})}
+ if(m.type==="lab-heat"&&key==="science-heat")return normalizeScience(m.type,{...m,d:(162-q.y)/.83})
  if((m.type==="lab-mix"&&key==="science-doser")||(m.type==="lab-density"&&key==="science-sample"))return normalizeScience(m.type,{...m,c:q.x})
  if(key==="science-spatial-rotate"&&spatialKinds.has(m.type))return normalizeScience(m.type,{...m,b:(q.x-467)*180/50,c:(120-q.y)*75/36})
  if(m.type==="lab-transfer"&&(key==="science-pipette"||key==="science-receiver"))return normalizeScience(m.type,{...m,[key==="science-pipette"?"c":"d"]:q.x})
