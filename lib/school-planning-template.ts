@@ -1,5 +1,5 @@
 import type { TiempoPlanificacion } from "@/lib/planificador-curriculum"
-import { instructionalDates, calendarDate, type CalendarOptions } from "@/lib/chile-school-calendar"
+import { instructionalDates, calendarDate, winterRecess, type CalendarOptions } from "@/lib/chile-school-calendar"
 
 export type SchoolPlanningHorizon = Extract<TiempoPlanificacion, "mensual" | "semestral" | "anual">
 
@@ -86,7 +86,8 @@ export function buildSchoolWeekPlan(
   // Preserve legacy saved chronograms when no calendar was provided.
   if (calendar) {
     const year = calendar.year
-    const actualMonths = horizon === "semestral" && year === 2027 && calendar.region === "antofagasta" && periodoId !== "segundo-semestre" ? [...months, "julio"] : months
+    const recess = winterRecess(year, calendar.region)
+    const actualMonths = horizon === "semestral" && recess && periodoId !== "segundo-semestre" && recess.start.slice(5,7) === "07" ? [...months, "julio"] : months
     return actualMonths.flatMap(month => {
       const monthIndex = SCHOOL_YEAR_MONTHS.indexOf(month as typeof SCHOOL_YEAR_MONTHS[number]) + 3
       if (monthIndex < 3) return []
@@ -95,8 +96,8 @@ export function buildSchoolWeekPlan(
       const firstDay = calendarDate(`${prefix}-01`)!
       const mondayOffset = (firstDay.getUTCDay()+6)%7
       const dates = instructionalDates(`${prefix}-01`,`${prefix}-${end}`,{...calendar,school:true}).filter(value => {
-        if(year!==2027||calendar.region!=="antofagasta"||horizon!=="semestral"||month!=="julio") return true
-        return periodoId==="segundo-semestre" ? value>="2027-07-21" : value<="2027-07-02"
+        if(!recess||horizon!=="semestral") return true
+        return periodoId==="segundo-semestre" ? value>recess.end : value<recess.start
       })
       const groups = new Map<number,string[]>()
       for (const day of dates) {
