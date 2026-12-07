@@ -1,3 +1,4 @@
+import { histogramLayout } from "./graph-workspace"
 import { ModelFrame, fitSceneText, CenteredGrid } from "./model-visuals"
 import React from "react"
 import { binomialDistribution, graphPath, integralValue, mathValue, secantValue, transformPoint, type MathModel } from "./smart-math"
@@ -6,12 +7,13 @@ export function MathExtendedArt({model:m,width:w,height:h}:{model:MathModel;widt
  const title=(s:string,y=26)=><text x={w/2} y={y} textAnchor="middle" fontWeight={700} fontSize={fitSceneText(s,Math.min(20,w/21),w-24)} fill="#0f172a">{s}</text>
  const base=<ModelFrame width={w} height={h}/>
  if(m.type==="histogram"||m.type==="probability"){
-  const probability=m.type==="probability",values=probability?binomialDistribution(m.a,m.b):[m.a,m.b,m.c,m.d],max=Math.max(.0001,...values),bw=(w-64)/values.length
-  return <g>{base}{title(probability?`Binomial: n=${m.a}, p=${fmt(m.b)}`:"Histograma · intervalos de igual amplitud")}
-    <line x1={36} y1={h-42} x2={w-20} y2={h-42} stroke="#64748b" strokeWidth={2}/>
-    {values.map((v,i)=>{const bh=v/max*(h-110);return <g key={i}><rect x={36+i*bw} y={h-42-bh} width={Math.max(1,bw-(probability?3:0))} height={bh} fill={probability&&i===m.c?"#16a34a":"#60a5fa"} stroke="white"/>{values.length<=12&&<text x={36+(i+.5)*bw} y={h-48-bh} textAnchor="middle" fontSize={11}>{fmt(v)}</text>}{(values.length<=12||i%2===0)&&<text x={36+(i+.5)*bw} y={h-24} textAnchor="middle" fontSize={10}>{probability?i:`${i*5}–${(i+1)*5}`}</text>}</g>})}
-    {title(probability?`P(X=${m.c}) = ${fmt(values[m.c]||0)}`:`Total: ${values.reduce((a,b)=>a+b,0)}`,51)}
-   </g>
+ const probability=m.type==="probability",values=probability?binomialDistribution(m.a,m.b):[m.a,m.b,m.c,m.d],q=histogramLayout(w,h),max=probability?1:q.max,bw=(q.right-q.left)/values.length,plotHeight=q.bottom-q.top,total=values.reduce((a,b)=>a+b,0)
+ return <g>{base}{title(probability?`Distribución binomial: n=${m.a}, p=${fmt(m.b)}`:"Histograma · intervalos de igual amplitud")}{title(probability?`P(X=${m.c}) = ${fmt(values[m.c]||0)}`:`n = ${total} · amplitud = 5`,49)}
+ <rect x={q.left} y={q.top} width={q.right-q.left} height={plotHeight} fill="#fff" stroke="#e2e8f0"/>
+ {Array.from({length:5},(_,i)=>{const v=max*i/4,y=q.bottom-plotHeight*i/4;return <g key={i}><line x1={q.left} x2={q.right} y1={y} y2={y} stroke="#e2e8f0"/><text x={q.left-6} y={y+3} textAnchor="end" fontSize={10} fill="#475569">{fmt(v)}</text></g>})}
+ <text x={12} y={(q.top+q.bottom)/2} transform={`rotate(-90 12 ${(q.top+q.bottom)/2})`} textAnchor="middle" fontSize="10" fill="#334155">{probability?"Probabilidad":"Frecuencia absoluta"}</text>
+ {values.map((v,i)=>{const bh=v/max*plotHeight;return <g key={i}><rect x={q.left+i*bw} y={q.bottom-bh} width={Math.max(1,bw-(probability?3:0))} height={bh} fill={probability&&i===m.c?"#16a34a":"#60a5fa"} stroke="#fff"/>{values.length<=12&&<text x={q.left+(i+.5)*bw} y={q.bottom-bh-6} textAnchor="middle" fontSize={11} fill="#0f172a">{fmt(v)}</text>}{(values.length<=12||i%2===0)&&<text x={q.left+(i+.5)*bw} y={q.bottom+15} textAnchor="middle" fontSize={10} fill="#475569">{probability?i:`${i*5}–${(i+1)*5}`}</text>}</g>})}
+ <path d={`M${q.left} ${q.top} V${q.bottom} H${q.right}`} stroke="#64748b" fill="none" strokeWidth="1.5"/><text x={w/2} y={h-8} fontSize="11" fill="#334155" textAnchor="middle">{probability?"Número de éxitos":"Intervalo de valores"}</text></g>
  }
  if(m.type==="transform"){
   const points=[{x:1,y:1},{x:3,y:1},{x:2,y:3}],s=Math.min(w-40,h-65)/20,ox=w/2,oy=45+(h-65)/2

@@ -1,3 +1,4 @@
+import { histogramLayout } from "./graph-workspace"
 import { normalizeMeasurements, type LabMeasurement } from "./lab-measurements"
 import { normalizeLabNotes, type LabNotes } from "./advanced-science"
 import { scienceDefinitions, scienceDefinition, normalizeScience, scienceHandles, dragScienceHandle, type ScienceKind } from "./science-models"
@@ -118,6 +119,7 @@ export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
  if(scienceDefinition(m.type))return scienceHandles(m,w,h)
  if(m.points&&constructionKinds.includes(m.type as ConstructionKind)){return m.points.slice(0,m.type==="ruler"||m.type==="compass"?2:3).map((p,i)=>({...constructionToCanvas(p,w,h),key:"construction-"+i,label:"Punto "+String.fromCharCode(65+i)}))}
  const graph=(x:number,y:number,key:string,label:string):MathHandle=>({key,label,x:20+(w-40)*(x+6)/12,y:45+(h-65)*(6-y)/12})
+ if(m.type==="histogram"){const q=histogramLayout(w,h);return (["a","b","c","d"] as const).map((key,i)=>({key:"hist-"+key,label:"Frecuencia intervalo "+(i+1),x:q.left+(i+.5)*q.bw,y:q.bottom-(q.bottom-q.top)*m[key]/q.max}))}
  if(m.type==="vectors"){const {ox,oy,scale}=vectorLayout(m,w,h),r=vectorResult(m);return [{key:"u",label:"Extremo de u",x:ox+m.a*scale,y:oy-m.b*scale},{key:"v",label:"Extremo de u ± v",x:ox+r.x*scale,y:oy-r.y*scale}]}
  if(m.type==="tangent"||m.type==="secant")return [graph(m.d,mathValue(m,m.d),"point","Punto sobre la curva")].filter(p=>p.y>=45&&p.y<=h-20)
  if(m.type==="integral")return [graph(m.d,0,"bound","Límite de integración")]
@@ -128,6 +130,7 @@ export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
 export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number):MathModel{
  if(key.startsWith("science-")){const values=dragScienceHandle(m,p,w,h,key);return values?{...m,...values}:m}
  if(key.startsWith("construction-")&&m.points){const i=Number(key.slice(13));return normalizeMath({...m,points:m.points.map((q,j)=>i===j?canvasToConstruction(p,w,h):q)})||m}
+ if(m.type==="histogram"&&/^hist-[abcd]$/.test(key)){const q=histogramLayout(w,h);return normalizeMath({...m,[key.slice(5)]:Math.round((q.bottom-p.y)*q.max/(q.bottom-q.top))})||m}
  const round=(n:number)=>Math.round(n*4)/4
  const x=round((p.x-20)*12/(w-40)-6),y=round(6-(p.y-45)*12/(h-65))
  let patch:Partial<MathModel>={}

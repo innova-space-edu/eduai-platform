@@ -44,7 +44,10 @@ export function MathInteractiveArt({model:m,width:w,height:h,id}:{model:MathMode
    return <g><ModelFrame width={w} height={h}/>
     {label(`u=(${m.a}, ${m.b}) ${result.sign<0?"−":"+"} v=(${m.c}, ${m.d}) = (${result.x}, ${result.y})`,24)}
     <defs>{[["u","#2563eb"],["v","#16a34a"],["r","#7c3aed"]].map(([k,c])=><marker key={k} id={`arrow-${id}-${k}`} viewBox="0 0 10 10" refX={9} refY={5} markerWidth={5} markerHeight={5} orient="auto"><path d="M0 0 L10 5 L0 10Z" fill={c}/></marker>)}</defs>
-    <line x1={pad} y1={oy} x2={w-pad} y2={oy} stroke="#cbd5e1"/><line x1={ox} y1={36} x2={ox} y2={h-20} stroke="#cbd5e1"/>
+    {(()=>{const max=Math.max(1,Math.floor(Math.min((w/2-20)/scale,(oy-36)/scale,(h-30-oy)/scale))),step=Math.max(1,Math.ceil(max/6));return Array.from({length:2*Math.floor(max/step)+1},(_,i)=>{const n=(i-Math.floor(max/step))*step;return <g key={i}><path d={`M${ox+n*scale} 36 V${h-30} M20 ${oy-n*scale} H${w-20}`} stroke={n===0?"#64748b":"#e2e8f0"}/>{n!==0&&<><text x={ox+n*scale} y={oy+13} fontSize={10} textAnchor="middle" fill="#64748b">{n}</text><text x={ox-6} y={oy-n*scale-3} fontSize={10} textAnchor="end" fill="#64748b">{n}</text></>}</g>})})()}
+    <text x={w-18} y={oy-7} fontSize={11} fill="#475569">x</text><text x={ox+8} y={44} fontSize={11} fill="#475569">y</text>
+    <path d={`M${ox} ${oy} L${ox+(result.x-m.a)*scale} ${oy-(result.y-m.b)*scale} L${ox+result.x*scale} ${oy-result.y*scale}`} stroke="#94a3b8" strokeDasharray="5 4" strokeWidth="1.4" fill="none"/>
+    {["u",result.sign<0?"−v":"v","Resultado"].map((v,i)=><g key={i}><line x1={w*.18+i*w*.28-20} x2={w*.18+i*w*.28-7} y1={h-13} y2={h-13} stroke={["#2563eb","#16a34a","#7c3aed"][i]} strokeWidth="3"/><text x={w*.18+i*w*.28} y={h-9} fontSize="10" fill="#334155">{v}</text></g>)}
     {line(0,0,m.a,m.b,"#2563eb","u")}{line(m.a,m.b,result.x,result.y,"#16a34a","v")}{line(0,0,result.x,result.y,"#7c3aed","r")}
    </g>
  }
