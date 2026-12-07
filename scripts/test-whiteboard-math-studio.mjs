@@ -47,7 +47,13 @@ for (const feature of [
   "freePlacement",
   "geometryMetrics",
   "CoordinateEditor",
-  "Contenido dentro del elemento",
+  "Contenido interno",
+  'data-object-properties="compact"',
+  "PanelSection",
+  "PanelAction",
+  "Elementos matemáticos 3D",
+  "Animación y reproducción",
+  "sciencePanelGroups",
   'mode: "drag" | "resize" | "rotate"',
   'interaction.mode==="rotate"',
   "Arrastra para girar la figura o el gráfico",
@@ -114,6 +120,14 @@ check(page.includes('sideSection==="lab"'),"Falta registro de laboratorio en el 
 check(page.includes('sideSection==="library"'),"Falta biblioteca científica")
 check(page.includes("experimentGuide"),"Falta actividad guiada")
 check(page.includes("if(classMode)return"),"El modo clase debe proteger los trazos")
+const panelControls=read("components/whiteboard/PanelControls.tsx")
+check(panelControls.includes("<details")&&panelControls.includes("<summary"),"Los grupos deben usar controles desplegables accesibles")
+check(panelControls.includes("onToggle")&&panelControls.includes("open={open}"),"Debe conservarse el estado de cada grupo durante la edición")
+check(panelControls.includes("disabled={!value||disabled}"),"Seleccionar una opción no debe ejecutar una acción por sí sola")
+check(page.includes('key={selected.id} data-object-properties="compact"'),"Cada objeto debe recuperar sus propiedades sin arrastrar estado de otro")
+check(page.includes('title="Organizar objeto"')&&page.includes("deleteSelected"),"Deben conservarse las acciones de objeto")
+const graphEditor=read("components/whiteboard/GraphWorkspace.tsx")
+check(graphEditor.includes('title="Título y ejes"')&&graphEditor.includes('title="Escalas y cuadrícula"')&&graphEditor.includes('title="Series y datos"'),"Faltan grupos de edición de gráficos")
 const notebooks = read("app/api/whiteboard/notebooks/route.ts")
 check(notebooks.includes("whiteboard_notebooks"), "No existe persistencia de cuadernos")
 check(notebooks.includes("whiteboard_pages"), "No existe persistencia de páginas")
