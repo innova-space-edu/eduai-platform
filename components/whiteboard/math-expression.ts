@@ -75,7 +75,7 @@ export function expressionModel(raw:string):MathModel|null{
  const rows=s.split(";")
  if(rows.length===2){const l=systemRow(rows[0]),r=systemRow(rows[1]);return l&&r?{...base,type:"system",a:l[0],b:l[1],c:l[2],d:r[0],e:r[1],f:r[2]}:null}
  const frac=/^\(?([+-]?\d+\/[+-]?\d+)\)?([+\-*\/])\(?([+-]?\d+\/[+-]?\d+)\)?$/.exec(s)
- if(frac){const l=fractionLiteral(frac[1]),r=fractionLiteral(frac[3]);const ops={"+":"+","-":"-","*":"×","/":"÷"} as const;return l&&r?{...base,type:"fraction-op",a:l[0],b:l[1],c:r[0],d:r[1],operation:ops[frac[2] as keyof typeof ops]}:null}
+ if(frac){if(frac[2]==="/"&&!/^\([^()]+\)\/\([^()]+\)$/.test(s))return null;const l=fractionLiteral(frac[1]),r=fractionLiteral(frac[3]);const ops={"+":"+","-":"-","*":"×","/":"÷"} as const;return l&&r?{...base,type:"fraction-op",a:l[0],b:l[1],c:r[0],d:r[1],operation:ops[frac[2] as keyof typeof ops]}:null}
  const fn=/^(?:y|f\(x\))=(.+)$/.exec(s)
  if(fn){
   const p=polynomial(fn[1])
