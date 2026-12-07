@@ -2,6 +2,8 @@
 
 import SketchPanel, { Formula } from "./SketchPanel"
 import { inkBounds, recognizeSketch } from "./sketch"
+import { smartShape, mathTemplates, normalizeMath, pinchTransform, type MathModel } from "./smart-math"
+import { MathInteractiveArt } from "./MathInteractiveArt"
 import { center, edgeCount, extrudePolygon, getPolyhedron, solidFaces } from "./polyhedra"
 
 import {
@@ -24,7 +26,7 @@ const button = "inline-flex h-9 items-center justify-center gap-1.5 rounded-xl p
 type Point = { x: number; y: number }
 type Vec3 = { x: number; y: number; z: number }
 type Stroke = { id: string; points: Point[]; color: string; width: number; opacity: number }
-type Tool = "select" | "pen" | "marker" | "eraser" | "sketch"
+type Tool = "select" | "pen" | "marker" | "eraser" | "sketch" | "smart"
 type Background = "plain" | "ruled" | "grid" | "dots" | "black" | "blue"
 type Tab = "background" | "2d" | "3d" | "graphs" | "media"
 type AiVisualMode = "image" | "sticker"
@@ -40,7 +42,8 @@ type Plot3DItem = Base & { kind: "plot3d"; plot: Plot3DKind; color: string; stro
 type ImageItem = Base & { kind: "image"; src: string; alt: string }
 type TextItem = Base & { kind: "text"; text: string; formula?: boolean; color: string; fontSize: number; fontWeight: number; align: "left" | "center" | "right" }
 type Settings = { id: string; kind: "page-settings"; background: Background; createdAt: string }
-type Item = ShapeItem | GraphItem | Plot3DItem | ImageItem | TextItem
+type MathItem = Base & {kind:"math";model:MathModel}
+type Item = ShapeItem | GraphItem | Plot3DItem | ImageItem | TextItem | MathItem
 type Block = Item | Settings
 type Page = { id: string; title: string; strokes: Stroke[]; blocks: Block[]; activeBlockId: string | null; canvasHeight: number; createdAt: string; updatedAt: string }
 type Notebook = { id: string; title: string; folder: string; pages: Page[]; activePageId: string; createdAt: string; updatedAt: string; cloudSyncedAt?: string | null }
@@ -69,8 +72,10 @@ const plotTemplates: [Plot3DKind, string, string][] = [
   ["vector", "Vector 3D", "0"], ["points", "Nube de puntos", "0"], ["solid", "Figura dentro", "0"],
 ]
 const is3DShape = (shape: ShapeName) => shape === "extrusion" || shapes3d.some(([name]) => name === shape)
-const isContainer = (item: Item | null): item is ShapeItem | GraphItem => Boolean(item && ((item.kind === "shape" && is3DShape(item.shape)) || (item.kind === "graph" && item.graph === "axes3d")))
-const isRotatable = (item: Item | null): item is ShapeItem | GraphItem => isContainer(item)
+type SpatialShape = ShapeItem & {shape:"extrusion"|"cube"|"prism"|"pyramid"|"tetrahedron"|"triangular-prism"|"cylinder"|"cone"|"sphere"}
+type SpatialGraph = GraphItem & {graph:"axes3d"}
+const isContainer = (item: Item | null): item is SpatialShape | SpatialGraph => Boolean(item && ((item.kind === "shape" && is3DShape(item.shape)) || (item.kind === "graph" && item.graph === "axes3d")))
+const isRotatable = (item: Item | null): item is SpatialShape | SpatialGraph => isContainer(item)
 const now = () => new Date().toISOString()
 function id() {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID()
@@ -103,6 +108,7 @@ function normalizeBlock(value: any): Block | null {
   if (!value || typeof value.id !== "string") return null
   if (value.kind === "page-settings") return { id: value.id, kind: "page-settings", background: backgrounds.some((b) => b.id === value.background) ? value.background : "grid", createdAt: value.createdAt || now() }
   const base = { id: value.id, x: number(value.x, 80), y: number(value.y, 80), width: Math.max(40, number(value.width, 260)), height: Math.max(40, number(value.height, 190)), opacity: Math.max(.1, Math.min(1, number(value.opacity, 1))), createdAt: value.createdAt || now(), parentId: typeof value.parentId === "string" ? value.parentId : null }
+  if (value.kind === "math") { const model=normalizeMath(value.model); return model?{...base,width:Math.max(240,base.width),height:Math.max(180,base.height),kind:"math",model}:null }
   if (value.kind === "image" && typeof value.src === "string") return { ...base, kind: "image", src: value.src, alt: String(value.alt || "Imagen") }
   if (value.kind === "text") return { ...base, kind: "text", text: value.formula === true ? String(value.text || "").slice(0, 2000) : String(value.text || "Texto"), formula: value.formula === true, color: String(value.color || "#0f172a"), fontSize: Math.max(12, Math.min(100, number(value.fontSize, 32))), fontWeight: number(value.fontWeight, 500), align: ["left", "center", "right"].includes(value.align) ? value.align : "left" }
   if (value.kind === "shape" && (value.shape === "polygon" || value.shape === "extrusion" || [...shapes2d, ...shapes3d].some(([shape]) => shape === value.shape))) return { ...base, kind: "shape", shape: value.shape, stroke: String(value.stroke || "#2563eb"), fill: String(value.fill || "transparent"), strokeWidth: Math.max(1, Math.min(16, number(value.strokeWidth, 4))), rotationX: number(value.rotationX, 18), rotationY: number(value.rotationY, -24), rotationZ: number(value.rotationZ, 0),
@@ -327,6 +333,14 @@ export default function WhiteboardMathStudio() {
   const topItems = useMemo(() => items.filter((item) => !item.parentId || !itemMap.has(item.parentId)), [items, itemMap])
   const absolutePosition = useCallback((item: Item) => { let x = item.x, y = item.y, parentId = item.parentId, guard = 0; while (parentId && guard++ < 12) { const parent = itemMap.get(parentId); if (!parent) break; x += parent.x; y += parent.y; parentId = parent.parentId } return { x, y } }, [itemMap])
   const sketchStart = useRef<Point | null>(null)
+  const [directTouch,setDirectTouch]=useState(true)
+  const smartIds=useRef<{pageId:string;ids:string[]}>({pageId:"",ids:[]})
+  const pointers=useRef(new Map<number,Point>())
+  const pinch=useRef<{item:Item;start:[Point,Point]}|null>(null)
+  const strokePointer=useRef<number|null>(null)
+  const animationFrame=useRef<number|null>(null)
+  const [foldPreview,setFoldPreview]=useState<{id:string;amount:number}|null>(null)
+  useEffect(()=>{setFoldPreview(null);return()=>{if(animationFrame.current!==null){cancelAnimationFrame(animationFrame.current);animationFrame.current=null}}},[page.id])
   const [sketchBox, setSketchBox] = useState<{ pageId: string; bounds: ReturnType<typeof inkBounds> } | null>(null)
   const [inkSelection, setInkSelection] = useState<{ pageId: string; ids: Set<string> } | null>(null)
   const selectedInk = useMemo(() => inkSelection?.pageId === page.id
@@ -386,7 +400,7 @@ export default function WhiteboardMathStudio() {
     }, delay)
   }, [])
   useEffect(() => {
-    if (!hydrated) return
+    if (!hydrated || interaction || activeStroke) return
     const save = () => queueSave({ ...notebook, updatedAt: now() }, 1700)
     save()
     window.addEventListener("online", save)
@@ -395,10 +409,28 @@ export default function WhiteboardMathStudio() {
       if (saveTimer.current) clearTimeout(saveTimer.current)
       latestSave.current++
     }
-  }, [hydrated, notebook, queueSave])
+  }, [hydrated, notebook, queueSave, interaction, activeStroke])
   useEffect(() => () => streamRef.current?.getTracks().forEach(track => track.stop()), [])
   useEffect(() => { if (camera && videoRef.current && streamRef.current) { videoRef.current.srcObject = streamRef.current; void videoRef.current.play().catch(() => undefined) } }, [camera])
 
+  useEffect(()=>{
+    if(tool!=="smart"||activeStroke||interaction||smartIds.current.pageId!==page.id||!smartIds.current.ids.length)return
+    const recent=page.strokes.filter(stroke=>smartIds.current.ids.includes(stroke.id))
+    if(!recent.length)return
+    const timer=setTimeout(()=>{
+      const candidate=smartShape(recent.map(stroke=>stroke.points))
+      if(!candidate)return
+      const bounds=inkBounds(recent.map(stroke=>stroke.points))
+      const x=Math.max(0,bounds.x-8),y=Math.max(0,bounds.y-8),width=Math.max(60,bounds.width+16),height=Math.max(60,bounds.height+16)
+      const base={id:id(),x,y,width,height,opacity:1,createdAt:now(),parentId:null,rotationX:18,rotationY:-24,rotationZ:0}
+      const converted:Item=candidate.kind==="axes"?{...base,kind:"graph",graph:"axes2d",fill:"#ffffff"}:{...base,kind:"shape",shape:candidate.kind==="cube"?"cube":candidate.kind==="ellipse"?"ellipse":"polygon",stroke:recent[0].color,strokeWidth:Math.min(8,recent[0].width),fill:"transparent",sketchPoints:candidate.points?.map(p=>({x:(p.x-x)/width,y:(p.y-y)/height}))}
+      const removed=new Set(recent.map(stroke=>stroke.id))
+      smartIds.current={pageId:page.id,ids:[]}
+      commit(p=>({...p,strokes:p.strokes.filter(stroke=>!removed.has(stroke.id)),blocks:[...p.blocks,converted],activeBlockId:converted.id}))
+    },850)
+    return ()=>clearTimeout(timer)
+  },[tool,page,activeStroke,interaction,commit])
+  const addMath=(model:MathModel)=>{const o=origin();addItem({id:id(),kind:"math",model:{...model},...o,width:560,height:350,opacity:1,createdAt:now(),parentId:null})}
   const addItem = (item: Item) => { commit((p) => ({ ...p, blocks: [...p.blocks, item], activeBlockId: item.id })); setTool("select") }
   const placement = (parentId: string | null, desiredWidth: number, desiredHeight: number) => { if (!parentId) { const o = origin(); return { x:o.x, y:o.y, width:desiredWidth, height:desiredHeight, parentId:null } } const parent = itemMap.get(parentId); if (!parent) { const o=origin(); return { x:o.x,y:o.y,width:desiredWidth,height:desiredHeight,parentId:null } } const width = Math.min(desiredWidth, Math.max(70,parent.width*.72)), height = Math.min(desiredHeight,Math.max(60,parent.height*.65)); return { x:Math.max(12,(parent.width-width)/2), y:Math.max(12,(parent.height-height)/2), width,height,parentId } }
   const addShape = (shape: ShapeName, parentId: string | null = null) => { const is3d = is3DShape(shape), line = ["line", "arrow", "vector", "angle"].includes(shape), p = placement(parentId, line ? 360 : is3d ? 300 : 250, line ? 150 : is3d ? 260 : 220); addItem({ id:id(),kind:"shape",shape,...p,stroke:background === "black" || background === "blue" ? "#f8fafc" : "#2563eb",fill:is3d || line ? "transparent" : "#dbeafe",strokeWidth:4,opacity:1,createdAt:now(),rotationX:18,rotationY:-24,rotationZ:0 }) }
@@ -516,14 +548,14 @@ export default function WhiteboardMathStudio() {
 
   const hitItem = (item: Item, p: Point) => { const a = absolutePosition(item); return p.x >= a.x - 8 && p.x <= a.x + item.width + 8 && p.y >= a.y - 8 && p.y <= a.y + item.height + 8 }
   const erase = (p: Point) => { const stroke=[...page.strokes].reverse().find((s)=>hitsStroke(s,p)); if (stroke) return commit((current)=>({...current,strokes:current.strokes.filter((s)=>s.id!==stroke.id)})); const item=[...items].reverse().find((i)=>hitItem(i,p)); if (item) { const remove=new Set([item.id]); let changed=true; while(changed){changed=false; for(const candidate of items) if(candidate.parentId && remove.has(candidate.parentId) && !remove.has(candidate.id)){remove.add(candidate.id);changed=true}} commit((current)=>({...current,blocks:current.blocks.filter((b)=>!remove.has(b.id)),activeBlockId:null})) } }
-  const pointerDown = (event: ReactPointerEvent<SVGSVGElement>) => { const p=point(event); if (tool === "sketch") {
+  const pointerDown = (event: ReactPointerEvent<SVGSVGElement>) => { const p=point(event); if(interaction||strokePointer.current!==null)return; if (tool === "sketch") {
     if (!event.isPrimary || event.button !== 0) return
     sketchStart.current = p
     event.currentTarget.setPointerCapture(event.pointerId)
     setInkSelection(null)
     setSketchBox({ pageId: page.id, bounds: inkBounds([[p]]) })
     return
-  } if (tool === "select") { if (page.activeBlockId) noHistory((current)=>({...current,activeBlockId:null})); return } if (tool === "eraser") return erase(p); event.currentTarget.setPointerCapture(event.pointerId); setActiveStroke({ id:id(),points:[p],color,width:tool === "marker" ? Math.max(14,width*3) : width,opacity:tool === "marker" ? .28 : 1 }) }
+  } if (tool === "select") { if (page.activeBlockId) noHistory((current)=>({...current,activeBlockId:null})); return } if (tool === "eraser") return erase(p); if(!event.isPrimary||event.button!==0)return; strokePointer.current=event.pointerId; event.currentTarget.setPointerCapture(event.pointerId); setActiveStroke({ id:id(),points:[p],color,width:tool === "marker" ? Math.max(14,width*3) : width,opacity:tool === "marker" ? .28 : 1 }) }
   const pointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
     const p=point(event)
     if (tool === "sketch" && sketchStart.current && event.currentTarget.hasPointerCapture(event.pointerId)) {
@@ -531,6 +563,15 @@ export default function WhiteboardMathStudio() {
       return
     }
     if(interaction){
+      if(!pointers.current.has(event.pointerId))return
+      pointers.current.set(event.pointerId,p)
+      if(pinch.current&&pointers.current.size===2){
+        const [a,b]=[...pointers.current.values()],original=pinch.current.item,t=pinchTransform(...pinch.current.start,a,b)
+        const w=Math.max(original.kind==="math"?240:50,Math.min(2000,original.width*t.scale)),h=Math.max(original.kind==="math"?180:40,Math.min(2000,original.height*t.scale))
+        noHistory(current=>({...current,blocks:current.blocks.map(block=>block.id!==original.id||block.kind==="page-settings"?block:{...block,x:Math.max(0,original.x+t.dx+(original.width-w)/2),y:Math.max(0,original.y+t.dy+(original.height-h)/2),width:w,height:h,...(original.kind==="shape"||original.kind==="graph"?{rotationZ:original.rotationZ+t.angle,...(isRotatable(original)?{rotationX:original.rotationX-t.dy*.35,rotationY:original.rotationY+t.dx*.35}:{})}:{})})}))
+        return
+      }
+      if(pinch.current)return
       const dx=p.x-interaction.start.x,dy=p.y-interaction.start.y
       const original=interaction.item.kind==="shape"||interaction.item.kind==="graph"?interaction.item:null
       noHistory((current)=>({
@@ -538,14 +579,14 @@ export default function WhiteboardMathStudio() {
         blocks:current.blocks.map((b)=>{
           if(b.id!==interaction.item.id||b.kind==="page-settings")return b
           if(interaction.mode==="drag")return {...b,x:Math.max(0,interaction.item.x+dx),y:Math.max(0,interaction.item.y+dy)}
-          if(interaction.mode==="resize")return {...b,width:Math.max(50,interaction.item.width+dx),height:Math.max(40,interaction.item.height+dy)}
+          if(interaction.mode==="resize")return {...b,width:Math.max(interaction.item.kind==="math"?240:50,Math.min(2000,interaction.item.width+dx)),height:Math.max(interaction.item.kind==="math"?180:40,Math.min(2000,interaction.item.height+dy))}
           if(interaction.mode==="rotate"&&original&&(b.kind==="shape"||b.kind==="graph"))return {...b,rotationX:original.rotationX-dy*.72,rotationY:original.rotationY+dx*.72,rotationZ:original.rotationZ+(event.shiftKey?dx*.45:0)}
           return b
         }),
       }))
       return
     }
-    if(activeStroke&&event.currentTarget.hasPointerCapture(event.pointerId))setActiveStroke((s)=>s?{...s,points:[...s.points,p]}:s)
+    if(activeStroke&&strokePointer.current===event.pointerId&&event.currentTarget.hasPointerCapture(event.pointerId))setActiveStroke((s)=>s&&s.points.length<5000&&Math.hypot(p.x-s.points.at(-1)!.x,p.y-s.points.at(-1)!.y)>1.5?{...s,points:[...s.points,p]}:s)
   }
   const pointerUp = (event: ReactPointerEvent<SVGSVGElement>) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); if (sketchStart.current) {
     const bounds = inkBounds([[sketchStart.current, point(event)]])
@@ -556,10 +597,39 @@ export default function WhiteboardMathStudio() {
     setSketchBox({ pageId: page.id, bounds })
     setInkSelection({ pageId: page.id, ids: new Set(enclosed.map(stroke => stroke.id)) })
     return
-  } if (interaction) { setUndoStack((s)=>[...s.slice(-79),interaction.page]); setRedoStack([]); setInteraction(null); return } if (activeStroke?.points.length && activeStroke.points.length>1) commit((p)=>({...p,strokes:[...p.strokes,activeStroke]})); setActiveStroke(null) }
-  const beginItem = (event: ReactPointerEvent<SVGGElement | SVGRectElement>, item: Item, mode: Interaction["mode"]) => { if(tool!=="select")return;event.stopPropagation();svgRef.current?.setPointerCapture(event.pointerId);noHistory((p)=>({...p,activeBlockId:item.id}));setInteraction({mode,item:clone(item),start:point(event),page:clone(page)}) }
-  const undo = () => { const previous=undoStack.at(-1); if(!previous)return; setUndoStack((s)=>s.slice(0,-1)); setRedoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(previous)) }
-  const redo = () => { const next=redoStack.at(-1); if(!next)return; setRedoStack((s)=>s.slice(0,-1)); setUndoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(next)) }
+  } if (interaction) {
+    if(!pointers.current.has(event.pointerId))return
+    pointers.current.delete(event.pointerId)
+    if(pointers.current.size)return
+    pinch.current=null
+    setUndoStack((s)=>[...s.slice(-79),interaction.page]); setRedoStack([]); setInteraction(null); return
+  }
+  if(strokePointer.current!==event.pointerId)return
+  strokePointer.current=null
+  if(event.type!=="pointercancel"&&activeStroke?.points.length&&activeStroke.points.length>1){
+    if(tool==="smart"){
+      const previous=smartIds.current.pageId===page.id?smartIds.current.ids:[]
+      const bounds=inkBounds([activeStroke.points]),recent=page.strokes.filter(s=>previous.includes(s.id))
+      const close=recent.length&&recent.some(s=>{const r=inkBounds([s.points]);return bounds.x<=r.x+r.width+30&&bounds.x+bounds.width>=r.x-30&&bounds.y<=r.y+r.height+30&&bounds.y+bounds.height>=r.y-30})
+      smartIds.current={pageId:page.id,ids:[...(close?previous:[]),activeStroke.id].slice(-16)}
+    }else smartIds.current={pageId:"",ids:[]}
+    commit(p=>({...p,strokes:[...p.strokes,activeStroke]}))
+  }
+  setActiveStroke(null) }
+  const beginItem = (event: ReactPointerEvent<SVGGElement | SVGRectElement>, item: Item, mode: Interaction["mode"]) => {
+    if(tool!=="select"&&!(directTouch&&event.pointerType==="touch"&&(tool==="pen"||tool==="smart")))return
+    if(strokePointer.current!==null||event.button!==0)return
+    event.stopPropagation()
+    if(interaction&&interaction.item.id!==item.id)return
+    if(pointers.current.size>=2)return
+    svgRef.current?.setPointerCapture(event.pointerId)
+    pointers.current.set(event.pointerId,point(event))
+    if(interaction&&pointers.current.size===2){pinch.current={item:clone(item),start:[...pointers.current.values()] as [Point,Point]};return}
+    noHistory(p=>({...p,activeBlockId:item.id}))
+    setInteraction({mode,item:clone(item),start:point(event),page:clone(page)})
+  }
+  const undo = () => { smartIds.current={pageId:"",ids:[]}; const previous=undoStack.at(-1); if(!previous)return; setUndoStack((s)=>s.slice(0,-1)); setRedoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(previous)) }
+  const redo = () => { smartIds.current={pageId:"",ids:[]}; const next=redoStack.at(-1); if(!next)return; setRedoStack((s)=>s.slice(0,-1)); setUndoStack((s)=>[...s.slice(-79),clone(page)]); updatePage(page.id,()=>clone(next)) }
   const patchSelected = (patch: Partial<Item>) => { if(selected) commit((p)=>({...p,blocks:p.blocks.map((b)=>b.id===selected.id && b.kind!=="page-settings" ? {...b,...patch} as Item : b)})) }
   const descendantIds = (rootId:string) => { const result=new Set([rootId]); let changed=true; while(changed){changed=false; for(const item of items) if(item.parentId && result.has(item.parentId) && !result.has(item.id)){result.add(item.id);changed=true}} return result }
   const deleteSelected = () => { if(!selected)return; const remove=descendantIds(selected.id); commit((p)=>({...p,blocks:p.blocks.filter((b)=>!remove.has(b.id)),activeBlockId:null})) }
@@ -567,6 +637,23 @@ export default function WhiteboardMathStudio() {
   const reorder = (forward:boolean) => { if(!selected)return; commit((p)=>{ const settings=p.blocks.filter((b)=>b.kind==="page-settings"), visual=p.blocks.filter((b):b is Item=>b.kind!=="page-settings"), siblings=visual.filter((b)=>(b.parentId||null)===(selected.parentId||null)), i=siblings.findIndex((b)=>b.id===selected.id),j=forward?i+1:i-1; if(i<0||j<0||j>=siblings.length)return p; const target=siblings[j], ai=visual.findIndex((b)=>b.id===selected.id), bi=visual.findIndex((b)=>b.id===target.id); [visual[ai],visual[bi]]=[visual[bi],visual[ai]]; return {...p,blocks:[...settings,...visual]} }) }
   const selectedModel = selected?.kind === "shape" ? shapeModel(selected) : undefined
 
+  const animateFold=()=>{
+    if(selected?.kind!=="shape"||!selectedModel||selected.shape==="extrusion")return
+    if(animationFrame.current!==null)cancelAnimationFrame(animationFrame.current)
+    const itemId=selected.id,pageId=page.id,from=selected.solidMode==="net"?selected.unfolding??1:0,to=from>.5?0:1
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){patchSelected({solidMode:to?"net":"solid",unfolding:to});return}
+    const start=performance.now()
+    let last=0
+    const tick=(time:number)=>{
+      const t=Math.min(1,(time-start)/1250),e=t*t*(3-2*t)
+      if(time-last>32||t===1){setFoldPreview({id:itemId,amount:from+(to-from)*e});last=time}
+      if(t<1){animationFrame.current=requestAnimationFrame(tick);return}
+      animationFrame.current=null;setFoldPreview(null)
+      updatePage(pageId,current=>({...current,blocks:current.blocks.map(b=>b.id===itemId&&b.kind==="shape"?{...b,solidMode:to?"net":"solid",unfolding:to}:b)}))
+      setUndoStack(stack=>[...stack.slice(-79),clone(page)]);setRedoStack([])
+    }
+    animationFrame.current=requestAnimationFrame(tick)
+  }
   const rotatePreset = (rotationX:number,rotationY:number,rotationZ:number) => patchSelected({rotationX,rotationY,rotationZ} as Partial<ShapeItem | GraphItem>)
 
   const clearPage = () => {
@@ -594,17 +681,28 @@ export default function WhiteboardMathStudio() {
   const exportPage = async (format:"png"|"pdf") => { const svg=svgRef.current;if(!svg||exporting)return;setExporting(true);try{const copy=svg.cloneNode(true) as SVGSVGElement;copy.querySelectorAll("[data-selection]").forEach((n)=>n.remove());copy.setAttribute("width",String(W));copy.setAttribute("height",String(page.canvasHeight));const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:"image/svg+xml"})),image=new Image();await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("No fue posible preparar la página."));image.src=url});const scale=Math.min(2,5000/Math.max(W,page.canvasHeight)),canvas=document.createElement("canvas");canvas.width=W*scale;canvas.height=page.canvasHeight*scale;canvas.getContext("2d")?.drawImage(image,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);if(format==="png"){const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download=`${page.title}.png`;a.click()}else{const{jsPDF}=await import("jspdf"),pw=1000,ph=pw*page.canvasHeight/W,pdf=new jsPDF({orientation:pw>ph?"landscape":"portrait",unit:"px",format:[pw,ph]});pdf.addImage(canvas.toDataURL("image/jpeg",.9),"JPEG",0,0,pw,ph);pdf.save(`${page.title}.pdf`)}}catch(e){alert(e instanceof Error?e.message:"No fue posible exportar la página.")}finally{setExporting(false)} }
 
   const renderItem = (item:Item, parent:Item|null=null):ReactNode => {
-    const children=childrenOf(item.id), clipId=`clip-${item.id}`, interactive=tool==="select"
-    const visual = item.kind==="shape"?<ShapeArt item={item}/>:item.kind==="graph"?<g><rect width={item.width} height={item.height} rx={12} fill={item.fill} stroke="#e2e8f0"/><GraphArt item={item}/></g>:item.kind==="plot3d" && parent?.kind==="graph"?<Plot3DArt item={item} parent={parent}/>:item.kind==="image"?<image href={item.src} width={item.width} height={item.height} preserveAspectRatio="xMidYMid meet"/>:item.kind==="text"?<foreignObject width={item.width} height={item.height}><div style={{width:"100%",height:"100%",overflow:"hidden",whiteSpace:"pre-wrap",overflowWrap:"anywhere",color:item.color,fontSize:item.fontSize,fontWeight:item.fontWeight,lineHeight:1.25,textAlign:item.align,padding:8}}>{item.formula ? <Formula source={item.text} /> : item.text}</div></foreignObject>:null
-    return <g key={item.id} transform={`translate(${item.x} ${item.y})`} opacity={item.opacity}><defs><clipPath id={clipId}><rect x={4} y={4} width={Math.max(1,item.width-8)} height={Math.max(1,item.height-8)} rx={14}/></clipPath></defs><g pointerEvents={interactive?"all":"none"} onPointerDown={(e)=>beginItem(e,item,"drag")} className={interactive?"cursor-move":""}><rect width={item.width} height={item.height} fill="transparent"/>{visual}{children.length>0&&<g clipPath={`url(#${clipId})`}>{children.map((child)=>renderItem(child,item))}</g>}</g></g>
+    const children=childrenOf(item.id), clipId=`clip-${item.id}`, interactive=tool==="select"||(directTouch&&(tool==="pen"||tool==="smart"))
+    const flatRotation=item.kind==="shape"&&!is3DShape(item.shape)?item.rotationZ:0
+    const displayItem=item.kind==="shape"&&foldPreview?.id===item.id?{...item,solidMode:"net" as const,unfolding:foldPreview.amount}:item
+    const visual = item.kind==="math"?<MathInteractiveArt model={item.model} width={item.width} height={item.height} id={item.id}/>:item.kind==="shape"?<ShapeArt item={displayItem as ShapeItem}/>:item.kind==="graph"?<g><rect width={item.width} height={item.height} rx={12} fill={item.fill} stroke="#e2e8f0"/><GraphArt item={item}/></g>:item.kind==="plot3d" && parent?.kind==="graph"?<Plot3DArt item={item} parent={parent}/>:item.kind==="image"?<image href={item.src} width={item.width} height={item.height} preserveAspectRatio="xMidYMid meet"/>:item.kind==="text"?<foreignObject width={item.width} height={item.height}><div style={{width:"100%",height:"100%",overflow:"hidden",whiteSpace:"pre-wrap",overflowWrap:"anywhere",color:item.color,fontSize:item.fontSize,fontWeight:item.fontWeight,lineHeight:1.25,textAlign:item.align,padding:8}}>{item.formula ? <Formula source={item.text} /> : item.text}</div></foreignObject>:null
+    return <g key={item.id} transform={`translate(${item.x} ${item.y})`} opacity={item.opacity}><defs><clipPath id={clipId}><rect x={4} y={4} width={Math.max(1,item.width-8)} height={Math.max(1,item.height-8)} rx={14}/></clipPath></defs><g transform={flatRotation?`rotate(${flatRotation} ${item.width/2} ${item.height/2})`:undefined} pointerEvents={interactive?"all":"none"} onPointerDown={(e)=>beginItem(e,item,"drag")} className={interactive?"cursor-move":""}><rect width={item.width} height={item.height} fill="transparent"/>{visual}{children.length>0&&<g clipPath={`url(#${clipId})`}>{children.map((child)=>renderItem(child,item))}</g>}</g></g>
   }
-  const selectionOverlay = selected ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}<rect x={selected.width-10} y={selected.height-10} width={22} height={22} rx={5} fill="#2563eb" stroke="#fff" strokeWidth={3} className="cursor-nwse-resize" onPointerDown={(e)=>beginItem(e,selected,"resize")}/></g>})():null
+  const selectionOverlay = selected ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})${selected.kind==="shape"&&!is3DShape(selected.shape)?` rotate(${selected.rotationZ} ${selected.width/2} ${selected.height/2})`:""}`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}<rect x={selected.width-10} y={selected.height-10} width={22} height={22} rx={5} fill="#2563eb" stroke="#fff" strokeWidth={3} className="cursor-nwse-resize" onPointerDown={(e)=>beginItem(e,selected,"resize")}/></g>})():null
   const tabs:[Tab,string,ReactNode][]=[["background","Fondos",<Palette size={14}/>],["2d","2D",<Shapes size={14}/>],["3d","3D",<Box size={14}/>],["graphs","Gráficos",<Grid3X3 size={14}/>],["media","Contenido",<ImageIcon size={14}/>]]
   const selectedChildren = selected ? childrenOf(selected.id).length : 0
 
   return <div className={`min-h-screen bg-slate-100 text-slate-900 ${expanded?"overflow-hidden":""}`}>
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur"><div className="mx-auto flex max-w-[1900px] items-center justify-between gap-3 px-4 py-2.5"><div className="flex min-w-0 items-center gap-3"><button onClick={()=>router.back()} className={`${button} border border-slate-200 bg-white text-slate-700`}><ArrowLeft size={15}/>Volver</button><div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-xl text-white">✍️</div><div><h1 className="text-sm font-bold">Cuaderno digital interactivo</h1><p className="hidden text-xs text-slate-500 sm:block">Lienzo libre con objetos, contenido interno y herramientas espaciales</p></div></div><button onClick={()=>setExpanded((v)=>!v)} className={`${button} border border-slate-200 bg-white text-slate-700`}>{expanded?<Minimize2 size={15}/>:<Expand size={15}/>} {expanded?"Reducir":"Expandir"}</button></div></header>
     <main className={`mx-auto flex max-w-[1900px] flex-col gap-3 px-3 py-3 sm:px-4 ${expanded?"h-[calc(100vh-61px)]":""}`}>
+      <div className="sticky top-[61px] z-30 flex flex-wrap items-center gap-2 rounded-xl border bg-white p-2 shadow-sm">
+        {([["select","Mover",<MousePointer2 size={18}/>],["pen","Lápiz",<Brush size={18}/>],["smart","Trazo inteligente",<Sparkles size={18}/>],["marker","Destacador",<Highlighter size={18}/>],["eraser","Borrador",<Eraser size={18}/>],["sketch","Boceto manual",<Shapes size={18}/>]] as [Tool,string,ReactNode][]).map(([key,label,icon])=><button key={key} type="button" aria-pressed={tool===key} onClick={()=>{smartIds.current={pageId:"",ids:[]};setTool(key)}} className={`${button} h-11 ${tool===key?"bg-blue-600 text-white":"bg-slate-50 text-slate-700"}`}>{icon}{label}</button>)}
+        <details className="relative"><summary className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-xs font-semibold"><Palette size={17}/><span className="h-4 w-4 rounded-full border" style={{background:color}}/>Estilo<ChevronDown size={14}/></summary><div className="absolute left-0 top-full z-50 mt-2 w-64 space-y-3 rounded-xl border bg-white p-4 shadow-lg"><div className="flex flex-wrap gap-2">{["#0f172a","#2563eb","#16a34a","#dc2626","#f59e0b","#7c3aed","#ffffff"].map(c=><button key={c} aria-label={`Color ${c}`} aria-pressed={color===c} onClick={()=>setColor(c)} className="h-8 w-8 rounded-full border" style={{background:c,outline:color===c?"2px solid #2563eb":"none"}}/>)}</div><label className="flex items-center justify-between text-xs">Personalizado<input type="color" value={color} onChange={e=>setColor(e.target.value)}/></label><label className="block text-xs">Grosor · {width}<input type="range" min={2} max={18} value={width} onChange={e=>setWidth(Number(e.target.value))} className="w-full"/></label></div></details>
+        <details className="relative"><summary className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-xs font-semibold"><Grid3X3 size={17}/>Matemática<ChevronDown size={14}/></summary><div className="absolute left-0 top-full z-50 mt-2 grid w-64 grid-cols-2 gap-2 rounded-xl border bg-white p-3 shadow-lg">{mathTemplates.map(([key,label,model])=><button key={key} onClick={()=>{addMath(model);setPanelOpen(true)}} className="rounded-lg border p-3 text-left text-xs font-semibold hover:bg-blue-50">{label}</button>)}{tabs.map(([key,label,icon])=><button key={key} onClick={()=>{setTab(key);setPanelOpen(true)}} className="flex items-center gap-2 rounded-lg border p-3 text-xs font-semibold">{icon}{label}</button>)}</div></details>
+        <button onClick={()=>setDirectTouch(v=>!v)} aria-pressed={directTouch} className={`${button} h-11 ${directTouch?"bg-emerald-100 text-emerald-800":"border"}`}>Tacto {directTouch?"activo":"desactivado"}</button>
+        <button onClick={undo} disabled={!undoStack.length} className={button} title="Deshacer"><Undo2 size={18}/></button><button onClick={redo} disabled={!redoStack.length} className={button} title="Rehacer"><Redo2 size={18}/></button>
+        <button onClick={()=>setPanelOpen(v=>!v)} className={`${button} border`}>Propiedades</button>
+        <button onClick={()=>queueSave({...notebook,updatedAt:now()},0)} className={`${button} ml-auto bg-blue-600 text-white`}><Save size={16}/>Guardar</button>
+      </div>
       <section data-whiteboard-layout="left-sidebar" className={`grid min-h-0 flex-1 gap-3 ${panelOpen?"xl:grid-cols-[210px_350px_minmax(0,1fr)]":"xl:grid-cols-[210px_minmax(0,1fr)]"}`}>
           <aside data-whiteboard-sidebar="left" className="flex min-h-[600px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm xl:col-start-1 xl:row-start-1">
             <div className="space-y-2 border-b border-slate-200 p-3">
@@ -615,13 +713,7 @@ export default function WhiteboardMathStudio() {
               {saveError && <p role="status" className="text-xs text-rose-700">{saveError}</p>}
             </div>
             <div className="flex-1 space-y-2 overflow-y-auto p-2">
-              <p className="px-2 pt-1 text-[9px] font-black uppercase tracking-wider text-slate-400">Dibujar</p>
-              <button onClick={()=>setTool("select")} className={`${button} w-full justify-start ${tool==="select"?"bg-slate-900 text-white":"text-slate-700 hover:bg-slate-100"}`}><MousePointer2 size={15}/>Seleccionar</button>
-              <button onClick={()=>setTool("pen")} className={`${button} w-full justify-start ${tool==="pen"?"bg-blue-600 text-white":"text-slate-700 hover:bg-blue-50"}`}><Brush size={15}/>Lápiz</button>
-              <button onClick={() => { setInkSelection(null); setSketchBox(null); setTool("sketch") }}
-                aria-pressed={tool === "sketch"} className={`${button} w-full justify-start ${tool === "sketch" ? "bg-indigo-600 text-white" : "text-indigo-700 hover:bg-indigo-50"}`}>
-                <Shapes size={15} />Convertir boceto
-              </button>
+              <div className="text-xs text-slate-500 px-2">Cuadernos y guardado</div>
               {tool === "sketch" && <SketchPanel
                 key={`${page.id}:${selectedInk.map(stroke => stroke.id).join(",")}`}
                 strokes={selectedInk.map(({ id, points }) => ({ id, points }))}
@@ -630,13 +722,6 @@ export default function WhiteboardMathStudio() {
                 solids={[...shapes3d.map(([id, label]) => ({ id, label })), { id: "axes3d", label: "Sistema de ejes 3D" }]}
                 convert={convertSketch} insertText={insertSketchText}
               />}
-              <button onClick={()=>setTool("marker")} className={`${button} w-full justify-start ${tool==="marker"?"bg-amber-400 text-slate-900":"text-slate-700 hover:bg-amber-50"}`}><Highlighter size={15}/>Destacador</button>
-              <button onClick={()=>setTool("eraser")} className={`${button} w-full justify-start ${tool==="eraser"?"bg-rose-500 text-white":"text-slate-700 hover:bg-rose-50"}`}><Eraser size={15}/>Borrador</button>
-              <label className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[11px] font-bold">Color<input type="color" value={color} onChange={(e)=>setColor(e.target.value)} className="h-7 w-9 rounded"/></label>
-              <label className="block rounded-xl border border-slate-200 bg-slate-50 px-2 py-2 text-[10px] font-bold">Grosor · {width}<input type="range" min={2} max={18} value={width} onChange={(e)=>setWidth(Number(e.target.value))} className="mt-1 w-full"/></label>
-              <div className="grid grid-cols-2 gap-1"><button onClick={undo} disabled={!undoStack.length} className={`${button} border border-slate-200 px-2 text-slate-700`} title="Deshacer"><Undo2 size={16}/></button><button onClick={redo} disabled={!redoStack.length} className={`${button} border border-slate-200 px-2 text-slate-700`} title="Rehacer"><Redo2 size={16}/></button></div>
-              <div className="my-2 h-px bg-slate-200"/>
-              <button onClick={()=>setPanelOpen((value)=>!value)} className={`${button} w-full justify-start border ${panelOpen?"border-blue-300 bg-blue-50 text-blue-700":"border-slate-200 bg-white text-slate-700"}`}>{panelOpen?<ChevronLeft size={15}/>:<ChevronRight size={15}/>}Herramientas</button>
               <button onClick={()=>queueSave({...notebook,updatedAt:now()},0)} className={`${button} w-full justify-start text-emerald-700`}><Save size={15}/>Guardar ahora</button>
               <button onClick={()=>void loadLibrary()} className={`${button} w-full justify-start text-blue-700`}><BookOpen size={15}/>Carpeta</button>
               <button onClick={()=>{if(!notebook.pages.some((p)=>p.strokes.length||itemsOf(p).length)||confirm("¿Crear un cuaderno nuevo?"))setNotebook(newNotebook())}} className={`${button} w-full justify-start text-slate-700`}><Plus size={15}/>Nuevo cuaderno</button>
@@ -675,12 +760,12 @@ export default function WhiteboardMathStudio() {
     <p className="text-center text-[9px] text-violet-500">El recurso se agrega directamente al cuaderno.</p>
   </div>}
 </div><div className="my-3 h-px bg-slate-200"/><button onClick={()=>importRef.current?.click()} className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left"><FileJson size={18}/><span className="text-xs font-bold">Importar material</span></button><button onClick={exportJson} className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left"><Download size={18}/><span className="text-xs font-bold">Exportar cuaderno editable</span></button><div className="grid grid-cols-2 gap-2"><button onClick={()=>void exportPage("png")} disabled={exporting} className={`${button} border border-slate-200`}><ImageIcon size={14}/>PNG</button><button onClick={()=>void exportPage("pdf")} disabled={exporting} className={`${button} border border-slate-200`}><FileText size={14}/>PDF</button></div></div>}
-          {selected&&<div className="mt-5 space-y-3 rounded-2xl border border-blue-200 bg-blue-50/60 p-3"><div className="flex justify-between"><div><p className="text-[10px] font-black uppercase text-blue-600">Elemento seleccionado</p><p className="text-xs font-bold">{selected.kind} {selectedChildren?`· ${selectedChildren} dentro`:""}</p></div><Layers size={17} className="text-blue-600"/></div>{selected.kind==="text"&&<><textarea value={selected.text} onChange={(e)=>patchSelected({text:e.target.value} as Partial<TextItem>)} rows={4} className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs"/><label className="block text-[10px] font-bold">Tamaño<input type="range" min={12} max={96} value={selected.fontSize} onChange={(e)=>patchSelected({fontSize:Number(e.target.value)} as Partial<TextItem>)} className="w-full"/></label></>}{selected.kind==="shape"&&<div className="grid grid-cols-2 gap-2"><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Borde<input type="color" value={selected.stroke} onChange={(e)=>patchSelected({stroke:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Relleno<input type="color" value={selected.fill==="transparent"?"#ffffff":selected.fill} onChange={(e)=>patchSelected({fill:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label></div>}{selected.kind==="plot3d"&&<><label className="block text-[10px] font-bold">Color<input type="color" value={selected.color} onChange={(e)=>patchSelected({color:e.target.value} as Partial<Plot3DItem>)} className="h-8 w-full"/></label>{selected.plot==="surface"&&<textarea value={selected.expression} onChange={(e)=>patchSelected({expression:e.target.value} as Partial<Plot3DItem>)} rows={2} className="w-full rounded-xl border bg-white p-2 text-xs"/>}</>}{selected.kind === "shape" && selected.shape === "polygon" && selected.sketchPoints && (
+          {selected&&<div className="mt-5 space-y-3 rounded-2xl border border-blue-200 bg-blue-50/60 p-3"><div className="flex justify-between"><div><p className="text-[10px] font-black uppercase text-blue-600">Elemento seleccionado</p><p className="text-xs font-bold">{selected.kind} {selectedChildren?`· ${selectedChildren} dentro`:""}</p></div><Layers size={17} className="text-blue-600"/></div>{selected.kind==="math"&&<div className="space-y-3 rounded-xl border bg-white p-3"><p className="font-bold text-xs">Parámetros dinámicos</p>{(selected.model.type==="arithmetic"||selected.model.type==="vectors")&&<label className="block text-xs">Operación<select value={selected.model.operation} onChange={e=>patchSelected({model:{...selected.model,operation:e.target.value as MathModel["operation"]}} as Partial<MathItem>)} className="w-full rounded border p-2">{(selected.model.type==="vectors"?["+","-"]:["+","-","×","÷"]).map(op=><option key={op}>{op}</option>)}</select></label>}{(["a","b","c","d"] as const).filter(k=>k==="a"||k==="b"||(k==="c"&&["quadratic","trig","vectors","equation","tangent"].includes(selected.model.type))||(k==="d"&&["vectors","tangent"].includes(selected.model.type))).map(k=><label key={k} className="block text-xs font-semibold">{selected.model.type==="fraction"?(k==="a"?"Numerador":"Denominador"):selected.model.type==="vectors"?({a:"uₓ",b:"uᵧ",c:"vₓ",d:"vᵧ"}[k]):selected.model.type==="tangent"&&k==="d"?"Punto de tangencia x₀":k}: {selected.model[k]}<input type="range" min={selected.model.type==="fraction"?(k==="a"?0:1):selected.model.type==="tangent"&&k==="d"?-6:-20} max={selected.model.type==="fraction"?12:selected.model.type==="tangent"&&k==="d"?6:20} step={selected.model.type==="fraction"||selected.model.type==="arithmetic"||selected.model.type==="vectors"?1:.25} value={selected.model[k]} onChange={e=>{const model=normalizeMath({...selected.model,[k]:Number(e.target.value)});if(model)patchSelected({model} as Partial<MathItem>)}} className="w-full"/></label>)}</div>}{selected.kind==="text"&&<><textarea value={selected.text} onChange={(e)=>patchSelected({text:e.target.value} as Partial<TextItem>)} rows={4} className="w-full rounded-xl border border-slate-200 bg-white p-2 text-xs"/><label className="block text-[10px] font-bold">Tamaño<input type="range" min={12} max={96} value={selected.fontSize} onChange={(e)=>patchSelected({fontSize:Number(e.target.value)} as Partial<TextItem>)} className="w-full"/></label></>}{selected.kind==="shape"&&<div className="grid grid-cols-2 gap-2"><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Borde<input type="color" value={selected.stroke} onChange={(e)=>patchSelected({stroke:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label><label className="rounded-xl bg-white p-2 text-[10px] font-bold">Relleno<input type="color" value={selected.fill==="transparent"?"#ffffff":selected.fill} onChange={(e)=>patchSelected({fill:e.target.value} as Partial<ShapeItem>)} className="h-8 w-full"/></label></div>}{selected.kind==="plot3d"&&<><label className="block text-[10px] font-bold">Color<input type="color" value={selected.color} onChange={(e)=>patchSelected({color:e.target.value} as Partial<Plot3DItem>)} className="h-8 w-full"/></label>{selected.plot==="surface"&&<textarea value={selected.expression} onChange={(e)=>patchSelected({expression:e.target.value} as Partial<Plot3DItem>)} rows={2} className="w-full rounded-xl border bg-white p-2 text-xs"/>}</>}{selected.kind === "shape" && selected.shape === "polygon" && selected.sketchPoints && (
             <label className="flex items-center gap-2 text-xs font-semibold">
               <input type="checkbox" checked={selected.showParts ?? false} onChange={event => patchSelected({ showParts: event.target.checked })} />
               Mostrar {selected.sketchPoints.length} vértices
             </label>
-          )}{selected.kind === "shape" && selectedModel && (
+          )}{selected.kind==="shape"&&selectedModel&&selected.shape!=="extrusion"&&<button type="button" onClick={animateFold} className={`${button} w-full bg-indigo-600 text-white`}>Animar plegado / desplegado</button>}{selected.kind === "shape" && selectedModel && (
             <fieldset className="space-y-2 rounded-2xl border border-indigo-200 bg-white p-3">
               <legend className="px-1 text-xs font-bold text-indigo-700">Explorar sólido</legend>
               <p className="text-xs text-slate-700">
