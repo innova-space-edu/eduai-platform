@@ -137,6 +137,6 @@ export function polygonMetrics(points:Point[]){
  return {area:Math.abs(sum)/2,perimeter}
 }
 export function practiceExercise(index:number){
- const i=Math.max(0,Math.floor(index))%20,a=i%5+2,x=i%4+1,b=i%3+2,c=a*x+b
+ const i=Math.max(0,Math.floor(index))%20,a=i%5+2,b=i%3+2,x=1+i%Math.max(1,Math.floor((20-b)/a)),c=a*x+b
  return {question:`${a}x + ${b} = ${c}`,answer:x,hint:`Resta ${b} a ambos lados y divide por ${a}.`}
 }
