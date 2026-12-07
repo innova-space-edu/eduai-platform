@@ -1,3 +1,5 @@
+import { motion } from "./science-calculations"
+export { motion, force, circuit, reaction, refraction } from "./science-calculations"
 import { measurementDefinitions, sampleGeometry, type MeasurementKind } from "./lab-measurements"
 import { spatialDefinitions, spatialKinds, normalizeTransfer, type SpatialKind } from "./spatial-science"
 import { motionScale, moleculeNames } from "./science-quality"
@@ -33,14 +35,9 @@ export function normalizeScience(kind:string,input:Partial<Record<Key,number>>){
  if(kind==="atom")out.c=Math.max(out.a-18,Math.min(out.a,out.c))
  return out
 }
-export function motion(v:number,a:number,t:number){return {x:v*t+a*t*t/2,v:v+a*t}}
-export function force(m:number,applied:number,opposed:number){return (applied-opposed)/m}
 export function wave(a:number,lambda:number,f:number,t:number,x:number){return a*Math.sin(2*Math.PI*(x/lambda-f*t))}
-export function refraction(n1:number,n2:number,angle:number){const s=n1/n2*Math.sin(angle*Math.PI/180);return s>1?null:Math.asin(Math.min(1,s))*180/Math.PI}
-export function circuit(v:number,r1:number,r2:number){const i=v/(r1+r2);return {i,v1:i*r1,v2:i*r2,p:v*i}}
 export const elements=["","H","He","Li","Be","B","C","N","O","F","Ne","Na","Mg","Al","Si","P","S","Cl","Ar"]
 export function shells(z:number,charge:number){let e=z-charge;return [2,8,8].map(cap=>{const n=Math.max(0,Math.min(cap,e));e-=n;return n})}
-export function reaction(h:number,o:number,progress:number){const max=Math.min(h/2,o),extent=max*progress;return {h:h-2*extent,o:o-extent,water:2*extent,limiting:Math.abs(h/2-o)<1e-9?"Proporción estequiométrica":h/2<o?"H₂":"O₂"}}
 export function osmoticDirection(inside:number,outside:number){return inside===outside?"Equilibrio dinámico":inside<outside?"Sale agua":"Entra agua"}
 export const mitosisStages=["Interfase (antes de mitosis)","Profase","Metafase","Anafase","Telofase y citocinesis"]
 

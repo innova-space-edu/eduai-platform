@@ -424,3 +424,13 @@ assert(!closedPanel.includes('open=""')&&closedPanel.includes("value=\"8\""))
 const actionPanel=renderToStaticMarkup(createElement(PanelAction,{label:"Tipo",options:[{value:"vector",label:"Vector"}],actionLabel:"Insertar",onAction:()=>{throw Error("No action on render")}}))
 assert(actionPanel.includes("<select")&&actionPanel.includes("disabled")&&actionPanel.includes("Vector"))
 console.log("[whiteboard-compact-panels] 45 scientific models organized, disclosure defaults and inert action selection OK")
+
+for(const kind of ["circuit","parallel"]){
+ const m=scienceTemplates.find(([k])=>k===kind)![2]
+ assert(render(m,"flow-"+kind).includes("animateMotion"),kind)
+ assert(!render({...m,a:0},"zero-"+kind).includes("animateMotion"),kind)
+}
+assert.equal(captureMeasurement(scienceTemplates.find(([k])=>k==="circuit")![2])?.result,"1")
+assert.equal(captureMeasurement(scienceTemplates.find(([k])=>k==="lab-transfer")![2])?.result,"0")
+assert.equal(scienceTemplates.filter(([k,,m])=>captureMeasurement(k==="lab-mix"?{...m,a:20}:m)!==null).length,26)
+console.log("[science-integral] circuit animation and quantitative recording coverage OK")
