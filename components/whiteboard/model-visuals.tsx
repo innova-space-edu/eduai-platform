@@ -14,3 +14,8 @@ export function PlotGrid({x,y,width,height,xMax,yMax,xLabel,yLabel}:{x:number;y:
  const f=(v:number)=>Number(v.toPrecision(3)).toString()
  return <g pointerEvents="none"><rect x={x} y={y} width={width} height={height} rx={5} fill="white" stroke="#e2e8f0"/>{Array.from({length:5},(_,i)=><g key={i}><path d={`M${x+i*width/4} ${y} V${y+height} M${x} ${y+i*height/4} H${x+width}`} stroke="#e2e8f0"/><SceneText text={f(i*xMax/4)} x={x+i*width/4} y={y+height+13} size={10} available={width/5}/><text x={x-6} y={y+height-i*height/4+3} fontSize="9" textAnchor="end" fill="#64748b">{f(i*yMax/4)}</text></g>)}<path d={`M${x} ${y} V${y+height} H${x+width}`} fill="none" stroke="#64748b" strokeWidth="1.5"/><SceneText text={xLabel} x={x+width/2} y={y+height+27} size={11}/><text x={x} y={y-8} fontSize="11" fill="#475569">{yLabel}</text></g>
 }
+
+export function CenteredGrid({width:w,height:h,xRange=6,yRange=6}:{width:number;height:number;xRange?:number;yRange?:number}){
+ const f=(n:number)=>Number(n.toPrecision(3)).toString()
+ return <g pointerEvents="none"><rect width={w} height={h} fill="white" stroke="#e2e8f0"/>{Array.from({length:13},(_,i)=><g key={i}><path d={`M${i*w/12} 0 V${h} M0 ${i*h/12} H${w}`} stroke={i===6?"#64748b":"#e2e8f0"} strokeWidth={i===6?1.6:.8}/>{i%2===0&&i!==6&&i!==0&&i!==12&&<><text x={i*w/12} y={h/2+13} textAnchor="middle" fontSize="9" fill="#64748b">{f((i-6)*xRange/6)}</text><text x={w/2-5} y={i*h/12-3} textAnchor="end" fontSize="9" fill="#64748b">{f((6-i)*yRange/6)}</text></>}</g>)}<text x={w-9} y={h/2-7} fontSize="11" fill="#475569">x</text><text x={w/2+6} y="12" fontSize="11" fill="#475569">y</text></g>
+}
