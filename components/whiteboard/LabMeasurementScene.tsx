@@ -1,7 +1,8 @@
+import { SceneText } from "./model-visuals"
 import React from "react"
 import { mixResult,densityResult,densityMaterials,sampleGeometry,heatResult } from "./lab-measurements"
 import type { MathModel } from "./smart-math"
-const label=(s:string,x:number,y:number,size=13,color="#334155")=><text x={x} y={y} textAnchor="middle" fontSize={size} fill={color}>{s}</text>
+const label=(s:string,x:number,y:number,size=13,color="#334155")=><SceneText text={s} x={x} y={y} size={size} color={color} available={Math.max(65,Math.min(520,2*Math.min(x,560-x)-8))} weight={y<=27?700:400}/>
 const f=(n:number)=>Number(n.toFixed(3)).toString()
 function Vessel({x,y,v,capacity,name,color}:{x:number;y:number;v:number;capacity:number;name:string;color:string}){
  const w=54,h=120,level=h*v/capacity
