@@ -1,3 +1,4 @@
+import { scienceDefinitions, scienceDefinition, normalizeScience, type ScienceKind } from "./science-models"
 import { constructionKinds, normalizeConstruction, defaultPoints, constructionToCanvas, canvasToConstruction, type ConstructionKind } from "./construction-math"
 import { inkBounds, recognizeSketch } from "./sketch"
 export type Point={x:number;y:number}
@@ -22,7 +23,7 @@ export function smartShape(paths:Point[][]):{kind:SmartShape;points?:Point[]}|nu
   if(candidate?.kind==="polygon"&&candidate.points&&candidate.points.length>=3&&candidate.points.length<=6&&Math.min(bounds.width,bounds.height)>=55)return candidate
   return null
 }
-export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"|ConstructionKind
+export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"|ConstructionKind|ScienceKind
 export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];operation:"+"|"-"|"×"|"÷"}
 export const mathTemplates:[MathKind,string,MathModel][]=[
  ["arithmetic","Operaciones",{type:"arithmetic",a:8,b:3,c:0,d:0,operation:"+"}],
@@ -50,9 +51,13 @@ export const mathTemplates:[MathKind,string,MathModel][]=[
  ["triangle","Triángulo dinámico",{type:"triangle",a:0,b:0,c:0,d:0,points:defaultPoints(),operation:"+"}],
  ["pythagoras","Teorema de Pitágoras",{type:"pythagoras",a:3,b:4,c:1,d:0,operation:"+"}]
 ]
+export const scienceTemplates:[ScienceKind,string,MathModel][]=scienceDefinitions.map(def=>[def.kind,def.label,{type:def.kind,...normalizeScience(def.kind,{})!,operation:"+"}])
 export function normalizeMath(value:unknown):MathModel|null{
  const v=value as Partial<MathModel>|null
- if(!v||!mathTemplates.some(([k])=>k===v.type))return null
+ if(!v)return null
+ const science=normalizeScience(String(v.type),v)
+ if(science)return {type:v.type as ScienceKind,...science,operation:"+"}
+ if(!mathTemplates.some(([k])=>k===v.type))return null
  const clamp=(x:unknown,f:number)=>typeof x==="number"&&Number.isFinite(x)?Math.max(-20,Math.min(20,x)):f
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)
  const c=clamp(v.c,0),d=clamp(v.d,type==="vectors"?2:0)
@@ -133,6 +138,8 @@ export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number)
 type Parameter={key:"a"|"b"|"c"|"d"|"e"|"f";label:string;min:number;max:number;step:number}
 export function mathParameters(m:MathModel):Parameter[]{
  const p=(key:Parameter["key"],label:string,min=-20,max=20,step=.25):Parameter=>({key,label,min,max,step})
+ const def=scienceDefinition(m.type)
+ if(def)return def.parameters
  switch(m.type){
  case "arithmetic":return [p("a","Primer número",-20,20,1),p("b","Segundo número",-20,20,1)]
  case "fraction":return [p("a","Numerador",0,12,1),p("b","Denominador",1,12,1)]
@@ -154,6 +161,7 @@ export function mathParameters(m:MathModel):Parameter[]{
  case "ruler":case "compass":case "protractor":case "triangle":return []
  case "pythagoras":return [p("a","Cateto a",1,5,.25),p("b","Cateto b",1,5,.25),p("c","Mostrar cuadrados",0,1,1)]
  case "section":return [p("a","Arista del cubo",.5,10,.25),p("b","Altura relativa del corte",-1,1,.05)]
+ default:return []
  }
 }
 
