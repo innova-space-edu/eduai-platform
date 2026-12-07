@@ -109,3 +109,23 @@ export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number)
  else if(key==="vertex")patch={b:-2*m.a*x,c:y+m.a*x*x}
  return normalizeMath({...m,...patch})||m
 }
+
+type Parameter={key:"a"|"b"|"c"|"d";label:string;min:number;max:number;step:number}
+export function mathParameters(m:MathModel):Parameter[]{
+ const p=(key:Parameter["key"],label:string,min=-20,max=20,step=.25):Parameter=>({key,label,min,max,step})
+ switch(m.type){
+ case "arithmetic":return [p("a","Primer número",-20,20,1),p("b","Segundo número",-20,20,1)]
+ case "fraction":return [p("a","Numerador",0,12,1),p("b","Denominador",1,12,1)]
+ case "linear":return [p("a","Pendiente"),p("b","Ordenada al origen")]
+ case "quadratic":return [p("a","Coeficiente cuadrático"),p("b","Coeficiente lineal"),p("c","Constante")]
+ case "trig":return [p("a","Amplitud"),p("b","Frecuencia"),p("c","Desplazamiento vertical")]
+ case "vectors":return [p("a","uₓ"),p("b","uᵧ"),p("c","vₓ"),p("d","vᵧ")]
+ case "equation":return [p("a","Coeficiente de x"),p("b","Término izquierdo"),p("c","Término derecho")]
+ case "tangent":case "integral":return [p("a","Coeficiente cuadrático"),p("b","Coeficiente lineal"),p("c","Constante"),p("d",m.type==="tangent"?"Punto x₀":"Extremo de integración",-6,6)]
+ case "secant":return [p("a","Coeficiente cuadrático"),p("b","Incremento h",.05,4,.05),p("c","Constante"),p("d","Punto x₀",-6,6)]
+ case "transform":return [p("a","Razón de homotecia",-3,3,.1),p("b","Ángulo de giro",-180,180,5),p("c","Reflexión (-1 = sí; 0 = no)",-1,0,1)]
+ case "histogram":return [p("a","Frecuencia [0,5)",0,20,1),p("b","Frecuencia [5,10)",0,20,1),p("c","Frecuencia [10,15)",0,20,1),p("d","Frecuencia [15,20)",0,20,1)]
+ case "probability":return [p("a","Ensayos n",1,20,1),p("b","Probabilidad p",0,1,.05),p("c","Éxitos k",0,m.a,1)]
+ case "section":return [p("a","Arista del cubo",.5,10,.25),p("b","Altura relativa del corte",-1,1,.05)]
+ }
+}
