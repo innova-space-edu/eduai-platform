@@ -4,14 +4,16 @@ import { SceneText } from "./model-visuals"
 
 export const neuronTypes=["Motora multipolar","Sensitiva pseudounipolar","Interneurona multipolar"]
 const clamp=(v:number)=>Math.max(0,Math.min(1,v))
+// Explicit bounds avoid rounding a completed phase to 0.9999999999999998.
+const phase=(p:number,start:number,end:number)=>p<=start?0:p>=end?1:(p-start)/(end-start)
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t
 const label=(text:string,x:number,y:number,size=11,color="#334155",available=150,weight=400)=><SceneText {...{text,x,y,size,color,available,weight}}/>
 // Conceptual normalized time; the example voltage curve is not a membrane differential equation.
 export function neuralState(progress:number){
- const p=clamp(progress),t=clamp((p-.12)/.55),knots=[[0,-70],[.17,-70],[.25,-55],[.43,30],[.64,-70],[.81,-80],[1,-70]]
+ const p=clamp(progress),t=phase(p,.12,.67),knots=[[0,-70],[.17,-70],[.25,-55],[.43,30],[.64,-70],[.81,-80],[1,-70]]
  let voltage=-70
  for(let i=1;i<knots.length;i++)if(t>=knots[i-1][0]&&t<=knots[i][0]){voltage=lerp(knots[i-1][1],knots[i][1],(t-knots[i-1][0])/(knots[i][0]-knots[i-1][0]));break}
- return {p,t,voltage,axon:clamp((p-.10)/.53),release:clamp((p-.63)/.17),binding:clamp((p-.80)/.20),stage:p<.10?"Recepción de señal":p<.63?"Potencial de acción":p<.80?"Liberación de neurotransmisor":"Unión a receptores"}
+ return {p,t,voltage,axon:phase(p,.10,.63),release:phase(p,.63,.80),binding:phase(p,.80,1),stage:p<.10?"Recepción de señal":p<.63?"Potencial de acción":p<.80?"Liberación de neurotransmisor":"Unión a receptores"}
 }
 export function NeuralSignalingScene({model:m,uid}:{model:MathModel;uid:string}){
  const s=neuralState(m.a),kind=m.c,myelin=m.b===1,close=m.d===1,detail=m.bioStyle!=="realistic"
