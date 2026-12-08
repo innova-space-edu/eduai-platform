@@ -416,7 +416,7 @@ export default function WhiteboardMathStudio() {
     const continuousDivision=(model.type==="mitosis"||model.type==="meiosis")&&model.bioStyle!=="schematic"
     const frameModel=(value:number)=>continuousDivision?{...model,a:Math.floor(value),b:value-Math.floor(value)}:{...model,[target.key]:value}
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){const next=frameModel(target.to),values=normalizeScience(model.type,next);setMathDemo({id:objectId,model:values?{...next,...values}:next});demoProgress.current=1;setDemoPlaying(false);return}
-    const duration=(continuousDivision?14000:scienceDefinition(model.type)?8000:2400)/demoSpeed,offset=resume&&demoProgress.current<1?demoProgress.current:0,start=performance.now()-offset*duration;let last=0;setDemoPlaying(true)
+    const duration=(continuousDivision?14000:model.type==="heart"?Math.max(1600,60000/model.a*3):model.type==="lung"?Math.max(2000,60000/model.b):scienceDefinition(model.type)?8000:2400)/demoSpeed,offset=resume&&demoProgress.current<1?demoProgress.current:0,start=performance.now()-offset*duration;let last=0;setDemoPlaying(true)
     const tick=(now:number)=>{const t=Math.min(1,(now-start)/duration);demoProgress.current=t;if(now-last>=45||t===1){last=now;const next=frameModel(Math.round((target.from+(target.to-target.from)*t)*100)/100);const values=normalizeScience(model.type,next);setMathDemo({id:objectId,model:values?{...next,...values}:next})}if(t<1)demoFrame.current=requestAnimationFrame(tick);else {demoFrame.current=null;setDemoPlaying(false)}}
     demoFrame.current=requestAnimationFrame(tick)
   }
