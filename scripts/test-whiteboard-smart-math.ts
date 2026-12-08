@@ -1,3 +1,4 @@
+import { inheritanceSummary,simulateInheritance,normalizeInheritanceLab,inheritanceCSV } from "../components/whiteboard/inheritance-lab"
 import { divisionProgress, divisionFrame } from "../components/whiteboard/CellDivisionScene"
 import { organelles, projectedEllipsoid } from "../components/whiteboard/SpatialCellAtlas"
 import { PanelSection, PanelAction } from "../components/whiteboard/PanelControls"
@@ -516,3 +517,22 @@ for(const a of [4,10,16])for(const b of [0,90,180,270,360])for(const c of [0,.5,
  assert(!/NaN|Infinity/.test(svg))
 }
 console.log("[division-dynamics] 122 continuous division frames and 45 DNA orientations/openings")
+
+for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+ const data=simulateInheritance(a,b,100,123)
+ assert.deepEqual(data,simulateInheritance(a,b,100,123))
+ const s=inheritanceSummary(a,b,data.observed)
+ assert.equal(s.total,100)
+ assert.equal(s.probabilities.reduce((x,y)=>x+y,0),1)
+ assert(!s.incompatible)
+ const m=normalizeMath({...scienceTemplates.find(([k])=>k==="punnett")![2],a,b,inheritanceLab:data})!
+ assert.deepEqual(m.inheritanceLab,data)
+ assert(render(m,"inheritance-"+a+"-"+b).includes("data-inheritance-lab"))
+ assert(!/NaN|Infinity/.test(render(m,"inheritance-values-"+a+"-"+b)))
+ assert.equal(inheritanceCSV(a,b,data).split("\n").length,4)
+}
+assert.equal(inheritanceSummary(1,1,[25,50,25]).chiSquare,0)
+assert.equal(inheritanceSummary(0,0,[0,0,1]).incompatible,true)
+assert.equal(inheritanceSummary(1,1,[1,1,1]).chiSquare,null)
+assert.deepEqual(normalizeInheritanceLab({observed:[-1,2.8,Infinity],sampleSize:9999,seed:0}),{observed:[0,3,0],sampleSize:1000,seed:1})
+console.log("[inheritance-lab] nine crosses, reproducible counts, chi-square applicability and persisted data")
