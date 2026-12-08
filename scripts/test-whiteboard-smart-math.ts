@@ -1,10 +1,11 @@
+import { demonstrationTarget,demonstrationFrame,demonstrationDuration,demonstrationPercent } from "../components/whiteboard/demo-playback"
 import { anatomyLayers,anatomyMask,toggleAnatomyLayer,anatomyFacts } from "../components/whiteboard/human-anatomy"
 import { cardiacCycle, respiratoryCycle } from "../components/whiteboard/cardiorespiratory"
 import { neuralState } from "../components/whiteboard/NeuralSignalingScene"
 import { inheritanceSummary,simulateInheritance,normalizeInheritanceLab,inheritanceCSV } from "../components/whiteboard/inheritance-lab"
 import { divisionProgress, divisionFrame } from "../components/whiteboard/CellDivisionScene"
 import { organelles, projectedEllipsoid } from "../components/whiteboard/SpatialCellAtlas"
-import { PanelSection, PanelAction } from "../components/whiteboard/PanelControls"
+import { PanelSection, PanelAction, PlaybackControls } from "../components/whiteboard/PanelControls"
 import { sciencePanelGroups } from "../components/whiteboard/panel-catalog"
 import { EditableGraphArt } from "../components/whiteboard/GraphWorkspace"
 import { normalizeGraphConfig,newSeries,compileSeries,parseCoordinateText,sampleSeries,graphPathSegments,normalizeDimensions,geometryMetrics,geometryRatio,freePlacement,histogramLayout,editableVertices,mathGroups } from "../components/whiteboard/graph-workspace"
@@ -622,3 +623,39 @@ for(let a=0;a<5;a++)for(const c of [0,1])for(const d of [0,1]){
 }
 assert(!render({...anatomicalBase,bioStyle:"schematic"},"legacy-skeleton").includes("data-human-anatomy"))
 console.log("[human-anatomy] 31 independent layer combinations and 20 region/zoom/transparency render cases")
+
+assert.equal(scienceTemplates.length,45)
+assert.equal(mathTemplates.length,24)
+let demoCases=0
+for(const [, ,model] of [...scienceTemplates,...mathTemplates]){
+ const target=demonstrationTarget(model);if(!target)continue
+ const before=JSON.stringify(model)
+ for(const progress of [0,.01,.25,.5,.75,.99,1]){
+  const frame=demonstrationFrame(model,target,progress)
+  assert.equal(frame.type,model.type)
+  assert([frame.a,frame.b,frame.c,frame.d].every(Number.isFinite))
+  const percent=demonstrationPercent(model,frame)
+  assert(percent>=0&&percent<=100)
+  demoCases++
+ }
+ assert.equal(JSON.stringify(model),before)
+ assert(demonstrationDuration(model,.5)>demonstrationDuration(model,2))
+}
+const mit=scienceTemplates.find(([k])=>k==="mitosis")![2]
+const mitMid=dragMathHandle(mit,"science-control",{x:90+95*1.37,y:311},560,350)
+assert.equal(mitMid.a,1);assert.equal(mitMid.b,.37)
+assert.equal(mathHandles(mitMid,560,350)[0].x,90+95*1.37)
+assert.deepEqual(dragMathHandle(mitMid,"science-control",mathHandles(mitMid,560,350)[0],560,350),mitMid)
+const mei=scienceTemplates.find(([k])=>k==="meiosis")![2]
+const meiMid=dragMathHandle(mei,"science-track",{x:350+170*.625,y:53},560,350)
+assert.equal(meiMid.a,1);assert.equal(meiMid.b,.25)
+assert.deepEqual(dragMathHandle(meiMid,"science-track",mathHandles(meiMid,560,350)[0],560,350),meiMid)
+const oldMit=dragMathHandle({...mit,bioStyle:"schematic"},"science-control",{x:90+95*1.37,y:311},560,350)
+assert.equal(oldMit.a,1);assert.equal(oldMit.b,0)
+const cross=normalizeMath({...scienceTemplates.find(([k])=>k==="punnett")![2],inheritanceLab:{observed:[25,50,25],sampleSize:100,seed:1}})!
+assert.deepEqual(dragMathHandle(cross,"science-track",mathHandles(cross,560,350)[0],560,350),cross)
+const changedCross=dragMathHandle(cross,"science-track",{x:350,y:53},560,350)
+assert.equal(changedCross.a,0);assert.equal(changedCross.inheritanceLab,undefined)
+const controls=renderToStaticMarkup(createElement(PlaybackControls,{playing:false,active:true,percent:50,speed:1,onPlay:()=>{throw Error("No action on render")},onPause:()=>{},onReset:()=>{},onSpeed:()=>{}}))
+assert(controls.includes("Continuar")&&controls.includes("Reiniciar")&&controls.includes("<progress")&&controls.includes("Velocidad de animación"))
+console.log("[whiteboard-final] "+demoCases+" demonstration frames; continuous direct controls and stale cross data reset")

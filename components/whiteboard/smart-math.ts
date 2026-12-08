@@ -130,7 +130,7 @@ export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
  return []
 }
 export function dragMathHandle(m:MathModel,key:string,p:Point,w:number,h:number):MathModel{
- if(key.startsWith("science-")){const values=dragScienceHandle(m,p,w,h,key);return values?{...m,...values}:m}
+ if(key.startsWith("science-")){const values=dragScienceHandle(m,p,w,h,key);if(!values)return m;const next={...m,...values};if(m.type==="punnett"&&(next.a!==m.a||next.b!==m.b))delete next.inheritanceLab;return next}
  if(key.startsWith("construction-")&&m.points){const i=Number(key.slice(13));return normalizeMath({...m,points:m.points.map((q,j)=>i===j?canvasToConstruction(p,w,h):q)})||m}
  if(m.type==="histogram"&&/^hist-[abcd]$/.test(key)){const q=histogramLayout(w,h);return normalizeMath({...m,[key.slice(5)]:Math.round((q.bottom-p.y)*q.max/(q.bottom-q.top))})||m}
  const round=(n:number)=>Math.round(n*4)/4

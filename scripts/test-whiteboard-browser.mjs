@@ -1,0 +1,96 @@
+// Isolated browser regression of production components, not an authenticated full-studio E2E.
+// Uses Chromium/Puppeteer already present in EDUAI and the esbuild dependency of tsx.
+import assert from "node:assert/strict"
+import { createRequire } from "node:module"
+import { existsSync, mkdirSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+import { tmpdir } from "node:os"
+import puppeteer from "puppeteer-core"
+import chromium from "@sparticuz/chromium"
+
+const require=createRequire(import.meta.url)
+const {build}=createRequire(require.resolve("tsx"))("esbuild")
+const directory=join(process.env.RUNNER_TEMP||tmpdir(),"whiteboard-browser")
+mkdirSync(directory,{recursive:true})
+const source=`
+import React,{useState} from "react";
+import {createRoot} from "react-dom/client";
+import {MathInteractiveArt} from "./components/whiteboard/MathInteractiveArt";
+import {PanelSection,PlaybackControls} from "./components/whiteboard/PanelControls";
+import {mathTemplates,scienceTemplates,normalizeMath} from "./components/whiteboard/smart-math";
+import {demonstrationTarget,demonstrationFrame,demonstrationPercent} from "./components/whiteboard/demo-playback";
+const templates=[...mathTemplates,...scienceTemplates];
+function Harness(){
+ const [kind,setKind]=useState("neuron"),[playing,setPlaying]=useState(false),[preview,setPreview]=useState(false),[speed,setSpeed]=useState(1);
+ const original=templates.find(x=>x[0]===kind)[2];
+ const base=kind==="skeleton"?normalizeMath({...original,b:31}):original;
+ const target=demonstrationTarget(base);
+ const model=preview&&target?demonstrationFrame(base,target,.5):base;
+ return <main data-kind={kind} data-playing={String(playing)} data-preview={String(preview)} data-speed={speed}>
+ <aside><label>Modelo<select aria-label="Modelo" value={kind} onChange={e=>{setKind(e.target.value);setPlaying(false);setPreview(false)}}>{templates.map(([k,title])=><option key={k} value={k}>{title}</option>)}</select></label>
+ {target&&<PlaybackControls title="Animación y reproducción" playing={playing} active={preview} percent={preview?demonstrationPercent(base,model):0} speed={speed} onPlay={()=>{setPlaying(true);setPreview(true)}} onPause={()=>setPlaying(false)} onReset={()=>{setPlaying(false);setPreview(false)}} onSpeed={setSpeed}/>}
+ <PanelSection title="Parámetros" initialOpen><input aria-label="Dato de prueba" defaultValue="25"/></PanelSection></aside>
+ <article><svg data-fixture-canvas="true" viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg"><MathInteractiveArt model={model} width={560} height={350} id={"browser-"+kind}/></svg></article></main>
+}
+createRoot(document.getElementById("root")).render(<Harness/>)
+`
+const result=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"whiteboard-browser-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'}})
+const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;font:14px system-ui;background:#f1f5f9;color:#334155}main{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:12px;padding:12px;align-items:start}aside,article{min-width:0;background:white;border:1px solid #d5e4df;border-radius:12px;padding:10px}aside{display:flex;flex-direction:column;gap:10px}select,input{max-width:100%;padding:8px}button{min-height:40px;margin:2px;cursor:pointer}label{display:block}progress{width:100%}svg[data-fixture-canvas]{width:100%;height:auto;display:block}@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}}</style></head><body><div id="root"></div></body></html>'
+const installed=[process.env.CHROME_BIN,"/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/chromium-browser"].find(p=>p&&existsSync(p))
+const browser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true})
+const errors=[],warnings=[]
+try{
+ let page=await browser.newPage()
+ page.on("pageerror",e=>errors.push(String(e)))
+ await page.setViewport({width:1280,height:800})
+ await page.setContent(html)
+ await page.addScriptTag({content:result.outputFiles[0].text})
+ await page.waitForSelector("main[data-kind]")
+ const kinds=await page.$$eval('select[aria-label="Modelo"] option',els=>els.map(e=>e.value))
+ assert.equal(kinds.length,69)
+ const select=async kind=>{await page.select('select[aria-label="Modelo"]',kind);await page.waitForFunction(k=>document.querySelector("main")?.dataset.kind===k,{},kind)}
+ const verify=async kind=>{
+  const metrics=await page.$eval("svg[data-fixture-canvas]",svg=>{
+   const rect=svg.getBoundingClientRect(),invalid=[...svg.querySelectorAll("*")].some(el=>[...el.attributes].some(a=>/^(?:NaN|Infinity|-Infinity)$/.test(a.value)||/\b(?:NaN|Infinity)\b/.test(a.value)&&["d","points","transform"].includes(a.name)))
+   return {width:rect.width,height:rect.height,visible:svg.querySelectorAll("path,rect,circle,ellipse,line,polygon,text").length,invalid,overflow:document.documentElement.scrollWidth>window.innerWidth+2}
+  })
+  assert(metrics.visible>0&&metrics.width>0&&metrics.height>0&&!metrics.invalid,kind+JSON.stringify(metrics))
+  assert(!metrics.overflow,"Horizontal fixture overflow: "+kind)
+ }
+ for(const kind of kinds){await select(kind);await verify(kind)}
+ await select("skeleton");await page.screenshot({path:join(directory,"anatomy-desktop.png")})
+ await select("neuron")
+ await page.click('button[aria-label="Reproducir demostración"]')
+ await page.waitForFunction(()=>document.querySelector("main").dataset.playing==="true")
+ assert(await page.$("progress"))
+ await page.click('button[aria-label="Pausar demostración"]')
+ await page.waitForFunction(()=>document.querySelector("main").dataset.playing==="false")
+ await page.select('select[aria-label="Velocidad de animación"]',"2")
+ await page.waitForFunction(()=>document.querySelector("main").dataset.speed==="2")
+ await page.screenshot({path:join(directory,"neuron-desktop.png")})
+ const reset=await page.$$('button')
+ for(const el of reset){if(await el.evaluate(e=>e.textContent.trim())==="Reiniciar"){await el.click();break}}
+ await page.waitForFunction(()=>document.querySelector("main").dataset.preview==="false")
+ const summary=await page.$("summary")
+ await summary.click();await page.waitForFunction(()=>!document.querySelector("details").open)
+ await summary.click();await page.waitForFunction(()=>document.querySelector("details").open)
+ assert.equal(await page.$eval('input[aria-label="Dato de prueba"]',e=>e.value),"25")
+ // A mobile viewport can trigger a browser reload; use an independent page and mount the fixture again.
+ await page.close()
+ page=await browser.newPage()
+ page.on("pageerror",e=>errors.push(String(e)))
+ await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1})
+ await page.setContent(html)
+ await page.addScriptTag({content:result.outputFiles[0].text})
+ await page.waitForSelector("main[data-kind]")
+ for(const kind of ["photosynthesis","respiration","cell","cell-space","mitosis","meiosis","dna","punnett","neuron","heart","lung","skeleton"]){await select(kind);await verify(kind)}
+ await page.screenshot({path:join(directory,"anatomy-mobile.png")})
+ await select("heart")
+ const play=await page.$('button[aria-label="Reproducir demostración"]'),pos=await play.boundingBox()
+ assert(pos);await page.touchscreen.tap(pos.x+pos.width/2,pos.y+pos.height/2)
+ await page.waitForFunction(()=>document.querySelector("main").dataset.playing==="true")
+ await page.screenshot({path:join(directory,"heart-touch.png")})
+ assert.deepEqual(errors,[])
+ writeFileSync(join(directory,"result.json"),JSON.stringify({desktopModels:kinds.length,mobileModels:12,mouseControls:"pass",emulatedTouch:"pass",scope:"isolated production components, fixture CSS; not full authenticated studio",errors,warnings},null,2))
+ console.log("[whiteboard-browser] 69 desktop models, 12 mobile biology models, mouse and emulated touch controls OK")
+}finally{await browser.close()}
