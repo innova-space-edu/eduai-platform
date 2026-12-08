@@ -16,21 +16,24 @@ const source=`
 import React,{useState} from "react";
 import {createRoot} from "react-dom/client";
 import {MathInteractiveArt} from "./components/whiteboard/MathInteractiveArt";
+import {BiologyHotspots} from "./components/whiteboard/BiologyHotspots";
+import {biologyPoints} from "./components/whiteboard/biology-hotspots";
 import {PanelSection,PlaybackControls} from "./components/whiteboard/PanelControls";
 import {mathTemplates,scienceTemplates,normalizeMath} from "./components/whiteboard/smart-math";
 import {demonstrationTarget,demonstrationFrame,demonstrationPercent} from "./components/whiteboard/demo-playback";
 const templates=[...mathTemplates,...scienceTemplates];
 function Harness(){
+ const [point,setPoint]=useState(""),[seconds,setSeconds]=useState(15);
  const [kind,setKind]=useState("neuron"),[playing,setPlaying]=useState(false),[preview,setPreview]=useState(false),[speed,setSpeed]=useState(1);
  const original=templates.find(x=>x[0]===kind)[2];
  const base=kind==="skeleton"?normalizeMath({...original,b:31}):original;
  const target=demonstrationTarget(base);
  const model=preview&&target?demonstrationFrame(base,target,.5):base;
- return <main data-kind={kind} data-playing={String(playing)} data-preview={String(preview)} data-speed={speed}>
- <aside><label>Modelo<select aria-label="Modelo" value={kind} onChange={e=>{setKind(e.target.value);setPlaying(false);setPreview(false)}}>{templates.map(([k,title])=><option key={k} value={k}>{title}</option>)}</select></label>
- {target&&<PlaybackControls title="Animación y reproducción" playing={playing} active={preview} percent={preview?demonstrationPercent(base,model):0} speed={speed} onPlay={()=>{setPlaying(true);setPreview(true)}} onPause={()=>setPlaying(false)} onReset={()=>{setPlaying(false);setPreview(false)}} onSpeed={setSpeed}/>}
- <PanelSection title="Parámetros" initialOpen><input aria-label="Dato de prueba" defaultValue="25"/></PanelSection></aside>
- <article><svg data-fixture-canvas="true" viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg"><MathInteractiveArt model={model} width={560} height={350} id={"browser-"+kind}/></svg></article></main>
+ return <main data-kind={kind} data-playing={String(playing)} data-preview={String(preview)} data-speed={speed} data-point={point} data-seconds={seconds}>
+ <aside><label>Modelo<select aria-label="Modelo" value={kind} onChange={e=>{setKind(e.target.value);setPlaying(false);setPreview(false);setPoint("")}}>{templates.map(([k,title])=><option key={k} value={k}>{title}</option>)}</select></label>
+ {target&&<PlaybackControls title="Animación y reproducción" playing={playing} active={preview} percent={preview?demonstrationPercent(base,model):0} speed={speed} onPlay={()=>{setPlaying(true);setPreview(true)}} onPause={()=>setPlaying(false)} onReset={()=>{setPlaying(false);setPreview(false)}} onSpeed={setSpeed} durationSec={seconds} onDuration={setSeconds}/>}
+ {point&&<p data-test-bio-info>{biologyPoints(base).find(p=>p.id===point)?.title}</p>}<PanelSection title="Parámetros" initialOpen><input aria-label="Dato de prueba" defaultValue="25"/></PanelSection></aside>
+ <article><svg data-fixture-canvas="true" viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg"><MathInteractiveArt model={model} width={560} height={350} id={"browser-"+kind}/><BiologyHotspots model={base} width={560} height={350} selectedId={point} onSelect={setPoint}/></svg></article></main>
 }
 createRoot(document.getElementById("root")).render(<Harness/>)
 `
@@ -58,6 +61,7 @@ try{
   assert(!metrics.overflow,"Horizontal fixture overflow: "+kind)
  }
  for(const kind of kinds){await select(kind);await verify(kind)}
+ await select("heart");await page.click('[data-bio-point="vi"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="vi");assert.equal(await page.$eval("[data-test-bio-info]",e=>e.textContent),"Ventrículo izquierdo");await page.select('select[aria-label="Duración de reproducción"]',"60");await page.waitForFunction(()=>document.querySelector("main").dataset.seconds==="60");
  await select("skeleton");await page.screenshot({path:join(directory,"anatomy-desktop.png")})
  await select("neuron")
  await page.click('button[aria-label="Reproducir demostración"]')
@@ -86,11 +90,12 @@ try{
  for(const kind of ["photosynthesis","respiration","cell","cell-space","mitosis","meiosis","dna","punnett","neuron","heart","lung","skeleton"]){await select(kind);await verify(kind)}
  await page.screenshot({path:join(directory,"anatomy-mobile.png")})
  await select("heart")
+ const marker=await page.$('[data-bio-point="vi"]');assert(marker);const markerPos=await marker.boundingBox();assert(markerPos);await page.touchscreen.tap(markerPos.x+markerPos.width/2,markerPos.y+markerPos.height/2);await page.waitForFunction(()=>document.querySelector("main").dataset.point==="vi");
  const play=await page.$('button[aria-label="Reproducir demostración"]'),pos=await play.boundingBox()
  assert(pos);await page.touchscreen.tap(pos.x+pos.width/2,pos.y+pos.height/2)
  await page.waitForFunction(()=>document.querySelector("main").dataset.playing==="true")
  await page.screenshot({path:join(directory,"heart-touch.png")})
  assert.deepEqual(errors,[])
  writeFileSync(join(directory,"result.json"),JSON.stringify({desktopModels:kinds.length,mobileModels:12,mouseControls:"pass",emulatedTouch:"pass",scope:"isolated production components, fixture CSS; not full authenticated studio",errors,warnings},null,2))
- console.log("[whiteboard-browser] 69 desktop models, 12 mobile biology models, mouse and emulated touch controls OK")
+ console.log("[whiteboard-browser] 69 desktop models, 12 mobile biology models, mouse and emulated touch controls and biological information points OK")
 }finally{await browser.close()}

@@ -51,7 +51,7 @@ export function CardioRespiratoryScene({model:m,uid}:{model:MathModel;uid:string
  {flow([[489,244],[516,244],[516,270],[490,270]],red,true,h.p,"to-body")}
  {flow([[408,270],[383,270],[383,244],[408,244]],blue,true,h.p,"from-body")}
  {label("Gasto: "+fmt(h.output)+" L/min · ciclo: "+fmt(h.seconds)+" s",449,313,11,ink,200,700)}
- {footer("Corte didáctico · flechas de flujo, no presión medida ni tiempos clínicos")}
+ {footer("Corte didáctico · latido visual ralentizado; sin presión medida")}
  </g>}
  const lungs=()=>{
  const volume=r.volume,scale=1+.15*volume,branch=(x:number,y:number,dx:number,dy:number,depth:number,key:string):React.ReactNode=>{const ex=x+dx,ey=y+dy;return <g key={key}><path d={`M${x} ${y} Q${x+dx*.75} ${y+dy*.3} ${ex} ${ey}`} stroke={depth>1?"#f1bd91":"#ffe2ad"} strokeWidth={depth*1.8+1} fill="none" strokeLinecap="round"/>{depth>0&&[-1,1].map(k=>branch(ex,ey,dx*.57+k*dy*.27,dy*.57-k*dx*.27,depth-1,key+k))}</g>}

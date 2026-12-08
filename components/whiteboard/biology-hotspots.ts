@@ -71,7 +71,12 @@ const guide=(points:BioPoint[])=>points.map((point,i)=>({...point,guide:true,x:2
 export function biologyPoints(m:MathModel):BioPoint[]{
  if(m.type==="skeleton"){
   const region=Math.min(4,Math.max(0,Math.round(m.a))),mask=Math.max(1,Math.round(m.b))
-  return guide(anatomyLayers.flatMap((l,i)=>(mask&l.bit)!==0?[{id:l.key,title:anatomyFacts[i][region][0],description:anatomyFacts[i][region][1],detail:"Sistema "+l.name.toLowerCase()+". Selecciona una región o una sola capa para explorar su anatomía.",x:0,y:0}]:[]))
+  const view=(m.c===1?anatomyViewBoxes[region]:"-145 -8 290 650").split(" ").map(Number),[vx,vy,vw,vh]=view,scale=Math.min(287/vw,263/vh)
+ const xy=(x:number,y:number)=>[16+(287-vw*scale)/2+(x-vx)*scale,47+(263-vh*scale)/2+(y-vy)*scale]
+ const coords=[[[23,55],[0,185],[44,149],[84,209],[28,401]],[[24,65],[23,197],[31,128],[77,174],[39,359]],[[0,24],[0,235],[41,171],[98,280],[35,498]],[[-14,56],[27,221],[0,174],null,[0,299]],[[8,77],[44,211],[28,177],null,null]] as const
+ const points=anatomyLayers.flatMap((l,i)=>{if(!(mask&l.bit))return [];const c=coords[i][region],pos=c?xy(c[0],c[1]):null,valid=pos&&pos[0]>26&&pos[0]<293&&pos[1]>58&&pos[1]<300;return [{id:l.key,title:anatomyFacts[i][region][0],description:anatomyFacts[i][region][1],detail:"Sistema "+l.name.toLowerCase()+". Selecciona una región o una sola capa para explorar su anatomía.",x:valid?pos[0]:28+i*24,y:valid?pos[1]:55,guide:!valid}]})
+ // In overlapping views, keep the marker readable instead of obscuring another system.
+ return points.map((p,i)=>points.slice(0,i).some(q=>Math.hypot(q.x-p.x,q.y-p.y)<17)?{...p,guide:true,x:28+i*24,y:55}:p)
  }
  const entries=data[m.type];if(!entries)return []
  let result=make(entries)
