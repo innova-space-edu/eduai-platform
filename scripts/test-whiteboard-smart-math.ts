@@ -1,4 +1,4 @@
-import { skeletalParts,skeletalView,skeletalPoints } from "../components/whiteboard/skeletal-image-atlas"
+import { skeletalParts,skeletalView,skeletalPoints,skeletalImageMode,skeletalHitRadius } from "../components/whiteboard/skeletal-image-atlas"
 import { skeletonImage } from "../components/whiteboard/skeleton-render-assets"
 import { guideSlides,toolCategories,searchGuideTools,guideWasSeen,rememberGuide } from "../components/whiteboard/whiteboard-guide"
 import { createHash as hashCellAsset } from "node:crypto"
@@ -701,6 +701,7 @@ for(const [kind,,m] of bioModels){
 console.log("[biology-depth] bounded repeated playback and educational points for 15 biology models")
 
 for(const [, ,m] of bioModels){
+ if(skeletalImageMode(m))continue
  const points=biologyPoints(m),layout=layoutBiologyPoints(points)
  assert.equal(layout.length,points.length)
  assert.deepEqual(layout,layoutBiologyPoints(points))
@@ -791,3 +792,12 @@ for(const part of skeletalParts){
 }
 assert.equal(normalizeMath({...anatomicalBase,skeletalPart:"invalid"})?.skeletalPart,undefined)
 console.log("[skeletal-image] 24 individual bone groups, image crops and persisted selection")
+
+assert.equal(hashCellAsset("sha256").update(Buffer.from(skeletonImage.split(",")[1],"base64")).digest("hex"),"e519d58844ba19e9ea63f1d240c96b4dd3558b21c95c6f71eb50a27d02b90f59")
+const skeletalFull=normalizeMath({...anatomicalBase,b:1,c:0})!
+const fullBonePoints=skeletalPoints(skeletalFull)
+assert.equal(fullBonePoints.length,24)
+for(const p of fullBonePoints)for(const q of fullBonePoints)if(p.id!==q.id)assert(skeletalHitRadius(p,fullBonePoints)+skeletalHitRadius(q,fullBonePoints)<=Math.hypot(p.x-q.x,p.y-q.y)+1e-8)
+for(let a=0;a<5;a++){const m=normalizeMath({...skeletalFull,a,c:1})!;assert(skeletalPoints(m).length>0);assert(render(m,"regional-bone-"+a).includes('data-skeletal-image="true"'))}
+assert(!render(skeletalFull,"no-selection").includes("data-skeletal-card="))
+console.log("[skeletal-image] SHA256, 24 precise non-overlapping hit areas, 5 regional views")

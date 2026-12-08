@@ -34,3 +34,5 @@ export const skeletalFrame={x:18,y:46,w:285,h:274}
 export const skeletalRegionViews:readonly (readonly [number,number,number,number])[]=[[290,0,170,180],[295,130,160,325],[235,160,280,205],[115,160,520,430],[255,385,240,610]]
 export function skeletalView(m:SkeletalModel){if(m.c!==1)return [0,0,750,1000] as const;const p=skeletalPartAt(m.skeletalPart);if(p&&p.region===m.a){const z=p.zoom;return [Math.max(0,Math.min(750-z,p.u-z/2)),Math.max(0,Math.min(1000-z,p.v-z/2)),z,z] as const}return skeletalRegionViews[Math.max(0,Math.min(4,Math.round(m.a)))]}
 export function skeletalPoints(m:SkeletalModel){const [x,y,w,h]=skeletalView(m),f=skeletalFrame,s=Math.min(f.w/w,f.h/h),ox=f.x+(f.w-w*s)/2,oy=f.y+(f.h-h*s)/2;return skeletalParts.filter(p=>p.u>=x&&p.u<=x+w&&p.v>=y&&p.v<=y+h).map(p=>({...p,x:ox+(p.u-x)*s,y:oy+(p.v-y)*s}))}
+
+export function skeletalHitRadius(p:{id:string;x:number;y:number},points:readonly {id:string;x:number;y:number}[]){const nearest=Math.min(18,...points.filter(q=>q.id!==p.id).map(q=>Math.hypot(q.x-p.x,q.y-p.y)));return Math.max(.5,Math.min(8,nearest*.45))}
