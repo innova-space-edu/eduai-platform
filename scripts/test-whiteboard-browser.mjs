@@ -30,7 +30,7 @@ function Harness(){
  const [point,setPoint]=useState(""),[seconds,setSeconds]=useState(15),[cellType,setCellType]=useState(0),[cellDetail,setCellDetail]=useState(0);
  const [kind,setKind]=useState("neuron"),[playing,setPlaying]=useState(false),[preview,setPreview]=useState(false),[speed,setSpeed]=useState(1);
  const original=templates.find(x=>x[0]===kind)[2];
- const base=kind==="skeleton"?normalizeMath({...original,b:31}):kind==="cell"?normalizeMath({...original,a:cellType,b:Math.max(0,cellImagePartIndex({a:cellType},point)),c:cellDetail}):original;
+ const base=kind==="skeleton"?normalizeMath({...original,b:1,skeletalPart:point||undefined}):kind==="cell"?normalizeMath({...original,a:cellType,b:Math.max(0,cellImagePartIndex({a:cellType},point)),c:cellDetail}):original;
  const target=demonstrationTarget(base);
  const model=preview&&target?demonstrationFrame(base,target,.5):base;
  return <main data-kind={kind} data-playing={String(playing)} data-preview={String(preview)} data-speed={speed} data-point={point} data-seconds={seconds}>
@@ -76,7 +76,7 @@ try{
  await page.select('select[aria-label="Vista de célula"]',"1");await page.waitForSelector('[data-cell-detail="12"]');await page.screenshot({path:join(directory,"plant-wall-detail.png")})
  await page.select('select[aria-label="Vista de célula"]',"0");
  await select("heart");await page.click('[data-bio-point="vi"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="vi");assert((await page.$eval("[data-bio-info-card]",e=>e.textContent)).includes("Ventrículo izquierdo"));assert.equal(await page.$eval('[data-bio-point="vi"] [data-bio-dot]',e=>e.getAttribute("r")),"3.2");assert.equal(await page.$eval('[data-bio-point="vi"] [data-bio-hit]',e=>e.getAttribute("r")),"8.5");await page.select('select[aria-label="Duración de reproducción"]',"60");await page.waitForFunction(()=>document.querySelector("main").dataset.seconds==="60");
- await select("skeleton");await page.screenshot({path:join(directory,"anatomy-desktop.png")})
+ await select("skeleton");await page.click('[data-bio-point="ribs"]');await page.waitForSelector('[data-skeletal-card="ribs"]');await page.click('[data-bio-point="skull"]');await page.waitForSelector('[data-skeletal-card="skull"]');assert.equal(await page.$$eval("[data-skeletal-card]",els=>els.length),1);await page.screenshot({path:join(directory,"anatomy-desktop.png")})
  await select("neuron")
  await page.click('button[aria-label="Reproducir demostración"]')
  await page.waitForFunction(()=>document.querySelector("main").dataset.playing==="true")
