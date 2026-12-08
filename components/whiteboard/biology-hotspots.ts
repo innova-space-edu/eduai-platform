@@ -1,3 +1,4 @@
+import { isDivision,divisionPoints } from "./division-timeline"
 import { skeletalImageMode,skeletalPoints } from "./skeletal-image-atlas"
 import { cellPartsFor,imageCell } from "./cell-image-atlas"
 import type { MathModel } from "./smart-math"
@@ -71,6 +72,7 @@ const data:Record<string,Entry[]>={
 }
 const guide=(points:BioPoint[])=>points.map((point,i)=>({...point,guide:true,x:28+i*24,y:55}))
 export function biologyPoints(m:MathModel):BioPoint[]{
+ if(isDivision(m))return divisionPoints(m)
  if(m.type==="skeleton"){
   if(skeletalImageMode(m))return skeletalPoints(m).map(p=>({id:p.id,title:p.title,description:p.description,detail:p.detail,x:p.x,y:p.y,printed:p.printed}))
   const region=Math.min(4,Math.max(0,Math.round(m.a))),mask=Math.max(1,Math.round(m.b))

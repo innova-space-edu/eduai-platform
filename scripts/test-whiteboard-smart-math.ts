@@ -666,7 +666,7 @@ assert.equal(mitMid.a,1);assert.equal(mitMid.b,.37)
 assert.equal(mathHandles(mitMid,560,350)[0].x,90+95*1.37)
 assert.deepEqual(dragMathHandle(mitMid,"science-control",mathHandles(mitMid,560,350)[0],560,350),mitMid)
 const mei=scienceTemplates.find(([k])=>k==="meiosis")![2]
-const meiMid=dragMathHandle(mei,"science-track",{x:350+170*.625,y:53},560,350)
+const meiMid=dragMathHandle(mei,"science-track",{x:90+380*.625,y:311},560,350)
 assert.equal(meiMid.a,1);assert.equal(meiMid.b,.25)
 assert.deepEqual(dragMathHandle(meiMid,"science-track",mathHandles(meiMid,560,350)[0],560,350),meiMid)
 const oldMit=dragMathHandle({...mit,bioStyle:"schematic"},"science-control",{x:90+95*1.37,y:311},560,350)
@@ -829,3 +829,18 @@ for(const system of renderedSystems){
 }
 assert.equal(normalizeMath({...anatomicalBase,b:32,bioStyle:"schematic"})?.b,1)
 console.log("[anatomy-images] five original WebP assets verified; "+newAnatomyCases+" individual structure zoom and card cases")
+
+import {divisionPhases,divisionPoints,divisionCamera} from "../components/whiteboard/division-timeline"
+for(const kind of ["mitosis","meiosis"]){
+ const base=scienceTemplates.find(([k])=>k===kind)![2]
+ for(const phase of divisionPhases(kind)){
+  const a=Math.floor(phase.sample),b=phase.sample-a
+  const model=normalizeMath({...base,a,b})!
+  const svg=render(model,"phase-"+kind+"-"+a+"-"+b)
+  assert(svg.includes('data-division-phase="'+phase.name+'"'),phase.name)
+  assert.equal(divisionPhases(kind).length,kind==="mitosis"?7:10)
+  assert(divisionPoints(model).length>0)
+  assert(divisionCamera({...model,c:1}).every(Number.isFinite))
+ }
+}
+console.log("[division-visual] 17 named phase states, dynamic anchors, bounded zoom and preserved progress")

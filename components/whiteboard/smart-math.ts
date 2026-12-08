@@ -31,7 +31,7 @@ export function smartShape(paths:Point[][]):{kind:SmartShape;points?:Point[]}|nu
   return null
 }
 export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"|ConstructionKind|ScienceKind
-export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];labNotes?:LabNotes;measurements?:LabMeasurement[];bioStyle?:BiologyStyle;skeletalPart?:string;inheritanceLab?:InheritanceLab;operation:"+"|"-"|"×"|"÷"}
+export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];labNotes?:LabNotes;measurements?:LabMeasurement[];bioStyle?:BiologyStyle;skeletalPart?:string;divisionFocus?:string;inheritanceLab?:InheritanceLab;operation:"+"|"-"|"×"|"÷"}
 export const mathTemplates:[MathKind,string,MathModel][]=[
  ["arithmetic","Operaciones",{type:"arithmetic",a:8,b:3,c:0,d:0,operation:"+"}],
  ["fraction","Fracciones",{type:"fraction",a:3,b:4,c:0,d:0,operation:"+"}],
