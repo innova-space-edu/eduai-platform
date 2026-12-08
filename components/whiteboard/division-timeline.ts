@@ -40,15 +40,16 @@ export function divisionFrame(type:string,progress:number){
  return {p,stage,phase,t,second,replication,condensation,alignment:align,separation,split,nuclear,reform,recombined:mei?smooth((p-.25)/.10):0,spindle:(1-nuclear)*(1-reform)}
 }
 export const divisionFrameBox={x:12,y:43,w:336,h:239}
-export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));return m.c===1&&!(f.second||f.split>.45)?[53,35,230,164] as const:[0,0,336,239] as const}
+export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));return m.c!==1?[0,0,336,239] as const:f.second||f.split>.45?[4,8,168,224] as const:[53,35,230,164] as const}
 export function divisionPoints(m:DivisionModel){
  const f=divisionFrame(m.type,divisionProgress(m)),[vx,vy,vw,vh]=divisionCamera(m),box=divisionFrameBox,s=Math.min(box.w/vw,box.h/vh)
  const to=(id:string,title:string,description:string,detail:string,x:number,y:number)=>({id,title,description,detail,x:box.x+(box.w-vw*s)/2+(x-vx)*s,y:box.y+(box.h-vh*s)/2+(y-vy)*s})
  const cx=f.second?88:168,cy=f.second?119:119,dx=f.second?0:80*f.separation,dy=f.second?46*f.separation:0
- const points=[to("division-membrane","Membrana plasmática","Delimita la célula y participa en la división del citoplasma.","El surco de segmentación aparece durante la citocinesis.",cx,cy-(f.second?65:88))]
+ const membraneX=f.second?88:f.split>.5?168-80*f.split:168,membraneY=f.second?119-56*f.split-(f.split>.7?43:83):119-(f.split>.5?84:95)
+ const points=[to("division-membrane","Membrana plasmática","Delimita la célula y participa en la división del citoplasma.","El surco de segmentación aparece durante la citocinesis.",membraneX,membraneY)]
  if(f.nuclear>.25||f.reform>.25)points.push(to("division-nucleus","Envoltura nuclear","Se desorganiza al comenzar la división y se restablece en telofase.","Delimita el núcleo que contiene el material genético.",cx-dx,cy-dy-23))
  points.push(to("division-chromosomes",f.condensation<.5?"Cromatina":m.type==="meiosis"&&!f.second?"Cromosomas homólogos":"Cromosomas y cromátidas",f.phase.description,f.phase.detail,cx-dx,cy-dy+4))
  if(f.spindle>.15)points.push(to("division-spindle","Huso de división","Los microtúbulos organizan la segregación cromosómica.","Los polos y cinetocoros coordinan el movimiento.",cx-(f.second?0:93),cy-(f.second?61:0)))
- if(f.reform>.2)points.push(to("division-cytokinesis","Citocinesis","El citoplasma se separa mediante un surco de división.","No es una nueva replicación del ADN.",f.second?88:168,119))
+ if(f.reform>.2&&f.split<.96)points.push(to("division-cytokinesis","Citocinesis","El citoplasma se separa mediante un surco de división.","No es una nueva replicación del ADN.",f.second?88:168,119))
  return points.filter(p=>p.x>box.x+8&&p.x<box.x+box.w-8&&p.y>box.y+8&&p.y<box.y+box.h-8)
 }
