@@ -1,3 +1,6 @@
+import { anatomyRenderAssets } from "../components/whiteboard/anatomy-render-assets"
+import { renderedSystems } from "../components/whiteboard/anatomy-image-catalog"
+import { anatomyImageParts,anatomyImageWidth } from "../components/whiteboard/skeletal-image-atlas"
 import { skeletalParts,skeletalView,skeletalPoints,skeletalImageMode,skeletalHitRadius } from "../components/whiteboard/skeletal-image-atlas"
 import { skeletonImage } from "../components/whiteboard/skeleton-render-assets"
 import { guideSlides,toolCategories,searchGuideTools,guideWasSeen,rememberGuide } from "../components/whiteboard/whiteboard-guide"
@@ -274,7 +277,7 @@ assert.equal(reactionScale(10,1),10)
 close(refractionArc(90,50,"incident").x,230)
 // The embedded WebP data is binary, not SVG geometry. Exclude only the two
 // known, separately SHA-256-verified assets from text-based geometry checks.
-const geometryMarkup=(markup:string)=>markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]").split(skeletonImage).join("[skeleton-webp]")
+const geometryMarkup=(markup:string)=>Object.values(anatomyRenderAssets).reduce((s,asset)=>s.split(asset).join("[anatomy-webp]"),markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]"))
 assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><path d="MNaN 0"/>').includes("NaN"),true)
 assert.equal(geometryMarkup('<image href="'+plantCellImage+'"/><path d="M0 Infinity"/>').includes("Infinity"),true)
 assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><image href="'+plantCellImage+'"/>').match(/NaN|Infinity/),null)
@@ -801,3 +804,28 @@ for(const p of fullBonePoints)for(const q of fullBonePoints)if(p.id!==q.id)asser
 for(let a=0;a<5;a++){const m=normalizeMath({...skeletalFull,a,c:1})!;assert(skeletalPoints(m).length>0);assert(render(m,"regional-bone-"+a).includes('data-skeletal-image="true"'))}
 assert(!render(skeletalFull,"no-selection").includes("data-skeletal-card="))
 console.log("[skeletal-image] SHA256, 24 precise non-overlapping hit areas, 5 regional views")
+
+const expectedAnatomyHashes:Record<number,string>={2:"0790557278a147640888a1ad619f5bbbf9b26737f490c5ef5e557ba1074bbea3",4:"2eb641f28e5e5edd7204009a680954ddb043b132e7becbdb821e08c4f9526c8a",8:"264cda2cef8f0a660291854f6720440155cddc7b423e701d918a93fe48034d6d",16:"ff8af8e66d9a1655ad6efcdf30333cd23684e8671dc4035c894227b0caec8711",32:"dece42d1a5c7033d2d10fc2c34b20c4afd60818b8743aa348f2fee85f6abbe76"}
+let newAnatomyCases=0
+for(const system of renderedSystems){
+ assert.equal(hashCellAsset("sha256").update(Buffer.from(anatomyRenderAssets[system.bit].split(",")[1],"base64")).digest("hex"),expectedAnatomyHashes[system.bit])
+ const model=normalizeMath({...anatomicalBase,b:system.bit,c:0})!
+ assert.equal(model.b,system.bit);assert(skeletalImageMode(model))
+ assert.equal(skeletalPoints(model).length,system.parts.length)
+ assert.equal(new Set(system.parts.map(p=>p.id)).size,system.parts.length)
+ assert(render(model,"system-"+system.key).includes('data-anatomy-image="'+system.key+'"'))
+ for(const part of anatomyImageParts(system.bit)){
+  assert(part.u>=0&&part.u<=anatomyImageWidth(system.bit)&&part.v>=0&&part.v<=1000)
+  const selected=normalizeMath({...model,a:part.region,c:1,skeletalPart:part.id})!
+  assert.equal(selected.skeletalPart,part.id)
+  assert(skeletalPoints(selected).some(p=>p.id===part.id))
+  const svg=render(selected,"atlas-"+part.id)
+  assert(svg.includes('data-skeletal-card="'+part.id+'"'))
+  assert.equal((svg.match(/data-skeletal-card=/g)||[]).length,1)
+  assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
+  newAnatomyCases++
+ }
+ assert.equal(normalizeMath({...model,skeletalPart:"skull"})?.skeletalPart,undefined)
+}
+assert.equal(normalizeMath({...anatomicalBase,b:32,bioStyle:"schematic"})?.b,1)
+console.log("[anatomy-images] five original WebP assets verified; "+newAnatomyCases+" individual structure zoom and card cases")

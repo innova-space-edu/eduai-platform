@@ -72,7 +72,7 @@ const data:Record<string,Entry[]>={
 const guide=(points:BioPoint[])=>points.map((point,i)=>({...point,guide:true,x:28+i*24,y:55}))
 export function biologyPoints(m:MathModel):BioPoint[]{
  if(m.type==="skeleton"){
-  if(skeletalImageMode(m))return skeletalPoints(m).map(p=>({id:p.id,title:p.title,description:p.description,detail:p.detail,x:p.x,y:p.y}))
+  if(skeletalImageMode(m))return skeletalPoints(m).map(p=>({id:p.id,title:p.title,description:p.description,detail:p.detail,x:p.x,y:p.y,printed:p.printed}))
   const region=Math.min(4,Math.max(0,Math.round(m.a))),mask=Math.max(1,Math.round(m.b))
   const view=(m.c===1?anatomyViewBoxes[region]:"-145 -8 290 650").split(" ").map(Number),[vx,vy,vw,vh]=view,scale=Math.min(287/vw,263/vh)
  const xy=(x:number,y:number)=>[16+(287-vw*scale)/2+(x-vx)*scale,47+(263-vh*scale)/2+(y-vy)*scale]

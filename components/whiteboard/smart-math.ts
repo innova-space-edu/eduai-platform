@@ -63,7 +63,7 @@ export function normalizeMath(value:unknown):MathModel|null{
  const v=value as Partial<MathModel>|null
  if(!v)return null
  const science=normalizeScience(String(v.type),v)
- if(science){const inheritanceLab=v.type==="punnett"?normalizeInheritanceLab(v.inheritanceLab):undefined,labNotes=normalizeLabNotes(v.labNotes),measurements=normalizeMeasurements(v.measurements),bioStyle=biologyStyleKinds.has(String(v.type))?normalizeBiologyStyle(v.bioStyle):undefined;return {type:v.type as ScienceKind,...science,operation:"+",...(labNotes?{labNotes}:{}),...(measurements?{measurements}:{}),...(bioStyle?{bioStyle}:{}),...(inheritanceLab?{inheritanceLab}:{}),...(v.type==="skeleton"&&skeletalPartAt(v.skeletalPart)?{skeletalPart:v.skeletalPart}:{})}}
+ if(science){const inheritanceLab=v.type==="punnett"?normalizeInheritanceLab(v.inheritanceLab):undefined,labNotes=normalizeLabNotes(v.labNotes),measurements=normalizeMeasurements(v.measurements),bioStyle=biologyStyleKinds.has(String(v.type))?normalizeBiologyStyle(v.bioStyle):undefined;return {type:v.type as ScienceKind,...science,operation:"+",...(labNotes?{labNotes}:{}),...(measurements?{measurements}:{}),...(bioStyle?{bioStyle}:{}),...(inheritanceLab?{inheritanceLab}:{}),...(v.type==="skeleton"&&skeletalPartAt(v.skeletalPart,science.b)?{skeletalPart:v.skeletalPart}:{})}}
  if(!mathTemplates.some(([k])=>k===v.type))return null
  const clamp=(x:unknown,f:number)=>typeof x==="number"&&Number.isFinite(x)?Math.max(-20,Math.min(20,x)):f
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)

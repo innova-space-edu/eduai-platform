@@ -1,0 +1,103 @@
+// Anchors measured on the 1024 × 1536 rendered illustrations; normalized to height 1000.
+export type AnatomyPoint={id:string;title:string;region:number;u:number;v:number;zoom:number;description:string;detail:string;printed?:boolean}
+type Entry=[string,string,number,number,number,number,string,string]
+const entries=(prefix:string,rows:Entry[]):AnatomyPoint[]=>rows.map(([id,title,region,x,y,zoom,description,detail])=>({id:prefix+"-"+id,title,region,u:x/1.536,v:y/1.536,zoom,description,detail,printed:true}))
+export const renderedSystems=[
+ {bit:2,key:"muscular",name:"Muscular",color:"#a95752",parts:entries("muscle",[
+ ["frontal","Músculo frontal",0,514,63,150,"Eleva las cejas y arruga la frente.","Forma parte del músculo occipitofrontal."],
+ ["neck","Musculatura cervical",0,515,226,145,"Participa en la postura y el movimiento de la cabeza.","Los esternocleidomastoideos flexionan y rotan el cuello."],
+ ["pectoral-r","Pectoral mayor derecho",2,447,342,210,"Aduce y rota internamente el brazo.","Contribuye a los movimientos del hombro."],
+ ["pectoral-l","Pectoral mayor izquierdo",2,581,342,210,"Aduce y rota internamente el brazo.","Se inserta en el húmero."],
+ ["deltoid","Deltoides izquierdo",3,693,319,145,"Participa en la elevación del brazo.","Sus porciones anterior, media y posterior tienen acciones distintas."],
+ ["biceps-r","Bíceps braquial derecho",3,334,447,180,"Flexiona el codo y supina el antebrazo.","Tiene dos cabezas de origen proximal."],
+ ["biceps-l","Bíceps braquial izquierdo",3,694,453,180,"Flexiona el codo y supina el antebrazo.","Comparte la flexión con el braquial."],
+ ["rectus","Recto abdominal",1,515,546,200,"Flexiona y estabiliza el tronco.","Las intersecciones tendinosas separan sus segmentos."],
+ ["oblique-r","Oblicuos derechos",1,428,586,150,"Rotan y flexionan el tronco.","Ayudan a estabilizar la pared abdominal."],
+ ["oblique-l","Oblicuos izquierdos",1,601,586,150,"Rotan y flexionan el tronco.","Participan en la presión intraabdominal."],
+ ["adductors","Región aductora del muslo",4,439,740,180,"Aproxima el muslo al plano medio.","Varios músculos colaboran en la estabilidad pélvica."],
+ ["quad-r","Cuádriceps derecho",4,422,865,230,"Extiende la rodilla.","Incluye recto femoral y tres vastos."],
+ ["quad-l","Cuádriceps izquierdo",4,610,865,230,"Extiende la rodilla.","El recto femoral también flexiona la cadera."],
+ ["knee-r","Tendón y región rotuliana derecha",4,422,1034,130,"Transmite la fuerza del cuádriceps hacia la tibia.","La rótula mejora el brazo de palanca."],
+ ["knee-l","Tendón y región rotuliana izquierda",4,607,1033,130,"Transmite fuerzas durante la extensión.","La rodilla reúne estructuras musculares y ligamentarias."],
+ ["leg-r","Musculatura anterior de la pierna derecha",4,393,1179,210,"Eleva el pie y estabiliza el tobillo.","El tibial anterior participa en la dorsiflexión."],
+ ["leg-l","Musculatura anterior de la pierna izquierda",4,627,1183,210,"Controla movimientos del tobillo y dedos.","Los músculos actúan coordinadamente durante la marcha."],
+ ["foot-r","Tendones del pie derecho",4,405,1427,120,"Transmiten fuerza a los dedos y al pie.","Contribuyen al equilibrio y la locomoción."],
+ ["foot-l","Tendones del pie izquierdo",4,615,1427,120,"Transmiten fuerza durante el movimiento.","La musculatura intrínseca estabiliza el pie."]
+ ])},
+ {bit:4,key:"nervous",name:"Nervioso",color:"#c59a3e",parts:entries("nerve",[
+ ["brain","Encéfalo",0,512,80,160,"Integra información y coordina funciones corporales.","Los hemisferios cerebrales tienen regiones funcionales especializadas."],
+ ["stem","Tronco encefálico",0,512,165,110,"Conecta el encéfalo con la médula espinal.","Participa en funciones vitales y reflejos."],
+ ["cervical","Médula cervical",0,512,259,160,"Conduce señales entre encéfalo y miembros superiores.","Los segmentos cervicales originan raíces nerviosas."],
+ ["plexus-r","Plexo braquial derecho",3,384,324,160,"Distribuye fibras nerviosas al miembro superior.","Se forma principalmente por raíces C5 a T1."],
+ ["plexus-l","Plexo braquial izquierdo",3,646,330,160,"Distribuye fibras sensitivas y motoras.","Da origen a nervios periféricos del brazo."],
+ ["thoracic","Médula y nervios torácicos",2,509,397,210,"Comunican el sistema central con el tronco.","Las raíces torácicas contribuyen a los nervios intercostales."],
+ ["lumbar","Región lumbar de la columna",1,513,524,200,"Conduce raíces nerviosas hacia la parte inferior del cuerpo.","En adultos la médula termina habitualmente alrededor de L1–L2; más abajo continúan raíces."],
+ ["arm-r","Nervios del brazo derecho",3,315,503,190,"Conducen señales motoras y sensitivas.","Mediano, radial y cubital son nervios importantes del miembro superior."],
+ ["arm-l","Nervios del brazo izquierdo",3,706,502,190,"Conducen impulsos hacia músculos y desde receptores.","Los nervios contienen fibras con diferentes funciones."],
+ ["forearm-r","Nervios del antebrazo derecho",3,262,657,170,"Permiten sensibilidad y control muscular.","Sus ramas llegan a la muñeca y mano."],
+ ["forearm-l","Nervios del antebrazo izquierdo",3,758,656,170,"Comunican músculos y piel con el sistema central.","Las ramas periféricas se distribuyen según territorios."],
+ ["hand-r","Nervios de la mano derecha",3,205,817,130,"Participan en tacto y movimientos finos.","La distribución de sensibilidad depende del nervio."],
+ ["hand-l","Nervios de la mano izquierda",3,810,818,130,"Permiten sensibilidad y control de los dedos.","Varios nervios contribuyen a la función de la mano."],
+ ["sacral","Plexos lumbosacros",4,513,730,200,"Distribuyen fibras hacia pelvis y miembros inferiores.","Originan nervios como el femoral y el ciático."],
+ ["thigh-r","Nervios del muslo derecho",4,427,872,200,"Transmiten señales motoras y sensitivas.","El femoral inerva principalmente la región anterior del muslo."],
+ ["thigh-l","Nervios del muslo izquierdo",4,595,872,200,"Participan en movilidad y sensibilidad.","El ciático se distribuye principalmente por la región posterior."],
+ ["knee-r","Nervios de la rodilla derecha",4,420,1060,140,"Contribuyen a la sensibilidad articular.","Ramas nerviosas atraviesan la región de la rodilla."],
+ ["knee-l","Nervios de la rodilla izquierda",4,605,1061,140,"Conducen señales entre pierna y muslo.","Las ramas periféricas se distribuyen hacia la pierna."],
+ ["leg-r","Nervios de la pierna derecha",4,400,1201,200,"Controlan músculos y transmiten sensibilidad.","Los nervios tibial y fibular tienen distintos territorios."],
+ ["leg-l","Nervios de la pierna izquierda",4,623,1192,200,"Participan en la función del pie y tobillo.","Los nervios periféricos contienen fibras motoras y sensitivas."],
+ ["foot-r","Nervios del pie derecho",4,394,1436,120,"Permiten sensibilidad y control de músculos del pie.","Las ramas plantares y dorsales cubren diferentes regiones."],
+ ["foot-l","Nervios del pie izquierdo",4,631,1434,120,"Transmiten información sensitiva durante el apoyo.","Participan en el control de la marcha."]
+ ])},
+ {bit:8,key:"digestive",name:"Digestivo",color:"#ad7658",parts:entries("digest",[
+ ["mouth","Boca y glándulas salivales",0,495,149,150,"Trituran y humedecen el alimento.","La amilasa salival inicia la digestión del almidón."],
+ ["esophagus","Esófago",2,517,303,230,"Transporta el bolo al estómago mediante peristaltismo.","El tránsito se produce por contracciones musculares coordinadas."],
+ ["liver","Hígado",1,435,472,220,"Produce bilis y procesa nutrientes.","La bilis facilita la emulsión de grasas."],
+ ["gallbladder","Vesícula biliar",1,433,530,125,"Almacena y concentra la bilis.","La libera hacia el duodeno por los conductos biliares."],
+ ["stomach","Estómago",1,588,498,190,"Mezcla alimentos con el jugo gástrico.","El ácido y la pepsina favorecen la digestión de proteínas."],
+ ["pancreas","Páncreas",1,535,565,170,"Secreta enzimas y bicarbonato al duodeno.","También tiene una función endocrina."],
+ ["colon-r","Colon ascendente",1,406,669,170,"Absorbe agua y electrolitos.","El contenido avanza hacia el colon transverso."],
+ ["small","Intestino delgado",1,514,689,240,"Realiza gran parte de la digestión y absorción.","Las vellosidades amplían la superficie de absorción."],
+ ["colon-l","Colon descendente",1,617,684,170,"Transporta residuos hacia el colon sigmoide.","La microbiota participa en la fermentación de residuos."],
+ ["rectum","Recto",4,512,833,140,"Almacena temporalmente las heces.","Participa en el proceso de defecación."]
+ ])},
+ {bit:16,key:"respiratory",name:"Respiratorio",color:"#b67f9c",parts:entries("resp",[
+ ["nasal","Cavidad nasal",0,473,113,125,"Filtra, humedece y calienta el aire.","La mucosa y los cilios contribuyen a la protección respiratoria."],
+ ["larynx","Laringe y faringe",0,512,192,135,"Conducen aire hacia la tráquea.","La laringe también participa en la fonación."],
+ ["trachea","Tráquea",2,516,270,155,"Conduce aire hasta los bronquios principales.","Los anillos cartilaginosos mantienen abierta la vía aérea."],
+ ["carina","Bifurcación traqueal",2,517,373,150,"Divide el flujo hacia ambos pulmones.","La carina se ubica en la bifurcación de la tráquea."],
+ ["bronchus-r","Bronquio principal derecho",2,472,405,155,"Conduce aire hacia el pulmón derecho.","Se ramifica en bronquios lobares y segmentarios."],
+ ["bronchus-l","Bronquio principal izquierdo",2,558,398,155,"Conduce aire hacia el pulmón izquierdo.","Se subdivide en ramas cada vez menores."],
+ ["lung-r","Pulmón derecho",2,411,449,215,"Realiza intercambio gaseoso en los alvéolos.","Normalmente tiene tres lóbulos."],
+ ["lung-l","Pulmón izquierdo",2,619,445,215,"Permite intercambio de oxígeno y dióxido de carbono.","Normalmente tiene dos lóbulos."],
+ ["diaphragm","Diafragma",1,519,528,240,"Su contracción aumenta el volumen torácico.","Desciende durante la inspiración y asciende al relajarse."]
+ ])},
+ {bit:32,key:"circulatory",name:"Circulatorio",color:"#b91c3c",parts:entries("circ",[
+ ["brain","Circulación cerebral",0,509,54,140,"Aporta oxígeno y nutrientes al encéfalo.","El flujo cerebral depende de redes arteriales y venosas."],
+ ["subclavian-r","Vasos subclavios derechos",2,451,276,150,"Comunican la circulación central con el miembro superior.","Las arterias subclavias continúan hacia las axilares."],
+ ["shoulder-r","Vasos del hombro derecho",3,376,310,160,"Transportan sangre al miembro superior y de regreso.","La región axilar contiene arterias y venas principales."],
+ ["shoulder-l","Vasos del hombro izquierdo",3,641,310,160,"Irrigan y drenan el miembro superior.","La arteria axilar continúa como braquial."],
+ ["aortic","Arco aórtico y grandes vasos",2,511,300,190,"Distribuyen sangre desde el corazón.","El arco aórtico origina ramas hacia cabeza y brazos."],
+ ["pulmonary-r1","Vasos pulmonares derechos",2,438,371,165,"Transportan sangre entre corazón y pulmón.","Las arterias pulmonares llevan sangre pobre en oxígeno."],
+ ["pulmonary-r2","Red pulmonar derecha",2,422,405,165,"Participa en la circulación pulmonar.","El intercambio gaseoso ocurre en capilares alveolares."],
+ ["pulmonary-l1","Vasos pulmonares izquierdos",2,603,376,165,"Comunican el corazón con el pulmón izquierdo.","Las venas pulmonares devuelven sangre oxigenada."],
+ ["pulmonary-l2","Red pulmonar izquierda",2,608,406,165,"Transporta sangre a la red capilar.","La circulación pulmonar es distinta de la sistémica."],
+ ["heart","Corazón",2,531,411,195,"Bombea sangre a los circuitos pulmonar y sistémico.","Las válvulas cardíacas favorecen el flujo unidireccional."],
+ ["arm-r","Vasos del brazo derecho",3,308,445,190,"Irrigan y drenan los tejidos del brazo.","La arteria braquial es un vaso principal del miembro."],
+ ["arm-l","Vasos del brazo izquierdo",3,707,446,190,"Transportan sangre hacia y desde los tejidos.","Las venas retornan sangre al corazón."],
+ ["aorta","Aorta abdominal",1,512,592,200,"Distribuye sangre hacia abdomen y pelvis.","Se divide inferiormente en arterias ilíacas comunes."],
+ ["renal","Circulación renal",1,572,588,150,"Aporta sangre a los riñones.","El flujo renal permite filtración y regulación del medio interno."],
+ ["forearm-r","Vasos del antebrazo derecho",3,226,620,180,"Irrigan y drenan antebrazo y mano.","Las arterias radial y cubital forman redes distales."],
+ ["forearm-l","Vasos del antebrazo izquierdo",3,788,620,180,"Distribuyen sangre hacia la mano.","La circulación venosa incluye sistemas superficiales y profundos."],
+ ["hand-r","Vasos de la mano derecha",3,184,745,130,"Aportan sangre a dedos y palma.","Los arcos palmares conectan ramas arteriales."],
+ ["hand-l","Vasos de la mano izquierda",3,831,745,130,"Irrigan la palma y los dedos.","Las redes venosas favorecen el retorno."],
+ ["thigh-r","Vasos femorales derechos",4,430,862,220,"Transportan sangre por el muslo.","La arteria femoral continúa hacia la región poplítea."],
+ ["thigh-l","Vasos femorales izquierdos",4,594,862,220,"Irrigan y drenan el miembro inferior.","La vena femoral conduce el retorno venoso."],
+ ["leg-r","Vasos de la pierna derecha",4,407,1191,200,"Distribuyen sangre hacia los tejidos distales.","Las arterias tibiales y fibular tienen diferentes territorios."],
+ ["leg-l","Vasos de la pierna izquierda",4,605,1191,200,"Participan en la circulación distal.","Las válvulas venosas ayudan al retorno."],
+ ["ankle-l","Vasos del tobillo izquierdo",4,634,1390,115,"Comunican vasos de pierna y pie.","Las ramas arteriales llegan a redes dorsales y plantares."],
+ ["foot-r","Vasos del pie derecho",4,372,1413,120,"Irrigan los tejidos del pie.","La circulación capilar aporta oxígeno y nutrientes."],
+ ["foot-l","Vasos del pie izquierdo",4,640,1413,120,"Irrigan los tejidos distales.","La sangre retorna mediante redes venosas."]
+ ])}
+] as const
+export const renderedSystemFor=(mask:number)=>renderedSystems.find(s=>s.bit===mask)
+export const renderedRegionViews:readonly (readonly [number,number,number,number])[]=[[250,0,167,205],[205,140,257,390],[190,145,287,275],[45,170,577,430],[190,475,287,525]]
