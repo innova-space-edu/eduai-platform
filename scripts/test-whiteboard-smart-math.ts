@@ -1,3 +1,6 @@
+import { biologyPoints } from "../components/whiteboard/biology-hotspots"
+import { BiologyHotspots } from "../components/whiteboard/BiologyHotspots"
+import { biologyPlaybackDuration,biologyPlaybackFrame,extendedBiologyKinds } from "../components/whiteboard/demo-playback"
 import { demonstrationTarget,demonstrationFrame,demonstrationDuration,demonstrationPercent } from "../components/whiteboard/demo-playback"
 import { anatomyLayers,anatomyMask,toggleAnatomyLayer,anatomyFacts } from "../components/whiteboard/human-anatomy"
 import { cardiacCycle, respiratoryCycle } from "../components/whiteboard/cardiorespiratory"
@@ -659,3 +662,27 @@ assert.equal(changedCross.a,0);assert.equal(changedCross.inheritanceLab,undefine
 const controls=renderToStaticMarkup(createElement(PlaybackControls,{playing:false,active:true,percent:50,speed:1,onPlay:()=>{throw Error("No action on render")},onPause:()=>{},onReset:()=>{},onSpeed:()=>{}}))
 assert(controls.includes("Continuar")&&controls.includes("Reiniciar")&&controls.includes("<progress")&&controls.includes("Velocidad de animación"))
 console.log("[whiteboard-final] "+demoCases+" demonstration frames; continuous direct controls and stale cross data reset")
+
+assert.equal(biologyPlaybackDuration(99),60000)
+assert.equal(biologyPlaybackDuration(60),60000)
+assert.equal(biologyPlaybackDuration(-1),5000)
+for(const [, ,m] of scienceTemplates.filter(([k])=>extendedBiologyKinds.has(k))){
+ const target=demonstrationTarget(m)!
+ for(const speed of [.5,1,2])for(const elapsed of [0,100,500,1000,1600,5000,15000,59900,60000]){
+ const frame=biologyPlaybackFrame(m,target,elapsed,60000,speed)
+ assert([frame.a,frame.b,frame.c,frame.d].every(Number.isFinite))
+ }
+ assert.deepEqual(biologyPlaybackFrame(m,target,60000,60000,1),demonstrationFrame(m,target,1))
+}
+const bioModels=scienceTemplates.filter(([, ,m])=>biologyPoints(m).length)
+assert.equal(bioModels.length,15)
+for(const [kind,,m] of bioModels){
+ const points=biologyPoints(m)
+ assert(points.length>=1)
+ assert.equal(new Set(points.map(p=>p.id)).size,points.length)
+ assert(points.every(p=>p.x>=0&&p.x<=560&&p.y>=0&&p.y<=350&&p.description.length>10&&p.detail.length>10))
+ const svg=renderToStaticMarkup(createElement(BiologyHotspots,{model:m,width:560,height:350,onSelect:()=>{throw Error("No action during render")}}))
+ assert(svg.includes('data-biology-hotspots="'+kind+'"'))
+ assert.equal((svg.match(/data-bio-point=/g)||[]).length,points.length)
+}
+console.log("[biology-depth] bounded repeated playback and educational points for 15 biology models")
