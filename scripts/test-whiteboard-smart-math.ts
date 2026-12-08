@@ -455,3 +455,18 @@ for(const kind of ["cell-space","heart-space"]){
  for(const style of ["schematic","realistic","detailed"] as const){const model=normalizeMath({...m,bioStyle:style})!;assert.equal(model.bioStyle,style);assert(!/NaN|Infinity/.test(render(model,"spatial-"+kind+style)))}
 }
 console.log("[biology-atlas] 11 illustrated models, 2 spatial detail modes, preserved parameters and persisted styles OK")
+
+for(const kind of ["photosynthesis","respiration"]){
+ const m=scienceTemplates.find(([k])=>k===kind)![2]
+ const key=kind==="photosynthesis"?"d":"c"
+ const start=normalizeMath({...m,[key]:0})!,end=normalizeMath({...m,[key]:1})!
+ const first=render(start,"met-"+kind),last=render(end,"met-"+kind)
+ assert(first.includes('data-metabolism-process="'+kind+'"'),kind)
+ assert(last.includes('data-metabolism-process="'+kind+'"'),kind)
+ assert.notEqual(first,last,kind)
+ assert(!/NaN|Infinity/.test(first+last),kind)
+ assert.equal(end.a,start.a);assert.equal(end.b,start.b)
+ if(kind==="photosynthesis")assert.equal(end.c,start.c)
+ assert(!render({...end,bioStyle:"schematic"},"met-old-"+kind).includes("data-metabolism-process"))
+}
+console.log("[metabolism-process] animated inputs and products, preserved reactant controls, legacy result view")

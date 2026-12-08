@@ -25,7 +25,7 @@ export const advancedDefinitions:Definition[]=[
  {kind:"lung",subject:"Biología",label:"Pulmones y ventilación",parameters:[p("a","Volumen corriente (mL)",200,800,50,500),p("b","Frecuencia respiratoria (min⁻¹)",8,30,1,12),p("c","Fase respiratoria",0,1,.025,0)],animation:sweep("c",0,1)},
  {kind:"dna",subject:"Biología",label:"ADN: doble hélice y complementariedad",parameters:[p("a","Pares de bases",4,16,1,10),p("b","Giro (°)",0,360,5,0),p("c","Separación de hebras",0,1,.05,0)],animation:sweep("b",0,360)},
  {kind:"punnett",subject:"Biología",label:"Herencia mendeliana: cuadro de Punnett",parameters:[p("a","Progenitor 1: 0 AA / 1 Aa / 2 aa",0,2,1,1),p("b","Progenitor 2: 0 AA / 1 Aa / 2 aa",0,2,1,1)]},
- {kind:"photosynthesis",subject:"Biología",label:"Fotosíntesis: factores limitantes",parameters:[p("a","Luz relativa",0,100,5,70),p("b","CO₂ relativo",0,100,5,60),p("c","Agua relativa",0,100,5,80)]},
+ {kind:"photosynthesis",subject:"Biología",label:"Fotosíntesis: factores limitantes",parameters:[p("a","Luz relativa",0,100,5,70),p("b","CO₂ relativo",0,100,5,60),p("c","Agua relativa",0,100,5,80),p("d","Avance visual",0,1,.025,0)],animation:sweep("d",0,1)},
  {kind:"meiosis",subject:"Biología",label:"Meiosis y reducción cromosómica",parameters:[p("a","Etapa: 0 inicial / 1 meiosis I / 2 meiosis II",0,2,1,0)],animation:sweep("a",0,2)},
  {kind:"neuron",subject:"Biología",label:"Neurona: propagación del impulso",parameters:[p("a","Progreso del impulso",0,1,.025,0),p("b","Mielina: 0 no / 1 sí",0,1,1,1)],animation:sweep("a",0,1)},
  {kind:"digestion",subject:"Biología",label:"Sistema digestivo: recorrido del alimento",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:sweep("a",0,4)},
