@@ -1,3 +1,4 @@
+import { cardiacCycle, respiratoryCycle } from "../components/whiteboard/cardiorespiratory"
 import { neuralState } from "../components/whiteboard/NeuralSignalingScene"
 import { inheritanceSummary,simulateInheritance,normalizeInheritanceLab,inheritanceCSV } from "../components/whiteboard/inheritance-lab"
 import { divisionProgress, divisionFrame } from "../components/whiteboard/CellDivisionScene"
@@ -559,3 +560,40 @@ assert.equal(neuralState(.67).t,1)
 for(let i=0;i<=1000;i++){const s=neuralState(i/1000);for(const v of [s.t,s.axon,s.release,s.binding])assert(v>=0&&v<=1)}
 assert(!render({...neuralBase,bioStyle:"schematic"},"legacy-neuron").includes("data-neural-signaling"))
 console.log("[neural-signaling] 84 morphology/myelin/view/progress combinations and conceptual voltage curve")
+
+for(const a of [40,75,160])for(const b of [40,70,100]){
+ for(let i=0;i<=100;i++){
+ const h=cardiacCycle(i/100,a,b)
+ assert(!(h.avOpen&&h.semilunarOpen))
+ assert(h.contraction>=0&&h.contraction<=1)
+ assert.equal(h.output,a*b/1000)
+ }
+}
+assert.equal(cardiacCycle(.48,75,70).avOpen,false)
+assert.equal(cardiacCycle(.48,75,70).semilunarOpen,false)
+assert.equal(cardiacCycle(.6,75,70).semilunarOpen,true)
+assert.equal(cardiacCycle(.8,75,70).semilunarOpen,false)
+assert.equal(cardiacCycle(1,75,70).contraction,0)
+for(const a of [200,500,800])for(const b of [8,12,30]){
+ for(let i=0;i<=100;i++){
+ const r=respiratoryCycle(i/100,b,a)
+ assert(r.volume>=0&&r.volume<=1)
+ assert.equal(r.minute,a*b/1000)
+ }
+}
+assert.equal(respiratoryCycle(0,12,500).volume,0)
+assert.equal(respiratoryCycle(.5,12,500).volume,1)
+assert.equal(respiratoryCycle(1,12,500).volume,0)
+assert.equal(respiratoryCycle(.25,12,500).direction,1)
+assert.equal(respiratoryCycle(.75,12,500).direction,-1)
+for(const kind of ["heart","lung"]){
+ const base=scienceTemplates.find(([k])=>k===kind)![2]
+ for(const c of [0,.25,.45,.5,.55,.65,.8,.85,1]){
+ const model=normalizeMath({...base,c})!,svg=render(model,"cardiorespiratory-"+kind+c)
+ assert(svg.includes('data-cardiorespiratory="'+kind+'"'))
+ assert(!/NaN|Infinity/.test(svg))
+ if(kind==="heart")assert.equal((svg.match(/data-valve=/g)||[]).length,4)
+ }
+ assert(!render({...base,bioStyle:"schematic"},"cardio-legacy-"+kind).includes("data-cardiorespiratory"))
+}
+console.log("[cardiorespiratory] 1818 cycle evaluations, 18 scene states, four valves and preserved output calculations")
