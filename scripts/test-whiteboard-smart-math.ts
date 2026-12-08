@@ -269,6 +269,12 @@ assert.equal(motionScale(2,1),70)
 assert.equal(reactionScale(4,3),4)
 assert.equal(reactionScale(10,1),10)
 close(refractionArc(90,50,"incident").x,230)
+// The embedded WebP data is binary, not SVG geometry. Exclude only the two
+// known, separately SHA-256-verified assets from text-based geometry checks.
+const geometryMarkup=(markup:string)=>markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]")
+assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><path d="MNaN 0"/>').includes("NaN"),true)
+assert.equal(geometryMarkup('<image href="'+plantCellImage+'"/><path d="M0 Infinity"/>').includes("Infinity"),true)
+assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><image href="'+plantCellImage+'"/>').match(/NaN|Infinity/),null)
 let renderCount=0
 const render=(model:Parameters<typeof ScienceArt>[0]["model"],id:string)=>renderToStaticMarkup(createElement("svg",null,createElement(ScienceArt,{model,width:560,height:350,id})))
 for(const [kind,,base] of scienceTemplates){
@@ -276,7 +282,7 @@ for(const [kind,,base] of scienceTemplates){
  const cases=[base,...def.parameters.flatMap(p=>[normalizeMath({...base,[p.key]:p.min})!,normalizeMath({...base,[p.key]:p.max})!])]
  for(const model of cases){
   const html=render(model,"regression-"+renderCount++)
-  assert(!/NaN|Infinity|Simulación no disponible|Modelo no disponible/.test(html),kind)
+  assert(!/NaN|Infinity|Simulación no disponible|Modelo no disponible/.test(geometryMarkup(html)),kind)
   assert(html.includes("<svg"),kind)
  }
 }
@@ -377,7 +383,7 @@ let mathVisualCount=0
 for(const [kind,,model] of mathTemplates){
  for(const [width,height] of [[560,350],[280,180],[960,600]]){
   const html=renderToStaticMarkup(createElement("svg",null,createElement(MathInteractiveArt,{model,width,height,id:"math-quality-"+mathVisualCount++})))
-  assert(!/NaN|Infinity/.test(html),kind+":"+width)
+  assert(!/NaN|Infinity/.test(geometryMarkup(html)),kind+":"+width)
   assert(html.includes("<rect"),kind)
  }
 }
@@ -402,7 +408,7 @@ let graphVariants=0
 for(const kind of ["axes2d","science","polar","number-line"] as const)for(const [width,height] of [[520,390],[240,180],[960,600]]) {
  const config=normalizeGraphConfig(kind,{series:[graphFunction,{...newSeries("points"),points:[[0,1],[1,2]]},newSeries("line"),newSeries("bar")]})
  const html=renderToStaticMarkup(createElement("svg",null,createElement(EditableGraphArt,{config,kind,width,height,id:"graph-quality-"+graphVariants++})))
- assert(!/NaN|Infinity/.test(html),kind)
+ assert(!/NaN|Infinity/.test(geometryMarkup(html)),kind)
  assert(html.includes("editable-graph"),kind)
 }
 const dims=normalizeDimensions({a:4,b:3,c:2,show:true})!
@@ -460,7 +466,7 @@ for(const kind of atlasKindsTest){
  const a=render(realistic,"bio-"+kind),b=render(detailed,"bio-"+kind),c=render(schematic,"bio-"+kind)
  assert(a.includes('data-biology-atlas="'+kind+'"')&&b.includes('data-biology-atlas="'+kind+'"'),kind)
  assert(!c.includes("data-biology-atlas"),kind)
- assert(!/NaN|Infinity/.test(a+b+c),kind)
+ assert(!/NaN|Infinity/.test(geometryMarkup(a+b+c)),kind)
  assert.notEqual(a,c,kind)
  assert.deepEqual(normalizeMath(JSON.parse(JSON.stringify(detailed))),detailed,kind)
 }
@@ -478,7 +484,7 @@ for(const kind of ["photosynthesis","respiration"]){
  assert(first.includes('data-metabolism-process="'+kind+'"'),kind)
  assert(last.includes('data-metabolism-process="'+kind+'"'),kind)
  assert.notEqual(first,last,kind)
- assert(!/NaN|Infinity/.test(first+last),kind)
+ assert(!/NaN|Infinity/.test(geometryMarkup(first+last)),kind)
  assert.equal(end.a,start.a);assert.equal(end.b,start.b)
  if(kind==="photosynthesis")assert.equal(end.c,start.c)
  assert(!render({...end,bioStyle:"schematic"},"met-old-"+kind).includes("data-metabolism-process"))
@@ -494,7 +500,7 @@ for(const a of [0,1]){
  assert(svg.includes('data-organelle="mito"'))
  assert(svg.includes('data-organelle="er"'))
  assert.equal(svg.includes('data-organelle="chloroplast"'),a===1)
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  }
  const base=scienceTemplates.find(([k])=>k==="cell")![2]
  for(let b=0;b<7;b++){
@@ -516,7 +522,7 @@ for(const kind of ["mitosis","meiosis"]){
  assert(Math.abs(divisionProgress(m)-i/20)<1e-7)
  const svg=render(m,"division-"+kind+"-"+i)
  assert(svg.includes('data-division-dynamics="'+kind+'"'))
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  }
  assert.equal(divisionFrame(kind,max).split,1)
  assert(!render({...base,bioStyle:"schematic"},"division-legacy-"+kind).includes("data-division-dynamics"))
@@ -525,7 +531,7 @@ const dnaModel=scienceTemplates.find(([k])=>k==="dna")![2]
 for(const a of [4,10,16])for(const b of [0,90,180,270,360])for(const c of [0,.5,1]){
  const svg=render(normalizeMath({...dnaModel,a,b,c})!,"dna-bonds-"+[a,b,c].join("-"))
  assert(svg.includes("#31936a")&&svg.includes("#d18a3a"))
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
 }
 console.log("[division-dynamics] 122 continuous division frames and 45 DNA orientations/openings")
 
@@ -553,7 +559,7 @@ for(const c of [0,1,2])for(const b of [0,1])for(const d of [0,1])for(const a of 
  const m=normalizeMath({...neuralBase,a,b,c,d})!,svg=render(m,"neuron-"+[a,b,c,d].join("-"))
  assert(svg.includes('data-neural-signaling="'+c+'"'))
  assert.equal(svg.includes('data-synapse="chemical"'),d===1)
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  assert.equal(normalizeMath(JSON.parse(JSON.stringify(m)))?.c,c)
 }
 assert.equal(neuralState(0).voltage,-70)
@@ -600,7 +606,7 @@ for(const kind of ["heart","lung"]){
  for(const c of [0,.25,.45,.5,.55,.65,.8,.85,1]){
  const model=normalizeMath({...base,c})!,svg=render(model,"cardiorespiratory-"+kind+c)
  assert(svg.includes('data-cardiorespiratory="'+kind+'"'))
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  if(kind==="heart")assert.equal((svg.match(/data-valve=/g)||[]).length,4)
  }
  assert(!render({...base,bioStyle:"schematic"},"cardio-legacy-"+kind).includes("data-cardiorespiratory"))
@@ -619,12 +625,12 @@ for(let b=1;b<=31;b++){
  const svg=render(model,"anatomical-mask-"+b)
  assert(svg.includes('data-human-anatomy="'+b+'"'))
  for(const l of anatomyLayers)assert.equal(svg.includes('data-anatomy-layer="'+l.key+'"'),(b&l.bit)!==0)
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  assert.equal(normalizeMath(JSON.parse(JSON.stringify(model)))?.b,b)
 }
 for(let a=0;a<5;a++)for(const c of [0,1])for(const d of [0,1]){
  const model=normalizeMath({...anatomicalBase,a,b:31,c,d})!,svg=render(model,"anatomical-region-"+a+c+d)
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  assert.equal((svg.match(/data-anatomy-layer=/g)||[]).length,5)
  assert(anatomyFacts.every(f=>f[a].length===2))
 }
@@ -714,7 +720,7 @@ for(const style of ["detailed","realistic"] as const)for(let b=0;b<animalParts.l
  const svg=render(m,"animal-volume-"+style+b+c)
  assert(svg.includes('data-cell-image="animal"'))
  assert(svg.includes('data-cell-selected="'+animalPartAt(b).id+'"'))
- assert(!/NaN|Infinity/.test(svg))
+ assert(!/NaN|Infinity/.test(geometryMarkup(svg)))
  assert.equal(biologyPoints(m).length,12)
  if(c===1)assert(svg.includes('data-cell-detail="'+b+'"'))
  else {for(const part of animalParts)assert(svg.includes('data-cell-part="'+part.id+'"'));for(const handle of mathHandles(m,560,350))assert.deepEqual(dragMathHandle(m,handle.key,handle,560,350),m)}
