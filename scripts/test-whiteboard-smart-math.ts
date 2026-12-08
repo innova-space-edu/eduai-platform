@@ -1,3 +1,4 @@
+import { organelles, projectedEllipsoid } from "../components/whiteboard/SpatialCellAtlas"
 import { PanelSection, PanelAction } from "../components/whiteboard/PanelControls"
 import { sciencePanelGroups } from "../components/whiteboard/panel-catalog"
 import { EditableGraphArt } from "../components/whiteboard/GraphWorkspace"
@@ -470,3 +471,27 @@ for(const kind of ["photosynthesis","respiration"]){
  assert(!render({...end,bioStyle:"schematic"},"met-old-"+kind).includes("data-metabolism-process"))
 }
 console.log("[metabolism-process] animated inputs and products, preserved reactant controls, legacy result view")
+
+const spatialCell=scienceTemplates.find(([k])=>k==="cell-space")![2]
+for(const a of [0,1]){
+ for(const b of [-180,-90,0,90,180])for(const c of [-75,0,75])for(const d of [0,1]){
+ const model=normalizeMath({...spatialCell,a,b,c,d})!
+ const svg=render(model,"cell-architecture-"+[a,b,c,d].join("-"))
+ assert(svg.includes("data-cell-architecture"))
+ assert(svg.includes('data-organelle="mito"'))
+ assert(svg.includes('data-organelle="er"'))
+ assert.equal(svg.includes('data-organelle="chloroplast"'),a===1)
+ assert(!/NaN|Infinity/.test(svg))
+ }
+ const base=scienceTemplates.find(([k])=>k==="cell")![2]
+ for(let b=0;b<7;b++){
+ const m=normalizeMath({...base,a,b,c:1})!
+ assert.equal(m.c,1)
+ assert(render(m,"cell-detail-"+a+"-"+b).includes('data-cell-detail="'+b+'"'))
+ assert.equal(normalizeMath(JSON.parse(JSON.stringify(m)))?.b,b)
+ }
+ assert(organelles(a===1,0).length>30)
+}
+assert(Math.abs(projectedEllipsoid([1,1,1],90,45,86).rx-86)<1e-8)
+assert(!render({...spatialCell,bioStyle:"schematic"},"cell-legacy").includes("data-cell-architecture"))
+console.log("[cell-architecture] 60 spatial orientations/separation states and 14 structure closeups")

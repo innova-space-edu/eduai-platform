@@ -18,7 +18,7 @@ export const scienceDefinitions:Definition[]=[
  {kind:"atom",subject:"Química",label:"Átomo e ion (Bohr)",parameters:[p("a","Número atómico Z",1,18,1,8),p("b","Neutrones",0,30,1,8),p("c","Carga iónica", -2,2,1,0)]},
  {kind:"molecule",subject:"Química",label:"Moléculas y geometría 3D",parameters:[p("a","Molécula",0,moleculeNames.length-1,1,0),p("b","Rotación horizontal (°)",-180,180,5,25),p("c","Rotación vertical (°)",-90,90,5,15),p("d","Representación: 0 bolas y enlaces / 1 espacio lleno",0,1,1,0)],animation:{key:"b",from:-180,to:180}},
  {kind:"reaction",subject:"Química",label:"Reactivo limitante: síntesis de agua",parameters:[p("a","H₂ inicial (mol)",0,10,.5,4),p("b","O₂ inicial (mol)",0,10,.5,3),p("c","Avance relativo",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
- {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada",0,6,1,0)]},
+ {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada",0,6,1,0),p("c","Vista de estructura",0,1,1,0)]},
  {kind:"osmosis",subject:"Biología",label:"Ósmosis: modelo cualitativo",parameters:[p("a","Soluto interno (u. relativas)",0,10,1,3),p("b","Soluto externo (u. relativas)",0,10,1,7),p("c","Progreso visual",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
  {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:{key:"a",from:0,to:4}},
  ...advancedDefinitions,
@@ -58,7 +58,7 @@ export function scienceHandles(m:Scene,w:number,h:number){
  if(m.type==="mitosis")add("science-control","Etapa celular",{x:90+m.a*95,y:311})
  if(m.type==="forces"){add("science-applied","Fuerza aplicada",{x:340+m.b*1.6,y:168});add("science-opposed","Fuerza opuesta",{x:220-m.c*1.6,y:215})}
  if(m.type==="refraction")add("science-angle","Ángulo de incidencia",{x:280-120*Math.sin(m.c*Math.PI/180),y:175-120*Math.cos(m.c*Math.PI/180)})
- if(m.type==="cell")add("science-cell","Seleccionar estructura",{x:392,y:77+34*m.b})
+ if(m.type==="cell"&&m.c!==1)add("science-cell","Seleccionar estructura",{x:392,y:77+34*m.b})
  const track=scienceTrack(m)
  if(track)add("science-track",track.label,{x:track.x+track.length*track.value/track.max,y:track.y})
  return handles
