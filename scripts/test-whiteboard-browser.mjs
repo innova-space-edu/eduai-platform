@@ -18,6 +18,7 @@ import {createRoot} from "react-dom/client";
 import {MathInteractiveArt} from "./components/whiteboard/MathInteractiveArt";
 import {BiologyHotspots} from "./components/whiteboard/BiologyHotspots";
 import {biologyPoints} from "./components/whiteboard/biology-hotspots";
+import {BiologyInformationPanel} from "./components/whiteboard/BiologyInformationPanel";
 import {PanelSection,PlaybackControls} from "./components/whiteboard/PanelControls";
 import {mathTemplates,scienceTemplates,normalizeMath} from "./components/whiteboard/smart-math";
 import {demonstrationTarget,demonstrationFrame,demonstrationPercent} from "./components/whiteboard/demo-playback";
@@ -32,7 +33,7 @@ function Harness(){
  return <main data-kind={kind} data-playing={String(playing)} data-preview={String(preview)} data-speed={speed} data-point={point} data-seconds={seconds}>
  <aside><label>Modelo<select aria-label="Modelo" value={kind} onChange={e=>{setKind(e.target.value);setPlaying(false);setPreview(false);setPoint("")}}>{templates.map(([k,title])=><option key={k} value={k}>{title}</option>)}</select></label>
  {target&&<PlaybackControls title="Animación y reproducción" playing={playing} active={preview} percent={preview?demonstrationPercent(base,model):0} speed={speed} onPlay={()=>{setPlaying(true);setPreview(true)}} onPause={()=>setPlaying(false)} onReset={()=>{setPlaying(false);setPreview(false)}} onSpeed={setSpeed} durationSec={seconds} onDuration={setSeconds}/>}
- {point&&<p data-test-bio-info>{biologyPoints(base).find(p=>p.id===point)?.title}</p>}<PanelSection title="Parámetros" initialOpen><input aria-label="Dato de prueba" defaultValue="25"/></PanelSection></aside>
+ <BiologyInformationPanel points={biologyPoints(base)} selectedId={point} visible={true} onVisible={()=>{}} onSelect={id=>setPoint(id||"")}/><PanelSection title="Parámetros" initialOpen><input aria-label="Dato de prueba" defaultValue="25"/></PanelSection></aside>
  <article><svg data-fixture-canvas="true" viewBox="0 0 560 350" xmlns="http://www.w3.org/2000/svg"><MathInteractiveArt model={model} width={560} height={350} id={"browser-"+kind}/><BiologyHotspots model={base} width={560} height={350} selectedId={point} onSelect={setPoint}/></svg></article></main>
 }
 createRoot(document.getElementById("root")).render(<Harness/>)
@@ -61,7 +62,7 @@ try{
   assert(!metrics.overflow,"Horizontal fixture overflow: "+kind)
  }
  for(const kind of kinds){await select(kind);await verify(kind)}
- await select("heart");await page.click('[data-bio-point="vi"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="vi");assert.equal(await page.$eval("[data-test-bio-info]",e=>e.textContent),"Ventrículo izquierdo");await page.select('select[aria-label="Duración de reproducción"]',"60");await page.waitForFunction(()=>document.querySelector("main").dataset.seconds==="60");
+ await select("heart");await page.click('[data-bio-point="vi"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="vi");assert((await page.$eval("[data-bio-info-card]",e=>e.textContent)).includes("Ventrículo izquierdo"));assert.equal(await page.$eval('[data-bio-point="vi"] [data-bio-dot]',e=>e.getAttribute("r")),"3.2");assert.equal(await page.$eval('[data-bio-point="vi"] [data-bio-hit]',e=>e.getAttribute("r")),"8.5");await page.select('select[aria-label="Duración de reproducción"]',"60");await page.waitForFunction(()=>document.querySelector("main").dataset.seconds==="60");
  await select("skeleton");await page.screenshot({path:join(directory,"anatomy-desktop.png")})
  await select("neuron")
  await page.click('button[aria-label="Reproducir demostración"]')

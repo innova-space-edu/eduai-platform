@@ -1,4 +1,4 @@
-import { biologyPoints } from "../components/whiteboard/biology-hotspots"
+import { layoutBiologyPoints, biologyPoints } from "../components/whiteboard/biology-hotspots"
 import { BiologyHotspots } from "../components/whiteboard/BiologyHotspots"
 import { biologyPlaybackDuration,biologyPlaybackFrame,extendedBiologyKinds } from "../components/whiteboard/demo-playback"
 import { demonstrationTarget,demonstrationFrame,demonstrationDuration,demonstrationPercent } from "../components/whiteboard/demo-playback"
@@ -686,3 +686,18 @@ for(const [kind,,m] of bioModels){
  assert.equal((svg.match(/data-bio-point=/g)||[]).length,points.length)
 }
 console.log("[biology-depth] bounded repeated playback and educational points for 15 biology models")
+
+for(const [, ,m] of bioModels){
+ const points=biologyPoints(m),layout=layoutBiologyPoints(points)
+ assert.equal(layout.length,points.length)
+ assert.deepEqual(layout,layoutBiologyPoints(points))
+ for(const [i,p] of layout.entries()){
+  assert(p.x>=12&&p.x<=548&&p.y>=44&&p.y<=323)
+  for(const q of layout.slice(0,i))assert(Math.hypot(p.x-q.x,p.y-q.y)>=17.9)
+  if(p.anchorX!==undefined){assert.equal(p.anchorX,points[i].x);assert.equal(p.anchorY,points[i].y)}
+ }
+ const markup=renderToStaticMarkup(createElement(BiologyHotspots,{model:m,width:560,height:350,onSelect:()=>{}}))
+ assert(markup.includes('data-bio-dot="true" r="2.5"'))
+ assert(markup.includes('data-bio-hit="true" r="8.5"'))
+}
+console.log("[biology-markers] stable nonoverlapping microdots, explicit guide strip and invisible hit targets")

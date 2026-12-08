@@ -92,3 +92,20 @@ export function biologyPoints(m:MathModel):BioPoint[]{
  }
  return result
 }
+
+// Marker locations are stable, bounded, and separated. Never move an anatomical
+// anchor without a leader; unreliable/overlapping anchors become an explicit guide.
+export function layoutBiologyPoints(points:BioPoint[]){
+ const placed:(BioPoint&{anchorX?:number;anchorY?:number})[]=[],guides:BioPoint[]=[]
+ const clear=(x:number,y:number)=>x>=12&&x<=548&&y>=72&&y<=323&&placed.every(p=>Math.hypot(p.x-x,p.y-y)>=19)
+ for(const p of points){
+  if(p.guide){guides.push(p);continue}
+  if(clear(p.x,p.y)){placed.push(p);continue}
+  const offsets=[[0,-20],[20,0],[-20,0],[0,20],[14,-14],[-14,-14],[14,14],[-14,14]]
+  const offset=offsets.find(([dx,dy])=>clear(p.x+dx,p.y+dy))
+  if(offset){placed.push({...p,anchorX:p.x,anchorY:p.y,x:p.x+offset[0],y:p.y+offset[1]})}
+  else guides.push({...p,guide:true})
+ }
+ const map=new Map([...placed,...guides.map((p,i)=>({...p,guide:true,x:53+i*18,y:52.5}))].map(p=>[p.id,p]))
+ return points.map(p=>map.get(p.id)!)
+}
