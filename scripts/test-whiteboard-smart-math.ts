@@ -1,3 +1,4 @@
+import { guideSlides,toolCategories,searchGuideTools,guideWasSeen,rememberGuide } from "../components/whiteboard/whiteboard-guide"
 import { createHash as hashCellAsset } from "node:crypto"
 import { animalCellImage,plantCellImage } from "../components/whiteboard/cell-render-assets"
 import { cellPartsFor,cellImagePartAt,cellDetailView,imageCell } from "../components/whiteboard/cell-image-atlas"
@@ -755,3 +756,22 @@ for(const a of [0,1])for(const style of ["realistic","detailed"] as const)for(le
 assert.equal(normalizeMath({...animalTemplate,a:0,b:13})?.b,11)
 assert.equal(normalizeMath({...animalTemplate,a:1,b:13,bioStyle:"schematic"})?.b,6)
 console.log("[cell-images] 104 image-backed views; original WebP SHA256; 12 animal and 14 plant structures; no rotation")
+
+assert.equal(toolCategories.length,9)
+assert.equal(new Set(toolCategories.map(t=>t.key)).size,9)
+assert.equal(guideSlides.length,6)
+assert(searchGuideTools("ecuacion").some(t=>t.key==="formula"))
+assert(searchGuideTools("gráficos").some(t=>t.key==="insert"))
+assert.equal(searchGuideTools("imposiblexyz").length,0)
+const fakeSeen=new Map<string,string>()
+const storage={getItem:(k:string)=>fakeSeen.get(k)||null,setItem:(k:string,v:string)=>{fakeSeen.set(k,v)}}
+assert(!guideWasSeen(storage,"teacher-a"))
+assert(rememberGuide(storage,"teacher-a"))
+assert(guideWasSeen(storage,"teacher-a"))
+assert(!guideWasSeen(storage,"teacher-b"))
+assert(!rememberGuide(storage,""))
+for(const slide of guideSlides){
+ assert(toolCategories.some(t=>t.key===slide.section))
+ for(const example of slide.previews){const template=[...mathTemplates,...scienceTemplates].find(([k])=>k===example.kind);assert(template,example.kind);assert(normalizeMath({...template[2],...example.patch}))}
+}
+console.log("[whiteboard-guide] nine searchable categories, six slides, real templates and independent per-user browser persistence")
