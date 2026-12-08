@@ -1,3 +1,4 @@
+import { animalParts,animalPartAt,volumetricAnimal } from "../components/whiteboard/animal-cell"
 import { layoutBiologyPoints, biologyPoints } from "../components/whiteboard/biology-hotspots"
 import { BiologyHotspots } from "../components/whiteboard/BiologyHotspots"
 import { biologyPlaybackDuration,biologyPlaybackFrame,extendedBiologyKinds } from "../components/whiteboard/demo-playback"
@@ -701,3 +702,22 @@ for(const [, ,m] of bioModels){
  assert(markup.includes('data-bio-hit="true" r="8.5"'))
 }
 console.log("[biology-markers] stable nonoverlapping microdots, explicit guide strip and invisible hit targets")
+
+const animalTemplate=scienceTemplates.find(([k])=>k==="cell")![2]
+for(const style of ["detailed","realistic"] as const)for(let b=0;b<animalParts.length;b++)for(const c of [0,1]){
+ const m=normalizeMath({...animalTemplate,a:0,b,c,bioStyle:style})!
+ assert(volumetricAnimal(m));assert.equal(m.b,b)
+ assert.equal(normalizeMath(JSON.parse(JSON.stringify(m)))?.b,b)
+ const svg=render(m,"animal-volume-"+style+b+c)
+ assert(svg.includes('data-animal-cell="volumetric"'))
+ assert(svg.includes('data-cell-selected="'+animalPartAt(b).id+'"'))
+ assert(!/NaN|Infinity/.test(svg))
+ assert.equal(biologyPoints(m).length,12)
+ if(c===1)assert(svg.includes('data-cell-detail="'+b+'"'))
+ else {for(const part of animalParts)assert(svg.includes('data-cell-part="'+part.id+'"'));for(const handle of mathHandles(m,560,350))assert.deepEqual(dragMathHandle(m,handle.key,handle,560,350),m)}
+}
+assert.equal(normalizeMath({...animalTemplate,a:1,b:11})?.b,6)
+assert.equal(normalizeMath({...animalTemplate,a:0,b:11,bioStyle:"schematic"})?.b,6)
+assert.equal(mathParameters(normalizeMath({...animalTemplate,a:1})!).find(p=>p.key==="b")?.max,6)
+assert.equal(mathParameters(normalizeMath({...animalTemplate,a:0})!).find(p=>p.key==="b")?.max,11)
+console.log("[animal-cell] 48 volumetric scene configurations, twelve persisted organelles, legacy plant and schematic bounds")
