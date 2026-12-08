@@ -1,3 +1,5 @@
+import { skeletalParts,skeletalView,skeletalPoints,skeletalImageMode,skeletalHitRadius } from "../components/whiteboard/skeletal-image-atlas"
+import { skeletonImage } from "../components/whiteboard/skeleton-render-assets"
 import { guideSlides,toolCategories,searchGuideTools,guideWasSeen,rememberGuide } from "../components/whiteboard/whiteboard-guide"
 import { createHash as hashCellAsset } from "node:crypto"
 import { animalCellImage,plantCellImage } from "../components/whiteboard/cell-render-assets"
@@ -272,7 +274,7 @@ assert.equal(reactionScale(10,1),10)
 close(refractionArc(90,50,"incident").x,230)
 // The embedded WebP data is binary, not SVG geometry. Exclude only the two
 // known, separately SHA-256-verified assets from text-based geometry checks.
-const geometryMarkup=(markup:string)=>markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]")
+const geometryMarkup=(markup:string)=>markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]").split(skeletonImage).join("[skeleton-webp]")
 assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><path d="MNaN 0"/>').includes("NaN"),true)
 assert.equal(geometryMarkup('<image href="'+plantCellImage+'"/><path d="M0 Infinity"/>').includes("Infinity"),true)
 assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><image href="'+plantCellImage+'"/>').match(/NaN|Infinity/),null)
@@ -699,6 +701,7 @@ for(const [kind,,m] of bioModels){
 console.log("[biology-depth] bounded repeated playback and educational points for 15 biology models")
 
 for(const [, ,m] of bioModels){
+ if(skeletalImageMode(m))continue
  const points=biologyPoints(m),layout=layoutBiologyPoints(points)
  assert.equal(layout.length,points.length)
  assert.deepEqual(layout,layoutBiologyPoints(points))
@@ -775,3 +778,26 @@ for(const slide of guideSlides){
  for(const example of slide.previews){const template=[...mathTemplates,...scienceTemplates].find(([k])=>k===example.kind);assert(template,example.kind);assert(normalizeMath({...template[2],...example.patch}))}
 }
 console.log("[whiteboard-guide] nine searchable categories, six slides, real templates and independent per-user browser persistence")
+
+assert.equal(skeletalParts.length,24)
+assert.equal(new Set(skeletalParts.map(p=>p.id)).size,24)
+for(const part of skeletalParts){
+ const m=normalizeMath({...anatomicalBase,b:1,a:part.region,c:1,skeletalPart:part.id})!
+ assert.equal(m.skeletalPart,part.id)
+ assert(skeletalPoints(m).some(p=>p.id===part.id))
+ assert(skeletalView(m).every(Number.isFinite))
+ const markup=render(m,"skeletal-"+part.id)
+ assert(markup.includes('data-skeletal-card="'+part.id+'"'))
+ assert(!/NaN|Infinity/.test(geometryMarkup(markup)))
+}
+assert.equal(normalizeMath({...anatomicalBase,skeletalPart:"invalid"})?.skeletalPart,undefined)
+console.log("[skeletal-image] 24 individual bone groups, image crops and persisted selection")
+
+assert.equal(hashCellAsset("sha256").update(Buffer.from(skeletonImage.split(",")[1],"base64")).digest("hex"),"e519d58844ba19e9ea63f1d240c96b4dd3558b21c95c6f71eb50a27d02b90f59")
+const skeletalFull=normalizeMath({...anatomicalBase,b:1,c:0})!
+const fullBonePoints=skeletalPoints(skeletalFull)
+assert.equal(fullBonePoints.length,24)
+for(const p of fullBonePoints)for(const q of fullBonePoints)if(p.id!==q.id)assert(skeletalHitRadius(p,fullBonePoints)+skeletalHitRadius(q,fullBonePoints)<=Math.hypot(p.x-q.x,p.y-q.y)+1e-8)
+for(let a=0;a<5;a++){const m=normalizeMath({...skeletalFull,a,c:1})!;assert(skeletalPoints(m).length>0);assert(render(m,"regional-bone-"+a).includes('data-skeletal-image="true"'))}
+assert(!render(skeletalFull,"no-selection").includes("data-skeletal-card="))
+console.log("[skeletal-image] SHA256, 24 precise non-overlapping hit areas, 5 regional views")
