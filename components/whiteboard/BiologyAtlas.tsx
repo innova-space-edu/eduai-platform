@@ -26,7 +26,7 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  const nx=plant?113:148,ny=plant?180:162
  return <g>{title(plant?"Célula vegetal · corte ilustrado":"Célula animal · corte ilustrado")}
  <ellipse cx="210" cy="307" rx="151" ry="9" fill="#375c55" opacity=".12"/>
- {plant&&<path d={shape} fill="none" stroke="#477e48" strokeWidth="13" strokeLinejoin="round"/>}
+ {plant&&<g><path d={shape} fill="none" stroke="#477e48" strokeWidth="17" strokeLinejoin="round"/><path d={shape} fill="none" stroke="#b4cf94" strokeWidth="11" strokeLinejoin="round"/><path d={shape} fill="none" stroke="#608f59" strokeWidth="7" strokeLinejoin="round"/></g>}
  <path d={shape} fill={paint(plant?"plant":"cyto")} stroke={outline(1)} strokeWidth={active(1)+3}/>
  <g clipPath={"url(#"+uid+"-bio-cellclip)"}>
  <path d={shape} fill="none" stroke="#f0fff9" strokeWidth="13" opacity=".72"/>
@@ -41,7 +41,7 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  <ellipse cx={nx+9} cy={ny-8} rx="17" ry="15" fill={paint("nucleolus")} stroke="#6d4389"/>{Array.from({length:24},(_,i)=><circle key={i} cx={nx+49*Math.cos(i*Math.PI/12)} cy={ny+49*Math.sin(i*Math.PI/12)} r="1.9" fill="#f4e9fa" stroke="#855d9d" strokeWidth=".5"/>)}
  {plant?[[82,93,-12],[259,88,12],[330,226,-55],[162,280,12]].map(([x,y,r],i)=><g key={i}>{chloroplast(x,y,r)}</g>):Array.from({length:detailed?68:32},(_,i)=>{const [x,y]=oval(i,detailed?68:32,65,86);return <circle key={i} cx={282+x} cy={190+y} r={b===3?2.6:1.6} fill={b===3?"#c47b13":"#516768"} opacity=".88"/>})}
  <g transform="translate(243 228) rotate(-18)">{Array.from({length:5},(_,i)=><g key={i}><path d={`M${-33+i*2} ${-18+i*9} Q0 ${-37+i*9} ${33-i*2} ${-18+i*9}`} stroke={b===6?"#c47b13":"#a56553"} strokeWidth="8" strokeLinecap="round" fill="none"/><path d={`M${-32+i*2} ${-20+i*9} Q0 ${-39+i*9} ${32-i*2} ${-20+i*9}`} stroke="#f5cf9f" strokeWidth="3" strokeLinecap="round" fill="none"/></g>)}{[[-39,5],[41,12],[37,-20],[47,-6]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={4+i%2*2} fill={paint("vesicle")} stroke="#b27559"/>)}</g>
- {!plant&&[[75,207,11],[342,205,9],[201,93,7]].map(([x,y,r],i)=><circle key={i} cx={x} cy={y} r={r} fill={paint("vesicle")} stroke="#b77c61"/>)}
+ {!plant&&[[75,207,11],[342,205,9],[201,93,7],[206,280,8],[334,162,5]].map(([x,y,r],i)=><g key={i}><circle cx={x} cy={y} r={r} fill={paint("vesicle")} stroke="#b77c61"/>{Array.from({length:5},(_,j)=><circle key={j} cx={x+r*.45*Math.cos(j*2.4)} cy={y+r*.45*Math.sin(j*2.4)} r={1.1} fill="#98694e" opacity=".55"/>)}</g>)}
  </g><path d={shape} fill="none" stroke={outline(1)} strokeWidth={active(1)+1.5}/>
  {descriptions.map((s,i)=><g key={i}><rect x="385" y={61+34*i} width="166" height="32" rx="6" fill={b===i?"#fff0cb":"#ffffff"} stroke={b===i?"#c47b13":"#d4e3dd"}/>{label(cellPartName(plant,i),468,74+i*34,11,"#17342f",152,b===i?700:500)}{label(s,468,86+i*34,9,ink,152)}</g>)}
  {footer("Ilustración científica original · estructuras no a escala; colores didácticos")}</g>}
