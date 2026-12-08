@@ -46,13 +46,13 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  {descriptions.map((s,i)=><g key={i}><rect x="385" y={61+34*i} width="166" height="32" rx="6" fill={b===i?"#fff0cb":"#ffffff"} stroke={b===i?"#c47b13":"#d4e3dd"}/>{label(cellPartName(plant,i),468,74+i*34,11,"#17342f",152,b===i?700:500)}{label(s,468,86+i*34,9,ink,152)}</g>)}
  {footer("Ilustración científica original · estructuras no a escala; colores didácticos")}</g>}
  const dna=()=>{
- const colors=["baseA","baseT","baseG","baseC"],letters=["A","T","G","C"]
- const pos=(t:number,k:number)=>{const theta=t*2*Math.PI/10.5+b*Math.PI/180+k*Math.PI;return {x:244+Math.cos(theta)*65+(k===0?-1:1)*c*55,y:78+t*226/(a-1),z:Math.sin(theta)}}
+ const colors=["baseA","baseT","baseG","baseC"],letters=["A","T","G","C"],bondColors=["#31936a","#d18a3a","#4e83b3","#9a60b0"]
+ const pos=(t:number,k:number)=>{const theta=t*2*Math.PI/10.5*(1-c)+b*Math.PI/180*(1-c)+(k===0?0:Math.PI);return {x:244+Math.cos(theta)*65*(1-c)+(k===0?1:-1)*c*90,y:78+t*226/(a-1),z:Math.sin(theta)*(1-c)}}
  const pieces:{z:number;key:string;node:React.ReactNode}[]=[]
  for(let k=0;k<2;k++)for(let i=0;i<(a-1)*6;i++){const p=pos(i/6,k),q=pos((i+1)/6,k),z=(p.z+q.z)/2;pieces.push({z,key:"s"+k+"-"+i,node:<g><path d={`M${p.x} ${p.y} L${q.x} ${q.y}`} stroke={k?"#966d51":"#426a82"} strokeWidth={9+z*2} strokeLinecap="round"/><path d={`M${p.x-1} ${p.y-1} L${q.x-1} ${q.y-1}`} stroke={k?"#e6bd94":"#b4dae5"} strokeWidth="3" strokeLinecap="round" opacity=".8"/></g>})}
- for(let i=0;i<a;i++){const p=pos(i,0),q=pos(i,1),idx=i%4,j=idx^1,mid=(p.x+q.x)/2,gap=3+c*45
+ for(let i=0;i<a;i++){const p=pos(i,0),q=pos(i,1),idx=i%4,j=idx^1,mid=(p.x+q.x)/2,gap=Math.min(Math.abs(p.x-q.x)*.39,3+c*45)
  const end1=mid+(p.x<q.x?-gap:gap),end2=mid+(p.x<q.x?gap:-gap)
- pieces.push({z:(p.z+q.z)/2,key:"pair"+i,node:<g>{[p,q].map((v,k)=><path key={k} d={`M${v.x} ${v.y} H${k?end2:end1}`} stroke={paint(colors[k?j:idx])} strokeWidth="9" strokeLinecap="round"/>)}{c<.15&&Array.from({length:idx<2?2:3},(_,n)=><path key={n} d={`M${mid-4} ${p.y-2+n*2} h8`} stroke="#725b80" strokeDasharray="1.5 1.5"/> )}</g>})
+ pieces.push({z:(p.z+q.z)/2,key:"pair"+i,node:<g>{[p,q].map((v,k)=><path key={k} d={`M${v.x} ${v.y} H${k?end2:end1}`} stroke={bondColors[k?j:idx]} strokeWidth="7" strokeLinecap="round"/>)}{c<.15&&Math.abs(p.x-q.x)>8&&Array.from({length:idx<2?2:3},(_,n)=><path key={n} d={`M${Math.min(end1,end2)} ${p.y-2+n*2} H${Math.max(end1,end2)}`} stroke="#725b80" strokeWidth="1.2" strokeDasharray="1.5 1.5"/> )}</g>})
  for(const [k,v] of [p,q].entries())pieces.push({z:v.z+.03,key:"atom"+i+"-"+k,node:<g><circle cx={v.x} cy={v.y} r={5.8+v.z} fill={paint(colors[k?j:idx])} stroke="#fff" strokeWidth=".6"/>{detailed&&label(letters[k?j:idx],v.x,v.y+3,7,"#fff",12,700)}</g>})
  }
  return <g>{title("ADN · estructura molecular ilustrada")}<ellipse cx="244" cy="311" rx="115" ry="7" fill="#385b65" opacity=".12"/>{pieces.sort((p,q)=>p.z-q.z).map(p=><g key={p.key}>{p.node}</g>)}{[["A","T"],["G","C"]].map(([x,y],i)=><g key={x}><rect x="408" y={126+i*45} width="123" height="36" rx="8" fill="#fff" stroke="#d4e3dd"/>{label(x+" — "+y,469,142+i*45,14,ink,110,700)}{label((i?3:2)+" puentes de H",469,155+i*45,10,ink,110)}</g>)}{label("Azúcar–fosfato",465,235,11,ink,125)}{label(c>0?"Separación ilustrativa":"≈10,5 pares/vuelta",465,253,10,ink,125)}{footer("Modelo B-ADN simplificado · secuencia de ejemplo; separación no simula replicación")}</g>}

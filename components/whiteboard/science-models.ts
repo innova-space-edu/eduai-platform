@@ -20,7 +20,7 @@ export const scienceDefinitions:Definition[]=[
  {kind:"reaction",subject:"Química",label:"Reactivo limitante: síntesis de agua",parameters:[p("a","H₂ inicial (mol)",0,10,.5,4),p("b","O₂ inicial (mol)",0,10,.5,3),p("c","Avance relativo",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
  {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada",0,6,1,0),p("c","Vista de estructura",0,1,1,0)]},
  {kind:"osmosis",subject:"Biología",label:"Ósmosis: modelo cualitativo",parameters:[p("a","Soluto interno (u. relativas)",0,10,1,3),p("b","Soluto externo (u. relativas)",0,10,1,7),p("c","Progreso visual",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
- {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0)],animation:{key:"a",from:0,to:4}},
+ {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0),p("b","Transición a la etapa siguiente",0,1,.01,0)],animation:{key:"a",from:0,to:4}},
  ...advancedDefinitions,
  ...spatialDefinitions,
  ...measurementDefinitions
@@ -33,6 +33,7 @@ export function normalizeScience(kind:string,input:Partial<Record<Key,number>>){
  for(const p of def.parameters){const v=input[p.key];const n=typeof v==="number"&&Number.isFinite(v)?v:p.initial;out[p.key]=Number((Math.max(p.min,Math.min(p.max,Math.round((n-p.min)/p.step)*p.step+p.min))).toFixed(6))}
  if(kind==="lab-transfer")Object.assign(out,normalizeTransfer(out.a,out.b))
  if(kind==="atom")out.c=Math.max(out.a-18,Math.min(out.a,out.c))
+ if((kind==="mitosis"&&out.a===4)||(kind==="meiosis"&&out.a===2))out.b=0
  return out
 }
 export function wave(a:number,lambda:number,f:number,t:number,x:number){return a*Math.sin(2*Math.PI*(x/lambda-f*t))}

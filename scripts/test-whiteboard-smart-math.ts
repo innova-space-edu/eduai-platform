@@ -1,3 +1,4 @@
+import { divisionProgress, divisionFrame } from "../components/whiteboard/CellDivisionScene"
 import { organelles, projectedEllipsoid } from "../components/whiteboard/SpatialCellAtlas"
 import { PanelSection, PanelAction } from "../components/whiteboard/PanelControls"
 import { sciencePanelGroups } from "../components/whiteboard/panel-catalog"
@@ -495,3 +496,23 @@ for(const a of [0,1]){
 assert(Math.abs(projectedEllipsoid([1,1,1],90,45,86).rx-86)<1e-8)
 assert(!render({...spatialCell,bioStyle:"schematic"},"cell-legacy").includes("data-cell-architecture"))
 console.log("[cell-architecture] 60 spatial orientations/separation states and 14 structure closeups")
+
+for(const kind of ["mitosis","meiosis"]){
+ const base=scienceTemplates.find(([k])=>k===kind)![2],max=kind==="mitosis"?4:2
+ for(let i=0;i<=max*20;i++){
+ const a=Math.floor(i/20),b=i/20-a,m=normalizeMath({...base,a,b})!
+ assert(Math.abs(divisionProgress(m)-i/20)<1e-7)
+ const svg=render(m,"division-"+kind+"-"+i)
+ assert(svg.includes('data-division-dynamics="'+kind+'"'))
+ assert(!/NaN|Infinity/.test(svg))
+ }
+ assert.equal(divisionFrame(kind,max).split,1)
+ assert(!render({...base,bioStyle:"schematic"},"division-legacy-"+kind).includes("data-division-dynamics"))
+}
+const dnaModel=scienceTemplates.find(([k])=>k==="dna")![2]
+for(const a of [4,10,16])for(const b of [0,90,180,270,360])for(const c of [0,.5,1]){
+ const svg=render(normalizeMath({...dnaModel,a,b,c})!,"dna-bonds-"+[a,b,c].join("-"))
+ assert(svg.includes("#31936a")&&svg.includes("#d18a3a"))
+ assert(!/NaN|Infinity/.test(svg))
+}
+console.log("[division-dynamics] 122 continuous division frames and 45 DNA orientations/openings")
