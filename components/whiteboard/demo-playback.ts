@@ -4,7 +4,7 @@ export type DemoTarget={key:"a"|"b"|"c"|"d";from:number;to:number}
 export function demonstrationTarget(m:MathModel):DemoTarget|null{
  return m.type==="secant"?{key:"b",from:2,to:.05}:m.type==="integral"?{key:"d",from:0,to:m.d}:m.type==="transform"?{key:"a",from:1,to:m.a}:m.type==="oblique"?{key:"b",from:-1,to:1}:m.type==="pythagoras"?{key:"c",from:0,to:1}:scienceDefinition(m.type)?.animation||null
 }
-const continuous=(m:MathModel)=>(m.type==="mitosis"||m.type==="meiosis")&&m.bioStyle!=="schematic"
+const continuous=(m:MathModel)=>(m.type==="mitosis"||m.type==="meiosis"||m.type==="digestion")&&m.bioStyle!=="schematic"
 export function demonstrationFrame(m:MathModel,target:DemoTarget,progress:number):MathModel{
  const p=Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))
  const value=p===0?target.from:p===1?target.to:Math.round((target.from+(target.to-target.from)*p)*100)/100
@@ -21,4 +21,14 @@ export function demonstrationPercent(base:MathModel,frame:MathModel){
  if(!target)return 0
  const value=continuous(base)?frame.a+frame.b:frame[target.key],range=target.to-target.from
  return range===0?100:Math.max(0,Math.min(100,Math.round((value-target.from)/range*100)))
+}
+
+// Extended playback repeats real visual cycles, with a hard wall-clock limit.
+export const extendedBiologyKinds=new Set(["heart","lung","neuron","digestion","heart-space"])
+export function biologyPlaybackDuration(seconds:number){return Math.min(60,Math.max(5,Number.isFinite(seconds)?seconds:15))*1000}
+export function biologyPlaybackFrame(m:MathModel,target:DemoTarget,elapsedMs:number,totalMs:number,speed:number){
+ const duration=Math.min(60000,Math.max(1,totalMs)),elapsed=Math.max(0,Math.min(duration,elapsedMs)),rate=speed===.5||speed===2?speed:1
+ const period=m.type==="heart"?60000/m.a*2:m.type==="lung"?60000/m.b:m.type==="heart-space"?1600:m.type==="neuron"?4500:12000
+ const progress=elapsed===duration?1:((elapsed*rate)%period)/period
+ return demonstrationFrame(m,target,progress)
 }

@@ -33,7 +33,7 @@ export function normalizeScience(kind:string,input:Partial<Record<Key,number>>){
  for(const p of def.parameters){const v=input[p.key];const n=typeof v==="number"&&Number.isFinite(v)?v:p.initial;out[p.key]=Number((Math.max(p.min,Math.min(p.max,Math.round((n-p.min)/p.step)*p.step+p.min))).toFixed(6))}
  if(kind==="lab-transfer")Object.assign(out,normalizeTransfer(out.a,out.b))
  if(kind==="atom")out.c=Math.max(out.a-18,Math.min(out.a,out.c))
- if((kind==="mitosis"&&out.a===4)||(kind==="meiosis"&&out.a===2))out.b=0
+ if(((kind==="mitosis"||kind==="digestion")&&out.a===4)||(kind==="meiosis"&&out.a===2))out.b=0
  return out
 }
 export function wave(a:number,lambda:number,f:number,t:number,x:number){return a*Math.sin(2*Math.PI*(x/lambda-f*t))}
@@ -66,7 +66,7 @@ export function scienceHandles(m:Scene,w:number,h:number){
 }
 export function scienceTrack(m:Scene){
  const advanced=advancedDefinitions.find(d=>d.kind===m.type)
- if(m.type==="meiosis"&&m.bioStyle!=="schematic")return {x:350,y:53,length:170,value:Math.min(2,m.a+m.b),max:2,label:"Avance de meiosis",key:"a" as const,min:0}
+ if((m.type==="meiosis"||m.type==="digestion")&&m.bioStyle!=="schematic"){const max=m.type==="meiosis"?2:4;return {x:350,y:53,length:170,value:Math.min(max,m.a+m.b),max,label:m.type==="meiosis"?"Avance de meiosis":"Recorrido del alimento",key:"a" as const,min:0}}
  if(advanced){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return {x:350,y:53,length:170,value:m[p.key]-p.min,max:p.max-p.min,label:p.label,key:p.key,min:p.min}}
  if(m.type==="wave")return {x:350,y:53,length:170,value:m.d,max:10,label:"Tiempo"}
  if(m.type==="circuit")return {x:350,y:53,length:170,value:m.a,max:24,label:"Voltaje"}
@@ -79,8 +79,8 @@ export function dragScienceHandle(m:Scene,p:Position,w:number,h:number,key="scie
  const q=toScene(p,w,h)
  const track=scienceTrack(m),value=track?Math.max(0,Math.min(track.max,(q.x-track.x)*track.max/track.length)):0
  const advanced=advancedDefinitions.find(d=>d.kind===m.type)
- if((m.type==="mitosis"&&key==="science-control")||(m.type==="meiosis"&&key==="science-track")){
-  const max=m.type==="mitosis"?4:2,raw=m.type==="mitosis"?(q.x-90)/95:value
+ if((m.type==="mitosis"&&key==="science-control")||((m.type==="meiosis"||m.type==="digestion")&&key==="science-track")){
+  const max=m.type==="meiosis"?2:4,raw=m.type==="mitosis"?(q.x-90)/95:value
   if(m.bioStyle==="schematic")return normalizeScience(m.type,{...m,a:raw,b:0})
   const progress=Math.max(0,Math.min(max,Math.round(raw*100)/100))
   if(Math.abs(progress-(m.a+m.b))<1e-7)return normalizeScience(m.type,m)
