@@ -13,8 +13,8 @@ export function demonstrationFrame(m:MathModel,target:DemoTarget,progress:number
  return values?{...next,...values}:next
 }
 export function demonstrationDuration(m:MathModel,speed:number){
- const base=continuous(m)?14000:m.type==="heart"?Math.max(1600,60000/m.a*3):m.type==="lung"?Math.max(2000,60000/m.b):scienceDefinition(m.type)?8000:2400
- return base/(speed===.5||speed===1||speed===2?speed:1)
+ const base=continuous(m)?(m.type==="meiosis"?48000:m.type==="mitosis"?30000:14000):m.type==="heart"?Math.max(1600,60000/m.a*3):m.type==="lung"?Math.max(2000,60000/m.b):scienceDefinition(m.type)?8000:2400
+ return Math.min(60000,base/(speed===.5||speed===1||speed===2?speed:1))
 }
 export function demonstrationPercent(base:MathModel,frame:MathModel){
  const target=demonstrationTarget(base)

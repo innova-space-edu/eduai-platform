@@ -21,7 +21,7 @@ export const scienceDefinitions:Definition[]=[
  {kind:"reaction",subject:"Química",label:"Reactivo limitante: síntesis de agua",parameters:[p("a","H₂ inicial (mol)",0,10,.5,4),p("b","O₂ inicial (mol)",0,10,.5,3),p("c","Avance relativo",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
  {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada",0,13,1,0),p("c","Vista de estructura",0,1,1,0)]},
  {kind:"osmosis",subject:"Biología",label:"Ósmosis: modelo cualitativo",parameters:[p("a","Soluto interno (u. relativas)",0,10,1,3),p("b","Soluto externo (u. relativas)",0,10,1,7),p("c","Progreso visual",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
- {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0),p("b","Transición a la etapa siguiente",0,1,.01,0)],animation:{key:"a",from:0,to:4}},
+ {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0),p("b","Transición a la etapa siguiente",0,1,.01,0),p("c","Ampliación celular",0,1,1,0)],animation:{key:"a",from:0,to:4}},
  ...advancedDefinitions,
  ...spatialDefinitions,
  ...measurementDefinitions
@@ -69,7 +69,8 @@ export function scienceHandles(m:Scene,w:number,h:number){
 }
 export function scienceTrack(m:Scene){
  const advanced=advancedDefinitions.find(d=>d.kind===m.type)
- if((m.type==="meiosis"||m.type==="digestion")&&m.bioStyle!=="schematic"){const max=m.type==="meiosis"?2:4;return {x:350,y:53,length:170,value:Math.min(max,m.a+m.b),max,label:m.type==="meiosis"?"Avance de meiosis":"Recorrido del alimento",key:"a" as const,min:0}}
+ if(m.type==="meiosis"&&m.bioStyle!=="schematic")return {x:90,y:311,length:380,value:Math.min(2,m.a+m.b),max:2,label:"Avance de meiosis",key:"a" as const,min:0}
+ if(m.type==="digestion"&&m.bioStyle!=="schematic")return {x:350,y:53,length:170,value:Math.min(4,m.a+m.b),max:4,label:"Recorrido del alimento",key:"a" as const,min:0}
  if(advanced){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return {x:350,y:53,length:170,value:m[p.key]-p.min,max:p.max-p.min,label:p.label,key:p.key,min:p.min}}
  if(m.type==="wave")return {x:350,y:53,length:170,value:m.d,max:10,label:"Tiempo"}
  if(m.type==="circuit")return {x:350,y:53,length:170,value:m.a,max:24,label:"Voltaje"}
