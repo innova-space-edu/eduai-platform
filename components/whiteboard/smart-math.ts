@@ -1,3 +1,4 @@
+import { normalizeInheritanceLab, type InheritanceLab } from "./inheritance-lab"
 import { biologyStyleKinds, normalizeBiologyStyle, type BiologyStyle } from "./biology-visuals"
 import { histogramLayout } from "./graph-workspace"
 import { normalizeMeasurements, type LabMeasurement } from "./lab-measurements"
@@ -28,7 +29,7 @@ export function smartShape(paths:Point[][]):{kind:SmartShape;points?:Point[]}|nu
   return null
 }
 export type MathKind="arithmetic"|"fraction"|"linear"|"quadratic"|"trig"|"vectors"|"equation"|"tangent"|"integral"|"secant"|"transform"|"histogram"|"probability"|"section"|"fraction-op"|"system"|"dataset"|"function"|"oblique"|ConstructionKind|ScienceKind
-export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];labNotes?:LabNotes;measurements?:LabMeasurement[];bioStyle?:BiologyStyle;operation:"+"|"-"|"×"|"÷"}
+export type MathModel={type:MathKind;a:number;b:number;c:number;d:number;e?:number;f?:number;expression?:string;data?:number[];points?:Point[];labNotes?:LabNotes;measurements?:LabMeasurement[];bioStyle?:BiologyStyle;inheritanceLab?:InheritanceLab;operation:"+"|"-"|"×"|"÷"}
 export const mathTemplates:[MathKind,string,MathModel][]=[
  ["arithmetic","Operaciones",{type:"arithmetic",a:8,b:3,c:0,d:0,operation:"+"}],
  ["fraction","Fracciones",{type:"fraction",a:3,b:4,c:0,d:0,operation:"+"}],
@@ -60,7 +61,7 @@ export function normalizeMath(value:unknown):MathModel|null{
  const v=value as Partial<MathModel>|null
  if(!v)return null
  const science=normalizeScience(String(v.type),v)
- if(science){const labNotes=normalizeLabNotes(v.labNotes),measurements=normalizeMeasurements(v.measurements),bioStyle=biologyStyleKinds.has(String(v.type))?normalizeBiologyStyle(v.bioStyle):undefined;return {type:v.type as ScienceKind,...science,operation:"+",...(labNotes?{labNotes}:{}),...(measurements?{measurements}:{}),...(bioStyle?{bioStyle}:{})}}
+ if(science){const inheritanceLab=v.type==="punnett"?normalizeInheritanceLab(v.inheritanceLab):undefined,labNotes=normalizeLabNotes(v.labNotes),measurements=normalizeMeasurements(v.measurements),bioStyle=biologyStyleKinds.has(String(v.type))?normalizeBiologyStyle(v.bioStyle):undefined;return {type:v.type as ScienceKind,...science,operation:"+",...(labNotes?{labNotes}:{}),...(measurements?{measurements}:{}),...(bioStyle?{bioStyle}:{}),...(inheritanceLab?{inheritanceLab}:{})}}
  if(!mathTemplates.some(([k])=>k===v.type))return null
  const clamp=(x:unknown,f:number)=>typeof x==="number"&&Number.isFinite(x)?Math.max(-20,Math.min(20,x)):f
  const type=v.type!,a=clamp(v.a,1),b=clamp(v.b,1)
