@@ -62,7 +62,7 @@ try{
   assert(!metrics.overflow,"Horizontal fixture overflow: "+kind)
  }
  for(const kind of kinds){await select(kind);await verify(kind)}
- await select("cell");assert(await page.$('[data-animal-cell="volumetric"]'));assert.equal(await page.$eval('[data-bio-point]',els=>els.length),12);await page.click('[data-bio-point="nucleolus"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="nucleolus");assert((await page.$eval("[data-bio-info-card]",e=>e.textContent)).includes("Nucléolo"));await page.screenshot({path:join(directory,"animal-cell-desktop.png")});
+ await select("cell");assert(await page.$('[data-animal-cell="volumetric"]'));assert.equal(await page.$$eval('[data-bio-point]',els=>els.length),12);await page.click('[data-bio-point="nucleolus"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="nucleolus");assert((await page.$eval("[data-bio-info-card]",e=>e.textContent)).includes("Nucléolo"));await page.screenshot({path:join(directory,"animal-cell-desktop.png")});
  await select("heart");await page.click('[data-bio-point="vi"]');await page.waitForFunction(()=>document.querySelector("main").dataset.point==="vi");assert((await page.$eval("[data-bio-info-card]",e=>e.textContent)).includes("Ventrículo izquierdo"));assert.equal(await page.$eval('[data-bio-point="vi"] [data-bio-dot]',e=>e.getAttribute("r")),"3.2");assert.equal(await page.$eval('[data-bio-point="vi"] [data-bio-hit]',e=>e.getAttribute("r")),"8.5");await page.select('select[aria-label="Duración de reproducción"]',"60");await page.waitForFunction(()=>document.querySelector("main").dataset.seconds==="60");
  await select("skeleton");await page.screenshot({path:join(directory,"anatomy-desktop.png")})
  await select("neuron")
