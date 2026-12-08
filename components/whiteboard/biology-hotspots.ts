@@ -1,7 +1,7 @@
-import { animalParts,volumetricAnimal } from "./animal-cell"
+import { cellPartsFor,imageCell } from "./cell-image-atlas"
 import type { MathModel } from "./smart-math"
 import { anatomyLayers,anatomyFacts,anatomyViewBoxes } from "./human-anatomy"
-export type BioPoint={id:string;title:string;description:string;detail:string;x:number;y:number;guide?:boolean}
+export type BioPoint={id:string;title:string;description:string;detail:string;x:number;y:number;guide?:boolean;printed?:boolean}
 type Entry=[string,string,string,string,number,number]
 const make=(list:Entry[]):BioPoint[]=>list.map(([id,title,description,detail,x,y])=>({id,title,description,detail,x,y}))
 const heart:Entry[]=[
@@ -83,7 +83,7 @@ export function biologyPoints(m:MathModel):BioPoint[]{
  let result=make(entries)
  if(m.bioStyle==="schematic"||m.type==="cell-space"||m.type==="heart-space"||m.type==="dna"||m.type==="mitosis"||m.type==="meiosis")return guide(result)
  if(m.type==="cell"){
-  if(volumetricAnimal(m)){const points=animalParts.map(({id,title,description,detail,x,y})=>({id,title,description,detail,x,y}));return m.c===1?guide(points):points}
+  if(imageCell(m)){const points=cellPartsFor(m).map(({id,title,description,detail,x,y,printed})=>({id,title,description,detail,x,y,printed}));return m.c===1?guide(points.map(p=>({...p,printed:false}))):points}
   if(m.a===1){result=result.map(x=>x.id==="nucleus"?{...x,x:113,y:180}:x.id==="ribosome"?{...x,id:"chloroplast",title:"Cloroplasto",description:"Realiza la fotosíntesis.",detail:"Los tilacoides contienen pigmentos fotosintéticos.",x:259,y:88}:x.id==="cytoplasm"?{...x,id:"vacuole",title:"Vacuola central",description:"Almacena agua y solutos y contribuye a la turgencia.",detail:"Está rodeada por el tonoplasto.",x:280,y:172}:x)}
   if(m.c===1)return guide(result)
  }

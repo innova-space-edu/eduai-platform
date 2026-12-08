@@ -1,3 +1,6 @@
+import { createHash as hashCellAsset } from "node:crypto"
+import { animalCellImage,plantCellImage } from "../components/whiteboard/cell-render-assets"
+import { cellPartsFor,cellImagePartAt,cellDetailView,imageCell } from "../components/whiteboard/cell-image-atlas"
 import { animalParts,animalPartAt,volumetricAnimal } from "../components/whiteboard/animal-cell"
 import { layoutBiologyPoints, biologyPoints } from "../components/whiteboard/biology-hotspots"
 import { BiologyHotspots } from "../components/whiteboard/BiologyHotspots"
@@ -709,15 +712,40 @@ for(const style of ["detailed","realistic"] as const)for(let b=0;b<animalParts.l
  assert(volumetricAnimal(m));assert.equal(m.b,b)
  assert.equal(normalizeMath(JSON.parse(JSON.stringify(m)))?.b,b)
  const svg=render(m,"animal-volume-"+style+b+c)
- assert(svg.includes('data-animal-cell="volumetric"'))
+ assert(svg.includes('data-cell-image="animal"'))
  assert(svg.includes('data-cell-selected="'+animalPartAt(b).id+'"'))
  assert(!/NaN|Infinity/.test(svg))
  assert.equal(biologyPoints(m).length,12)
  if(c===1)assert(svg.includes('data-cell-detail="'+b+'"'))
  else {for(const part of animalParts)assert(svg.includes('data-cell-part="'+part.id+'"'));for(const handle of mathHandles(m,560,350))assert.deepEqual(dragMathHandle(m,handle.key,handle,560,350),m)}
 }
-assert.equal(normalizeMath({...animalTemplate,a:1,b:11})?.b,6)
+assert.equal(normalizeMath({...animalTemplate,a:1,b:11})?.b,11)
 assert.equal(normalizeMath({...animalTemplate,a:0,b:11,bioStyle:"schematic"})?.b,6)
-assert.equal(mathParameters(normalizeMath({...animalTemplate,a:1})!).find(p=>p.key==="b")?.max,6)
+assert.equal(mathParameters(normalizeMath({...animalTemplate,a:1})!).find(p=>p.key==="b")?.max,13)
 assert.equal(mathParameters(normalizeMath({...animalTemplate,a:0})!).find(p=>p.key==="b")?.max,11)
 console.log("[animal-cell] 48 volumetric scene configurations, twelve persisted organelles, legacy plant and schematic bounds")
+
+for(const [asset,expected] of [[animalCellImage,"be0fa2a541c8d1383dfdd9f5ef105f722d79c0c9a39d9b42dbaedaad6006c551"],[plantCellImage,"6f33f5f2733d8d4a1e52bdc7d1424f26d2296f236c083b0d91d1c052ed1c912d"]]){
+ const bytes=Buffer.from(asset.split(",")[1],"base64")
+ assert.equal(bytes.toString("ascii",0,4),"RIFF")
+ assert.equal(bytes.toString("ascii",8,12),"WEBP")
+ assert.equal(hashCellAsset("sha256").update(bytes).digest("hex"),expected)
+}
+for(const a of [0,1])for(const style of ["realistic","detailed"] as const)for(let b=0;b<cellPartsFor({a}).length;b++)for(const c of [0,1]){
+ const m=normalizeMath({...animalTemplate,a,b,c,bioStyle:style})!,p=cellImagePartAt(m),svg=render(m,"image-cell-"+a+b+c+style)
+ assert(imageCell(m));assert.equal(m.b,b);assert.deepEqual(normalizeMath(JSON.parse(JSON.stringify(m))),m)
+ assert(svg.includes('data-cell-image="'+(a===1?"plant":"animal")+'"'))
+ assert(svg.includes('data-cell-selected="'+p.id+'"'))
+ assert(svg.includes('data-cell-raster="true"'))
+ assert(svg.includes(a===1?plantCellImage:animalCellImage))
+ assert(!svg.includes("data-spatial-rotation"))
+ const points=biologyPoints(m);assert.equal(points.length,a===1?14:12)
+ assert.equal(new Set(points.map(p=>p.id)).size,points.length)
+ const bounds=cellDetailView(p).split(" ").map(Number)
+ assert(bounds[0]>=0&&bounds[1]>=0&&bounds[0]+bounds[2]<=1000&&bounds[1]+bounds[3]<=1000)
+ if(c===0){for(const part of cellPartsFor(m))assert(svg.includes('data-cell-part="'+part.id+'"'));for(const h of mathHandles(m,560,350))assert.deepEqual(dragMathHandle(m,h.key,h,560,350),m)}
+ else assert(svg.includes('data-cell-detail="'+b+'"'))
+}
+assert.equal(normalizeMath({...animalTemplate,a:0,b:13})?.b,11)
+assert.equal(normalizeMath({...animalTemplate,a:1,b:13,bioStyle:"schematic"})?.b,6)
+console.log("[cell-images] 104 image-backed views; original WebP SHA256; 12 animal and 14 plant structures; no rotation")
