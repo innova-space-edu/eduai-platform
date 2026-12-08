@@ -8,14 +8,14 @@ const silhouette="M0 0 C-29 -2 -39 20 -36 47 L-29 70 -20 81 -20 94 Q-35 99 -65 1
 export function HumanAnatomyScene({model:m,uid}:{model:MathModel;uid:string}){
  const mask=anatomyMask(m.b),selected=anatomyLayers.filter(l=>(mask&l.bit)!==0),region=m.a,zoom=m.c===1,detail=m.bioStyle!=="realistic"
  const paint=(n:string)=>"url(#"+uid+"-anatomy-"+n+")"
- const defs=<defs>{[["bone","#fffdf3","#e0cba6","#9c825e"],["muscle","#f2b0a0","#bd6559","#853e40"],["tendon","#fff0d1","#d0b59a","#977b65"],["nerve","#ffefb1","#ddad48","#9f7124"],["brain","#f4d6cc","#cf9c98","#9b6e80"],["organ","#f5c8a7","#c28a70","#91554a"],["liver","#d6947a","#a86458","#773d3f"],["lung","#f4d5dc","#cc95ab","#975b7d"],["airway","#fdf3d9","#d1b5a2","#9e8077"]].map(([n,a,b,c])=><radialGradient key={n} id={uid+"-anatomy-"+n} cx="30%" cy="23%" r="90%"><stop stopColor={a}/><stop offset="55%" stopColor={b}/><stop offset="100%" stopColor={c}/></radialGradient>)}</defs>
+ const defs=<defs>{[["bone","#fff9e3","#d7b67f","#937044"],["muscle","#f5917d","#ba413f","#7c2430"],["tendon","#fff0d1","#d0b59a","#977b65"],["nerve","#fff08a","#e5ad16","#805300"],["brain","#f4d6cc","#cf9c98","#9b6e80"],["organ","#f5c8a7","#c28a70","#91554a"],["liver","#d6947a","#a86458","#773d3f"],["lung","#ffc3d0","#c25d85","#7c2c59"],["airway","#fdf3d9","#d1b5a2","#9e8077"]].map(([n,a,b,c])=><radialGradient key={n} id={uid+"-anatomy-"+n} cx="30%" cy="23%" r="90%"><stop stopColor={a}/><stop offset="55%" stopColor={b}/><stop offset="100%" stopColor={c}/></radialGradient>)}</defs>
  const bone=(d:string,r:number,key:string)=><path key={key} d={d} fill={paint("bone")} stroke="#a78f6c" strokeWidth={r} strokeLinejoin="round"/>
  const long=(x1:number,y1:number,x2:number,y2:number,w:number,key:string)=>{
  const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI
- return <g key={key} transform={`translate(${x1} ${y1}) rotate(${a})`}><path d={`M-2 ${-w*.68} Q${l*.12} ${-w*.63} ${l*.25} ${-w*.38} L${l*.78} ${-w*.4} Q${l*.90} ${-w*.9} ${l} ${-w*.76} Q${l+w*.6} 0 ${l} ${w*.76} Q${l*.89} ${w*.9} ${l*.78} ${w*.4} L${l*.25} ${w*.38} Q${l*.12} ${w*.63} -2 ${w*.68} Q${-w*.7} 0 -2 ${-w*.68}Z`} fill={paint("bone")} stroke="#a58b68" strokeWidth="1.4"/>{detail&&<path d={`M${l*.12} ${-w*.15} L${l*.82} ${-w*.13}`} stroke="#fff8e4" strokeWidth="1.1" fill="none"/>}</g>
+ return <g key={key} transform={`translate(${x1} ${y1}) rotate(${a})`}><path d={`M-2 ${-w*.68} Q${l*.12} ${-w*.63} ${l*.25} ${-w*.38} L${l*.78} ${-w*.4} Q${l*.90} ${-w*.9} ${l} ${-w*.76} Q${l+w*.6} 0 ${l} ${w*.76} Q${l*.89} ${w*.9} ${l*.78} ${w*.4} L${l*.25} ${w*.38} Q${l*.12} ${w*.63} -2 ${w*.68} Q${-w*.7} 0 -2 ${-w*.68}Z`} fill={paint("bone")} stroke="#876139" strokeWidth="1.8"/>{detail&&<path d={`M${l*.12} ${-w*.15} L${l*.82} ${-w*.13}`} stroke="#fff8e4" strokeWidth="1.1" fill="none"/>}</g>
  }
- const muscle=(d:string,lines:string[],key:string)=><g key={key}><path d={d} fill={paint("muscle")} stroke="#944f4b" strokeWidth="1.15"/>{detail&&lines.map((p,i)=><path key={i} d={p} stroke="#edaa9b" strokeWidth="1.1" fill="none" opacity=".68"/>)}</g>
- const nerve=(d:string,width=2)=> <path d={d} stroke="#c49938" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+ const muscle=(d:string,lines:string[],key:string)=><g key={key}><path d={d} fill={paint("muscle")} stroke="#944f4b" strokeWidth="1.15"/>{detail&&lines.map((p,i)=><path key={i} d={p} stroke="#ffd5bd" strokeWidth="1.4" fill="none" opacity=".68"/>)}</g>
+ const nerve=(d:string,width=2)=> <path d={d} stroke="#bb810c" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" fill="none"/>
  const skeleton=<g data-anatomy-layer="skeletal">
  {bone("M0 4 C-25 1 -34 18 -32 40 L-27 56 -20 66 -17 77 Q0 87 17 77 L20 66 27 56 32 40 C34 18 25 1 0 4Z",1.6,"skull")}
  {[-1,1].map(k=><g key={k}><path d={`M${k*5} 38 Q${k*18} 27 ${k*27} 39 Q${k*25} 52 ${k*12} 51Z`} fill="#82705d" stroke="#b7a18a" strokeWidth="1.5"/><path d={`M${k*27} 54 Q${k*19} 65 ${k*9} 63`} fill="none" stroke="#a18b71" strokeWidth="2"/></g>)}<path d="M0 44 L-6 58 Q0 62 6 58Z" fill="#786956"/><path d="M-20 65 Q0 70 20 65 M-17 73 Q0 79 17 73" stroke="#a18b71" strokeWidth="1.5" fill="none"/>{Array.from({length:8},(_,i)=><path key={i} d={`M${-14+i*4} 65 v9`} stroke="#ab9475" strokeWidth=".8"/>)}
@@ -63,8 +63,8 @@ export function HumanAnatomyScene({model:m,uid}:{model:MathModel;uid:string}){
  {label("Atlas humano · "+anatomyRegions[region],280,25,18,"#17342f",530,700)}
  <rect x="12" y="43" width="295" height="282" rx="10" fill="#fff" stroke="#d4e3dd"/>
  <svg x="16" y="47" width="287" height="263" viewBox={zoom?anatomyViewBoxes[region]:"-145 -8 290 650"} preserveAspectRatio="xMidYMid meet" overflow="hidden">
- <path d={silhouette} fill="#f0e2d3" fillOpacity=".48" stroke="#cab7a4" strokeWidth="1.4"/>
- {[0,1,3,4,2].map(i=>(mask&anatomyLayers[i].bit)!==0&&<g key={i} opacity={selected.length===1?opacity:(i===1?.65:i===0?.8:1)*opacity}>{drawings[i]}</g>)}
+ <path d={silhouette} fill="#e8dcd0" fillOpacity=".35" stroke="#ab9480" strokeWidth="1.6"/>
+ {[0,1,3,4,2].map(i=>(mask&anatomyLayers[i].bit)!==0&&<g key={i} opacity={selected.length===1?opacity:(i===1?.80:i===0?.95:1)*opacity}>{drawings[i]}</g>)}
  </svg>
  {label(zoom?"Ampliación regional":"Vista anterior · adulto masculino",160,320,9,"#64748b",285)}
  <rect x="318" y="77" width="230" height="248" rx="9" fill="#fff" stroke="#d4e3dd"/>
