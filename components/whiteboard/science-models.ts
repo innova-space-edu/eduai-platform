@@ -43,7 +43,7 @@ export function osmoticDirection(inside:number,outside:number){return inside===o
 export const mitosisStages=["Interfase (antes de mitosis)","Profase","Metafase","Anafase","Telofase y citocinesis"]
 
 type Position={x:number;y:number}
-type Scene=Record<Key,number>&{type:string}
+type Scene=Record<Key,number>&{type:string;bioStyle?:"schematic"|"realistic"|"detailed"}
 function toCanvas(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350);return {x:(w-560*scale)/2+p.x*scale,y:(h-350*scale)/2+p.y*scale}}
 function toScene(p:Position,w:number,h:number){const scale=Math.min(w/560,h/350);return {x:(p.x-(w-560*scale)/2)/scale,y:(p.y-(h-350*scale)/2)/scale}}
 export function scienceHandles(m:Scene,w:number,h:number){
@@ -56,7 +56,7 @@ export function scienceHandles(m:Scene,w:number,h:number){
  else if(spatialKinds.has(m.type))add("science-spatial-rotate","Girar modelo espacial",{x:467+m.b/180*50,y:120-m.c/75*36})
  if(m.type==="molecule")add("science-control","Girar molécula",{x:475+m.b/180*50,y:120-m.c/90*40})
  if(m.type==="motion"){const range=motionScale(m.a,m.b);add("science-control","Tiempo del movimiento",{x:42+m.c*48.3,y:235-motion(m.a,m.b,m.c).x/range*70})}
- if(m.type==="mitosis")add("science-control","Etapa celular",{x:90+m.a*95,y:311})
+ if(m.type==="mitosis")add("science-control","Etapa celular",{x:90+Math.min(4,m.a+(m.bioStyle==="schematic"?0:m.b))*95,y:311})
  if(m.type==="forces"){add("science-applied","Fuerza aplicada",{x:340+m.b*1.6,y:168});add("science-opposed","Fuerza opuesta",{x:220-m.c*1.6,y:215})}
  if(m.type==="refraction")add("science-angle","Ángulo de incidencia",{x:280-120*Math.sin(m.c*Math.PI/180),y:175-120*Math.cos(m.c*Math.PI/180)})
  if(m.type==="cell"&&m.c!==1)add("science-cell","Seleccionar estructura",{x:392,y:77+34*m.b})
@@ -66,6 +66,7 @@ export function scienceHandles(m:Scene,w:number,h:number){
 }
 export function scienceTrack(m:Scene){
  const advanced=advancedDefinitions.find(d=>d.kind===m.type)
+ if(m.type==="meiosis"&&m.bioStyle!=="schematic")return {x:350,y:53,length:170,value:Math.min(2,m.a+m.b),max:2,label:"Avance de meiosis",key:"a" as const,min:0}
  if(advanced){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return {x:350,y:53,length:170,value:m[p.key]-p.min,max:p.max-p.min,label:p.label,key:p.key,min:p.min}}
  if(m.type==="wave")return {x:350,y:53,length:170,value:m.d,max:10,label:"Tiempo"}
  if(m.type==="circuit")return {x:350,y:53,length:170,value:m.a,max:24,label:"Voltaje"}
@@ -78,6 +79,13 @@ export function dragScienceHandle(m:Scene,p:Position,w:number,h:number,key="scie
  const q=toScene(p,w,h)
  const track=scienceTrack(m),value=track?Math.max(0,Math.min(track.max,(q.x-track.x)*track.max/track.length)):0
  const advanced=advancedDefinitions.find(d=>d.kind===m.type)
+ if((m.type==="mitosis"&&key==="science-control")||(m.type==="meiosis"&&key==="science-track")){
+  const max=m.type==="mitosis"?4:2,raw=m.type==="mitosis"?(q.x-90)/95:value
+  if(m.bioStyle==="schematic")return normalizeScience(m.type,{...m,a:raw,b:0})
+  const progress=Math.max(0,Math.min(max,Math.round(raw*100)/100))
+  if(Math.abs(progress-(m.a+m.b))<1e-7)return normalizeScience(m.type,m)
+  const a=Math.floor(progress);return normalizeScience(m.type,{...m,a,b:progress-a})
+ }
  if(advanced&&key==="science-track"){const p=advanced.parameters.find(p=>p.key===advanced.animation?.key)||advanced.parameters[0];return normalizeScience(m.type,{...m,[p.key]:p.min+value})}
  if(m.type==="lab-heat"&&key==="science-heat")return normalizeScience(m.type,{...m,d:(162-q.y)/.83})
  if((m.type==="lab-mix"&&key==="science-doser")||(m.type==="lab-density"&&key==="science-sample"))return normalizeScience(m.type,{...m,c:q.x})
