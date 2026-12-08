@@ -1,4 +1,4 @@
-import { animalParts,animalPartRow,volumetricAnimal } from "./animal-cell"
+import { imageCell,imageCellMax,cellImageRow,cellImageRowStep } from "./cell-image-atlas"
 import { motion } from "./science-calculations"
 export { motion, force, circuit, reaction, refraction } from "./science-calculations"
 import { measurementDefinitions, sampleGeometry, type MeasurementKind } from "./lab-measurements"
@@ -19,7 +19,7 @@ export const scienceDefinitions:Definition[]=[
  {kind:"atom",subject:"Química",label:"Átomo e ion (Bohr)",parameters:[p("a","Número atómico Z",1,18,1,8),p("b","Neutrones",0,30,1,8),p("c","Carga iónica", -2,2,1,0)]},
  {kind:"molecule",subject:"Química",label:"Moléculas y geometría 3D",parameters:[p("a","Molécula",0,moleculeNames.length-1,1,0),p("b","Rotación horizontal (°)",-180,180,5,25),p("c","Rotación vertical (°)",-90,90,5,15),p("d","Representación: 0 bolas y enlaces / 1 espacio lleno",0,1,1,0)],animation:{key:"b",from:-180,to:180}},
  {kind:"reaction",subject:"Química",label:"Reactivo limitante: síntesis de agua",parameters:[p("a","H₂ inicial (mol)",0,10,.5,4),p("b","O₂ inicial (mol)",0,10,.5,3),p("c","Avance relativo",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
- {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada",0,11,1,0),p("c","Vista de estructura",0,1,1,0)]},
+ {kind:"cell",subject:"Biología",label:"Célula animal y vegetal",parameters:[p("a","Tipo: 0 animal / 1 vegetal",0,1,1,0),p("b","Estructura destacada",0,13,1,0),p("c","Vista de estructura",0,1,1,0)]},
  {kind:"osmosis",subject:"Biología",label:"Ósmosis: modelo cualitativo",parameters:[p("a","Soluto interno (u. relativas)",0,10,1,3),p("b","Soluto externo (u. relativas)",0,10,1,7),p("c","Progreso visual",0,1,.05,0)],animation:{key:"c",from:0,to:1}},
  {kind:"mitosis",subject:"Biología",label:"Mitosis: etapas",parameters:[p("a","Etapa (0–4)",0,4,1,0),p("b","Transición a la etapa siguiente",0,1,.01,0)],animation:{key:"a",from:0,to:4}},
  ...advancedDefinitions,
@@ -32,7 +32,7 @@ export function normalizeScience(kind:string,input:Partial<Record<Key,number>>&{
  const def=scienceDefinition(kind);if(!def)return null
  const out={a:0,b:0,c:0,d:0}
  for(const p of def.parameters){const v=input[p.key];const n=typeof v==="number"&&Number.isFinite(v)?v:p.initial;out[p.key]=Number((Math.max(p.min,Math.min(p.max,Math.round((n-p.min)/p.step)*p.step+p.min))).toFixed(6))}
- if(kind==="cell"&&(out.a===1||input.bioStyle==="schematic"))out.b=Math.min(6,out.b)
+ if(kind==="cell")out.b=Math.min(imageCellMax({...out,bioStyle:input.bioStyle}),out.b)
  if(kind==="lab-transfer")Object.assign(out,normalizeTransfer(out.a,out.b))
  if(kind==="atom")out.c=Math.max(out.a-18,Math.min(out.a,out.c))
  if(((kind==="mitosis"||kind==="digestion")&&out.a===4)||(kind==="meiosis"&&out.a===2))out.b=0
@@ -61,7 +61,7 @@ export function scienceHandles(m:Scene,w:number,h:number){
  if(m.type==="mitosis")add("science-control","Etapa celular",{x:90+Math.min(4,m.a+(m.bioStyle==="schematic"?0:m.b))*95,y:311})
  if(m.type==="forces"){add("science-applied","Fuerza aplicada",{x:340+m.b*1.6,y:168});add("science-opposed","Fuerza opuesta",{x:220-m.c*1.6,y:215})}
  if(m.type==="refraction")add("science-angle","Ángulo de incidencia",{x:280-120*Math.sin(m.c*Math.PI/180),y:175-120*Math.cos(m.c*Math.PI/180)})
- if(m.type==="cell"&&m.c!==1)add("science-cell","Seleccionar estructura",volumetricAnimal(m)?{x:369,y:animalPartRow(m.b)+1}:{x:392,y:77+34*m.b})
+ if(m.type==="cell"&&m.c!==1)add("science-cell","Seleccionar estructura",imageCell(m)?{x:369,y:cellImageRow(m,m.b)}:{x:392,y:77+34*m.b})
  const track=scienceTrack(m)
  if(track)add("science-track",track.label,{x:track.x+track.length*track.value/track.max,y:track.y})
  return handles
@@ -93,6 +93,6 @@ export function dragScienceHandle(m:Scene,p:Position,w:number,h:number,key="scie
  if((m.type==="lab-mix"&&key==="science-doser")||(m.type==="lab-density"&&key==="science-sample"))return normalizeScience(m.type,{...m,c:q.x})
  if(key==="science-spatial-rotate"&&spatialKinds.has(m.type))return normalizeScience(m.type,{...m,b:(q.x-467)*180/50,c:(120-q.y)*75/36})
  if(m.type==="lab-transfer"&&(key==="science-pipette"||key==="science-receiver"))return normalizeScience(m.type,{...m,[key==="science-pipette"?"c":"d"]:q.x})
- const patch=key==="science-applied"&&m.type==="forces"?{b:(q.x-340)/1.6}:key==="science-opposed"&&m.type==="forces"?{c:(220-q.x)/1.6}:key==="science-angle"&&m.type==="refraction"?{c:Math.atan2(280-q.x,175-q.y)*180/Math.PI}:key==="science-cell"&&m.type==="cell"?{b:volumetricAnimal(m)?(q.y-animalPartRow(0)-1)/21.7:(q.y-77)/34}:key==="science-track"&&track?m.type==="wave"?{d:value}:m.type==="circuit"?{a:value}:m.type==="atom"?{a:value+1}:{c:value}:m.type==="molecule"?{b:(q.x-475)*180/50,c:(120-q.y)*90/40}:m.type==="motion"?{c:(q.x-42)/48.3}:m.type==="mitosis"?{a:(q.x-90)/95}:{}
+ const patch=key==="science-applied"&&m.type==="forces"?{b:(q.x-340)/1.6}:key==="science-opposed"&&m.type==="forces"?{c:(220-q.x)/1.6}:key==="science-angle"&&m.type==="refraction"?{c:Math.atan2(280-q.x,175-q.y)*180/Math.PI}:key==="science-cell"&&m.type==="cell"?{b:imageCell(m)?(q.y-cellImageRow(m,0))/cellImageRowStep(m):(q.y-77)/34}:key==="science-track"&&track?m.type==="wave"?{d:value}:m.type==="circuit"?{a:value}:m.type==="atom"?{a:value+1}:{c:value}:m.type==="molecule"?{b:(q.x-475)*180/50,c:(120-q.y)*90/40}:m.type==="motion"?{c:(q.x-42)/48.3}:m.type==="mitosis"?{a:(q.x-90)/95}:{}
  return normalizeScience(m.type,{...m,...patch})
 }

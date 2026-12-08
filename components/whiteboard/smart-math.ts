@@ -1,4 +1,4 @@
-import { volumetricAnimal } from "./animal-cell"
+import { imageCellMax } from "./cell-image-atlas"
 import { normalizeInheritanceLab, type InheritanceLab } from "./inheritance-lab"
 import { biologyStyleKinds, normalizeBiologyStyle, type BiologyStyle } from "./biology-visuals"
 import { histogramLayout } from "./graph-workspace"
@@ -149,7 +149,7 @@ type Parameter={key:"a"|"b"|"c"|"d"|"e"|"f";label:string;min:number;max:number;s
 export function mathParameters(m:MathModel):Parameter[]{
  const p=(key:Parameter["key"],label:string,min=-20,max=20,step=.25):Parameter=>({key,label,min,max,step})
  const def=scienceDefinition(m.type)
- if(def)return m.type==="cell"&&!volumetricAnimal(m)?def.parameters.map(p=>p.key==="b"?{...p,max:6}:p):def.parameters
+ if(def)return m.type==="cell"?def.parameters.map(p=>p.key==="b"?{...p,max:imageCellMax(m)}:p):def.parameters
  switch(m.type){
  case "arithmetic":return [p("a","Primer número",-20,20,1),p("b","Segundo número",-20,20,1)]
  case "fraction":return [p("a","Numerador",0,12,1),p("b","Denominador",1,12,1)]
