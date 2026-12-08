@@ -13,7 +13,7 @@ export function BiologyHotspots({model,width,height,selectedId,onSelect}:{model:
  <title>{p.title}</title>
  {p.anchorX!==undefined&&p.anchorY!==undefined&&<path d={`M0 0 L${p.anchorX-p.x} ${p.anchorY-p.y}`} stroke="#075985" strokeWidth=".65" opacity=".7" pointerEvents="none"/>}
  <circle data-bio-hit="true" r={boneMode?skeletalHitRadius(p,points):8.5} fill="transparent"/>
- {!p.printed&&selectedId===p.id&&<circle r={boneMode?3.5:5} stroke="#b45309" strokeWidth="1" fill="none" pointerEvents="none"/>}
+ {selectedId===p.id&&(!p.printed||boneMode)&&<circle r={boneMode?3.5:5} stroke="#b45309" strokeWidth="1" fill="none" pointerEvents="none"/>}
  <circle data-bio-dot="true" r={boneMode?Math.min(selectedId===p.id?2.4:1.8,skeletalHitRadius(p,points)*.75):selectedId===p.id?3.2:2.5} fill={selectedId===p.id?"#d97706":"#075985"} stroke="white" strokeWidth=".9" opacity={p.printed?0:1} pointerEvents="none"/>
  </g>)}</svg>
 }

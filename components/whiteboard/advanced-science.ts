@@ -32,7 +32,7 @@ export const advancedDefinitions:Definition[]=[
  {kind:"neutralization",subject:"Química",label:"Laboratorio virtual: neutralización",parameters:[p("a","Ácido fuerte (mol/L)",.01,.1,.01,.1),p("b","Volumen ácido (mL)",10,50,5,25),p("c","Base fuerte (mol/L)",.01,.1,.01,.1),p("d","Volumen base añadido (mL)",0,100,1,0)],animation:sweep("d",0,100)},
  {kind:"mass-balance",subject:"Química",label:"Balance y conservación de masa",parameters:[p("a","Mol de carbono inicial",1,8,1,3),p("b","Mol de oxígeno inicial",1,8,1,4),p("c","Avance relativo",0,1,.05,0)],animation:sweep("c",0,1)},
  {kind:"respiration",subject:"Biología",label:"Respiración celular: balance global",parameters:[p("a","Glucosa disponible (mol)",0,5,.5,1),p("b","Oxígeno disponible (mol)",0,30,1,6),p("c","Avance relativo",0,1,.05,0)],animation:sweep("c",0,1)},
- {kind:"skeleton",subject:"Biología",label:"Anatomía humana: esqueleto y sistemas",parameters:[p("a","Región anatómica",0,4,1,0),p("b","Capas visibles",1,31,1,1),p("c","Vista regional",0,1,1,0),p("d","Transparencia de capas",0,1,.1,0)]}
+ {kind:"skeleton",subject:"Biología",label:"Anatomía humana: esqueleto y sistemas",parameters:[p("a","Región anatómica",0,4,1,0),p("b","Capas visibles",1,32,1,1),p("c","Vista regional",0,1,1,0),p("d","Transparencia de capas",0,1,.1,0)]}
 ]
 export const advancedKinds=new Set<string>(advancedDefinitions.map(d=>d.kind))
 export const G=9.81

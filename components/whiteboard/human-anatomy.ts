@@ -6,11 +6,11 @@ export const anatomyLayers=[
  {key:"respiratory",name:"Respiratorio",color:"#b67f9c",bit:16}
 ] as const
 export const anatomyRegions=["Cabeza y cuello","Columna y tronco","Tórax","Extremidades superiores","Pelvis y extremidades inferiores"]
-export const anatomyMask=(value:number)=>Math.max(1,Math.min(31,Math.round(Number.isFinite(value)?value:1)))
+export const anatomyMask=(value:number)=>Math.max(1,Math.min(32,Math.round(Number.isFinite(value)?value:1)))
 export function toggleAnatomyLayer(value:number,bit:number){
  const mask=anatomyMask(value)
  if(!anatomyLayers.some(l=>l.bit===bit))return mask
- return (mask^bit)||mask
+ return mask===32?bit:(mask^bit)||mask
 }
 export const anatomyFacts=[
  [["Cráneo y mandíbula","Protegen el encéfalo; la mandíbula permite masticar."],["Vértebras y discos","Sostienen el tronco y protegen la médula espinal."],["Costillas y esternón","Protegen corazón y pulmones; se movilizan al respirar."],["Húmero, radio y cúbito","Articulaciones del hombro, codo y muñeca; soporte de la mano."],["Pelvis, fémur, tibia y peroné","Transfieren cargas y permiten la locomoción."]],

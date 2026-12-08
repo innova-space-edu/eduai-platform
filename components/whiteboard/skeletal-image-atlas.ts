@@ -1,6 +1,7 @@
+import {renderedSystems,renderedSystemFor,renderedRegionViews,type AnatomyPoint} from "./anatomy-image-catalog"
 // Coordinates use the 750 × 1000 normalized space of the approved frontal illustration.
 export type SkeletalModel={type:string;a:number;b:number;c:number;bioStyle?:string;skeletalPart?:string}
-type Bone={id:string;title:string;region:number;u:number;v:number;zoom:number;description:string;detail:string}
+type Bone=AnatomyPoint
 const bone=(id:string,title:string,region:number,u:number,v:number,zoom:number,description:string,detail:string):Bone=>({id,title,region,u,v,zoom,description,detail})
 export const skeletalParts=[
  bone("skull","Cráneo",0,375,41,145,"Protege el encéfalo y aloja los órganos de los sentidos.","Los huesos del cráneo se unen principalmente por suturas."),
@@ -28,11 +29,16 @@ export const skeletalParts=[
  bone("metatarsals","Metatarsos",4,310,940,95,"Transmiten carga y participan en la propulsión.","Son cinco por pie."),
  bone("foot-phalanges","Falanges del pie",4,302,962,85,"Contribuyen al equilibrio y a la marcha.","Son catorce por pie.")
 ] as const
-export const skeletalImageMode=(m:SkeletalModel)=>m.type==="skeleton"&&m.b===1&&m.bioStyle!=="schematic"
-export const skeletalPartAt=(id:unknown)=>skeletalParts.find(p=>p.id===id)
+export const skeletalImageMode=(m:SkeletalModel)=>m.type==="skeleton"&&(m.b===1||!!renderedSystemFor(m.b))&&m.bioStyle!=="schematic"
+export const anatomyImageParts=(mask:number):readonly AnatomyPoint[]=>mask===1?skeletalParts:renderedSystemFor(mask)?.parts||[]
+export const skeletalPartAt=(id:unknown,mask?:number)=> (mask===undefined?[...skeletalParts,...renderedSystems.flatMap(s=>s.parts)]:anatomyImageParts(mask)).find(p=>p.id===id)
+export const anatomyImageWidth=(mask:number)=>mask===1?750:1000*1024/1536
+export const anatomyImageName=(mask:number)=>mask===1?"Óseo":renderedSystemFor(mask)?.name||"Óseo"
+export const anatomyImageKey=(mask:number)=>mask===1?"skeletal":renderedSystemFor(mask)?.key||"skeletal"
 export const skeletalFrame={x:18,y:46,w:285,h:274}
 export const skeletalRegionViews:readonly (readonly [number,number,number,number])[]=[[290,0,170,180],[295,130,160,325],[235,160,280,205],[115,160,520,430],[255,385,240,610]]
-export function skeletalView(m:SkeletalModel){if(m.c!==1)return [0,0,750,1000] as const;const p=skeletalPartAt(m.skeletalPart);if(p&&p.region===m.a){const z=p.zoom;return [Math.max(0,Math.min(750-z,p.u-z/2)),Math.max(0,Math.min(1000-z,p.v-z/2)),z,z] as const}return skeletalRegionViews[Math.max(0,Math.min(4,Math.round(m.a)))]}
-export function skeletalPoints(m:SkeletalModel){const [x,y,w,h]=skeletalView(m),f=skeletalFrame,s=Math.min(f.w/w,f.h/h),ox=f.x+(f.w-w*s)/2,oy=f.y+(f.h-h*s)/2;return skeletalParts.filter(p=>p.u>=x&&p.u<=x+w&&p.v>=y&&p.v<=y+h).map(p=>({...p,x:ox+(p.u-x)*s,y:oy+(p.v-y)*s}))}
+export function skeletalDetailView(p:AnatomyPoint,mask:number){const z=p.zoom,w=anatomyImageWidth(mask);return [Math.max(0,Math.min(w-z,p.u-z/2)),Math.max(0,Math.min(1000-z,p.v-z/2)),z,z] as const}
+export function skeletalView(m:SkeletalModel){if(m.c!==1)return [0,0,anatomyImageWidth(m.b),1000] as const;const p=skeletalPartAt(m.skeletalPart,m.b);if(p&&p.region===m.a)return skeletalDetailView(p,m.b);return (m.b===1?skeletalRegionViews:renderedRegionViews)[Math.max(0,Math.min(4,Math.round(m.a)))]}
+export function skeletalPoints(m:SkeletalModel){const [x,y,w,h]=skeletalView(m),f=skeletalFrame,s=Math.min(f.w/w,f.h/h),ox=f.x+(f.w-w*s)/2,oy=f.y+(f.h-h*s)/2;return anatomyImageParts(m.b).filter(p=>p.u>=x&&p.u<=x+w&&p.v>=y&&p.v<=y+h).map(p=>({...p,x:ox+(p.u-x)*s,y:oy+(p.v-y)*s}))}
 
 export function skeletalHitRadius(p:{id:string;x:number;y:number},points:readonly {id:string;x:number;y:number}[]){const nearest=Math.min(18,...points.filter(q=>q.id!==p.id).map(q=>Math.hypot(q.x-p.x,q.y-p.y)));return Math.max(.5,Math.min(8,nearest*.45))}
