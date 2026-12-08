@@ -1,3 +1,4 @@
+import { anatomyLayers,anatomyMask,toggleAnatomyLayer,anatomyFacts } from "../components/whiteboard/human-anatomy"
 import { cardiacCycle, respiratoryCycle } from "../components/whiteboard/cardiorespiratory"
 import { neuralState } from "../components/whiteboard/NeuralSignalingScene"
 import { inheritanceSummary,simulateInheritance,normalizeInheritanceLab,inheritanceCSV } from "../components/whiteboard/inheritance-lab"
@@ -597,3 +598,27 @@ for(const kind of ["heart","lung"]){
  assert(!render({...base,bioStyle:"schematic"},"cardio-legacy-"+kind).includes("data-cardiorespiratory"))
 }
 console.log("[cardiorespiratory] 1818 cycle evaluations, 18 scene states, four valves and preserved output calculations")
+
+const anatomicalBase=scienceTemplates.find(([k])=>k==="skeleton")![2]
+assert.equal(normalizeMath({...anatomicalBase,b:0})?.b,1)
+assert.equal(anatomyMask(0),1)
+assert.equal(toggleAnatomyLayer(1,1),1)
+assert.equal(toggleAnatomyLayer(1,2),3)
+assert.equal(toggleAnatomyLayer(31,16),15)
+assert.equal(toggleAnatomyLayer(1,32),1)
+for(let b=1;b<=31;b++){
+ const model=normalizeMath({...anatomicalBase,b})!
+ const svg=render(model,"anatomical-mask-"+b)
+ assert(svg.includes('data-human-anatomy="'+b+'"'))
+ for(const l of anatomyLayers)assert.equal(svg.includes('data-anatomy-layer="'+l.key+'"'),(b&l.bit)!==0)
+ assert(!/NaN|Infinity/.test(svg))
+ assert.equal(normalizeMath(JSON.parse(JSON.stringify(model)))?.b,b)
+}
+for(let a=0;a<5;a++)for(const c of [0,1])for(const d of [0,1]){
+ const model=normalizeMath({...anatomicalBase,a,b:31,c,d})!,svg=render(model,"anatomical-region-"+a+c+d)
+ assert(!/NaN|Infinity/.test(svg))
+ assert.equal((svg.match(/data-anatomy-layer=/g)||[]).length,5)
+ assert(anatomyFacts.every(f=>f[a].length===2))
+}
+assert(!render({...anatomicalBase,bioStyle:"schematic"},"legacy-skeleton").includes("data-human-anatomy"))
+console.log("[human-anatomy] 31 independent layer combinations and 20 region/zoom/transparency render cases")
