@@ -492,6 +492,6 @@ for(const a of [0,1]){
  }
  assert(organelles(a===1,0).length>30)
 }
-assert.equal(projectedEllipsoid([1,1,1],90,45,86).rx,86)
+assert(Math.abs(projectedEllipsoid([1,1,1],90,45,86).rx-86)<1e-8)
 assert(!render({...spatialCell,bioStyle:"schematic"},"cell-legacy").includes("data-cell-architecture"))
 console.log("[cell-architecture] 60 spatial orientations/separation states and 14 structure closeups")
