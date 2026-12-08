@@ -1,3 +1,4 @@
+import { animalPartAt } from "./animal-cell"
 // Stable coordinates and scales shared by the renderer and pointer handles.
 export function motionScale(v:number,a:number){return Math.max(1,...Array.from({length:101},(_,i)=>Math.abs(v*i/10+a*(i/10)**2/2)))}
 export function reactionScale(h:number,o:number){return Math.max(1,h,o,Math.min(h,2*o))}
@@ -31,5 +32,5 @@ export function projectMolecule(molecule:Molecule,azimuth:number,elevation:numbe
  })
 }
 export const cellPartLabels=["Núcleo","Membrana plasmática","Mitocondria","Ribosomas / cloroplastos","Citoplasma / vacuola","Retículo endoplasmático","Aparato de Golgi"] as const
-export function cellPartName(plant:boolean,index:number){return index===3?(plant?"Cloroplastos":"Ribosomas"):index===4?(plant?"Vacuola central":"Citoplasma"):cellPartLabels[index]}
+export function cellPartName(plant:boolean,index:number){return !plant&&index>6?animalPartAt(index).title:index===3?(plant?"Cloroplastos":"Ribosomas"):index===4?(plant?"Vacuola central":"Citoplasma"):cellPartLabels[index]}
 export const mitosisDescriptions=["ADN duplicado antes de la división","Condensación y formación del huso","Cromosomas alineados en el ecuador","Separación de cromátidas hermanas","Dos núcleos y división del citoplasma"] as const

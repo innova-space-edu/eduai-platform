@@ -60,7 +60,7 @@ export function AnimalCellScene({model:m,uid}:{model:MathModel;uid:string}){
  {select("lysosome",<g><g transform="translate(79 177) scale(.86)">{lysosome()}</g><g transform="translate(228 296) scale(.75)">{lysosome()}</g></g>)}
  {select("ribosome",<g>{Array.from({length:rich?76:40},(_,i)=>{const [x,y]=polar(i,rich?76:40,152,114);return Math.hypot(x+51,y+36)<65?null:<g key={i}>{sphere(196+x,185+y,1.4+i%3*.42,"rib")}</g>})}{sphere(309,165,2.8,"rib")}</g>)}
  </g>
- <path d={outline} fill="none" stroke={paint("rim")} strokeWidth="6" pointerEvents="none"/>
+ <path d={outline} fill="none" stroke={paint("rim")} strokeWidth="6" pointerEvents="none"/><circle cx={k.x} cy={k.y} r="6.5" fill="none" stroke="#fff" strokeWidth="2" pointerEvents="none"/><circle cx={k.x} cy={k.y} r="5" fill="none" stroke="#a76108" strokeWidth="1" pointerEvents="none"/>
  </g>}
  <rect x="375" y="40" width="176" height="285" rx="9" fill="#fff" stroke="#cbdbe2"/>
  {animalParts.map((p,i)=><g key={p.id} data-cell-part={p.id} role="button" tabIndex={0} aria-label={"Seleccionar "+p.title} aria-pressed={p.id===k.id} style={{cursor:"pointer"}}><rect x="379" y={animalPartRow(i)-9} width="168" height="20" rx="4" fill={p.id===k.id?"#e9defd":"#fff"} stroke={p.id===k.id?"#a475d8":"#edf2f6"} strokeWidth=".7"/><circle cx="388" cy={animalPartRow(i)+1} r="4.5" fill={p.color}/><text x="397" y={animalPartRow(i)+4} fontSize={p.title.length>26?8.5:10} fill={p.id===k.id?"#54278a":"#24364c"} fontWeight={p.id===k.id?700:500}>{p.title}</text></g>)}
