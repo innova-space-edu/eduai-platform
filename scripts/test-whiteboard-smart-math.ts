@@ -1,3 +1,4 @@
+import { neuralState } from "../components/whiteboard/NeuralSignalingScene"
 import { inheritanceSummary,simulateInheritance,normalizeInheritanceLab,inheritanceCSV } from "../components/whiteboard/inheritance-lab"
 import { divisionProgress, divisionFrame } from "../components/whiteboard/CellDivisionScene"
 import { organelles, projectedEllipsoid } from "../components/whiteboard/SpatialCellAtlas"
@@ -536,3 +537,25 @@ assert.equal(inheritanceSummary(0,0,[0,0,1]).incompatible,true)
 assert.equal(inheritanceSummary(1,1,[1,1,1]).chiSquare,null)
 assert.deepEqual(normalizeInheritanceLab({observed:[-1,2.8,Infinity],sampleSize:9999,seed:0}),{observed:[0,3,0],sampleSize:1000,seed:1})
 console.log("[inheritance-lab] nine crosses, reproducible counts, chi-square applicability and persisted data")
+
+const neuralBase=scienceTemplates.find(([k])=>k==="neuron")![2]
+for(const c of [0,1,2])for(const b of [0,1])for(const d of [0,1])for(const a of [0,.1,.25,.5,.65,.8,1]){
+ const m=normalizeMath({...neuralBase,a,b,c,d})!,svg=render(m,"neuron-"+[a,b,c,d].join("-"))
+ assert(svg.includes('data-neural-signaling="'+c+'"'))
+ assert.equal(svg.includes('data-synapse="chemical"'),d===1)
+ assert(!/NaN|Infinity/.test(svg))
+ assert.equal(normalizeMath(JSON.parse(JSON.stringify(m)))?.c,c)
+}
+assert.equal(neuralState(0).voltage,-70)
+assert(Math.abs(neuralState(.12+.55*.43).voltage-30)<1e-6)
+assert.equal(neuralState(1).binding,1)
+assert.equal(neuralState(0).release,0)
+assert.equal(neuralState(.10).axon,0)
+assert.equal(neuralState(.63).axon,1)
+assert.equal(neuralState(.63).release,0)
+assert.equal(neuralState(.80).release,1)
+assert.equal(neuralState(.80).binding,0)
+assert.equal(neuralState(.67).t,1)
+for(let i=0;i<=1000;i++){const s=neuralState(i/1000);for(const v of [s.t,s.axon,s.release,s.binding])assert(v>=0&&v<=1)}
+assert(!render({...neuralBase,bioStyle:"schematic"},"legacy-neuron").includes("data-neural-signaling"))
+console.log("[neural-signaling] 84 morphology/myelin/view/progress combinations and conceptual voltage curve")
