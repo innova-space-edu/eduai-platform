@@ -76,6 +76,18 @@ jobs:
       - name: Whiteboard integrity
         run: npm run test:whiteboard
 
+      - name: Whiteboard browser component regression
+        run: node scripts/test-whiteboard-browser.mjs
+
+      - name: Whiteboard browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: whiteboard-browser-evidence
+          path: ${{ runner.temp }}/whiteboard-browser
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Voice replication access and no-HF regression
         run: node scripts/test-admin-voice-replication.mjs
 
