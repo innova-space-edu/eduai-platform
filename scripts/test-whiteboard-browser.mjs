@@ -40,7 +40,7 @@ const installed=[process.env.CHROME_BIN,"/usr/bin/google-chrome","/usr/bin/chrom
 const browser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true})
 const errors=[],warnings=[]
 try{
- const page=await browser.newPage()
+ let page=await browser.newPage()
  page.on("pageerror",e=>errors.push(String(e)))
  await page.setViewport({width:1280,height:800})
  await page.setContent(html)
@@ -75,7 +75,14 @@ try{
  await summary.click();await page.waitForFunction(()=>!document.querySelector("details").open)
  await summary.click();await page.waitForFunction(()=>document.querySelector("details").open)
  assert.equal(await page.$eval('input[aria-label="Dato de prueba"]',e=>e.value),"25")
+ // A mobile viewport can trigger a browser reload; use an independent page and mount the fixture again.
+ await page.close()
+ page=await browser.newPage()
+ page.on("pageerror",e=>errors.push(String(e)))
  await page.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:1})
+ await page.setContent(html)
+ await page.addScriptTag({content:result.outputFiles[0].text})
+ await page.waitForSelector("main[data-kind]")
  for(const kind of ["photosynthesis","respiration","cell","cell-space","mitosis","meiosis","dna","punnett","neuron","heart","lung","skeleton"]){await select(kind);await verify(kind)}
  await page.screenshot({path:join(directory,"anatomy-mobile.png")})
  await select("heart")
