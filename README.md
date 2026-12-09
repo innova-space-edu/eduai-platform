@@ -19,23 +19,22 @@
 
 ---
 
-## Estado del proyecto — 8 de diciembre de 2026
+## Estado del proyecto — 9 de diciembre de 2026
 
-Stack verificado en `package.json`: Next.js 16.4.2, React 19.2.3 y Node.js 22.x. Los conteos históricos de abajo son una referencia del 28 de septiembre de 2026, no un inventario actualizado.
+Inventario funcional de `main`, posterior al [PR #392](https://github.com/innova-space-edu/eduai-platform/pull/392). El código disponible no equivale a certificación de todos los servicios en producción: las capacidades dependen de permisos, proveedores, configuración, cuotas y hardware.
 
-| Indicador | Estado |
-|---|---:|
-| Páginas de aplicación `page.tsx` | **116** |
-| Rutas API `route.ts` | **177** |
-| Endpoints bajo `/api/agents` | **57** |
-| Agentes y espacios visibles en `/agentes` | **21** |
-| Herramientas ejecutables del Superagente | **16** |
-| Rutas del área Creator Hub | **34** |
-| Archivos SQL incluidos en el repositorio | **61** |
-| Runtime | **Next.js 16.4.2 · React 19.2.3 · Node 22 · TypeScript 5** |
-| Base de datos y autenticación | **Supabase / PostgreSQL** |
+| Indicador comprobado | Valor | Fuente |
+|---|---:|---|
+| Entradas de Agentes | **23** | [Catálogo](app/agentes/page.tsx) |
+| Destinos de navegación registrados en Claw | **28** | [Mapa](lib/superagent/eduai-map.ts) |
+| Definiciones de herramientas de Claw | **16** | [Registro](lib/superagent/tool-registry.ts) |
+| Formatos y accesos de Creator Hub | Ver catálogo | [Catálogo](components/creator-hub/catalog.ts) |
+| Runtime | Next.js 16.4.2 · React 19.2.3 · Node 22 · TypeScript 5 | [package.json](package.json) |
+| Datos y autenticación | Supabase / PostgreSQL | [Migraciones](supabase/migrations/) |
 
-> Los conteos históricos requieren una nueva auditoría automatizada; no deben interpretarse como totales actuales. Gestión Docente fue retirada de la navegación de EDUAI en el PR #389; la URL heredada vuelve al dashboard y el portal independiente no fue eliminado.
+Los conteos de 116 páginas, 177 APIs, 57 endpoints de agentes, 34 rutas Creator Hub y 61 SQL corresponden al 28 de septiembre de 2026; son históricos, no un inventario actual. Falta recertificar el árbol completo y los tamaños reales. Gestión Docente fue retirada de la navegación en el PR #389; la ruta heredada redirige al dashboard y su portal independiente no fue eliminado.
+
+**Contenido:** [Agentes](#agentes-y-espacios-visibles) · [Evaluaciones](#evaluaciones) · [Formularios](#formularios-studio) · [Pizarra](#pizarra-interactiva-y-cuaderno-creativo) · [IA local](#eduai-local-model-lab-y-entrenamiento) · [Desarrollo](#desarrollo) · [Infraestructura Dell + Cloudflare](#hoja-de-ruta--infraestructura-propia-dell--cloudflare-8-de-diciembre-de-2026).
 
 ---
 
@@ -118,7 +117,7 @@ La selección explícita de una herramienta se valida nuevamente en el backend a
 
 # Herramientas actuales de Claw
 
-El inventario histórico del registro central incluye estas herramientas; consultar el registro para el catálogo vigente:
+El registro central contiene estas 16 definiciones; la ejecución depende de permisos y habilitaciones:
 
 ```text
 generate_exam_questions
@@ -145,31 +144,35 @@ Las herramientas pueden utilizar APIs internas de EDUAI y el Gateway de IA mante
 
 # Agentes y espacios visibles
 
-Inventario de referencia de entradas de `/agentes`; consultar el código para el catálogo vigente:
+Inventario de las 23 entradas del catálogo de `/agentes`, verificado en el código. Los accesos adicionales no se cuentan nuevamente como agentes:
 
 | # | Agente / espacio | Ruta | Función |
 |---:|---|---|---|
-| 1 | Planificador | `/educador` | Planificación docente y currículo MINEDUC |
-| 2 | Investigador | `/investigador` | Investigación, búsqueda y síntesis |
-| 3 | Redactor | `/redactor` | Documentos, informes y escritura |
-| 4 | Matemático | `/matematico` | Resolución matemática y LaTeX |
-| 5 | Pizarra interactiva | `/pizarra-interactiva` | Cuaderno digital, dibujo y gráficos |
+| 1 | Planificador | `/educador` | Planificación y currículo MINEDUC |
+| 2 | Investigador | `/investigador` | Investigación y síntesis |
+| 3 | Redactor | `/redactor` | Documentos e informes |
+| 4 | Matemático | `/matematico` | Resolución y LaTeX |
+| 5 | Pizarra interactiva | `/pizarra-interactiva` | Cuaderno, geometría, simulaciones y multitáctil |
 | 6 | Cuaderno creativo | `/cuaderno-creativo` | Dibujo, pintura y plantillas |
-| 7 | Traductor | `/traductor` | Traducción y voz |
+| 7 | Traductor | `/traductor` | Traducción y voz MIRA |
 | 8 | Chat Paper | `/paper` | Conversación con documentos PDF |
-| 9 | Examen | `/examen` | Ejecución de evaluaciones |
+| 9 | Examen | `/examen` | Simulacros y retroalimentación |
 | 10 | Exámenes Docente | `/examen/docente` | Creación y administración de evaluaciones |
-| 11 | Open EDUAI Work | `/chat-global` | Espacio integral de trabajo |
-| 12 | EDUAI Music | `/music` | Reproducción, listas y música de apoyo |
-| 13 | Creator Hub | `/creator-hub` | Creación de productos educativos |
-| 14 | Audio Lab | `/audio-lab` | Transcripción, audio y voz |
-| 15 | Image Studio | `/image-studio` | Generación y reutilización de imágenes |
-| 16 | Video Studio | `/video-studio` | Generación y seguimiento de videos |
-| 17 | Galería | `/galeria` | Recursos visuales generados |
-| 18 | Ranking | `/ranking` | XP, rachas y gamificación |
-| 19 | Workspace | `/workspace` | Organización de proyectos |
-| 20 | Biblioteca | `/biblioteca` | Catálogo y lectura digital |
-| 21 | Repositorio | `/repositorio` | Organización y distribución de recursos |
+| 11 | Formularios Studio | `/formularios` | Encuestas, entrevistas, registros y análisis |
+| 12 | Open EDUAI Work | `/chat-global` | Trabajo con fuentes y agentes |
+| 13 | EduAI Music | `/music` | Música y listas |
+| 14 | Creator Hub | `/creator-hub` | Creación de materiales |
+| 15 | Editor Multimedia | `/multimedia-studio` | Edición de audio y video |
+| 16 | Audio Lab | `/audio-lab` | Transcripción, narración y voz |
+| 17 | Image Studio | `/image-studio` | Generación de imágenes |
+| 18 | Video Studio | `/video-studio` | Generación y seguimiento de videos |
+| 19 | Galería | `/galeria` | Recursos visuales |
+| 20 | Ranking | `/ranking` | XP y gamificación |
+| 21 | Workspace | `/workspace` | Organización de proyectos |
+| 22 | Biblioteca | `/biblioteca` | Catálogo y lectura |
+| 23 | Nube EDUAI | `/repositorio` | Organización y distribución de recursos |
+
+**Otros espacios:** dashboard y Claw (`/dashboard`, `/superagent`), sesiones y Study Hub (`/sessions`, `/study`), notebooks (`/notebooks`), PDF grandes (`/paper-large`), MIRA (`/mira`), QR Studio (`/qr-studio`), colaboración (`/collab`), chat (`/chat`), AI Social (`/ai-social`), perfil (`/profile`) y administración privada (`/admin`, `/admin/model-lab`).
 
 ---
 
@@ -189,7 +192,11 @@ Incluye, entre otras funciones:
 - soporte PIE/NEE;
 - vista previa editable;
 - exportación documental;
-- validación curricular durante el build.
+- validación curricular durante el build;
+- calendario lectivo chileno, fechas de clases, recesos y planificación mensual, semestral y anual;
+- biblioteca de planificaciones y exportación editable.
+
+Código: [calendario](lib/chile-school-calendar.ts) y [pruebas](scripts/test-chile-school-calendar.ts).
 
 ### Educación Parvularia
 
@@ -228,7 +235,10 @@ Principales capacidades:
 - resultados;
 - re-evaluación de respuestas matemáticas;
 - configuración de acceso;
-- APIs diferenciadas para examen y examen docente.
+- APIs diferenciadas para examen y examen docente;
+- entrada verificada, códigos y enlaces, recuperación de intentos, autoguardado y entrega idempotente;
+- cuaderno manuscrito con reconocimiento LaTeX al guardar o entregar; conservación del dibujo aunque falle el reconocimiento;
+- tabla periódica, preguntas de diversas asignaturas y revisión de respuestas construidas.
 
 Rutas principales:
 
@@ -250,6 +260,14 @@ Entre las APIs relacionadas se encuentran:
 /api/agents/examen
 /api/agents/examen-docente
 ```
+
+---
+
+# Formularios Studio
+
+[`/formularios`](app/formularios/page.tsx) permite crear encuestas, entrevistas, registros, listas de cotejo, tickets de salida y evaluaciones con asistencia IA. Incluye edición de preguntas, borradores, publicación y cierre, enlaces públicos `/f/[slug]`, avisos de consentimiento, historial de preguntas, tablas y estadísticas de respuestas, gráficos y exportación CSV/JSON/LaTeX, tablas compatibles con Excel y tickets en PDF.
+
+Fuentes: [editor](app/formularios/page.tsx), [vista pública](app/f/[slug]/page.tsx), [modelo](lib/forms/model.ts). Las estadísticas reflejan el conjunto de respuestas mostrado, sujeto a límites y permisos.
 
 ---
 
@@ -281,7 +299,7 @@ El área cubre formatos y flujos como:
 - materiales reutilizables;
 - compartir resultados.
 
-Creator Hub mantiene proyectos, versiones y flujos de creación diferenciados por formato.
+Creator Hub mantiene proyectos, versiones y flujos de creación diferenciados por formato. El [catálogo](components/creator-hub/catalog.ts) incluye también tablas editables, Cornell, glosarios, solucionarios, tickets de salida, listas de cotejo, fichas de laboratorio y análisis de videos públicos de YouTube. Los accesos especializados incluyen materiales, mangas e historietas, plantillas, laboratorios multimedia, QR, Audio Lab Pro, perfiles de voz, galería, notebooks e investigación. Exportación por formato: PDF, PNG, JPG, PPTX, Excel, CSV o MP3 según editor.
 
 ---
 
@@ -305,6 +323,12 @@ Está pensado para tareas que requieren más contexto o combinan varias capacida
 
 ---
 
+# Study Hub y aprendizaje autónomo
+
+Las sesiones de estudio (`/study`, `/sessions`) organizan teoría, ejemplos, ejercicios, resúmenes y acompañamiento socrático. El historial y las metas semanales, quizzes y flashcards editables, perfil y ranking apoyan el seguimiento del aprendizaje.
+
+---
+
 # Notebooks, RAG y documentos
 
 EDUAI incluye espacios orientados al trabajo con información y fuentes:
@@ -317,7 +341,12 @@ EDUAI incluye espacios orientados al trabajo con información y fuentes:
 - conversación contextual;
 - recuperación de información;
 - chat asociado a cada notebook;
-- integración con documentos.
+- integración con documentos;
+- fuentes URL, PDF, DOCX, TXT, texto y resultados de búsqueda; análisis de YouTube en ingestión cuando está disponible;
+- fragmentación, estados de procesamiento, citas por fuente, resúmenes, conceptos, glosarios y contexto reutilizable;
+- generación de infografías, mapas mentales, presentaciones, quizzes, flashcards, líneas temporales, podcast, Cornell, glosarios, cuentos y planificaciones desde fuentes.
+
+Ver [tipos](lib/notebook/types.ts) e [ingestión](app/api/notebooks/[id]/ingest/route.ts). No se afirma un máximo de fuentes sin verificar el límite efectivo.
 
 ### Chat Paper
 
@@ -327,7 +356,8 @@ EDUAI incluye espacios orientados al trabajo con información y fuentes:
 - lectura asistida;
 - preguntas sobre el documento;
 - síntesis;
-- procesamiento estructurado.
+- procesamiento estructurado y OCR según pipeline habilitado;
+- carga reanudable de PDF grandes (`/paper-large`), límite de interfaz de 250 MiB sujeto al backend y almacenamiento.
 
 ### Investigación
 
@@ -356,7 +386,8 @@ Incluye flujos de:
 - recursos;
 - compartir;
 - acceso público controlado;
-- carga directa cuando la infraestructura está disponible.
+- carga directa cuando la infraestructura está disponible;
+- Nube EDUAI como nombre visible del repositorio, enlaces por token, recursos públicos, moderación y recursos de YouTube.
 
 ### Workspace — `/workspace`
 
@@ -383,7 +414,24 @@ Funciona como un cuaderno digital multipágina con:
 - cámara;
 - recursos generados por IA;
 - organización de páginas;
-- exportación.
+- importación, exportación, biblioteca de cuadernos, guardado local y sincronización autenticada;
+- panel único compacto, controles desplegables, modo clase protegido y modo laboratorio, guía inicial y propiedades mediante doble toque;
+- geometría 2D y 3D con rotación, redes/despliegues, vértices editables, métricas y dimensiones;
+- gráficos de funciones, estadística, coordenadas, series de datos, ejes y parámetros editables;
+- lápiz, resaltador, borrador, dibujo inteligente, bocetos, fórmulas y ejercicios bajo demanda;
+- simulaciones de física (movimiento, fuerzas, ondas, óptica, circuitos), química (átomos, moléculas, estequiometría, reactivo limitante y modelos de laboratorio) y biología (células, genética, órganos, sistemas anatómicos, mitosis y meiosis); mediciones, datos y animaciones según modelo.
+
+### Multi-Touch — PR #392
+
+- Motor de contactos independientes, máximo configurable de 2, 5, 10, 20 o 40 y adaptación a la capacidad declarada del dispositivo.
+- Escritura y resaltado en paralelo, movimiento de objetos independientes y manipulación simultánea de vértices o controles matemáticos compatibles.
+- Pellizco y rotación de objetos con dos dedos; navegación del lienzo en modo específico.
+- Modos varios estudiantes, individual y navegación. Engranaje discreto en la esquina superior derecha, sin texto ni contador permanente; configuración oculta por defecto.
+- Historial agrupado, cancelación y limpieza de capturas, con conservación del esquema de cuadernos.
+
+**Verificación:** integridad y navegador del PR #392 aprobaron, incluida la prueba de 40 punteros sintéticos, movimientos independientes, vértices, cancelación e historial. No certifica 40 contactos físicos. Pendientes: sensibilidad a presión, rechazo de palma, gestos globales de 3–5 dedos y escritura/transformación simultáneas en la misma sesión. El laboratorio químico libre de mezcla arbitraria tampoco se declara terminado.
+
+Código: [motor](components/whiteboard/WhiteboardMathStudio.tsx), [modelos científicos](components/whiteboard/science-models.ts), [pruebas](scripts/test-whiteboard-browser.mjs).
 
 ## Cuaderno Creativo
 
@@ -416,7 +464,9 @@ El chat principal también puede dictar mensajes por micrófono y enviar el audi
 
 ## MIRA
 
-EDUAI incorpora MIRA para interacción asistida y voz, con endpoints específicos para voz y traducción.
+EDUAI incorpora MIRA (`/mira`) para interacción asistida, voz en vivo y traducción. Audio Lab incluye perfiles de voz y narración mediante Edge TTS y Gemini TTS según configuración. La replicación requiere autorización; incluye gateway de audio y alternativas experimentales Chatterbox mediante notebooks privados Kaggle/Colab. No se garantiza GPU permanente ni perfil listo por abrir un notebook.
+
+Documentación: [replicación](docs/EDUAI_ADMIN_VOICE_REPLICATION_NO_HF.md), [gateway Google](services/google-audio-gateway/README.md), [Chatterbox](services/eduai-voice-chatterbox/README.md), [Kaggle](docs/EDUAI_KAGGLE_VOZ_MANUAL.md).
 
 ---
 
@@ -463,7 +513,7 @@ Dispone de:
 
 `/multimedia-studio`
 
-Área destinada a edición y procesamiento multimedia, con soporte para proyectos, audio y monitorización de medios.
+Área de edición y procesamiento multimedia, biblioteca de proyectos y carpetas, forma de onda, edición y monitorización de audio, procesamiento y exportación mediante Web Audio y MediaBunny. Las capacidades dependen del equipo, proveedor y plan.
 
 ---
 
@@ -478,8 +528,9 @@ Incluye reproductor de música orientado a EDUAI con:
 - favoritos;
 - reproducción persistente;
 - navegación;
-- integración con fuentes externas;
-- uso como apoyo de concentración.
+- integración con YouTube, iTunes, Jamendo y Audius según configuración;
+- mezclas, colas, favoritos y aprendizaje de preferencias según las funciones habilitadas;
+- apoyo de concentración. La reproducción completa depende de las condiciones y permisos de cada fuente.
 
 Claw puede recomendar sesiones de música según el tipo de actividad.
 
@@ -489,7 +540,7 @@ Claw puede recomendar sesiones de música según el tipo de actividad.
 
 `/qr-studio`
 
-Permite generar recursos QR para compartir contenido, enlaces y materiales dentro del ecosistema.
+Permite generar QR para enlaces, textos, cuadernos, formularios y materiales; organizar colecciones y compartir recursos mediante enlaces cortos y QR descargables.
 
 ---
 
@@ -529,7 +580,7 @@ lib/superagent/
 - aplicar fallback entre proveedores compatibles;
 - gestionar contexto privado por usuario.
 
-El gateway soporta Google y proveedores compatibles con API estilo OpenAI según la configuración disponible.
+El gateway admite Google Gemini, Groq, OpenRouter, Cerebras, SambaNova y Together según adaptadores y configuración. El catálogo no implica una credencial, modelo, cuota o plan gratuito activo. Texto/JSON, streaming, imagen, audio y video tienen requisitos distintos. Consultar [catálogo](docs/AI_MODEL_REFRESH_2026-11.md) y [routing modular](docs/EDUAI_SAMBANOVA_MODULAR_ROUTING.md).
 
 ## Superagente
 
@@ -544,6 +595,26 @@ El gateway soporta Google y proveedores compatibles con API estilo OpenAI según
 - mapa de páginas;
 - flujos sociales;
 - skills.
+
+---
+
+# EDUAI Local, Model Lab y entrenamiento
+
+La capa local de contingencia y el laboratorio privado `/admin/model-lab` incluyen:
+
+| Componente | Alcance |
+|---|---|
+| Runtime local | wllama, GGUF, CPU/WASM y WebGPU cuando el equipo y motor lo permiten; selección por memoria. |
+| Catálogo | Modelos base pequeños y variantes mayores, descargas y caché controladas; no equivale a pesos propios entrenados. |
+| Knowledge Pack / RAG | Corpus de código y documentación, fragmentado, cacheable, recuperación de evidencia e identificación de versión. |
+| Model Factory | Perfiles objetivo Nano 350M, Lite 1.2B y Performance 2.6B; LoRA/QLoRA, GGUF, evaluación y promoción controlada. |
+| Efficiency Adapter | Prototipo aislado de admisión por hardware, RAM/VRAM y caché; Bonsai/PTQ1_0 no es ejecutable por el wllama actual; SSD no sustituye RAM. |
+| Entrenamiento | Contribuciones autorizadas, filtros de privacidad, comparación A/B, revisión, datasets y notebooks GPU privados; no recopilar por defecto datos escolares o conversaciones privadas. |
+| Brain AI | Núcleo, memoria, planificación, reflexión, trazas y aprendizaje continuo experimental con Shadow Mode y gates de producción. |
+
+Los candidatos deben superar benchmarks, seguridad y aceptación antes de sustituir un modelo estable. MaleCNS es un proyecto científico independiente: EDUAI separa conocimiento público de fuentes experimentales, sin afirmar que sus pesos sean el motor productivo.
+
+Referencias: [Model Factory](training/eduai-local/README.md), [Efficiency Adapter](docs/EDUAI_EFFICIENCY_ADAPTER.md), [Kaggle](docs/eduai-training-kaggle.md), [catálogo local](lib/ai/local/eduai-local-models.ts), [Brain AI](lib/brain-ai/), [MaleCNS](lib/eduai/malecns-source-boundary.ts).
 
 ---
 
@@ -578,7 +649,10 @@ El proyecto aplica controles en distintas capas:
 - guardrails del Superagente;
 - validaciones de archivos;
 - controles de seguridad para audio y perfiles de voz;
-- páginas de privacidad, términos, seguridad y gobernanza IA.
+- páginas de privacidad, términos, seguridad y gobernanza IA;
+- consentimiento persistente por versión, autorización familiar e institucional verificada para menores cuando corresponda, acceso y revocación;
+- permisos diferenciados para contribuciones de entrenamiento, IA y replicación de voz;
+- límites de solicitudes, rutas protegidas y RLS; las políticas se verifican en servidor.
 
 Rutas informativas:
 
@@ -596,7 +670,7 @@ Rutas informativas:
 
 `/admin` contiene herramientas restringidas para administración de la plataforma, usuarios, seguridad, métricas y operación.
 
-Las funciones internas de administración no forman parte de la documentación funcional pública del producto.
+Incluye administración de usuarios, estudiantes, reportes, registros, actas familiares y de privacidad, códigos de examen, métricas, AI Core, Model Lab y Brain AI. Las operaciones requieren autorización; no se exponen secretos ni datos personales.
 
 ---
 
@@ -641,18 +715,23 @@ app/
   dashboard/
   educador/
   examen/
+  formularios/
   galeria/
   image-studio/
   investigador/
   matematico/
+  mira/
   multimedia-studio/
   music/
   notebooks/
   paper/
+  paper-large/
   pizarra-interactiva/
   qr-studio/
   redactor/
   repositorio/
+  sessions/
+  study/
   superagent/
   traductor/
   video-studio/
@@ -665,17 +744,20 @@ lib/
   superagent/
 scripts/
 supabase/
+services/
+notebooks/
 training/
+docs/
 ```
 
 ---
 
 # Desarrollo
 
-Instalar dependencias:
+Usar Node.js 22.x e instalar desde el lockfile. Configurar variables autorizadas en el entorno, nunca credenciales en Git.
 
 ```bash
-npm install
+npm ci
 ```
 
 Entorno de desarrollo:
@@ -709,6 +791,12 @@ npm run test:whiteboard
 npm run test:repository
 npm run test:paper
 npm run test:mira
+npm run test:ai-core
+npm run test:training
+npm run test:planning-export
+npm run test:school-calendar
+npm run test:planning-library
+node scripts/test-whiteboard-browser.mjs
 ```
 
 ---
@@ -800,6 +888,14 @@ Los 500 GB de sistema y bases se reservan en SSD; los 5400 GB restantes son arch
 Propuesta operativa: copias diarias y WAL/PITR para bases críticas si la configuración lo permite, retención diaria/semanal/mensual, restauración periódica, manifiestos SHA-256 de archivos y registros de release. Objetivos iniciales a certificar: RPO de 1 h y RTO de 4 h para bases críticas, RPO de 24 h para archivos generales. Ningún borrado de origen hasta validar equivalencia y recuperación. Mantener secretos fuera de Git, cifrado, controles de acceso por aplicación y caché privada deshabilitada. Cloudflare Free limita la carga por solicitud a 100 MB: usar fragmentos autenticados y reanudables cuando corresponda.
 
 Referencias: [Next.js self-hosting](https://nextjs.org/docs/app/guides/self-hosting), [Supabase self-hosted](https://supabase.com/docs/guides/self-hosting/docker), [restauración de Supabase](https://supabase.com/docs/guides/self-hosting/restore-from-platform), [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/), [límites de carga](https://developers.cloudflare.com/network/maximum-upload-size/).
+
+---
+
+# Integración, pruebas y estado operativo
+
+Los workflows [CI](.github/workflows/ci.yml) y [AI Core](.github/workflows/ai-core-validation.yml) verifican currículo, exámenes, pizarra, formularios, seguridad, voz, repositorio, TypeScript, auditoría de dependencias y compilaciones. Una prueba aislada no sustituye la verificación real de producción y hardware.
+
+Vercel y Supabase permanecen durante la transición; Dell + Cloudflare es la infraestructura objetivo, no una migración terminada. Los tamaños reales, costos, cuotas y servicios activos requieren medición directa. Mantener cambios agrupados, respaldos y rollback cuando correspondan y verificar cada release.
 
 ---
 
