@@ -134,7 +134,55 @@ try{
  assert(pos);await page.touchscreen.tap(pos.x+pos.width/2,pos.y+pos.height/2)
  await page.waitForFunction(()=>document.querySelector("main").dataset.playing==="true")
  await page.screenshot({path:join(directory,"heart-touch.png")})
+
+ // Exercise the real teaching components in a separate viewport fixture.
+ await page.close()
+ page=await browser.newPage()
+ page.on("pageerror",e=>errors.push(String(e)))
+ await page.setViewport({width:800,height:650})
+ const teachingSource=`
+ import React,{useRef,useState} from "react";
+ import {createRoot} from "react-dom/client";
+ import {TeachingOverlay,ClassroomTimer} from "./components/whiteboard/TeachingTools";
+ function Harness(){
+  const ref=useRef(null),[tool,setTool]=useState("off"),[timer,setTimer]=useState(false),[ink,setInk]=useState(0);
+  return <><select aria-label="Presentación" value={tool} onChange={e=>setTool(e.target.value)}>{["off","pan","laser","spotlight","curtain"].map(t=><option key={t}>{t}</option>)}</select><button id="open-timer" onClick={()=>setTimer(true)}>Tiempo</button><div id="viewport"><div id="scroller" ref={ref} onPointerDown={()=>setInk(n=>n+1)}><div style={{width:1400,height:1200}} data-ink={ink}>Cuaderno sin modificar</div></div>{tool!=="off"&&<TeachingOverlay key={tool} tool={tool} scrollRef={ref} onClose={()=>setTool("off")}/>}</div>{timer&&<ClassroomTimer onClose={()=>setTimer(false)}/>}</>
+ }
+ createRoot(document.getElementById("root")).render(<Harness/>)
+ `
+ const teachingBundle=await build({stdin:{contents:teachingSource,loader:"tsx",resolveDir:process.cwd(),sourcefile:"teaching-browser-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'}})
+ await page.setContent('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px system-ui;margin:8px}#viewport{position:relative;width:600px;height:400px;overflow:hidden;border:1px solid #ddd}#scroller{width:100%;height:100%;overflow:auto} [data-teaching-overlay]{position:absolute;inset:0;pointer-events:none} [data-teaching-overlay]>div:first-child{position:absolute;inset:0;pointer-events:auto;touch-action:none} [data-teaching-overlay]>div:last-child{position:absolute;top:2px;left:2px;background:white;pointer-events:auto} [data-teaching-overlay] svg{position:absolute;width:100%;height:100%;pointer-events:none} [data-teaching-overlay]>div:first-child>div{position:absolute;pointer-events:none} [data-teaching-overlay="curtain"]>div:first-child>div{left:0;right:0;bottom:0;background:#334155} [aria-label="Temporizador de clase"]{position:absolute;bottom:8px;right:8px;background:white} button{padding:5px}</style><div id="root"></div>')
+ await page.addScriptTag({content:teachingBundle.outputFiles[0].text})
+ await page.waitForSelector("#viewport")
+ const tool=async value=>{await page.select('select[aria-label="Presentación"]',value);await page.waitForSelector('[data-teaching-overlay="'+value+'"]')}
+ await tool("pan")
+ await page.mouse.move(330,320);await page.mouse.down();await page.mouse.move(170,160,{steps:8});await page.mouse.up()
+ await page.waitForFunction(()=>document.querySelector("#scroller").scrollTop>100&&document.querySelector("#scroller").scrollLeft>100)
+ await tool("laser")
+ await page.mouse.move(220,220);await page.mouse.down();await page.mouse.move(400,280,{steps:8});await page.mouse.up()
+ await page.waitForFunction(()=>document.querySelector('[data-teaching-overlay="laser"] polyline')?.getAttribute("points").split(" ").length>1)
+ await page.waitForFunction(()=>document.querySelector('[data-teaching-overlay="laser"] polyline')?.getAttribute("points")==="")
+ await tool("spotlight")
+ await page.mouse.move(320,200);await page.waitForFunction(()=>document.querySelector('[data-teaching-overlay="spotlight"]>div').style.background.includes("radial-gradient"))
+ await page.$eval('input[aria-label="Radio del foco"]',e=>{e.focus()});await page.keyboard.press("End")
+ await page.waitForFunction(()=>document.querySelector('[data-teaching-overlay="spotlight"]>div').style.background.includes("240px"))
+ await tool("curtain")
+ await page.mouse.move(350,240);await page.mouse.down();await page.mouse.move(350,350,{steps:5});await page.mouse.up()
+ await page.waitForFunction(()=>Number(document.querySelector('input[aria-label="Porcentaje revelado"]').value)>65)
+ await page.screenshot({path:join(directory,"teaching-curtain.png")})
+ assert.equal(await page.$eval("[data-ink]",e=>e.dataset.ink),"0")
+ await page.$eval('[data-teaching-overlay="curtain"]>div:first-child',e=>e.focus());await page.keyboard.press("Escape")
+ await page.waitForFunction(()=>!document.querySelector("[data-teaching-overlay]"))
+ await page.click("#open-timer");await page.waitForSelector('[aria-label="Temporizador de clase"] output')
+ assert.equal(await page.$eval("output",e=>e.textContent),"05:00")
+ const timerButton=async label=>{const buttons=await page.$('[aria-label="Temporizador de clase"] button');for(const b of buttons){if(await b.evaluate(e=>e.textContent===label)){await b.click();return}}throw Error("Timer button missing: "+label)}
+ await timerButton("Iniciar");await page.waitForFunction(()=>document.querySelector("output").textContent==="04:59")
+ await timerButton("Pausar");const paused=await page.$eval("output",e=>e.textContent)
+ await new Promise(resolve=>setTimeout(resolve,1200));assert.equal(await page.$eval("output",e=>e.textContent),paused)
+ await timerButton("Reiniciar");assert.equal(await page.$eval("output",e=>e.textContent),"05:00")
+ await page.click('button[aria-label="Cerrar temporizador"]');await page.waitForFunction(()=>!document.querySelector('[aria-label="Temporizador de clase"]'))
+ console.log("[whiteboard-browser] teaching overlays, non-destructive pan, laser expiry, focus, curtain, timer OK")
  assert.deepEqual(errors,[])
- writeFileSync(join(directory,"result.json"),JSON.stringify({desktopModels:kinds.length,mobileModels:12,mouseControls:"pass",emulatedTouch:"pass",scope:"isolated production components, fixture CSS; not full authenticated studio",errors,warnings},null,2))
+ writeFileSync(join(directory,"result.json"),JSON.stringify({desktopModels:kinds.length,mobileModels:12,mouseControls:"pass",emulatedTouch:"pass",teachingTools:"pass",scope:"isolated production components, fixture CSS; not full authenticated studio",errors,warnings},null,2))
  console.log("[whiteboard-browser] 69 desktop models, 12 mobile biology models, mouse and emulated touch controls, biological information points and welcome guide OK")
 }finally{await browser.close()}
