@@ -10,7 +10,6 @@ import {
   Bot,
   FolderKanban,
   LibraryBig,
-  GraduationCap,
   LogOut,
   MessageCircle,
   MessageSquareWarning,
@@ -37,7 +36,6 @@ export default function Dashboard() {
   const [user, setUser] = useState<any>(null)
   const [expanded, setExpanded] = useState(false)
   const [isAdmin, setIsAdmin] = useState(false)
-  const [canManageTeaching, setCanManageTeaching] = useState(false)
 
   const router = useRouter()
   const supabase = createClient()
@@ -61,12 +59,6 @@ export default function Dashboard() {
         .eq("email", user.email)
         .maybeSingle()
       setIsAdmin(Boolean(adminData))
-      const { data: access, error: accessError } = await supabase
-        .from("eduai_user_access")
-        .select("account_type,age_band,access_tier")
-        .eq("user_id", user.id)
-        .maybeSingle()
-      setCanManageTeaching(!accessError && access?.account_type === "teacher" && access?.age_band === "adult" && ["standard", "teacher", "admin"].includes(access?.access_tier || ""))
 
     }
 
@@ -357,7 +349,7 @@ html:not(.dark) div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-com
           </div>
 
           <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden px-1.5 py-2 lg:px-2 lg:py-3 min-[2048px]:gap-1 min-[2048px]:px-3 min-[2048px]:py-4">
-            {(canManageTeaching ? [...NAV_LINKS, { href: "https://gestion-docente.innova-space-edu.cl", icon: GraduationCap, label: "Gestión docente", color: "#4f46e5" }] : NAV_LINKS).map((item) => {
+            {NAV_LINKS.map((item) => {
               const Icon = item.icon
               return (
                 <Link
