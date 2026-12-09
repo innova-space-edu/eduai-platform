@@ -727,21 +727,75 @@ npm run test:mira
 - SUU: conservar frontend 3D y servicios privados de voz/LLM/STT; limitar concurrencia, usar render en cliente y mantener proveedores externos opcionales. No prometer inferencia pesada en CPU.
 - GitHub conserva código y control de versiones; las API externas de IA, OAuth y correo pueden seguir siendo dependencias externas. No es un requisito trasladar servicios de terceros.
 
+## INNOVA PRIVATE CLOUD V2 — alcance de todo el ecosistema
+
+El objetivo incluye la intranet y los servicios existentes, no solamente cinco plataformas. Inventario preliminar de GitHub y Vercel del 8 de diciembre de 2026; no equivale a un catálogo de servicios activos. El conector Dell no estaba disponible para revalidar el estado del anfitrión. Clasificar cada repositorio como aplicación activa, servicio compartido, biblioteca, experimento o histórico antes de desplegar. No replicar servicios, ni publicar aplicaciones internas o institucionales sin autorización.
+
+| Familia | Proyectos y componentes | Destino y tratamiento |
+|---|---|---|
+| Educación | EDUAI, CreaLab (sello-tecnologico), Innova School | Aplicaciones independientes; preservar datos, identidad, RLS, integraciones y operación escolar |
+| Institucional | innova-space-edu.cl | Sitio institucional y enlaces; conservar correo y DNS |
+| Intranet | Innova Portal, Innova Empresa, Innova CEO | Preservar portal, documentos, proyectos, permisos y servicios existentes; administración privada |
+| Operación | Dell Control, Innova Ops, terminal, MCP, runner aislado, antivirus, tareas y monitorización | Reutilizar controles y tickets existentes; sin exposición pública de interfaces privilegiadas |
+| Investigación | INNOVA SYNAPSE, ScientificBrain, FLASH | Preservar editor LaTeX, compilador aislado, proyectos, datos y resultados; simulaciones intensivas por trabajos acotados o cómputo autorizado externo |
+| IA y modelos | EDUAI Model Lab, EDUAI Hybrid, MaleCNS, AI Archive, Kaggle Bridge | Conservar notebooks, checkpoints, manifiestos, datasets y mejores modelos; evitar duplicados y mantener entrenamiento GPU externo opcional |
+| Conversación y voz | SUU, MIRA, agentes, STT/TTS/LLM | Compartir motores cuando contratos y permisos sean compatibles; render 3D en cliente, colas y límites |
+| Diseño y recursos | Visual Studio, Visual Engine, Visual Assets, Visual Scientific Renderer, Visual Design Skills, ScientificBrain Physics Skills | Mantener motores y bibliotecas como servicios o paquetes reutilizables; no multiplicar despliegues |
+| Procesamiento | Docling Parser, OCR, BLIP, Python Plot, Python Global, backend EDUAI | Workers privados con cuotas de RAM, tiempo, almacenamiento y concurrencia |
+| Herramientas escolares | Provi Evaluaciones, Corrector IA, inventarios, control de acceso, planificación, emergencias, portal escolar | Auditar dependencia, autorización institucional y vigencia; no migrar ni publicar datos de terceros sin permiso |
+| Otros desarrollos | EduGestureAR, juegos, aplicaciones experimentales, proyectos privados | Preservar repositorios y respaldos; alojar sólo los activos y autorizados, con aislamiento y retención propia |
+| Infraestructura portable | INNOVA NEXORA SERVER | Proyecto separado en GitHub; no instalar, fusionar ni integrar con Dell actual sin autorización específica |
+
+### Catálogo de repositorios asociados
+
+Repositorios identificados en la consulta de GitHub (nombres como inventario, no como garantía de despliegue):
+
+- Plataformas y backend: eduai-platform, sello-tecnologico, suu-3d, eduai-backend, EduAI, innova-docentes-hub.
+- Investigación e infraestructura: INNOVA-SYNAPSE, ScientificBrain, scientificbrain-malecns, scientificbrain-physics-skills, INNOVA-NEXORA-SERVER.
+- Recursos visuales: visual-studio, visual-assets, visual-engine, visual-scientific-renderer, visual-design-skills.
+- Motores IA: mira-python-global, mira-python-ocr, mira-python-blip, mira-python-plot, mira-tts, mira-AI, AI_Mira, miraAI, mira-agent, OpenAIMira, Dj_AI, ceo_AI_mira, eduai-docling-parser.
+- Soluciones escolares y otras: provi-evaluaciones, corrector-ia, Inventario-Colegio-Providencia, inventario, plani-AI, AI-Page-Colegio, control-acceso-panel, emergencias, exam-mira, juego.
+- Repositorios asociados de otras titularidades: revisar por separado, incluyendo sitio institucional y proyectos experimentales. No cambiar titularidad ni trasladar datos sin verificar permisos.
+
+El inventario operativo interno debe incluir además los servicios no representados por un repositorio independiente: portal intranet, base de datos, proxy, túnel, MCP, runner, escaneo antivirus, gateway de archivos, repositorios de objetos, almacenamiento de modelos, temporizadores y respaldos. Gestión Docente queda fuera de la navegación EDUAI; no se interpreta como autorización de borrado de su portal independiente.
+
+### Organización de la nube privada
+
+Separar capas: (1) entrada pública Cloudflare; (2) redes de aplicaciones; (3) datos y archivos por titular y aplicación; (4) servicios científicos e IA privados; (5) administración y recuperación privadas. Mantener School y otros servicios críticos funcionando por LAN cuando Internet falle, con DNS local y HTTPS apropiado. No fusionar bases, roles o usuarios por conveniencia. Mantener imágenes versionadas, manifiestos SHA-256, límites de recursos, despliegues incrementales y rollback con reconciliación de datos. El catálogo operativo debe registrar propietario, repositorio y versión, dominio, runtime, dependencias, volumen, recursos, respaldo, restauración, criticidad y decisión de conservación/migración/archivo. No publicar inventarios sensibles, rutas privadas, secretos ni datos de usuarios.
+
 ## Etapas y puertas de aceptación
 
 | Etapa | Alcance | Aceptación |
 |---|---|---|
 | 0 | Inventario de servicios, dominios, bases, usuarios, volúmenes, objetos y uso real; revisión de hardware, energía y enlace de subida | Métricas verificadas, backups cifrados y restauración de prueba |
-| 1 | Proxy, túnel, redes, observabilidad y almacenamiento Linux certificado; proteger School y servicios existentes | Pruebas de aislamiento, TLS, límites y rollback |
+| 1 | Proxy, túnel, redes, observabilidad y almacenamiento Linux certificado; proteger intranet, School, Synapse y servicios existentes | Pruebas de aislamiento, TLS, límites y rollback |
 | 2 | Sitio institucional y frontend SUU, por separado | Smoke tests, sesiones, voz, HTTP y recuperación |
 | 3 | CreaLab: completar almacenamiento y frontend candidato; migrar backend en ventana separada | Integridad de objetos, usuarios, RLS, Realtime y evidencias |
 | 4 | EDUAI: imagen candidata reproducible; restaurar copia aislada de Auth y base; adaptar almacenamiento, tareas y streaming | Build y pruebas curriculares, exámenes, pizarra, documentos, IA, sesiones y carga |
-| 5 | Corte de cada aplicación, una por vez | Pausa de escrituras, sincronización final, cambio de ruta, pruebas y reconciliación de escrituras para rollback |
+| 5 | Migrar proyectos científicos, motores IA, visuales y herramientas autorizadas según criticidad; corte de cada aplicación, una por vez | Pausa de escrituras, sincronización final, cambio de ruta, pruebas y reconciliación de escrituras para rollback |
 | 6 | Estabilización y retirada gradual de servicios administrados | 14–30 días de observación, restauración demostrada, aprobación explícita antes de borrar recursos |
 
 ## Capacidad y recuperación
 
-Dimensionamiento preliminar, no consumo medido: SSD de 1 TB para sistema, Docker y bases; 2 TB de datos activos (preferible 4 TB con multimedia/IA), otro disco físico de 4 TB para respaldos versionados; una copia adicional cifrada fuera del servidor. Mantener al menos 25% de espacio libre en volúmenes activos. No usar discos de capacidad dudosa. Preferir ext4/XFS para servicios Linux. 32 GB RAM como objetivo inicial de coexistencia, 64 GB para más servicios e inferencia; revisar CPU y compatibilidad del hardware antes de comprar. El hardware actual requiere mediciones y límites de recursos; evitar builds simultáneos y cargas IA que afecten School.
+Dimensionamiento V2 preliminar, no consumo medido, para todo el ecosistema:
+
+| Reserva de capacidad | GB |
+|---|---:|
+| Sistema, Docker, imágenes y compilaciones | 300 |
+| Bases y WAL | 200 |
+| EDUAI y multimedia | 600 |
+| CreaLab y evidencias | 700 |
+| School | 250 |
+| Intranet, Empresa y CEO | 300 |
+| Synapse y documentos científicos | 200 |
+| SUU, MIRA y voz | 300 |
+| ScientificBrain y resultados de simulaciones | 1000 |
+| AI Archive, modelos, datasets y entrenamientos | 1500 |
+| Visual y recursos compartidos | 300 |
+| Otros proyectos autorizados | 250 |
+| Total lógico presupuestado | 5900 |
+
+Los 500 GB de sistema y bases se reservan en SSD; los 5400 GB restantes son archivos y datos. Objetivo de infraestructura: SSD de 1 TB (preferible 2 TB si crecen bases/builds), volumen de datos de 8 TB certificados, disco de respaldo de 8 TB como punto de partida y 1 TB existente para copias críticas adicionales: 18 TB físicos nominales, no 18 TB útiles. Los 8 TB de datos permiten mantener al menos 25% libre con el presupuesto inicial; la retención de respaldos puede exigir 12–16 TB o más según la tasa de cambios. Mantener una copia adicional cifrada fuera del servidor; un disco conectado permanentemente no sustituye esa copia. El plan de 4 TB de datos + 4 TB de respaldo es una etapa inicial, no el objetivo final de V2. No usar discos de capacidad dudosa. Preferir ext4/XFS, verificar SMART y capacidad real y ensayar restauración. RAM: 32 GB como primer escalón y 64 GB como objetivo de coexistencia ampliada; no garantiza inferencia ni simulaciones pesadas. Revisar CPU, RAM máxima, interfaces, energía, UPS y enlace de subida antes de comprar. Separar cargas interactivas de compilación y cálculo; no comprometer School ni intranet.
 
 Propuesta operativa: copias diarias y WAL/PITR para bases críticas si la configuración lo permite, retención diaria/semanal/mensual, restauración periódica, manifiestos SHA-256 de archivos y registros de release. Objetivos iniciales a certificar: RPO de 1 h y RTO de 4 h para bases críticas, RPO de 24 h para archivos generales. Ningún borrado de origen hasta validar equivalencia y recuperación. Mantener secretos fuera de Git, cifrado, controles de acceso por aplicación y caché privada deshabilitada. Cloudflare Free limita la carga por solicitud a 100 MB: usar fragmentos autenticados y reanudables cuando corresponda.
 
