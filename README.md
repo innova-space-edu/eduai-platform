@@ -4,7 +4,7 @@
 
 ### Ecosistema educativo inteligente para docentes, creación de materiales, evaluación, investigación y multimedia
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.3.5-black?logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.4.2-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react)](https://react.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?logo=supabase)](https://supabase.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org/)
@@ -12,16 +12,16 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Dominio EDUAI:** https://eduai.innova-space-edu.cl  
-**Deployment:** https://eduaiplatformclon.vercel.app  
+**Producción actual (Vercel, transición):** https://eduaiplatformclon.vercel.app  
 **Organización:** Innova Space Education SpA
 
 </div>
 
 ---
 
-## Estado del proyecto — 28 de septiembre de 2026
+## Estado del proyecto — 8 de diciembre de 2026
 
-El repositorio contiene actualmente:
+Stack verificado en `package.json`: Next.js 16.4.2, React 19.2.3 y Node.js 22.x. Los conteos históricos de abajo son una referencia del 28 de septiembre de 2026, no un inventario actualizado.
 
 | Indicador | Estado |
 |---|---:|
@@ -32,10 +32,10 @@ El repositorio contiene actualmente:
 | Herramientas ejecutables del Superagente | **16** |
 | Rutas del área Creator Hub | **34** |
 | Archivos SQL incluidos en el repositorio | **61** |
-| Runtime | **Next.js 16.3.5 · React 19.2.3 · Node 22 · TypeScript 5** |
+| Runtime | **Next.js 16.4.2 · React 19.2.3 · Node 22 · TypeScript 5** |
 | Base de datos y autenticación | **Supabase / PostgreSQL** |
 
-> Los conteos anteriores corresponden al árbol actual del repositorio y deben actualizarse cuando cambie la arquitectura.
+> Los conteos históricos requieren una nueva auditoría automatizada; no deben interpretarse como totales actuales. Gestión Docente fue retirada de la navegación de EDUAI en el PR #389; la URL heredada vuelve al dashboard y el portal independiente no fue eliminado.
 
 ---
 
@@ -118,7 +118,7 @@ La selección explícita de una herramienta se valida nuevamente en el backend a
 
 # Herramientas actuales de Claw
 
-El registro central contiene 16 herramientas ejecutables:
+El inventario histórico del registro central incluye estas herramientas; consultar el registro para el catálogo vigente:
 
 ```text
 generate_exam_questions
@@ -145,7 +145,7 @@ Las herramientas pueden utilizar APIs internas de EDUAI y el Gateway de IA mante
 
 # Agentes y espacios visibles
 
-La página `/agentes` contiene actualmente 21 entradas principales:
+Inventario de referencia de entradas de `/agentes`; consultar el código para el catálogo vigente:
 
 | # | Agente / espacio | Ruta | Función |
 |---:|---|---|---|
@@ -257,7 +257,7 @@ Entre las APIs relacionadas se encuentran:
 
 `/creator-hub` centraliza la generación de materiales educativos.
 
-El área posee actualmente **34 rutas de página** y cubre formatos y flujos como:
+El área cubre formatos y flujos como:
 
 - presentaciones;
 - infografías;
@@ -376,6 +376,8 @@ Funciona como un cuaderno digital multipágina con:
 - figuras;
 - gráficos;
 - elementos 2D y 3D;
+- herramientas matemáticas y simulaciones científicas;
+- atlas biológico, modelos celulares y reproducción animada de mitosis y meiosis con fases diferenciadas (PR #387);
 - texto;
 - imágenes;
 - cámara;
@@ -560,7 +562,7 @@ Supabase proporciona:
 - contenidos generados;
 - analítica y registros operativos.
 
-El repositorio contiene actualmente **61 archivos SQL** entre migraciones, esquemas y scripts de soporte.
+El repositorio conserva migraciones, esquemas y scripts SQL; consultar el árbol para el inventario vigente.
 
 ---
 
@@ -602,7 +604,7 @@ Las funciones internas de administración no forman parte de la documentación f
 
 | Capa | Tecnología |
 |---|---|
-| Framework | Next.js 16.3.5 |
+| Framework | Next.js 16.4.2 |
 | UI | React 19.2.3 |
 | Lenguaje | TypeScript 5 |
 | Runtime | Node.js 22 |
@@ -708,6 +710,42 @@ npm run test:repository
 npm run test:paper
 npm run test:mira
 ```
+
+---
+
+# Hoja de ruta — infraestructura propia Dell + Cloudflare (8 de diciembre de 2026)
+
+**Objetivo:** alojar aplicaciones, datos y archivos de Innova Space Education en infraestructura propia, con Cloudflare como capa de DNS, HTTPS, CDN y túnel. Es un plan aprobado como objetivo de trabajo, no una declaración de migración realizada. Vercel y Supabase administrado permanecen durante la transición; no se plantea Netlify ni AWS como destino.
+
+## Arquitectura objetivo
+
+- Docker Compose por aplicación, redes y credenciales aisladas; proxy inverso local detrás de Cloudflare Tunnel. No exponer PostgreSQL, Docker, consolas ni MCP a Internet.
+- EDUAI: conservar Next.js, Node.js, Auth, RLS, PostgREST, Realtime y contratos de API; evaluar Supabase autoalojado antes de migrar datos. No reescribir la aplicación.
+- CreaLab (Sello Tecnológico): reutilizar el gateway de archivos Dell, comprobar objetos, hashes, referencias, permisos y carga reanudable; trasladar frontend y backend después.
+- Innova School: mantener su instalación Django/PostgreSQL independiente y mecanismos de publicación y reversión existentes. Prioridad operativa y protección de datos escolares.
+- Portal innova-space-edu.cl: migrar el sitio institucional primero, preservando DNS, correo y enlaces; comprobar el repositorio y runtime reales antes de publicar.
+- SUU: conservar frontend 3D y servicios privados de voz/LLM/STT; limitar concurrencia, usar render en cliente y mantener proveedores externos opcionales. No prometer inferencia pesada en CPU.
+- GitHub conserva código y control de versiones; las API externas de IA, OAuth y correo pueden seguir siendo dependencias externas. No es un requisito trasladar servicios de terceros.
+
+## Etapas y puertas de aceptación
+
+| Etapa | Alcance | Aceptación |
+|---|---|---|
+| 0 | Inventario de servicios, dominios, bases, usuarios, volúmenes, objetos y uso real; revisión de hardware, energía y enlace de subida | Métricas verificadas, backups cifrados y restauración de prueba |
+| 1 | Proxy, túnel, redes, observabilidad y almacenamiento Linux certificado; proteger School y servicios existentes | Pruebas de aislamiento, TLS, límites y rollback |
+| 2 | Sitio institucional y frontend SUU, por separado | Smoke tests, sesiones, voz, HTTP y recuperación |
+| 3 | CreaLab: completar almacenamiento y frontend candidato; migrar backend en ventana separada | Integridad de objetos, usuarios, RLS, Realtime y evidencias |
+| 4 | EDUAI: imagen candidata reproducible; restaurar copia aislada de Auth y base; adaptar almacenamiento, tareas y streaming | Build y pruebas curriculares, exámenes, pizarra, documentos, IA, sesiones y carga |
+| 5 | Corte de cada aplicación, una por vez | Pausa de escrituras, sincronización final, cambio de ruta, pruebas y reconciliación de escrituras para rollback |
+| 6 | Estabilización y retirada gradual de servicios administrados | 14–30 días de observación, restauración demostrada, aprobación explícita antes de borrar recursos |
+
+## Capacidad y recuperación
+
+Dimensionamiento preliminar, no consumo medido: SSD de 1 TB para sistema, Docker y bases; 2 TB de datos activos (preferible 4 TB con multimedia/IA), otro disco físico de 4 TB para respaldos versionados; una copia adicional cifrada fuera del servidor. Mantener al menos 25% de espacio libre en volúmenes activos. No usar discos de capacidad dudosa. Preferir ext4/XFS para servicios Linux. 32 GB RAM como objetivo inicial de coexistencia, 64 GB para más servicios e inferencia; revisar CPU y compatibilidad del hardware antes de comprar. El hardware actual requiere mediciones y límites de recursos; evitar builds simultáneos y cargas IA que afecten School.
+
+Propuesta operativa: copias diarias y WAL/PITR para bases críticas si la configuración lo permite, retención diaria/semanal/mensual, restauración periódica, manifiestos SHA-256 de archivos y registros de release. Objetivos iniciales a certificar: RPO de 1 h y RTO de 4 h para bases críticas, RPO de 24 h para archivos generales. Ningún borrado de origen hasta validar equivalencia y recuperación. Mantener secretos fuera de Git, cifrado, controles de acceso por aplicación y caché privada deshabilitada. Cloudflare Free limita la carga por solicitud a 100 MB: usar fragmentos autenticados y reanudables cuando corresponda.
+
+Referencias: [Next.js self-hosting](https://nextjs.org/docs/app/guides/self-hosting), [Supabase self-hosted](https://supabase.com/docs/guides/self-hosting/docker), [restauración de Supabase](https://supabase.com/docs/guides/self-hosting/restore-from-platform), [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/), [límites de carga](https://developers.cloudflare.com/network/maximum-upload-size/).
 
 ---
 
