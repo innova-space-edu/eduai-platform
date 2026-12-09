@@ -61,7 +61,8 @@ export function TeachingOverlay({ tool, scrollRef, onClose }: {
       onLostPointerCapture={event => { if (pointer.current?.id === event.pointerId) pointer.current = null }}
       onKeyDown={event => {
         if (event.key === "Escape") { event.preventDefault(); onClose(); return }
-        const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key]
+        const arrows: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+        const delta = arrows[event.key]
         if (!delta || tool === "laser") return
         event.preventDefault()
         if (tool === "pan") scrollRef.current?.scrollBy({ left: delta[0] * 80, top: delta[1] * 80 })
