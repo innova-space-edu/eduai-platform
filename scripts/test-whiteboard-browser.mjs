@@ -138,3 +138,101 @@ try{
  writeFileSync(join(directory,"result.json"),JSON.stringify({desktopModels:kinds.length,mobileModels:12,mouseControls:"pass",emulatedTouch:"pass",scope:"isolated production components, fixture CSS; not full authenticated studio",errors,warnings},null,2))
  console.log("[whiteboard-browser] 69 desktop models, 12 mobile biology models, mouse and emulated touch controls, biological information points and welcome guide OK")
 }finally{await browser.close()}
+
+
+// Mount the production studio itself with isolated auth/storage and simulated pointer IDs.
+const multiSource = `
+import React from "react";
+import {createRoot} from "react-dom/client";
+import Studio from "./components/whiteboard/WhiteboardMathStudio";
+const storage=new Map();
+const shape=(id,x)=>({id,kind:"shape",shape:"polygon",x,y:100,width:180,height:180,opacity:1,rotationX:0,rotationY:0,rotationZ:0,sketchPoints:[{x:.2,y:.8},{x:.5,y:.2},{x:.8,y:.8}]});
+storage.set("eduai-digital-whiteboard-current-v4",JSON.stringify({id:"test",activePageId:"page",pages:[{id:"page",blocks:[shape("one",100),shape("two",450)],strokes:[],canvasHeight:1050}]}));
+Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)}});
+Object.defineProperty(navigator,"maxTouchPoints",{configurable:true,value:40});
+window.fetch=async()=>new Response(JSON.stringify({notebooks:[]}),{status:200,headers:{"Content-Type":"application/json"}});
+const captures=new WeakMap();
+SVGElement.prototype.setPointerCapture=function(id){let ids=captures.get(this);if(!ids)captures.set(this,ids=new Set());ids.add(id)};
+SVGElement.prototype.hasPointerCapture=function(id){return captures.get(this)?.has(id)||false};
+SVGElement.prototype.releasePointerCapture=function(id){captures.get(this)?.delete(id)};
+createRoot(document.getElementById("root")).render(<Studio/>);
+`
+const multitouchBundle=await build({
+ stdin:{contents:multiSource,loader:"tsx",resolveDir:process.cwd(),sourcefile:"whiteboard-multitouch-fixture.tsx"},
+ bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},
+ plugins:[{name:"studio-test-stubs",setup(b){
+  b.onResolve({filter:/^(next\/navigation|@\/lib\/supabase\/client)$/},a=>({path:a.path,namespace:"studio-stub"}));
+  b.onLoad({filter:/.*/,namespace:"studio-stub"},a=>({loader:"js",contents:a.path==="next/navigation"?"export const useRouter=()=>({back(){}})":"export const createClient=()=>({auth:{getUser:async()=>({data:{user:null}})}})"}));
+ }}]
+});
+const multiBrowser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true});
+try{
+ const p=await multiBrowser.newPage(),multiErrors=[];
+ p.on("pageerror",e=>multiErrors.push(String(e)));
+ await p.setViewport({width:1600,height:1200});
+ await p.setContent('<!doctype html><html><head><style>body{margin:0}svg[data-whiteboard-canvas]{display:block;touch-action:none}button{margin:2px}</style></head><body><div id="root"></div></body></html>');
+ await p.addScriptTag({content:multitouchBundle.outputFiles[0].text});
+ await p.waitForSelector('[data-whiteboard-object="two"]');
+ await p.waitForFunction(()=>document.querySelector('[data-multitouch-count]')?.textContent.includes("/40"));
+ const dispatch=async(events)=>p.evaluate(events=>{
+  const svg=document.querySelector('[data-whiteboard-canvas]');
+  for(const e of events){
+   const target=e.selector?document.querySelector(e.selector):svg;
+   if(!target)throw Error("Missing "+e.selector);
+   const point=svg.createSVGPoint();point.x=e.x;point.y=e.y;
+   const pos=point.matrixTransform(svg.getScreenCTM());
+   target.dispatchEvent(new PointerEvent(e.type,{bubbles:true,cancelable:true,pointerId:e.id,pointerType:"touch",isPrimary:e.id===1,button:0,buttons:e.type==="pointerdown"||e.type==="pointermove"?1:0,clientX:pos.x,clientY:pos.y}));
+  }
+ },events);
+ const waitCount=async(n)=>p.waitForFunction(n=>document.querySelector('[data-multitouch-count]')?.getAttribute("data-multitouch-count")===String(n),{},n);
+ const waitStrokes=async(n)=>p.waitForFunction(n=>document.querySelectorAll("[data-whiteboard-stroke]").length===n,{},n);
+ const ev=(type,id,x,y,selector)=>({type,id,x,y,selector});
+ // 40 independent pointers; the 41st must be rejected. Finish in reverse order.
+ await dispatch(Array.from({length:41},(_,i)=>ev("pointerdown",i+1,30+i*20,450)));
+ await waitCount(40);await waitStrokes(40);
+ await dispatch(Array.from({length:40},(_,i)=>ev("pointermove",i+1,30+i*20,510)));
+ await p.waitForFunction(()=>Array.from(document.querySelectorAll("[data-whiteboard-stroke]")).every(el=>el.getAttribute("points").split(" ").length===2));
+ await dispatch(Array.from({length:40},(_,i)=>ev("pointerup",40-i,30+(39-i)*20,510)));
+ await waitCount(0);await waitStrokes(40);
+ await p.click('button[aria-label="Deshacer"]');await waitStrokes(0);
+ await p.click('button[aria-label="Rehacer"]');await waitStrokes(40);
+ // Cancel one stroke independently and simulate lost pointer capture on another.
+ await dispatch([ev("pointerdown",1,30,600),ev("pointerdown",2,100,600),ev("pointerdown",3,200,600)]);
+ await waitCount(3);
+ await dispatch([ev("pointermove",1,30,660),ev("pointermove",2,100,660),ev("pointermove",3,200,660)]);
+ await dispatch([ev("pointercancel",1,30,660),ev("lostpointercapture",2,100,660),ev("pointerup",3,200,660)]);
+ await waitCount(0);await waitStrokes(41);
+ await p.click('button[aria-label="Mover"]');
+ const one='[data-whiteboard-object="one"] > g[role="button"]',two='[data-whiteboard-object="two"] > g[role="button"]';
+ await dispatch([ev("pointerdown",1,150,150,one),ev("pointerdown",2,500,150,two)]);
+ await waitCount(2);
+ await dispatch([ev("pointermove",1,210,200),ev("pointermove",2,580,210)]);
+ await dispatch([ev("pointerup",1,210,200),ev("pointerup",2,580,210)]);
+ await waitCount(0);
+ const position=async(id)=>p.$eval('[data-whiteboard-object="'+id+'"]',e=>e.transform.baseVal.getItem(0).matrix.e);
+ assert(Math.abs(await position("one")-160)<1);
+ assert(Math.abs(await position("two")-530)<1);
+ await p.click('button[aria-label="Deshacer"]');
+ await p.waitForFunction(()=>Math.abs(document.querySelector('[data-whiteboard-object="one"]').transform.baseVal.getItem(0).matrix.e-100)<1);
+ assert(Math.abs(await position("two")-450)<1);
+ // Select first polygon, then move two independent vertices on that same object.
+ await dispatch([ev("pointerdown",1,150,150,one),ev("pointerup",1,150,150)]);
+ await p.waitForSelector('[data-vertex="0"]');
+ await dispatch([ev("pointerdown",1,136,244,'[data-vertex="0"]'),ev("pointerdown",2,190,136,'[data-vertex="1"]')]);
+ await waitCount(2);
+ await dispatch([ev("pointermove",1,154,208),ev("pointermove",2,226,154)]);
+ await dispatch([ev("pointerup",1,154,208),ev("pointerup",2,226,154)]);
+ await waitCount(0);
+ const vertices=await p.$$eval('[data-vertex]',els=>els.map(e=>[e.transform.baseVal.getItem(0).matrix.e,e.transform.baseVal.getItem(0).matrix.f]));
+ assert(Math.abs(vertices[0][0]-54)<1&&Math.abs(vertices[1][0]-126)<1);
+ // Same object pinch uses the existing transform, not independent drags.
+ await dispatch([ev("pointerdown",1,150,150,one),ev("pointerdown",2,200,150,one)]);
+ await waitCount(2);
+ await dispatch([ev("pointermove",2,250,150)]);
+ await dispatch([ev("pointerup",2,250,150),ev("pointerup",1,150,150)]);
+ await waitCount(0);
+ const width=await p.$eval(one+' > rect',e=>Number(e.getAttribute("width")));
+ assert(Math.abs(width-360)<2);
+ assert.deepEqual(multiErrors,[]);
+ console.log("[whiteboard-multitouch] studio mounted; 40 synthetic contacts, cap, batch undo/redo, cancellation, independent objects/vertices and pinch OK");
+}finally{await multiBrowser.close()}
