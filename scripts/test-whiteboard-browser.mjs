@@ -160,6 +160,7 @@ createRoot(document.getElementById("root")).render(<Studio/>);
 const multitouchBundle=await build({
  stdin:{contents:multiSource,loader:"tsx",resolveDir:process.cwd(),sourcefile:"whiteboard-multitouch-fixture.tsx"},
  bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},
+ loader:{".css":"empty"},
  plugins:[{name:"studio-test-stubs",setup(b){
   b.onResolve({filter:/^(next\/navigation|@\/lib\/supabase\/client)$/},a=>({path:a.path,namespace:"studio-stub"}));
   b.onLoad({filter:/.*/,namespace:"studio-stub"},a=>({loader:"js",contents:a.path==="next/navigation"?"export const useRouter=()=>({back(){}})":"export const createClient=()=>({auth:{getUser:async()=>({data:{user:null}})}})"}));
@@ -173,7 +174,15 @@ try{
  await p.setContent('<!doctype html><html><head><style>body{margin:0}svg[data-whiteboard-canvas]{display:block;touch-action:none}button{margin:2px}</style></head><body><div id="root"></div></body></html>');
  await p.addScriptTag({content:multitouchBundle.outputFiles[0].text});
  await p.waitForSelector('[data-whiteboard-object="two"]');
- await p.waitForFunction(()=>document.querySelector('[data-multitouch-count]')?.textContent.includes("/40"));
+ await p.waitForFunction(()=>document.querySelector('[data-multitouch-count]')?.getAttribute("data-multitouch-limit")==="40");
+ const gear='button[aria-label="Configuración táctil"]';
+ assert.equal(await p.$eval(gear,e=>e.textContent.trim()),"");
+ assert.equal(await p.$('[data-multitouch-settings]'),null);
+ await p.click(gear);
+ await p.waitForSelector('[data-multitouch-settings]');
+ assert.equal(await p.$eval('select[aria-label="Máximo de contactos"]',e=>e.value),"40");
+ await p.keyboard.press("Escape");
+ await p.waitForFunction(()=>!document.querySelector('[data-multitouch-settings]'));
  const dispatch=async(events)=>p.evaluate(events=>{
   const svg=document.querySelector('[data-whiteboard-canvas]');
   for(const e of events){
