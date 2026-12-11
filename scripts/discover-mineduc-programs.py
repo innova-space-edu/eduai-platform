@@ -109,8 +109,8 @@ def resource(url):
 
 OA_RE=re.compile(r"\bOA\s*0*(\d{1,2})\b",re.I)
 SKILL_RE=re.compile(r"\bOA\s*([a-o])\b",re.I)
-UNIT_RE=re.compile(r"^\s*unidad\s+([1-4])\b",re.I|re.M)
-UNIT_ALL_RE=re.compile(r"\bunidad\s*([1-4])\b",re.I)
+UNIT_RE=re.compile(r"^\s*unidad\s+([1-9])\b",re.I|re.M)
+UNIT_ALL_RE=re.compile(r"\bunidad\s*([1-9])\b",re.I)
 OVERVIEW_RE=re.compile(r"\bvision global\b")
 def overview_review(pages):
     """Review evidence, not a certified unit assignment. Preserve column alignment and continuation pages."""
@@ -156,7 +156,7 @@ def extract_pdf(url):
             if j>start and re.search(r"vision global de las actitudes|bibliografia|anexo 1",norm(t)) and not UNIT_RE.search(t):break
             if UNIT_RE.search(t) and OA_RE.search(t):
                 overview.append({"page":j+1,"unitsMentioned":[int(m) for m in UNIT_RE.findall(t)],"oaNumbers":sorted({int(x) for x in OA_RE.findall(t)}),"skillLetters":sorted(set(SKILL_RE.findall(t))),"text":t[:24000]})
-            if len(set(x for p in overview for x in p["unitsMentioned"]))==4:break
+            if j>start and re.search(r"proposito de la unidad|proposito de esta unidad",norm(t)):break
     indicator_pages=[]
     for j,t in enumerate(pages):
         nt=norm(t)
@@ -179,6 +179,8 @@ def check():
     review=overview_review(sample)
     assert [p["page"] for p in review]==[1,2,3],review
     assert review[0]["unitsMentioned"]==[1,2] and review[2]["unitsMentioned"]==[3,4],review
+    five=["Visión global del año\nUnidad 1\nOA 1"]+[f"Unidad {i}\nOA {i}" for i in range(2,6)]
+    assert overview_review(five)[-1]["unitsMentioned"]==[5]
     testpages=[""]*15+["Indicadores de evaluación sugeridos\nOA 1","Continuación de tabla","Otra página"]
     assert [p["page"] for p in indicator_review(testpages)]==[16,17]
     print("PASS: scope, titles, source host, multi-column and indicator evidence")
