@@ -41,7 +41,13 @@
           ],
           "codigo_oficial": "EF1M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/educacion-fisica-salud/1-medio",
-          "id": "EF1M-OA-01"
+          "id": "EF1M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 270,
+            "pagina_impresa": 268,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
@@ -53,7 +59,13 @@
           ],
           "codigo_oficial": "EF1M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/educacion-fisica-salud/1-medio",
-          "id": "EF1M-OA-02"
+          "id": "EF1M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 270,
+            "pagina_impresa": 268,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -73,7 +85,13 @@
           ],
           "codigo_oficial": "EF1M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/educacion-fisica-salud/1-medio",
-          "id": "EF1M-OA-03"
+          "id": "EF1M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 270,
+            "pagina_impresa": 268,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -85,7 +103,13 @@
           ],
           "codigo_oficial": "EF1M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/educacion-fisica-salud/1-medio",
-          "id": "EF1M-OA-04"
+          "id": "EF1M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 270,
+            "pagina_impresa": 268,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -105,7 +129,13 @@
           ],
           "codigo_oficial": "EF1M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/educacion-fisica-salud/1-medio",
-          "id": "EF1M-OA-05"
+          "id": "EF1M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 271,
+            "pagina_impresa": 269,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }
