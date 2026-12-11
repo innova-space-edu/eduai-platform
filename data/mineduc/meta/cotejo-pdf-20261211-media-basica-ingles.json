@@ -1,7 +1,7 @@
 {
   "data/mineduc/basica/7_basico/ingles.json": {
     "oa": 16,
-    "oa_cotejados": 15,
+    "oa_cotejados": 16,
     "correcciones": [
       {
         "codigo": "IN07 OA 01",
@@ -57,17 +57,16 @@
         "codigo": "IN07 OA 16",
         "anterior": "Demostrar conocimiento y uso del lenguaje en sus textos escritos por medio de las siguientes funciones:\n- Expresar cantidades, contar y enumerar; por ejemplo: there is/are many/much/a hundred/eighty/some people/water; too.\n- Identificar y describir objetos, deportes y pasatiempos; por ejemplo: these/those cars are fast; it's a plastic bottle.\n- Expresarse sobre actividades; por ejemplo: riding/skating is cool/boring.\n- Expresar obligación y prohibición; por ejemplo: I must practice; you mustn't ride without a helmet.\n- Expresarse con claridad, usando palabras y expresiones de uso común, sinónimos, palabras compuestas; por ejemplo: afraid of flying; angry about/with..., give advice on...; have fun/a good time; I want/don't want...; see you later/soon; make a mistake/plans/friends; for example; suddenly; outdoor.\n- Señalar el tiempo, el grado y el modo en que ocurren las acciones; por ejemplo: he won the race yesterday; she sings quietly/softly/loudly; they run very fast; every week; very...\n- Formular preguntas y justificar respuestas; por ejemplo: Why do you like football? I like football because it's a team sport.\n- Explicar causa y efecto; por ejemplo: ice melts if you heat it.\n- Formular y responder preguntas sobre rutinas y acciones presentes y pasadas; por ejemplo: Does/did he cook? Yes/no, he does/doesn't/did/didn't.\n- Describir acciones que interrumpen u ocurren simultáneamente en el pasado; por ejemplo: I was playing football, when it started to rain; while he was cycling, she was listening to music; I saw a shark while I was swimming.\n- Unir ideas; por ejemplo: first, second, next, finally; he felt nervous before/after the test; it's too dangerous to visit.",
         "nuevo": "Demostrar conocimiento y uso del lenguaje en sus textos escritos por medio de las siguiente funciones:\n- Expresar cantidades, contar y enumerar; por ejemplo: there is /are many/ much/a hundred/eighty/some people/water; too.\n- Identificar y describir objetos, deportes y pasatiempos; por ejemplo: these/ those cars are fast; it’s a plastic bottle.\n- Expresarse sobre actividades; por ejemplo: riding/skating is cool/boring.\n- Expresar obligación y prohibición; por ejemplo: I must practice; you mustn’t ride without a helmet.\n- Expresarse con claridad usando palabras y expresiones de uso común, sinónimos, palabras compuestas; por ejemplo: afraid of flying; angry about/ with…, give advice on…; have fun/a good time; I want/don’t want…; see you later/ soon; make a mistake/plans/friends; for example; suddenly; outdoor.\n- Señalar el tiempo, el grado y el modo en que ocurren las acciones; por ejemplo: he won the race yesterday; she sings quietly/softly/loudly; they run very fast; every week; very…\n- Formular preguntas y justificar respuestas; por ejemplo: Why do you like football? I like football because it’s a team sport.\n- Explicar causa y efecto; por ejemplo: an ice cream melts if you heat it.\n- Formular y responder preguntas sobre rutinas y acciones presentes y pasadas; por ejemplo: Does/did he cook? Yes/No, he does/doesn’t/did/didn’t.\n- Describir acciones que interrumpen u ocurren simultáneamente en el pasado; por ejemplo: I was playing football, when it started to rain; while he was cycling, she was listening to music; I saw a shark while I was swimming.\n- Unir ideas; por ejemplo: first, second, next, finally; he felt nervous before/after the test; it’s too dangerous to visit."
-      }
-    ],
-    "pendientes": [
+      },
       {
         "codigo": "IN07 OA 07",
         "anterior": "Reaccionar a los textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas con apoyo del docente; por ejemplo: I learned/read about... in/when...\n- Expresan opiniones, sentimientos y los justifican de manera simple; por ejemplo: I like skating because it's fun; I'm/I feel happy/angry/afraid; I think that...; for example...\n- Resumen y sintetizan información con apoyo.\n- Generan preguntas con apoyo; por ejemplo: why do/does...; do/does/did he/she...",
-        "pdf_extraido": "Reaccionar a los textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas con apoyo de la o el docente, por ejemplo: I learned/read about… in/when…\n- Expresan opiniones, sentimientos y los justifican de manera simple, por ejemplo: I like skating because it’s fun; I ‘m/feel happy/angry/afraid; I think that…; for example…\n- Resumen y sintetizan información con apoyo.\n- Generan preguntas con apoyo, por ejemplo: why do/does…; Do/does/did he/she…",
-        "pagina": 231
+        "nuevo": "Reaccionar a los textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas con apoyo de la o el docente, por ejemplo: I learned/read about… in/when…\n- Expresan opiniones, sentimientos y los justifican de manera simple, por ejemplo: I like skating because it’s fun; I ‘m/feel happy/angry/afraid; I think that…; for example…\n- Resumen y sintetizan información con apoyo.\n- Generan preguntas con apoyo, por ejemplo: why do/does…; Do/does/did he/she…",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       }
     ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/8_basico/ingles.json": {
     "oa": 16,

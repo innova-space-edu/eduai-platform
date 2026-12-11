@@ -78,62 +78,19 @@
         "nuevo": "Conocer, proponer, aplicar y explicar la importancia de algunas normas necesarias para:\n- cuidarse, cuidar a otros y evitar situaciones de riesgo (como seguridad vial, vías de evacuación, adaptaciones para discapacitados, zonas de silencio, etc.)\n- organizar un ambiente propicio al aprendizaje y acogedor para todos (por ejemplo, respetar los turnos, cuidar el espacio y las pertenencias comunes y de sus pares, etc.)\n- cuidar el patrimonio y el medioambiente"
       }
     ],
-    "habilidades_incorporadas": [],
-    "pendientes": [
-      {
-        "tipo": "habilidades",
-        "extraidas": 9,
-        "esperadas": 8,
-        "fuente": [
-          {
-            "n": "a",
-            "text": "Secuenciar cronológicamente eventos significativos ocurridos en la escuela o la comunidad durante el año y leer líneas de tiempo simples.",
-            "page": 158
-          },
-          {
-            "n": "b",
-            "text": "Aplicar conceptos relacionados con el tiempo (pasado, presente, futuro, días, semanas, meses, años, antiguamente, este año, el año pasado, el año próximo).",
-            "page": 158
-          },
-          {
-            "n": "c",
-            "text": "Identificar elementos de continuidad y cambio entre modos de vida del pasado y del presente.",
-            "page": 158
-          },
-          {
-            "n": "d",
-            "text": "Leer y comunicar información geográfica mediante distintas herramientas (planos, mapas, globos terráqueos y diagramas).",
-            "page": 158
-          },
-          {
-            "n": "e",
-            "text": "Orientarse en el espacio, utilizando categorías de ubicación relativa (derecha, izquierda, lejos, cerca) y asociando referentes locales (cordillera, cerro, mar u otros) a los puntos cardinales.",
-            "page": 158
-          },
-          {
-            "n": "f",
-            "text": "Obtener información explícita sobre el pasado y el presente a partir de imágenes y de fuentes escritas y orales dadas (narraciones, relatos históricos, leyendas, imágenes, mapas y preguntas a adultos cercanos), mediante preguntas dirigidas.",
-            "page": 158
-          },
-          {
-            "n": "g",
-            "text": "Formular opiniones justificadas sobre temas de su interés.",
-            "page": 158
-          },
-          {
-            "n": "h",
-            "text": "Participar en conversaciones grupales, respetando turnos y otros puntos de vista.",
-            "page": 158
-          },
-          {
-            "n": "i",
-            "text": "Presentar temas dados en forma oral, visual o escrita, incorporando material de apoyo.",
-            "page": 158
-          }
-        ]
-      }
+    "habilidades_incorporadas": [
+      "HI02 OAH a",
+      "HI02 OAH b",
+      "HI02 OAH c",
+      "HI02 OAH d",
+      "HI02 OAH e",
+      "HI02 OAH f",
+      "HI02 OAH g",
+      "HI02 OAH h",
+      "HI02 OAH i"
     ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/3_basico/historia_geografia_y_cs_sociales.json": {
     "oa": 16,

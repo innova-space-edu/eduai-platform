@@ -252,7 +252,7 @@
         },
         {
           "numero_oficial": 3,
-          "descripcion": "Analizar cómo durante el siglo XIX la geografía política de América Latina y de Europa se reorganizó con el surgimiento del Estado nación, caracterizado por la unificación de territorios y de tradiciones culturales ( por ejemplo, lengua e historia) según el principio de soberanía y el sentido de pertenencia a una comunidad política. La idea del progreso indefinido y sus contradicciones: de la industrialización a la Guerra Total en el cambio de siglo",
+          "descripcion": "Analizar cómo durante el siglo XIX la geografía política de América Latina y de Europa se reorganizó con el surgimiento del Estado-nación, caracterizado por la unificación de territorios y de tradiciones culturales (por ejemplo, lengua e historia) según el principio de soberanía y el sentido de pertenencia a una comunidad política.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3806,
@@ -260,7 +260,13 @@
           ],
           "id": "HI1M-OA-03",
           "codigo_oficial": "HI1M OA 03",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -390,7 +396,7 @@
         },
         {
           "numero_oficial": 11,
-          "descripcion": "Analizar cómo el desarrollo de espacios de expresión de la opinión pública (prensa, historiografía, literatura y movilización política) y del sistema educacional, contribuyeron a expandir y profundizar la idea de nación durante el siglo XIX en Chile. Configuración del territorio chileno y sus dinámicas geográficas en el siglo XIX",
+          "descripcion": "Analizar cómo el desarrollo de espacios de expresión de la opinión pública (prensa, historiografía, literatura y movilización política) y del sistema educacional contribuyeron a expandir y profundizar la idea de nación durante el siglo XIX en Chile.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3818,
@@ -398,7 +404,13 @@
           ],
           "id": "HI1M-OA-11",
           "codigo_oficial": "HI1M OA 11",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 12,
@@ -456,7 +468,7 @@
         },
         {
           "numero_oficial": 15,
-          "descripcion": "Analizar la Guerra del Pacífico considerando el conflicto económico en torno al salitre, el impacto de la guerra en múltiples ámbitos de la sociedad chilena, la ampliación del territorio nacional, y evaluar su proyección en las relaciones con los países vecinos. El orden liberal y las transformaciones políticas y sociales de fin de siglo en Chile",
+          "descripcion": "Analizar la guerra del Pacífico considerando el conflicto económico en torno al salitre, el impacto de la guerra en múltiples ámbitos de la sociedad chilena y la ampliación del territorio nacional, y evaluar su proyección en las relaciones con los países vecinos.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3824,
@@ -464,7 +476,13 @@
           ],
           "id": "HI1M-OA-15",
           "codigo_oficial": "HI1M OA 15",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 16,
@@ -504,7 +522,7 @@
         },
         {
           "numero_oficial": 18,
-          "descripcion": "Analizar las principales transformaciones de la sociedad en el cambio de siglo, considerando los factores que originaron la cuestión social y sus características, la emergencia de nuevas demandas de los sectores populares y las nuevas formas de lucha obrera, la transformación ideológica de los partidos políticos, y el creciente protagonismo de los sectores medios. Formación Económica: Las Personas Y El Funcionamiento Del Mercado",
+          "descripcion": "Analizar las principales transformaciones de la sociedad en el cambio de siglo, considerando los factores que originaron la cuestión social y sus características, la emergencia de nuevas demandas de los sectores populares y las nuevas formas de lucha obrera, la transformación ideológica de los partidos políticos y el creciente protagonismo de los sectores medios.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3829,
@@ -512,7 +530,13 @@
           ],
           "id": "HI1M-OA-18",
           "codigo_oficial": "HI1M OA 18",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 19,
@@ -570,7 +594,7 @@
         },
         {
           "numero_oficial": 22,
-          "descripcion": "Evaluar situaciones de consumo informado y responsable, considerando los derechos del consumidor, los compromisos financieros, el sentido del ahorro y del endeudamiento, entre otros. Formación Ciudadana: Sociedad contemporánea: diversidad, convivencia y medioambiente.",
+          "descripcion": "Evaluar situaciones de consumo informado y responsable, considerando los derechos del consumidor, los compromisos financieros, el sentido del ahorro y del endeudamiento, entre otros.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3836,
@@ -578,7 +602,13 @@
           ],
           "id": "HI1M-OA-22",
           "codigo_oficial": "HI1M OA 22",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 206,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 23,

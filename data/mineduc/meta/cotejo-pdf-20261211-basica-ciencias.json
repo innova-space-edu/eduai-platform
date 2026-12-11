@@ -165,57 +165,18 @@
         "nuevo": "Investigar y explicar efectos positivos y negativos de la actividad humana en océanos, lagos, ríos, glaciares, entre otros, proponiendo acciones de protección de las reservas hídricas en Chile y comunicando sus resultados."
       }
     ],
-    "habilidades_incorporadas": [],
-    "pendientes": [
-      {
-        "tipo": "habilidades",
-        "extraidas": 8,
-        "esperadas": 7,
-        "fuente": [
-          {
-            "n": "a",
-            "text": "Seleccionar preguntas significativas que se puedan investigar.",
-            "page": 102
-          },
-          {
-            "n": "b",
-            "text": "Formular predicciones de resultados de una investigación, de forma autónoma, fundamentándolas.",
-            "page": 102
-          },
-          {
-            "n": "c",
-            "text": "Planificar y llevar a cabo investigaciones guiadas experimentales y no experimentales:\n- sobre la base de una pregunta formulada por ellos u otros\n- considerando el cambio de una sola variable\n- trabajando de forma individual o colaborativa\n- obteniendo información sobre el tema en estudio a partir de diversas fuentes y aplicando estrategias para organizar y comunicar la información.",
-            "page": 102
-          },
-          {
-            "n": "d",
-            "text": "Medir y registrar datos en forma precisa con instrumentos de medición, especificando las unidades de medida y comparándolos, utilizando tablas, gráficos y TIC cuando corresponda.",
-            "page": 102
-          },
-          {
-            "n": "e",
-            "text": "Seleccionar materiales e instrumentos, usándolos de manera segura y adecuada e identificando los riesgos potenciales.",
-            "page": 102
-          },
-          {
-            "n": "f",
-            "text": "Formular explicaciones razonables y conclusiones a partir de la comparación entre los resultados obtenidos y sus predicciones.",
-            "page": 102
-          },
-          {
-            "n": "g",
-            "text": "Comunicar evidencias y conclusiones de una investigación, utilizando modelos, presentaciones, TIC e informes, entre otros.",
-            "page": 102
-          },
-          {
-            "n": "h",
-            "text": "Reflexionar y comunicar fortalezas y debilidades en la planificación y el desarrollo de sus investigaciones, en forma oral y escrita.",
-            "page": 102
-          }
-        ]
-      }
+    "habilidades_incorporadas": [
+      "CN05 OAH a",
+      "CN05 OAH b",
+      "CN05 OAH c",
+      "CN05 OAH d",
+      "CN05 OAH e",
+      "CN05 OAH f",
+      "CN05 OAH g",
+      "CN05 OAH h"
     ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/6_basico/ciencias_naturales.json": {
     "oa": 18,

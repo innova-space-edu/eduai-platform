@@ -1,7 +1,7 @@
 {
   "data/mineduc/basica/1_basico/musica.json": {
     "oa": 7,
-    "oa_cotejados": 6,
+    "oa_cotejados": 7,
     "correcciones": [
       {
         "codigo": "MU01 OA 01",
@@ -17,21 +17,20 @@
         "codigo": "MU01 OA 05",
         "anterior": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), utilizando las cualidades del sonido y elementos del lenguaje musical.",
         "nuevo": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), usando las cualidades del sonido y elementos del lenguaje musical."
-      }
-    ],
-    "pendientes": [
+      },
       {
         "codigo": "MU01 OA 03",
         "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), piezas instrumentales y vocales de corta duración; Tradición oral (folclor, música de pueblos originarios), canciones, rondas, bailes y versos rítmicos; Popular (jazz, rock, fusión, etcétera) poniendo énfasis en música infantil. Escuchar apreciativamente al menos 20 músicas variadas de corta duración al año.",
-        "pdf_extraido": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - piezas instrumentales y vocales de corta duración (por ejemplo, piezas del Álbum para la juventud de R. Schumann, piezas de Juguetería de P. Bisquert)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, rondas, bailes y versos rítmicos\n- Popular (jazz, rock, fusión, etc.) - música infantil (por ejemplo canciones como El Negro Cirilo y videos como Los Gorrioncitos de Tikitiklip). (Escuchar apreciativamente al menos 20 músicas variadas de corta duración.)",
-        "pagina": 355
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - piezas instrumentales y vocales de corta duración (por ejemplo, piezas del Álbum para la juventud de R. Schumann, piezas de Juguetería de P. Bisquert)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, rondas, bailes y versos rítmicos\n- Popular (jazz, rock, fusión, etc.) - música infantil (por ejemplo canciones como El Negro Cirilo y videos como Los Gorrioncitos de Tikitiklip). (Escuchar apreciativamente al menos 20 músicas variadas de corta duración.)",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       }
     ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/2_basico/musica.json": {
     "oa": 7,
-    "oa_cotejados": 6,
+    "oa_cotejados": 7,
     "correcciones": [
       {
         "codigo": "MU02 OA 01",
@@ -47,17 +46,16 @@
         "codigo": "MU02 OA 05",
         "anterior": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), utilizando las cualidades del sonido y elementos del lenguaje musical.",
         "nuevo": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), usando las cualidades del sonido y elementos del lenguaje musical."
-      }
-    ],
-    "pendientes": [
+      },
       {
         "codigo": "MU02 OA 03",
         "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), piezas instrumentales y/o vocales de corta duración; Tradición oral (folclor, música de pueblos originarios), canciones, rondas, bailes y versos rítmicos; Popular (jazz, rock, fusión, etcétera), poniendo énfasis en música infantil. Escuchar apreciativamente al menos 20 músicas variadas de corta duración al año.",
-        "pdf_extraido": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - piezas instrumentales y /o vocales de corta duración (por ejemplo, danzas medievales, selección del Cuaderno de A.M. Bach, selección del ballet Cascanueces de P.I. Tchaikowsky)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, rondas, bailes y versos rítmicos\n- Popular (jazz, rock, fusión, etc.) - música infantil (por ejemplo, canciones como La Elefanta Fresia y música de películas como El Libro de la Selva y El Rey León) (Escuchar apreciativamente al menos 20 músicas variadas de corta duración).",
-        "pagina": 359
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - piezas instrumentales y /o vocales de corta duración (por ejemplo, danzas medievales, selección del Cuaderno de A.M. Bach, selección del ballet Cascanueces de P.I. Tchaikowsky)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, rondas, bailes y versos rítmicos\n- Popular (jazz, rock, fusión, etc.) - música infantil (por ejemplo, canciones como La Elefanta Fresia y música de películas como El Libro de la Selva y El Rey León) (Escuchar apreciativamente al menos 20 músicas variadas de corta duración).",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       }
     ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/3_basico/musica.json": {
     "oa": 8,

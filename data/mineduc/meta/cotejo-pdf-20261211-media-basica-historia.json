@@ -66,12 +66,24 @@
   },
   "data/mineduc/basica/8_basico/historia_geografia_y_cs_sociales.json": {
     "oa": 22,
-    "oa_cotejados": 20,
+    "oa_cotejados": 22,
     "correcciones": [
       {
         "codigo": "HI08 OA 20",
         "anterior": "Explicar los criterios que definen a una región, considerando factores físicos y humanos que la constituyen (por ejemplo, vegetación, suelo, clima, lengua común, religión, historia, entre otros), y dar ejemplos de distintos tipos de regiones en Chile y en América (culturales, geográficas, económicas, político-administrativas, etc.).",
         "nuevo": "Explicar los criterios que definen a una región, considerando factores físicos y humanos que la constituyen (por ejemplo, vegetación, suelo, clima, lengua común, religión, historia, entre otros), y dar ejemplos de distintos tipos de regiones en Chile y en América (culturales, geográficas, económicas, políticoadministrativas, etc.)."
+      },
+      {
+        "codigo": "HI08 OA 13",
+        "anterior": "Analizar el rol de la hacienda en la conformación de los principales rasgos del Chile colonial, considerando el carácter rural de la economía, el desarrollo de un sistema de inquilinaje, la configuración de una elite terrateniente y de una sociedad con rasgos estamentales, y reconocer la proyección de estos elementos en los siglos XIX y XX.",
+        "nuevo": "Analizar el rol de la hacienda en la conformación de los principales rasgos del Chile colonial, considerando el carácter rural de la economía, el desarrollo de un sistema de inquilinaje, la configuración de una elite terrateniente y de una sociedad con rasgos estamentales, y reconocer la proyección de estos elementos en los siglos XIX y XX.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
+      },
+      {
+        "codigo": "HI08 OA 16",
+        "anterior": "Explicar la independencia de las colonias hispanoamericanas como un proceso continental, marcado por la crisis del sistema colonial, la apropiación de las ideas ilustradas y la opción por el modelo republicano, y analizar en este marco el proceso de independencia de Chile.",
+        "nuevo": "Explicar la independencia de las colonias hispanoamericanas como un proceso continental, marcado por la crisis del sistema colonial, la apropiación de las ideas ilustradas y la opción por el modelo republicano, y analizar en este marco el proceso de independencia de Chile.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       }
     ],
     "habilidades_incorporadas": [
@@ -86,25 +98,12 @@
       "HI08 OAH i",
       "HI08 OAH j"
     ],
-    "pendientes": [
-      {
-        "codigo": "HI08 OA 13",
-        "anterior": "Analizar el rol de la hacienda en la conformación de los principales rasgos del Chile colonial, considerando el carácter rural de la economía, el desarrollo de un sistema de inquilinaje, la configuración de una elite terrateniente y de una sociedad con rasgos estamentales, y reconocer la proyección de estos elementos en los siglos XIX y XX.",
-        "pdf_extraido": "Analizar el rol de la hacienda en la conformación de los principales rasgos del Chile colonial, considerando el carácter rural de la economía, el desarrollo de un sistema de inquilinaje, la configuración de una elite terrateniente y de una sociedad con rasgos estamentales, y reconocer la proyección de estos elementos en los siglos XIX y XX. Nuevos principios que configuran el mundo occidental: Ilustración, revolución e independencia",
-        "pagina": 200
-      },
-      {
-        "codigo": "HI08 OA 16",
-        "anterior": "Explicar la independencia de las colonias hispanoamericanas como un proceso continental, marcado por la crisis del sistema colonial, la apropiación de las ideas ilustradas y la opción por el modelo republicano, y analizar en este marco el proceso de independencia de Chile.",
-        "pdf_extraido": "Explicar la independencia de las colonias hispanoamericanas como un proceso continental, marcado por la crisis del sistema colonial, la apropiación de las ideas ilustradas y la opción por el modelo republicano, y analizar en este marco el proceso de independencia de Chile. individuales como fundamento de la política moderna",
-        "pagina": 201
-      }
-    ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/media/1_medio/historia_geografia_y_cs_sociales.json": {
     "oa": 25,
-    "oa_cotejados": 20,
+    "oa_cotejados": 25,
     "correcciones": [
       {
         "codigo": "HI1M OA 01",
@@ -160,40 +159,40 @@
         "codigo": "HI1M OA 25",
         "anterior": "Analizar el impacto del proceso de industrialización en el medio ambiente y su proyección en el presente, y relacionarlo con el debate actual en torno a la necesidad de lograr un desarrollo sostenible.",
         "nuevo": "Analizar el impacto del proceso de industrialización en el medioambiente y su proyección en el presente, y relacionarlo con el debate actual en torno a la necesidad de lograr un desarrollo sostenible."
-      }
-    ],
-    "habilidades_incorporadas": [],
-    "pendientes": [
+      },
       {
         "codigo": "HI1M OA 03",
         "anterior": "Analizar cómo durante el siglo XIX la geografía política de América Latina y de Europa se reorganizó con el surgimiento del Estado nación, caracterizado por la unificación de territorios y de tradiciones culturales ( por ejemplo, lengua e historia) según el principio de soberanía y el sentido de pertenencia a una comunidad política. La idea del progreso indefinido y sus contradicciones: de la industrialización a la Guerra Total en el cambio de siglo",
-        "pdf_extraido": "Analizar cómo durante el siglo XIX la geografía política de América Latina y de Europa se reorganizó con el surgimiento del Estado-nación, caracterizado por la unificación de territorios y de tradiciones culturales (por ejemplo, lengua e historia) según el principio de soberanía y el sentido de pertenencia a una comunidad política. industrialización a la guerra total en el cambio de siglo",
-        "pagina": 206
+        "nuevo": "Analizar cómo durante el siglo XIX la geografía política de América Latina y de Europa se reorganizó con el surgimiento del Estado-nación, caracterizado por la unificación de territorios y de tradiciones culturales (por ejemplo, lengua e historia) según el principio de soberanía y el sentido de pertenencia a una comunidad política.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI1M OA 11",
         "anterior": "Analizar cómo el desarrollo de espacios de expresión de la opinión pública (prensa, historiografía, literatura y movilización política) y del sistema educacional, contribuyeron a expandir y profundizar la idea de nación durante el siglo XIX en Chile. Configuración del territorio chileno y sus dinámicas geográficas en el siglo XIX",
-        "pdf_extraido": "Analizar cómo el desarrollo de espacios de expresión de la opinión pública (prensa, historiografía, literatura y movilización política) y del sistema educacional contribuyeron a expandir y profundizar la idea de nación durante el siglo XIX en Chile. Configuración del territorio chileno y sus dinámicas geográficas en el siglo XIX",
-        "pagina": 206
+        "nuevo": "Analizar cómo el desarrollo de espacios de expresión de la opinión pública (prensa, historiografía, literatura y movilización política) y del sistema educacional contribuyeron a expandir y profundizar la idea de nación durante el siglo XIX en Chile.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI1M OA 15",
         "anterior": "Analizar la Guerra del Pacífico considerando el conflicto económico en torno al salitre, el impacto de la guerra en múltiples ámbitos de la sociedad chilena, la ampliación del territorio nacional, y evaluar su proyección en las relaciones con los países vecinos. El orden liberal y las transformaciones políticas y sociales de fin de siglo en Chile",
-        "pdf_extraido": "Analizar la guerra del Pacífico considerando el conflicto económico en torno al salitre, el impacto de la guerra en múltiples ámbitos de la sociedad chilena y la ampliación del territorio nacional, y evaluar su proyección en las relaciones con los países vecinos. siglo en Chile",
-        "pagina": 207
+        "nuevo": "Analizar la guerra del Pacífico considerando el conflicto económico en torno al salitre, el impacto de la guerra en múltiples ámbitos de la sociedad chilena y la ampliación del territorio nacional, y evaluar su proyección en las relaciones con los países vecinos.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI1M OA 18",
         "anterior": "Analizar las principales transformaciones de la sociedad en el cambio de siglo, considerando los factores que originaron la cuestión social y sus características, la emergencia de nuevas demandas de los sectores populares y las nuevas formas de lucha obrera, la transformación ideológica de los partidos políticos, y el creciente protagonismo de los sectores medios. Formación Económica: Las Personas Y El Funcionamiento Del Mercado",
-        "pdf_extraido": "Analizar las principales transformaciones de la sociedad en el cambio de siglo, considerando los factores que originaron la cuestión social y sus características, la emergencia de nuevas demandas de los sectores populares y las nuevas formas de lucha obrera, la transformación ideológica de los partidos políticos y el creciente protagonismo de los sectores medios. mercado",
-        "pagina": 207
+        "nuevo": "Analizar las principales transformaciones de la sociedad en el cambio de siglo, considerando los factores que originaron la cuestión social y sus características, la emergencia de nuevas demandas de los sectores populares y las nuevas formas de lucha obrera, la transformación ideológica de los partidos políticos y el creciente protagonismo de los sectores medios.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI1M OA 22",
         "anterior": "Evaluar situaciones de consumo informado y responsable, considerando los derechos del consumidor, los compromisos financieros, el sentido del ahorro y del endeudamiento, entre otros. Formación Ciudadana: Sociedad contemporánea: diversidad, convivencia y medioambiente.",
-        "pdf_extraido": "Evaluar situaciones de consumo informado y responsable, considerando los derechos del consumidor, los compromisos financieros, el sentido del ahorro y del endeudamiento, entre otros. convivencia y medioambiente",
-        "pagina": 208
-      },
+        "nuevo": "Evaluar situaciones de consumo informado y responsable, considerando los derechos del consumidor, los compromisos financieros, el sentido del ahorro y del endeudamiento, entre otros.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
       {
         "tipo": "habilidad",
         "letra": "e",
@@ -241,7 +240,7 @@
   },
   "data/mineduc/media/2_medio/historia_geografia_y_cs_sociales.json": {
     "oa": 25,
-    "oa_cotejados": 21,
+    "oa_cotejados": 25,
     "correcciones": [
       {
         "codigo": "HI2M OA 12",
@@ -262,34 +261,34 @@
         "codigo": "HI2M OA 22",
         "anterior": "Analizar el concepto de derechos humanos, considerando características como su universalidad, indivisibilidad, interdependencia e imprescriptibilidad y la institucionalidad creada para resguardarlos a nivel nacional e internacional, reconociendo, en este contexto, los derechos vinculados a los grupos de especial protección.",
         "nuevo": "Analizar el concepto de Derechos Humanos, considerando características como su universalidad, indivisibilidad, interdependencia e imprescriptibilidad y la institucionalidad creada para resguardarlos a nivel nacional e internacional, reconociendo, en este contexto, los derechos vinculados a los grupos de especial protección."
-      }
-    ],
-    "habilidades_incorporadas": [],
-    "pendientes": [
+      },
       {
         "codigo": "HI2M OA 07",
         "anterior": "Evaluar cómo la participación de nuevos actores sociales y la expansión de la cultura de masas, a mediados de siglo XX, contribuyeron a la democratización de la sociedad chilena, considerando la incorporación de las mujeres a la ciudadanía política, el empoderamiento de la clase media y de la clase obrera, y el creciente acceso a la radio, el cine, el deporte, entre otros.",
-        "pdf_extraido": "Evaluar cómo la participación de nuevos actores sociales y la expansión de la cultura de masas, a mediados de siglo XX, contribuyeron a la democratización de la sociedad chilena, considerando la incorporación de las mujeres a la ciudadanía política, el empoderamiento de la clase media y de la clase obrera, y el creciente acceso a la radio, el cine, el deporte, entre otros. De un mundo bipolar a un mundo globalizado: la Guerra Fría",
-        "pagina": 212
+        "nuevo": "Evaluar cómo la participación de nuevos actores sociales y la expansión de la cultura de masas, a mediados de siglo XX, contribuyeron a la democratización de la sociedad chilena, considerando la incorporación de las mujeres a la ciudadanía política, el empoderamiento de la clase media y de la clase obrera, y el creciente acceso a la radio, el cine, el deporte, entre otros.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI2M OA 11",
         "anterior": "Analizar los principales procesos que marcaron el fin de la Guerra Fría, considerando la crisis de la URSS y el derrumbe del comunismo, las transformaciones geopolíticas, el auge del neoliberalismo y la aceleración de la globalización (por ejemplo, la internacionalización de la economía, la revolución tecnológica, la sociedad de la información).",
-        "pdf_extraido": "Analizar los principales procesos que marcaron el fin de la Guerra Fría, considerando la crisis de la URSS y el derrumbe del comunismo, las transformaciones geopolíticas, el auge del neoliberalismo y la aceleración de la globalización (por ejemplo, la internacionalización de la economía, la revolución tecnológica, la sociedad de la información). polarización política y social y quiebre de la democracia",
-        "pagina": 213
+        "nuevo": "Analizar los principales procesos que marcaron el fin de la Guerra Fría, considerando la crisis de la URSS y el derrumbe del comunismo, las transformaciones geopolíticas, el auge del neoliberalismo y la aceleración de la globalización (por ejemplo, la internacionalización de la economía, la revolución tecnológica, la sociedad de la información).",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI2M OA 15",
         "anterior": "Analizar y comparar críticamente distintas interpretaciones historiográficas sobre el golpe de Estado de 1973 y el quiebre de la democracia.",
-        "pdf_extraido": "Analizar y comparar críticamente distintas interpretaciones historiográficas sobre el golpe de Estado de 1973 y el quiebre de la democracia. Dictadura militar, transición política y consenso en torno a la democracia en el Chile actual",
-        "pagina": 213
+        "nuevo": "Analizar y comparar críticamente distintas interpretaciones historiográficas sobre el golpe de Estado de 1973 y el quiebre de la democracia.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
       },
       {
         "codigo": "HI2M OA 21",
         "anterior": "Analizar la sociedad chilena posterior a la recuperación de la democracia, considerando la estructura social, la disponibilidad y el acceso a bienes, la infraestructura, los medios y las tecnologías de comunicación, el sistema educacional, el mercado del trabajo y la demanda de derechos de grupos históricamente discriminados, entre otros.",
-        "pdf_extraido": "Analizar la sociedad chilena posterior a la recuperación de la democracia, considerando la estructura social, la disponibilidad y el acceso a bienes, la infraestructura, los medios y las tecnologías de comunicación, el sistema educacional, el mercado del trabajo y la demanda de derechos de grupos históricamente discriminados, entre otros. derecho como fundamentos de nuestra vida en sociedad",
-        "pagina": 214
-      },
+        "nuevo": "Analizar la sociedad chilena posterior a la recuperación de la democracia, considerando la estructura social, la disponibilidad y el acceso a bienes, la infraestructura, los medios y las tecnologías de comunicación, el sistema educacional, el mercado del trabajo y la demanda de derechos de grupos históricamente discriminados, entre otros.",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
       {
         "tipo": "habilidad",
         "letra": "e",

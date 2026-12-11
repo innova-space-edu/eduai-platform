@@ -97,8 +97,14 @@
         {
           "id": "IN7B-OA-07",
           "codigo_oficial": "IN07 OA 07",
-          "descripcion": "Reaccionar a los textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas con apoyo del docente; por ejemplo: I learned/read about... in/when...\n- Expresan opiniones, sentimientos y los justifican de manera simple; por ejemplo: I like skating because it's fun; I'm/I feel happy/angry/afraid; I think that...; for example...\n- Resumen y sintetizan información con apoyo.\n- Generan preguntas con apoyo; por ejemplo: why do/does...; do/does/did he/she...",
-          "eje": "Comunicación oral"
+          "descripcion": "Reaccionar a los textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas con apoyo de la o el docente, por ejemplo: I learned/read about… in/when…\n- Expresan opiniones, sentimientos y los justifican de manera simple, por ejemplo: I like skating because it’s fun; I ‘m/feel happy/angry/afraid; I think that…; for example…\n- Resumen y sintetizan información con apoyo.\n- Generan preguntas con apoyo, por ejemplo: why do/does…; Do/does/did he/she…",
+          "eje": "Comunicación oral",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 231,
+            "pagina_impresa": 229,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "id": "IN7B-OA-08",

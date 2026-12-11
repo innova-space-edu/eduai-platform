@@ -281,7 +281,13 @@
           "id": "HI8B-OA-13",
           "codigo_oficial": "HI08 OA 13",
           "descripcion": "Analizar el rol de la hacienda en la conformación de los principales rasgos del Chile colonial, considerando el carácter rural de la economía, el desarrollo de un sistema de inquilinaje, la configuración de una elite terrateniente y de una sociedad con rasgos estamentales, y reconocer la proyección de estos elementos en los siglos XIX y XX.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 200,
+            "pagina_impresa": 198,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "id": "HI8B-OA-14",
@@ -311,7 +317,13 @@
           "id": "HI8B-OA-16",
           "codigo_oficial": "HI08 OA 16",
           "descripcion": "Explicar la independencia de las colonias hispanoamericanas como un proceso continental, marcado por la crisis del sistema colonial, la apropiación de las ideas ilustradas y la opción por el modelo republicano, y analizar en este marco el proceso de independencia de Chile.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 201,
+            "pagina_impresa": 199,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
