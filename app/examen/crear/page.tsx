@@ -11,7 +11,7 @@ import CourseAssignmentPicker from "@/components/exam/CourseAssignmentPicker";
 import { cleanCourses } from "@/lib/exam/course-assignment.mjs";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { getOAs, getAvailableAsignaturas, getCurriculumVerification, getParvulariaNucleoItems, type NivelKey, type OA } from "@/lib/mineduc-oa";
+import { getAvailableAsignaturas, getCurriculumVerification, getParvulariaNucleoItems, type NivelKey, type OA } from "@/lib/mineduc-oa";
 import {
   THEME_VARS,
   THEME_LABELS,
@@ -19,6 +19,8 @@ import {
   type ExamTheme,
   type ExamFont,
 } from "@/lib/exam/theme-utils";
+import { getPlannerUnits, getPlannerOAOptions, resolveCurricularSelection, buildSelectedOAContext } from "@/lib/planificador-curriculum";
+import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy";
 import { enrichQuestionAnswerKey } from "@/lib/exam/question-quality";
 
 // Tipo local para el editor de colores del creador.
@@ -209,11 +211,7 @@ type MixedChoiceDevelopmentQuestion = {
   imageUrl?: string;
 };
 
-type Question =
-  | MultipleChoiceQuestion
-  | TrueFalseQuestion
-  | DevelopmentQuestion
-  | MixedChoiceDevelopmentQuestion;
+type Question = (MultipleChoiceQuestion | TrueFalseQuestion | DevelopmentQuestion | MixedChoiceDevelopmentQuestion) & { oaCodes?: string[]; pedagogicalMode?: string };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function uid() {
@@ -410,6 +408,8 @@ function normalizeAIQuestion(raw: any): Question {
     id: uid(),
     question: (raw.question ?? raw.enunciado ?? "").trim(),
     imageUrl: String(raw.imageUrl ?? raw.image_url ?? raw.image ?? "").trim(),
+    oaCodes: Array.isArray(raw.oaCodes) ? raw.oaCodes.filter((c:unknown)=>typeof c==="string") : [],
+    pedagogicalMode: typeof raw.pedagogicalMode === "string" ? raw.pedagogicalMode : undefined,
   };
 
   if (raw.type === "true_false" || raw.type === "verdadero_falso") {
@@ -574,6 +574,7 @@ export default function CrearExamenPage() {
   const [curriculumCurso, setCurriculumCurso] = useState("");
   const [rosterCourse, setRosterCourse] = useState("");
   const [oaQuery, setOaQuery] = useState("");
+  const [curriculumUnitId, setCurriculumUnitId] = useState("");
   const [selectedOAIds, setSelectedOAIds] = useState<string[]>([]);
 
   const preview = resolveExamStyle({
@@ -601,6 +602,7 @@ export default function CrearExamenPage() {
     setRosterCourse("");
     setSubject("");
     setSelectedOAIds([]);
+    setCurriculumUnitId("");
     setOaQuery("");
   };
 
@@ -622,19 +624,21 @@ export default function CrearExamenPage() {
 
   const availableSubjects = useMemo(() => curriculumCurso ? getAvailableAsignaturas(curriculumNivel, curriculumCurso) : [], [curriculumNivel, curriculumCurso]);
 
+  const curriculumUnits = useMemo(() => getPlannerUnits({nivel:curriculumNivel,curso:curriculumCurso,asignatura:subject}), [curriculumNivel,curriculumCurso,subject]);
+  const currentUnit = curriculumUnits.find(u=>u.id===curriculumUnitId);
   const availableOAs = useMemo<OA[]>(() => {
     try {
       return mergeDuplicateOAs(
         curriculumNivel === "parvularia"
           ? getParvulariaNucleoItems(curriculumCurso, subject)
-          : getOAs(curriculumNivel, curriculumCurso, subject),
+          : getPlannerOAOptions({nivel:curriculumNivel,curso:curriculumCurso,asignatura:subject},curriculumUnitId || undefined),
       );
     } catch (error) {
       return [];
     }
-  }, [curriculumNivel, curriculumCurso, subject]);
+  }, [curriculumNivel, curriculumCurso, subject, curriculumUnitId]);
 
-  const curriculumSource = getCurriculumVerification(curriculumNivel, curriculumCurso, subject)?.sourceUrl;
+  const curriculumSource = currentUnit?.sourceUrl || getCurriculumVerification(curriculumNivel, curriculumCurso, subject)?.sourceUrl;
 
   const filteredOAs = useMemo(() => {
     const query = normalizeTextForSearch(oaQuery.trim());
@@ -733,7 +737,7 @@ export default function CrearExamenPage() {
   const aiApplyLockRef = useRef(false);
   const generationCacheRef = useRef<ExamGenerationCache | null>(null);
   const aiPreviewScopeRef = useRef("");
-  const getGenerationScope = () => JSON.stringify([curriculumNivel, curriculumCurso, subject, [...selectedOAIds].sort()]);
+  const getGenerationScope = () => JSON.stringify([curriculumNivel, curriculumCurso, subject, curriculumUnitId, [...selectedOAIds].sort()]);
   const [aiRegenError, setAiRegenError] = useState("");
   const [aiRegenIdx, setAiRegenIdx] = useState<number | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -814,6 +818,8 @@ export default function CrearExamenPage() {
         if (q.type === "multiple_choice")
           return {
             type: q.type,
+            oaCodes: q.oaCodes || [],
+            pedagogicalMode: q.pedagogicalMode,
             question: q.question,
             imageUrl: q.imageUrl || "",
             options: q.options,
@@ -827,6 +833,8 @@ export default function CrearExamenPage() {
         if (q.type === "mixed_choice_development")
           return {
             type: q.type,
+            oaCodes: q.oaCodes || [],
+            pedagogicalMode: q.pedagogicalMode,
             question: q.question,
             imageUrl: q.imageUrl || "",
             options: q.options,
@@ -849,6 +857,8 @@ export default function CrearExamenPage() {
         if (q.type === "true_false")
           return {
             type: q.type,
+            oaCodes: q.oaCodes || [],
+            pedagogicalMode: q.pedagogicalMode,
             question: q.question,
             imageUrl: q.imageUrl || "",
             correctAnswer: q.correctAnswer,
@@ -861,6 +871,8 @@ export default function CrearExamenPage() {
           };
         return {
           type: q.type,
+            oaCodes: q.oaCodes || [],
+            pedagogicalMode: q.pedagogicalMode,
           question: q.question,
           imageUrl: q.imageUrl || "",
           modelAnswer: (q as DevelopmentQuestion).modelAnswer || "",
@@ -913,11 +925,15 @@ export default function CrearExamenPage() {
               nivel: curriculumNivel,
               curso: curriculumCurso,
               selectedOAIds,
+              asignatura: subject,
+              unidadId: curriculumUnitId || undefined,
+              unidadNombre: currentUnit?.label,
               selectedOAs: selectedOAs.map((oa) => ({
                 id: getOASelectionKey(oa),
                 codigoOficial: oa.codigoOficial,
                 texto: oa.texto,
-                unidadNombre: oa.unidadNombre,
+                unidadNombre: currentUnit?.label || oa.unidadNombre,
+                indicadoresDetalle: oa.indicadoresDetalle,
               })),
             },
             accessibility: {
@@ -949,6 +965,7 @@ export default function CrearExamenPage() {
   };
 
   // ── Generar examen con IA ─────────────────────────────────────────────────
+  const generationCurriculum = () => ({ nivel:curriculumNivel, curso:curriculumCurso, asignatura:subject, unidadId:curriculumUnitId || undefined, oaCodes:selectedOAs.map(o=>getOASelectionKey(o)), requireOA:selectedOAs.length>0, modeIds:PEDAGOGICAL_MODES.map(m=>m.id) });
   const buildAIPrompt = (): string => {
     const totalQ = aiMC + aiTF + aiDev;
     const diffMap = {
@@ -959,14 +976,7 @@ export default function CrearExamenPage() {
     };
     const diffTxt = diffMap[aiDiff];
     const subjectCtx = subject ? `\nAsignatura: ${subject}` : "";
-    const selectedOAContext = selectedOAs.length
-      ? `\nOBJETIVOS DE APRENDIZAJE MINEDUC A EVALUAR:\n${selectedOAs
-          .map(
-            (oa, index) =>
-              `${index + 1}. ${oa.codigoOficial || oa.id}: ${oa.texto}`,
-          )
-          .join("\n")}`
-      : "";
+    const selectedOAContext = selectedOAs.length ? "\n"+buildSelectedOAContext({nivel:curriculumNivel,curso:curriculumCurso,asignatura:subject}, resolveCurricularSelection({nivel:curriculumNivel,curso:curriculumCurso,asignatura:subject},curriculumUnitId||undefined,selectedOAIds).picked.map(o=>o.id),curriculumUnitId||undefined) : "\nSin OA seleccionados: no inventar códigos oficiales.";
     const activeAdaptations = [
       dyslexiaMode ? "dislexia" : "",
       adhdMode ? "TDAH" : "",
@@ -1060,6 +1070,7 @@ REGLAS ESTRICTAS:
         signal: controller.signal,
         body: JSON.stringify({
           prompt: buildAIPrompt(),
+          curriculum: generationCurriculum(),
           mode: "full",
           existingQuestions: questions.map((q) => q.question).filter((q) => q.trim()),
           mc: aiMC,
@@ -1138,7 +1149,7 @@ Usa el mismo esquema de calidad que antes.`;
       const res = await fetch("/api/agents/exam-generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: singlePrompt, mode: "single", questionType: q.type }),
+        body: JSON.stringify({ prompt: singlePrompt, mode: "single", questionType: q.type, curriculum: {...generationCurriculum(), ...(q.oaCodes?.length ? {oaCodes:q.oaCodes,requireOA:true}: {})} }),
       });
       const data = await res.json();
       if (!res.ok || !data?.success) throw new Error(data?.error || "No se pudo regenerar la pregunta.");
@@ -1351,6 +1362,7 @@ Usa el mismo esquema de calidad que antes.`;
                     onChange={(event) => {
                       setSubject(event.target.value);
                       setSelectedOAIds([]);
+    setCurriculumUnitId("");
                       setOaQuery("");
                     }}
                     className="w-full rounded-2xl bg-card-soft-theme border border-soft px-4 py-3 text-sm text-main disabled:opacity-60"
@@ -1659,6 +1671,7 @@ Usa el mismo esquema de calidad que antes.`;
                 </div>
               </div>
 
+              {curriculumNivel !== "parvularia" && curriculumUnits.length > 0 && <div className="mt-4"><label htmlFor="exam-curriculum-unit" className="mb-1 block text-xs font-bold text-emerald-900">Unidad del programa</label><select id="exam-curriculum-unit" value={curriculumUnitId} onChange={e=>{setCurriculumUnitId(e.target.value);setOaQuery("");setOaOpen(true)}} className="w-full rounded-xl border border-emerald-200 bg-white p-3 text-sm text-slate-900"><option value="">Todas las unidades</option>{curriculumUnits.map(u=><option key={u.id} value={u.id}>{u.label} · {u.oaIds.length} OA</option>)}</select>{currentUnit?.sourceUrl && <a className="mt-1 block text-xs text-emerald-800 underline" href={currentUnit.sourceUrl} target="_blank" rel="noreferrer">Programa de estudio</a>}</div>}
               {selectedOAs.length > 0 && (
                 <div className="mt-4 rounded-2xl border border-emerald-200 bg-white px-4 py-3">
                   <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-emerald-600">
