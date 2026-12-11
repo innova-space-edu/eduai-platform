@@ -1,3 +1,4 @@
+import { resolveToolCurriculum } from "@/lib/planner-oa-bridge"
 // lib/superagent/tool-registry.ts
 // ─────────────────────────────────────────────────────────────────────────────
 // Registro de herramientas del SuperAgent EduAI Claw.
@@ -165,6 +166,16 @@ export function resolveGeneratedImageUrl(payload: Record<string, unknown>): stri
   return null
 }
 
+function localCurriculum(args:Record<string,unknown>, text:string, subject?:string) {
+  return resolveToolCurriculum({
+    course:normalizeText(args.level || args.course),
+    subject:normalizeText(args.subject) || subject,
+    text:normalizeText(args.originalMessage) || text,
+    unitId:normalizeText(args.unitId) || undefined,
+    oaIds:typeof args.oaIds==="string" ? args.oaIds.split(";").map(x=>x.trim()).filter(Boolean) : undefined
+  })
+}
+
 // ── Definición de tools ───────────────────────────────────────────────────────
 
 export const TOOL_REGISTRY: ToolDefinition[] = [
@@ -211,11 +222,14 @@ export const TOOL_REGISTRY: ToolDefinition[] = [
         const count = Math.min(10, Math.max(1, Number(args.count) || 5));
         const type = normalizeText(args.type) || "mixed";
         const level = normalizeText(args.level);
+        const curriculum = localCurriculum(args,topic,subject);
 
         const prompt = `Genera ${count} preguntas de examen en español para el tema: "${topic}".
 ${subject ? `Asignatura: ${subject}.` : ""}
 ${level ? `Nivel: ${level}.` : ""}
 Tipo de preguntas: ${type === "mixed" ? "variado (alternativas, verdadero/falso y desarrollo)" : type}.
+${curriculum.context}
+Si existe respaldo local, cada pregunta incluye oaCodes con códigos exactos de la selección; si no, oaCodes vacío.
 
 Responde SOLO con un JSON con esta estructura exacta:
 {
@@ -225,7 +239,8 @@ Responde SOLO con un JSON con esta estructura exacta:
       "question": "texto de la pregunta",
       "options": ["A", "B", "C", "D"],
       "correctAnswer": 0,
-      "explanation": "por qué es correcta"
+      "explanation": "por qué es correcta",
+      "oaCodes": []
     }
   ]
 }
@@ -251,6 +266,7 @@ Para development: omite options y correctAnswer, agrega "modelAnswer": "respuest
           try {
             const parsed = JSON.parse(jsonMatch[0]);
             const qs = Array.isArray(parsed.questions) ? parsed.questions : [];
+            if(curriculum.ok && (!qs.length || qs.some((q:Record<string,unknown>)=>!Array.isArray(q.oaCodes)||!q.oaCodes.length||q.oaCodes.some(c=>typeof c!=="string"||!curriculum.codes.includes(c))))) return {success:false,output:"Las preguntas no respetaron los OA seleccionados. No se presentan como evaluación alineada."};
             const summary = qs
               .map(
                 (q: Record<string, unknown>, i: number) =>
@@ -424,12 +440,14 @@ Devuelve SOLO el texto adaptado.`;
           "Asignatura por definir";
         const level = normalizeText(args.level) || "Enseñanza media";
         const sessions = Math.min(8, Math.max(1, Number(args.sessions) || 3));
+        const curriculum = localCurriculum(args,topic,subject);
 
         const prompt = `Crea una planificación de ${sessions} clase(s) para:
 - Asignatura: ${subject}
 - Nivel: ${level}
 - Tema: ${topic}
 - Marco: Currículum Nacional MINEDUC Chile
+${curriculum.context}
 
 Incluye para cada clase: OA sugerido, indicadores, inicio, desarrollo, cierre, recursos y evaluación formativa.`;
 
@@ -448,7 +466,7 @@ Incluye para cada clase: OA sugerido, indicadores, inicio, desarrollo, cierre, r
 
         return {
           success: true,
-          output: `📚 **Planificación generada** — ${subject} · ${level}:\n\n${data.text}`,
+          output: `📚 **Planificación generada** — ${subject} · ${level}${curriculum.ok ? " · OA locales: "+curriculum.codes.join(", ") : " · Propuesta general sin OA verificados"}:\n\n${data.text}`,
         };
       } catch (err) {
         return {
@@ -559,8 +577,11 @@ Estructura:
         const task = normalizeText(args.task);
         const subject = normalizeText(args.subject);
         const points = Number(args.points || 20);
+        const curriculum = localCurriculum(args,task,subject);
         const prompt = `Crea una rúbrica para evaluar: "${task}"${subject ? ` en ${subject}` : ""}.
 Puntaje total: ${points} puntos.
+${curriculum.context}
+Relaciona criterios observables con los OA y distingue indicadores sugeridos de los documentados.
 
 Formato Markdown con tabla:
 | Criterio | Excelente | Satisfactorio | En desarrollo | Insuficiente | Pts |
