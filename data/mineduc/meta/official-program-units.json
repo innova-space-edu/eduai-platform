@@ -14900,6 +14900,854 @@
           ]
         }
       ]
+    },
+    "data/mineduc/media/1_medio/biologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34456_programa.pdf",
+      "sourceSha256": "5c8934b64255d5a41cbae6aa23299c580f1d24e57ee66828540546d24061c99d",
+      "sourcePages": [
+        92,
+        93,
+        128,
+        129,
+        152,
+        153,
+        174
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos de aprendizaje e indicadores, separadas por eje del programa de Ciencias Naturales; sin certificar tiempos ni indicadores completos",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Evolución y biodiversidad",
+          "oaCodes": [
+            "CN1M OA 01",
+            "CN1M OA 02",
+            "CN1M OA 03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            92,
+            93
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Organismos en ecosistemas",
+          "oaCodes": [
+            "CN1M OA 04",
+            "CN1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            128,
+            129
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Materia y energía en ecosistemas",
+          "oaCodes": [
+            "CN1M OA 06",
+            "CN1M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            152,
+            153
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Impactos en ecosistemas y sustentabilidad",
+          "oaCodes": [
+            "CN1M OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            174
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/fisica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34456_programa.pdf",
+      "sourceSha256": "5c8934b64255d5a41cbae6aa23299c580f1d24e57ee66828540546d24061c99d",
+      "sourcePages": [
+        210,
+        211,
+        246,
+        274,
+        275,
+        305,
+        306,
+        307
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos de aprendizaje e indicadores, separadas por eje del programa de Ciencias Naturales; sin certificar tiempos ni indicadores completos",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Ondas y sonido",
+          "oaCodes": [
+            "CN1M OA 09",
+            "CN1M OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            210,
+            211
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Luz y óptica geométrica",
+          "oaCodes": [
+            "CN1M OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            246
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Percepción sonora y visual y ondas sísmicas",
+          "oaCodes": [
+            "CN1M OA 12",
+            "CN1M OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            274,
+            275
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Estructuras cósmicas",
+          "oaCodes": [
+            "CN1M OA 14",
+            "CN1M OA 15",
+            "CN1M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            305,
+            306,
+            307
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/quimica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34456_programa.pdf",
+      "sourceSha256": "5c8934b64255d5a41cbae6aa23299c580f1d24e57ee66828540546d24061c99d",
+      "sourcePages": [
+        348,
+        368,
+        384,
+        398
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos de aprendizaje e indicadores, separadas por eje del programa de Ciencias Naturales; sin certificar tiempos ni indicadores completos",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Reacciones químicas cotidianas",
+          "oaCodes": [
+            "CN1M OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            348
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Reacciones químicas",
+          "oaCodes": [
+            "CN1M OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            368
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Nomenclatura inorgánica",
+          "oaCodes": [
+            "CN1M OA 19"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            384
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Estequiometría de reacción",
+          "oaCodes": [
+            "CN1M OA 20"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            398
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34456_programa.pdf",
+      "sourceSha256": "5c8934b64255d5a41cbae6aa23299c580f1d24e57ee66828540546d24061c99d",
+      "sourcePages": [
+        92,
+        93,
+        128,
+        129,
+        152,
+        153,
+        174,
+        210,
+        211,
+        246,
+        274,
+        275,
+        305,
+        306,
+        307,
+        348,
+        368,
+        384,
+        398
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa integrado: cuatro unidades por cada eje. number es índice interno, sourceUnitNumber es el número ministerial.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-biologia-u1",
+          "number": 1,
+          "name": "Evolución y biodiversidad",
+          "oaCodes": [
+            "CN1M OA 01",
+            "CN1M OA 02",
+            "CN1M OA 03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            92,
+            93
+          ],
+          "sourceUnitNumber": 1,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-biologia-u2",
+          "number": 2,
+          "name": "Organismos en ecosistemas",
+          "oaCodes": [
+            "CN1M OA 04",
+            "CN1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            128,
+            129
+          ],
+          "sourceUnitNumber": 2,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-biologia-u3",
+          "number": 3,
+          "name": "Materia y energía en ecosistemas",
+          "oaCodes": [
+            "CN1M OA 06",
+            "CN1M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            152,
+            153
+          ],
+          "sourceUnitNumber": 3,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-biologia-u4",
+          "number": 4,
+          "name": "Impactos en ecosistemas y sustentabilidad",
+          "oaCodes": [
+            "CN1M OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            174
+          ],
+          "sourceUnitNumber": 4,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-fisica-u1",
+          "number": 5,
+          "name": "Ondas y sonido",
+          "oaCodes": [
+            "CN1M OA 09",
+            "CN1M OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            210,
+            211
+          ],
+          "sourceUnitNumber": 1,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-fisica-u2",
+          "number": 6,
+          "name": "Luz y óptica geométrica",
+          "oaCodes": [
+            "CN1M OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            246
+          ],
+          "sourceUnitNumber": 2,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-fisica-u3",
+          "number": 7,
+          "name": "Percepción sonora y visual y ondas sísmicas",
+          "oaCodes": [
+            "CN1M OA 12",
+            "CN1M OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            274,
+            275
+          ],
+          "sourceUnitNumber": 3,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-fisica-u4",
+          "number": 8,
+          "name": "Estructuras cósmicas",
+          "oaCodes": [
+            "CN1M OA 14",
+            "CN1M OA 15",
+            "CN1M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            305,
+            306,
+            307
+          ],
+          "sourceUnitNumber": 4,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-quimica-u1",
+          "number": 9,
+          "name": "Reacciones químicas cotidianas",
+          "oaCodes": [
+            "CN1M OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            348
+          ],
+          "sourceUnitNumber": 1,
+          "axisName": "Química"
+        },
+        {
+          "id": "programa-quimica-u2",
+          "number": 10,
+          "name": "Reacciones químicas",
+          "oaCodes": [
+            "CN1M OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            368
+          ],
+          "sourceUnitNumber": 2,
+          "axisName": "Química"
+        },
+        {
+          "id": "programa-quimica-u3",
+          "number": 11,
+          "name": "Nomenclatura inorgánica",
+          "oaCodes": [
+            "CN1M OA 19"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            384
+          ],
+          "sourceUnitNumber": 3,
+          "axisName": "Química"
+        },
+        {
+          "id": "programa-quimica-u4",
+          "number": 12,
+          "name": "Estequiometría de reacción",
+          "oaCodes": [
+            "CN1M OA 20"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            398
+          ],
+          "sourceUnitNumber": 4,
+          "axisName": "Química"
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/biologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/CN%202M.pdf",
+      "sourceSha256": "49ba82915d329d018f2b8c4fb7f5afd788dade5ae9658629fd961df22b12ca9e",
+      "sourcePages": [
+        90,
+        91,
+        119,
+        120,
+        146,
+        178
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos de aprendizaje e indicadores, separadas por eje del programa de Ciencias Naturales; sin certificar tiempos ni indicadores completos",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Coordinación y regulación",
+          "oaCodes": [
+            "CN2M OA 01",
+            "CN2M OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            90,
+            91
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Sexualidad y reproducción",
+          "oaCodes": [
+            "CN2M OA 03",
+            "CN2M OA 04",
+            "CN2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            119,
+            120
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Genética",
+          "oaCodes": [
+            "CN2M OA 06",
+            "CN2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            146
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Manipulación genética",
+          "oaCodes": [
+            "CN2M OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            178
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/fisica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/CN%202M.pdf",
+      "sourceSha256": "49ba82915d329d018f2b8c4fb7f5afd788dade5ae9658629fd961df22b12ca9e",
+      "sourcePages": [
+        210,
+        234,
+        258,
+        281
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos de aprendizaje e indicadores, separadas por eje del programa de Ciencias Naturales; sin certificar tiempos ni indicadores completos",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Movimiento rectilíneo",
+          "oaCodes": [
+            "CN2M OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            210
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Fuerza",
+          "oaCodes": [
+            "CN2M OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            234
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Energía mecánica y cantidad de movimiento",
+          "oaCodes": [
+            "CN2M OA 11",
+            "CN2M OA 12"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            258
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "El universo",
+          "oaCodes": [
+            "CN2M OA 13",
+            "CN2M OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            281
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/quimica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/CN%202M.pdf",
+      "sourceSha256": "49ba82915d329d018f2b8c4fb7f5afd788dade5ae9658629fd961df22b12ca9e",
+      "sourcePages": [
+        312,
+        329,
+        346,
+        364
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos de aprendizaje e indicadores, separadas por eje del programa de Ciencias Naturales; sin certificar tiempos ni indicadores completos",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Soluciones químicas",
+          "oaCodes": [
+            "CN2M OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            312
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Propiedades coligativas de las soluciones",
+          "oaCodes": [
+            "CN2M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            329
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Química orgánica",
+          "oaCodes": [
+            "CN2M OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            346
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Química orgánica, estereoquímica e isomería",
+          "oaCodes": [
+            "CN2M OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            364
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/CN%202M.pdf",
+      "sourceSha256": "49ba82915d329d018f2b8c4fb7f5afd788dade5ae9658629fd961df22b12ca9e",
+      "sourcePages": [
+        90,
+        91,
+        119,
+        120,
+        146,
+        178,
+        210,
+        234,
+        258,
+        281,
+        312,
+        329,
+        346,
+        364
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa integrado: cuatro unidades por cada eje. number es índice interno, sourceUnitNumber es el número ministerial.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-biologia-u1",
+          "number": 1,
+          "name": "Coordinación y regulación",
+          "oaCodes": [
+            "CN2M OA 01",
+            "CN2M OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            90,
+            91
+          ],
+          "sourceUnitNumber": 1,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-biologia-u2",
+          "number": 2,
+          "name": "Sexualidad y reproducción",
+          "oaCodes": [
+            "CN2M OA 03",
+            "CN2M OA 04",
+            "CN2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            119,
+            120
+          ],
+          "sourceUnitNumber": 2,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-biologia-u3",
+          "number": 3,
+          "name": "Genética",
+          "oaCodes": [
+            "CN2M OA 06",
+            "CN2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            146
+          ],
+          "sourceUnitNumber": 3,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-biologia-u4",
+          "number": 4,
+          "name": "Manipulación genética",
+          "oaCodes": [
+            "CN2M OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            178
+          ],
+          "sourceUnitNumber": 4,
+          "axisName": "Biología"
+        },
+        {
+          "id": "programa-fisica-u1",
+          "number": 5,
+          "name": "Movimiento rectilíneo",
+          "oaCodes": [
+            "CN2M OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            210
+          ],
+          "sourceUnitNumber": 1,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-fisica-u2",
+          "number": 6,
+          "name": "Fuerza",
+          "oaCodes": [
+            "CN2M OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            234
+          ],
+          "sourceUnitNumber": 2,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-fisica-u3",
+          "number": 7,
+          "name": "Energía mecánica y cantidad de movimiento",
+          "oaCodes": [
+            "CN2M OA 11",
+            "CN2M OA 12"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            258
+          ],
+          "sourceUnitNumber": 3,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-fisica-u4",
+          "number": 8,
+          "name": "El universo",
+          "oaCodes": [
+            "CN2M OA 13",
+            "CN2M OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            281
+          ],
+          "sourceUnitNumber": 4,
+          "axisName": "Física"
+        },
+        {
+          "id": "programa-quimica-u1",
+          "number": 9,
+          "name": "Soluciones químicas",
+          "oaCodes": [
+            "CN2M OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            312
+          ],
+          "sourceUnitNumber": 1,
+          "axisName": "Química"
+        },
+        {
+          "id": "programa-quimica-u2",
+          "number": 10,
+          "name": "Propiedades coligativas de las soluciones",
+          "oaCodes": [
+            "CN2M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            329
+          ],
+          "sourceUnitNumber": 2,
+          "axisName": "Química"
+        },
+        {
+          "id": "programa-quimica-u3",
+          "number": 11,
+          "name": "Química orgánica",
+          "oaCodes": [
+            "CN2M OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            346
+          ],
+          "sourceUnitNumber": 3,
+          "axisName": "Química"
+        },
+        {
+          "id": "programa-quimica-u4",
+          "number": 12,
+          "name": "Química orgánica, estereoquímica e isomería",
+          "oaCodes": [
+            "CN2M OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            364
+          ],
+          "sourceUnitNumber": 4,
+          "axisName": "Química"
+        }
+      ]
     }
   }
 }
