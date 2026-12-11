@@ -15748,6 +15748,616 @@
           "axisName": "Química"
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18871_programa.pdf",
+      "sourceSha256": "cf3990b304a0982e5bd3b5c42c5752eabde0e735e57facc7ece8d26dae0accdc",
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE01 OA 01",
+            "LE01 OA 02",
+            "LE01 OA 03",
+            "LE01 OA 04",
+            "LE01 OA 05",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 13",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 18",
+            "LE01 OA 19",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 24",
+            "LE01 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52
+          ],
+          "estimatedHours": 75
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE01 OA 01",
+            "LE01 OA 04",
+            "LE01 OA 05",
+            "LE01 OA 08",
+            "LE01 OA 10",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 14",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 18",
+            "LE01 OA 19",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 23",
+            "LE01 OA 24",
+            "LE01 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            53
+          ],
+          "estimatedHours": 76
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE01 OA 04",
+            "LE01 OA 05",
+            "LE01 OA 06",
+            "LE01 OA 07",
+            "LE01 OA 08",
+            "LE01 OA 09",
+            "LE01 OA 10",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 14",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 19",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 23",
+            "LE01 OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            54
+          ],
+          "estimatedHours": 78
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE01 OA 05",
+            "LE01 OA 06",
+            "LE01 OA 07",
+            "LE01 OA 08",
+            "LE01 OA 09",
+            "LE01 OA 10",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 14",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 19",
+            "LE01 OA 20",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 24",
+            "LE01 OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            55
+          ],
+          "estimatedHours": 75
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18966_programa.pdf",
+      "sourceSha256": "9a98c2c9627f27648b4ea2b543ec40a80c5c5e7c9765b9a97e13fd617ce186e6",
+      "sourcePages": [
+        64,
+        69,
+        70,
+        71,
+        72,
+        73,
+        115,
+        116,
+        117,
+        118,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        187,
+        188,
+        189,
+        190,
+        191,
+        220,
+        221,
+        222,
+        223,
+        248,
+        249,
+        250,
+        251,
+        252,
+        279,
+        280,
+        281,
+        282,
+        290
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. OA 18 aparece en actividades de unidad 7 (PDF p. 290), no en tabla de indicadores de esa unidad.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "El héroe en distintas épocas",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 04",
+            "LE07 OA 07",
+            "LE07 OA 08",
+            "LE07 OA 11",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 19",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            69,
+            70,
+            71,
+            72,
+            73
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "La solidaridad y la amistad",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 07",
+            "LE07 OA 10",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 16",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            115,
+            116,
+            117,
+            118
+          ],
+          "estimatedHours": 31
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Mitología y relatos de creación",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 06",
+            "LE07 OA 07",
+            "LE07 OA 13",
+            "LE07 OA 15",
+            "LE07 OA 22",
+            "LE07 OA 24",
+            "LE07 OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Identidad: quién soy, cómo me ven los demás",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 07",
+            "LE07 OA 13",
+            "LE07 OA 15",
+            "LE07 OA 21",
+            "LE07 OA 23"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            187,
+            188,
+            189,
+            190,
+            191
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "El romancero y la poesía popular",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 04",
+            "LE07 OA 05",
+            "LE07 OA 07",
+            "LE07 OA 10",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            220,
+            221,
+            222,
+            223
+          ],
+          "estimatedHours": 31
+        },
+        {
+          "id": "programa-u6",
+          "number": 6,
+          "name": "El terror y lo extraño",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 07",
+            "LE07 OA 11",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 17",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            248,
+            249,
+            250,
+            251,
+            252
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u7",
+          "number": 7,
+          "name": "Medios de comunicación",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 09",
+            "LE07 OA 12",
+            "LE07 OA 18",
+            "LE07 OA 19",
+            "LE07 OA 20",
+            "LE07 OA 22",
+            "LE07 OA 23",
+            "LE07 OA 24",
+            "LE07 OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            279,
+            280,
+            281,
+            282,
+            290
+          ],
+          "estimatedHours": 34
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Lengua%20y%20Literatura%204M.pdf",
+      "sourceSha256": "cc22ea450d0f399c883ac6792dcb1903d23d41ebfd2bc2509a19a836adc610b6",
+      "sourcePages": [
+        40,
+        41
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Comparando lecturas literarias",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-01",
+            "FG-LELI-4M-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Construyendo interpretaciones literarias colaborativas",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-02",
+            "FG-LELI-4M-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Leer críticamente: desafío para el lector actual",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-03",
+            "FG-LELI-4M-OAC-04",
+            "FG-LELI-4M-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "La escritura como forma de participación social",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-05",
+            "FG-LELI-4M-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/participacion_y_argumentacion_en_democracia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140134_programa.pdf",
+      "sourceSha256": "1b1f62241ec0d1bc43211b690abee61a51f7976b4d5c92ecc33ed32b5533b863",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Argumentación en distintos ámbitos de participación social",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-03",
+            "LL-PADM-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Análisis situado de la argumentación",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Discusión razonada y rigurosa",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-01",
+            "LL-PADM-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Construcción de un discurso sobre una controversia",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/participacion_y_argumentacion_en_democracia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140134_programa.pdf",
+      "sourceSha256": "1b1f62241ec0d1bc43211b690abee61a51f7976b4d5c92ecc33ed32b5533b863",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Argumentación en distintos ámbitos de participación social",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-03",
+            "LL-PADM-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Análisis situado de la argumentación",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Discusión razonada y rigurosa",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-01",
+            "LL-PADM-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Construcción de un discurso sobre una controversia",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
     }
   }
 }
