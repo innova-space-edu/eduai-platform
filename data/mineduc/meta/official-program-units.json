@@ -1387,6 +1387,2076 @@
           "skillMappingStatus": "pendiente"
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18968_programa.pdf",
+      "sourceSha256": "8d4766e911c58c3d5b4c5cb21ea83680c2a470023ab87e1966f5327ffffa0e3e",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI01 OA 01",
+            "HI01 OA 02",
+            "HI01 OA 03",
+            "HI01 OA 13",
+            "HI01 OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 26
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI01 OA 01",
+            "HI01 OA 02",
+            "HI01 OA 04",
+            "HI01 OA 11",
+            "HI01 OA 13",
+            "HI01 OA 14",
+            "HI01 OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI01 OA 07",
+            "HI01 OA 08",
+            "HI01 OA 09",
+            "HI01 OA 10",
+            "HI01 OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 26
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI01 OA 05",
+            "HI01 OA 06",
+            "HI01 OA 07",
+            "HI01 OA 12",
+            "HI01 OA 13",
+            "HI01 OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 34
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/HGCS%202.pdf",
+      "sourceSha256": "185e2e1dbbc91ca830904266be404fa0e884dff670bb221c00f2fd3cbdff7c0e",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI02 OA 06",
+            "HI02 OA 07",
+            "HI02 OA 08",
+            "HI02 OA 13",
+            "HI02 OA 14",
+            "HI02 OA 15",
+            "HI02 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI02 OA 01",
+            "HI02 OA 02",
+            "HI02 OA 10",
+            "HI02 OA 11",
+            "HI02 OA 12",
+            "HI02 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI02 OA 03",
+            "HI02 OA 04",
+            "HI02 OA 12",
+            "HI02 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 22
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI02 OA 05",
+            "HI02 OA 09",
+            "HI02 OA 14",
+            "HI02 OA 15",
+            "HI02 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 30
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/HGCS%203.pdf",
+      "sourceSha256": "8be01df558369f32fb7894ab3e4f8a396e7f1e48e1c1bf292082b5abebac02f8",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI03 OA 06",
+            "HI03 OA 07",
+            "HI03 OA 08",
+            "HI03 OA 11",
+            "HI03 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 24
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI03 OA 01",
+            "HI03 OA 04",
+            "HI03 OA 05",
+            "HI03 OA 09",
+            "HI03 OA 10",
+            "HI03 OA 12",
+            "HI03 OA 13",
+            "HI03 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI03 OA 02",
+            "HI03 OA 03",
+            "HI03 OA 04",
+            "HI03 OA 05",
+            "HI03 OA 09",
+            "HI03 OA 10",
+            "HI03 OA 13",
+            "HI03 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI03 OA 05",
+            "HI03 OA 11",
+            "HI03 OA 12",
+            "HI03 OA 13",
+            "HI03 OA 14",
+            "HI03 OA 15",
+            "HI03 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 22
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/CN%204.pdf",
+      "sourceSha256": "cb0d9a42a9af9d51e5ffe8e137ef812c5888c521150f15d6e11fd76455a8bf90",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "CN04 OA 09",
+            "CN04 OA 10",
+            "CN04 OA 11",
+            "CN04 OA 12",
+            "CN04 OA 13",
+            "CN04 OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 39
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "CN04 OA 15",
+            "CN04 OA 16",
+            "CN04 OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 18
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "CN04 OA 05",
+            "CN04 OA 06",
+            "CN04 OA 07",
+            "CN04 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 33
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "CN04 OA 01",
+            "CN04 OA 02",
+            "CN04 OA 03",
+            "CN04 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 24
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18971_programa.pdf",
+      "sourceSha256": "7c67489d14308a7ab6b69147700f3e72d0e04271a14bc7ff20217a802f52e5aa",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI04 OA 06",
+            "HI04 OA 07",
+            "HI04 OA 08",
+            "HI04 OA 09",
+            "HI04 OA 10",
+            "HI04 OA 14",
+            "HI04 OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI04 OA 01",
+            "HI04 OA 02",
+            "HI04 OA 05",
+            "HI04 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI04 OA 03",
+            "HI04 OA 04",
+            "HI04 OA 05",
+            "HI04 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI04 OA 11",
+            "HI04 OA 12",
+            "HI04 OA 13",
+            "HI04 OA 14",
+            "HI04 OA 15",
+            "HI04 OA 16",
+            "HI04 OA 17",
+            "HI04 OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            57
+          ],
+          "estimatedHours": 24
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20719_programa.pdf",
+      "sourceSha256": "5910c6aedf95afd990be9cdac4422450c4785d0b401a629e824325fc8c57b096",
+      "sourcePages": [
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "CN06 OA 01",
+            "CN06 OA 02",
+            "CN06 OA 03",
+            "CN06 OA 16",
+            "CN06 OA 17",
+            "CN06 OA 18"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 48
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "CN06 OA 04",
+            "CN06 OA 05",
+            "CN06 OA 06",
+            "CN06 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "CN06 OA 08",
+            "CN06 OA 09",
+            "CN06 OA 10",
+            "CN06 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "CN06 OA 12",
+            "CN06 OA 13",
+            "CN06 OA 14",
+            "CN06 OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 36
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20720_programa.pdf",
+      "sourceSha256": "3c0979d3ac0a2d4e4e7ff46e94ec6a42e1ddb14b9c764f559c7ef2b77644cb5a",
+      "sourcePages": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Comportamiento de la materia y su clasificación",
+          "oaCodes": [
+            "CN07 OA 13",
+            "CN07 OA 14",
+            "CN07 OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Fuerza y ciencias de la Tierra",
+          "oaCodes": [
+            "CN07 OA 07",
+            "CN07 OA 08",
+            "CN07 OA 09",
+            "CN07 OA 10",
+            "CN07 OA 11",
+            "CN07 OA 12"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69
+          ],
+          "estimatedHours": 39
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Microorganismos y barreras defensivas del cuerpo humano",
+          "oaCodes": [
+            "CN07 OA 04",
+            "CN07 OA 05",
+            "CN07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 27
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Sexualidad y autocuidado",
+          "oaCodes": [
+            "CN07 OA 01",
+            "CN07 OA 02",
+            "CN07 OA 03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 29
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34940_programa.pdf",
+      "sourceSha256": "7171afade022339be8e864805deacaf6976f9fc6e5719fb18ab595395ceca9fd",
+      "sourcePages": [
+        70,
+        71,
+        72,
+        73,
+        74
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI07 OA 01",
+            "HI07 OA 02",
+            "HI07 OA 03",
+            "HI07 OA 04",
+            "HI07 OA 21",
+            "HI07 OA 22",
+            "HI07 OA 23"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70,
+            71
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI07 OA 05",
+            "HI07 OA 06",
+            "HI07 OA 07",
+            "HI07 OA 08",
+            "HI07 OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72
+          ],
+          "estimatedHours": 33
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI07 OA 09",
+            "HI07 OA 10",
+            "HI07 OA 11",
+            "HI07 OA 12",
+            "HI07 OA 18",
+            "HI07 OA 19",
+            "HI07 OA 23"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            73
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI07 OA 13",
+            "HI07 OA 14",
+            "HI07 OA 15",
+            "HI07 OA 16",
+            "HI07 OA 20"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74
+          ],
+          "estimatedHours": 30
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20712_programa.pdf",
+      "sourceSha256": "713eaec02faa6b066a226c6b74b91737addd2316dce9fa59211ed4dd84b49624",
+      "sourcePages": [
+        70,
+        71,
+        72,
+        73
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Conociendo nuestra herencia musical",
+          "oaCodes": [
+            "MU07 OA 01",
+            "MU07 OA 03",
+            "MU07 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Polifonía y creaciones",
+          "oaCodes": [
+            "MU07 OA 02",
+            "MU07 OA 04",
+            "MU07 OA 05",
+            "MU07 OA 06",
+            "MU07 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Los sonidos expresan",
+          "oaCodes": [
+            "MU07 OA 01",
+            "MU07 OA 02",
+            "MU07 OA 03",
+            "MU07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Compartiendo experiencias",
+          "oaCodes": [
+            "MU07 OA 01",
+            "MU07 OA 02",
+            "MU07 OA 03",
+            "MU07 OA 04",
+            "MU07 OA 06",
+            "MU07 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            73
+          ],
+          "estimatedHours": 13
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34945_programa.pdf",
+      "sourceSha256": "e8ef954ce669eae4641eb04a7e9a203c9a9718afbda5a534bfdc03b8eabaa8a5",
+      "sourcePages": [
+        55,
+        56,
+        57,
+        58
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Planteamiento del problema e identificación de necesidades",
+          "oaCodes": [
+            "TE07 OA 01",
+            "TE07 OA 04",
+            "TE07 OA 05",
+            "TE07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Establecimiento del diseño solución",
+          "oaCodes": [
+            "TE07 OA 01",
+            "TE07 OA 02",
+            "TE07 OA 04",
+            "TE07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56
+          ],
+          "estimatedHours": 8
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Planificación y elaboración de la solución",
+          "oaCodes": [
+            "TE07 OA 01",
+            "TE07 OA 02",
+            "TE07 OA 03",
+            "TE07 OA 04",
+            "TE07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            57
+          ],
+          "estimatedHours": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Evaluación y funcionamiento de la solución",
+          "oaCodes": [
+            "TE07 OA 03",
+            "TE07 OA 04",
+            "TE07 OA 05",
+            "TE07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58
+          ],
+          "estimatedHours": 9
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/CN%208.pdf",
+      "sourceSha256": "44345f0544e4b6ead9b9e698fbb442cd111305cd16bd5d2818b99dbe957d41c6",
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Nutrición y salud",
+          "oaCodes": [
+            "CN08 OA 05",
+            "CN08 OA 06",
+            "CN08 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            66
+          ],
+          "estimatedHours": 25
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Célula",
+          "oaCodes": [
+            "CN08 OA 01",
+            "CN08 OA 02",
+            "CN08 OA 03",
+            "CN08 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            67
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Electricidad y calor",
+          "oaCodes": [
+            "CN08 OA 08",
+            "CN08 OA 09",
+            "CN08 OA 10",
+            "CN08 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Estudio y organización de la materia",
+          "oaCodes": [
+            "CN08 OA 12",
+            "CN08 OA 13",
+            "CN08 OA 14",
+            "CN08 OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69
+          ],
+          "estimatedHours": 32
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18975_programa.pdf",
+      "sourceSha256": "62db3ae3d935e83b08c41b3fa3825368d1bc48fa86ba9ff4c70faa2ac0a0667e",
+      "sourcePages": [
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI08 OA 01",
+            "HI08 OA 02",
+            "HI08 OA 03",
+            "HI08 OA 04",
+            "HI08 OA 05",
+            "HI08 OA 06",
+            "HI08 OA 07",
+            "HI08 OA 17"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72,
+            73
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI08 OA 08",
+            "HI08 OA 09",
+            "HI08 OA 10",
+            "HI08 OA 11",
+            "HI08 OA 12",
+            "HI08 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI08 OA 14",
+            "HI08 OA 15",
+            "HI08 OA 16",
+            "HI08 OA 18",
+            "HI08 OA 19"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            75
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI08 OA 20",
+            "HI08 OA 21",
+            "HI08 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            76
+          ],
+          "estimatedHours": 27
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/M%C3%BAsica%208.pdf",
+      "sourceSha256": "6f42ac069f37f8afa7b2617909d9c46ce709c64a86351a26ca33f98ef770767d",
+      "sourcePages": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Escuchando, cantando y tocando",
+          "oaCodes": [
+            "MU08 OA 01",
+            "MU08 OA 03",
+            "MU08 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Experimentando y construyendo",
+          "oaCodes": [
+            "MU08 OA 02",
+            "MU08 OA 04",
+            "MU08 OA 05",
+            "MU08 OA 06",
+            "MU08 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Expresando y mejorando",
+          "oaCodes": [
+            "MU08 OA 01",
+            "MU08 OA 02",
+            "MU08 OA 03",
+            "MU08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Compartiendo y reflexionando",
+          "oaCodes": [
+            "MU08 OA 01",
+            "MU08 OA 02",
+            "MU08 OA 03",
+            "MU08 OA 04",
+            "MU08 OA 06",
+            "MU08 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 13
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34946_programa.pdf",
+      "sourceSha256": "3579e7dbabbffb83f8e622f4bb1b3b5673795dd0aa37db713865839a165090bc",
+      "sourcePages": [
+        55,
+        56,
+        57,
+        58
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE08 OA 01",
+            "TE08 OA 04",
+            "TE08 OA 05",
+            "TE08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE08 OA 02",
+            "TE08 OA 04",
+            "TE08 OA 05",
+            "TE08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56
+          ],
+          "estimatedHours": 8
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE08 OA 01",
+            "TE08 OA 02",
+            "TE08 OA 03",
+            "TE08 OA 04",
+            "TE08 OA 05",
+            "TE08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            57
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE08 OA 03",
+            "TE08 OA 04",
+            "TE08 OA 05",
+            "TE08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58
+          ],
+          "estimatedHours": 8
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34440_programa.pdf",
+      "sourceSha256": "d097c5fac4d8050f23380670fe267cfc2adb090de5e3a495a703d3f8bb02a3ae",
+      "sourcePages": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI1M OA 01",
+            "HI1M OA 02",
+            "HI1M OA 03",
+            "HI1M OA 08",
+            "HI1M OA 09",
+            "HI1M OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70,
+            71
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI1M OA 04",
+            "HI1M OA 05",
+            "HI1M OA 06",
+            "HI1M OA 07",
+            "HI1M OA 10",
+            "HI1M OA 16",
+            "HI1M OA 17",
+            "HI1M OA 18",
+            "HI1M OA 23",
+            "HI1M OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72,
+            73
+          ],
+          "estimatedHours": 39
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI1M OA 12",
+            "HI1M OA 13",
+            "HI1M OA 14",
+            "HI1M OA 15",
+            "HI1M OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74
+          ],
+          "estimatedHours": 31
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI1M OA 19",
+            "HI1M OA 20",
+            "HI1M OA 21",
+            "HI1M OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            75
+          ],
+          "estimatedHours": 27
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34426_programa.pdf",
+      "sourceSha256": "66181d40f3cf116ede1bd1cb75a05e97522753707db961913bd60906c854d374",
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Lo que la música nos muestra",
+          "oaCodes": [
+            "MU1M OA 01",
+            "MU1M OA 03",
+            "MU1M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            66
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Lo que la música nos cuenta",
+          "oaCodes": [
+            "MU1M OA 02",
+            "MU1M OA 04",
+            "MU1M OA 05",
+            "MU1M OA 06",
+            "MU1M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            67
+          ],
+          "estimatedHours": 18
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "La música nos identifica",
+          "oaCodes": [
+            "MU1M OA 01",
+            "MU1M OA 02",
+            "MU1M OA 03",
+            "MU1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Compartiendo nuestras músicas",
+          "oaCodes": [
+            "MU1M OA 01",
+            "MU1M OA 04",
+            "MU1M OA 05",
+            "MU1M OA 06",
+            "MU1M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/HGCS%206%202M%20%28Decreto%29.pdf",
+      "sourceSha256": "1ac43b20b48626d18dc3b4952f16e28f175ed9c83a81f8cfb25f0045ec6fed69",
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI2M OA 01",
+            "HI2M OA 02",
+            "HI2M OA 03",
+            "HI2M OA 04",
+            "HI2M OA 05",
+            "HI2M OA 06",
+            "HI2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            66,
+            67
+          ],
+          "estimatedHours": 35
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI2M OA 08",
+            "HI2M OA 09",
+            "HI2M OA 10",
+            "HI2M OA 11",
+            "HI2M OA 12",
+            "HI2M OA 13",
+            "HI2M OA 14",
+            "HI2M OA 15"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68,
+            69
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI2M OA 16",
+            "HI2M OA 17",
+            "HI2M OA 18",
+            "HI2M OA 19",
+            "HI2M OA 20",
+            "HI2M OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI2M OA 22",
+            "HI2M OA 23",
+            "HI2M OA 24",
+            "HI2M OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 28
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34433_programa.pdf",
+      "sourceSha256": "dc20880389c316d15efa62615725fb453f24a2fd962daa3367844fc9e66822cf",
+      "sourcePages": [
+        66,
+        67,
+        68,
+        69
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Música y tradición",
+          "oaCodes": [
+            "MU2M OA 01",
+            "MU2M OA 03",
+            "MU2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            66
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Música y cultura",
+          "oaCodes": [
+            "MU2M OA 02",
+            "MU2M OA 04",
+            "MU2M OA 05",
+            "MU2M OA 06",
+            "MU2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            67
+          ],
+          "estimatedHours": 18
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Música y otras artes",
+          "oaCodes": [
+            "MU2M OA 01",
+            "MU2M OA 02",
+            "MU2M OA 03",
+            "MU2M OA 05",
+            "MU2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Compartiendo nuestras músicas",
+          "oaCodes": [
+            "MU2M OA 01",
+            "MU2M OA 04",
+            "MU2M OA 05",
+            "MU2M OA 06",
+            "MU2M OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/comprension_historica_del_presente.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140121_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "e1c90e06f78c4b0cb1d9de2b171fa8c3eb4bd3fd3cfd52c3915d2895253b81b7",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Presente y conocimiento histórico: la historia reciente y sus principales procesos",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-01",
+            "HI-CHDP-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Sujetos históricos en la democratización de Chile durante su historia reciente",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-01",
+            "HI-CHDP-3y4-OAC-02",
+            "HI-CHDP-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Problematizando los cambios y continuidades en la historia de la vida cotidiana",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-02",
+            "HI-CHDP-3y4-OAC-03",
+            "HI-CHDP-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Construyendo historia reciente para contribuir a nuestra comunidad",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-03",
+            "HI-CHDP-3y4-OAC-04",
+            "HI-CHDP-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/economia_y_sociedad.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140129_programa.pdf",
+      "sourceSha256": "3fba0dc10b12fe54a186219c49dfe492914b6d4bf56d79fc98631ba3da3bcbd1",
+      "sourcePages": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Economía, de la teoría a la práctica: los agentes económicos y sus decisiones",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-01",
+            "HI-ECSO-3y4-OAC-02",
+            "HI-ECSO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            31
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "El mercado: imperfecciones y externalidades",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-03",
+            "HI-ECSO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ],
+          "estimatedWeeks": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Políticas macroeconómicas",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-03",
+            "HI-ECSO-3y4-OAC-07",
+            "HI-ECSO-3y4-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Globalización, comercio y desarrollo económico",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-06",
+            "HI-ECSO-3y4-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/educacion_ciudadana.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140122_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "dcaf270832b924ff67063e0370c7ca02dc770d6f260a9d18cecb2c7733460974",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Estado, democracia y ciudadanía",
+          "oaCodes": [
+            "FG-ECIU-3M-OAC-01",
+            "FG-ECIU-3M-OAC-03",
+            "FG-ECIU-3M-OAC-06",
+            "FG-ECIU-3M-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Justicia y derechos humanos",
+          "oaCodes": [
+            "FG-ECIU-3M-OAC-02",
+            "FG-ECIU-3M-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Participación y organización territorial en democracia",
+          "oaCodes": [
+            "FG-ECIU-3M-OAC-03",
+            "FG-ECIU-3M-OAC-07",
+            "FG-ECIU-3M-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Relaciones entre Estado y mercado",
+          "oaCodes": [
+            "FG-ECIU-3M-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            35
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/mundo_global.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Mundo%20global.pdf",
+      "sourceSha256": "e01c2235d7d4aa739598b2988cdf534fe06b14b350022a8c0b8d18e499eb8217",
+      "sourcePages": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Los desafíos de los procesos migratorios para el Estado-nación y su transformación",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-01",
+            "FG-MGLO-3y4-OAC-05",
+            "FG-MGLO-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Los conflictos internacionales y su impacto en la economía en múltiples escalas",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-02",
+            "FG-MGLO-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Las decisiones económicas, las acciones de distintos actores y el cambio climático",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-02",
+            "FG-MGLO-3y4-OAC-03",
+            "FG-MGLO-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            36
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Cambio climático y desastres socio-naturales, la necesidad de replantear la relación entre ser humano y medio",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-03",
+            "FG-MGLO-3y4-OAC-04",
+            "FG-MGLO-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            37
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/educacion_ciudadana.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140124_programa_procesado_NTG_Sin_Disegno.pdf",
+      "sourceSha256": "3701560808fe324f4828a4433d31fe21745ace58be3f5f4546d14c12b2d176d0",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "La participación ciudadana contribuye con soluciones a los desafíos, problemas y conflictos presentes en la sociedad",
+          "oaCodes": [
+            "FG-ECIU-4M-OAC-01",
+            "FG-ECIU-4M-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Medios de comunicación masivos, ciudadanía responsable y ética para una sociedad democrática",
+          "oaCodes": [
+            "FG-ECIU-4M-OAC-06",
+            "FG-ECIU-4M-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Principios éticos para orientar la vida en democracia",
+          "oaCodes": [
+            "FG-ECIU-4M-OAC-05",
+            "FG-ECIU-4M-OAC-07"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Modelos de desarrollo económico y derechos laborales, decisiones para construir la sociedad que queremos",
+          "oaCodes": [
+            "FG-ECIU-4M-OAC-03",
+            "FG-ECIU-4M-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
     }
   }
 }
