@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "resolver_10_combinaciones_pendientes_y_cotejar_indicadores_habilidades_actitudes",
+  "siguiente_bloque": "cotejar_indicadores_habilidades_actitudes_oat_y_aplicabilidad_religion_lenguas_originarias",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -85,13 +85,13 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 172,
-    "programas_pendientes_en_catalogo": 16,
+    "programas_con_mapeo_oa_de_contenido": 182,
+    "programas_pendientes_en_catalogo": 6,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
     "oat": "pendiente",
-    "indicadores": "primera_generacion_2336_oa_oat_verificada_ci_no_certificacion_docente",
+    "indicadores": "candidatos_documentales_en_revision_no_certificacion_docente",
     "asignaturas_faltantes": [
       "Religión según programa aprobado",
       "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
@@ -131,9 +131,9 @@
       "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
     },
     "ultima_ci_aprobada": {
-      "commit": "5b324ae29e0e3ca7c497173b74f0cb152898a213",
-      "run": 48865597386,
-      "nota": "Cinco workflows aprobados antes de la nueva ampliación"
+      "commit": "3d925e7e251e7be9a143477897dbe054a2a54fb8",
+      "run": 48869479901,
+      "nota": "PR 394 fusionado en 1c253cca2dfd401c283c2bc37623fd065f317ea9 y Vercel READY"
     },
     "ingles_propuestas": {
       "documentos": 14,
@@ -163,54 +163,44 @@
       "indice": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
       "portal_alternativo": "https://aprendoenlinea.mineduc.gob.cl/",
       "mapeos_adicionales": 10,
-      "estado": "parcial",
+      "estado": "distribucion_catalogo_completa_con_6_propuestas_ingles",
       "recuperacion_masiva": {
-        "estado": "cotejo_parcial_ampliado",
+        "estado": "distribucion_completa_cotejo_integral_pendiente",
         "fuentes_directas_comprobadas": 11,
         "workflow": ".github/workflows/mineduc-program-review.yml",
         "criterio": "candidatos_no_publicados_sin_cotejo",
-        "run": 48865597385,
-        "artifact": 16564913296,
-        "sha256": "5c205ab68809fa1c2f3ad0eb0b68d774a91a3af4b0538a76da8ddd0c15c84140",
+        "run": 48869479978,
+        "artifact": 16567071898,
+        "sha256": "4d238ea9b14f56a0d18c9ca953a651735265b671cd29091a1c4753fea1faee12",
         "catalogueRows": 188,
         "candidateRows": 188,
-        "downloadedPDFs": 142,
+        "downloadedPDFs": 145,
         "rowsWithOverviewCandidates": 148,
         "rowsWithIndicatorPageCandidates": 172,
         "ambiguousOrMissing": 0,
         "counts": {
-          "programas": 172,
-          "unidades": 699,
-          "nuevas_combinaciones": 49,
-          "nuevas_unidades": 205,
-          "oa_vinculados_por_curso": 621,
-          "relaciones": 1476
+          "programas": 182,
+          "unidades": 750,
+          "nuevas_combinaciones": 10
         },
         "discrepancias_pendientes": [
-          "Historia 5° y 6° básico: cotejar páginas completas",
-          "Lengua y Literatura 1° medio: localizar OA 15 y 22",
-          "Artes y Música básica: recuperar primera página de visión global cuando falta",
-          "Ciencias para la Ciudadanía: estructura modular y PDF pendiente"
+          "Artes Visuales 7B, 8B y 2M: huella binaria de los PDFs del portal ministerial pendiente; panorama cotejado en copia pública. 8B unidad 2: OA 5 confirmado por tabla de indicadores, errata OA 6 del panorama."
         ],
-        "nota": "Las relaciones de Ciencias Naturales incluyen alias por eje; no son objetivos únicos adicionales. Los tiempos, indicadores, habilidades y actitudes no se declaran exhaustivamente certificados. El recuperador conserva páginas completas de fuentes pendientes y evidencia modular separada.",
+        "nota": "Distribución de las diez combinaciones restantes cotejada. Cuatro módulos CPC con huellas documentales. 182 combinaciones programa + 6 propuestas compatibles de inglés, no certificación normativa exhaustiva. Indicadores, habilidades, actitudes y OAT aún requieren cotejo.",
         "rowsWithOverviewReviewEvidence": 160,
         "rowsWithIndicatorReviewEvidence": 183,
-        "pending": [
-          "basica/1_basico/lenguaje.json",
-          "basica/7_basico/artes_visuales.json",
-          "basica/7_basico/lengua_literatura.json",
-          "basica/8_basico/artes_visuales.json",
-          "media/2_medio/artes_visuales.json",
-          "media/3_medio/ciencias_para_la_ciudadania.json",
-          "media/3_medio/participacion_y_argumentacion_en_democracia.json",
-          "media/4_medio/ciencias_para_la_ciudadania.json",
-          "media/4_medio/lengua_literatura.json",
-          "media/4_medio/participacion_y_argumentacion_en_democracia.json"
-        ]
+        "pending": [],
+        "fullReviewPDFs": 13,
+        "ultimo_artefacto": {
+          "run": 48873818574,
+          "artifact": 16568412306,
+          "sha256": "07f8d9f2f48b5c4bc662a0d163df431fab978c859851934930d4360e357db43d",
+          "downloadedPDFs": 144
+        }
       }
     },
     "programas_con_propuesta_ingles_integrada": 6,
-    "cobertura_unidades_incluyendo_propuestas_ingles": 178,
-    "pendientes_unidades_incluyendo_propuestas_ingles": 10
+    "cobertura_unidades_incluyendo_propuestas_ingles": 188,
+    "pendientes_unidades_incluyendo_propuestas_ingles": 0
   }
 }

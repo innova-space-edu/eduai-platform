@@ -95,7 +95,7 @@ for (const [path, program] of Object.entries(officialPrograms)) {
   assert.deepEqual(program.units.map(u=>u.number), Array.from({length:program.units.length},(_,i)=>i+1), path)
   for (const [i, unit] of units.entries()) {
     assert.equal(unit.kind, "official_program")
-    assert.equal(unit.sourceUrl, program.sourceUrl)
+    assert.equal(unit.sourceUrl, program.units[i].sourceUrl || program.sourceUrl)
     assert.deepEqual(getPlannerOAOptions(state, unit.id).map(o => o.codigoOficial).sort(), [...program.units[i].oaCodes].sort())
     assert.deepEqual(unit.skillLetters, program.units[i].skillLetters)
     assert.deepEqual(unit.sourcePages, program.units[i].sourcePages || program.sourcePages)
@@ -103,7 +103,9 @@ for (const [path, program] of Object.entries(officialPrograms)) {
     assert.equal(unit.estimatedWeeks, program.units[i].estimatedWeeks)
   }
   const raw = json(path)
-  assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), raw.unidades[0].oa.map(o => o.id), "legacy axis selection")
+  for (const group of [...(raw.unidades||[]),...(raw.modulos||[])]) {
+    assert.deepEqual(getPlannerOAOptions(state, group.id).map(o=>o.codigoOficial).sort(),group.oa.map(o=>o.codigo_oficial??o.id).sort(),"legacy axis/module selection")
+  }
 }
 // Select an actually unmapped basic subject, rather than pinning this regression to an already integrated one.
 const pendingBasic = basicIndex.find(row => !officialPrograms["data/mineduc/"+row.path] && !row.path.endsWith("/ingles.json"))
@@ -119,6 +121,19 @@ for (const course of [1,2]) {
   for (const axis of ["Biología","Física","Química"]) {
     assert.equal(units.filter(u=>u.label.startsWith(axis+" · Unidad ")).length,4)
     for (const n of [1,2,3,4]) assert.ok(units.some(u=>u.label.startsWith(axis+" · Unidad "+n+" ·")))
+  }
+}
+for (const course of [3,4]) {
+  const state={nivel:"media",curso:course+"° Medio",asignatura:"Ciencias para la Ciudadanía"}
+  const units=getPlannerUnits(state)
+  assert.equal(units.length,8)
+  const raw=json("data/mineduc/media/"+course+"_medio/ciencias_para_la_ciudadania.json")
+  for(const m of raw.modulos){
+    const pair=units.filter(u=>u.id.startsWith("programa-"+m.id+"-u"))
+    assert.equal(pair.length,2)
+    assert.equal(pair.reduce((n,u)=>n+u.estimatedWeeks,0),19)
+    assert.ok(pair.every(u=>u.sourceUrl.startsWith("https://aprendoenlinea.mineduc.gob.cl/")))
+    assert.deepEqual([...new Set(pair.flatMap(u=>getPlannerOAOptions(state,u.id).map(o=>o.codigoOficial)))].sort(),m.oa.map(o=>o.codigo_oficial).sort())
   }
 }
 console.log(`Official programs: ${Object.keys(officialPrograms).length} course selections; legacy axis compatibility`)

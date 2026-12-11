@@ -15748,6 +15748,1295 @@
           "axisName": "Química"
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18871_programa.pdf",
+      "sourceSha256": "cf3990b304a0982e5bd3b5c42c5752eabde0e735e57facc7ece8d26dae0accdc",
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE01 OA 01",
+            "LE01 OA 02",
+            "LE01 OA 03",
+            "LE01 OA 04",
+            "LE01 OA 05",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 13",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 18",
+            "LE01 OA 19",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 24",
+            "LE01 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52
+          ],
+          "estimatedHours": 75
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE01 OA 01",
+            "LE01 OA 04",
+            "LE01 OA 05",
+            "LE01 OA 08",
+            "LE01 OA 10",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 14",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 18",
+            "LE01 OA 19",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 23",
+            "LE01 OA 24",
+            "LE01 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            53
+          ],
+          "estimatedHours": 76
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE01 OA 04",
+            "LE01 OA 05",
+            "LE01 OA 06",
+            "LE01 OA 07",
+            "LE01 OA 08",
+            "LE01 OA 09",
+            "LE01 OA 10",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 14",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 19",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 23",
+            "LE01 OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            54
+          ],
+          "estimatedHours": 78
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE01 OA 05",
+            "LE01 OA 06",
+            "LE01 OA 07",
+            "LE01 OA 08",
+            "LE01 OA 09",
+            "LE01 OA 10",
+            "LE01 OA 11",
+            "LE01 OA 12",
+            "LE01 OA 14",
+            "LE01 OA 15",
+            "LE01 OA 16",
+            "LE01 OA 17",
+            "LE01 OA 19",
+            "LE01 OA 20",
+            "LE01 OA 21",
+            "LE01 OA 22",
+            "LE01 OA 24",
+            "LE01 OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            55
+          ],
+          "estimatedHours": 75
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18966_programa.pdf",
+      "sourceSha256": "9a98c2c9627f27648b4ea2b543ec40a80c5c5e7c9765b9a97e13fd617ce186e6",
+      "sourcePages": [
+        64,
+        69,
+        70,
+        71,
+        72,
+        73,
+        115,
+        116,
+        117,
+        118,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        187,
+        188,
+        189,
+        190,
+        191,
+        220,
+        221,
+        222,
+        223,
+        248,
+        249,
+        250,
+        251,
+        252,
+        279,
+        280,
+        281,
+        282,
+        290
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. OA 18 aparece en actividades de unidad 7 (PDF p. 290), no en tabla de indicadores de esa unidad.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "El héroe en distintas épocas",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 04",
+            "LE07 OA 07",
+            "LE07 OA 08",
+            "LE07 OA 11",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 19",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            69,
+            70,
+            71,
+            72,
+            73
+          ],
+          "estimatedHours": 34
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "La solidaridad y la amistad",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 07",
+            "LE07 OA 10",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 16",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            115,
+            116,
+            117,
+            118
+          ],
+          "estimatedHours": 31
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Mitología y relatos de creación",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 06",
+            "LE07 OA 07",
+            "LE07 OA 13",
+            "LE07 OA 15",
+            "LE07 OA 22",
+            "LE07 OA 24",
+            "LE07 OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Identidad: quién soy, cómo me ven los demás",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 07",
+            "LE07 OA 13",
+            "LE07 OA 15",
+            "LE07 OA 21",
+            "LE07 OA 23"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            187,
+            188,
+            189,
+            190,
+            191
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "El romancero y la poesía popular",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 04",
+            "LE07 OA 05",
+            "LE07 OA 07",
+            "LE07 OA 10",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            220,
+            221,
+            222,
+            223
+          ],
+          "estimatedHours": 31
+        },
+        {
+          "id": "programa-u6",
+          "number": 6,
+          "name": "El terror y lo extraño",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 02",
+            "LE07 OA 03",
+            "LE07 OA 07",
+            "LE07 OA 11",
+            "LE07 OA 14",
+            "LE07 OA 15",
+            "LE07 OA 17",
+            "LE07 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            248,
+            249,
+            250,
+            251,
+            252
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u7",
+          "number": 7,
+          "name": "Medios de comunicación",
+          "oaCodes": [
+            "LE07 OA 01",
+            "LE07 OA 09",
+            "LE07 OA 12",
+            "LE07 OA 18",
+            "LE07 OA 19",
+            "LE07 OA 20",
+            "LE07 OA 22",
+            "LE07 OA 23",
+            "LE07 OA 24",
+            "LE07 OA 25"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            64,
+            279,
+            280,
+            281,
+            282,
+            290
+          ],
+          "estimatedHours": 34
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Lengua%20y%20Literatura%204M.pdf",
+      "sourceSha256": "cc22ea450d0f399c883ac6792dcb1903d23d41ebfd2bc2509a19a836adc610b6",
+      "sourcePages": [
+        40,
+        41
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Comparando lecturas literarias",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-01",
+            "FG-LELI-4M-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Construyendo interpretaciones literarias colaborativas",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-02",
+            "FG-LELI-4M-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Leer críticamente: desafío para el lector actual",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-03",
+            "FG-LELI-4M-OAC-04",
+            "FG-LELI-4M-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "La escritura como forma de participación social",
+          "oaCodes": [
+            "FG-LELI-4M-OAC-05",
+            "FG-LELI-4M-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/participacion_y_argumentacion_en_democracia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140134_programa.pdf",
+      "sourceSha256": "1b1f62241ec0d1bc43211b690abee61a51f7976b4d5c92ecc33ed32b5533b863",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Argumentación en distintos ámbitos de participación social",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-03",
+            "LL-PADM-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Análisis situado de la argumentación",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Discusión razonada y rigurosa",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-01",
+            "LL-PADM-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Construcción de un discurso sobre una controversia",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/participacion_y_argumentacion_en_democracia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140134_programa.pdf",
+      "sourceSha256": "1b1f62241ec0d1bc43211b690abee61a51f7976b4d5c92ecc33ed32b5533b863",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Cotejo de distribución contra páginas completas del programa. Indicadores y actitudes no certificados exhaustivamente.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Argumentación en distintos ámbitos de participación social",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-03",
+            "LL-PADM-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Análisis situado de la argumentación",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Discusión razonada y rigurosa",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-01",
+            "LL-PADM-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Construcción de un discurso sobre una controversia",
+          "oaCodes": [
+            "LL-PADM-3y4-OAC-04",
+            "LL-PADM-3y4-OAC-05",
+            "LL-PADM-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/ciencias_para_la_ciudadania.json": {
+      "sourceUrl": "https://www.curriculumnacional.cl/614/articles-140116_programa.pdf",
+      "reviewedAt": "2026-12-11",
+      "edition": "Panoramas semestrales de los cuatro extractos ministeriales, febrero 2021. Cada módulo es seleccionable en 3° o 4° medio; no se asignan los cuatro módulos obligatoriamente a cada año. Numeración interna separada de numeración ministerial.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-bienestar_salud-u1",
+          "number": 1,
+          "sourceUnitNumber": 1,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Salud humana y medicina: ¿cómo contribuir a nuestra salud y a la de los demás?",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-01",
+            "FG-CIBS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "e",
+            "h",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-bienestar_salud-u2",
+          "number": 2,
+          "sourceUnitNumber": 2,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Prevención de infecciones",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u1",
+          "number": 3,
+          "sourceUnitNumber": 1,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Riesgos socionaturales en nuestros territorios: ¿estamos preparados para la acción?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u2",
+          "number": 4,
+          "sourceUnitNumber": 2,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Amenazas y riesgos cerca de nosotros: ¿estoy actuando responsablemente?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-01",
+            "FG-CISA-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u1",
+          "number": 5,
+          "sourceUnitNumber": 1,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Cambio climático como desafío urgente: ¿qué espero para actuar?",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u2",
+          "number": 6,
+          "sourceUnitNumber": 2,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Consumo sostenible y protección ambiental: ¡ya es hora de actuar!",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-01",
+            "FG-CIAS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u1",
+          "number": 7,
+          "sourceUnitNumber": 1,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Innovación tecnológica: ¿hasta dónde llegaremos?",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-02",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u2",
+          "number": 8,
+          "sourceUnitNumber": 2,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Proyectos tecnológicos: diseño, alcances e implicancias",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-01",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/ciencias_para_la_ciudadania.json": {
+      "sourceUrl": "https://www.curriculumnacional.cl/614/articles-140116_programa.pdf",
+      "reviewedAt": "2026-12-11",
+      "edition": "Panoramas semestrales de los cuatro extractos ministeriales, febrero 2021. Cada módulo es seleccionable en 3° o 4° medio; no se asignan los cuatro módulos obligatoriamente a cada año. Numeración interna separada de numeración ministerial.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-bienestar_salud-u1",
+          "number": 1,
+          "sourceUnitNumber": 1,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Salud humana y medicina: ¿cómo contribuir a nuestra salud y a la de los demás?",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-01",
+            "FG-CIBS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "e",
+            "h",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-bienestar_salud-u2",
+          "number": 2,
+          "sourceUnitNumber": 2,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Prevención de infecciones",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u1",
+          "number": 3,
+          "sourceUnitNumber": 1,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Riesgos socionaturales en nuestros territorios: ¿estamos preparados para la acción?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u2",
+          "number": 4,
+          "sourceUnitNumber": 2,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Amenazas y riesgos cerca de nosotros: ¿estoy actuando responsablemente?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-01",
+            "FG-CISA-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u1",
+          "number": 5,
+          "sourceUnitNumber": 1,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Cambio climático como desafío urgente: ¿qué espero para actuar?",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u2",
+          "number": 6,
+          "sourceUnitNumber": 2,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Consumo sostenible y protección ambiental: ¡ya es hora de actuar!",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-01",
+            "FG-CIAS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u1",
+          "number": 7,
+          "sourceUnitNumber": 1,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Innovación tecnológica: ¿hasta dónde llegaremos?",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-02",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u2",
+          "number": 8,
+          "sourceUnitNumber": 2,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Proyectos tecnológicos: diseño, alcances e implicancias",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-01",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-7-basico",
+      "reviewCopyUrl": "https://educrea.cl/wp-content/uploads/2023/11/Programa-de-Estudio-Artes-Visuales-de-7-Basico.pdf",
+      "sourceDigestStatus": "pendiente_descarga_binaria_oficial",
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio MINEDUC, panorama anual cotejado en copia pública del documento. Horas pedagógicas propuestas; SHA256 oficial pendiente.",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Creación en el plano y diversidad cultural",
+          "oaCodes": [
+            "AR07 OA 01",
+            "AR07 OA 02",
+            "AR07 OA 04",
+            "AR07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Espacios de difusión de las artes visuales y fotografía",
+          "oaCodes": [
+            "AR07 OA 03",
+            "AR07 OA 04",
+            "AR07 OA 05",
+            "AR07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Creación en el volumen y género",
+          "oaCodes": [
+            "AR07 OA 01",
+            "AR07 OA 02",
+            "AR07 OA 04",
+            "AR07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Imágenes digitales en las artes visuales e íconos sociales",
+          "oaCodes": [
+            "AR07 OA 01",
+            "AR07 OA 03",
+            "AR07 OA 04",
+            "AR07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            73
+          ],
+          "estimatedHours": 13
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-8o-basico",
+      "reviewCopyUrl": "https://educrea.cl/wp-content/uploads/2023/11/Programa-de-Estudio-Artes-Visuales-8-basico.pdf",
+      "sourceDigestStatus": "pendiente_descarga_binaria_oficial",
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio MINEDUC, panorama anual cotejado en copia pública del documento. Horas pedagógicas propuestas; SHA256 oficial pendiente. En unidad 2 el panorama rotula erróneamente OA 6 con el texto de OA 5; la tabla de indicadores pp. 111-112 confirma OA 5.",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Creación visual, persona y naturaleza",
+          "oaCodes": [
+            "AR08 OA 01",
+            "AR08 OA 02",
+            "AR08 OA 04",
+            "AR08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Creación visual, persona y medioambiente",
+          "oaCodes": [
+            "AR08 OA 01",
+            "AR08 OA 02",
+            "AR08 OA 04",
+            "AR08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69,
+            111,
+            112
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Instalación y arte contemporáneo",
+          "oaCodes": [
+            "AR08 OA 03",
+            "AR08 OA 04",
+            "AR08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Espacios de difusión, diseño y naturaleza",
+          "oaCodes": [
+            "AR08 OA 01",
+            "AR08 OA 04",
+            "AR08 OA 05",
+            "AR08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 13
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-2-medio",
+      "reviewCopyUrl": "https://educrea.cl/wp-content/uploads/2023/11/Programa-de-Estudio-Artes-Visuales-de-2-Medio.pdf",
+      "sourceDigestStatus": "pendiente_descarga_binaria_oficial",
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio MINEDUC, panorama anual cotejado en copia pública del documento. Horas pedagógicas propuestas; SHA256 oficial pendiente.",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Problemáticas juveniles y medios contemporáneos",
+          "oaCodes": [
+            "AR2M OA 01",
+            "AR2M OA 03",
+            "AR2M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Problemáticas sociales y escultura",
+          "oaCodes": [
+            "AR2M OA 01",
+            "AR2M OA 02",
+            "AR2M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Instalación multimedial",
+          "oaCodes": [
+            "AR2M OA 03",
+            "AR2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Diseño y difusión",
+          "oaCodes": [
+            "AR2M OA 02",
+            "AR2M OA 05",
+            "AR2M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 20
+        }
+      ]
     }
   }
 }
