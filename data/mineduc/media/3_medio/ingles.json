@@ -41,7 +41,13 @@
           ],
           "codigo_oficial": "FG-INGL-3M-OAC-01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ingles-3o-medio/3-medio-fg",
-          "id": "FG-INGL-3M-OAC-01"
+          "id": "FG-INGL-3M-OAC-01",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 84,
+            "pagina_impresa": 82,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
@@ -53,7 +59,13 @@
           ],
           "codigo_oficial": "FG-INGL-3M-OAC-02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ingles-3o-medio/3-medio-fg",
-          "id": "FG-INGL-3M-OAC-02"
+          "id": "FG-INGL-3M-OAC-02",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 84,
+            "pagina_impresa": 82,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
@@ -65,7 +77,13 @@
           ],
           "codigo_oficial": "FG-INGL-3M-OAC-03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ingles-3o-medio/3-medio-fg",
-          "id": "FG-INGL-3M-OAC-03"
+          "id": "FG-INGL-3M-OAC-03",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 84,
+            "pagina_impresa": 82,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 4,
@@ -77,7 +95,13 @@
           ],
           "codigo_oficial": "FG-INGL-3M-OAC-04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ingles-3o-medio/3-medio-fg",
-          "id": "FG-INGL-3M-OAC-04"
+          "id": "FG-INGL-3M-OAC-04",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 84,
+            "pagina_impresa": 82,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }
