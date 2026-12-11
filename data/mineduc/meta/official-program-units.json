@@ -13669,6 +13669,1237 @@
           ]
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20746_programa.pdf",
+      "sourceSha256": "e136ccfb304aebba9d35555eb2edcff1709d64bd8d11d68662de716ded32ff89",
+      "sourcePages": [
+        54,
+        55,
+        72,
+        73,
+        74,
+        49,
+        92,
+        93,
+        112,
+        113,
+        114
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR01 OA 01",
+            "AR01 OA 02",
+            "AR01 OA 03",
+            "AR01 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR01 OA 01",
+            "AR01 OA 02",
+            "AR01 OA 03",
+            "AR01 OA 04",
+            "AR01 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72,
+            73,
+            74
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR01 OA 01",
+            "AR01 OA 02",
+            "AR01 OA 03",
+            "AR01 OA 04",
+            "AR01 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            92,
+            93
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR01 OA 01",
+            "AR01 OA 02",
+            "AR01 OA 03",
+            "AR01 OA 04",
+            "AR01 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            112,
+            113,
+            114
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20747_programa.pdf",
+      "sourceSha256": "a3a6288b20fad5d5eaab6924b95df762fd299d5f75d6defe21249f4e5e517893",
+      "sourcePages": [
+        54,
+        55,
+        70,
+        71,
+        49,
+        92,
+        93,
+        94,
+        112,
+        113,
+        114
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR02 OA 01",
+            "AR02 OA 03",
+            "AR02 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR02 OA 01",
+            "AR02 OA 03",
+            "AR02 OA 04",
+            "AR02 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70,
+            71
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR02 OA 01",
+            "AR02 OA 02",
+            "AR02 OA 03",
+            "AR02 OA 04",
+            "AR02 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            92,
+            93,
+            94
+          ],
+          "estimatedHours": 18
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR02 OA 01",
+            "AR02 OA 02",
+            "AR02 OA 03",
+            "AR02 OA 04",
+            "AR02 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            112,
+            113,
+            114
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Artes%20visuales%203_0.pdf",
+      "sourceSha256": "af11d438569ff1f22d994b049e304884e536acec1a762e5dbbffd643c0ffa663",
+      "sourcePages": [
+        54,
+        55,
+        74,
+        75,
+        94,
+        95,
+        96,
+        114,
+        115,
+        116
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR03 OA 01",
+            "AR03 OA 03",
+            "AR03 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR03 OA 01",
+            "AR03 OA 02",
+            "AR03 OA 03",
+            "AR03 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74,
+            75
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR03 OA 01",
+            "AR03 OA 02",
+            "AR03 OA 03",
+            "AR03 OA 04",
+            "AR03 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            94,
+            95,
+            96
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR03 OA 01",
+            "AR03 OA 02",
+            "AR03 OA 03",
+            "AR03 OA 04",
+            "AR03 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            114,
+            115,
+            116
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Art.%20Visuales%204.pdf",
+      "sourceSha256": "64ed4ae0d385e707a5cd3cc05d3dc8403305fe2bf722cde94541218642667c62",
+      "sourcePages": [
+        54,
+        55,
+        74,
+        75,
+        92,
+        93,
+        94,
+        110,
+        111,
+        112
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR04 OA 01",
+            "AR04 OA 02",
+            "AR04 OA 03",
+            "AR04 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR04 OA 01",
+            "AR04 OA 02",
+            "AR04 OA 03",
+            "AR04 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74,
+            75
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR04 OA 01",
+            "AR04 OA 02",
+            "AR04 OA 03",
+            "AR04 OA 04",
+            "AR04 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            92,
+            93,
+            94
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR04 OA 01",
+            "AR04 OA 02",
+            "AR04 OA 03",
+            "AR04 OA 04",
+            "AR04 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            110,
+            111,
+            112
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20750_programa.pdf",
+      "sourceSha256": "47a2ca91361486f0d5b4817cc868a7a9b2bcf775f60817ed0db658993c5b76a0",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        78,
+        79,
+        100,
+        101,
+        118,
+        119
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR05 OA 01",
+            "AR05 OA 02",
+            "AR05 OA 03",
+            "AR05 OA 04",
+            "AR05 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55,
+            56
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR05 OA 01",
+            "AR05 OA 02",
+            "AR05 OA 03",
+            "AR05 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            78,
+            79
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR05 OA 01",
+            "AR05 OA 03",
+            "AR05 OA 04",
+            "AR05 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            100,
+            101
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR05 OA 01",
+            "AR05 OA 03",
+            "AR05 OA 04",
+            "AR05 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            118,
+            119
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Art%20Visiales%206.pdf",
+      "sourceSha256": "877b234f4be68362c47ef57e6c874f47611a1dfbe8c6fb2eb7ebdefbc0156d3a",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        76,
+        77,
+        78,
+        49,
+        96,
+        97,
+        112,
+        113
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR06 OA 01",
+            "AR06 OA 02",
+            "AR06 OA 03",
+            "AR06 OA 04",
+            "AR06 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55,
+            56
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR06 OA 01",
+            "AR06 OA 02",
+            "AR06 OA 03",
+            "AR06 OA 04",
+            "AR06 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            76,
+            77,
+            78
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR06 OA 01",
+            "AR06 OA 03",
+            "AR06 OA 04",
+            "AR06 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            96,
+            97
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR06 OA 01",
+            "AR06 OA 03",
+            "AR06 OA 04",
+            "AR06 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            112,
+            113
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/basica/1_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/M%C3%BAsica%201.pdf",
+      "sourceSha256": "0178029a916d30d32da28efae093f87b6c2a53a90552c27f40cfc3ec12c91dee",
+      "sourcePages": [
+        58,
+        59,
+        80,
+        81,
+        53,
+        100,
+        101,
+        118,
+        119
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "MU01 OA 01",
+            "MU01 OA 02",
+            "MU01 OA 03",
+            "MU01 OA 04",
+            "MU01 OA 05",
+            "MU01 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58,
+            59
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "MU01 OA 01",
+            "MU01 OA 02",
+            "MU01 OA 03",
+            "MU01 OA 04",
+            "MU01 OA 05",
+            "MU01 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            80,
+            81
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "MU01 OA 01",
+            "MU01 OA 02",
+            "MU01 OA 03",
+            "MU01 OA 04",
+            "MU01 OA 05",
+            "MU01 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            100,
+            101
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "MU01 OA 01",
+            "MU01 OA 02",
+            "MU01 OA 03",
+            "MU01 OA 04",
+            "MU01 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            118,
+            119
+          ],
+          "estimatedHours": 20
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20705_programa.pdf",
+      "sourceSha256": "e14fe71fd68f3a6040c0cb6b01e1b6dc7ea2fa17984028ea04df7bedecdc7c20",
+      "sourcePages": [
+        58,
+        59,
+        84,
+        85,
+        53,
+        104,
+        105,
+        126,
+        127
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "MU02 OA 01",
+            "MU02 OA 02",
+            "MU02 OA 03",
+            "MU02 OA 04",
+            "MU02 OA 05",
+            "MU02 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58,
+            59
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "MU02 OA 01",
+            "MU02 OA 02",
+            "MU02 OA 03",
+            "MU02 OA 04",
+            "MU02 OA 05",
+            "MU02 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            84,
+            85
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "MU02 OA 01",
+            "MU02 OA 02",
+            "MU02 OA 03",
+            "MU02 OA 04",
+            "MU02 OA 05",
+            "MU02 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            104,
+            105
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "MU02 OA 01",
+            "MU02 OA 02",
+            "MU02 OA 03",
+            "MU02 OA 04",
+            "MU02 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            126,
+            127
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/M%C3%BAsica%203.pdf",
+      "sourceSha256": "89b994d7d657070ff903da93152f4b7fd8764641ff0cc025e382c48bdfb8ccc5",
+      "sourcePages": [
+        58,
+        59,
+        88,
+        89,
+        112,
+        113,
+        132,
+        133
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "MU03 OA 01",
+            "MU03 OA 02",
+            "MU03 OA 03",
+            "MU03 OA 04",
+            "MU03 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58,
+            59
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "MU03 OA 02",
+            "MU03 OA 03",
+            "MU03 OA 04",
+            "MU03 OA 05",
+            "MU03 OA 06",
+            "MU03 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            88,
+            89
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "MU03 OA 01",
+            "MU03 OA 02",
+            "MU03 OA 03",
+            "MU03 OA 04",
+            "MU03 OA 05",
+            "MU03 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            112,
+            113
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "MU03 OA 02",
+            "MU03 OA 03",
+            "MU03 OA 04",
+            "MU03 OA 05",
+            "MU03 OA 06",
+            "MU03 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            132,
+            133
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/M%C3%BAsica%204.pdf",
+      "sourceSha256": "2ebfa161be569a8e4a9708bc1bff32c9336e38f2928f8e4c21f9a6f36012f0d4",
+      "sourcePages": [
+        58,
+        59,
+        80,
+        81,
+        102,
+        103,
+        104,
+        130,
+        131
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "MU04 OA 01",
+            "MU04 OA 02",
+            "MU04 OA 03",
+            "MU04 OA 04",
+            "MU04 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58,
+            59
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "MU04 OA 02",
+            "MU04 OA 03",
+            "MU04 OA 04",
+            "MU04 OA 05",
+            "MU04 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            80,
+            81
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "MU04 OA 01",
+            "MU04 OA 02",
+            "MU04 OA 03",
+            "MU04 OA 04",
+            "MU04 OA 05",
+            "MU04 OA 06",
+            "MU04 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            102,
+            103,
+            104
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "MU04 OA 02",
+            "MU04 OA 03",
+            "MU04 OA 04",
+            "MU04 OA 06",
+            "MU04 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            130,
+            131
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20710_programa.pdf",
+      "sourceSha256": "f11d7f19c8feaaa411abe1b79edc7b191e406a8e4e79f39829fdffef407fa644",
+      "sourcePages": [
+        58,
+        59,
+        82,
+        83,
+        53,
+        102,
+        103,
+        104,
+        126,
+        127
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "MU05 OA 01",
+            "MU05 OA 02",
+            "MU05 OA 03",
+            "MU05 OA 04",
+            "MU05 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58,
+            59
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "MU05 OA 02",
+            "MU05 OA 03",
+            "MU05 OA 04",
+            "MU05 OA 05",
+            "MU05 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            82,
+            83
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "MU05 OA 02",
+            "MU05 OA 03",
+            "MU05 OA 04",
+            "MU05 OA 05",
+            "MU05 OA 07",
+            "MU05 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            102,
+            103,
+            104
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "MU05 OA 01",
+            "MU05 OA 04",
+            "MU05 OA 06",
+            "MU05 OA 07",
+            "MU05 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            126,
+            127
+          ],
+          "estimatedHours": 18
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/M%C3%BAsica%206.pdf",
+      "sourceSha256": "8e670b34ad05ff5eed066086c79853247f73b2566d6af475f9c26f7cecd1c664",
+      "sourcePages": [
+        58,
+        59,
+        80,
+        81,
+        53,
+        100,
+        101,
+        122,
+        123
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "MU06 OA 01",
+            "MU06 OA 02",
+            "MU06 OA 03",
+            "MU06 OA 04",
+            "MU06 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58,
+            59
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "MU06 OA 02",
+            "MU06 OA 03",
+            "MU06 OA 04",
+            "MU06 OA 05",
+            "MU06 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            80,
+            81
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "MU06 OA 01",
+            "MU06 OA 04",
+            "MU06 OA 05",
+            "MU06 OA 06",
+            "MU06 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            100,
+            101
+          ],
+          "estimatedHours": 14
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "MU06 OA 02",
+            "MU06 OA 03",
+            "MU06 OA 04",
+            "MU06 OA 06",
+            "MU06 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            122,
+            123
+          ],
+          "estimatedHours": 15
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Tecnolog%C3%ADa%201M.pdf",
+      "sourceSha256": "4471dc28c20e338fef0105ab259a92210113bee52dca23a69bee59a31fe017dc",
+      "sourcePages": [
+        61,
+        62,
+        93
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE1M OA 01",
+            "TE1M OA 02",
+            "TE1M OA 03",
+            "TE1M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            61,
+            62
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE1M OA 05",
+            "TE1M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            93
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34450_programa.pdf",
+      "sourceSha256": "4da76bb7f0235862964a7d128a29413ad74d2966212e9b082980f0125c85eab1",
+      "sourcePages": [
+        60,
+        61,
+        86
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores por unidad y visión global cuando disponible; tiempos omitidos cuando no comprobados",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Mejorando el uso de los recursos",
+          "oaCodes": [
+            "TE2M OA 01",
+            "TE2M OA 02",
+            "TE2M OA 03",
+            "TE2M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            60,
+            61
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Oportunidades y desafíos de la tecnología en la actualidad",
+          "oaCodes": [
+            "TE2M OA 05",
+            "TE2M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            86
+          ]
+        }
+      ]
     }
   }
 }
