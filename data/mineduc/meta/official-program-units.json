@@ -16548,12 +16548,16 @@
             "i"
           ],
           "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
-          "sourceDigestStatus": "pendiente_descarga_binaria",
           "sourcePages": [
             2,
             3
           ],
-          "estimatedWeeks": 10
+          "estimatedWeeks": 10,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
         },
         {
           "id": "programa-tecnologia_sociedad-u2",
@@ -16574,12 +16578,16 @@
             "i"
           ],
           "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
-          "sourceDigestStatus": "pendiente_descarga_binaria",
           "sourcePages": [
             2,
             3
           ],
-          "estimatedWeeks": 9
+          "estimatedWeeks": 9,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
         }
       ]
     },
@@ -16772,12 +16780,16 @@
             "i"
           ],
           "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
-          "sourceDigestStatus": "pendiente_descarga_binaria",
           "sourcePages": [
             2,
             3
           ],
-          "estimatedWeeks": 10
+          "estimatedWeeks": 10,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
         },
         {
           "id": "programa-tecnologia_sociedad-u2",
@@ -16798,12 +16810,231 @@
             "i"
           ],
           "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
-          "sourceDigestStatus": "pendiente_descarga_binaria",
           "sourcePages": [
             2,
             3
           ],
-          "estimatedWeeks": 9
+          "estimatedWeeks": 9,
+          "sourceSha256": "637206f8d256d5fe1a8df56299417373b583d66f06390a25808f07ce3218ed71",
+          "sourceReviewArtifact": {
+            "runId": 48873818574,
+            "artifactId": 16568412306
+          }
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-7-basico",
+      "reviewCopyUrl": "https://educrea.cl/wp-content/uploads/2023/11/Programa-de-Estudio-Artes-Visuales-de-7-Basico.pdf",
+      "sourceDigestStatus": "pendiente_descarga_binaria_oficial",
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio MINEDUC, panorama anual cotejado en copia pública del documento. Horas pedagógicas propuestas; SHA256 oficial pendiente.",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Creación en el plano y diversidad cultural",
+          "oaCodes": [
+            "AR07 OA 01",
+            "AR07 OA 02",
+            "AR07 OA 04",
+            "AR07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Espacios de difusión de las artes visuales y fotografía",
+          "oaCodes": [
+            "AR07 OA 03",
+            "AR07 OA 04",
+            "AR07 OA 05",
+            "AR07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Creación en el volumen y género",
+          "oaCodes": [
+            "AR07 OA 01",
+            "AR07 OA 02",
+            "AR07 OA 04",
+            "AR07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Imágenes digitales en las artes visuales e íconos sociales",
+          "oaCodes": [
+            "AR07 OA 01",
+            "AR07 OA 03",
+            "AR07 OA 04",
+            "AR07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            73
+          ],
+          "estimatedHours": 13
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-8o-basico",
+      "reviewCopyUrl": "https://educrea.cl/wp-content/uploads/2023/11/Programa-de-Estudio-Artes-Visuales-8-basico.pdf",
+      "sourceDigestStatus": "pendiente_descarga_binaria_oficial",
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio MINEDUC, panorama anual cotejado en copia pública del documento. Horas pedagógicas propuestas; SHA256 oficial pendiente. En unidad 2 el panorama rotula erróneamente OA 6 con el texto de OA 5; la tabla de indicadores pp. 111-112 confirma OA 5.",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Creación visual, persona y naturaleza",
+          "oaCodes": [
+            "AR08 OA 01",
+            "AR08 OA 02",
+            "AR08 OA 04",
+            "AR08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Creación visual, persona y medioambiente",
+          "oaCodes": [
+            "AR08 OA 01",
+            "AR08 OA 02",
+            "AR08 OA 04",
+            "AR08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69,
+            111,
+            112
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Instalación y arte contemporáneo",
+          "oaCodes": [
+            "AR08 OA 03",
+            "AR08 OA 04",
+            "AR08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 13
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Espacios de difusión, diseño y naturaleza",
+          "oaCodes": [
+            "AR08 OA 01",
+            "AR08 OA 04",
+            "AR08 OA 05",
+            "AR08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 13
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-2-medio",
+      "reviewCopyUrl": "https://educrea.cl/wp-content/uploads/2023/11/Programa-de-Estudio-Artes-Visuales-de-2-Medio.pdf",
+      "sourceDigestStatus": "pendiente_descarga_binaria_oficial",
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio MINEDUC, panorama anual cotejado en copia pública del documento. Horas pedagógicas propuestas; SHA256 oficial pendiente.",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Problemáticas juveniles y medios contemporáneos",
+          "oaCodes": [
+            "AR2M OA 01",
+            "AR2M OA 03",
+            "AR2M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Problemáticas sociales y escultura",
+          "oaCodes": [
+            "AR2M OA 01",
+            "AR2M OA 02",
+            "AR2M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Instalación multimedial",
+          "oaCodes": [
+            "AR2M OA 03",
+            "AR2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Diseño y difusión",
+          "oaCodes": [
+            "AR2M OA 02",
+            "AR2M OA 05",
+            "AR2M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 20
         }
       ]
     }
