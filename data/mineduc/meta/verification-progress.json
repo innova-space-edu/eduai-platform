@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "completar_distribuciones_faltantes_extraer_indicadores_habilidades_actitudes_por_unidad",
+  "siguiente_bloque": "resolver_10_combinaciones_pendientes_y_cotejar_indicadores_habilidades_actitudes",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -85,8 +85,8 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 123,
-    "programas_pendientes_en_catalogo": 65,
+    "programas_con_mapeo_oa_de_contenido": 172,
+    "programas_pendientes_en_catalogo": 16,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
@@ -131,9 +131,9 @@
       "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
     },
     "ultima_ci_aprobada": {
-      "commit": "373f7322d5b4c0ff8f1acefcc521ddf934da7202",
-      "run": 48862726715,
-      "nota": "Cinco workflows aprobados antes de la ampliación actual"
+      "commit": "5b324ae29e0e3ca7c497173b74f0cb152898a213",
+      "run": 48865597386,
+      "nota": "Cinco workflows aprobados antes de la nueva ampliación"
     },
     "ingles_propuestas": {
       "documentos": 14,
@@ -165,13 +165,13 @@
       "mapeos_adicionales": 10,
       "estado": "parcial",
       "recuperacion_masiva": {
-        "estado": "artefacto_recuperado_cotejo_parcial",
+        "estado": "cotejo_parcial_ampliado",
         "fuentes_directas_comprobadas": 11,
         "workflow": ".github/workflows/mineduc-program-review.yml",
         "criterio": "candidatos_no_publicados_sin_cotejo",
-        "run": 48862732588,
-        "artifact": 16564665510,
-        "sha256": "cc12d2e80e122cb9a88cb3ddb14176a64a8b38932ea5759d9f8989e9e57dc8d0",
+        "run": 48865597385,
+        "artifact": 16564913296,
+        "sha256": "5c205ab68809fa1c2f3ad0eb0b68d774a91a3af4b0538a76da8ddd0c15c84140",
         "catalogueRows": 188,
         "candidateRows": 188,
         "downloadedPDFs": 142,
@@ -179,12 +179,12 @@
         "rowsWithIndicatorPageCandidates": 172,
         "ambiguousOrMissing": 0,
         "counts": {
-          "programas": 123,
-          "unidades": 494,
-          "nuevas_combinaciones": 53,
-          "nuevas_unidades": 214,
-          "oa_vinculados_por_curso": 370,
-          "relaciones": 662
+          "programas": 172,
+          "unidades": 699,
+          "nuevas_combinaciones": 49,
+          "nuevas_unidades": 205,
+          "oa_vinculados_por_curso": 621,
+          "relaciones": 1476
         },
         "discrepancias_pendientes": [
           "Historia 5° y 6° básico: cotejar páginas completas",
@@ -192,13 +192,25 @@
           "Artes y Música básica: recuperar primera página de visión global cuando falta",
           "Ciencias para la Ciudadanía: estructura modular y PDF pendiente"
         ],
-        "nota": "Orientación 7° y 8° básico resuelta: cinco unidades y OA 1–10. La coincidencia de códigos no certifica vigencia literal, indicadores, actitudes ni completitud de habilidades.",
+        "nota": "Las relaciones de Ciencias Naturales incluyen alias por eje; no son objetivos únicos adicionales. Los tiempos, indicadores, habilidades y actitudes no se declaran exhaustivamente certificados. El recuperador conserva páginas completas de fuentes pendientes y evidencia modular separada.",
         "rowsWithOverviewReviewEvidence": 160,
-        "rowsWithIndicatorReviewEvidence": 183
+        "rowsWithIndicatorReviewEvidence": 183,
+        "pending": [
+          "basica/1_basico/lenguaje.json",
+          "basica/7_basico/artes_visuales.json",
+          "basica/7_basico/lengua_literatura.json",
+          "basica/8_basico/artes_visuales.json",
+          "media/2_medio/artes_visuales.json",
+          "media/3_medio/ciencias_para_la_ciudadania.json",
+          "media/3_medio/participacion_y_argumentacion_en_democracia.json",
+          "media/4_medio/ciencias_para_la_ciudadania.json",
+          "media/4_medio/lengua_literatura.json",
+          "media/4_medio/participacion_y_argumentacion_en_democracia.json"
+        ]
       }
     },
     "programas_con_propuesta_ingles_integrada": 6,
-    "cobertura_unidades_incluyendo_propuestas_ingles": 129,
-    "pendientes_unidades_incluyendo_propuestas_ingles": 59
+    "cobertura_unidades_incluyendo_propuestas_ingles": 178,
+    "pendientes_unidades_incluyendo_propuestas_ingles": 10
   }
 }
