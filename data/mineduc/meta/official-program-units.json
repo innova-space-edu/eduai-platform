@@ -16358,6 +16358,454 @@
           "estimatedWeeks": 8
         }
       ]
+    },
+    "data/mineduc/media/3_medio/ciencias_para_la_ciudadania.json": {
+      "sourceUrl": "https://www.curriculumnacional.cl/614/articles-140116_programa.pdf",
+      "reviewedAt": "2026-12-11",
+      "edition": "Panoramas semestrales de los cuatro extractos ministeriales, febrero 2021. Cada módulo es seleccionable en 3° o 4° medio; no se asignan los cuatro módulos obligatoriamente a cada año. Numeración interna separada de numeración ministerial.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-bienestar_salud-u1",
+          "number": 1,
+          "sourceUnitNumber": 1,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Salud humana y medicina: ¿cómo contribuir a nuestra salud y a la de los demás?",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-01",
+            "FG-CIBS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "e",
+            "h",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-bienestar_salud-u2",
+          "number": 2,
+          "sourceUnitNumber": 2,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Prevención de infecciones",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u1",
+          "number": 3,
+          "sourceUnitNumber": 1,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Riesgos socionaturales en nuestros territorios: ¿estamos preparados para la acción?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u2",
+          "number": 4,
+          "sourceUnitNumber": 2,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Amenazas y riesgos cerca de nosotros: ¿estoy actuando responsablemente?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-01",
+            "FG-CISA-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u1",
+          "number": 5,
+          "sourceUnitNumber": 1,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Cambio climático como desafío urgente: ¿qué espero para actuar?",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u2",
+          "number": 6,
+          "sourceUnitNumber": 2,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Consumo sostenible y protección ambiental: ¡ya es hora de actuar!",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-01",
+            "FG-CIAS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u1",
+          "number": 7,
+          "sourceUnitNumber": 1,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Innovación tecnológica: ¿hasta dónde llegaremos?",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-02",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourceDigestStatus": "pendiente_descarga_binaria",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u2",
+          "number": 8,
+          "sourceUnitNumber": 2,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Proyectos tecnológicos: diseño, alcances e implicancias",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-01",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourceDigestStatus": "pendiente_descarga_binaria",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/ciencias_para_la_ciudadania.json": {
+      "sourceUrl": "https://www.curriculumnacional.cl/614/articles-140116_programa.pdf",
+      "reviewedAt": "2026-12-11",
+      "edition": "Panoramas semestrales de los cuatro extractos ministeriales, febrero 2021. Cada módulo es seleccionable en 3° o 4° medio; no se asignan los cuatro módulos obligatoriamente a cada año. Numeración interna separada de numeración ministerial.",
+      "reviewArtifact": {
+        "runId": 48869479978,
+        "artifactId": 16567071898
+      },
+      "units": [
+        {
+          "id": "programa-bienestar_salud-u1",
+          "number": 1,
+          "sourceUnitNumber": 1,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Salud humana y medicina: ¿cómo contribuir a nuestra salud y a la de los demás?",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-01",
+            "FG-CIBS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "e",
+            "h",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-bienestar_salud-u2",
+          "number": 2,
+          "sourceUnitNumber": 2,
+          "axisName": "Bienestar y salud",
+          "moduleId": "bienestar_salud",
+          "name": "Prevención de infecciones",
+          "oaCodes": [
+            "FG-CIBS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf",
+          "sourceSha256": "fdd9beb4455c064f47b76ddbff118757bcefdc1ccc1076796805e5fd69de12b3",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u1",
+          "number": 3,
+          "sourceUnitNumber": 1,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Riesgos socionaturales en nuestros territorios: ¿estamos preparados para la acción?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-seguridad_prevencion_autocuidado-u2",
+          "number": 4,
+          "sourceUnitNumber": 2,
+          "axisName": "Seguridad, prevención y autocuidado",
+          "moduleId": "seguridad_prevencion_autocuidado",
+          "name": "Amenazas y riesgos cerca de nosotros: ¿estoy actuando responsablemente?",
+          "oaCodes": [
+            "FG-CISA-3y4-OAC-01",
+            "FG-CISA-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf",
+          "sourceSha256": "04bfe9072e708c6d4646d9a6939a7aaba64cc2c49e1f5ed98d4071fe65712756",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u1",
+          "number": 5,
+          "sourceUnitNumber": 1,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Cambio climático como desafío urgente: ¿qué espero para actuar?",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-ambiente_sostenibilidad-u2",
+          "number": 6,
+          "sourceUnitNumber": 2,
+          "axisName": "Ambiente y sostenibilidad",
+          "moduleId": "ambiente_sostenibilidad",
+          "name": "Consumo sostenible y protección ambiental: ¡ya es hora de actuar!",
+          "oaCodes": [
+            "FG-CIAS-3y4-OAC-01",
+            "FG-CIAS-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf",
+          "sourceSha256": "17e487e412b998c4306f673c3acb453e05bdca6b3a6e772ceeb5912b0ca0f427",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u1",
+          "number": 7,
+          "sourceUnitNumber": 1,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Innovación tecnológica: ¿hasta dónde llegaremos?",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-02",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourceDigestStatus": "pendiente_descarga_binaria",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-tecnologia_sociedad-u2",
+          "number": 8,
+          "sourceUnitNumber": 2,
+          "axisName": "Tecnología y sociedad",
+          "moduleId": "tecnologia_sociedad",
+          "name": "Proyectos tecnológicos: diseño, alcances e implicancias",
+          "oaCodes": [
+            "FG-CITS-3y4-OAC-01",
+            "FG-CITS-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "g",
+            "i"
+          ],
+          "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140120_programa.pdf",
+          "sourceDigestStatus": "pendiente_descarga_binaria",
+          "sourcePages": [
+            2,
+            3
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
     }
   }
 }
