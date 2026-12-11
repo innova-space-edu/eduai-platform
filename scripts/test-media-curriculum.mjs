@@ -77,3 +77,24 @@ assert.equal(getOA("media", "3° Medio", "Ciencias para la Ciudadanía", 1), nul
 assert.equal(normalizeAsignatura("LÍMITES, DERIVADAS E INTEGRALES", "media"), "Límites, derivadas e integrales")
 assert.equal(getOAs("basica", "1° Básico", "Matemática").length, 20)
 console.log(`Media: ${manifest.length} course/subject selections; ${objectives} OA occurrences; 27 HC electives and 8 FG elective options in both courses. All checks passed.`)
+
+// Official study-program relationships: preserve IDs and never invent an axis as a unit.
+const officialPrograms = json("data/mineduc/meta/official-program-units.json").programs
+for (const [path, program] of Object.entries(officialPrograms)) {
+  const row = manifest.find(item => `data/mineduc/${item.path}` === path)
+  assert.ok(row, path)
+  const state = { nivel: "media", curso: `${row.curso}° Medio`, asignatura: row.asignatura }
+  const units = getPlannerUnits(state)
+  assert.equal(units.length, 4)
+  for (const [i, unit] of units.entries()) {
+    assert.equal(unit.kind, "official_program")
+    assert.equal(unit.sourceUrl, program.sourceUrl)
+    assert.deepEqual(getPlannerOAOptions(state, unit.id).map(o => o.codigoOficial).sort(), [...program.units[i].oaCodes].sort())
+    assert.deepEqual(unit.skillLetters, program.units[i].skillLetters)
+  }
+  const raw = json(path)
+  assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), getPlannerOAOptions(state).map(o => o.id), "legacy axis selection")
+}
+const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "1° Básico", asignatura: "Matemática" })
+assert.ok(pendingUnits.every(u => u.kind === "axis" && u.label.startsWith("Eje ·")))
+console.log("Official programs: 8 course selections; 32 unit relationships; legacy axis compatibility")

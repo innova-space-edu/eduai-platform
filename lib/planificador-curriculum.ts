@@ -1,3 +1,4 @@
+import officialPrograms from "@/data/mineduc/meta/official-program-units.json"
 import {
   cursoToKey,
   getCurriculumRecord,
@@ -130,6 +131,9 @@ export interface PlannerUnit {
   id: string
   label: string
   oaIds: string[]
+  kind?: "official_program" | "axis" | "module"
+  sourceUrl?: string
+  skillLetters?: string[]
 }
 
 export interface PlannerOption {
@@ -160,6 +164,7 @@ interface RawUnidad {
   id?: string
   nombre?: string
   titulo?: string
+  tipo_agrupacion?: string
   oa: RawOAItem[]
 }
 
@@ -270,6 +275,26 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
     return [...grouped.values()]
   }
 
+  const program = (officialPrograms.programs as Record<string, {
+    sourceUrl: string
+    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[] }>
+  }>)[record.sourceFile]
+  if (program) {
+    const all = getOAs(state.nivel, state.curso, state.asignatura)
+    const byCode = new Map(all.map(oa => [oa.codigoOficial, oa.id]))
+    // Never expose a partially resolved mapping as an official program.
+    if (program.units.every(unit => unit.oaCodes.length > 0 && unit.oaCodes.every(code => byCode.has(code)))) {
+      return program.units.map(unit => ({
+        id: unit.id,
+        label: `Unidad ${unit.number} · ${unit.name}`,
+        oaIds: unit.oaCodes.map(code => byCode.get(code)!),
+        kind: "official_program",
+        sourceUrl: program.sourceUrl,
+        skillLetters: unit.skillLetters,
+      }))
+    }
+  }
+
   if (raw.unidades?.length) {
     return raw.unidades.map((unidad) => {
       const numero = getUnidadNumero(unidad)
@@ -277,8 +302,11 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
 
       return {
         id: getUnidadId(unidad),
-        label: numero ? `Unidad ${numero} · ${nombre}` : nombre,
+        label: unidad.tipo_agrupacion === "eje_curricular" || getUnidadId(unidad).startsWith("eje-")
+          ? `Eje · ${nombre} (unidad oficial pendiente)`
+          : `Agrupación · ${nombre} (unidad oficial pendiente)`,
         oaIds: (unidad.oa || []).map((item) => item.id),
+        kind: "axis",
       }
     })
   }
@@ -307,6 +335,12 @@ export function getPlannerOAOptions(state: PlannerCurriculumState, selectedUnitI
 
   const all = getOAs(state.nivel, state.curso, state.asignatura)
   if (!selectedUnitId) return all
+  const selected = getPlannerUnits(state).find(unit => unit.id === selectedUnitId)
+  if (selected) {
+    const ids = new Set(selected.oaIds)
+    return all.filter(oa => ids.has(oa.id))
+  }
+  // Compatibility with previously saved selections by curricular axis.
   return all.filter((oa) => oa.unidadId === selectedUnitId)
 }
 
@@ -336,7 +370,7 @@ export function buildSelectedOAContext(
   const lines = picked.map((oa) => {
     const extra: string[] = []
     if (oa.codigoOficial) extra.push(oa.codigoOficial)
-    if (oa.unidadNombre) extra.push(`Unidad/Módulo: ${oa.unidadNombre}`)
+    if (oa.unidadNombre) extra.push(oa.unidadId?.startsWith("eje-") ? `Eje curricular: ${oa.unidadNombre}` : `Agrupación curricular: ${oa.unidadNombre}`)
     if (oa.ambito) extra.push(`Ámbito: ${oa.ambito}`)
     if (oa.nucleo) extra.push(`Núcleo: ${oa.nucleo}`)
     if (oa.verificationStatus !== "verificado_oficial") {
@@ -347,7 +381,10 @@ export function buildSelectedOAContext(
   })
 
   return [
-    unit ? `UNIDAD CURRICULAR SELECCIONADA: ${unit.label}` : "",
+    unit ? `AGRUPACIÓN SELECCIONADA: ${unit.label}` : "",
+    unit?.sourceUrl ? `PROGRAMA OFICIAL MINEDUC: ${unit.sourceUrl}` : "",
+    unit?.skillLetters?.length ? `HABILIDADES DEL PROGRAMA (códigos de letra): ${unit.skillLetters.join(", ")}` : "",
+    unit?.kind === "axis" ? "La unidad oficial del programa no está verificada; no presentar este eje como unidad oficial." : "",
     `OA SELECCIONADOS (${picked.length}):`,
     ...lines,
   ]

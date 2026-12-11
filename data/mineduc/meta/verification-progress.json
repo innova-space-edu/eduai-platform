@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-11-06",
-  "fase": "auditoria_media_fg_hc",
+  "fecha_actualizacion": "2026-12-11",
+  "fase": "auditoria_integral_basica_media_fg_hc_en_progreso",
   "archivos_curriculares_totales": 194,
   "asignaturas_verificadas_oficialmente": 190,
   "propuestas_oficiales_verificadas": 4,
@@ -8,22 +8,8 @@
   "oa_contenido_verificados": 2170,
   "oat_verificados": 166,
   "objetivos_oficiales_verificados": 2336,
-  "cursos_completos": [
-    "1_basico",
-    "2_basico",
-    "3_basico",
-    "4_basico",
-    "5_basico",
-    "6_basico",
-    "7_basico",
-    "8_basico"
-  ],
-  "cursos_media_completos": [
-    "1_medio",
-    "2_medio",
-    "3_medio",
-    "4_medio"
-  ],
+  "cursos_completos": [],
+  "cursos_media_completos": [],
   "cursos_parvularia_completos": [
     "sala_cuna_menor",
     "sala_cuna_mayor",
@@ -57,10 +43,10 @@
       }
     }
   },
-  "siguiente_bloque": "especialidades_tecnico_profesionales_y_religion_segun_programa",
-  "ultima_validacion": "success",
+  "siguiente_bloque": "cotejo_literal_habilidades_actitudes_oat_programas_indicadores_asignaturas_fg_hc_faltantes",
+  "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
-  "nota": "Media ampliada de 19 a 108 archivos. 27 electivos HC y 8 opciones FG electiva en ambos cursos; ciencias 1M/2M conservan alias por eje; se eliminan residuos de navegación. La cobertura declarada no incluye especialidades TP ni programas confesionales de Religión.",
+  "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
   "auditoria_parvularia": {
     "fuente": "https://parvularia.mineduc.cl/wp-content/uploads/2019/09/Bases_Curriculares_Ed_Parvularia_2018-1.pdf",
     "fecha": "2026-09-20",
@@ -78,5 +64,37 @@
     "fuente_tipo": "PDF oficial BCEP 2018",
     "criterio_planificador": "núcleo principal restringido + OAT complementarios; criterios de planificación/evaluación extraídos de BCEP"
   },
-  "alcance_media": "OA de contenido: formación general regular, formación general electiva y 27 asignaturas de profundización HC. Habilidades: solo las secciones explícitamente verificadas. Actitudes: pendientes de auditoría específica."
+  "alcance_media": "OA de contenido: formación general regular, formación general electiva y 27 asignaturas de profundización HC. Habilidades: solo las secciones explícitamente verificadas. Actitudes: pendientes de auditoría específica.",
+  "cursos_con_archivos": [
+    "1_basico",
+    "2_basico",
+    "3_basico",
+    "4_basico",
+    "5_basico",
+    "6_basico",
+    "7_basico",
+    "8_basico"
+  ],
+  "cursos_media_con_archivos": [
+    "1_medio",
+    "2_medio",
+    "3_medio",
+    "4_medio"
+  ],
+  "certificacion_integral": {
+    "estado": "incompleto",
+    "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
+    "archivos_inspeccionados": 188,
+    "programas_con_mapeo_oa_de_contenido": 8,
+    "programas_pendientes_en_catalogo": 180,
+    "comparacion_literal_vigente": "pendiente",
+    "habilidades": "incompleto",
+    "actitudes": "incompleto",
+    "oat": "pendiente",
+    "indicadores": "pendiente",
+    "asignaturas_faltantes": [
+      "Religión según programa aprobado",
+      "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
+    ]
+  }
 }

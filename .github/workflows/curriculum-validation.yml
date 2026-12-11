@@ -64,6 +64,7 @@ jobs:
           git diff --exit-code -- data/mineduc/index.json
           npm run test:curriculum
           npm run test:curriculum:media
+          node scripts/audit-mineduc-fg-hc.mjs > curriculum-audit.json
       - name: Compilar plataforma
         shell: bash
         run: |
@@ -74,6 +75,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: curriculum-build-log
-          path: curriculum-build.log
+          path: |
+            curriculum-build.log
+            curriculum-audit.json
           if-no-files-found: warn
 

@@ -1,0 +1,504 @@
+{
+  "version": 1,
+  "note": "Relaciones de contenido y letras de habilidad según la visión global del año; no certifica textos, actitudes ni indicadores. Fuente compartida por 3° y 4° HC.",
+  "programs": {
+    "data/mineduc/media/3_medio/limites_derivadas_e_integrales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140143_programa.pdf",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Funciones",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "b",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Límites",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "d",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Derivadas",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-03",
+            "MA-LIDI-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "e"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Integrales",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "e"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/limites_derivadas_e_integrales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140143_programa.pdf",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Funciones",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "b",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Límites",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "d",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Derivadas",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-03",
+            "MA-LIDI-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "e"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Integrales",
+          "oaCodes": [
+            "MA-LIDI-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "e"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/probabilidades_y_estadistica_descriptiva_e_inferencial.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140145_programa_feb_2021_final_s_disegno.pdf",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "¿Qué dicen los gráficos? Análisis crítico de la información",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Media muestral, dispersión y correlación",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Situaciones o fenómenos que se modelan por medio de las distribuciones binomial y normal",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "e",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Inferencia estadística",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "i"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/probabilidades_y_estadistica_descriptiva_e_inferencial.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140145_programa_feb_2021_final_s_disegno.pdf",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "¿Qué dicen los gráficos? Análisis crítico de la información",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Media muestral, dispersión y correlación",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Situaciones o fenómenos que se modelan por medio de las distribuciones binomial y normal",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "e",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Inferencia estadística",
+          "oaCodes": [
+            "MA-PEDI-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "i"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/geometria_3d.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140147_programa.pdf",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Representación vectorial de situaciones y fenómenos",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Rectas y planos en el espacio",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Generación de cuerpos utilizando patrones geométricos",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Los objetos con sus caras y perspectivas",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-03",
+            "MA-GE3D-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "g"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/geometria_3d.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140147_programa.pdf",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Representación vectorial de situaciones y fenómenos",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Rectas y planos en el espacio",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Generación de cuerpos utilizando patrones geométricos",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Los objetos con sus caras y perspectivas",
+          "oaCodes": [
+            "MA-GE3D-3y4-OAC-03",
+            "MA-GE3D-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "g"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/pensamiento_computacional_y_programacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140146_programa_feb_2021_final_s_disegno.pdf",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "La escritura como medio para comunicar y almacenar la información",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "g",
+            "k"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "La resolución de problemas y las máquinas",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-02",
+            "MA-PCPR-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "g",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Ayuda de la computadora en problemas geométricos y estadísticos",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "d",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Elaboración de apps para dispositivos electrónicos móviles",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-05",
+            "MA-PCPR-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "j"
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/pensamiento_computacional_y_programacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140146_programa_feb_2021_final_s_disegno.pdf",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "MINEDUC febrero 2021; visión global del año",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "La escritura como medio para comunicar y almacenar la información",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "g",
+            "k"
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "La resolución de problemas y las máquinas",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-02",
+            "MA-PCPR-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "g",
+            "i"
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Ayuda de la computadora en problemas geométricos y estadísticos",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "d",
+            "g"
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Elaboración de apps para dispositivos electrónicos móviles",
+          "oaCodes": [
+            "MA-PCPR-3y4-OAC-05",
+            "MA-PCPR-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "j"
+          ]
+        }
+      ]
+    }
+  }
+}
