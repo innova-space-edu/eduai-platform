@@ -1,0 +1,4394 @@
+{
+  "version": 1,
+  "method": "Muestras literales de tablas de evaluación alineadas por filas y columnas, cotejo estructural; no exhaustivo.",
+  "programs": {
+    "NT1": {
+      "document": {
+        "filename": "articles-264140_programa.pdf",
+        "pages": 122,
+        "sha256": "74d6882bc3c86567ea108c56cd616aa03d185e1dcc8ea797f3b85f63069705cb"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "Hello Miss, Hello Friend",
+          "sourcePages": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "expectedOA": 12,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten verbalmente partes breves de un chant o rima.",
+              "pagina": 32
+            },
+            {
+              "oa": 2,
+              "indicador": "Escuchan y siguen instrucciones simples mencionadas en textos orales.",
+              "pagina": 32
+            },
+            {
+              "oa": 3,
+              "indicador": "Relacionan objetos nombrándolos en un texto simple con sus respectivas imágenes.",
+              "pagina": 33
+            },
+            {
+              "oa": 4,
+              "indicador": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 33
+            },
+            {
+              "oa": 5,
+              "indicador": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 33
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 33
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 34
+            },
+            {
+              "oa": 8,
+              "indicador": "Asocian palabras aisladas de diversas rimas o chants a imágenes u objetos.",
+              "pagina": 34
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oralmente una rima o un chant simple.",
+              "pagina": 34
+            },
+            {
+              "oa": 10,
+              "indicador": "Dan instrucciones simples a sus pares como “silence”, “sit down”.",
+              "pagina": 34
+            },
+            {
+              "oa": 11,
+              "indicador": "Responden a preguntas cerradas de la rutina diaria, usando yes, no.",
+              "pagina": 35
+            },
+            {
+              "oa": 12,
+              "indicador": "Arman palabras del tipo CVC con tarjetas o fichas, copiando un modelo.",
+              "pagina": 35
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "My Body and Me",
+          "sourcePages": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "expectedOA": 12,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten verbalmente partes breves de un chant o rima.",
+              "pagina": 50
+            },
+            {
+              "oa": 2,
+              "indicador": "Dan instrucciones simples al resto de la clase con ayuda de apoyo visual.",
+              "pagina": 50
+            },
+            {
+              "oa": 3,
+              "indicador": "Verbalizan palabras simples y aisladas.",
+              "pagina": 51
+            },
+            {
+              "oa": 4,
+              "indicador": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 51
+            },
+            {
+              "oa": 5,
+              "indicador": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 51
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 52
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 52
+            },
+            {
+              "oa": 8,
+              "indicador": "Juegan a leer textos, chants o rimas enseñando imágenes relacionadas.",
+              "pagina": 52
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oralmente una rima o un chant simple.",
+              "pagina": 53
+            },
+            {
+              "oa": 10,
+              "indicador": "Responden a preguntas cerradas sobre las actividades de la rutina diaria",
+              "pagina": 53
+            },
+            {
+              "oa": 11,
+              "indicador": "Nombran objetos cotidianos de la sala de clases.",
+              "pagina": 53
+            },
+            {
+              "oa": 12,
+              "indicador": "Arman palabras del tipo CVC con tarjetas o fichas, copiando un modelo.",
+              "pagina": 54
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "My Family and My Pets",
+          "sourcePages": [
+            73,
+            74,
+            75,
+            76
+          ],
+          "expectedOA": 12,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Manifiestan mediante gestos o repeticiones la idea principal de rimas o canciones.",
+              "pagina": 73
+            },
+            {
+              "oa": 2,
+              "indicador": "Escuchan y siguen instrucciones simples mencionadas en textos orales como “sit down”, “touch”.",
+              "pagina": 73
+            },
+            {
+              "oa": 3,
+              "indicador": "Relacionan objetos nombrándolos en un texto simple con sus respectivas imágenes.",
+              "pagina": 74
+            },
+            {
+              "oa": 4,
+              "indicador": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 74
+            },
+            {
+              "oa": 5,
+              "indicador": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 74
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 74
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 75
+            },
+            {
+              "oa": 8,
+              "indicador": "Asocian palabras aisladas de diversas rimas o chants a imágenes u objetos.",
+              "pagina": 75
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oralmente una rima o un chant simple.",
+              "pagina": 75
+            },
+            {
+              "oa": 10,
+              "indicador": "Responde con ayuda de canciones o rimas los días de la semana y meses del año.",
+              "pagina": 76
+            },
+            {
+              "oa": 11,
+              "indicador": "Nombran objetos cotidianos de la sala de clases; por ejemplo: pencil, book, ruler.",
+              "pagina": 76
+            },
+            {
+              "oa": 12,
+              "indicador": "Reproducen trazos al calcar palabras CVC (vocal-consonante-vocal) aprendidas.",
+              "pagina": 76
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Ways to Have Fun!",
+          "sourcePages": [
+            96,
+            97,
+            98,
+            99
+          ],
+          "expectedOA": 12,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Manifiestan mediante gestos o repeticiones la idea principal de rimas o canciones.",
+              "pagina": 96
+            },
+            {
+              "oa": 2,
+              "indicador": "Dan instrucciones simples al resto de la clase con ayuda de apoyo visual.",
+              "pagina": 96
+            },
+            {
+              "oa": 3,
+              "indicador": "Relacionan objetos nombrándolos en un texto simple con sus respectivas imágenes.",
+              "pagina": 97
+            },
+            {
+              "oa": 4,
+              "indicador": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 97
+            },
+            {
+              "oa": 5,
+              "indicador": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 97
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 97
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 98
+            },
+            {
+              "oa": 8,
+              "indicador": "Crean y narran una historia utilizando vocabulario simple, según imágenes del texto.",
+              "pagina": 98
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oralmente una rima o un chant simple.",
+              "pagina": 98
+            },
+            {
+              "oa": 10,
+              "indicador": "Responde con ayuda de canciones o rimas los días de la semana y meses del año.",
+              "pagina": 98
+            },
+            {
+              "oa": 11,
+              "indicador": "Expresan agradecimiento y piden por favor verbalizando palabras con apoyo como.",
+              "pagina": 99
+            },
+            {
+              "oa": 12,
+              "indicador": "Reproducen trazos al calcar palabras CVC (vocal-consonante-vocal) aprendidas.",
+              "pagina": 99
+            }
+          ]
+        }
+      ]
+    },
+    "NT2": {
+      "document": {
+        "filename": "articles-175765_programa.pdf",
+        "pages": 166,
+        "sha256": "3da6b31caa1a66262b0aa7ee9505289c2e68ed5b4ea3a95ac0cac45300a58127"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "I go to school!",
+          "sourcePages": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen y repiten un chant.",
+              "pagina": 35
+            },
+            {
+              "oa": 2,
+              "indicador": "Escuchan y muestran cantidades hasta el 5.",
+              "pagina": 36
+            },
+            {
+              "oa": 3,
+              "indicador": "Realizan acciones simples al escuchar juegos, rimas o canciones conocidas: jugar a “Simon says”.",
+              "pagina": 37
+            },
+            {
+              "oa": 4,
+              "indicador": "Encuentran la imagen que representa la frase escuchada, entre tres o más alternativas.",
+              "pagina": 37
+            },
+            {
+              "oa": 5,
+              "indicador": "Dibujan o modelan a miembros del colegio.",
+              "pagina": 38
+            },
+            {
+              "oa": 6,
+              "indicador": "Nombran personajes.",
+              "pagina": 38
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen la lectura compartida y ejecutan gestos y acciones simples.",
+              "pagina": 39
+            },
+            {
+              "oa": 8,
+              "indicador": "Siguen la lectura de palabras acompañadas de imágenes, en rimas y chants.",
+              "pagina": 39
+            },
+            {
+              "oa": 9,
+              "indicador": "Dibujan imágenes relacionadas con lo leído en lectura compartida.",
+              "pagina": 40
+            },
+            {
+              "oa": 10,
+              "indicador": "Imitan pronunciación de palabras y frases en canciones, rimas y cuentos.",
+              "pagina": 41
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan números hasta el cinco y colores.",
+              "pagina": 41
+            },
+            {
+              "oa": 12,
+              "indicador": "Cuentan hasta 5.",
+              "pagina": 42
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian sonidos iniciales con apoyo de flash cards y/o alfabeto.",
+              "pagina": 42
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian respuestas yes o no.",
+              "pagina": 43
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "My home and family!",
+          "sourcePages": [
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen y repiten un chant.",
+              "pagina": 68
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican y señalan lugares de la casa, tales como: bathroom, living room.",
+              "pagina": 68
+            },
+            {
+              "oa": 3,
+              "indicador": "Realizan acciones simples al escucharlas en juegos, rimas o canciones conocidas.",
+              "pagina": 69
+            },
+            {
+              "oa": 4,
+              "indicador": "Encuentran la imagen que representa la frase escuchada, entre tres o más alternativas.",
+              "pagina": 70
+            },
+            {
+              "oa": 5,
+              "indicador": "Pintan el color mencionado.",
+              "pagina": 71
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen la lectura compartida y ejecutan gestos y acciones simples.",
+              "pagina": 71
+            },
+            {
+              "oa": 8,
+              "indicador": "Siguen la lectura de palabras acompañadas de imágenes, en rimas y chants.",
+              "pagina": 72
+            },
+            {
+              "oa": 9,
+              "indicador": "Dibujan imágenes relacionadas con lo leído en lectura compartida.",
+              "pagina": 72
+            },
+            {
+              "oa": 10,
+              "indicador": "Imitan pronunciación de palabras y frases en canciones, rimas y cuentos.",
+              "pagina": 73
+            },
+            {
+              "oa": 11,
+              "indicador": "Responden preguntas cerradas sobre su casa o las actividades de su familia, usando yes, no.",
+              "pagina": 74
+            },
+            {
+              "oa": 12,
+              "indicador": "Se expresan con apoyo del docente en interacciones propias de la sala (“circle time”): “I went to…”, “I feel … today”.",
+              "pagina": 74
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian sonidos iniciales con apoyo de flash cards y/o alfabeto.",
+              "pagina": 74
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian palabras de formato CVC, apoyándose en tarjetas.",
+              "pagina": 75
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Places around me",
+          "sourcePages": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen y repiten un chant.",
+              "pagina": 101
+            },
+            {
+              "oa": 2,
+              "indicador": "Escuchan y siguen instrucciones de acciones simples en juegos de imitación, como: “stop”, “hop”, “shake your body”, “stomp your feet”.",
+              "pagina": 101
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican y responden con acciones o gestos al escuchar palabras de uso frecuente: “the”.",
+              "pagina": 102
+            },
+            {
+              "oa": 4,
+              "indicador": "Encuentran la imagen que representa la frase escuchada, entre tres o más alternativas.",
+              "pagina": 102
+            },
+            {
+              "oa": 5,
+              "indicador": "Pintan el color mencionado.",
+              "pagina": 103
+            },
+            {
+              "oa": 6,
+              "indicador": "Nombran personajes.",
+              "pagina": 103
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen la lectura compartida y ejecutan gestos y acciones simples.",
+              "pagina": 104
+            },
+            {
+              "oa": 8,
+              "indicador": "Siguen la lectura de palabras acompañadas de imágenes, en rimas y chants.",
+              "pagina": 104
+            },
+            {
+              "oa": 9,
+              "indicador": "Dibujan imágenes relacionadas a lo leído en lectura compartida.",
+              "pagina": 105
+            },
+            {
+              "oa": 10,
+              "indicador": "Cantan canciones simples y breves que contengan palabras del vocabulario aprendido.",
+              "pagina": 105
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan números hasta el cinco y colores.",
+              "pagina": 106
+            },
+            {
+              "oa": 12,
+              "indicador": "Responden preguntas con yes o no.",
+              "pagina": 106
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian sonidos iniciales con apoyo de flash cards y/o alfabeto.",
+              "pagina": 107
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian respuestas yes o no.",
+              "pagina": 107
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "My favourite things",
+          "sourcePages": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen y repiten un chant.",
+              "pagina": 130
+            },
+            {
+              "oa": 2,
+              "indicador": "Comprenden y responden con gestos o verbalmente a canciones o rimas.",
+              "pagina": 131
+            },
+            {
+              "oa": 3,
+              "indicador": "Realizan acciones simples al escucharlas juegos, rimas o canciones conocidas.",
+              "pagina": 131
+            },
+            {
+              "oa": 4,
+              "indicador": "Encuentran la imagen que representa la frase escuchada, entre tres o más alternativas.",
+              "pagina": 132
+            },
+            {
+              "oa": 5,
+              "indicador": "Pintan el color mencionado.",
+              "pagina": 133
+            },
+            {
+              "oa": 6,
+              "indicador": "Nombran personajes.",
+              "pagina": 133
+            },
+            {
+              "oa": 7,
+              "indicador": "Siguen la lectura compartida y ejecutan gestos y acciones simples.",
+              "pagina": 133
+            },
+            {
+              "oa": 8,
+              "indicador": "Siguen la lectura de palabras acompañadas de imágenes, en rimas y chants.",
+              "pagina": 134
+            },
+            {
+              "oa": 9,
+              "indicador": "Nombran personajes y objetos propios.",
+              "pagina": 135
+            },
+            {
+              "oa": 10,
+              "indicador": "Cantan canciones simples y breves que contengan palabras del vocabulario aprendido.",
+              "pagina": 135
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan números hasta el cinco y colores.",
+              "pagina": 136
+            },
+            {
+              "oa": 12,
+              "indicador": "Responden preguntas con yes o no.",
+              "pagina": 136
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian sonidos iniciales con apoyo de flash cards y/o alfabeto.",
+              "pagina": 137
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian respuestas yes o no.",
+              "pagina": 138
+            }
+          ]
+        }
+      ]
+    },
+    "1B": {
+      "document": {
+        "filename": "articles-18984_programa.pdf",
+        "pages": 156,
+        "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f"
+      },
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "number": 1,
+          "name": "My classroom",
+          "sourcePages": [
+            38,
+            39,
+            40,
+            41,
+            42
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen y repiten un chant con apoyo.",
+              "pagina": 38
+            },
+            {
+              "oa": 2,
+              "indicador": "Escuchan y siguen instrucciones de la clase.",
+              "pagina": 38
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican los colores.",
+              "pagina": 38
+            },
+            {
+              "oa": 4,
+              "indicador": "Asocian palabra escuchada a imagen u objeto, persona, color, número.",
+              "pagina": 39
+            },
+            {
+              "oa": 5,
+              "indicador": "Dibujan objetos o números escuchados.",
+              "pagina": 39
+            },
+            {
+              "oa": 6,
+              "indicador": "Identifican personajes.",
+              "pagina": 39
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican números hasta el diez.",
+              "pagina": 39
+            },
+            {
+              "oa": 8,
+              "indicador": "Relacionan palabras con imágenes.",
+              "pagina": 40
+            },
+            {
+              "oa": 9,
+              "indicador": "Dibujan objetos preferidos de la escuela.",
+              "pagina": 40
+            },
+            {
+              "oa": 10,
+              "indicador": "Repiten chants relacionados con juegos de palmas y saltos (handclapping, ropejumping).",
+              "pagina": 40
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan números hasta el diez y colores.",
+              "pagina": 41
+            },
+            {
+              "oa": 12,
+              "indicador": "Cuentan hasta diez.",
+              "pagina": 41
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian palabras sobre objetos de la sala de",
+              "pagina": 42
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian palabras y frases: a book; it’s a book.",
+              "pagina": 42
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "My family and me",
+          "sourcePages": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Juegan según el ritmo y la letra de un chant con algún apoyo.",
+              "pagina": 65
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican partes del cuerpo nombradas.",
+              "pagina": 65
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican personas: he/she.",
+              "pagina": 65
+            },
+            {
+              "oa": 4,
+              "indicador": "Dibujan partes del cuerpo escuchadas.",
+              "pagina": 66
+            },
+            {
+              "oa": 5,
+              "indicador": "Dibujan a miembros de la familia.",
+              "pagina": 66
+            },
+            {
+              "oa": 6,
+              "indicador": "Identifican palabras con imagen.",
+              "pagina": 66
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican pronombres he/she.",
+              "pagina": 67
+            },
+            {
+              "oa": 8,
+              "indicador": "Relacionan palabras con imágenes.",
+              "pagina": 67
+            },
+            {
+              "oa": 9,
+              "indicador": "Dibujan imágenes relacionadascon cuentos o artículos leídos.",
+              "pagina": 67
+            },
+            {
+              "oa": 10,
+              "indicador": "Repiten rimas tradicionales breves y simples.",
+              "pagina": 67
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan expresiones como I don’t know.",
+              "pagina": 68
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan posesión: my eyes.",
+              "pagina": 68
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian palabras sobre miembros de la familia",
+              "pagina": 68
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian palabras relativas a partes del cuerpo.",
+              "pagina": 69
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "What’s the weather like today?",
+          "sourcePages": [
+            93,
+            94,
+            95,
+            96,
+            97
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Juegan al ritmo y la letra de un chant.",
+              "pagina": 93
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican animales.",
+              "pagina": 93
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican días de la semana.",
+              "pagina": 93
+            },
+            {
+              "oa": 4,
+              "indicador": "Dibujan ropa, animales y lugares.",
+              "pagina": 94
+            },
+            {
+              "oa": 5,
+              "indicador": "Dibujan descripción de objetos: big/small.",
+              "pagina": 94
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen rimas muy simples.",
+              "pagina": 94
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican los días de la semana.",
+              "pagina": 95
+            },
+            {
+              "oa": 8,
+              "indicador": "Relacionan palabras o frases con imagen.",
+              "pagina": 95
+            },
+            {
+              "oa": 9,
+              "indicador": "Copian palabras relacionadas con texto leído.",
+              "pagina": 95
+            },
+            {
+              "oa": 10,
+              "indicador": "Repiten rimas tradicionales breves y simples.",
+              "pagina": 96
+            },
+            {
+              "oa": 11,
+              "indicador": "Nombran días de la semana.",
+              "pagina": 96
+            },
+            {
+              "oa": 12,
+              "indicador": "Señalan los días de la semana.",
+              "pagina": 96
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian palabras sobre clima, ropa y animales.",
+              "pagina": 97
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian números.",
+              "pagina": 97
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Happy birthday!",
+          "sourcePages": [
+            120,
+            121,
+            122,
+            123,
+            124
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen, repiten y cantan un chant.",
+              "pagina": 120
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican comida y juguetes.",
+              "pagina": 120
+            },
+            {
+              "oa": 3,
+              "indicador": "Escuchan y comprenden información de un texto muy simple.",
+              "pagina": 120
+            },
+            {
+              "oa": 4,
+              "indicador": "Asocian imagen de comida, juguetes y elementos de cumpleaños a palabras escuchadas.",
+              "pagina": 121
+            },
+            {
+              "oa": 5,
+              "indicador": "Realizan acciones de una canción.",
+              "pagina": 121
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen rimas muy simples.",
+              "pagina": 121
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican características de juguetes: red bike, new/old ball.",
+              "pagina": 122
+            },
+            {
+              "oa": 8,
+              "indicador": "Relacionan palabras o frases con imagen.",
+              "pagina": 122
+            },
+            {
+              "oa": 9,
+              "indicador": "Dibujan la parte del cuento que más les gustó.",
+              "pagina": 122
+            },
+            {
+              "oa": 10,
+              "indicador": "Repiten o recitan rimas tradicionales breves.",
+              "pagina": 122
+            },
+            {
+              "oa": 11,
+              "indicador": "Hablan sobre juguetes que conocen.",
+              "pagina": 123
+            },
+            {
+              "oa": 12,
+              "indicador": "Identifican comida,comoa/an... apple/pear/orange, cookies, water, pasta.",
+              "pagina": 123
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben algunas palabras con errores.",
+              "pagina": 124
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian números.",
+              "pagina": 124
+            }
+          ]
+        }
+      ]
+    },
+    "2B": {
+      "document": {
+        "filename": "Propuesta curricular Inglés 2° básico.pdf",
+        "pages": 145,
+        "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7"
+      },
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "number": 1,
+          "name": "At the zoo",
+          "sourcePages": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Juegan al ritmo y letra de un chant.",
+              "pagina": 36
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican habilidades de animales.",
+              "pagina": 36
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican cómo realizan acciones.",
+              "pagina": 36
+            },
+            {
+              "oa": 4,
+              "indicador": "Reconocen palabras clave.",
+              "pagina": 37
+            },
+            {
+              "oa": 5,
+              "indicador": "Hacen mímica de acciones escuchadas.",
+              "pagina": 37
+            },
+            {
+              "oa": 6,
+              "indicador": "Leen parte de rimas y chants.",
+              "pagina": 37
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican números hasta el veinte.",
+              "pagina": 37
+            },
+            {
+              "oa": 8,
+              "indicador": "Relacionan imagen con contenido de texto.",
+              "pagina": 38
+            },
+            {
+              "oa": 9,
+              "indicador": "Nombran acciones preferidas.",
+              "pagina": 38
+            },
+            {
+              "oa": 10,
+              "indicador": "Cantan canciones.",
+              "pagina": 38
+            },
+            {
+              "oa": 11,
+              "indicador": "Leen en voz alta.",
+              "pagina": 38
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan cantidades hasta el veinte.",
+              "pagina": 39
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian palabras de vocabulario.",
+              "pagina": 39
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian/escriben números del once al veinte.",
+              "pagina": 39
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "My house",
+          "sourcePages": [
+            63,
+            64,
+            65,
+            66
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Juegan al ritmo de letra de un chant.",
+              "pagina": 63
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican número telefónico.",
+              "pagina": 63
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican palabras simples deletreadas.",
+              "pagina": 63
+            },
+            {
+              "oa": 4,
+              "indicador": "Hacen predicciones a partir de una imagen.",
+              "pagina": 64
+            },
+            {
+              "oa": 5,
+              "indicador": "Dibujan partes de una casa.",
+              "pagina": 64
+            },
+            {
+              "oa": 6,
+              "indicador": "Leen y comprenden cuentos muy simples y breves.",
+              "pagina": 64
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican números hasta el veinte.",
+              "pagina": 64
+            },
+            {
+              "oa": 8,
+              "indicador": "Relaciona imagen con contenido de texto.",
+              "pagina": 65
+            },
+            {
+              "oa": 9,
+              "indicador": "Describen su casa o una casa que conocen.",
+              "pagina": 65
+            },
+            {
+              "oa": 10,
+              "indicador": "Cantan canciones.",
+              "pagina": 65
+            },
+            {
+              "oa": 11,
+              "indicador": "Participan en diálogos con pares y el docente.",
+              "pagina": 65
+            },
+            {
+              "oa": 12,
+              "indicador": "Describen una pieza o casa.",
+              "pagina": 66
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian frases de acuerdo a un modelo.",
+              "pagina": 66
+            },
+            {
+              "oa": 14,
+              "indicador": "Completan la descripción de una pieza.",
+              "pagina": 66
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "I want to be a…",
+          "sourcePages": [
+            87,
+            88,
+            89,
+            90
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Juegan al ritmo de letra de un chant.",
+              "pagina": 87
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican números hasta el 20.",
+              "pagina": 87
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican palabras simples deletreadas.",
+              "pagina": 87
+            },
+            {
+              "oa": 4,
+              "indicador": "Hacen predicciones a partir de una imagen.",
+              "pagina": 88
+            },
+            {
+              "oa": 5,
+              "indicador": "Dibujan ocupaciones y lugar de trabajo.",
+              "pagina": 88
+            },
+            {
+              "oa": 6,
+              "indicador": "Leen textos informativos y diálogos.",
+              "pagina": 88
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican números hasta el 20.",
+              "pagina": 88
+            },
+            {
+              "oa": 8,
+              "indicador": "Relacionan imagen con contenido de texto.",
+              "pagina": 89
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan sobre ocupaciones.",
+              "pagina": 89
+            },
+            {
+              "oa": 10,
+              "indicador": "Cantan canciones.",
+              "pagina": 89
+            },
+            {
+              "oa": 11,
+              "indicador": "Responden preguntas del docente.",
+              "pagina": 89
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan cantidades hasta el 20.",
+              "pagina": 90
+            },
+            {
+              "oa": 13,
+              "indicador": "Copian frases.",
+              "pagina": 90
+            },
+            {
+              "oa": 14,
+              "indicador": "Copian oraciones muy simples.",
+              "pagina": 90
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Delicious food",
+          "sourcePages": [
+            110,
+            111,
+            112,
+            113,
+            114
+          ],
+          "expectedOA": 14,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Juegan al ritmo de letra de un chant.",
+              "pagina": 110
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican números hasta el 20.",
+              "pagina": 110
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican cantidad de alimentos.",
+              "pagina": 110
+            },
+            {
+              "oa": 4,
+              "indicador": "Hacen predicciones a partir de una imagen.",
+              "pagina": 110
+            },
+            {
+              "oa": 5,
+              "indicador": "Hacen mímica de sentimientos.",
+              "pagina": 111
+            },
+            {
+              "oa": 6,
+              "indicador": "Leen rimas y chants.",
+              "pagina": 111
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican números hasta el 20.",
+              "pagina": 111
+            },
+            {
+              "oa": 8,
+              "indicador": "Leen en forma personal o leen a otros.",
+              "pagina": 112
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan, expresando estados de ánimo.",
+              "pagina": 112
+            },
+            {
+              "oa": 10,
+              "indicador": "Cantan canciones.",
+              "pagina": 113
+            },
+            {
+              "oa": 11,
+              "indicador": "Leen en voz alta.",
+              "pagina": 113
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan cantidades hasta el 20.",
+              "pagina": 113
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan frases de acuerdo a imagen.",
+              "pagina": 114
+            },
+            {
+              "oa": 14,
+              "indicador": "Completan oraciones con acciones.",
+              "pagina": 114
+            }
+          ]
+        }
+      ]
+    },
+    "3B": {
+      "document": {
+        "filename": "articles-20546_programa.pdf",
+        "pages": 214,
+        "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+      },
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "number": 1,
+          "name": "My clothes",
+          "sourcePages": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dramatizan un diálogo simple y breve.",
+              "pagina": 41
+            },
+            {
+              "oa": 2,
+              "indicador": "Responden a preguntas acerca de información personal.",
+              "pagina": 41
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican información explícita del texto, como nombres de personajes, lugares u objetos.",
+              "pagina": 41
+            },
+            {
+              "oa": 4,
+              "indicador": "Siguen un texto oral como cuento o diálogo con el apoyo de imágenes.",
+              "pagina": 42
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen, por medio de palabras o frases, sus representaciones de lo escuchado.",
+              "pagina": 42
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente.",
+              "pagina": 43
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican información personal en los textos, como nombre, apellido, mes del cumpleaños.",
+              "pagina": 43
+            },
+            {
+              "oa": 8,
+              "indicador": "Asocian imágenes con información del texto, como personajes, acciones, eventos.",
+              "pagina": 43
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan alguna rima o parte de un cuento.",
+              "pagina": 44
+            },
+            {
+              "oa": 10,
+              "indicador": "Reproducen y cantan rimas, canciones y chants junto al docente en la clase.",
+              "pagina": 44
+            },
+            {
+              "oa": 11,
+              "indicador": "Utilizan algún apoyo en sus presentaciones, como objetos, imágenes, música u otros.",
+              "pagina": 45
+            },
+            {
+              "oa": 12,
+              "indicador": "Hacen referencia a números y cantidades en sus interacciones.",
+              "pagina": 45
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan oraciones con vocabulario dado.",
+              "pagina": 45
+            },
+            {
+              "oa": 14,
+              "indicador": "Escriben cantidades en números del 1 al 30.",
+              "pagina": 46
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen dibujos o completan un esquema",
+              "pagina": 46
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "The natural world",
+          "sourcePages": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dramatizan un diálogo simple y breve.",
+              "pagina": 84
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican palabras que nombran animales en los textos escuchados.",
+              "pagina": 84
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican información explícita del texto como nombres de personajes, animales o lugares.",
+              "pagina": 84
+            },
+            {
+              "oa": 4,
+              "indicador": "Verifican predicciones con el apoyo del docente.",
+              "pagina": 85
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen, por medio de palabras o frases, sus representaciones de lo escuchado.",
+              "pagina": 85
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente.",
+              "pagina": 85
+            },
+            {
+              "oa": 7,
+              "indicador": "Reconocen animales de acuerdo a sus descripciones y características.",
+              "pagina": 86
+            },
+            {
+              "oa": 8,
+              "indicador": "Asocian imágenes con información del texto como personajes, acciones, eventos.",
+              "pagina": 86
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan alguna rima o parte de un cuento.",
+              "pagina": 87
+            },
+            {
+              "oa": 10,
+              "indicador": "Reproducen diálogos de dos o tres intercambios.",
+              "pagina": 87
+            },
+            {
+              "oa": 11,
+              "indicador": "Presentan información acerca de un tema de su interés por medio de dos o tres oraciones simples.",
+              "pagina": 87
+            },
+            {
+              "oa": 12,
+              "indicador": "Deletrean palabras de vocabulario de la unidad.",
+              "pagina": 88
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan oraciones con vocabulario dado.",
+              "pagina": 88
+            },
+            {
+              "oa": 14,
+              "indicador": "Completan oraciones referidas a posesiones; por ejemplo: I have a dog.",
+              "pagina": 89
+            },
+            {
+              "oa": 15,
+              "indicador": "Leen los textos que han escrito, propios y de compañeros de la clase.",
+              "pagina": 89
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "My house",
+          "sourcePages": [
+            127,
+            128,
+            129,
+            130,
+            131
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Siguen, repiten y cantan rimas, chants y canciones.",
+              "pagina": 127
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican cantidades en números hasta el treinta.",
+              "pagina": 127
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican sonido inicial /r/ como en rug, room, radio.",
+              "pagina": 128
+            },
+            {
+              "oa": 4,
+              "indicador": "Ordenan imágenes de acuerdo a lo escuchado.",
+              "pagina": 128
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen sus representaciones de lo escuchado con frases u oraciones simples,.",
+              "pagina": 128
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente.",
+              "pagina": 128
+            },
+            {
+              "oa": 7,
+              "indicador": "Reconocen ubicación de objetos de acuerdo a lo leído.",
+              "pagina": 129
+            },
+            {
+              "oa": 8,
+              "indicador": "Verifican sus predicciones con el apoyo del docente.",
+              "pagina": 129
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan alguna rima, diálogo o parte de un cuento.",
+              "pagina": 129
+            },
+            {
+              "oa": 10,
+              "indicador": "Reproducen diálogos de dos o tres intercambios.",
+              "pagina": 130
+            },
+            {
+              "oa": 11,
+              "indicador": "Deletrean palabras de vocabulario de la unidad.",
+              "pagina": 130
+            },
+            {
+              "oa": 12,
+              "indicador": "Completan oraciones con vocabulario dado.",
+              "pagina": 131
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben números del 1 al 30 en oraciones o listas.",
+              "pagina": 131
+            },
+            {
+              "oa": 14,
+              "indicador": "Completan un texto, identificando y copiando palabras dadas.",
+              "pagina": 131
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen dibujos o completan un esquema sobre el que escribirán una o dos oraciones.",
+              "pagina": 131
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Food",
+          "sourcePages": [
+            164,
+            165,
+            166,
+            167,
+            168,
+            169
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dramatizan un diálogo simple y breve.",
+              "pagina": 164
+            },
+            {
+              "oa": 2,
+              "indicador": "Responden preguntas acerca de la hora.",
+              "pagina": 164
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican horas en punto y horarios de comidas.",
+              "pagina": 165
+            },
+            {
+              "oa": 4,
+              "indicador": "Ordenan imágenes de acuerdo a lo escuchado.",
+              "pagina": 165
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen, por medio de frases u oraciones simples, sus representaciones de lo escuchado.",
+              "pagina": 165
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente.",
+              "pagina": 166
+            },
+            {
+              "oa": 7,
+              "indicador": "Reconocen preguntas, frases y expresiones acerca de la hora.",
+              "pagina": 166
+            },
+            {
+              "oa": 8,
+              "indicador": "Asocian imágenes con información del texto, como personajes, acciones, eventos.",
+              "pagina": 167
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan alguna rima, diálogo o cuento.",
+              "pagina": 167
+            },
+            {
+              "oa": 10,
+              "indicador": "Reproducen diálogos de dos o tres intercambios.",
+              "pagina": 167
+            },
+            {
+              "oa": 11,
+              "indicador": "Deletrean palabras de vocabulario de la unidad.",
+              "pagina": 168
+            },
+            {
+              "oa": 12,
+              "indicador": "Completan oraciones con vocabulario dado.",
+              "pagina": 169
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben nombres de alimentos con el apoyo de imágenes; por ejemplo: pizza, banana, hotdog, salad.",
+              "pagina": 169
+            },
+            {
+              "oa": 14,
+              "indicador": "Completan un texto, identificando y copiando palabras dadas.",
+              "pagina": 169
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen dibujos o completan un esquema sobre el que escribirán dos o tres oraciones.",
+              "pagina": 169
+            }
+          ]
+        }
+      ]
+    },
+    "4B": {
+      "document": {
+        "filename": "Propuesta curricular Inglés 4° básico.pdf",
+        "pages": 173,
+        "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59"
+      },
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "number": 1,
+          "name": "How do you feel?",
+          "sourcePages": [
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dicen poemas muy breves.",
+              "pagina": 36
+            },
+            {
+              "oa": 2,
+              "indicador": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "pagina": 36
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican secuencia de eventos en una historia o cuento con el apoyo de imágenes.",
+              "pagina": 36
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican elementos en una imagen de acuerdo a lo escuchado.",
+              "pagina": 37
+            },
+            {
+              "oa": 5,
+              "indicador": "Dramatizan diálogos escuchados.",
+              "pagina": 37
+            },
+            {
+              "oa": 6,
+              "indicador": "Identifican el orden de los eventos en los textos leídos.",
+              "pagina": 37
+            },
+            {
+              "oa": 7,
+              "indicador": "Reconocen acciones relacionadas con la salud.",
+              "pagina": 38
+            },
+            {
+              "oa": 8,
+              "indicador": "Releen un texto para buscar o confirmar información.",
+              "pagina": 38
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan diálogos.",
+              "pagina": 38
+            },
+            {
+              "oa": 10,
+              "indicador": "Leen y dramatizan diálogos.",
+              "pagina": 38
+            },
+            {
+              "oa": 11,
+              "indicador": "Deletrean palabras del vocabulario de la unidad.",
+              "pagina": 39
+            },
+            {
+              "oa": 12,
+              "indicador": "Responden preguntas acerca de su estado de salud.",
+              "pagina": 39
+            },
+            {
+              "oa": 13,
+              "indicador": "Siguen un modelo y completan oraciones al escribir un texto.",
+              "pagina": 40
+            },
+            {
+              "oa": 14,
+              "indicador": "Elaboran listas de palabras o frases que incluirán en sus textos, con apoyo del docente.",
+              "pagina": 40
+            },
+            {
+              "oa": 15,
+              "indicador": "Escriben textos de tres o cuatro oraciones, completando información y siguiendo un modelo.",
+              "pagina": 40
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "The city: Means of transportation and occupations",
+          "sourcePages": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dicen poemas muy breves.",
+              "pagina": 67
+            },
+            {
+              "oa": 2,
+              "indicador": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "pagina": 67
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican secuencia de eventos en una historia o un cuento con el apoyo de imágenes.",
+              "pagina": 67
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican elementos en una imagen de acuerdo a lo escuchado.",
+              "pagina": 68
+            },
+            {
+              "oa": 5,
+              "indicador": "Dramatizan diálogos escuchados.",
+              "pagina": 68
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente o un compañero.",
+              "pagina": 69
+            },
+            {
+              "oa": 7,
+              "indicador": "Responden preguntas o completan oraciones con información relevante del texto leído.",
+              "pagina": 69
+            },
+            {
+              "oa": 8,
+              "indicador": "Confirman predicciones después de leer.",
+              "pagina": 70
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan diálogos.",
+              "pagina": 70
+            },
+            {
+              "oa": 10,
+              "indicador": "Leen y dramatizan diálogos.",
+              "pagina": 70
+            },
+            {
+              "oa": 11,
+              "indicador": "Participan de la clase, respondiendo preguntas simples.",
+              "pagina": 70
+            },
+            {
+              "oa": 12,
+              "indicador": "Usan estructuras y vocabulario relacionados con la ciudad, direcciones y ocupaciones en sus diálogos y exposiciones.",
+              "pagina": 71
+            },
+            {
+              "oa": 13,
+              "indicador": "Siguen un modelo y completan oraciones al escribir un texto.",
+              "pagina": 71
+            },
+            {
+              "oa": 14,
+              "indicador": "Indican acciones para llegar a un lugar en oraciones simples o al completar información.",
+              "pagina": 72
+            },
+            {
+              "oa": 15,
+              "indicador": "Planifican sus textos, completando organizadores gráficos con palabras o frases.",
+              "pagina": 72
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "What sport do you like?",
+          "sourcePages": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dicen poemas breves.",
+              "pagina": 100
+            },
+            {
+              "oa": 2,
+              "indicador": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "pagina": 100
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican secuencia de eventos en una historia o un cuento.",
+              "pagina": 101
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican imágenes o elementos de ella de acuerdo a lo escuchado.",
+              "pagina": 101
+            },
+            {
+              "oa": 5,
+              "indicador": "Dramatizan diálogos, cuentos o poemas escuchados.",
+              "pagina": 101
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente o un compañero.",
+              "pagina": 101
+            },
+            {
+              "oa": 7,
+              "indicador": "Identifican expresiones de preferencias.",
+              "pagina": 102
+            },
+            {
+              "oa": 8,
+              "indicador": "Predicen el orden de eventos en una historia.",
+              "pagina": 102
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan diálogos y chants.",
+              "pagina": 103
+            },
+            {
+              "oa": 10,
+              "indicador": "Leen en voz alta con cierta fluidez.",
+              "pagina": 103
+            },
+            {
+              "oa": 11,
+              "indicador": "Utilizan algún apoyo en sus presentaciones, como objetos, imágenes, música u otros.",
+              "pagina": 103
+            },
+            {
+              "oa": 12,
+              "indicador": "Preguntan y responden acerca del deporte que les gusta o practican.",
+              "pagina": 104
+            },
+            {
+              "oa": 13,
+              "indicador": "Siguen un modelo o completan oraciones al escribir un texto breve.",
+              "pagina": 104
+            },
+            {
+              "oa": 14,
+              "indicador": "Responden preguntas acerca de las rutinas y los deportes; por ejemplo: When do you play volleyball? I play volleyball every day.",
+              "pagina": 105
+            },
+            {
+              "oa": 15,
+              "indicador": "Elaboran listas de palabras o frases que incluirán en sus textos.",
+              "pagina": 105
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Let’s celebrate",
+          "sourcePages": [
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Repiten y dicen poemas breves.",
+              "pagina": 133
+            },
+            {
+              "oa": 2,
+              "indicador": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "pagina": 133
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican secuencia de eventos en una historia o un cuento.",
+              "pagina": 133
+            },
+            {
+              "oa": 4,
+              "indicador": "Predicen la secuencia de una historia de acuerdo a imágenes.",
+              "pagina": 134
+            },
+            {
+              "oa": 5,
+              "indicador": "Realizan acciones de acuerdo a lo escuchado.",
+              "pagina": 134
+            },
+            {
+              "oa": 6,
+              "indicador": "Siguen la lectura leída en voz alta por el docente o un compañero.",
+              "pagina": 134
+            },
+            {
+              "oa": 7,
+              "indicador": "Reconocen palabras y expresiones referidas a festividades importantes.",
+              "pagina": 135
+            },
+            {
+              "oa": 8,
+              "indicador": "Confirman predicciones después de leer.",
+              "pagina": 135
+            },
+            {
+              "oa": 9,
+              "indicador": "Dramatizan diálogos y chants.",
+              "pagina": 136
+            },
+            {
+              "oa": 10,
+              "indicador": "Leen en voz alta con cierta fluidez.",
+              "pagina": 136
+            },
+            {
+              "oa": 11,
+              "indicador": "Utilizan algún apoyo en las presentaciones, como objetos, imágenes, música u otros.",
+              "pagina": 136
+            },
+            {
+              "oa": 12,
+              "indicador": "Hacen preguntas de información relacionadas con celebraciones y fechas.",
+              "pagina": 137
+            },
+            {
+              "oa": 13,
+              "indicador": "Siguen un modelo o completan oraciones al escribir un texto breve.",
+              "pagina": 137
+            },
+            {
+              "oa": 14,
+              "indicador": "Escriben fechas de celebraciones y festividades; por ejemplo:Today is 3rd May.",
+              "pagina": 138
+            },
+            {
+              "oa": 15,
+              "indicador": "Elaboran listas de palabras o frases que incluirán en sus textos.",
+              "pagina": 138
+            }
+          ]
+        }
+      ]
+    },
+    "5B": {
+      "document": {
+        "filename": "articles-175766_programa.pdf",
+        "pages": 145,
+        "sha256": "948dc14065fe064af24dddb6e4d601884a74985a4931eb2994ee5a292cecee16"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "People",
+          "sourcePages": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican la idea principal, y el propósito del mensaje en el texto escuchado.",
+              "pagina": 33
+            },
+            {
+              "oa": 2,
+              "indicador": "Describen brevemente el tema del texto.",
+              "pagina": 33
+            },
+            {
+              "oa": 3,
+              "indicador": "Compraran y contrastan partes de textos.",
+              "pagina": 34
+            },
+            {
+              "oa": 4,
+              "indicador": "Expresan opiniones a través de un medio artístico (dibujo o representación teatral).",
+              "pagina": 34
+            },
+            {
+              "oa": 5,
+              "indicador": "Asocian imágenes con la trama del texto.",
+              "pagina": 34
+            },
+            {
+              "oa": 6,
+              "indicador": "Identifican información específica respondiendo preguntas.",
+              "pagina": 35
+            },
+            {
+              "oa": 7,
+              "indicador": "Predicen tema general y vocabulario clave.",
+              "pagina": 35
+            },
+            {
+              "oa": 8,
+              "indicador": "Expresan opiniones sobre el tema a través de dramatizaciones.",
+              "pagina": 35
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten conceptos clave y expresiones frecuentes presentes en el texto.",
+              "pagina": 36
+            },
+            {
+              "oa": 10,
+              "indicador": "Discuten sobre temas de interés común y comparan opiniones.",
+              "pagina": 36
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan el diccionario apropiadamente, para apoyo en el uso de vocabulario.",
+              "pagina": 36
+            },
+            {
+              "oa": 12,
+              "indicador": "Utilizan expresiones propias del idioma para expresar sus habilidades y talentos.",
+              "pagina": 37
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan un modelo de horario de agenda con sus deberes de la semana.",
+              "pagina": 37
+            },
+            {
+              "oa": 14,
+              "indicador": "Grafican, etiquetan y describen vocabulario clave de un tema específico.",
+              "pagina": 37
+            },
+            {
+              "oa": 15,
+              "indicador": "Utilizan mapas conceptuales para organizar la escritura de un párrafo.",
+              "pagina": 38
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Daily life",
+          "sourcePages": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican la idea principal, y el propósito del mensaje en el texto escuchado.",
+              "pagina": 58
+            },
+            {
+              "oa": 2,
+              "indicador": "Describen brevemente el tema del texto.",
+              "pagina": 58
+            },
+            {
+              "oa": 3,
+              "indicador": "Compraran y contrastan partes de textos.",
+              "pagina": 59
+            },
+            {
+              "oa": 4,
+              "indicador": "Expresan opiniones a través de un medio artístico (dibujo o representación teatral).",
+              "pagina": 59
+            },
+            {
+              "oa": 5,
+              "indicador": "Asocian imágenes con la trama del texto.",
+              "pagina": 59
+            },
+            {
+              "oa": 6,
+              "indicador": "Identifican información específica respondiendo preguntas.",
+              "pagina": 60
+            },
+            {
+              "oa": 7,
+              "indicador": "Predicen tema general y vocabulario clave.",
+              "pagina": 60
+            },
+            {
+              "oa": 8,
+              "indicador": "Expresan opiniones sobre el tema a través de dramatizaciones.",
+              "pagina": 60
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten conceptos clave y expresiones frecuentes presentes en el texto.",
+              "pagina": 61
+            },
+            {
+              "oa": 10,
+              "indicador": "Discuten sobre temas de interés común y comparan opiniones.",
+              "pagina": 61
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan el diccionario apropiadamente, para apoyo en el uso de vocabulario.",
+              "pagina": 62
+            },
+            {
+              "oa": 12,
+              "indicador": "Utilizan expresiones propias del idioma para expresar sus habilidades y talentos.",
+              "pagina": 62
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan un modelo de horario de agenda con sus deberes de la semana.",
+              "pagina": 62
+            },
+            {
+              "oa": 14,
+              "indicador": "Describen una imagen usando adjetivos y vocabulario de ocupaciones y vestimenta.",
+              "pagina": 63
+            },
+            {
+              "oa": 15,
+              "indicador": "Utilizan mapas conceptuales para organizar la escritura de un párrafo.",
+              "pagina": 63
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Friends",
+          "sourcePages": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican la idea principal, y el propósito del mensaje en el texto escuchado.",
+              "pagina": 75
+            },
+            {
+              "oa": 2,
+              "indicador": "Describen brevemente el tema del texto.",
+              "pagina": 75
+            },
+            {
+              "oa": 3,
+              "indicador": "Compraran y contrastan partes de textos.",
+              "pagina": 76
+            },
+            {
+              "oa": 4,
+              "indicador": "Expresan opiniones a través de un medio artístico (dibujo o representación teatral).",
+              "pagina": 76
+            },
+            {
+              "oa": 5,
+              "indicador": "Asocian imágenes con la trama del texto.",
+              "pagina": 76
+            },
+            {
+              "oa": 6,
+              "indicador": "Identifican información específica respondiendo preguntas.",
+              "pagina": 76
+            },
+            {
+              "oa": 7,
+              "indicador": "Predicen tema general y vocabulario clave.",
+              "pagina": 77
+            },
+            {
+              "oa": 8,
+              "indicador": "Expresan opiniones sobre el tema a través de dramatizaciones.",
+              "pagina": 77
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten conceptos clave y expresiones frecuentes presentes en el texto.",
+              "pagina": 77
+            },
+            {
+              "oa": 10,
+              "indicador": "Discuten sobre temas de interés común y comparan opiniones.",
+              "pagina": 78
+            },
+            {
+              "oa": 11,
+              "indicador": "Utilizan expresiones frecuentes propias del idioma para comunicar lo que quieren.",
+              "pagina": 78
+            },
+            {
+              "oa": 12,
+              "indicador": "Utilizan expresiones propias del idioma para expresar sus habilidades y talentos.",
+              "pagina": 79
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan un modelo de horario de agenda con sus deberes de la semana.",
+              "pagina": 79
+            },
+            {
+              "oa": 14,
+              "indicador": "Escriben textos breves expresando sus fortalezas y debilidades.",
+              "pagina": 79
+            },
+            {
+              "oa": 15,
+              "indicador": "Utilizan mapas conceptuales para organizar la escritura de un párrafo.",
+              "pagina": 80
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Inventions",
+          "sourcePages": [
+            102,
+            103,
+            104,
+            105,
+            106
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican la idea principal, y el propósito del mensaje en el texto escuchado.",
+              "pagina": 102
+            },
+            {
+              "oa": 2,
+              "indicador": "Describen brevemente el tema del texto.",
+              "pagina": 102
+            },
+            {
+              "oa": 3,
+              "indicador": "Compraran y contrastan partes de textos.",
+              "pagina": 103
+            },
+            {
+              "oa": 4,
+              "indicador": "Expresan opiniones a través de un medio artístico (dibujo o representación teatral).",
+              "pagina": 103
+            },
+            {
+              "oa": 5,
+              "indicador": "Asocian imágenes con la trama del texto.",
+              "pagina": 103
+            },
+            {
+              "oa": 6,
+              "indicador": "Clasifican información relevante en el desarrollo del texto.",
+              "pagina": 104
+            },
+            {
+              "oa": 7,
+              "indicador": "Predicen tema general y vocabulario clave.",
+              "pagina": 104
+            },
+            {
+              "oa": 8,
+              "indicador": "Expresan opiniones sobre el tema a través de dramatizaciones.",
+              "pagina": 104
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten conceptos clave y expresiones frecuentes presentes en el texto.",
+              "pagina": 104
+            },
+            {
+              "oa": 10,
+              "indicador": "Discuten sobre temas de interés común y comparan opiniones.",
+              "pagina": 105
+            },
+            {
+              "oa": 11,
+              "indicador": "Utilizan expresiones frecuentes propias del idioma para comunicar lo que quieren.",
+              "pagina": 105
+            },
+            {
+              "oa": 12,
+              "indicador": "Describen su ambiente enumerando sus posesiones (en el hogar, en su casillero del colegio, etc.) con apoyo de ilustraciones.",
+              "pagina": 106
+            },
+            {
+              "oa": 13,
+              "indicador": "Completan un modelo de horario de agenda con sus deberes de la semana.",
+              "pagina": 106
+            },
+            {
+              "oa": 14,
+              "indicador": "Grafican, etiquetan y describen vocabulario clave de un tema específico.",
+              "pagina": 106
+            },
+            {
+              "oa": 15,
+              "indicador": "Utilizan mapas conceptuales para organizar la escritura de un párrafo.",
+              "pagina": 106
+            }
+          ]
+        }
+      ]
+    },
+    "6B": {
+      "document": {
+        "filename": "articles-175767_programa.pdf",
+        "pages": 169,
+        "sha256": "932977f5b4c9c33276f6e40aa67fbe263e5c50fbe760d5598010a43aba0fb874"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "Free time",
+          "sourcePages": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Comparten sus experiencias personales",
+              "pagina": 33
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican ideas generales del texto",
+              "pagina": 33
+            },
+            {
+              "oa": 3,
+              "indicador": "Definen un propósito al escuchar; por",
+              "pagina": 33
+            },
+            {
+              "oa": 4,
+              "indicador": "Explican en exposiciones orales como el texto escuchado se relaciona con sus",
+              "pagina": 34
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen las ideas generales del texto, con ayuda de preguntas simples como Who? What? Where? When?",
+              "pagina": 34
+            },
+            {
+              "oa": 6,
+              "indicador": "Hacen aportes a la clase por medio de oraciones simples respecto de objetos, deportes o pasatiempos como these/those cars are fast; it’s a plastic bottle",
+              "pagina": 35
+            },
+            {
+              "oa": 7,
+              "indicador": "Hacen y confirman predicciones acerca del texto antes de leerlo.",
+              "pagina": 35
+            },
+            {
+              "oa": 8,
+              "indicador": "Diseñan breves tiras cómicas basadas en el texto leído pero situadas en su propio contexto local.",
+              "pagina": 36
+            },
+            {
+              "oa": 9,
+              "indicador": "Identifican sonidos propios del idioma en monólogos.",
+              "pagina": 36
+            },
+            {
+              "oa": 10,
+              "indicador": "Presentan información sobre el planeta tierra con apoyo de recursos digitales.",
+              "pagina": 37
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan vocabulario temático en diferentes contextos.",
+              "pagina": 37
+            },
+            {
+              "oa": 12,
+              "indicador": "Identifican y describen objetos, deportes y pasatiempos; por ejemplo: These/those houses are nice.",
+              "pagina": 37
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben una rima con ayuda de un modelo.",
+              "pagina": 38
+            },
+            {
+              "oa": 14,
+              "indicador": "Expresan opiniones sobre actividades; por ejemplo: climbing/writing is fun/difficult.",
+              "pagina": 38
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen lluvia de ideas sobre detalles relacionados con tema a escribir.",
+              "pagina": 39
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Places",
+          "sourcePages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Recuentan en forma breve la idea general de cuentos y narraciones",
+              "pagina": 60
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican ideas generales del texto",
+              "pagina": 60
+            },
+            {
+              "oa": 3,
+              "indicador": "Definen un propósito al escuchar; por ejemplo: identificar ideas clave",
+              "pagina": 60
+            },
+            {
+              "oa": 4,
+              "indicador": "Formulan opiniones personales en un breve resumen o párrafo",
+              "pagina": 61
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen las ideas generales del texto, con ayuda de preguntas simples como Who? What? Where? When?",
+              "pagina": 61
+            },
+            {
+              "oa": 6,
+              "indicador": "Ilustran diferentes posiciones de objetos y lugares como it’s next to/in front of/beside/behind",
+              "pagina": 62
+            },
+            {
+              "oa": 7,
+              "indicador": "Hacen y confirman predicciones acerca del texto antes de leerlo.",
+              "pagina": 62
+            },
+            {
+              "oa": 8,
+              "indicador": "Dan su opinión de lo leído por medio de exposiciones orales.",
+              "pagina": 63
+            },
+            {
+              "oa": 9,
+              "indicador": "Identifican el sonidos propios del idioma en monólogos.",
+              "pagina": 63
+            },
+            {
+              "oa": 10,
+              "indicador": "Presentan información sobre el planeta tierra con apoyo de recursos digitales.",
+              "pagina": 63
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan vocabulario temático en diferentes contextos.",
+              "pagina": 64
+            },
+            {
+              "oa": 12,
+              "indicador": "Indican posición de objetos o lugares; por ejemplo: He is behind the door.",
+              "pagina": 64
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben una rima con ayuda de un modelo.",
+              "pagina": 65
+            },
+            {
+              "oa": 14,
+              "indicador": "Expresan gustos y preferencias; por ejemplo: I don’t mind playing baseball.",
+              "pagina": 65
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen lluvia de ideas sobre detalles relacionados con tema a escribir.",
+              "pagina": 66
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Travel",
+          "sourcePages": [
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Comparten sus experiencias personales",
+              "pagina": 89
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican ideas generales del texto",
+              "pagina": 89
+            },
+            {
+              "oa": 3,
+              "indicador": "Definen un propósito al escuchar; por ejemplo: identificar ideas clave",
+              "pagina": 89
+            },
+            {
+              "oa": 4,
+              "indicador": "Explican en exposiciones orales como el texto escuchado se relaciona con sus",
+              "pagina": 90
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen las ideas generales del texto, con ayuda de preguntas simples como Who? What? Where? When?",
+              "pagina": 90
+            },
+            {
+              "oa": 6,
+              "indicador": "Comparan información en el texto como he is taller than Tom; this game is the easiest/most difficult of all",
+              "pagina": 91
+            },
+            {
+              "oa": 7,
+              "indicador": "Hacen y confirman predicciones acerca del texto antes de leerlo.",
+              "pagina": 91
+            },
+            {
+              "oa": 8,
+              "indicador": "Diseñan breves tiras cómicas basadas en el texto leído pero situadas en su propio contexto local.",
+              "pagina": 92
+            },
+            {
+              "oa": 9,
+              "indicador": "Identifican el sonidos propios del idioma en monólogos.",
+              "pagina": 92
+            },
+            {
+              "oa": 10,
+              "indicador": "Presentan información sobre el planeta tierra con apoyo de recursos digitales.",
+              "pagina": 93
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan vocabulario temático en diferentes contextos.",
+              "pagina": 93
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan intenciones y necesidades; por ejemplo: They need to study; they want to eat.",
+              "pagina": 93
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben una rima con ayuda de un modelo.",
+              "pagina": 94
+            },
+            {
+              "oa": 14,
+              "indicador": "Comparan, por ejemplo: She is shorter than Kate; That song is the easiest/most difficult of all",
+              "pagina": 94
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen lluvia de ideas sobre detalles relacionados con tema a escribir.",
+              "pagina": 95
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "The Earth",
+          "sourcePages": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126
+          ],
+          "expectedOA": 15,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Recuentan en forma breve la idea general de cuentos y narraciones",
+              "pagina": 120
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican ideas generales del texto",
+              "pagina": 120
+            },
+            {
+              "oa": 3,
+              "indicador": "Identifican palabras y/o expresiones clave",
+              "pagina": 121
+            },
+            {
+              "oa": 4,
+              "indicador": "Ilustran similitudes y/o diferencias entre su cultura y aspectos clave de otras culturas",
+              "pagina": 121
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen las ideas generales del texto, con ayuda de preguntas simples como Who? What? Where? When?",
+              "pagina": 121
+            },
+            {
+              "oa": 6,
+              "indicador": "Describen acciones y como se realizan; por ejemplo: She speaks clearly.",
+              "pagina": 122
+            },
+            {
+              "oa": 7,
+              "indicador": "Definen un propósito de lectura, como identificar personajes, el tema o entorno.",
+              "pagina": 122
+            },
+            {
+              "oa": 8,
+              "indicador": "Dan su opinión de lo leído por medio de exposiciones orales.",
+              "pagina": 123
+            },
+            {
+              "oa": 9,
+              "indicador": "Identifican el sonidos propios del idioma en monólogos.",
+              "pagina": 123
+            },
+            {
+              "oa": 10,
+              "indicador": "Comparten información sobre actividades que realizan en su tiempo libre.",
+              "pagina": 123
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan vocabulario temático en diferentes contextos.",
+              "pagina": 124
+            },
+            {
+              "oa": 12,
+              "indicador": "Describen acciones y como se realizan; por ejemplo: She speaks clearly.",
+              "pagina": 124
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben una rima con ayuda de un modelo.",
+              "pagina": 125
+            },
+            {
+              "oa": 14,
+              "indicador": "Describen estado de ánimo, por ejemplo: She looks poorly/well.",
+              "pagina": 125
+            },
+            {
+              "oa": 15,
+              "indicador": "Hacen lluvia de ideas sobre detalles relacionados con tema a escribir.",
+              "pagina": 126
+            }
+          ]
+        }
+      ]
+    },
+    "7B": {
+      "document": {
+        "filename": "articles-239098_programa.pdf",
+        "pages": 164,
+        "sha256": "5d981bc46c11b47ad97c5288156e782b90081f6d6d94eedd16b6a9bd8fdcaa8f"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "Music & Leisure",
+          "sourcePages": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Reportan idea principal de una narración o cuento.",
+              "pagina": 55
+            },
+            {
+              "oa": 2,
+              "indicador": "Reconocen a los hablantes en una conversación.",
+              "pagina": 55
+            },
+            {
+              "oa": 3,
+              "indicador": "Definen un propósito para escuchar un texto como un tutorial de instrucciones.",
+              "pagina": 56
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican adjetivos para describir",
+              "pagina": 56
+            },
+            {
+              "oa": 5,
+              "indicador": "Identifican adjetivos para describir objetos en detalle. Por ejemplo: it’s an old wooden musical instrument.",
+              "pagina": 57
+            },
+            {
+              "oa": 6,
+              "indicador": "Relatan brevemente lo leído.",
+              "pagina": 58
+            },
+            {
+              "oa": 7,
+              "indicador": "Conectan temas, personajes, trama en literatura o poemas con propias experiencias u otros textos leídos.",
+              "pagina": 58
+            },
+            {
+              "oa": 8,
+              "indicador": "Utilizan pronunciación inteligible.",
+              "pagina": 59
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oraciones complejas.",
+              "pagina": 59
+            },
+            {
+              "oa": 10,
+              "indicador": "Demostrar posesión; por ejemplo: they are the students’ instruments",
+              "pagina": 59
+            },
+            {
+              "oa": 11,
+              "indicador": "Escriben un borrador de texto.",
+              "pagina": 60
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresancantidades: There are a lot of people in this concert.",
+              "pagina": 61
+            },
+            {
+              "oa": 13,
+              "indicador": "Editan y modifica borradores de texto.",
+              "pagina": 61
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Climate change and natural disasters",
+          "sourcePages": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Reportan idea principal de lo escuchado.",
+              "pagina": 79
+            },
+            {
+              "oa": 2,
+              "indicador": "Reconocen a los hablantes en una conversación.",
+              "pagina": 79
+            },
+            {
+              "oa": 3,
+              "indicador": "Completan organizadores gráficos y tablas.",
+              "pagina": 80
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican adjetivos para describir personas en detalle.",
+              "pagina": 80
+            },
+            {
+              "oa": 5,
+              "indicador": "Reconocen expresiones y adverbios de tiempo, frecuencia, modo y grado. Earthquake waves travel very fast.",
+              "pagina": 81
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para leer un texto.",
+              "pagina": 81
+            },
+            {
+              "oa": 7,
+              "indicador": "Expresan su opiniones y argumentos sobre exposiciones, presentaciones o conversaciones leídas o escuchadas.",
+              "pagina": 82
+            },
+            {
+              "oa": 8,
+              "indicador": "Utilizan pronunciación inteligible.",
+              "pagina": 82
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oraciones complejas.",
+              "pagina": 83
+            },
+            {
+              "oa": 10,
+              "indicador": "Expresancondiciones; por ejemplo: if you cook, I’ll help you.",
+              "pagina": 83
+            },
+            {
+              "oa": 11,
+              "indicador": "Escriben un borrador de texto.",
+              "pagina": 84
+            },
+            {
+              "oa": 12,
+              "indicador": "Explicanhechosutilizandocondicionales (water boils if you heat it)",
+              "pagina": 85
+            },
+            {
+              "oa": 13,
+              "indicador": "Editan y modifica borradores de texto.",
+              "pagina": 86
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Travellers",
+          "sourcePages": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Reportan idea principal de lo escuchado.",
+              "pagina": 101
+            },
+            {
+              "oa": 2,
+              "indicador": "Ordenan elementos mencionados de acuerdo a la secuencia en que suceden.",
+              "pagina": 101
+            },
+            {
+              "oa": 3,
+              "indicador": "Predicen la idea principal de un texto a partir de imágenes y/o palabras clave.",
+              "pagina": 102
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican adjetivos para describir lugares en detalle, enespecial lugares turísticos.",
+              "pagina": 102
+            },
+            {
+              "oa": 5,
+              "indicador": "Identifican orden de adjetivos para describir objetos en detalle. por ejemplo: It’s an old wooden church.",
+              "pagina": 103
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para leer un texto.",
+              "pagina": 103
+            },
+            {
+              "oa": 7,
+              "indicador": "Expresan su opiniones y argumentos sobre lo leído o escuchado.",
+              "pagina": 104
+            },
+            {
+              "oa": 8,
+              "indicador": "Utilizan pronunciación inteligible.",
+              "pagina": 104
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oraciones complejas.",
+              "pagina": 105
+            },
+            {
+              "oa": 10,
+              "indicador": "Identificar orden de adjetivos para describir objetos en detalle; por ejemplo: It’s an old concrete church.",
+              "pagina": 105
+            },
+            {
+              "oa": 11,
+              "indicador": "Escriben un borrador de texto.",
+              "pagina": 106
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan cantidades usando utilizando several, a lot of.",
+              "pagina": 106
+            },
+            {
+              "oa": 13,
+              "indicador": "Editan y modifica borradores de texto.",
+              "pagina": 107
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Media & the news",
+          "sourcePages": [
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Reportan idea principal de noticias, narraciones y escuchadas.",
+              "pagina": 121
+            },
+            {
+              "oa": 2,
+              "indicador": "Ordenan elementos mencionados de acuerdo a la secuencia en que suceden.",
+              "pagina": 121
+            },
+            {
+              "oa": 3,
+              "indicador": "Definen un propósito para escuchar una noticia o relato.",
+              "pagina": 122
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican adjetivos para describir personas en detalle.",
+              "pagina": 122
+            },
+            {
+              "oa": 5,
+              "indicador": "Unen ideas utilizando conectores como too + adjective + verb (too dangerous too visit)",
+              "pagina": 123
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para leer un texto.",
+              "pagina": 123
+            },
+            {
+              "oa": 7,
+              "indicador": "Resumen los eventos principales de una noticia por medio de esquemas o fichas.",
+              "pagina": 124
+            },
+            {
+              "oa": 8,
+              "indicador": "Utilizan pronunciación inteligible.",
+              "pagina": 124
+            },
+            {
+              "oa": 9,
+              "indicador": "Repiten oraciones complejas.",
+              "pagina": 125
+            },
+            {
+              "oa": 10,
+              "indicador": "Describir acciones que interrumpen u ocurren simultáneamente en el pasado; por ejemplo: He was standing on the street, when she arrived; while we were talking on the phone.",
+              "pagina": 125
+            },
+            {
+              "oa": 11,
+              "indicador": "Escriben un borrador de texto.",
+              "pagina": 126
+            },
+            {
+              "oa": 12,
+              "indicador": "describir acciones que interrumpen u ocurren simultáneamente en el pasado; por ejemplo: I was playing football, when it started to rain; while he was cycling, she was listening to music; I saw a shark while I was swimming.",
+              "pagina": 126
+            },
+            {
+              "oa": 13,
+              "indicador": "Editan y modifica borradores de texto.",
+              "pagina": 127
+            }
+          ]
+        }
+      ]
+    },
+    "8B": {
+      "document": {
+        "filename": "articles-241780_programa.pdf",
+        "pages": 201,
+        "sha256": "79070dddc792d5bf3be6c8894ab763a61b258c9629d8758eaed96be3e3dd9b04"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "Artful Expressions",
+          "sourcePages": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Clasifican en categorías información sobre textos orales escuchados.",
+              "pagina": 57
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican temas, ideas generales y finalidad de textos orales escuchados.",
+              "pagina": 57
+            },
+            {
+              "oa": 3,
+              "indicador": "Recuerdan y repiten palabras clave que permitan comprender idea general sobre lo escuchado.",
+              "pagina": 58
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican idea general de textos literarios y no literarios.",
+              "pagina": 58
+            },
+            {
+              "oa": 5,
+              "indicador": "Realizan conexiones entre lo leído y",
+              "pagina": 59
+            },
+            {
+              "oa": 6,
+              "indicador": "Predicen el tema del texto escrito en base al título o encabezados.",
+              "pagina": 59
+            },
+            {
+              "oa": 7,
+              "indicador": "Relacionan información en textos con otras áreas del conocimiento y/ asignaturas. Por ejemplo: arte.",
+              "pagina": 60
+            },
+            {
+              "oa": 8,
+              "indicador": "Explican una idea frente a una pequeña audiencia o grupo.",
+              "pagina": 61
+            },
+            {
+              "oa": 9,
+              "indicador": "Relacionan ideas utilizando conectores.",
+              "pagina": 62
+            },
+            {
+              "oa": 10,
+              "indicador": "Utilizan conectores para unir y relacionar idea; por ejemplo : so, then, until, also.",
+              "pagina": 62
+            },
+            {
+              "oa": 11,
+              "indicador": "Usan diccionario o textos de apoyo como ayuda en proceso de escritura.",
+              "pagina": 64
+            },
+            {
+              "oa": 12,
+              "indicador": "Utilizan conectores con sentido de secuencia en historias o anécdotas en pasado; por ejemplo : so, then, until, also.",
+              "pagina": 64
+            },
+            {
+              "oa": 13,
+              "indicador": "Escriben de manera manual o en procesador de texto un borrador siguiendo un modelo de ejemplo como apoyo.",
+              "pagina": 65
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Discoveries",
+          "sourcePages": [
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Recuerdan y nombran información relevante de exposiciones orales y descripciones sobre descubrimientos.",
+              "pagina": 87
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican y describen temas, ideas generales y específicas y propósito sobre lo escuchado.",
+              "pagina": 87
+            },
+            {
+              "oa": 3,
+              "indicador": "Elaboran preguntas para clarificar y resumir con apoyo idea global del texto oral escuchado.",
+              "pagina": 88
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican el propósito del autor del texto.",
+              "pagina": 89
+            },
+            {
+              "oa": 5,
+              "indicador": "Formulanpreguntassobreposesión: Whose book is this? Which is yours?",
+              "pagina": 89
+            },
+            {
+              "oa": 6,
+              "indicador": "Predicen el tema y tipo de texto en base a su estructura y título.",
+              "pagina": 90
+            },
+            {
+              "oa": 7,
+              "indicador": "Sintetizan información utilizando oraciones y descripciones breves y simples.",
+              "pagina": 90
+            },
+            {
+              "oa": 8,
+              "indicador": "Explican una idea frente a una pequeña audiencia o grupo.",
+              "pagina": 91
+            },
+            {
+              "oa": 9,
+              "indicador": "Ensayan y practican presentaciones orales.",
+              "pagina": 91
+            },
+            {
+              "oa": 10,
+              "indicador": "Elaboran listado con ideas para desarrollo de oraciones y párrafos.",
+              "pagina": 93
+            },
+            {
+              "oa": 11,
+              "indicador": "Elaboran listado con ideas para desarrollo de oraciones y párrafos.",
+              "pagina": 94
+            },
+            {
+              "oa": 12,
+              "indicador": "Formulan preguntas sobre posesión",
+              "pagina": 94
+            },
+            {
+              "oa": 13,
+              "indicador": "Organizan de manera secuencial información y eventos a incluir en texto.",
+              "pagina": 95
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Technology and Innovation",
+          "sourcePages": [
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Sintetizan idea general y específica de textos orales escuchados.",
+              "pagina": 119
+            },
+            {
+              "oa": 2,
+              "indicador": "Explican temas, ideas generales y específicas y propósito sobre lo escuchado.",
+              "pagina": 119
+            },
+            {
+              "oa": 3,
+              "indicador": "Diferencian hablantes en interacciones y exposiciones orales según puntos de vista y opiniones de acuerdo a lo escuchado.",
+              "pagina": 120
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican el propósito del autor del texto.",
+              "pagina": 121
+            },
+            {
+              "oa": 5,
+              "indicador": "Relacionan ideas de causa y efecto presentes en los textos.",
+              "pagina": 121
+            },
+            {
+              "oa": 6,
+              "indicador": "Predicen el tema, tipo de texto e ideas generales en base a su estructura y títulos.",
+              "pagina": 122
+            },
+            {
+              "oa": 7,
+              "indicador": "Elaboranpreguntas para profundizar sobre texto leído :Is it too difficult to get one device like that in Chile?",
+              "pagina": 123
+            },
+            {
+              "oa": 8,
+              "indicador": "Explican una idea frente a una pequeña audiencia o grupo.",
+              "pagina": 123
+            },
+            {
+              "oa": 9,
+              "indicador": "Relacionan ideas utilizando conectores.",
+              "pagina": 124
+            },
+            {
+              "oa": 10,
+              "indicador": "Reconocen y expresan información",
+              "pagina": 124
+            },
+            {
+              "oa": 11,
+              "indicador": "Elaboran listado con ideas para desarrollo de oraciones y párrafos.",
+              "pagina": 126
+            },
+            {
+              "oa": 12,
+              "indicador": "Reconocen y expresan información",
+              "pagina": 126
+            },
+            {
+              "oa": 13,
+              "indicador": "Organizan de manera secuencial información y eventos a incluir en texto.",
+              "pagina": 127
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Equality and Diversity",
+          "sourcePages": [
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Contrastan información extraída desde entrevistas, conversaciones y descripciones.",
+              "pagina": 149
+            },
+            {
+              "oa": 2,
+              "indicador": "Explican temas, ideas generales y específicas y propósito de textos orales escuchados.",
+              "pagina": 149
+            },
+            {
+              "oa": 3,
+              "indicador": "Diferencian hablantes en interacciones y exposiciones orales según puntos de vista y opiniones de acuerdo a lo escuchado.",
+              "pagina": 150
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican el propósito del autor del texto.",
+              "pagina": 151
+            },
+            {
+              "oa": 5,
+              "indicador": "Identifican el uso de los tiempos presente y pasado en voz pasiva y modifican los ejemplos a voz activa.",
+              "pagina": 152
+            },
+            {
+              "oa": 6,
+              "indicador": "Analizan predicciones hechas y las comparan con contenido del texto.",
+              "pagina": 152
+            },
+            {
+              "oa": 7,
+              "indicador": "Sintetizan información utilizando oraciones y descripciones breves, simples y complejas.",
+              "pagina": 153
+            },
+            {
+              "oa": 8,
+              "indicador": "Explican una idea frente a una pequeña audiencia o grupo.",
+              "pagina": 153
+            },
+            {
+              "oa": 9,
+              "indicador": "Relacionan ideas utilizando conectores.",
+              "pagina": 154
+            },
+            {
+              "oa": 10,
+              "indicador": "Relatan situaciones mediante",
+              "pagina": 155
+            },
+            {
+              "oa": 11,
+              "indicador": "Elaboran listado con ideas para desarrollo de oraciones y párrafos.",
+              "pagina": 156
+            },
+            {
+              "oa": 12,
+              "indicador": "Relatan situaciones mediante",
+              "pagina": 156
+            },
+            {
+              "oa": 13,
+              "indicador": "Organizan de manera secuencial información y eventos a incluir en texto.",
+              "pagina": 157
+            }
+          ]
+        }
+      ]
+    },
+    "1M": {
+      "document": {
+        "filename": "articles-245617_programa.pdf",
+        "pages": 237,
+        "sha256": "dffd7ee3d75a5edfe8656ebebda1ba378090fb5e0955acf080dd87e1e39879ec"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "Ceremonies and Festivities",
+          "sourcePages": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Describen las emociones que provocan distintas narraciones.",
+              "pagina": 54
+            },
+            {
+              "oa": 2,
+              "indicador": "Distinguen sonido inicial /j/ (year, yes).",
+              "pagina": 55
+            },
+            {
+              "oa": 3,
+              "indicador": "Predicen lo que sucederá antes de escuchar un texto oral.",
+              "pagina": 56
+            },
+            {
+              "oa": 4,
+              "indicador": "Establecen relaciones de contraste y problema –solución entre ideas.",
+              "pagina": 56
+            },
+            {
+              "oa": 5,
+              "indicador": "Reconocen información relacionada con hábitos pasados en un texto.",
+              "pagina": 57
+            },
+            {
+              "oa": 6,
+              "indicador": "Formulan hipótesis sobre la idea principal de un texto.",
+              "pagina": 57
+            },
+            {
+              "oa": 7,
+              "indicador": "Conectan lo que leen con otras asignaturas y comparten ideas con compañeros.",
+              "pagina": 58
+            },
+            {
+              "oa": 8,
+              "indicador": "Exponen ideas empleando de forma apropiada las funciones del lenguaje y el vocabulario temático del nivel.",
+              "pagina": 59
+            },
+            {
+              "oa": 9,
+              "indicador": "Planifican presentaciones orales.",
+              "pagina": 59
+            },
+            {
+              "oa": 10,
+              "indicador": "Describen hábitos pasados, (por ejemplo: I used to work at the coffee shop, but now I work at a department store) con un buen uso de la gramática.",
+              "pagina": 60
+            },
+            {
+              "oa": 11,
+              "indicador": "Bosquejan su escritura utilizando modelos de escritura narrativos y no narrativos.",
+              "pagina": 61
+            },
+            {
+              "oa": 12,
+              "indicador": "Describen lugares, ocupaciones y personas (cualidades); por ejemplo: it’s very busy/crowded/ colorful/ cheerful; he is interested in…/it is interesting; he is a teacher/pianist/waitress; she is good at…; he is responsible/irresponsible/ respectful/disrespectfula la hora de comunicarse de forma escrita.",
+              "pagina": 61
+            },
+            {
+              "oa": 13,
+              "indicador": "Redactan un borrador de texto utilizando las estructuras aprendidas y del nivel.",
+              "pagina": 62
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Relationships",
+          "sourcePages": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican las emociones que hay detrás de un autor al escribir una canción.",
+              "pagina": 95
+            },
+            {
+              "oa": 2,
+              "indicador": "Analizan el propósito e ideas relevantes de un texto.",
+              "pagina": 96
+            },
+            {
+              "oa": 3,
+              "indicador": "Predicen lo que sucederá antes de escuchar un texto oral.",
+              "pagina": 97
+            },
+            {
+              "oa": 4,
+              "indicador": "Generan relaciones de contraste y problema – solución entre ideas.",
+              "pagina": 97
+            },
+            {
+              "oa": 5,
+              "indicador": "Conectan ideas de un texto identificando elementos de unión entre ellos.",
+              "pagina": 98
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para fortalecer alguna habilidad antes de leer.",
+              "pagina": 99
+            },
+            {
+              "oa": 7,
+              "indicador": "Reflexionan sobre lo que leen y comparten sus impresiones con compañeros.",
+              "pagina": 99
+            },
+            {
+              "oa": 8,
+              "indicador": "Exponen ideas de forma clara y efectiva, demostrando conocimiento del contenido.",
+              "pagina": 100
+            },
+            {
+              "oa": 9,
+              "indicador": "Modifican sus presentaciones orales a medidas que las practican.",
+              "pagina": 100
+            },
+            {
+              "oa": 10,
+              "indicador": "Describen predicciones, necesidades, promesas y posibilidades; por ejemplo: he shall be here; you needn’t hurry; it might snow; it will probably rain tomorrow a la hora de comunicarse oralmente.",
+              "pagina": 101
+            },
+            {
+              "oa": 11,
+              "indicador": "Ordenan las ideas y estructuran la escritura de forma lógica y secuenciada.",
+              "pagina": 102
+            },
+            {
+              "oa": 12,
+              "indicador": "Conectar ideas; por ejemplo: although it’s cheap, I’m not sure; come early so that we can talk; both Luis and Tomas are my neighbors; and last... en textos escritos de forma clara y precisa.",
+              "pagina": 102
+            },
+            {
+              "oa": 13,
+              "indicador": "Hacen una lista con temas, ideas, palabras y frases que desean incorporar en la escritura.",
+              "pagina": 103
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Traveling in Chile",
+          "sourcePages": [
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Analizan letras de canciones chilenas para descubrir los mensajes de sus autores.",
+              "pagina": 133
+            },
+            {
+              "oa": 2,
+              "indicador": "Identifican los temas e ideas relevantes en textos orales.",
+              "pagina": 134
+            },
+            {
+              "oa": 3,
+              "indicador": "Formulan preguntas para confirmar las ideas que extraen de un texto oral.",
+              "pagina": 134
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican el propósito o finalidad de un texto al reflexionar sobre lo que leen.",
+              "pagina": 135
+            },
+            {
+              "oa": 5,
+              "indicador": "Describen situaciones hipotéticas o imaginarias",
+              "pagina": 136
+            },
+            {
+              "oa": 6,
+              "indicador": "Releen un texto para resolver dudas.",
+              "pagina": 136
+            },
+            {
+              "oa": 7,
+              "indicador": "Relacionan lo que leen con experiencias personales y otras culturas.",
+              "pagina": 137
+            },
+            {
+              "oa": 8,
+              "indicador": "Emplean las funciones del lenguaje de forma apropiada en presentaciones orales.",
+              "pagina": 137
+            },
+            {
+              "oa": 9,
+              "indicador": "Utilizan conectores para relacionar ideas.",
+              "pagina": 138
+            },
+            {
+              "oa": 10,
+              "indicador": "Formulan preguntas para recaudar información sobre duración de una actividad, por ejemplo: por ejemplo: How long have you been friends?",
+              "pagina": 138
+            },
+            {
+              "oa": 11,
+              "indicador": "Ordenan las ideas o temas principales a desarrollar en organizadores gráficos.",
+              "pagina": 140
+            },
+            {
+              "oa": 12,
+              "indicador": "Describen personas y situaciones; por ejemplo: he is polite/ impolite; it was complete/incomplete/legal/illegal.",
+              "pagina": 140
+            },
+            {
+              "oa": 13,
+              "indicador": "Seleccionan conectores apropiados para conectar ideas a la hora de escribir.",
+              "pagina": 141
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Exploring the American Continent",
+          "sourcePages": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Resumen anécdotas que escuchan.",
+              "pagina": 177
+            },
+            {
+              "oa": 2,
+              "indicador": "Determinan el propósito o finalidad de un texto oral.",
+              "pagina": 178
+            },
+            {
+              "oa": 3,
+              "indicador": "Establecen conexiones entre las ideas que desarolla un texto oral.",
+              "pagina": 179
+            },
+            {
+              "oa": 4,
+              "indicador": "Describen personajes de un texto.",
+              "pagina": 179
+            },
+            {
+              "oa": 5,
+              "indicador": "Establecen frecuencia, grado y tiempo de acciones.",
+              "pagina": 180
+            },
+            {
+              "oa": 6,
+              "indicador": "Formulan hipótesis sobre la idea principal de un texto.",
+              "pagina": 181
+            },
+            {
+              "oa": 7,
+              "indicador": "Hacen conexiones entre lo que leen y otras asignaturas.",
+              "pagina": 181
+            },
+            {
+              "oa": 8,
+              "indicador": "Relatan experiencias personalesdemostrando conocimiento del contenido y coherencia en la organización de ideas.",
+              "pagina": 182
+            },
+            {
+              "oa": 9,
+              "indicador": "Estructuran y planifican presentaciones orales.",
+              "pagina": 182
+            },
+            {
+              "oa": 10,
+              "indicador": "Explican acciones que comenzaron en el pasado o que acaban de finalizar y las describen, por ejemplo: we have been training for 3 months; she has been working all day.",
+              "pagina": 183
+            },
+            {
+              "oa": 11,
+              "indicador": "Planifican su escritura basándose en modelos de escritura narrativos y no narrativos.",
+              "pagina": 184
+            },
+            {
+              "oa": 12,
+              "indicador": "Informan sobre cantidades, contar y enumerar a la hora de comunicarse de forma escrita, por ejemplo: there are a few boys / few girls; there is little sugar left.",
+              "pagina": 184
+            },
+            {
+              "oa": 13,
+              "indicador": "Preparan un borrador de texto utilizando las estructuras aprendidas y del nivel.",
+              "pagina": 185
+            }
+          ]
+        }
+      ]
+    },
+    "2M": {
+      "document": {
+        "filename": "articles-246763_programa.pdf",
+        "pages": 241,
+        "sha256": "9765b4a611de919f71e681ca77e75cd54bfb7681cb364bcf67db3a03c377511a"
+      },
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "number": 1,
+          "name": "Global Citizenship",
+          "sourcePages": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Evalúan la efectividad de avisos publicitarios.",
+              "pagina": 55
+            },
+            {
+              "oa": 2,
+              "indicador": "Sintetizan información general de textos orales que tratan temas menos conocidos.",
+              "pagina": 55
+            },
+            {
+              "oa": 3,
+              "indicador": "Sintetizan ideas relevantes en grupo.",
+              "pagina": 56
+            },
+            {
+              "oa": 4,
+              "indicador": "Deducen el propósito de un texto utilizando información explícita e implícita.",
+              "pagina": 57
+            },
+            {
+              "oa": 5,
+              "indicador": "Conectan elementos del texto con lo que pasa en el mundo, con otros textos o con sus propias experiencias personales.",
+              "pagina": 57
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para fortalecer alguna habilidad lectora antes de leer.",
+              "pagina": 58
+            },
+            {
+              "oa": 7,
+              "indicador": "Comparan frases y expresiones escuchadas con la lengua maternal.",
+              "pagina": 58
+            },
+            {
+              "oa": 8,
+              "indicador": "Distinguen los sonidos /t/ (to), /d/ (do)y los pronuncian de forma apropiada.",
+              "pagina": 59
+            },
+            {
+              "oa": 9,
+              "indicador": "Planifican presentaciones orales.",
+              "pagina": 59
+            },
+            {
+              "oa": 10,
+              "indicador": "Justifican su acuerdo o desacuerdo con argumentos y evidencias concretas.",
+              "pagina": 60
+            },
+            {
+              "oa": 11,
+              "indicador": "Bosquejan su escritura utilizando modelos de escritura narrativos y no narrativos.",
+              "pagina": 61
+            },
+            {
+              "oa": 12,
+              "indicador": "Expresan acuerdo o descuerdo, opinion, posesión, tiempo por medio de una crítica o ensayo(por ejemplo: I agree/ disagree with…; I was left without…; he has been working during the summer; I believe that / in...)",
+              "pagina": 61
+            },
+            {
+              "oa": 13,
+              "indicador": "Ordenan las ideas que desean desarrollar por escrito en un outline.",
+              "pagina": 62
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Environmental Leaders",
+          "sourcePages": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Analizan letras de canciones para descubrir los mensajes de sus autores.",
+              "pagina": 95
+            },
+            {
+              "oa": 2,
+              "indicador": "Sintetizan información general de textos orales que tratan temas menos conocidos.",
+              "pagina": 95
+            },
+            {
+              "oa": 3,
+              "indicador": "Sintetizan ideas relevantes en grupo.",
+              "pagina": 96
+            },
+            {
+              "oa": 4,
+              "indicador": "Deducen el propósito de un texto utilizando información explícita e implícita.",
+              "pagina": 97
+            },
+            {
+              "oa": 5,
+              "indicador": "Conectan elementos del texto con lo que pasa en el mundo, con otros textos o con sus propias experiencias personales.",
+              "pagina": 97
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para fortalecer alguna habilidad lectora antes de leer.",
+              "pagina": 98
+            },
+            {
+              "oa": 7,
+              "indicador": "Comparan frases y expresiones escuchadas con la lengua maternal.",
+              "pagina": 98
+            },
+            {
+              "oa": 8,
+              "indicador": "Incorporan palabras de uso poco frecuente y palabras técnicas a la hora de presentar información de forma oral.",
+              "pagina": 99
+            },
+            {
+              "oa": 9,
+              "indicador": "Planifican presentaciones orales.",
+              "pagina": 99
+            },
+            {
+              "oa": 10,
+              "indicador": "describen acciones que ocurrieron antes que otra acción en el pasado, por ejemplo: He didn’t have money because he had lost his wallet",
+              "pagina": 100
+            },
+            {
+              "oa": 11,
+              "indicador": "Bosquejan su escritura utilizando modelos de escritura narrativos y no narrativos.",
+              "pagina": 101
+            },
+            {
+              "oa": 12,
+              "indicador": "Describen acciones que ocurrieron antes de otra acción en el pasado; por ejemplo: He didn’t have money because he had lost his wallet.",
+              "pagina": 101
+            },
+            {
+              "oa": 13,
+              "indicador": "Ordenan las ideas que desea desarrollar por escrito en un outline.",
+              "pagina": 102
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Online Communities",
+          "sourcePages": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Analizan letras de canciones para descubrir los mensajes de sus autores.",
+              "pagina": 140
+            },
+            {
+              "oa": 2,
+              "indicador": "Establecen relaciones de importancia y problema – solución entre ideas.",
+              "pagina": 141
+            },
+            {
+              "oa": 3,
+              "indicador": "Sintetizan ideas relevantes en grupo.",
+              "pagina": 142
+            },
+            {
+              "oa": 4,
+              "indicador": "Conectan ideas de un texto para resolver dudas y buscar respuestas.",
+              "pagina": 142
+            },
+            {
+              "oa": 5,
+              "indicador": "Escogen evidencia de un texto para confirmar información, ideas y teorías.",
+              "pagina": 143
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para fortalecer alguna habilidad lectora antes de leer.",
+              "pagina": 144
+            },
+            {
+              "oa": 7,
+              "indicador": "Comparan frases y expresiones escuchadas con la lengua maternal.",
+              "pagina": 144
+            },
+            {
+              "oa": 8,
+              "indicador": "Distinguen el sonido/ʒ/(usual) y lo pronuncian de forma apropiada.",
+              "pagina": 145
+            },
+            {
+              "oa": 9,
+              "indicador": "Planifican presentaciones orales.",
+              "pagina": 146
+            },
+            {
+              "oa": 10,
+              "indicador": "informan lo que otros dicen, por ejemplo: Mr. Brown said he had finished the report; she told me to go home.",
+              "pagina": 146
+            },
+            {
+              "oa": 11,
+              "indicador": "Corrigen sus textos de acuerdo a criterios de evaluación o rúbricas.",
+              "pagina": 148
+            },
+            {
+              "oa": 12,
+              "indicador": "Escriben expresando énfasis en quien realiza la acción; por ejemplo: he cut himself.",
+              "pagina": 148
+            },
+            {
+              "oa": 13,
+              "indicador": "Ordenan las ideas que desea desarrollar por escrito en un outline.",
+              "pagina": 149
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Taking Action",
+          "sourcePages": [
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192
+          ],
+          "expectedOA": 13,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Analizan letras de canciones para descubrir los mensajes de sus autores.",
+              "pagina": 185
+            },
+            {
+              "oa": 2,
+              "indicador": "Sintetizan información general de textos orales que tratan temas menos conocidos.",
+              "pagina": 185
+            },
+            {
+              "oa": 3,
+              "indicador": "Sintetizan ideas relevantes en grupo.",
+              "pagina": 186
+            },
+            {
+              "oa": 4,
+              "indicador": "Deducen el propósito de un texto utilizando información explícita e implícita.",
+              "pagina": 187
+            },
+            {
+              "oa": 5,
+              "indicador": "Escogen evidencia de un texto para confirmar información, ideas y teorías.",
+              "pagina": 187
+            },
+            {
+              "oa": 6,
+              "indicador": "Definen un propósito para fortalecer alguna habilidad lectora antes de leer.",
+              "pagina": 188
+            },
+            {
+              "oa": 7,
+              "indicador": "Comparan frases y expresiones escuchadas con la lengua maternal.",
+              "pagina": 188
+            },
+            {
+              "oa": 8,
+              "indicador": "Incorporan palabras de uso poco frecuente y palabras técnicas a la hora de presentar información de forma oral.",
+              "pagina": 189
+            },
+            {
+              "oa": 9,
+              "indicador": "Planifican presentaciones orales.",
+              "pagina": 189
+            },
+            {
+              "oa": 10,
+              "indicador": "solicitan información sobre frecuencia de actividades, por ejemplo: How often do you practice sports?",
+              "pagina": 190
+            },
+            {
+              "oa": 11,
+              "indicador": "Bosquejan su escritura utilizando modelos de escritura narrativos y no narrativos.",
+              "pagina": 191
+            },
+            {
+              "oa": 12,
+              "indicador": "Solicitan información sobre frecuencia de actividades; por ejemplo: How often do you practice sports?",
+              "pagina": 191
+            },
+            {
+              "oa": 13,
+              "indicador": "Ordenan las ideas que desea desarrollar por escrito en un outline.",
+              "pagina": 192
+            }
+          ]
+        }
+      ]
+    },
+    "3M": {
+      "document": {
+        "filename": "articles-264141_programa.pdf",
+        "pages": 148,
+        "sha256": "89bb4850692352e27de859fa7b92a080f5b268d66eedd92ba58c0e48f2720ceb"
+      },
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "number": 1,
+          "name": "Speak Up! Voice Counts",
+          "sourcePages": [
+            32,
+            33
+          ],
+          "expectedOA": 4,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Sintetizan ideas en grupo utilizando organizadores gráficos.",
+              "pagina": 32
+            },
+            {
+              "oa": 2,
+              "indicador": "Establecen relaciones de contraste y problema – solución entre ideas.",
+              "pagina": 32
+            },
+            {
+              "oa": 3,
+              "indicador": "Argumentan sobre temas de interés, utilizando técnicas persuasivas con un objetivo en mente.",
+              "pagina": 32
+            },
+            {
+              "oa": 4,
+              "indicador": "Sintetizan ideas en grupo con un objetivo en mente para luego explicarlo.",
+              "pagina": 33
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Breaking Barriers",
+          "sourcePages": [
+            55,
+            56
+          ],
+          "expectedOA": 4,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Infieren ideas principales y secundarias de textos orales y escritos.",
+              "pagina": 55
+            },
+            {
+              "oa": 2,
+              "indicador": "Registran ideas de textos orales y escritos discriminando ideas relevantes de secundarias.",
+              "pagina": 55
+            },
+            {
+              "oa": 3,
+              "indicador": "Practican presentaciones orales y las repiten, identificando errores y corrigiéndolos.",
+              "pagina": 56
+            },
+            {
+              "oa": 4,
+              "indicador": "Identifican experiencias personales y otras culturas.",
+              "pagina": 56
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "name": "Discover Your Inner Artist",
+          "sourcePages": [
+            87,
+            88
+          ],
+          "expectedOA": 4,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Generan preguntas para aclarar ideas y corroborar información en interacciones.",
+              "pagina": 87
+            },
+            {
+              "oa": 2,
+              "indicador": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva.",
+              "pagina": 87
+            },
+            {
+              "oa": 3,
+              "indicador": "Expresan ideas sobre lo que leen y comparten sus impresiones, como parte de una reflexión.",
+              "pagina": 88
+            },
+            {
+              "oa": 4,
+              "indicador": "Exponen ideas de forma clara y efectiva, demostrando conocimiento del contenido.",
+              "pagina": 88
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "name": "Working My Way Up To The Top",
+          "sourcePages": [
+            114,
+            115
+          ],
+          "expectedOA": 4,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Establecen conexiones entre elementos de textos orales y escritos con lo que pasa en el mundo y con sus experiencias personales.",
+              "pagina": 114
+            },
+            {
+              "oa": 2,
+              "indicador": "Interpretan el mensaje principal de un texto no literario y lo expresan con sus palabras.",
+              "pagina": 114
+            },
+            {
+              "oa": 3,
+              "indicador": "Distinguen similitudes y diferencias entre ideas o información.",
+              "pagina": 115
+            },
+            {
+              "oa": 4,
+              "indicador": "Exponen ideas de forma clara y efectiva, demostrando conocimiento del contenido.",
+              "pagina": 115
+            }
+          ]
+        }
+      ]
+    },
+    "4M": {
+      "document": {
+        "filename": "articles-265893_programa.pdf",
+        "pages": 102,
+        "sha256": "ca0361f755909e424bbf550dfe0ca17ae09a9efafb0c41cc6aeac177f95015a1"
+      },
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "number": 1,
+          "name": "There Should Be an App for That!",
+          "sourcePages": [
+            34
+          ],
+          "expectedOA": 4,
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Detectan información verdadera y falsa en un texto informativo.",
+              "pagina": 34
+            },
+            {
+              "oa": 2,
+              "indicador": "Contrastan información presentada en el texto con su realidad.",
+              "pagina": 34
+            },
+            {
+              "oa": 3,
+              "indicador": "Exponen todas sus ideas en inglés.",
+              "pagina": 34
+            },
+            {
+              "oa": 4,
+              "indicador": "Crean una aplicación respondiendo a las necesidades de los adolescentes.",
+              "pagina": 34
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "name": "Getting to Know Myself",
+          "sourcePages": [
+            49
+          ],
+          "expectedOA": 4,
+          "indicators": []
+        },
+        {
+          "number": 3,
+          "name": "How Did They Do It?",
+          "sourcePages": [
+            69
+          ],
+          "expectedOA": 4,
+          "indicators": []
+        },
+        {
+          "number": 4,
+          "name": "Teaching English",
+          "sourcePages": [
+            83
+          ],
+          "expectedOA": 4,
+          "indicators": []
+        }
+      ]
+    }
+  }
+}
