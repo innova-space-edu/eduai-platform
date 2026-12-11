@@ -12069,6 +12069,1606 @@
           "estimatedHours": 20
         }
       ]
+    },
+    "data/mineduc/basica/5_basico/ingles.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Ingl%C3%A9s%205.pdf",
+      "sourceSha256": "64ea74ea6cfc952bbc5281e1560126ecf4434973af4799c14100bc2ee54304c5",
+      "sourcePages": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "IN05 OA 01",
+            "IN05 OA 02",
+            "IN05 OA 03",
+            "IN05 OA 04",
+            "IN05 OA 05",
+            "IN05 OA 06",
+            "IN05 OA 07",
+            "IN05 OA 08",
+            "IN05 OA 09",
+            "IN05 OA 10",
+            "IN05 OA 11",
+            "IN05 OA 12",
+            "IN05 OA 13",
+            "IN05 OA 14",
+            "IN05 OA 15",
+            "IN05 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "IN05 OA 01",
+            "IN05 OA 02",
+            "IN05 OA 03",
+            "IN05 OA 04",
+            "IN05 OA 05",
+            "IN05 OA 06",
+            "IN05 OA 07",
+            "IN05 OA 08",
+            "IN05 OA 09",
+            "IN05 OA 10",
+            "IN05 OA 11",
+            "IN05 OA 12",
+            "IN05 OA 13",
+            "IN05 OA 14",
+            "IN05 OA 15",
+            "IN05 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "IN05 OA 01",
+            "IN05 OA 02",
+            "IN05 OA 03",
+            "IN05 OA 04",
+            "IN05 OA 05",
+            "IN05 OA 06",
+            "IN05 OA 07",
+            "IN05 OA 08",
+            "IN05 OA 09",
+            "IN05 OA 10",
+            "IN05 OA 11",
+            "IN05 OA 12",
+            "IN05 OA 13",
+            "IN05 OA 14",
+            "IN05 OA 15",
+            "IN05 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149,
+            150
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "IN05 OA 01",
+            "IN05 OA 02",
+            "IN05 OA 03",
+            "IN05 OA 04",
+            "IN05 OA 05",
+            "IN05 OA 06",
+            "IN05 OA 07",
+            "IN05 OA 08",
+            "IN05 OA 09",
+            "IN05 OA 10",
+            "IN05 OA 11",
+            "IN05 OA 12",
+            "IN05 OA 13",
+            "IN05 OA 14",
+            "IN05 OA 15",
+            "IN05 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/ingles.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20549_programa.pdf",
+      "sourceSha256": "6a85030bfc37bae4a01ec5496b27e1cecfac441c4255eee867aca98534e63fae",
+      "sourcePages": [
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "IN06 OA 01",
+            "IN06 OA 02",
+            "IN06 OA 03",
+            "IN06 OA 04",
+            "IN06 OA 05",
+            "IN06 OA 06",
+            "IN06 OA 07",
+            "IN06 OA 08",
+            "IN06 OA 09",
+            "IN06 OA 10",
+            "IN06 OA 11",
+            "IN06 OA 12",
+            "IN06 OA 13",
+            "IN06 OA 14",
+            "IN06 OA 15",
+            "IN06 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "IN06 OA 01",
+            "IN06 OA 02",
+            "IN06 OA 03",
+            "IN06 OA 04",
+            "IN06 OA 05",
+            "IN06 OA 06",
+            "IN06 OA 07",
+            "IN06 OA 08",
+            "IN06 OA 09",
+            "IN06 OA 10",
+            "IN06 OA 11",
+            "IN06 OA 12",
+            "IN06 OA 13",
+            "IN06 OA 14",
+            "IN06 OA 15",
+            "IN06 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "IN06 OA 01",
+            "IN06 OA 02",
+            "IN06 OA 03",
+            "IN06 OA 04",
+            "IN06 OA 05",
+            "IN06 OA 06",
+            "IN06 OA 07",
+            "IN06 OA 08",
+            "IN06 OA 09",
+            "IN06 OA 10",
+            "IN06 OA 11",
+            "IN06 OA 12",
+            "IN06 OA 13",
+            "IN06 OA 14",
+            "IN06 OA 15",
+            "IN06 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            146,
+            147,
+            148,
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "IN06 OA 01",
+            "IN06 OA 02",
+            "IN06 OA 03",
+            "IN06 OA 04",
+            "IN06 OA 05",
+            "IN06 OA 06",
+            "IN06 OA 07",
+            "IN06 OA 08",
+            "IN06 OA 09",
+            "IN06 OA 10",
+            "IN06 OA 11",
+            "IN06 OA 12",
+            "IN06 OA 13",
+            "IN06 OA 14",
+            "IN06 OA 15",
+            "IN06 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            184,
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192,
+            193,
+            194,
+            195
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/ingles.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20550_programa.pdf",
+      "sourceSha256": "6736589b693cedd5d810dbe0f3610cb42b307beb68f59f301a136db676b1ede8",
+      "sourcePages": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Feelings and opinions",
+          "oaCodes": [
+            "IN07 OA 01",
+            "IN07 OA 02",
+            "IN07 OA 03",
+            "IN07 OA 04",
+            "IN07 OA 05",
+            "IN07 OA 06",
+            "IN07 OA 07",
+            "IN07 OA 08",
+            "IN07 OA 09",
+            "IN07 OA 10",
+            "IN07 OA 11",
+            "IN07 OA 12",
+            "IN07 OA 13",
+            "IN07 OA 14",
+            "IN07 OA 15",
+            "IN07 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Healthy habits",
+          "oaCodes": [
+            "IN07 OA 01",
+            "IN07 OA 02",
+            "IN07 OA 03",
+            "IN07 OA 04",
+            "IN07 OA 05",
+            "IN07 OA 06",
+            "IN07 OA 07",
+            "IN07 OA 08",
+            "IN07 OA 09",
+            "IN07 OA 10",
+            "IN07 OA 11",
+            "IN07 OA 12",
+            "IN07 OA 13",
+            "IN07 OA 14",
+            "IN07 OA 15",
+            "IN07 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Sports and free time activities",
+          "oaCodes": [
+            "IN07 OA 01",
+            "IN07 OA 02",
+            "IN07 OA 03",
+            "IN07 OA 04",
+            "IN07 OA 05",
+            "IN07 OA 06",
+            "IN07 OA 07",
+            "IN07 OA 08",
+            "IN07 OA 09",
+            "IN07 OA 10",
+            "IN07 OA 11",
+            "IN07 OA 12",
+            "IN07 OA 13",
+            "IN07 OA 14",
+            "IN07 OA 15",
+            "IN07 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175,
+            176
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Green issues",
+          "oaCodes": [
+            "IN07 OA 01",
+            "IN07 OA 02",
+            "IN07 OA 03",
+            "IN07 OA 04",
+            "IN07 OA 05",
+            "IN07 OA 06",
+            "IN07 OA 07",
+            "IN07 OA 08",
+            "IN07 OA 09",
+            "IN07 OA 10",
+            "IN07 OA 11",
+            "IN07 OA 12",
+            "IN07 OA 13",
+            "IN07 OA 14",
+            "IN07 OA 15",
+            "IN07 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/ingles.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20551_programa.pdf",
+      "sourceSha256": "8e3f61617eb76e5eea9f67d74187aa6c3f1182e8b94b1dcb82129ff979f5cb2b",
+      "sourcePages": [
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Information and communication technologies",
+          "oaCodes": [
+            "IN08 OA 01",
+            "IN08 OA 02",
+            "IN08 OA 03",
+            "IN08 OA 04",
+            "IN08 OA 05",
+            "IN08 OA 06",
+            "IN08 OA 07",
+            "IN08 OA 08",
+            "IN08 OA 09",
+            "IN08 OA 10",
+            "IN08 OA 11",
+            "IN08 OA 12",
+            "IN08 OA 13",
+            "IN08 OA 14",
+            "IN08 OA 15",
+            "IN08 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Countries, cultures and customs",
+          "oaCodes": [
+            "IN08 OA 01",
+            "IN08 OA 02",
+            "IN08 OA 03",
+            "IN08 OA 04",
+            "IN08 OA 05",
+            "IN08 OA 06",
+            "IN08 OA 07",
+            "IN08 OA 08",
+            "IN08 OA 09",
+            "IN08 OA 10",
+            "IN08 OA 11",
+            "IN08 OA 12",
+            "IN08 OA 13",
+            "IN08 OA 14",
+            "IN08 OA 15",
+            "IN08 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            128,
+            129,
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "IN08 OA 01",
+            "IN08 OA 02",
+            "IN08 OA 03",
+            "IN08 OA 04",
+            "IN08 OA 05",
+            "IN08 OA 06",
+            "IN08 OA 07",
+            "IN08 OA 08",
+            "IN08 OA 09",
+            "IN08 OA 10",
+            "IN08 OA 11",
+            "IN08 OA 12",
+            "IN08 OA 13",
+            "IN08 OA 14",
+            "IN08 OA 15",
+            "IN08 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174,
+            175
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "IN08 OA 01",
+            "IN08 OA 02",
+            "IN08 OA 03",
+            "IN08 OA 04",
+            "IN08 OA 05",
+            "IN08 OA 06",
+            "IN08 OA 07",
+            "IN08 OA 08",
+            "IN08 OA 09",
+            "IN08 OA 10",
+            "IN08 OA 11",
+            "IN08 OA 12",
+            "IN08 OA 13",
+            "IN08 OA 14",
+            "IN08 OA 15",
+            "IN08 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            199,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            206,
+            207,
+            208,
+            209
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/ingles.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Ingl%C3%A9s%201M.pdf",
+      "sourceSha256": "95645063264e5a0d685f6a44037ec24910d43f89cbd99116c4089a6fc9a2404e",
+      "sourcePages": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "IN1M OA 01",
+            "IN1M OA 02",
+            "IN1M OA 03",
+            "IN1M OA 04",
+            "IN1M OA 05",
+            "IN1M OA 06",
+            "IN1M OA 07",
+            "IN1M OA 08",
+            "IN1M OA 09",
+            "IN1M OA 10",
+            "IN1M OA 11",
+            "IN1M OA 12",
+            "IN1M OA 13",
+            "IN1M OA 14",
+            "IN1M OA 15",
+            "IN1M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "IN1M OA 01",
+            "IN1M OA 02",
+            "IN1M OA 03",
+            "IN1M OA 04",
+            "IN1M OA 05",
+            "IN1M OA 06",
+            "IN1M OA 07",
+            "IN1M OA 08",
+            "IN1M OA 09",
+            "IN1M OA 10",
+            "IN1M OA 11",
+            "IN1M OA 12",
+            "IN1M OA 13",
+            "IN1M OA 14",
+            "IN1M OA 15",
+            "IN1M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "IN1M OA 01",
+            "IN1M OA 02",
+            "IN1M OA 03",
+            "IN1M OA 04",
+            "IN1M OA 05",
+            "IN1M OA 06",
+            "IN1M OA 07",
+            "IN1M OA 08",
+            "IN1M OA 09",
+            "IN1M OA 10",
+            "IN1M OA 11",
+            "IN1M OA 12",
+            "IN1M OA 13",
+            "IN1M OA 14",
+            "IN1M OA 15",
+            "IN1M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            171,
+            172,
+            173,
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "IN1M OA 01",
+            "IN1M OA 02",
+            "IN1M OA 03",
+            "IN1M OA 04",
+            "IN1M OA 05",
+            "IN1M OA 06",
+            "IN1M OA 07",
+            "IN1M OA 08",
+            "IN1M OA 09",
+            "IN1M OA 10",
+            "IN1M OA 11",
+            "IN1M OA 12",
+            "IN1M OA 13",
+            "IN1M OA 14",
+            "IN1M OA 15",
+            "IN1M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/ingles.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Ingl%C3%A9s%202M.pdf",
+      "sourceSha256": "12c3b39445b1ae26fce512ea463da391d54b8eee5199e3b2264ba28bef40ff74",
+      "sourcePages": [
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "IN2M OA 01",
+            "IN2M OA 02",
+            "IN2M OA 03",
+            "IN2M OA 04",
+            "IN2M OA 05",
+            "IN2M OA 06",
+            "IN2M OA 07",
+            "IN2M OA 08",
+            "IN2M OA 09",
+            "IN2M OA 10",
+            "IN2M OA 11",
+            "IN2M OA 12",
+            "IN2M OA 13",
+            "IN2M OA 14",
+            "IN2M OA 15",
+            "IN2M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "IN2M OA 01",
+            "IN2M OA 02",
+            "IN2M OA 03",
+            "IN2M OA 04",
+            "IN2M OA 05",
+            "IN2M OA 06",
+            "IN2M OA 07",
+            "IN2M OA 08",
+            "IN2M OA 09",
+            "IN2M OA 10",
+            "IN2M OA 11",
+            "IN2M OA 12",
+            "IN2M OA 13",
+            "IN2M OA 14",
+            "IN2M OA 15",
+            "IN2M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "IN2M OA 01",
+            "IN2M OA 02",
+            "IN2M OA 03",
+            "IN2M OA 04",
+            "IN2M OA 05",
+            "IN2M OA 06",
+            "IN2M OA 07",
+            "IN2M OA 08",
+            "IN2M OA 09",
+            "IN2M OA 10",
+            "IN2M OA 11",
+            "IN2M OA 12",
+            "IN2M OA 13",
+            "IN2M OA 14",
+            "IN2M OA 15",
+            "IN2M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            174,
+            175,
+            176,
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "IN2M OA 01",
+            "IN2M OA 02",
+            "IN2M OA 03",
+            "IN2M OA 04",
+            "IN2M OA 05",
+            "IN2M OA 06",
+            "IN2M OA 07",
+            "IN2M OA 08",
+            "IN2M OA 09",
+            "IN2M OA 10",
+            "IN2M OA 11",
+            "IN2M OA 12",
+            "IN2M OA 13",
+            "IN2M OA 14",
+            "IN2M OA 15",
+            "IN2M OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            218,
+            219
+          ]
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18967_programa.pdf",
+      "sourceSha256": "ff631571867e4a41b5108a92fad9ca1a84d707b2c0235459ab40bafa76a2905b",
+      "sourcePages": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        109,
+        110,
+        111,
+        112,
+        113,
+        143,
+        144,
+        145,
+        146,
+        147,
+        176,
+        177,
+        178,
+        179,
+        180,
+        212,
+        213,
+        214,
+        215,
+        216,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 02",
+            "LE08 OA 03",
+            "LE08 OA 06",
+            "LE08 OA 08",
+            "LE08 OA 11",
+            "LE08 OA 12",
+            "LE08 OA 14",
+            "LE08 OA 16",
+            "LE08 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70,
+            71,
+            72,
+            73,
+            74
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 02",
+            "LE08 OA 03",
+            "LE08 OA 04",
+            "LE08 OA 08",
+            "LE08 OA 23",
+            "LE08 OA 25",
+            "LE08 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            109,
+            110,
+            111,
+            112,
+            113
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 02",
+            "LE08 OA 03",
+            "LE08 OA 08",
+            "LE08 OA 12",
+            "LE08 OA 13",
+            "LE08 OA 17",
+            "LE08 OA 18",
+            "LE08 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            143,
+            144,
+            145,
+            146,
+            147
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 02",
+            "LE08 OA 03",
+            "LE08 OA 04",
+            "LE08 OA 08",
+            "LE08 OA 15",
+            "LE08 OA 16",
+            "LE08 OA 19",
+            "LE08 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            176,
+            177,
+            178,
+            179,
+            180
+          ]
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "Unidad 5",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 02",
+            "LE08 OA 05",
+            "LE08 OA 07",
+            "LE08 OA 08",
+            "LE08 OA 11",
+            "LE08 OA 14",
+            "LE08 OA 16",
+            "LE08 OA 20",
+            "LE08 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            212,
+            213,
+            214,
+            215,
+            216
+          ]
+        },
+        {
+          "id": "programa-u6",
+          "number": 6,
+          "name": "Unidad 6",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 02",
+            "LE08 OA 03",
+            "LE08 OA 08",
+            "LE08 OA 09",
+            "LE08 OA 11",
+            "LE08 OA 15",
+            "LE08 OA 16",
+            "LE08 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            245,
+            246,
+            247,
+            248,
+            249,
+            250
+          ]
+        },
+        {
+          "id": "programa-u7",
+          "number": 7,
+          "name": "Unidad 7",
+          "oaCodes": [
+            "LE08 OA 01",
+            "LE08 OA 09",
+            "LE08 OA 10",
+            "LE08 OA 15",
+            "LE08 OA 16",
+            "LE08 OA 21",
+            "LE08 OA 22",
+            "LE08 OA 23",
+            "LE08 OA 24",
+            "LE08 OA 25",
+            "LE08 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            278,
+            279,
+            280,
+            281,
+            282,
+            283,
+            284,
+            285
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-37198_programa.pdf",
+      "sourceSha256": "d0068440dee5985455d4b2df5a258d0c0bcd9f63054b4390ce97cf050d2cefd7",
+      "sourcePages": [
+        61,
+        87,
+        107,
+        126,
+        153
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Crecimiento personal",
+          "oaCodes": [
+            "OR1M OA 01",
+            "OR1M OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            61
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Bienestar y autocuidado",
+          "oaCodes": [
+            "OR1M OA 03",
+            "OR1M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            87
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Relaciones interpersonales",
+          "oaCodes": [
+            "OR1M OA 05",
+            "OR1M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            107
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Pertenencia y participación democrática",
+          "oaCodes": [
+            "OR1M OA 07",
+            "OR1M OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            126
+          ]
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "Gestión y proyección del aprendizaje",
+          "oaCodes": [
+            "OR1M OA 09",
+            "OR1M OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            153
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-42645_programa.pdf",
+      "sourceSha256": "545e854bf7e7f76ed81c1bbf4d1e19b85da89c4898cb67483558e3ae3b581f72",
+      "sourcePages": [
+        61,
+        83,
+        103,
+        120,
+        138
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Crecimiento personal",
+          "oaCodes": [
+            "OR2M OA 01",
+            "OR2M OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            61
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Bienestar y autocuidado",
+          "oaCodes": [
+            "OR2M OA 03",
+            "OR2M OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            83
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Relaciones interpersonales",
+          "oaCodes": [
+            "OR2M OA 05",
+            "OR2M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            103
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Pertenencia y participación democrática",
+          "oaCodes": [
+            "OR2M OA 07",
+            "OR2M OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            120
+          ]
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "Gestión y proyección del aprendizaje",
+          "oaCodes": [
+            "OR2M OA 09",
+            "OR2M OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            138
+          ]
+        }
+      ]
     }
   }
 }
