@@ -494,7 +494,7 @@ export default function PlanificadorCurricularPage() {
                   {units.map((unit) => (
                     <button
                       key={unit.id}
-                      onClick={() => setConfig((prev) => ({ ...prev, unidadId: unit.id, selectedOAIds: [] }))}
+                      onClick={() => setConfig((prev) => prev.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(prev.tiempoPlanificacion) ? ({ ...prev, unidadId: "", selectedOAIds: [...new Set([...prev.selectedOAIds,...unit.oaIds])] }) : ({ ...prev, unidadId: unit.id, selectedOAIds: [] }))}
                       className={`rounded-2xl border p-3 text-left transition-all ${
                         config.unidadId === unit.id
                           ? "border-emerald-500 bg-emerald-50 text-emerald-900"
