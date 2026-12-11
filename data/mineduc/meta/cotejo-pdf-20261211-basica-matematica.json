@@ -1,0 +1,415 @@
+{
+  "data/mineduc/basica/1_basico/matematica.json": {
+    "oa": 20,
+    "oa_cotejados": 20,
+    "correcciones": [
+      {
+        "codigo": "MA01 OA 07",
+        "anterior": "Describir y aplicar estrategias de cálculo mental para las adiciones y sustracciones hasta 20: conteo hacia adelante y atrás, completar 10, dobles.",
+        "nuevo": "Describir y aplicar estrategias de cálculo mental para las adiciones y las sustracciones hasta 20:\n- conteo hacia adelante y atrás\n- completar 10\n- dobles"
+      },
+      {
+        "codigo": "MA01 OA 09",
+        "anterior": "Demostrar que comprenden la adición y la sustracción de números del 0 al 20 progresivamente, de 0 a 5, de 6 a 10, de 11 a 20 con dos sumandos:\n- Usando un lenguaje cotidiano para describir acciones desde su propia experiencia.\n- Representando adiciones y sustracciones con material concreto y pictórico, de manera manual y/o usando software educativo.\n- Representando el proceso en forma simbólica.\n- Resolviendo problemas en contextos familiares.\n- Creando problemas matemáticos y resolviéndolos.",
+        "nuevo": "Demostrar que comprenden la adición y la sustracción de números del 0 al 20 progresivamente, de 0 a 5, de 6 a 10, de 11 a 20 con dos sumandos:\n- usando un lenguaje cotidiano para describir acciones desde su propia experencia\n- representando adiciones y sustracciones con material concreto y pictórico, de manera manual y/o usando software educativo\n- representando el proceso en forma simbólica\n- resolviendo problemas en contextos familiares\n- creando problemas matemáticos y resolviéndolos"
+      },
+      {
+        "codigo": "MA01 OA 13",
+        "anterior": "Describir la posición de objetos y personas en relación a sí mismos y a otros objetos y personas, usando un lenguaje común (como derecha e izquierda).",
+        "nuevo": "Describir la posición de objetos y personas con relación a sí mismos y a otros objetos y personas, usando un lenguaje común (como derecha e izquierda)."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/matematica.json": {
+    "oa": 22,
+    "oa_cotejados": 22,
+    "correcciones": [
+      {
+        "codigo": "MA02 OA 06",
+        "anterior": "Describir y aplicar estrategias de cálculo mental para adiciones y sustracciones hasta 20: completar 10; usar dobles y mitades; uno más uno menos; dos más dos menos; usar la reversibilidad de las operaciones.",
+        "nuevo": "Describir y aplicar estrategias de cálculo mental para adiciones y sustracciones hasta 20:\n- completar 10\n- usar dobles y mitades\n- “uno más uno menos”\n- “dos más dos menos”\n- usar la reversibilidad de las operaciones"
+      },
+      {
+        "codigo": "MA02 OA 09",
+        "anterior": "Demostrar que comprende la adición y la sustracción en el ámbito del 0 al 100:\n- usando un lenguaje cotidiano y matemático para describir acciones desde su propia experiencia;\n- resolviendo problemas con una variedad de representaciones concretas y pictóricas, de manera manual y/o usando software educativo;\n- registrando el proceso en forma simbólica;\n- aplicando los resultados de las adiciones y sustracciones de los números del 0 a 20 sin realizar cálculos;\n- aplicando el algoritmo de la adición y sustracción sin considerar reserva;\n- creando problemas matemáticos en contextos familiares y resolviéndolos.",
+        "nuevo": "Demostrar que comprende la adición y la sustracción en el ámbito del 0 al 100:\n- usando un lenguaje cotidiano y matemático para describir acciones desde su propia experiencia\n- resolviendo problemas con una variedad de representaciones concretas y pictóricas, de manera manual y/o usando software educativo\n- registrando el proceso en forma simbólica\n- aplicando los resultados de las adiciones y las sustracciones de los números del 0 a 20 sin realizar cálculos\n- aplicando el algoritmo de la adición y la sustracción sin considerar reserva\n- creando problemas matemáticos en contextos familiares y resolviéndolos"
+      },
+      {
+        "codigo": "MA02 OA 10",
+        "anterior": "Demostrar que comprende la relación entre la adición y la sustracción al usar la familia de operaciones en cálculos aritméticos y la resolución de problemas.",
+        "nuevo": "Demostrar que comprende la relación entre la adición y la sustracción al usar la “familia de operaciones” en cálculos aritméticos y la resolución de problemas"
+      },
+      {
+        "codigo": "MA02 OA 11",
+        "anterior": "Demostrar que comprende la multiplicación:\n- usando representaciones concretas y pictóricas;\n- expresando una multiplicación como una adición de sumandos iguales;\n- usando la distributividad como estrategia para construir las tablas del 2, del 5 y del 10;\n- resolviendo problemas que involucren las tablas del 2, del 5 y del 10.",
+        "nuevo": "Demostrar que comprende la multiplicación:\n- usando representaciones concretas y pictóricas\n- expresando una multiplicación como una adición de sumandos iguales\n- usando la distributividad como estrategia para construir las tablas del 2, del 5 y del 10\n- resolviendo problemas que involucren las tablas del 2, del 5 y del 10."
+      },
+      {
+        "codigo": "MA02 OA 14",
+        "anterior": "Representar y describir la posición de objetos y personas en relación a sí mismos y a otros objetos y personas, incluyendo derecha e izquierda y usando material concreto y dibujos.",
+        "nuevo": "Representar y describir la posición de objetos y personas con relación a sí mismos y a otros objetos y personas, incluyendo derecha e izquierda y usando material concreto y dibujos."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA02 OAH a",
+      "MA02 OAH b",
+      "MA02 OAH c",
+      "MA02 OAH d",
+      "MA02 OAH e",
+      "MA02 OAH f",
+      "MA02 OAH g",
+      "MA02 OAH h",
+      "MA02 OAH i"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/matematica.json": {
+    "oa": 26,
+    "oa_cotejados": 25,
+    "correcciones": [
+      {
+        "codigo": "MA03 OA 01",
+        "anterior": "Contar números del 0 al 1 000 de 5 en 5, de 10 en 10, de 100 en 100: empezando por cualquier número natural menor que 1 000 de 3 en 3, de 4 en 4, empezando por cualquier múltiplo del número correspondiente.",
+        "nuevo": "Contar números del 0 al 1 000 de 5 en 5, de 10 en 10, de 100 en 100:\n- empezando por cualquier número natural menor que 1.000\n- de 3 en 3, de 4 en 4..., empezando por cualquier múltiplo del número correspondiente"
+      },
+      {
+        "codigo": "MA03 OA 02",
+        "anterior": "Leer números hasta 1000 y representarlos en forma concreta, pictórica y simbólica.",
+        "nuevo": "Leer números hasta 1.000 y representarlos en forma concreta, pictórica y simbólica."
+      },
+      {
+        "codigo": "MA03 OA 03",
+        "anterior": "Comparar y ordenar números naturales hasta 1 000, utilizando la recta numérica o la tabla posicional de manera manual y/o por medio de software educativo.",
+        "nuevo": "Comparar y ordenar números naturales hasta 1.000, utilizando la recta numérica o la tabla posicional de manera manual y/o por medio de software educativo."
+      },
+      {
+        "codigo": "MA03 OA 04",
+        "anterior": "Describir y aplicar estrategias de cálculo mental para las adiciones y sustracciones hasta 100: por descomposición; completar hasta la decena más cercana; usar dobles; sumar en vez de restar; aplicar la asociatividad.",
+        "nuevo": "Describir y aplicar estrategias de cálculo mental para las adiciones y las sustracciones hasta 100:\n- por descomposición\n- completar hasta la decena más cercana\n- usar dobles\n- sumar en vez de restar\n- aplicar la asociatividad"
+      },
+      {
+        "codigo": "MA03 OA 05",
+        "anterior": "Identificar y describir las unidades, decenas y centenas en números del 0 al 1000, representando las cantidades de acuerdo a su valor posicional, con material concreto, pictórico y simbólico.",
+        "nuevo": "Identificar y describir las unidades, las decenas y las centenas en números del 0 al 1.000, representando las cantidades de acuerdo a su valor posicional, con material concreto, pictórico y simbólico."
+      },
+      {
+        "codigo": "MA03 OA 06",
+        "anterior": "Demostrar que comprenden la adición y la sustracción de números del 0 al 1 000:\n- usando estrategias personales con y sin material concreto;\n- creando y resolviendo problemas de adición y sustracción que involucren operaciones combinadas, en forma concreta, pictórica y simbólica, de manera manual y/o por medio de software educativo;\n- aplicando los algoritmos con y sin reserva, progresivamente, en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo.",
+        "nuevo": "Demostrar que comprenden la adición y la sustracción de números del 0 al 1.000:\n- usando estrategias personales con y sin material concreto\n- creando y resolviendo problemas de adición y sustracción que involucren operaciones combinadas, en forma concreta, pictórica y simbólica, de manera manual y/o por medio de software educativo\n- aplicando los algoritmos con y sin reserva, progresivamente, en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo"
+      },
+      {
+        "codigo": "MA03 OA 07",
+        "anterior": "Demostrar que comprenden la relación entre la adición y la sustracción, usando la \"familia de operaciones\" en cálculos aritméticos y en la resolución de problemas.",
+        "nuevo": "Demostrar que comprenden la relación entre la adición y la sustracción, usando la “familia de operaciones” en cálculos aritméticos y en la resolución de problemas."
+      },
+      {
+        "codigo": "MA03 OA 08",
+        "anterior": "Demostrar que comprenden las tablas de multiplicar hasta 10 de manera progresiva:\n- usando representaciones concretas y pictóricas;\n- expresando una multiplicación como una adición de sumandos iguales;\n- usando la distributividad como estrategia para construir las tablas hasta el 10;\n- aplicando los resultados de las tablas de multiplicación hasta 10x10, sin realizar cálculos;\n- resolviendo problemas que involucren las tablas aprendidas hasta el 10.",
+        "nuevo": "Demostrar que comprenden las tablas de multiplicar hasta el 10 de manera progresiva:\n- usando representaciones concretas y pictóricas\n- expresando una multiplicación como una adición de sumandos iguales\n- usando la distributividad como estrategia para construir las tablas hasta el 10\n- aplicando los resultados de las tablas de multiplicación hasta 10 · 10, sin realizar cálculos\n- resolviendo problemas que involucren las tablas aprendidas hasta el 10"
+      },
+      {
+        "codigo": "MA03 OA 09",
+        "anterior": "Demostrar que comprenden la división en el contexto de las tablas de hasta 10x10:\n- representando y explicando la división como repartición y agrupación en partes iguales, con material concreto y pictórico;\n- creando y resolviendo problemas en contextos que incluyan la repartición y la agrupación;\n- expresando la división como una sustracción repetida;\n- describiendo y aplicando la relación inversa entre la división y la multiplicación;\n- aplicando los resultados de las tablas de multiplicación hasta 10x10, sin realizar cálculos.",
+        "nuevo": "Demostrar que comprenden la división en el contexto de las tablas7 de hasta 10 · 10:\n- representando y explicando la división como repartición y agrupación en partes iguales, con material concreto y pictórico\n- creando y resolviendo problemas en contextos que incluyan la repartición y la agrupación\n- expresando la división como una sustracción repetida\n- describiendo y aplicando la relación inversa entre la división y la multiplicación\n- aplicando los resultados de las tablas de multiplicación hasta 10 · 10, sin realizar cálculos"
+      },
+      {
+        "codigo": "MA03 OA 14",
+        "anterior": "Describir la localización de un objeto en un mapa simple o cuadrícula.",
+        "nuevo": "Describir la localización de un objeto en un mapa simple o en una cuadrícula."
+      },
+      {
+        "codigo": "MA03 OA 15",
+        "anterior": "Demostrar que comprenden la relación que existe entre figuras 3D y figuras 2D: construyendo una figura 3D a partir de una red (plantilla); desplegando la figura 3D.",
+        "nuevo": "Demostrar que comprenden la relación que existe entre figuras 3D y figuras 2D:\n- construyendo una figura 3D a partir de una red (plantilla)\n- desplegando la figura 3D"
+      },
+      {
+        "codigo": "MA03 OA 18",
+        "anterior": "Demostrar que comprenden el concepto de ángulo:\n- identificando ejemplos de ángulos en el entorno;\n- estimando la medida de ángulos, usando como referente ángulos de 45º y de 90º.",
+        "nuevo": "Demostrar que comprenden el concepto de ángulo:\n- identificando ejemplos de ángulos en el entorno\n- estimando la medida de ángulos, usando como referente ángulos de 45º y de 90o"
+      },
+      {
+        "codigo": "MA03 OA 21",
+        "anterior": "Demostrar que comprenden el perímetro de una figura regular e irregular:\n- midiendo y registrando el perímetro de figuras del entorno en el contexto de la resolución de problemas;\n- determinando el perímetro de un cuadrado y de un rectángulo.",
+        "nuevo": "Demostrar que comprenden el perímetro de una figura regular e irregular:\n- midiendo y registrando el perímetro de figuras del entorno en el contexto de la resolución de problemas\n- determinando el perímetro de un cuadrado y de un rectángulo"
+      },
+      {
+        "codigo": "MA03 OA 22",
+        "anterior": "Demostrar que comprende la medición del peso (g y kg):\n- comparando y ordenando dos o más objetos a partir de su peso de manera informal;\n- usando modelos para explicar la relación que existe entre gramos y kilogramos;\n- estimando el peso de objetos de uso cotidiano, usando referentes;\n- midiendo y registrando el peso de objetos en números y en fracciones de uso común, en el contexto de la resolución de problemas.",
+        "nuevo": "Demostrar que comprende la medición del peso (g y kg):\n- comparando y ordenando dos o más objetos a partir de su peso de manera informal\n- usando modelos para explicar la relación que existe entre gramos y kilogramos\n- estimando el peso de objetos de uso cotidiano, usando referentes\n- midiendo y registrando el peso de objetos en números y en fracciones de uso común, en el contexto de la resolución de problemas"
+      },
+      {
+        "codigo": "MA03 OA 23",
+        "anterior": "Realizar encuestas y clasificar y organizar los datos obtenidos en tablas y visualizarlos en gráficos de barra.",
+        "nuevo": "Realizar encuestas, clasificar y organizar los datos obtenidos en tablas y visualizarlos en gráficos de barra."
+      },
+      {
+        "codigo": "MA03 OA 25",
+        "anterior": "Construir, leer e interpretar pictogramas y gráficos de barra simple con escala, en base a información recolectada o dada.",
+        "nuevo": "Construir, leer e interpretar pictogramas y gráficos de barra simple con escala, de acuerdo a información recolectada o dada."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA03 OAH a",
+      "MA03 OAH b",
+      "MA03 OAH c",
+      "MA03 OAH d",
+      "MA03 OAH e",
+      "MA03 OAH f",
+      "MA03 OAH g",
+      "MA03 OAH h",
+      "MA03 OAH i",
+      "MA03 OAH j",
+      "MA03 OAH k",
+      "MA03 OAH l",
+      "MA03 OAH m",
+      "MA03 OAH n"
+    ],
+    "pendientes": [
+      {
+        "codigo": "MA03 OA 11",
+        "anterior": "Demostrar que comprenden las fracciones de uso común:\n- 1/4, 1/3, 1/2, 2/3, 3/4: explicando que una fracción representa la parte de un todo, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo;\n- describiendo situaciones, en las cuales se puede usar fracciones; comparando fracciones de un mismo todo, de igual denominador.",
+        "pdf_extraido": "Demostrar que comprenden las fracciones de uso común: 1 4 , 1 3 , 1 2 , 2 3 , 3 4 :\n- explicando que una fracción representa la parte de un todo8 , de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo\n- describiendo situaciones en las cuales se puede usar fracciones\n- comparando fracciones de un mismo todo, de igual denominador",
+        "pagina": 238
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/basica/4_basico/matematica.json": {
+    "oa": 27,
+    "oa_cotejados": 23,
+    "correcciones": [
+      {
+        "codigo": "MA04 OA 02",
+        "anterior": "Describir y aplicar estrategias de cálculo mental:\n- conteo hacia delante y atrás\n- doblar y dividir por 2\n- por descomposición\n- usar el doble del doble para determinar las multiplicaciones hasta 10 x 10 y sus divisiones correspondientes.",
+        "nuevo": "Describir y aplicar estrategias de cálculo mental para determinar las multiplicaciones hasta 10 · 10 y sus divisiones correspondientes:\n- conteo hacia delante y atrás\n- doblar y dividir por 2\n- por descomposición\n- usar el doble del doble"
+      },
+      {
+        "codigo": "MA04 OA 05",
+        "anterior": "Demostrar que comprenden la multiplicación de números de tres dígitos por números de un dígito:\n- usando estrategias con o sin material concreto\n- utilizando las tablas de multiplicación\n- estimando productos\n- usando la propiedad distributiva de la multiplicación respecto de la suma\n- aplicando el algoritmo de la multiplicación\n- resolviendo problemas rutinarios.",
+        "nuevo": "Demostrar que comprenden la multiplicación de números de tres dígitos por números de un dígito:\n- usando estrategias con o sin material concreto\n- utilizando las tablas de multiplicación\n- estimando productos\n- usando la propiedad distributiva de la multiplicación respecto de la suma\n- aplicando el algoritmo de la multiplicación\n- resolviendo problemas rutinarios"
+      },
+      {
+        "codigo": "MA04 OA 06",
+        "anterior": "Demostrar que comprenden la división con dividendos de dos dígitos y divisores de un dígito:\n- usando estrategias para dividir, con o sin material concreto\n- utilizando la relación que existe entre la división y la multiplicación\n- estimando el cociente\n- aplicando la estrategia por descomposición del dividendo\n- aplicando el algoritmo de la división.",
+        "nuevo": "Demostrar que comprenden la división con dividendos de dos dígitos y divisores de un dígito:\n- usando estrategias para dividir, con o sin material concreto\n- utilizando la relación que existe entre la división y la multiplicación\n- estimando el cociente\n- aplicando la estrategia por descomposición del dividendo\n- aplicando el algoritmo de la división"
+      },
+      {
+        "codigo": "MA04 OA 11",
+        "anterior": "Describir y representar decimales (décimos y centésimos):\n- representándolos en forma concreta, pictórica y simbólica, de manera manual y/o con software educativo\n- comparándolos y ordenándolos hasta la centésima.",
+        "nuevo": "Describir y representar decimales (décimos y centésimos):\n- representándolos en forma concreta, pictórica y simbólica, de manera manual y/o con software educativo\n- comparándolos y ordenándolos hasta la centésima"
+      },
+      {
+        "codigo": "MA04 OA 15",
+        "anterior": "Describir la localización absoluta de un objeto en un mapa simple con coordenadas informales (por ejemplo con letras y números), y la localización relativa en relación a otros objetos.",
+        "nuevo": "Describir la localización absoluta de un objeto en un mapa simple con coordenadas informales (por ejemplo: con letras y números) y la localización relativa con relación a otros objetos."
+      },
+      {
+        "codigo": "MA04 OA 16",
+        "anterior": "Determinar las vistas de figuras 3D, desde el frente, desde el lado y desde arriba.",
+        "nuevo": "Determinar las vistas de figuras 3D desde el frente, desde el lado y desde arriba."
+      },
+      {
+        "codigo": "MA04 OA 17",
+        "anterior": "Demostrar que comprenden una línea de simetría:\n- identificando figuras simétricas 2D\n- creando figuras simétricas 2D\n- dibujando una o más líneas de simetría en figuras 2D\n- usando software geométrico.",
+        "nuevo": "Demostrar que comprenden una línea de simetría:\n- identificando figuras simétricas 2D\n- creando figuras simétricas 2D\n- dibujando una o más líneas de simetría en figuras 2D\n- usando software geométrico"
+      },
+      {
+        "codigo": "MA04 OA 24",
+        "anterior": "Demostrar que comprenden el concepto de volumen de un cuerpo:\n- seleccionando una unidad no estandarizada para medir el volumen de un cuerpo\n- reconociendo que el volumen se mide en unidades de cubo\n- midiendo y registrando el volumen en unidades de cubo\n- usando software geométrico.",
+        "nuevo": "Demostrar que comprenden el concepto de volumen de un cuerpo:\n- seleccionando una unidad no estandarizada para medir el volumen de un cuerpo\n- reconociendo que el volumen se mide en unidades de cubo\n- midiendo y registrando el volumen en unidades de cubo\n- usando software geométrico"
+      },
+      {
+        "codigo": "MA04 OA 25",
+        "anterior": "Realizar encuestas, analizar los datos, comparar con los resultados de muestras aleatorias, usando tablas y gráficos.",
+        "nuevo": "Realizar encuestas, analizar los datos y comparar con los resultados de muestras aleatorias, usando tablas y gráficos."
+      },
+      {
+        "codigo": "MA04 OA 27",
+        "anterior": "Leer e interpretar pictogramas y gráficos de barra simple con escala, y comunicar sus conclusiones.",
+        "nuevo": "Leer e interpretar pictogramas y gráficos de barra simple con escala y comunicar sus conclusiones."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA04 OAH a",
+      "MA04 OAH b",
+      "MA04 OAH c",
+      "MA04 OAH d",
+      "MA04 OAH e",
+      "MA04 OAH f",
+      "MA04 OAH g",
+      "MA04 OAH h",
+      "MA04 OAH i",
+      "MA04 OAH j",
+      "MA04 OAH k",
+      "MA04 OAH l",
+      "MA04 OAH m",
+      "MA04 OAH n"
+    ],
+    "pendientes": [
+      {
+        "codigo": "MA04 OA 01",
+        "anterior": "Representar y describir números del 0 al 10 000:\n- contándolos de 10 en 10, de 100 en 100, de 1 000 en 1 000\n- leyéndolos y escribiéndolos\n- representándolos en forma concreta, pictórica y simbólica\n- comparándolos y ordenándolos en la recta numérica o la tabla posicional\n- identificando el valor posicional de los dígitos hasta la decena de mil\n- componiendo y descomponiendo números naturales hasta 10 000 en forma aditiva, de acuerdo a su valor posicional.",
+        "pdf_extraido": "Representar y describir números del 0 al 10 000:\n- contándolos de 10 en 10, de 100 en 100, de 1 000 en 1 000\n- leyéndolos y escribiéndolos\n- representándolos en forma concreta, pictórica y simbólica\n- comparándolos y ordenándolos en la recta numérica o la tabla posicional\n- identificando el valor posicional de los dígitos hasta la decena de mil\n- componiendo y descomponiendo números naturales hasta 10 000 en forma aditiva, de acuerdo a su valor posicional",
+        "pagina": 243
+      },
+      {
+        "codigo": "MA04 OA 03",
+        "anterior": "Demostrar que comprenden la adición y la sustracción de números hasta 1 000:\n- usando estrategias personales para realizar estas operaciones\n- descomponiendo los números involucrados\n- estimando sumas y diferencias\n- resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones\n- aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo.",
+        "pdf_extraido": "Demostrar que comprenden la adición y la sustracción de números hasta 1 000:\n- usando estrategias personales para realizar estas operaciones\n- descomponiendo los números involucrados\n- estimando sumas y diferencias\n- resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones\n- aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo",
+        "pagina": 243
+      },
+      {
+        "codigo": "MA04 OA 08",
+        "anterior": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2:\n- explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica\n- describiendo situaciones en las cuales se puede usar fracciones\n- mostrando que una fracción puede tener representaciones diferentes\n- comparando y ordenando fracciones (por ejemplo: 1/100, 1/8, 1/5, 1/4, 1/2) con material concreto y pictórico.",
+        "pdf_extraido": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2:\n- explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica\n- describiendo situaciones en las cuales se puede usar fracciones\n- mostrando que una fracción puede tener representaciones diferentes\n- comparando y ordenando fracciones (por ejemplo: 1 100 , 1 8 , 1 5 , 1 4 , 1 2 ) con material concreto y pictórico",
+        "pagina": 244
+      },
+      {
+        "codigo": "MA04 OA 23",
+        "anterior": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado:\n- reconociendo que el área de una superficie se mide en unidades cuadradas\n- seleccionando y justificando la elección de la unidad estandarizada (cm² y m²)\n- determinando y registrando el área en cm² y m² en contextos cercanos\n- construyendo diferentes rectángulos para un área dada (cm² y m²) para mostrar que distintos rectángulos pueden tener la misma área\n- usando software geométrico.",
+        "pdf_extraido": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado:\n- reconociendo que el área de una superficie se mide en unidades cuadradas\n- seleccionando y justificando la elección de la unidad estandarizada (cm2 y m2)\n- determinando y registrando el área en cm2 y m2 en contextos cercanos\n- construyendo diferentes rectángulos para un área dada (cm2 y m2), para mostrar que distintos rectángulos pueden tener la misma área\n- usando software geométrico",
+        "pagina": 245
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/basica/5_basico/matematica.json": {
+    "oa": 27,
+    "oa_cotejados": 26,
+    "correcciones": [
+      {
+        "codigo": "MA05 OA 01",
+        "anterior": "Representar y describir números naturales de hasta más de 6 dígitos y menores que 1 000 millones:\n- identificando el valor posicional de los dígitos\n- componiendo y descomponiendo números naturales en forma estándar y expandida aproximando cantidades\n- comparando y ordenando números naturales en este ámbito numérico\n- dando ejemplos de estos números naturales en contextos reales",
+        "nuevo": "Representar y describir números naturales de hasta más de 6 dígitos y menores que 1.000 millones:\n- identificando el valor posicional de los dígitos\n- componiendo y descomponiendo números naturales en forma estándar y expandida aproximando cantidades\n- comparando y ordenando números naturales en este ámbito numérico\n- dando ejemplos de estos números naturales en contextos reales"
+      },
+      {
+        "codigo": "MA05 OA 03",
+        "anterior": "Demostrar que comprenden la multiplicación de números naturales de dos dígitos por números naturales de dos dígitos:\n- estimando productos\n- aplicando estrategias de cálculo mental\n- resolviendo problemas rutinarios y no rutinarios aplicando el algoritmo",
+        "nuevo": "Demostrar que comprenden la multiplicación de números naturales de dos dígitos por números naturales de dos dígitos:\n- estimando productos\n- aplicando estrategias de cálculo mental\n- resolviendo problemas rutinarios y no rutinarios, aplicando el algoritmo"
+      },
+      {
+        "codigo": "MA05 OA 06",
+        "anterior": "Resolver problemas rutinarios y no rutinarios que involucren las cuatro operaciones y combinaciones de ellas:\n- que incluyan situaciones con dinero\n- usando la calculadora y el computador en ámbitos numéricos superiores al 10 000",
+        "nuevo": "Resolver problemas rutinarios y no rutinarios que involucren las cuatro operaciones y combinaciones de ellas:\n- que incluyan situaciones con dinero\n- usando la calculadora y el computador en ámbitos numéricos superiores al 10.000"
+      },
+      {
+        "codigo": "MA05 OA 07",
+        "anterior": "Demostrar que comprenden las fracciones propias:\n- representándolas de manera concreta, pictórica y simbólica\n- creando grupos de fracciones equivalentes -simplificando y amplificando- de manera concreta, pictórica y simbólica, de forma manual y/o con software educativo\n- comparando fracciones propias con igual y distinto denominador de manera concreta, pictórica y simbólica",
+        "nuevo": "Demostrar que comprenden las fracciones propias:\n- representándolas de manera concreta, pictórica y simbólica\n- creando grupos de fracciones equivalentes –simplificando y amplificando– de manera concreta, pictórica y simbólica, de forma manual y/o con software educativo\n- comparando fracciones propias con igual y distinto denominador de manera concreta, pictórica y simbólica"
+      },
+      {
+        "codigo": "MA05 OA 22",
+        "anterior": "Calcular áreas de triángulos, de paralelogramos y de trapecios, y estimar áreas de figuras irregulares aplicando las siguientes estrategias:\n- conteo de cuadrículas\n- comparación con el área de un rectángulo\n- completar figuras por traslación",
+        "nuevo": "Calcular áreas de triángulos, de paralelogramos y de trapecios, y estimar áreas de figuras irregulares, aplicando las siguientes estrategias:\n- conteo de cuadrículas\n- comparación con el área de un rectángulo\n- completar figuras por traslación"
+      },
+      {
+        "codigo": "MA05 OA 24",
+        "anterior": "Describir la posibilidad de ocurrencia de un evento en base a un experimento aleatorio, empleando los términos seguro; posible; poco posible; imposible.",
+        "nuevo": "Describir la posibilidad de ocurrencia de un evento por sobre la base de un experimento aleatorio, empleando los términos seguro – posible - poco posible - imposible."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA05 OAH a",
+      "MA05 OAH b",
+      "MA05 OAH c",
+      "MA05 OAH d",
+      "MA05 OAH e",
+      "MA05 OAH f",
+      "MA05 OAH g",
+      "MA05 OAH h",
+      "MA05 OAH i",
+      "MA05 OAH j",
+      "MA05 OAH k",
+      "MA05 OAH l",
+      "MA05 OAH m",
+      "MA05 OAH n"
+    ],
+    "pendientes": [
+      {
+        "codigo": "MA05 OA 05",
+        "anterior": "Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda.",
+        "pdf_extraido": "Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda.\n- usando la propiedad distributiva de la multiplicación respecto de la suma\n- aplicando el algoritmo de la multiplicación\n- resolviendo problemas rutinarios",
+        "pagina": 249
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/basica/6_basico/matematica.json": {
+    "oa": 24,
+    "oa_cotejados": 24,
+    "correcciones": [
+      {
+        "codigo": "MA06 OA 01",
+        "anterior": "Demostrar que comprenden los factores y múltiplos:\n- determinando los múltiplos y factores de números naturales menores de 100\n- identificando números primos y compuestos\n- resolviendo problemas que involucran múltiplos",
+        "nuevo": "Demostrar que comprenden los factores y los múltiplos:\n- determinando los múltiplos y los factores de números naturales menores de\n- identificando números primos y compuestos\n- resolviendo problemas que involucran múltiplos"
+      },
+      {
+        "codigo": "MA06 OA 02",
+        "anterior": "Realizar cálculos que involucren las cuatro operaciones en el contexto de la resolución de problemas, utilizando la calculadora en ámbitos superiores a 10000.",
+        "nuevo": "Realizar cálculos que involucren las cuatro operaciones en el contexto de la resolución de problemas, utilizando la calculadora en ámbitos superiores a 10 000."
+      },
+      {
+        "codigo": "MA06 OA 05",
+        "anterior": "Demostrar que comprenden las fracciones y números mixtos:\n- identificando y determinando equivalencias entre fracciones impropias y números mixtos, usando material concreto y representaciones pictóricas de manera manual y/o con software educativo\n- representando estos números en la recta numérica",
+        "nuevo": "Demostrar que comprenden las fracciones y los números mixtos:\n- identificando y determinando equivalencias entre fracciones impropias y números mixtos, usando material concreto y representaciones pictóricas de manera manual y/o con software educativo\n- representando estos números en la recta numérica"
+      },
+      {
+        "codigo": "MA06 OA 11",
+        "anterior": "Resolver ecuaciones de primer grado con una incógnita, utilizando estrategias como:\n- usando una balanza\n- usar la descomposición y la correspondencia 1 a 1 entre los términos en cada lado de la ecuación y aplicando procedimientos formales de resolución",
+        "nuevo": "Resolver ecuaciones de primer grado con una incógnita, utilizando estrategias como:\n- usar una balanza\n- usar la descomposición y la correspondencia 1 a 1 entre los términos en cada lado de la ecuación y aplicando procedimientos formales de resolución."
+      },
+      {
+        "codigo": "MA06 OA 12",
+        "anterior": "Construir y comparar triángulos de acuerdo a la medida de sus lados y /o sus ángulos con instrumentos geométricos o software geométrico.",
+        "nuevo": "Construir y comparar triángulos de acuerdo a la medida de sus lados y/o sus ángulos con instrumentos geométricos o software geométrico."
+      },
+      {
+        "codigo": "MA06 OA 14",
+        "anterior": "Realizar teselados de figuras 2D usando traslaciones, reflexiones y rotaciones.",
+        "nuevo": "Realizar teselados de figuras 2D, usando traslaciones, reflexiones y rotaciones."
+      },
+      {
+        "codigo": "MA06 OA 17",
+        "anterior": "Demostrar de manera concreta, pictórica y simbólica que la suma de los ángulos interiores de un triángulo es 180º y de un cuadrilátero es 360º.",
+        "nuevo": "Demostrar de manera concreta, pictórica y simbólica que la suma de los ángulos interiores de un triángulo es 180º y de un cuadrilátero es 360o ."
+      },
+      {
+        "codigo": "MA06 OA 18",
+        "anterior": "Calcular la superficie de cubos y paralelepípedos expresando el resultado en cm 2 y m 2 .",
+        "nuevo": "Calcular la superficie de cubos y paralelepípedos, expresando el resultado en cm2 y m2 ."
+      },
+      {
+        "codigo": "MA06 OA 19",
+        "anterior": "Calcular el volumen de cubos y paralelepípedos, expresando el resultado en cm 3 , m 3 y mm 3 .",
+        "nuevo": "Calcular el volumen de cubos y paralelepípedos, expresando el resultado en cm3, m3 y mm3."
+      },
+      {
+        "codigo": "MA06 OA 20",
+        "anterior": "Estimar y medir ángulos usando el transportador, expresando las mediciones en grados.",
+        "nuevo": "Estimar y medir ángulos, usando el transportador y expresando las mediciones en grados."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA06 OAH a",
+      "MA06 OAH b",
+      "MA06 OAH c",
+      "MA06 OAH d",
+      "MA06 OAH e",
+      "MA06 OAH f",
+      "MA06 OAH g",
+      "MA06 OAH h",
+      "MA06 OAH i",
+      "MA06 OAH j",
+      "MA06 OAH k",
+      "MA06 OAH l",
+      "MA06 OAH m",
+      "MA06 OAH n"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
