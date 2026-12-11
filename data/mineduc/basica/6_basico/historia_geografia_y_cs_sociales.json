@@ -13,7 +13,162 @@
     "asignatura": "Historia, Geografía y Ciencias Sociales",
     "source_url": "https://www.curriculumnacional.cl/curriculum/1o-6o-basico/historia-geografia-ciencias-sociales/6-basico"
   },
-  "objetivos_habilidad": [],
+  "objetivos_habilidad": [
+    {
+      "id": "HI06 OAH a",
+      "numero_oficial": "a",
+      "descripcion": "Representar e interpretar secuencias cronológicas mediante líneas de tiempo simples y paralelas, e identificar períodos y acontecimientos simultáneos.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH b",
+      "numero_oficial": "b",
+      "descripcion": "Aplicar conceptos relacionados con el tiempo (años, décadas, siglos, períodos, hitos) y utilizarlos en relación con la historia de Chile.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH c",
+      "numero_oficial": "c",
+      "descripcion": "Analizar elementos de continuidad y de cambio en procesos, entre períodos históricos y en relación con la actualidad, considerando aspectos sociales, políticos, culturales y económicos.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH d",
+      "numero_oficial": "d",
+      "descripcion": "Usar herramientas geográficas para ubicar, caracterizar y relacionar elementos del espacio geográfico, como regiones, climas, paisajes, población, recursos y riesgos naturales.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH e",
+      "numero_oficial": "e",
+      "descripcion": "Obtener información sobre el pasado y el presente a partir de diversas fuentes primarias y secundarias, identificando el contexto histórico e infiriendo la intención o la función original de estas fuentes.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH f",
+      "numero_oficial": "f",
+      "descripcion": "Investigar sobre temas del nivel y aplicar distintas estrategias para registrar y organizar la información obtenida de dos o más fuentes sobre un tema (como organizadores gráficos, tablas, lista de ideas principales y esquemas, entre otros).",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH g",
+      "numero_oficial": "g",
+      "descripcion": "Contrastar información a partir de dos fuentes históricas y/o geográficas distintas, por medio de preguntas dirigidas, y extraer conclusiones.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH h",
+      "numero_oficial": "h",
+      "descripcion": "Formular y responder preguntas para profundizar sobre temas de su interés, con relación al pasado, al presente o al entorno geográfico.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH i",
+      "numero_oficial": "i",
+      "descripcion": "Fundamentar opiniones frente a temas estudiados en el nivel, utilizando fuentes, datos y evidencia.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH j",
+      "numero_oficial": "j",
+      "descripcion": "Comparar distintos puntos de vista respecto de un mismo tema.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH k",
+      "numero_oficial": "k",
+      "descripcion": "Evaluar posibles soluciones frente a un problema o proyecto y justificar su elección.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH l",
+      "numero_oficial": "l",
+      "descripcion": "Explicar las causas de un proceso histórico, reconociendo su carácter multicausal.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 176,
+        "pagina_impresa": 174,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH m",
+      "numero_oficial": "m",
+      "descripcion": "Participar en conversaciones grupales, expresando opiniones fundamentadas, respetando puntos de vista y formulando preguntas relacionadas con el tema.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 177,
+        "pagina_impresa": 175,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "HI06 OAH n",
+      "numero_oficial": "n",
+      "descripcion": "Presentar, en forma oral, visual o escrita, temas históricos o geográficos del nivel, organizando la exposición o el informe con una estructura adecuada, incorporando el material de apoyo pertinente y respondiendo preguntas de la audiencia.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 177,
+        "pagina_impresa": 175,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    }
+  ],
   "objetivos_actitud": [],
   "unidades": [
     {
@@ -26,55 +181,109 @@
           "id": "HI6B-OA-01",
           "codigo_oficial": "HI06 OA 01",
           "descripcion": "Explicar los múltiples antecedentes de la independencia de las colonias americanas y reconocer que la independencia de Chile se enmarca en un proceso continental.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-02",
           "codigo_oficial": "HI06 OA 02",
-          "descripcion": "Explicar el desarrollo del proceso de independencia de Chile, considerando actores y bandos que se enfrentaron, hombres y mujeres destacados, avances y retrocesos de la causa patriota y algunos acontecimientos significativos, como la celebración del cabildo abierto de 1810 y la formación de la Primera Junta Nacional de Gobierno, la elección del primer Congreso Nacional, las batallas de Rancagua, Chacabuco y Maipú, y la Declaración de la Independencia, entre otros.",
-          "eje": "Historia"
+          "descripcion": "Explicar el desarrollo del proceso de independencia de Chile, considerando actores y bandos que se enfrentaron, hombres y mujeres destacados, avances y retrocesos de la causa patriota, y algunos acontecimientos significativos, como la celebración del cabildo abierto de 1810 y la formación de la Primera Junta Nacional de Gobierno, la elección del primer Congreso Nacional, las batallas de Rancagua, Chacabuco y Maipú, y la Declaración de la Independencia, entre otros.",
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-03",
           "codigo_oficial": "HI06 OA 03",
           "descripcion": "Describir algunos hitos y procesos de la organización de la república, incluyendo las dificultades y los desafíos que implicó organizar en Chile una nueva forma de gobierno, el surgimiento de grupos con diferentes ideas políticas (conservadores y liberales), las características de la Constitución de 1833 y el impacto de las reformas realizadas por los liberales en la segunda mitad del siglo XIX.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-04",
           "codigo_oficial": "HI06 OA 04",
           "descripcion": "Investigar sobre algunos aspectos culturales del siglo XIX, como los avances en educación y la fundación de instituciones, el aporte de intelectuales y científicos nacionales (por ejemplo, Diego Barros Arana, Benjamín Vicuña Mackenna, José Victorino Lastarria) y extranjeros (por ejemplo, Andrés Bello, Claudio Gay, Charles Darwin y María Graham), las primeras mujeres en obtener títulos universitarios y el impacto en la sociedad de la llegada del ferrocarril y de otros avances tecnológicos, entre otros.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-05",
           "codigo_oficial": "HI06 OA 05",
           "descripcion": "Describir cómo se conformó el territorio de Chile durante el siglo XIX, considerando colonizaciones europeas, la incorporación de Isla de Pascua, la ocupación de la Araucanía, la Guerra del Pacífico y diversos conflictos bélicos, entre otros factores.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-06",
           "codigo_oficial": "HI06 OA 06",
-          "descripcion": "Caracterizar los principales aspectos que definieron el período de riqueza aportada por la explotación del salitre, considerando la expansión económica y el inicio de la \"cuestión social\".",
-          "eje": "Historia"
+          "descripcion": "Caracterizar los principales aspectos que definieron el período de riqueza aportada por la explotación del salitre, considerando la expansión económica y el inicio de la “cuestión social”.",
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-07",
           "codigo_oficial": "HI06 OA 07",
-          "descripcion": "Explicar y dar ejemplos de la progresiva democratización de la sociedad durante el siglo XX, considerando el acceso creciente al voto, la participación de la mujer en la vida pública y el acceso a la educación ya la cultura, entre otros.",
-          "eje": "Historia"
+          "descripcion": "Explicar y dar ejemplos de la progresiva democratización de la sociedad durante el siglo XX, considerando el acceso creciente al voto, la participación de la mujer en la vida pública y el acceso a la educación y a la cultura, entre otros.",
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 178,
+            "pagina_impresa": 176,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-08",
           "codigo_oficial": "HI06 OA 08",
           "descripcion": "Comparar diferentes visiones sobre el quiebre de la democracia en Chile, el régimen o dictadura militar y el proceso de recuperación de la democracia a fines del siglo XX, considerando los distintos actores, experiencias y puntos de vista, y el consenso actual con respecto al valor de la democracia.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-09",
           "codigo_oficial": "HI06 OA 09",
           "descripcion": "Explicar y dar ejemplos de aspectos que se mantienen y aspectos que han cambiado o se han desarrollado en la sociedad chilena a lo largo de su historia.",
-          "eje": "Historia"
+          "eje": "Historia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     },
@@ -88,31 +297,61 @@
           "id": "HI6B-OA-10",
           "codigo_oficial": "HI06 OA 10",
           "descripcion": "Identificar elementos constitutivos del territorio nacional, considerando la localización de Chile en el mundo y su carácter tricontinental.",
-          "eje": "Geografía"
+          "eje": "Geografía",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-11",
           "codigo_oficial": "HI06 OA 11",
           "descripcion": "Caracterizar geográficamente las regiones político-administrativas del país, destacando los rasgos físicos (como clima, relieve, hidrografía y vegetación) y humanos (como volumen y distribución de la población y actividades económicas) que les dan unidad.",
-          "eje": "Geografía"
+          "eje": "Geografía",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-12",
           "codigo_oficial": "HI06 OA 12",
           "descripcion": "Comparar diversos ambientes naturales en Chile (desértico, altiplánico, costero, mediterráneo, andino, frío y lluvioso, patagónico y polar), considerando como criterios las oportunidades y las dificultades que presentan y cómo las personas las han aprovechado y superado para vivir y desarrollarse.",
-          "eje": "Geografía"
+          "eje": "Geografía",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-13",
           "codigo_oficial": "HI06 OA 13",
           "descripcion": "Explicar las principales características físicas, humanas y económicas de su región y de su localidad.",
-          "eje": "Geografía"
+          "eje": "Geografía",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-14",
           "codigo_oficial": "HI06 OA 14",
           "descripcion": "Explicar cómo han influido los desastres naturales en el desarrollo de Chile durante su historia reciente, dando ejemplos de nivel nacional y regional (sismos, volcanismo, sequía, inundaciones y derrumbes, entre otros).",
-          "eje": "Geografía"
+          "eje": "Geografía",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     },
@@ -126,73 +365,145 @@
           "id": "HI6B-OA-15",
           "codigo_oficial": "HI06 OA 15",
           "descripcion": "Explicar algunos elementos fundamentales de la organización democrática de Chile, incluyendo:\n- la división de poderes del Estado\n- la representación mediante cargos de elección popular (concejales, alcaldes, diputados, senadores y Presidente)\n- la importancia de la participación ciudadana",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 179,
+            "pagina_impresa": 177,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-16",
           "codigo_oficial": "HI06 OA 16",
           "descripcion": "Reconocer que la Constitución Política de Chile establece la organización política del país y garantiza los derechos y las libertades de las personas, instaurando un sistema democrático.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-17",
           "codigo_oficial": "HI06 OA 17",
           "descripcion": "Comprender que todas las personas tienen derechos que deben ser respetados por los pares, la comunidad y el Estado, lo que constituye la base para vivir en una sociedad justa, y dar como ejemplo algunos artículos de la Constitución y de la Declaración Universal de los Derechos Humanos.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-18",
           "codigo_oficial": "HI06 OA 18",
           "descripcion": "Explicar que los derechos generan deberes y responsabilidades en las personas e instituciones, y lo importante que es cumplirlos para la convivencia social y el bien común.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-19",
           "codigo_oficial": "HI06 OA 19",
           "descripcion": "Proponer y fundamentar distintas formas en que la sociedad puede proteger a las personas de situaciones en las que no se respetan sus derechos.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-20",
           "codigo_oficial": "HI06 OA 20",
           "descripcion": "Demostrar actitudes cívicas con acciones en su vida diaria, como:\n- respetar a todas las personas (ejemplos: actuar considerando la igualdad de derechos, escuchar respetuosamente opiniones distintas, etc.)\n- contribuir a la buena convivencia (ejemplos: proponer posibles soluciones frente a un problema, usar el diálogo para plantear ideas a sus pares, alcanzar acuerdos, cooperar activamente en el logro de metas comunes, etc.)\n- actuar con honestidad y responsabilidad (ejemplos: hablar con la verdad, actuar de acuerdo a sus convicciones y de las responsabilidades que se deriven, cumplir las responsabilidades asumidas, evitar la copia textual y el plagio, etc.)\n- cuidar y valorar el patrimonio y el medioambiente (ejemplos: impulsar y participar en campañas de reciclaje, realizar acciones en la casa y en la escuela para ahorrar luz, agua y gas, etc.)",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-21",
           "codigo_oficial": "HI06 OA 21",
-          "descripcion": "Trabajar en equipo de manera efectiva para llevar a cabo una investigación u otro proyecto, asignando y asumiendo roles, cumpliendo las responsabilidades asignadas y los tiempos acordados, escuchando los argumentos de los demás, manifestando opiniones fundamentadas y llegando a un punto de vista común.",
-          "eje": "Formación ciudadana"
+          "descripcion": "Trabajar en equipo de manera efectiva para llevar a cabo una investigación u otro proyecto, asignando y asumiendo roles, cumpliendo las responsabilidades asignadas y los tiempos acordados, escuchando los argumentos de los demás, manifestando opiniones fundamentadas y llegando a puntos de vista en común.",
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-22",
           "codigo_oficial": "HI06 OA 22",
           "descripcion": "Participar en su comunidad, tomando parte en elecciones para una directiva de curso, evaluando las propuestas realizadas por los diferentes aspirantes y considerando la importancia de elegir personas responsables.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-23",
           "codigo_oficial": "HI06 OA 23",
           "descripcion": "Participar, mediante acciones concretas, en proyectos que impliquen aportes dentro de la escuela, la comunidad y la sociedad, como voluntariado y ayuda social, entre otros, ateniéndose a un plan y un presupuesto.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-24",
           "codigo_oficial": "HI06 OA 24",
           "descripcion": "Opinar y argumentar con fundamentos sobre temas de la asignatura u otros.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 180,
+            "pagina_impresa": 178,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-25",
           "codigo_oficial": "HI06 OA 25",
           "descripcion": "Evaluar posibles soluciones frente a un problema o proyecto y justificar su elección.",
-          "eje": "Formación ciudadana"
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 181,
+            "pagina_impresa": 179,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "HI6B-OA-26",
           "codigo_oficial": "HI06 OA 26",
-          "descripcion": "Informarse y opinar sobre temas relevantes y de su interés en el país y el mundo (política, medioambiente, deporte, arte y música, entre otros) por medio de periódicos y TlCs.",
-          "eje": "Formación ciudadana"
+          "descripcion": "Informarse y opinar sobre temas relevantes y de su interés en el país y el mundo (política, medioambiente, deporte, arte y música, entre otros) por medio de periódicos y TICs.",
+          "eje": "Formación ciudadana",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 181,
+            "pagina_impresa": 179,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     }

@@ -1,0 +1,299 @@
+{
+  "data/mineduc/basica/1_basico/historia_geografia_y_cs_sociales.json": {
+    "oa": 15,
+    "oa_cotejados": 15,
+    "correcciones": [
+      {
+        "codigo": "HI01 OA 08",
+        "anterior": "Reconocer que los mapas y planos son formas de representar lugares.",
+        "nuevo": "Reconocer que los mapas y los planos son formas de representar lugares."
+      },
+      {
+        "codigo": "HI01 OA 09",
+        "anterior": "Identificar a Chile en mapas, incluyendo la cordillera de los Andes, el océano Pacífico, su región, su capital y su localidad.",
+        "nuevo": "Identificar a Chile en mapas, incluyendo la cordillera de los Andes, el océano Pacífico, la ciudad de Santiago, su región, su capital y su localidad."
+      },
+      {
+        "codigo": "HI01 OA 12",
+        "anterior": "Conocer cómo viven otros niños en diferentes partes del mundo por medio de imágenes y relatos, ubicando en un globo terráqueo o mapamundi los países donde habitan, y comparando su idioma, vestimenta, comida, fiestas, costumbres y principales tareas con las de niños chilenos.",
+        "nuevo": "Conocer cómo viven otros niños en diferentes partes del mundo por medio de imágenes y relatos, ubicando en un globo terráqueo o mapamundi los países donde habitan y comparando su idioma, vestimenta, comida, fiestas, costumbres y principales tareas con las de niños chilenos."
+      },
+      {
+        "codigo": "HI01 OA 13",
+        "anterior": "Mostrar actitudes y realizar acciones concretas en su entorno cercano (familia, escuela y comunidad) que reflejen:\n- Respeto al otro (ejemplos: escuchar atentamente al otro, tratar con cortesía a los demás, etc.).\n- Empatía (ejemplos: ayudar a los demás cuando sea necesario, no discriminar a otros por su aspecto o costumbres, etc.).\n- Responsabilidad (ejemplos: asumir encargos en su casa y su sala de clases, cuidar sus pertenencias y las de los demás, cuidar los espacios comunes, etc.).",
+        "nuevo": "Mostrar actitudes y realizar acciones concretas en su entorno cercano (familia, escuela y comunidad) que reflejen:\n- respeto al otro (ejemplos: escuchar atentamente al otro, tratar con cortesía a los demás, etc.)\n- empatía (ejemplos: ayudar a los demás cuando sea necesario, no discriminar a otros por su aspecto o costumbres, etc.)\n- responsabilidad (ejemplos: asumir encargos en su casa y en la sala de clases, cuidar sus pertenencias y la de los demás, cuidar los espacios comunes, etc.)"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/historia_geografia_y_cs_sociales.json": {
+    "oa": 16,
+    "oa_cotejados": 16,
+    "correcciones": [
+      {
+        "codigo": "HI02 OA 01",
+        "anterior": "Describir los modos de vida de algunos pueblos originarios de Chile en el periodo precolombino, incluyendo ubicación geográfica, medio natural en que habitaban, vida nómada o sedentaria, roles de hombres y mujeres, herramientas y tecnología, principales actividades, vivienda, costumbres, idioma, creencias, alimentación y fiestas, entre otros.",
+        "nuevo": "Describir los modos de vida de algunos pueblos originarios de Chile en el período precolombino, incluyendo ubicación geográfica, medio natural en que habitaban, vida nómade o sedentaria, roles de hombres y mujeres, herramientas y tecnología, principales actividades, vivienda, costumbres, idioma, creencias, alimentación y fiestas, entre otros."
+      },
+      {
+        "codigo": "HI02 OA 02",
+        "anterior": "Comparar el modo de vida y expresiones culturales de algunos pueblos indígenas presentes en Chile actual (como mapuche, aimara o rapa nui) con respecto al periodo precolombino, identificando aspectos de su cultura que se han mantenido hasta el presente y aspectos que han cambiado.",
+        "nuevo": "Comparar el modo de vida y expresiones culturales de pueblos indígenas presentes en Chile actual (como mapuche, aimara, rapa nui) con respecto al periodo precolombino, identificando aspectos de su cultura que se han mantenido hasta el presente y aspectos que han cambiado."
+      },
+      {
+        "codigo": "HI02 OA 04",
+        "anterior": "Reconocer y dar ejemplos de la influencia y aportes de inmigrantes de distintas naciones europeas, orientales, árabes y latinoamericanas a la diversidad de la sociedad chilena, a lo largo de su historia.",
+        "nuevo": "Reconocer y dar ejemplos de la influencia y los aportes de inmigrantes de distintas naciones europeas, orientales, árabes y latinoamericanas a la diversidad de la sociedad chilena, a lo largo de su historia."
+      },
+      {
+        "codigo": "HI02 OA 05",
+        "anterior": "Reconocer diversas expresiones del patrimonio cultural del país y de su región, tales como manifestaciones artísticas, tradiciones folclóricas, leyendas y tradiciones orales, costumbres familiares, creencias, idioma, construcciones, comidas típicas, fiestas, monumentos y sitios históricos.",
+        "nuevo": "Reconocer diversas expresiones del patrimonio cultural del país y de su región, como manifestaciones artísticas, tradiciones folclóricas, leyendas y tradiciones orales, costumbres familiares, creencias, idioma, construcciones, comidas típicas, fiestas, monumentos y sitios históricos."
+      },
+      {
+        "codigo": "HI02 OA 08",
+        "anterior": "Clasificar y caracterizar algunos paisajes de Chile según su ubicación en la zona norte, centro y sur del país, observando imágenes, utilizando diversas fuentes y un vocabulario geográfico adecuado (océano, río, cordillera de los Andes y de la Costa, desierto, valle, costa, volcán, archipiélago, isla, fiordo, lago, ciudad y pueblo, entre otros).",
+        "nuevo": "Clasificar y caracterizar algunos paisajes de Chile según su ubicación en la zona norte, centro y sur del país, observando imágenes, y utilizando diversas fuentes y un vocabulario geográfico adecuado (océano, río, cordillera de los Andes y de la Costa, desierto, valle, costa, volcán, archipiélago, isla, fiordo, lago, ciudad y pueblo, entre otros)."
+      },
+      {
+        "codigo": "HI02 OA 09",
+        "anterior": "Reconocer diversas expresiones del patrimonio natural de Chile y de su región, como paisajes, flora y fauna característica y parques nacionales, entre otros.",
+        "nuevo": "Reconocer diversas expresiones del patrimonio natural de Chile y de su región, como paisajes, flora y fauna característica, y parques nacionales, entre otros."
+      },
+      {
+        "codigo": "HI02 OA 12",
+        "anterior": "Mostrar actitudes y realizar acciones concretas en su entorno cercano (familia, escuela y comunidad) que reflejen:\n- respeto al otro (interactuar con cortesía, cuidar espacios comunes, respetar la propiedad de los demás, etc.);\n- responsabilidad (ejemplos: cumplir con sus deberes escolares, asumir encargos en el hogar y dentro de la sala de clases, etc.);\n- tolerancia (ejemplos: respetar opiniones diversas, no discriminar a otros por su aspecto o costumbres, etc.);\n- empatía (ejemplos: integrar a los demás en sus juegos y actividades, ayudar a los otros, etc.).",
+        "nuevo": "Mostrar actitudes y realizar acciones concretas en su entorno cercano (familia, escuela y comunidad) que reflejen:\n- respeto al otro (interactuar con cortesía, cuidar espacios comunes, respetar la propiedad de los demás, etc.)\n- responsabilidad (ejemplos: cumplir con sus deberes escolares, asumir encargos en el hogar y dentro de la sala de clases, etc.)\n- tolerancia (ejemplos: respetar opiniones diversas, no discriminar a otros por su aspecto o costumbres, etc.)\n- empatía (ejemplos: integrar a los demás en sus juegos y actividades, ayudar a los otros, etc.)"
+      },
+      {
+        "codigo": "HI02 OA 13",
+        "anterior": "Mantener una conducta honesta en la vida cotidiana, en los juegos y en el trabajo escolar, hablando con la verdad, respetando las reglas de los juegos sin hacer trampa, y reconociendo sus errores y sus acciones, entre otros.",
+        "nuevo": "Mantener una conducta honesta en la vida cotidiana, en los juegos y en el trabajo escolar, hablando con la verdad, respetando las reglas de los juegos sin hacer trampa y reconociendo sus errores y sus acciones, entre otros."
+      },
+      {
+        "codigo": "HI02 OA 14",
+        "anterior": "Conocer, proponer, aplicar y explicar la importancia de algunas normas necesarias para:\n- cuidarse, cuidar a otros y evitar situaciones de riesgo (como seguridad vial, vías de evacuación, adaptaciones para discapacitados, zonas de silencio, etc.);\n- organizar un ambiente propicio al aprendizaje y acogedor para todos (por ejemplo, respetar los turnos, cuidar el espacio y las pertenencias comunes y de sus pares, etc.);\n- cuidar el patrimonio y el medioambiente.",
+        "nuevo": "Conocer, proponer, aplicar y explicar la importancia de algunas normas necesarias para:\n- cuidarse, cuidar a otros y evitar situaciones de riesgo (como seguridad vial, vías de evacuación, adaptaciones para discapacitados, zonas de silencio, etc.)\n- organizar un ambiente propicio al aprendizaje y acogedor para todos (por ejemplo, respetar los turnos, cuidar el espacio y las pertenencias comunes y de sus pares, etc.)\n- cuidar el patrimonio y el medioambiente"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidades",
+        "extraidas": 9,
+        "esperadas": 8,
+        "fuente": [
+          {
+            "n": "a",
+            "text": "Secuenciar cronológicamente eventos significativos ocurridos en la escuela o la comunidad durante el año y leer líneas de tiempo simples.",
+            "page": 158
+          },
+          {
+            "n": "b",
+            "text": "Aplicar conceptos relacionados con el tiempo (pasado, presente, futuro, días, semanas, meses, años, antiguamente, este año, el año pasado, el año próximo).",
+            "page": 158
+          },
+          {
+            "n": "c",
+            "text": "Identificar elementos de continuidad y cambio entre modos de vida del pasado y del presente.",
+            "page": 158
+          },
+          {
+            "n": "d",
+            "text": "Leer y comunicar información geográfica mediante distintas herramientas (planos, mapas, globos terráqueos y diagramas).",
+            "page": 158
+          },
+          {
+            "n": "e",
+            "text": "Orientarse en el espacio, utilizando categorías de ubicación relativa (derecha, izquierda, lejos, cerca) y asociando referentes locales (cordillera, cerro, mar u otros) a los puntos cardinales.",
+            "page": 158
+          },
+          {
+            "n": "f",
+            "text": "Obtener información explícita sobre el pasado y el presente a partir de imágenes y de fuentes escritas y orales dadas (narraciones, relatos históricos, leyendas, imágenes, mapas y preguntas a adultos cercanos), mediante preguntas dirigidas.",
+            "page": 158
+          },
+          {
+            "n": "g",
+            "text": "Formular opiniones justificadas sobre temas de su interés.",
+            "page": 158
+          },
+          {
+            "n": "h",
+            "text": "Participar en conversaciones grupales, respetando turnos y otros puntos de vista.",
+            "page": 158
+          },
+          {
+            "n": "i",
+            "text": "Presentar temas dados en forma oral, visual o escrita, incorporando material de apoyo.",
+            "page": 158
+          }
+        ]
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/basica/3_basico/historia_geografia_y_cs_sociales.json": {
+    "oa": 16,
+    "oa_cotejados": 16,
+    "correcciones": [
+      {
+        "codigo": "HI03 OA 05",
+        "anterior": "Investigar sobre algún tema de su interés con relación a las civilizaciones estudiadas (como los héroes, los dioses, las ciudades, las viviendas, la vestimenta, las herramientas tecnológicas y la esclavitud, entre otros) por medio de diferentes fuentes (libros, fuentes gráficas, TIC) y comunicar lo aprendido.",
+        "nuevo": "Investigar sobre algún tema de su interés con relación a las civilizaciones estudiadas (como los héroes, los dioses, las ciudades, las viviendas, la vestimenta, las herramientas tecnológicas y la esclavitud, entre otros) por medio de diferentes fuentes (libros, fuentes gráficas, TICs) y comunicar lo aprendido."
+      },
+      {
+        "codigo": "HI03 OA 08",
+        "anterior": "Identificar y ubicar en mapas las principales zonas climáticas del mundo y dar ejemplos de distintos paisajes que pueden encontrarse en estas zonas y de cómo las personas han elaborado diferentes estrategias para habitarlos.",
+        "nuevo": "Identificar y ubicar en mapas las principales zonas climáticas del mundo, y dar ejemplos de distintos paisajes que pueden encontrarse en estas zonas y de cómo las personas han elaborado diferentes estrategias para habitarlos."
+      },
+      {
+        "codigo": "HI03 OA 12",
+        "anterior": "Mostrar actitudes y realizar acciones concretas en su entorno cercano (familia, escuela y comunidad) que reflejen valores y virtudes ciudadanas, como:\n- la tolerancia y el respeto al otro (ejemplos: respetar las opiniones distintas a las propias, mostrar disposición al diálogo, respetar expresiones de diversidad, como diferentes costumbres, creencias, origen étnico, nacionalidad, etc.)\n- la empatía (ejemplos: demostrar cortesía con los demás, escuchar al otro, ayudar a quien lo necesite, etc.).",
+        "nuevo": "Mostrar actitudes y realizar acciones concretas en su entorno cercano (familia, escuela y comunidad) que reflejen valores y virtudes ciudadanas, como:\n- la tolerancia y el respeto al otro (ejemplos: respetar las opiniones distintas a las propias, mostrar disposición al diálogo, respetar expresiones de diversidad, como diferentes costumbres, creencias, origen étnico, nacionalidad, etc.)\n- la empatía (ejemplos: demostrar cortesía con los demás, escuchar al otro, ayudar a quien lo necesite, etc.)"
+      },
+      {
+        "codigo": "HI03 OA 15",
+        "anterior": "Investigar y comunicar sus resultados sobre algunas instituciones públicas y privadas (como Junaeb, Sernac, SII, BancoEstado, instituciones de previsión y de salud, universidades, Hogar de Cristo y fundaciones, entre otras), identificando el servicio que prestan en la comunidad y los diferentes trabajos que realizan las personas que se desempeñan en ellas.",
+        "nuevo": "Investigar y comunicar sus resultados sobre algunas instituciones públicas y privadas (como Junaeb, Sernac, SII, Banco Estado, instituciones de previsión y salud, universidades, Hogar de Cristo y fundaciones, entre otras), identificando el servicio que prestan en la comunidad y los diferentes trabajos que realizan las personas que se desempeñan en ellas."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "HI03 OAH a",
+      "HI03 OAH b",
+      "HI03 OAH c",
+      "HI03 OAH d",
+      "HI03 OAH e",
+      "HI03 OAH f",
+      "HI03 OAH g",
+      "HI03 OAH h",
+      "HI03 OAH i"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/historia_geografia_y_cs_sociales.json": {
+    "oa": 18,
+    "oa_cotejados": 18,
+    "correcciones": [
+      {
+        "codigo": "HI04 OA 05",
+        "anterior": "Investigar en diversas fuentes (imágenes, medios audiovisuales, TICs, gráficos, textos y otras) sobre algunos temas relacionados con el presente de los pueblos indígenas americanos; por ejemplo, el protagonismo que tienen hoy, la influencia de las civilizaciones maya, azteca e inca sobre la cultura y la sociedad de los países actuales, situados donde ellos se desarrollaron, y su influencia en las comidas y en la lengua que empleamos en la actualidad, entre otros.",
+        "nuevo": "Investigar en diversas fuentes (imágenes, medios audiovisuales, TICs, gráficos, textos y otras) sobre algunos temas relacionados con el presente de los pueblos indígenas americanos; por ejemplo, el protagonismo que tienen hoy, la influencia de las civilizaciones maya, azteca e inca sobre la cultura y la sociedad de los países actuales situados donde ellos se desarrollaron, y su influencia en las comidas y en la lengua que empleamos en la actualidad, entre otros."
+      },
+      {
+        "codigo": "HI04 OA 12",
+        "anterior": "Reconocer sus principales derechos en situaciones de la vida cotidiana, como el derecho a la educación, a contar con alimentación, vivienda, recreo y servicios médicos adecuados, a expresarse, a ser protegido contra el abandono y la crueldad, y a no trabajar antes de la edad apropiada; y dar ejemplos de cómo se pueden ejercer y proteger esos derechos.",
+        "nuevo": "Reconocer sus principales derechos en situaciones de la vida cotidiana, como el derecho a la educación, a contar con alimentación, vivienda, recreo y servicios médicos adecuados, a expresarse, a ser protegido contra el abandono y la crueldad, y a no trabajar antes de la edad apropiada, y dar ejemplos de cómo se pueden ejercer y proteger esos derechos."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "HI04 OAH a",
+      "HI04 OAH b",
+      "HI04 OAH c",
+      "HI04 OAH d",
+      "HI04 OAH e",
+      "HI04 OAH f",
+      "HI04 OAH g",
+      "HI04 OAH h",
+      "HI04 OAH i",
+      "HI04 OAH j"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/historia_geografia_y_cs_sociales.json": {
+    "oa": 22,
+    "oa_cotejados": 22,
+    "correcciones": [
+      {
+        "codigo": "HI05 OA 12",
+        "anterior": "Investigar, describir y ubicarlos riesgos naturales que afectan a su localidad, como sismos, maremotos, inundaciones, derrumbes y volcanismo, e identificar formas en que la comunidad puede protegerse (construcciones antisísmicas, medidas de seguridad y evacuación en el hogar, en la escuela y en los distintos espacios públicos, entre otros).",
+        "nuevo": "Investigar, describir y ubicar los riesgos naturales que afectan a su localidad, como sismos, maremotos, inundaciones, derrumbes y volcanismo, e identificar formas en que la comunidad puede protegerse (construcciones antisísmicas, medidas de seguridad y evacuación en el hogar, en la escuela y en los distintos espacios públicos, entre otros)."
+      },
+      {
+        "codigo": "HI05 OA 14",
+        "anterior": "Reconocer que los derechos generan deberes y responsabilidades en las personas y en el Estado, lo que, por ejemplo, se manifiesta en que:\n- las personas deben respetar los derechos de los demás\n- todas las personas deben respetar las leyes\n- el Estado debe asegurar que las personas puedan ejercer sus derechos (a la educación, a la protección de la salud, a la libertad de expresión, a la propiedad privada y a la igualdad ante la ley, entre otros)\n- el Estado debe asegurar los derechos de las personas a participar en la vida pública, como el derecho a formar organizaciones de participación social (fundaciones, juntas de vecinos, etc.), a participar en partidos políticos y el derecho a sufragio, entre otros",
+        "nuevo": "Reconocer que los derechos generan deberes y responsabilidades en las personas y en el Estado, lo que se manifiesta, por ejemplo, en que:\n- las personas deben respetar los derechos de los demás\n- todas las personas deben respetar las leyes\n- el Estado debe asegurar que las personas puedan ejercer sus derechos (a la educación, a la protección de la salud, a la libertad de expresión, a la propiedad privada y a la igualdad ante la ley, entre otros)\n- el Estado debe asegurar los derechos de las personas a participar en la vida pública, como el derecho a formar organizaciones de participación social (fundaciones, juntas de vecinos, etc.), a participar en partidos políticos y el derecho a sufragio, entre otros"
+      },
+      {
+        "codigo": "HI05 OA 17",
+        "anterior": "Participaren su comunidad, tomando parte en elecciones para una directiva de curso, asignando roles y funciones a cada cargo, y demostrando que entienden las responsabilidades que lleva consigo el desempeño de un cargo y la importancia de elegir personas que se estimen idóneas, para mantener una buena convivencia y una organización del curso que permita el trabajo escolar.",
+        "nuevo": "Participar en su comunidad, tomando parte en elecciones para una directiva de curso, asignando roles y funciones a cada cargo, y demostrando que entienden las responsabilidades que lleva consigo el desempeño de un cargo y la importancia de elegir personas que se estimen idóneas, para mantener una buena convivencia y una organización del curso que permita el trabajo escolar."
+      },
+      {
+        "codigo": "HI05 OA 22",
+        "anterior": "Informarse y opinar sobre temas relevantes y de su interés en el país y el mundo (política, medioambiente, deporte, arte y música, entre otros) por medio de periódicos y TlC.",
+        "nuevo": "Informarse y opinar sobre temas relevantes y de su interés en el país y el mundo (política, medioambiente, deporte, arte y música, entre otros) por medio de periódicos y TIC."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "HI05 OAH a",
+      "HI05 OAH b",
+      "HI05 OAH c",
+      "HI05 OAH d",
+      "HI05 OAH e",
+      "HI05 OAH f",
+      "HI05 OAH g",
+      "HI05 OAH h",
+      "HI05 OAH i",
+      "HI05 OAH j",
+      "HI05 OAH k",
+      "HI05 OAH l",
+      "HI05 OAH m"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/historia_geografia_y_cs_sociales.json": {
+    "oa": 26,
+    "oa_cotejados": 26,
+    "correcciones": [
+      {
+        "codigo": "HI06 OA 02",
+        "anterior": "Explicar el desarrollo del proceso de independencia de Chile, considerando actores y bandos que se enfrentaron, hombres y mujeres destacados, avances y retrocesos de la causa patriota y algunos acontecimientos significativos, como la celebración del cabildo abierto de 1810 y la formación de la Primera Junta Nacional de Gobierno, la elección del primer Congreso Nacional, las batallas de Rancagua, Chacabuco y Maipú, y la Declaración de la Independencia, entre otros.",
+        "nuevo": "Explicar el desarrollo del proceso de independencia de Chile, considerando actores y bandos que se enfrentaron, hombres y mujeres destacados, avances y retrocesos de la causa patriota, y algunos acontecimientos significativos, como la celebración del cabildo abierto de 1810 y la formación de la Primera Junta Nacional de Gobierno, la elección del primer Congreso Nacional, las batallas de Rancagua, Chacabuco y Maipú, y la Declaración de la Independencia, entre otros."
+      },
+      {
+        "codigo": "HI06 OA 06",
+        "anterior": "Caracterizar los principales aspectos que definieron el período de riqueza aportada por la explotación del salitre, considerando la expansión económica y el inicio de la \"cuestión social\".",
+        "nuevo": "Caracterizar los principales aspectos que definieron el período de riqueza aportada por la explotación del salitre, considerando la expansión económica y el inicio de la “cuestión social”."
+      },
+      {
+        "codigo": "HI06 OA 07",
+        "anterior": "Explicar y dar ejemplos de la progresiva democratización de la sociedad durante el siglo XX, considerando el acceso creciente al voto, la participación de la mujer en la vida pública y el acceso a la educación ya la cultura, entre otros.",
+        "nuevo": "Explicar y dar ejemplos de la progresiva democratización de la sociedad durante el siglo XX, considerando el acceso creciente al voto, la participación de la mujer en la vida pública y el acceso a la educación y a la cultura, entre otros."
+      },
+      {
+        "codigo": "HI06 OA 21",
+        "anterior": "Trabajar en equipo de manera efectiva para llevar a cabo una investigación u otro proyecto, asignando y asumiendo roles, cumpliendo las responsabilidades asignadas y los tiempos acordados, escuchando los argumentos de los demás, manifestando opiniones fundamentadas y llegando a un punto de vista común.",
+        "nuevo": "Trabajar en equipo de manera efectiva para llevar a cabo una investigación u otro proyecto, asignando y asumiendo roles, cumpliendo las responsabilidades asignadas y los tiempos acordados, escuchando los argumentos de los demás, manifestando opiniones fundamentadas y llegando a puntos de vista en común."
+      },
+      {
+        "codigo": "HI06 OA 26",
+        "anterior": "Informarse y opinar sobre temas relevantes y de su interés en el país y el mundo (política, medioambiente, deporte, arte y música, entre otros) por medio de periódicos y TlCs.",
+        "nuevo": "Informarse y opinar sobre temas relevantes y de su interés en el país y el mundo (política, medioambiente, deporte, arte y música, entre otros) por medio de periódicos y TICs."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "HI06 OAH a",
+      "HI06 OAH b",
+      "HI06 OAH c",
+      "HI06 OAH d",
+      "HI06 OAH e",
+      "HI06 OAH f",
+      "HI06 OAH g",
+      "HI06 OAH h",
+      "HI06 OAH i",
+      "HI06 OAH j",
+      "HI06 OAH k",
+      "HI06 OAH l",
+      "HI06 OAH m",
+      "HI06 OAH n"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
