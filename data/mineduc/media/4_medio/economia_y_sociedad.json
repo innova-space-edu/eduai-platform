@@ -165,11 +165,17 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-01"
+          "id": "HI-ECSO-3y4-OAC-01",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
-          "descripcion": "Analizar críticamente la manera en que los economistas estudian la toma de decisiones de los agentes, considerando incentivos, escasez, costos y beneficios marginales y sociales y los aportes de la economía del comportamiento.",
+          "descripcion": "Analizar críticamente la manera en que los economistas estudian la toma de decisiones de los agentes, considerando incentivos, escasez, costos y beneficios marginales y sociales, y los aportes de la economía del comportamiento.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             2318,
@@ -177,7 +183,13 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-02"
+          "id": "HI-ECSO-3y4-OAC-02",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
@@ -189,11 +201,17 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-03"
+          "id": "HI-ECSO-3y4-OAC-03",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 4,
-          "descripcion": "Investigar los distintos sistemas económicos, de mercado, mixto y centralizado, considerando las teorías que los sustentan, las maneras como resuelven el problema económico y las relaciones que establecen entre los distintos agentes económicos y algunas experiencias de su implementación.",
+          "descripcion": "Investigar los distintos sistemas económicos, de mercado, mixto y centralizado, considerando las teorías que los sustentan, las maneras como resuelven el problema económico, y las relaciones que establecen entre los distintos agentes económicos y algunas experiencias de su implementación.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             2321,
@@ -201,7 +219,13 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-04"
+          "id": "HI-ECSO-3y4-OAC-04",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 5,
@@ -213,11 +237,17 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-05"
+          "id": "HI-ECSO-3y4-OAC-05",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 6,
-          "descripcion": "Analizar el comercio internacional considerando ventajas comparativas, términos de intercambio, alianzas y tratados a las que subscriben los países, el impacto en las economías locales y nacionales y los desafíos que enfrentan al insertarse en el mercado global.",
+          "descripcion": "Analizar el comercio internacional considerando ventajas comparativas, términos de intercambio, alianzas y tratados a las que subscriben los países, el impacto en las economías locales y nacionales, y los desafíos que enfrentan al insertarse en el mercado global.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             2324,
@@ -225,7 +255,13 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-06"
+          "id": "HI-ECSO-3y4-OAC-06",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 7,
@@ -237,7 +273,13 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-07"
+          "id": "HI-ECSO-3y4-OAC-07",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 8,
@@ -249,7 +291,13 @@
           ],
           "codigo_oficial": "HI-ECSO-3y4-OAC-08",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/economia-sociedad/4-medio-hc",
-          "id": "HI-ECSO-3y4-OAC-08"
+          "id": "HI-ECSO-3y4-OAC-08",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 247,
+            "pagina_impresa": 245,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }

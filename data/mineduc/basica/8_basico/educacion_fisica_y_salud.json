@@ -5,7 +5,9 @@
     "fuente": "Currículum Nacional - MINEDUC Chile",
     "base_curricular": "Bases Curriculares 7º Básico a 2º Medio",
     "estado_verificacion": "verificado_oficial",
-    "alcance_verificacion": ["oa_contenido"],
+    "alcance_verificacion": [
+      "oa_contenido"
+    ],
     "fecha_consulta": "2026-07-17",
     "nota": "Los OA de contenido fueron transcritos desde la página oficial vigente de Currículum Nacional. La agrupación siguiente corresponde a ejes curriculares y no inventa unidades del programa de estudio.",
     "asignatura": "Educación Física y Salud",
@@ -20,8 +22,30 @@
       "nombre": "Habilidades motrices",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EF8B-OA-01","codigo_oficial":"EF08 OA 01","descripcion":"Seleccionar, combinar y aplicar con mayor dominio las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (atletismo, gimnasia artística, entre otros).\n- Un deporte de oposición (tenis, bádminton, entre otros).\n- Un deporte de colaboración (escalada, remo, entre otros).\n- Un deporte de oposición/colaboración (básquetbol, hándbol, vóleibol, entre otros).\n- Una danza (folclórica, moderna, entre otras).","eje":"Habilidades motrices"},
-        {"id":"EF8B-OA-02","codigo_oficial":"EF08 OA 02","descripcion":"Seleccionar, evaluar y aplicar estrategias y tácticas específicas para la resolución de problemas durante la práctica de juegos o deportes; por ejemplo: visualizar los espacios vacíos al momento de ubicar la pelota, desmarcarse del defensa para avanzar en busca del objetivo, aplicar un sistema de juego (uno contra uno, tres contra tres, entre otros) en función del resultado y evaluar si la estrategia utilizada fue efectiva, entre otros.","eje":"Habilidades motrices"}
+        {
+          "id": "EF8B-OA-01",
+          "codigo_oficial": "EF08 OA 01",
+          "descripcion": "Seleccionar, combinar y aplicar con mayor dominio las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (atletismo, gimnasia artística, entre otros).\n- Un deporte de oposición (tenis, bádminton, entre otros).\n- Un deporte de colaboración (escalada, remo, entre otros).\n- Un deporte de oposición/colaboración (básquetbol, hándbol, vóleibol, entre otros).\n- Una danza (folclórica, moderna, entre otras).",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 268,
+            "pagina_impresa": 266,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
+        },
+        {
+          "id": "EF8B-OA-02",
+          "codigo_oficial": "EF08 OA 02",
+          "descripcion": "Seleccionar, evaluar y aplicar estrategias y tácticas específicas para la resolución de problemas durante la práctica de juegos o deportes; por ejemplo: visualizar los espacios vacíos al momento de ubicar la pelota, desmarcarse del defensa para avanzar en busca del objetivo, aplicar un sistema de juego (uno contra uno, tres contra tres, entre otros) en función del resultado y evaluar si la estrategia utilizada fue efectiva, entre otros.",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 268,
+            "pagina_impresa": 266,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
+        }
       ]
     },
     {
@@ -30,8 +54,30 @@
       "nombre": "Vida activa y saludable",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EF8B-OA-03","codigo_oficial":"EF08 OA 03","descripcion":"Desarrollar la resistencia cardiovascular, la fuerza muscular, la velocidad y la flexibilidad para alcanzar una condición física saludable, considerando:\n- Frecuencia.\n- Intensidad.\n- Tiempo de duración y recuperación.\n- Progresión.\n- Tipo de ejercicio (correr, andar en bicicleta, realizar trabajo de fuerza, ejercicios de flexibilidad, entre otros).","eje":"Vida activa y saludable"},
-        {"id":"EF8B-OA-04","codigo_oficial":"EF08 OA 04","descripcion":"Practicar regularmente una variedad de actividades físicas alternativas y/o deportivas en diferentes entornos, aplicando conductas de autocuidado y seguridad, como realizar al menos 30 minutos diarios de actividades físicas de su interés; evitar el consumo de drogas, tabaco y alcohol; ejecutar un calentamiento; aplicar reglas y medidas de seguridad; hidratarse con agua de forma permanente; entre otras.","eje":"Vida activa y saludable"}
+        {
+          "id": "EF8B-OA-03",
+          "codigo_oficial": "EF08 OA 03",
+          "descripcion": "Desarrollar la resistencia cardiovascular, la fuerza muscular, la velocidad y la flexibilidad para alcanzar una condición física saludable, considerando:\n- Frecuencia.\n- Intensidad.\n- Tiempo de duración y recuperación.\n- Progresión.\n- Tipo de ejercicio (correr, andar en bicicleta, realizar trabajo de fuerza, ejercicios de flexibilidad, entre otros).",
+          "eje": "Vida activa y saludable",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 268,
+            "pagina_impresa": 266,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
+        },
+        {
+          "id": "EF8B-OA-04",
+          "codigo_oficial": "EF08 OA 04",
+          "descripcion": "Practicar regularmente una variedad de actividades físicas alternativas y/o deportivas en diferentes entornos, aplicando conductas de autocuidado y seguridad, como realizar al menos 30 minutos diarios de actividades físicas de su interés; evitar el consumo de drogas, tabaco y alcohol; ejecutar un calentamiento; aplicar reglas y medidas de seguridad; hidratarse con agua de forma permanente; entre otras.",
+          "eje": "Vida activa y saludable",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 268,
+            "pagina_impresa": 266,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
+        }
       ]
     },
     {
@@ -40,7 +86,18 @@
       "nombre": "Responsabilidad personal y social en el deporte y la actividad física",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EF8B-OA-05","codigo_oficial":"EF08 OA 05","descripcion":"Participar y promover una variedad de actividades físicas y/o deportivas de su interés y que se desarrollan en su comunidad escolar y/o en su entorno; por ejemplo:\n- Promover la práctica regular de actividad física y deportiva.\n- Participar en la organización de una variedad de actividades físicas y/o deportivas que sean de interés personal y de la comunidad.\n- Utilizar estrategias para promover la práctica regular de actividad física; por ejemplo: elaborar afiches o diarios murales, entre otras.","eje":"Responsabilidad personal y social en el deporte y la actividad física"}
+        {
+          "id": "EF8B-OA-05",
+          "codigo_oficial": "EF08 OA 05",
+          "descripcion": "Participar y promover una variedad de actividades físicas y/o deportivas de su interés y que se desarrollan en su comunidad escolar y/o en su entorno; por ejemplo:\n- Promover la práctica regular de actividad física y deportiva.\n- Participar en la organización de una variedad de actividades físicas y/o deportivas que sean de interés personal y de la comunidad.\n- Utilizar estrategias para promover la práctica regular de actividad física; por ejemplo: elaborar afiches o diarios murales, entre otras.",
+          "eje": "Responsabilidad personal y social en el deporte y la actividad física",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 268,
+            "pagina_impresa": 266,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
+        }
       ]
     }
   ]

@@ -1,29 +1,15 @@
 {
-  "fecha_actualizacion": "2026-11-06",
-  "fase": "auditoria_media_fg_hc",
+  "fecha_actualizacion": "2026-12-11",
+  "fase": "auditoria_integral_basica_media_fg_hc_en_progreso",
   "archivos_curriculares_totales": 194,
   "asignaturas_verificadas_oficialmente": 190,
   "propuestas_oficiales_verificadas": 4,
   "archivos_pendientes": 0,
-  "oa_contenido_verificados": 2170,
+  "oa_contenido_verificados": 2172,
   "oat_verificados": 166,
-  "objetivos_oficiales_verificados": 2336,
-  "cursos_completos": [
-    "1_basico",
-    "2_basico",
-    "3_basico",
-    "4_basico",
-    "5_basico",
-    "6_basico",
-    "7_basico",
-    "8_basico"
-  ],
-  "cursos_media_completos": [
-    "1_medio",
-    "2_medio",
-    "3_medio",
-    "4_medio"
-  ],
+  "objetivos_oficiales_verificados": 2338,
+  "cursos_completos": [],
+  "cursos_media_completos": [],
   "cursos_parvularia_completos": [
     "sala_cuna_menor",
     "sala_cuna_mayor",
@@ -57,10 +43,10 @@
       }
     }
   },
-  "siguiente_bloque": "especialidades_tecnico_profesionales_y_religion_segun_programa",
-  "ultima_validacion": "success",
+  "siguiente_bloque": "resolver_10_combinaciones_pendientes_y_cotejar_indicadores_habilidades_actitudes",
+  "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
-  "nota": "Media ampliada de 19 a 108 archivos. 27 electivos HC y 8 opciones FG electiva en ambos cursos; ciencias 1M/2M conservan alias por eje; se eliminan residuos de navegación. La cobertura declarada no incluye especialidades TP ni programas confesionales de Religión.",
+  "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
   "auditoria_parvularia": {
     "fuente": "https://parvularia.mineduc.cl/wp-content/uploads/2019/09/Bases_Curriculares_Ed_Parvularia_2018-1.pdf",
     "fecha": "2026-09-20",
@@ -78,5 +64,153 @@
     "fuente_tipo": "PDF oficial BCEP 2018",
     "criterio_planificador": "núcleo principal restringido + OAT complementarios; criterios de planificación/evaluación extraídos de BCEP"
   },
-  "alcance_media": "OA de contenido: formación general regular, formación general electiva y 27 asignaturas de profundización HC. Habilidades: solo las secciones explícitamente verificadas. Actitudes: pendientes de auditoría específica."
+  "alcance_media": "OA de contenido: formación general regular, formación general electiva y 27 asignaturas de profundización HC. Habilidades: solo las secciones explícitamente verificadas. Actitudes: pendientes de auditoría específica.",
+  "cursos_con_archivos": [
+    "1_basico",
+    "2_basico",
+    "3_basico",
+    "4_basico",
+    "5_basico",
+    "6_basico",
+    "7_basico",
+    "8_basico"
+  ],
+  "cursos_media_con_archivos": [
+    "1_medio",
+    "2_medio",
+    "3_medio",
+    "4_medio"
+  ],
+  "certificacion_integral": {
+    "estado": "incompleto",
+    "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
+    "archivos_inspeccionados": 188,
+    "programas_con_mapeo_oa_de_contenido": 172,
+    "programas_pendientes_en_catalogo": 16,
+    "comparacion_literal_vigente": "pendiente",
+    "habilidades": "incompleto",
+    "actitudes": "incompleto",
+    "oat": "pendiente",
+    "indicadores": "primera_generacion_2336_oa_oat_verificada_ci_no_certificacion_docente",
+    "asignaturas_faltantes": [
+      "Religión según programa aprobado",
+      "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
+    ],
+    "objetivos_complementarios_archivados": {
+      "oat_7b_2m": 34,
+      "actitudes_asignatura_7b_2m": 56,
+      "actitudes_comunes_3m_4m": 20,
+      "estado": "pendiente_cotejo_vigente",
+      "oat_1b_6b": 32,
+      "actitudes_asignatura_1b_6b": 59
+    },
+    "comparacion_pdf_adjuntos": {
+      "electivos_hc": 27,
+      "combinaciones_media_3_4": 82,
+      "oa_apariciones_media_3_4": 514,
+      "parvularia_combinaciones": 6,
+      "oa_oat_parvularia_unicos": 206,
+      "oa_oat_parvularia_apariciones": 412,
+      "estado": "cotejo_documental_ampliado_control_ci_pendiente",
+      "archivos_adicionales_cotejados": 102,
+      "archivos_oa_con_referencia_esperados": 194,
+      "oa_oat_apariciones_con_referencia_esperadas": 2338,
+      "habilidades_nuevas": 224,
+      "excepciones": []
+    },
+    "habilidades_pensamiento": "clasificacion_pedagogica_contextual_pendiente_revision_docente",
+    "primer_resultado_ci": {
+      "commit": "7c01de276ff4778410142bac11cbb02202904aad",
+      "run": 48829330542,
+      "archivos": 194,
+      "objetivos": 2336,
+      "propuestas": 4576,
+      "adaptaciones": 20,
+      "sin_clasificar": 186,
+      "compilacion": "success",
+      "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
+    },
+    "ultima_ci_aprobada": {
+      "commit": "5b324ae29e0e3ca7c497173b74f0cb152898a213",
+      "run": 48865597386,
+      "nota": "Cinco workflows aprobados antes de la nueva ampliación"
+    },
+    "ingles_propuestas": {
+      "documentos": 14,
+      "unidades": 56,
+      "indicadores_muestra": 696,
+      "cursos_integrados_sin_cambio_de_ids": [
+        "1B",
+        "2B",
+        "3B",
+        "4B",
+        "3M",
+        "4M"
+      ],
+      "cursos_propuesta_separada": [
+        "NT1",
+        "NT2",
+        "5B",
+        "6B",
+        "7B",
+        "8B",
+        "1M",
+        "2M"
+      ],
+      "estado": "integracion_muestras_pendiente_ci_no_exhaustiva"
+    },
+    "programas_web": {
+      "indice": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
+      "portal_alternativo": "https://aprendoenlinea.mineduc.gob.cl/",
+      "mapeos_adicionales": 10,
+      "estado": "parcial",
+      "recuperacion_masiva": {
+        "estado": "cotejo_parcial_ampliado",
+        "fuentes_directas_comprobadas": 11,
+        "workflow": ".github/workflows/mineduc-program-review.yml",
+        "criterio": "candidatos_no_publicados_sin_cotejo",
+        "run": 48865597385,
+        "artifact": 16564913296,
+        "sha256": "5c205ab68809fa1c2f3ad0eb0b68d774a91a3af4b0538a76da8ddd0c15c84140",
+        "catalogueRows": 188,
+        "candidateRows": 188,
+        "downloadedPDFs": 142,
+        "rowsWithOverviewCandidates": 148,
+        "rowsWithIndicatorPageCandidates": 172,
+        "ambiguousOrMissing": 0,
+        "counts": {
+          "programas": 172,
+          "unidades": 699,
+          "nuevas_combinaciones": 49,
+          "nuevas_unidades": 205,
+          "oa_vinculados_por_curso": 621,
+          "relaciones": 1476
+        },
+        "discrepancias_pendientes": [
+          "Historia 5° y 6° básico: cotejar páginas completas",
+          "Lengua y Literatura 1° medio: localizar OA 15 y 22",
+          "Artes y Música básica: recuperar primera página de visión global cuando falta",
+          "Ciencias para la Ciudadanía: estructura modular y PDF pendiente"
+        ],
+        "nota": "Las relaciones de Ciencias Naturales incluyen alias por eje; no son objetivos únicos adicionales. Los tiempos, indicadores, habilidades y actitudes no se declaran exhaustivamente certificados. El recuperador conserva páginas completas de fuentes pendientes y evidencia modular separada.",
+        "rowsWithOverviewReviewEvidence": 160,
+        "rowsWithIndicatorReviewEvidence": 183,
+        "pending": [
+          "basica/1_basico/lenguaje.json",
+          "basica/7_basico/artes_visuales.json",
+          "basica/7_basico/lengua_literatura.json",
+          "basica/8_basico/artes_visuales.json",
+          "media/2_medio/artes_visuales.json",
+          "media/3_medio/ciencias_para_la_ciudadania.json",
+          "media/3_medio/participacion_y_argumentacion_en_democracia.json",
+          "media/4_medio/ciencias_para_la_ciudadania.json",
+          "media/4_medio/lengua_literatura.json",
+          "media/4_medio/participacion_y_argumentacion_en_democracia.json"
+        ]
+      }
+    },
+    "programas_con_propuesta_ingles_integrada": 6,
+    "cobertura_unidades_incluyendo_propuestas_ingles": 178,
+    "pendientes_unidades_incluyendo_propuestas_ingles": 10
+  }
 }

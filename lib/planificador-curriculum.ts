@@ -1,3 +1,7 @@
+import { enrichObjective } from "@/lib/curriculum-assessment"
+import transversal from "@/data/mineduc/meta/transversal-fg-hc.json"
+import englishPrograms from "@/data/mineduc/meta/english-proposals/indicators.json"
+import officialPrograms from "@/data/mineduc/meta/official-program-units.json"
 import {
   cursoToKey,
   getCurriculumRecord,
@@ -130,6 +134,13 @@ export interface PlannerUnit {
   id: string
   label: string
   oaIds: string[]
+  kind?: "official_program" | "study_proposal" | "axis" | "module"
+  sourceDocument?: string
+  sourcePages?: number[]
+  estimatedHours?: number
+  estimatedWeeks?: number
+  sourceUrl?: string
+  skillLetters?: string[]
 }
 
 export interface PlannerOption {
@@ -160,6 +171,7 @@ interface RawUnidad {
   id?: string
   nombre?: string
   titulo?: string
+  tipo_agrupacion?: string
   oa: RawOAItem[]
 }
 
@@ -218,6 +230,12 @@ function getUnidadId(unidad: RawUnidad): string {
   return unidad.id || `u${String(getUnidadNumero(unidad) ?? "").trim()}`
 }
 
+type EnglishProposal = { document: {filename:string;pages:number;sha256:string}; canonicalCompatibility:string; units:Array<{number:number;name:string;sourcePages:number[];expectedOA:number;indicators:Array<{oa:number;indicador:string;pagina:number}>}> }
+export function getEnglishStudyProposal(state: PlannerCurriculumState): EnglishProposal | null {
+  const subject = state.asignatura.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  if (!/\bingles\b/.test(subject)) return null
+  return (englishPrograms.programs as Record<string,EnglishProposal>)[cursoToKey(state.curso)] || null
+}
 export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
   const record = getCurriculumRecord(state.nivel, state.curso, state.asignatura)
   if (!record) return []
@@ -247,6 +265,18 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
   }
 
   const raw = record.raw as StandardCurriculumFile
+  const english = getEnglishStudyProposal(state)
+  if (english?.canonicalCompatibility === "numeracion_compatible_revisar_texto") {
+    const all = getOAs(state.nivel, state.curso, state.asignatura)
+    const byNumber = new Map(all.map(oa => [Number(oa.codigoOficial?.match(/\d+$/)?.[0]), oa.id]))
+    if (english.units.every(u => u.expectedOA === all.length && u.indicators.every(x=>byNumber.has(x.oa)))) {
+      return english.units.map(u=>({
+        id:"propuesta-ingles-u"+u.number, label:"Unidad "+u.number+" · "+u.name+" (propuesta MINEDUC)",
+        oaIds:u.indicators.map(x=>byNumber.get(x.oa)!), kind:"study_proposal",
+        sourceDocument:english.document.filename, sourcePages:u.sourcePages
+      }))
+    }
+  }
 
   if (record.sharedBaseKey) {
     const sharedOAs = getOAs(state.nivel, state.curso, state.asignatura)
@@ -270,6 +300,30 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
     return [...grouped.values()]
   }
 
+  const program = (officialPrograms.programs as Record<string, {
+    sourceUrl: string
+    sourcePages?: number[]
+    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[]; sourceUnitNumber?:number; axisName?:string }>
+  }>)[record.sourceFile]
+  if (program) {
+    const all = getOAs(state.nivel, state.curso, state.asignatura)
+    const byCode = new Map(all.map(oa => [oa.codigoOficial, oa.id]))
+    // Never expose a partially resolved mapping as an official program.
+    if (program.units.every(unit => unit.oaCodes.length > 0 && unit.oaCodes.every(code => byCode.has(code)))) {
+      return program.units.map(unit => ({
+        id: unit.id,
+        label: unit.axisName ? `${unit.axisName} · Unidad ${unit.sourceUnitNumber ?? unit.number} · ${unit.name}` : unit.name === `Unidad ${unit.number}` ? unit.name : `Unidad ${unit.number} · ${unit.name}`,
+        oaIds: unit.oaCodes.map(code => byCode.get(code)!),
+        kind: "official_program",
+        sourceUrl: program.sourceUrl,
+        skillLetters: unit.skillLetters,
+        sourcePages: unit.sourcePages || program.sourcePages,
+        estimatedHours: unit.estimatedHours,
+        estimatedWeeks: unit.estimatedWeeks,
+      }))
+    }
+  }
+
   if (raw.unidades?.length) {
     return raw.unidades.map((unidad) => {
       const numero = getUnidadNumero(unidad)
@@ -277,8 +331,11 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
 
       return {
         id: getUnidadId(unidad),
-        label: numero ? `Unidad ${numero} · ${nombre}` : nombre,
+        label: unidad.tipo_agrupacion === "eje_curricular" || getUnidadId(unidad).startsWith("eje-")
+          ? `Eje · ${nombre} (unidad oficial pendiente)`
+          : `Agrupación · ${nombre} (unidad oficial pendiente)`,
         oaIds: (unidad.oa || []).map((item) => item.id),
+        kind: "axis",
       }
     })
   }
@@ -307,6 +364,16 @@ export function getPlannerOAOptions(state: PlannerCurriculumState, selectedUnitI
 
   const all = getOAs(state.nivel, state.curso, state.asignatura)
   if (!selectedUnitId) return all
+  const selected = getPlannerUnits(state).find(unit => unit.id === selectedUnitId)
+  if (selected) {
+    const ids = new Set(selected.oaIds)
+    return all.filter(oa => ids.has(oa.id)).map(oa=>{
+      if (selected.kind !== "study_proposal") return oa
+      const indicators = (oa.indicadoresDetalle || []).filter(i=>!i.unidadId || i.unidadId===selectedUnitId)
+      return {...oa, indicadoresDetalle:indicators, indicadores:indicators.map(i=>i.texto)}
+    })
+  }
+  // Compatibility with previously saved selections by curricular axis.
   return all.filter((oa) => oa.unidadId === selectedUnitId)
 }
 
@@ -336,18 +403,26 @@ export function buildSelectedOAContext(
   const lines = picked.map((oa) => {
     const extra: string[] = []
     if (oa.codigoOficial) extra.push(oa.codigoOficial)
-    if (oa.unidadNombre) extra.push(`Unidad/Módulo: ${oa.unidadNombre}`)
+    if (oa.unidadNombre) extra.push(oa.unidadId?.startsWith("eje-") ? `Eje curricular: ${oa.unidadNombre}` : `Agrupación curricular: ${oa.unidadNombre}`)
     if (oa.ambito) extra.push(`Ámbito: ${oa.ambito}`)
     if (oa.nucleo) extra.push(`Núcleo: ${oa.nucleo}`)
     if (oa.verificationStatus !== "verificado_oficial") {
       extra.push(oa.verificationLabel || "Pendiente de verificación oficial")
     }
 
-    return `- ${oa.id}: ${oa.texto}${extra.length ? ` [${extra.join(" · ")}]` : ""}`
+    const indicators = (oa.indicadoresDetalle || []).map(i => `  - ${i.texto} (${i.origen})`)
+    const thinking = oa.pensamiento ? `  Bloom (propuesta pendiente de revisión): inferior=${oa.pensamiento.ordenInferior.join(", ") || "no explícito"}; superior=${oa.pensamiento.ordenSuperior.join(", ") || "no explícito"}; dominio=${oa.pensamiento.dominio}` : ""
+    return [`- ${oa.id}: ${oa.texto}${extra.length ? ` [${extra.join(" · ")}]` : ""}`, thinking, ...indicators].filter(Boolean).join("\n")
   })
 
   return [
-    unit ? `UNIDAD CURRICULAR SELECCIONADA: ${unit.label}` : "",
+    unit ? `AGRUPACIÓN SELECCIONADA: ${unit.label}` : "",
+    unit?.sourceDocument ? `PROPUESTA CURRICULAR MINEDUC: ${unit.sourceDocument}, páginas ${unit.sourcePages?.join(", ")}. No es una unidad normativa obligatoria.` : "",
+    unit?.sourceUrl ? `PROGRAMA OFICIAL MINEDUC (propuesta de planificación, no unidad normativa obligatoria): ${unit.sourceUrl}${unit.sourcePages?.length ? `; páginas ${unit.sourcePages.join(", ")}` : ""}` : "",
+    unit?.estimatedHours ? `TIEMPO ESTIMADO POR EL PROGRAMA: ${unit.estimatedHours} horas pedagógicas.` : "",
+    unit?.estimatedWeeks ? `TIEMPO ESTIMADO POR EL PROGRAMA: ${unit.estimatedWeeks} semanas.` : "",
+    unit?.skillLetters?.length ? `HABILIDADES DEL PROGRAMA (códigos de letra): ${unit.skillLetters.join(", ")}` : "",
+    unit?.kind === "axis" ? "La unidad oficial del programa no está verificada; no presentar este eje como unidad oficial." : "",
     `OA SELECCIONADOS (${picked.length}):`,
     ...lines,
   ]
@@ -379,6 +454,42 @@ export function buildPlanningHorizonText(
 
 export function hasLocalCurriculum(state: PlannerCurriculumState) {
   return getPlannerOAOptions(state).length > 0
+}
+
+
+// Shared normative objectives are kept separate from content OA and from program-unit mappings.
+export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) {
+  const record = getCurriculumRecord(state.nivel, state.curso, state.asignatura)
+  const empty = { habilidades: [] as unknown[], actitudes: [] as unknown[], oat: [] as unknown[], actitudesComunes: [] as unknown[], estado: "sin_registro" }
+  if (!record || record.kind === "parvularia") return empty
+  const raw = record.raw as StandardCurriculumFile
+  const course = cursoToKey(state.curso)
+  const primary = ["1B", "2B", "3B", "4B", "5B", "6B"].includes(course)
+  const middle = ["7B", "8B", "1M", "2M"].includes(course)
+  const senior = ["3M", "4M"].includes(course)
+  const slug = record.sourceFile.split("/").pop()?.replace(/\.json$/, "") || ""
+  const subject = ["biologia", "fisica", "quimica"].includes(slug) && middle ? "ciencias_naturales" : slug
+  const shared = (transversal.actitudes_asignatura_7b_2m as Record<string, unknown[]>)[subject] || []
+  const sharedPrimary = (transversal.actitudes_asignatura_1b_6b as Record<string, unknown[]>)[subject] || []
+  const primaryAttitudes = primary && (subject !== "ingles" || ["5B","6B"].includes(course)) ? sharedPrimary : []
+  const enrich = (list: unknown[]) => list.map((value) => {
+    if (!value || typeof value !== "object") return value
+    const item = value as { id?: string; descripcion?: string; texto?: string; codigo_oficial?: string; indicadores?: string[] }
+    const description = item.descripcion || item.texto
+    if (!item.id || !description) return value
+    return { ...item, ...enrichObjective({ ...item, id: item.id, descripcion: description }, record.sourceFile) }
+  })
+  const previousAttitudes = raw.objetivos_actitud || []
+  const normalizedText=(a:unknown)=>{const x=a as {texto?:string;descripcion?:string};return (x.texto || x.descripcion || "").normalize("NFC").toLowerCase().replace(/[.\s]+/g," ").trim()}
+  // Keep prior objective IDs when the literal attitude is the same; retain unmatched legacy items explicitly.
+  const mergeAttitudes=(reference:unknown[])=>reference.length ? [...reference.map(a=>{const match=previousAttitudes.find(p=>normalizedText(p)===normalizedText(a));return match ? {...(a as object),...(match as object)} : a}),...previousAttitudes.filter(p=>!reference.some(a=>normalizedText(a)===normalizedText(p))).map(p=>({...p as object,estado_revision:"preexistente_pendiente_cotejo"}))] : previousAttitudes
+  return {
+    habilidades: enrich(raw.objetivos_habilidad || []),
+    actitudes: enrich(middle && shared.length ? shared : mergeAttitudes(primaryAttitudes)),
+    oat: enrich(primary ? transversal.oat_1b_6b : middle ? transversal.oat_7b_2m : []),
+    actitudesComunes: enrich(senior ? transversal.actitudes_comunes_3m_4m : []),
+    estado: transversal.estado,
+  }
 }
 
 export function getPlannerSummary(state: PlannerCurriculumState) {

@@ -1,0 +1,657 @@
+{
+  "version": 1,
+  "courseKey": "5B",
+  "documentType": "propuesta_curricular_mineduc",
+  "document": {
+    "filename": "articles-175766_programa.pdf",
+    "pages": 145,
+    "sha256": "948dc14065fe064af24dddb6e4d601884a74985a4931eb2994ee5a292cecee16"
+  },
+  "expectedOA": 15,
+  "canonicalCompatibility": "separada_no_mapear_por_numero",
+  "units": [
+    {
+      "id": "propuesta-ingles-u1",
+      "number": 1,
+      "name": "People",
+      "sourcePages": [
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Demostrar curiosidad e interés por conocer su propia realidad y otras realidades y culturas, valorando lo propio y ampliando su conocimiento de mundo. Demostrar comprensión de textos orales adaptados y auténticos simples, leídos por un adulto o en formato audiovisual, como: • Poemas y canciones • Cuentos • Diálogos • Exposiciones orales • Artículos informativos (descripciones, instrucciones)",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican la idea principal, y el propósito del mensaje en el texto escuchado.",
+              "pagina": 33
+            },
+            {
+              "texto": "Reproducen de manera clara textos auditivos con los temas presentados en los textos escuchados.",
+              "pagina": 33
+            },
+            {
+              "texto": "Repiten la letra de las canciones y los poemas presentados.",
+              "pagina": 33
+            },
+            {
+              "texto": "Identifican información explicita sobre el contenido del texto escuchado.",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales acerca de temas variados (experiencias personales, temas de otras asignaturas, del contexto inmediato, de interés global o de otras culturas), identificando: • Ideas generales e información específica relacionada con personas y sus acciones, objetos, lugares, tiempo, hablantes, pasos en instrucciones • Palabras de vocabulario aprendido, expresiones de uso frecuente y algunas menos frecuentes • Sonidos propios del inglés que pueden interferir con la comprensión, tales como /g/ (go/ago/egg) y /ʤ/ (jacket/general/age)",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden preguntas donde identifiquen información específica sobre el texto.",
+              "pagina": 33
+            },
+            {
+              "texto": "Describen brevemente el tema del texto.",
+              "pagina": 33
+            },
+            {
+              "texto": "Clasifican información relevante del texto.",
+              "pagina": 33
+            },
+            {
+              "texto": "Identifican palabras clave para el desarrollo del tema en el texto escuchado a través de imágenes.",
+              "pagina": 33
+            },
+            {
+              "texto": "Asocian conceptos sobre el tema del texto con sus descripciones correspondientes.",
+              "pagina": 33
+            },
+            {
+              "texto": "Reconocen expresiones frecuentes y su significado contextual.",
+              "pagina": 33
+            },
+            {
+              "texto": "Repiten claramente palabras del idioma con sonidos similares en las canciones y/o textos presentados.",
+              "pagina": 33
+            },
+            {
+              "texto": "Representan expresiones frecuentes oralmente.",
+              "pagina": 33
+            },
+            {
+              "texto": "Discriminan sonidos que pueden sonar de igual manera, reconociendo diferencias y posible cambio de significado.",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión, por ejemplo: texto. • Hacer predicciones • Escuchar con un propósito • Establecer relaciones con conocimientos previos • Focalizar la atención en palabras y/o expresiones clave • Relacionar el texto con imágenes • Preguntar para clarificar o corroborar información en interacciones • Verificar predicciones",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Opinan sobre los temas escuchados en el",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican el objetivo del mensaje transmitido en los textos escuchados.",
+              "pagina": 34
+            },
+            {
+              "texto": "Reconocen la intención del hablante en el texto presentado.",
+              "pagina": 34
+            },
+            {
+              "texto": "Asocian los temas del texto con experiencias personales.",
+              "pagina": 34
+            },
+            {
+              "texto": "Discuten sobre los temas presentados, utilizando expresiones y palabras clave.",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican sucesos en una historia inconclusa y crean posibles finales.",
+              "pagina": 34
+            },
+            {
+              "texto": "Compraran y contrastan partes de textos.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Reaccionar y demostrar interés por lo escuchado estableciendo relaciones con experiencias personales y temas de otras asignaturas, expresando preferencias, sentimientos y opiniones por medio de: • Ilustraciones y representaciones (maquetas, esquemas) • Dramatizaciones • Exposiciones orales • Párrafos o resúmenes breves",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Expresan opiniones a través de un medio artístico (dibujo o representación teatral).",
+              "pagina": 34
+            },
+            {
+              "texto": "Describen relación del tema con su vida a través de presentaciones orales frente a la clase, con apoyo de material visual (poster).",
+              "pagina": 34
+            },
+            {
+              "texto": "Clasifican importancia del tema según su punto de vista a través de un escrito breve.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Leer y comprender textos literarios (cuentos, poemas, tiras cómicas) y textos no literarios (procedimientos, emails, diálogos, artículos informativos, noticias) adaptados y auténticos simples, identificando: • Ideas generales e información específica asociada a personas, objetos, lugares, fechas • Trama (inicio, desarrollo, final), personajes y sus acciones, entorno (tiempo y lugar), tema como idea general • Relaciones de causa-efecto y secuencia entre ideas • Palabras clave, expresiones de uso frecuente y vocabulario temático",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican y enumeran las ideas principales del texto.",
+              "pagina": 34
+            },
+            {
+              "texto": "Reconocen palabras clave para comprender el texto, y las utilizan para describir el tema de la historia.",
+              "pagina": 34
+            },
+            {
+              "texto": "Clasifican información específica a través de tablas o gráficos.",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican información clave para comprender el contexto de una historia (personajes, lugar, contexto histórico).",
+              "pagina": 34
+            },
+            {
+              "texto": "Asocian imágenes con la trama del texto.",
+              "pagina": 34
+            },
+            {
+              "texto": "Reconocen la secuencia cronológica de los sucesos en una historia.",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican acciones de texto y sus posibles consecuencias a través de mapas conceptuales.",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican temas del texto a través de resúmenes o descripciones.",
+              "pagina": 34
+            },
+            {
+              "texto": "Reconocen conexiones de ideas que dan la secuencia al texto.",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican palabras y expresiones clave para la comprensión de la idea principal y temática del texto.",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Leer y demostrar comprensión de textos relacionados con temas conocidos, del contexto inmediato, de otras asignaturas o de otras culturas, que contengan las siguientes funciones: • Solicitar y dar información • describir ocupaciones",
+          "pagina": 35,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican información específica respondiendo preguntas.",
+              "pagina": 35
+            },
+            {
+              "texto": "Clasifican información relevante en el desarrollo del texto.",
+              "pagina": 35
+            },
+            {
+              "texto": "Asocian información del texto con gustos personales.",
+              "pagina": 35
+            },
+            {
+              "texto": "Siguen instrucciones y preguntan para",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Usar estrategias para apoyar la comprensión de los textos leídos: • Pre lectura: leer con un propósito, hacer predicciones, usar leer. conocimientos previos • Lectura: hacer lectura rápida y lectura focalizada, visualizar, • Pos lectura: confirmar predicciones, releer, recontar con apoyo, preguntar para confirmar información",
+          "pagina": 35,
+          "indicadores_candidatos": [
+            {
+              "texto": "Interactúan sobre los sucesos del texto haciendo preguntas y respondiendo.",
+              "pagina": 35
+            },
+            {
+              "texto": "Predicen tema general y vocabulario clave.",
+              "pagina": 35
+            },
+            {
+              "texto": "Responden preguntas personales relacionadas previamente con el texto a",
+              "pagina": 35
+            },
+            {
+              "texto": "Reconocen idea principal marcando oraciones y palabras clave en el texto.",
+              "pagina": 35
+            },
+            {
+              "texto": "Describen tema del texto usando vocabulario relacionado.",
+              "pagina": 35
+            },
+            {
+              "texto": "Clasifican ideas relevantes por párrafo.",
+              "pagina": 35
+            },
+            {
+              "texto": "Comparan y contrastan predicciones con idea original del texto.",
+              "pagina": 35
+            },
+            {
+              "texto": "Preguntan por información detallada sobre los sucesos del texto.",
+              "pagina": 35
+            },
+            {
+              "texto": "Resumen el texto con el uso de imágenes o lista de oraciones breves.",
+              "pagina": 35
+            },
+            {
+              "texto": "Representan partes de la historia de manera breve y clara a través de actuaciones teatrales.",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Reaccionar y demostrar interés por lo leído estableciendo relaciones con dramatizaciones. experiencias personales y temas de otras asignaturas, expresando preferencias, sentimientos y opiniones por medio de: • Ilustraciones, esquemas y organizadores gráficos • Dramatizaciones • Exposiciones orales • Párrafos o resúmenes breves",
+          "pagina": 35,
+          "indicadores_candidatos": [
+            {
+              "texto": "Expresan opiniones sobre el tema a través de",
+              "pagina": 35
+            },
+            {
+              "texto": "Discuten sobre los temas del tema expresando sus preferencias.",
+              "pagina": 35
+            },
+            {
+              "texto": "Argumentan su postura sobre el tema, usando conceptos clave presentados anteriormente en el texto.",
+              "pagina": 35
+            },
+            {
+              "texto": "Asocian sus experiencias personales con el contenido del texto presentado.",
+              "pagina": 35
+            },
+            {
+              "texto": "Describen sus reacciones frente a los temas del texto a través de escritos breves.",
+              "pagina": 35
+            },
+            {
+              "texto": "Resumen su visión sobre los temas, siguiendo una línea.",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reproducir y producir textos orales, como monólogos, canciones, poemas, adivinanzas y diálogos, para identificar y usar sonidos propios del idioma, como los sonidos /g/ (go/ago/egg) y /ʤ/ adecuada. (jacket/general/age)",
+          "pagina": 36,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten conceptos clave y expresiones frecuentes presentes en el texto.",
+              "pagina": 36
+            },
+            {
+              "texto": "Identifican sonidos repetitivos propios del inglés y los imitan con la entonación y fluidez",
+              "pagina": 36
+            },
+            {
+              "texto": "Producen textos breves similares al presentado (crear una canción, escribir un poema, crear una adivinanza)",
+              "pagina": 36
+            },
+            {
+              "texto": "Producen un texto simple utilizando conceptos y sonidos clave aprendidos del texto.",
+              "pagina": 36
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Expresarse oralmente, ya sea en diálogos, presentaciones o actividades grupales, con apoyo visual o digital, en torno a los temas del año.",
+          "pagina": 36,
+          "indicadores_candidatos": [
+            {
+              "texto": "Describen rutinas diarias expresando gustos y usando conectores que les permitan expresarse coherentemente.",
+              "pagina": 36
+            },
+            {
+              "texto": "Entregan información personal clara y detallada, deteniéndose en los puntos mas relevantes con un ritmo adecuado.",
+              "pagina": 36
+            },
+            {
+              "texto": "Expresan opiniones argumentadas sobre temas relacionados a su contexto (el colegio, la familia y amigos, actividades en el tiempo libre).",
+              "pagina": 36
+            },
+            {
+              "texto": "Interactúan entre ellos haciendo preguntas y respuestas (por ejemplo, una entrevista), compartiendo información sobre ellos mismos y su entorno.",
+              "pagina": 36
+            },
+            {
+              "texto": "Discuten sobre temas de interés común y comparan opiniones.",
+              "pagina": 36
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Demostrar conocimiento y uso del vocabulario aprendido, por ejemplo: • Vocabulario temático • Palabras de uso frecuente • Expresiones de uso común asociadas a las funciones del nivel (por ejemplo: it’s time to go…; it’s late)",
+          "pagina": 36,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican y aplican palabras correspondientes a cada contexto al que se expresan.",
+              "pagina": 36
+            },
+            {
+              "texto": "Utilizan expresiones frecuentes propias del idioma para comunicar lo que quieren.",
+              "pagina": 36
+            },
+            {
+              "texto": "Usan el vocabulario adecuado para expresar sus ideas y dentro del contexto del tema.",
+              "pagina": 36
+            },
+            {
+              "texto": "Usan el diccionario apropiadamente, para apoyo en el uso de vocabulario.",
+              "pagina": 36
+            },
+            {
+              "texto": "Utilizan expresiones lingüísticas frecuentes para interactuar (hacer preguntas, expresar una opinión o preferencia, demostrar estar de acuerdo o en desacuerdo)",
+              "pagina": 36
+            },
+            {
+              "texto": "Reconocen palabras clave en temas de su interés y contexto.",
+              "pagina": 36
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Participar en diálogos con pares y profesores al realizar las siguientes funciones: • Solicitar y dar información; por ejemplo: how old/what /where is/are…? Is/are he/they ….? Yes he/they are/ is; Yes/ No, they/he are/aren’t/isn’t • Identificar y describir ocupaciones: hospital, nurse, they are vets • Expresarse y preguntar acerca de la vestimenta: What’s he wearing? He’s wearing a jacket/uniform • tired/ bored • Formular preguntas how old, what, where, is/are…?",
+          "pagina": 37,
+          "indicadores_candidatos": [
+            {
+              "texto": "Utilizan expresiones propias del idioma para expresar sus habilidades y talentos.",
+              "pagina": 37
+            },
+            {
+              "texto": "Interactúan haciendo preguntas y dando respuestas sobre la vida de cada uno, describiendo familia, amigos, vida escolar)",
+              "pagina": 37
+            },
+            {
+              "texto": "Presentan sobre la vida de un tercero (papá, mama, tíos) y su ocupación, utilizando el vocabulario apropiado (my dad is a doctor, he Works in a hospital).",
+              "pagina": 37
+            },
+            {
+              "texto": "Describen imágenes de personas utilizando adjetivos de apariencia y vocabulario de vestimenta.",
+              "pagina": 37
+            },
+            {
+              "texto": "Discuten sobre las acciones de otros a través del uso de material audiovisual, donde deban preguntar y describir lo que terceros hacen (Is he is walking? No, he isn’t. He is running).",
+              "pagina": 37
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 13,
+          "id": "oa-13",
+          "descripcion": "Escribir de acuerdo a un modelo y con apoyo de lenguaje visual, textos no literarios (como email, postal, agenda, invitación) y textos literarios (cuentos, rimas, tiras cómicas) con el propósito de compartir información en torno a los temas del año.",
+          "pagina": 37,
+          "indicadores_candidatos": [
+            {
+              "texto": "Completan un modelo de horario de agenda con sus deberes de la semana.",
+              "pagina": 37
+            },
+            {
+              "texto": "Responden un email comentando sobre un tema especifico y contestando preguntas hechas en el mail recibido.",
+              "pagina": 37
+            },
+            {
+              "texto": "Escriben un texto breve compartiendo información sobre su vida.",
+              "pagina": 37
+            },
+            {
+              "texto": "Describen un día en su vida a través de un párrafo escrito hecho cuento o comic.",
+              "pagina": 37
+            },
+            {
+              "texto": "Expresan preferencias e intenciones a través de un escrito de una invitación a un lugar de su interés.",
+              "pagina": 37
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 14,
+          "id": "oa-14",
+          "descripcion": "Escribir para realizar las siguientes funciones: • Expresar inhabilidad; por ejemplo: They can’t fly, I can’t swim • Identificar y expresar cantidades; por ejemplo: there is a/an/one…; It’s an/a… • Expresar cantidad y números hasta mil; por ejemplo: Many/ a lot of…child/children; 30 cars • Identificar y describir ocupaciones y vestimenta: hospital, nurse, they are vets; uniform/jacket • Expresar gustos y preferencias; por ejemplo: I like/don’t like… • Describir personas en cuanto a personalidad o estado; por ejemplo: he is quiet/friendly; I feel sad/angry/tired/bored • Escribir la hora; por ejemplo: It’s four o’clock • Describir y preguntar por acciones que ocurren al momento de hablar; por ejemplo: He is/isn’t reading; Is he reading? Yes, he is/No, he isn’t; Are they playing? Yes, they are/No, they aren’t • Justificar una opinión; por ejemplo: Because it’s fun • Describir acciones que ocurren en el pasado; por ejemplo: I was/made/did/ felt…",
+          "pagina": 37,
+          "indicadores_candidatos": [
+            {
+              "texto": "Grafican, etiquetan y describen vocabulario clave de un tema específico.",
+              "pagina": 37
+            },
+            {
+              "texto": "Describen una imagen usando adjetivos y vocabulario de ocupaciones y vestimenta.",
+              "pagina": 37
+            },
+            {
+              "texto": "Completan descripciones de conceptos específicos familiares.",
+              "pagina": 37
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 15,
+          "id": "oa-15",
+          "descripcion": "Utilizar los pasos del proceso de escritura (organizar ideas, redactar, revisar, editar, publicar), recurriendo a herramientas como diccionario en línea y procesador de texto para: • Escribir oraciones simples y párrafos breves de acuerdo a un modelo y con la ayuda del docente • Demostrar conocimiento y uso de vocabulario temático de uso cotidiano, palabras de uso específicas. frecuente y expresiones de uso común asociadas a las funciones del nivel (por ejemplo: it’s time to go, it’s late)",
+          "pagina": 38,
+          "indicadores_candidatos": [
+            {
+              "texto": "Utilizan mapas conceptuales para organizar la escritura de un párrafo.",
+              "pagina": 38
+            },
+            {
+              "texto": "Completan una lluvia de ideas para identificar conceptos clave previamente a escribir un texto.",
+              "pagina": 38
+            },
+            {
+              "texto": "Usan el diccionario para obtener el vocabulario necesario al escribir oraciones requeridas por el profesor.",
+              "pagina": 38
+            },
+            {
+              "texto": "Aplican buena ortografía, signos de puntuación, y estructuras de escritura",
+              "pagina": 38
+            },
+            {
+              "texto": "Completan un párrafo sobre un tema especifico con ayuda del profesor.",
+              "pagina": 38
+            },
+            {
+              "texto": "Incorporan expresiones de uso frecuente para escribir un diálogo.",
+              "pagina": 38
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 33,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      33\n\n\n\n Expresión escrita de textos escritos de acuerdo a un modelo de textos no literarios y literarios en\n torno a los temas del año.\n\n Actitudes\n Manifestar una actitud positiva frente a sí mismo y sus capacidades para aprender un nuevo\n idioma.\n Demostrar curiosidad e interés por conocer su propia realidad y otras realidades y culturas,\n valorando lo propio y ampliando su conocimiento de mundo.\n\n\n\n\n             Objetivos de Aprendizaje                             Indicadores de Evaluación Sugeridos\n\n Comprensión Auditiva\n Demostrar comprensión de textos orales                     •   Identifican la idea principal, y el propósito\n adaptados y auténticos simples, leídos por                     del mensaje en el texto escuchado.\n un adulto o en formato audiovisual, como:                  •   Reproducen de manera clara textos\n   •    Poemas y canciones                                      auditivos con los temas presentados en los\n                                                                textos escuchados.\n   •    Cuentos\n   •    Diálogos                                            •   Repiten la letra de las canciones y los\n                                                                poemas presentados.\n   •    Exposiciones orales\n   •    Artículos informativos (descripciones,              •   Identifican información explicita sobre el\n                                                                contenido del texto escuchado.\n        instrucciones) (OA 1)\n\n Comprender textos orales acerca de                         •   Responden preguntas donde identifiquen\n temas variados (experiencias personales,                       información específica sobre el texto.\n temas de otras asignaturas, del contexto                   •   Describen brevemente el tema del texto.\n inmediato, de interés global o de otras                    •   Clasifican información relevante del texto.\n culturas), identificando:                                  •   Identifican palabras clave para el desarrollo\n                                                                del tema en el texto escuchado a través de\n   •    Ideas generales e información\n                                                                imágenes.\n        específica relacionada con personas\n                                                            •   Asocian conceptos sobre el tema del texto\n        y sus acciones, objetos, lugares,\n                                                                con sus descripciones correspondientes.\n        tiempo, hablantes, pasos en\n                                                            •   Reconocen expresiones frecuentes y su\n        instrucciones\n                                                                significado contextual.\n   •    Palabras de vocabulario aprendido,\n                                                            •   Repiten claramente palabras del idioma con\n        expresiones de uso frecuente y\n                                                                sonidos similares en las canciones y/o textos\n        algunas menos frecuentes\n                                                                presentados.\n   •    Sonidos propios del inglés que\n                                                            •   Representan expresiones frecuentes\n        pueden interferir con la comprensión,\n                                                                oralmente.\n        tales como /g/ (go/ago/egg) y /ʤ/\n                                                            •   Discriminan sonidos que pueden sonar de\n        (jacket/general/age) (OA 2)\n                                                                igual manera, reconociendo diferencias y\n                                                                posible cambio de significado.\n\n\n\n\nSemestre 1                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 34,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      34\n\n\n\n Escuchar textos orales y aplicar estrategias               •   Opinan sobre los temas escuchados en el\n para apoyar la comprensión, por ejemplo:                       texto.\n                                                            •   Identifican el objetivo del mensaje\n   •    Hacer predicciones\n                                                                transmitido en los textos escuchados.\n   •    Escuchar con un propósito\n                                                            •   Reconocen la intención del hablante en el\n   •    Establecer relaciones con\n                                                                texto presentado.\n        conocimientos previos\n                                                            •   Asocian los temas del texto con experiencias\n   •    Focalizar la atención en palabras y/o\n                                                                personales.\n        expresiones clave\n                                                            •   Discuten sobre los temas presentados,\n   •    Relacionar el texto con imágenes\n                                                                utilizando expresiones y palabras clave.\n   •    Preguntar para clarificar o corroborar\n                                                            •   Identifican sucesos en una historia inconclusa\n        información en interacciones\n                                                                y crean posibles finales.\n   •    Verificar predicciones (OA 3)\n                                                            •   Compraran y contrastan partes de textos.\n\n Reaccionar y demostrar interés por lo                      •   Expresan opiniones a través de un medio\n escuchado estableciendo relaciones con                         artístico (dibujo o representación teatral).\n experiencias personales y temas de otras                   •   Describen relación del tema con su vida a\n asignaturas, expresando preferencias,                          través de presentaciones orales frente a la\n sentimientos y opiniones por medio de:                         clase, con apoyo de material visual (poster).\n                                                            •   Clasifican importancia del tema según su\n   •   Ilustraciones y representaciones\n                                                                punto de vista a través de un escrito breve.\n       (maquetas, esquemas)\n  • Dramatizaciones\n  • Exposiciones orales\n  • Párrafos o resúmenes breves (OA 4)\n Compresión de Lectura\n Leer y comprender textos literarios                        •   Identifican y enumeran las ideas principales\n (cuentos, poemas, tiras cómicas) y textos                      del texto.\n no literarios (procedimientos, emails,                     •   Reconocen palabras clave para\n diálogos, artículos informativos, noticias)                    comprender el texto, y las utilizan para\n adaptados y auténticos simples,                                describir el tema de la historia.\n identificando:                                             •   Clasifican información específica a través de\n                                                                tablas o gráficos.\n   •    Ideas generales e información\n                                                            •   Identifican información clave para\n        específica asociada a personas,\n                                                                comprender el contexto de una historia\n        objetos, lugares, fechas\n                                                                (personajes, lugar, contexto histórico).\n   •    Trama (inicio, desarrollo, final),\n                                                            •   Asocian imágenes con la trama del texto.\n        personajes y sus acciones, entorno\n                                                            •   Reconocen la secuencia cronológica de los\n        (tiempo y lugar), tema como idea\n                                                                sucesos en una historia.\n        general\n                                                            •   Identifican acciones de texto y sus posibles\n   •    Relaciones de causa-efecto y\n                                                                consecuencias a través de mapas\n        secuencia entre ideas\n                                                                conceptuales.\n   •    Palabras clave, expresiones de uso\n                                                            •   Identifican temas del texto a través de\n        frecuente y vocabulario temático\n                                                                resúmenes o descripciones.\n        (OA 5)\n                                                            •   Reconocen conexiones de ideas que dan la\n                                                                secuencia al texto.\n\n\n\n\nSemestre 1                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 35,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                     35\n\n\n\n                                                            •   Identifican palabras y expresiones clave para\n                                                                la comprensión de la idea principal y\n                                                                temática del texto.\n Leer y demostrar comprensión de textos                     •   Identifican información específica\n relacionados con temas conocidos, del                          respondiendo preguntas.\n contexto inmediato, de otras asignaturas                   •   Clasifican información relevante en el\n o de otras culturas, que contengan las                         desarrollo del texto.\n siguientes funciones:                                      •   Asocian información del texto con gustos\n                                                                personales.\n   •    Solicitar y dar información\n   •    describir ocupaciones (OA 6)                        •   Siguen instrucciones y preguntan para\n                                                                expresar interés y opinar sobre los temas del\n                                                                texto.\n                                                            •   Interactúan sobre los sucesos del texto\n                                                                haciendo preguntas y respondiendo.\n Usar estrategias para apoyar la                            •   Predicen tema general y vocabulario clave.\n comprensión de los textos leídos:                          •   Responden preguntas personales\n                                                                relacionadas previamente con el texto a\n   •    Pre lectura: leer con un propósito,\n        hacer predicciones, usar                                leer.\n                                                            •   Reconocen idea principal marcando\n        conocimientos previos\n   •    Lectura: hacer lectura rápida y                         oraciones y palabras clave en el texto.\n                                                            •   Describen tema del texto usando\n        lectura focalizada, visualizar,\n   •    Pos lectura: confirmar predicciones,                    vocabulario relacionado.\n                                                            •   Clasifican ideas relevantes por párrafo.\n        releer, recontar con apoyo, preguntar\n        para confirmar información (OA 7)                   •   Comparan y contrastan predicciones con\n                                                                idea original del texto.\n                                                            •   Preguntan por información detallada sobre\n                                                                los sucesos del texto.\n                                                            •   Resumen el texto con el uso de imágenes o\n                                                                lista de oraciones breves.\n                                                            •   Representan partes de la historia de manera\n                                                                breve y clara a través de actuaciones\n                                                                teatrales.\n Reaccionar y demostrar interés por lo leído                •   Expresan opiniones sobre el tema a través de\n estableciendo relaciones con                                   dramatizaciones.\n experiencias personales y temas de otras                   •   Discuten sobre los temas del tema\n asignaturas, expresando preferencias,                          expresando sus preferencias.\n sentimientos y opiniones por medio de:                     •   Argumentan su postura sobre el tema,\n                                                                usando conceptos clave presentados\n       •     Ilustraciones, esquemas y\n                                                                anteriormente en el texto.\n             organizadores gráficos\n                                                            •   Asocian sus experiencias personales con el\n       •     Dramatizaciones\n                                                                contenido del texto presentado.\n       •     Exposiciones orales\n                                                            •   Describen sus reacciones frente a los temas\n       •     Párrafos o resúmenes breves (OA 8)\n                                                                del texto a través de escritos breves.\n                                                            •   Resumen su visión sobre los temas, siguiendo\n                                                                una línea.\n\n\n\n\nSemestre 1                                                            Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 36,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      36\n\n\n\n Expresión Oral\n Reproducir y producir textos orales, como                  •   Repiten conceptos clave y expresiones\n monólogos, canciones, poemas,                                  frecuentes presentes en el texto.\n adivinanzas y diálogos, para identificar y                 •   Identifican sonidos repetitivos propios del\n usar sonidos propios del idioma, como los                      inglés y los imitan con la entonación y fluidez\n sonidos /g/ (go/ago/egg) y /ʤ/                                 adecuada.\n (jacket/general/age) (OA 9)                                •   Producen textos breves similares al\n                                                                presentado (crear una canción, escribir un\n                                                                poema, crear una adivinanza)\n                                                            •   Producen un texto simple utilizando\n                                                                conceptos y sonidos clave aprendidos del\n                                                                texto.\n Expresarse oralmente, ya sea en diálogos,                  •   Describen rutinas diarias expresando gustos y\n presentaciones o actividades grupales,                         usando conectores que les permitan\n con apoyo visual o digital, en torno a los                     expresarse coherentemente.\n temas del año. (OA 10)                                     •   Entregan información personal clara y\n                                                                detallada, deteniéndose en los puntos mas\n                                                                relevantes con un ritmo adecuado.\n                                                            •   Expresan opiniones argumentadas sobre\n                                                                temas relacionados a su contexto (el\n                                                                colegio, la familia y amigos, actividades en\n                                                                el tiempo libre).\n                                                            •   Interactúan entre ellos haciendo preguntas y\n                                                                respuestas (por ejemplo, una entrevista),\n                                                                compartiendo información sobre ellos\n                                                                mismos y su entorno.\n                                                            •   Discuten sobre temas de interés común y\n                                                                comparan opiniones.\n Demostrar conocimiento y uso del                           •   Identifican y aplican palabras\n vocabulario aprendido, por ejemplo:                            correspondientes a cada contexto al que se\n                                                                expresan.\n       •     Vocabulario temático\n                                                            •   Utilizan expresiones frecuentes propias del\n       •     Palabras de uso frecuente\n                                                                idioma para comunicar lo que quieren.\n       •     Expresiones de uso común\n                                                            •   Usan el vocabulario adecuado para\n             asociadas a las funciones del nivel\n                                                                expresar sus ideas y dentro del contexto del\n             (por ejemplo: it’s time to go…; it’s\n                                                                tema.\n             late) (OA 11)\n                                                            •   Usan el diccionario apropiadamente, para\n                                                                apoyo en el uso de vocabulario.\n                                                            •   Utilizan expresiones lingüísticas frecuentes\n                                                                para interactuar (hacer preguntas, expresar\n                                                                una opinión o preferencia, demostrar estar\n                                                                de acuerdo o en desacuerdo)\n                                                            •   Reconocen palabras clave en temas de su\n                                                                interés y contexto.\n\n\n\n\nSemestre 1                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 37,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      37\n\n\n\n Participar en diálogos con pares y                         •   Utilizan expresiones propias del idioma para\n profesores al realizar las siguientes                          expresar sus habilidades y talentos.\n funciones:                                                 •   Interactúan haciendo preguntas y dando\n                                                                respuestas sobre la vida de cada uno,\n       •     Solicitar y dar información; por\n                                                                describiendo familia, amigos, vida escolar)\n             ejemplo: how old/what /where\n                                                            •   Presentan sobre la vida de un tercero (papá,\n             is/are…? Is/are he/they ….? Yes\n                                                                mama, tíos) y su ocupación, utilizando el\n             he/they are/ is; Yes/ No, they/he\n                                                                vocabulario apropiado (my dad is a doctor,\n             are/aren’t/isn’t\n                                                                he Works in a hospital).\n       •     Identificar y describir ocupaciones:\n                                                            •   Describen imágenes de personas utilizando\n             hospital, nurse, they are vets\n                                                                adjetivos de apariencia y vocabulario de\n       •     Expresarse y preguntar acerca de\n                                                                vestimenta.\n             la vestimenta: What’s he wearing?\n                                                            •   Discuten sobre las acciones de otros a través\n             He’s wearing a jacket/uniform\n                                                                del uso de material audiovisual, donde\n       •     tired/ bored\n                                                                deban preguntar y describir lo que terceros\n       •     Formular preguntas how old, what,\n                                                                hacen (Is he is walking? No, he isn’t. He is\n             where, is/are…?(OA 12)\n                                                                running).\n\n\n Expresión Escrita\n Escribir de acuerdo a un modelo y con                      •   Completan un modelo de horario de\n apoyo de lenguaje visual, textos no                            agenda con sus deberes de la semana.\n literarios (como email, postal, agenda,                    •   Responden un email comentando sobre un\n invitación) y textos literarios (cuentos,                      tema especifico y contestando preguntas\n rimas, tiras cómicas) con el propósito de                      hechas en el mail recibido.\n compartir información en torno a los                       •   Escriben un texto breve compartiendo\n temas del año. (OA 13)                                         información sobre su vida.\n                                                            •   Describen un día en su vida a través de un\n                                                                párrafo escrito hecho cuento o comic.\n                                                            •   Expresan preferencias e intenciones a través\n                                                                de un escrito de una invitación a un lugar de\n                                                                su interés.\n Escribir para         realizar     las    siguientes       •   Grafican, etiquetan y describen vocabulario\n funciones:                                                     clave de un tema específico.\n       •     Expresar inhabilidad; por ejemplo:             •   Describen una imagen usando adjetivos y\n                                                                vocabulario de ocupaciones y vestimenta.\n             They can’t fly, I can’t swim\n       •     Identificar y expresar cantidades;             •   Completan descripciones de conceptos\n                                                                específicos familiares.\n             por ejemplo: there is a/an/one…;\n             It’s an/a…\n       •     Expresar cantidad y números\n             hasta mil; por ejemplo: Many/ a lot\n             of…child/children; 30 cars\n       •     Identificar y describir ocupaciones\n             y vestimenta: hospital, nurse, they\n             are vets; uniform/jacket\n\n\n\n\nSemestre 1                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 38,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                     38\n\n\n\n       •     Expresar gustos y preferencias; por\n             ejemplo: I like/don’t like…\n       •     Describir personas en cuanto a\n             personalidad o estado; por\n             ejemplo: he is quiet/friendly; I feel\n             sad/angry/tired/bored\n       •     Escribir la hora; por ejemplo: It’s\n             four o’clock\n       •     Describir y preguntar por acciones\n             que ocurren al momento de\n             hablar; por ejemplo: He is/isn’t\n             reading; Is he reading? Yes, he\n             is/No, he isn’t; Are they playing?\n             Yes, they are/No, they aren’t\n       •     Justificar una opinión; por ejemplo:\n             Because it’s fun\n       •     Describir acciones que ocurren en\n             el pasado; por ejemplo: I\n             was/made/did/ felt… (OA 14)\n\n\n Utilizar los pasos del proceso de escritura                •   Utilizan mapas conceptuales para organizar\n (organizar ideas, redactar, revisar, editar,                   la escritura de un párrafo.\n publicar), recurriendo a herramientas                      •   Completan una lluvia de ideas para\n como diccionario en línea y procesador                         identificar conceptos clave previamente a\n de texto para:                                                 escribir un texto.\n                                                            •   Usan el diccionario para obtener el\n       •     Escribir oraciones simples y párrafos\n             breves de acuerdo a un modelo y                    vocabulario necesario al escribir oraciones\n                                                                requeridas por el profesor.\n             con la ayuda del docente\n       •     Demostrar conocimiento y uso de                •   Aplican buena ortografía, signos de\n                                                                puntuación, y estructuras de escritura\n             vocabulario temático de uso\n             cotidiano, palabras de uso                         específicas.\n                                                            •   Completan un párrafo sobre un tema\n             frecuente y expresiones de uso\n             común asociadas a las funciones                    especifico con ayuda del profesor.\n                                                            •   Incorporan expresiones de uso frecuente\n             del nivel (por ejemplo: it’s time to\n             go, it’s late) (oa 15)                             para escribir un diálogo.\n\n\n\n\nSemestre 1                                                            Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u2",
+      "number": 2,
+      "name": "Daily life",
+      "sourcePages": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "oaCandidates": [],
+      "sourceTablePages": [
+        {
+          "page": 58,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                        58\n\n\n\n-       Expresión escrita de textos escritos de acuerdo a un modelo de textos no literarios y literarios\n        en torno a los temas del año\n\n Actitudes\n- Manifestar una actitud positiva frente a sí mismo y sus capacidades para aprender un nuevo\n    idioma.\n- Demostrar curiosidad e interés por conocer su propia realidad y otras realidades y culturas,\n    valorando lo propio y ampliando su conocimiento de mundo\n\n\n\n\n             Objetivos de Aprendizaje                             Indicadores de Evaluación sugeridos\n Demostrar comprensión de textos orales                     •   Identifican la idea principal, y el propósito\n adaptados y auténticos simples, leídos                         del mensaje en el texto escuchado.\n por un adulto o en formato audiovisual,                    •   Reproducen de manera clara textos\n como:                                                          auditivos con los temas presentados en los\n    •    Poemas y canciones                                     textos escuchados.\n                                                            •   Repiten la letra de las canciones y los\n    •    Cuentos\n    •    Diálogos                                               poemas presentados.\n                                                            •   Identifican información explicita sobre el\n    •    Exposiciones orales\n    •    Artículos informativos (descripciones,                 contenido del texto escuchado.\n         instrucciones)\n\n Comprender textos orales acerca de                         •   Responden preguntas donde identifiquen\n temas variados (experiencias personales,                       información específica sobre el texto.\n temas de otras asignaturas, del contexto                   •   Describen brevemente el tema del texto.\n inmediato, de interés global o de otras                    •   Clasifican información relevante del texto.\n culturas), identificando:                                  •   Identifican palabras clave para el desarrollo\n                                                                del tema en el texto escuchado a través de\n        •    Ideas generales e información\n                                                                imágenes.\n             específica relacionada con\n                                                            •   Asocian conceptos sobre el tema del texto\n             personas y sus acciones, objetos,\n                                                                con sus descripciones correspondientes.\n             lugares, tiempo, hablantes, pasos\n                                                            •   Reconocen expresiones frecuentes y su\n             en instrucciones\n                                                                significado contextual.\n        •    Palabras de vocabulario\n                                                            •   Repiten claramente palabras del idioma con\n             aprendido, expresiones de uso\n                                                                sonidos similares en las canciones y/o textos\n             frecuente y algunas menos\n                                                                presentados.\n             frecuentes\n                                                            •   Representan expresiones frecuentes\n        •    Sonidos propios del inglés que\n                                                                oralmente.\n             pueden interferir con la\n                                                            •   Discriminan sonidos que pueden sonar de\n             comprensión, tales como /g/\n                                                                igual manera, reconociendo diferencias y\n             (go/ago/egg) y /ʤ/\n                                                                posible cambio de significado.\n             (jacket/general/age)\n\n\n\n\nSemestre 1                                                               Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 59,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       59\n\n\n\n Escuchar textos orales y aplicar                           •   Opinan sobre los temas escuchados en el\n estrategias para apoyar la comprensión,                        texto.\n por ejemplo:                                               •   Identifican el objetivo del mensaje\n                                                                transmitido en los textos escuchados.\n       •     Hacer predicciones\n                                                            •   Reconocen la intención del hablante en el\n       •     Escuchar con un propósito\n                                                                texto presentado.\n       •     Establecer relaciones con\n                                                            •   Asocian los temas del texto con experiencias\n             conocimientos previos\n                                                                personales.\n       •     Focalizar la atención en palabras\n                                                            •   Discuten sobre los temas presentados,\n             y/o expresiones clave\n                                                                utilizando expresiones y palabras clave.\n       •     Relacionar el texto con imágenes\n                                                            •   Identifican sucesos en una historia inconclusa\n       •     Preguntar para clarificar o\n                                                                y crean posibles finales.\n             corroborar información en\n                                                            •   Compraran y contrastan partes de textos.\n             interacciones\n       •     Verificar predicciones\n\n\n Reaccionar y demostrar interés por lo                      •   Expresan opiniones a través de un medio\n escuchado estableciendo relaciones                             artístico (dibujo o representación teatral).\n con experiencias personales y temas de                     •   Describen relación del tema con su vida a\n otras asignaturas, expresando                                  través de presentaciones orales frente a la\n preferencias, sentimientos y opiniones                         clase, con apoyo de material visual (poster).\n por medio de:                                              •   Clasifican importancia del tema según su\n                                                                punto de vista a través de un escrito breve.\n   •    Ilustraciones y representaciones\n        (maquetas, esquemas)\n   •    Dramatizaciones\n   •    Exposiciones orales\n   •    Párrafos o resúmenes breves\n\n Leer y comprender textos literarios                        •   Identifican y enumeran las ideas principales\n (cuentos, poemas, tiras cómicas) y textos                      del texto.\n no literarios (procedimientos, emails,                     •   Reconocen palabras clave para\n diálogos, artículos informativos, noticias)                    comprender el texto, y las utilizan para\n adaptados y auténticos simples,                                describir el tema de la historia.\n identificando:                                             •   Clasifican información específica a través de\n       •     Ideas generales e información                      tablas o gráficos.\n                                                            •   Identifican información clave para\n             específica asociada a personas,\n             objetos, lugares, fechas                           comprender el contexto de una historia\n                                                                (personajes, lugar, contexto histórico).\n       •     Trama (inicio, desarrollo, final),\n             personajes y sus acciones,                     •   Asocian imágenes con la trama del texto.\n                                                            •   Reconocen la secuencia cronológica de los\n             entorno (tiempo y lugar), tema\n             como idea general                                  sucesos en una historia.\n                                                            •   Identifican acciones de texto y sus posibles\n       •     Relaciones de causa-efecto y\n             secuencia entre ideas                              consecuencias a través de mapas\n                                                                conceptuales.\n\n\n\n\nSemestre 1                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 60,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       60\n\n\n\n       •     Palabras clave, expresiones de                 •   Identifican temas del texto a través de\n             uso frecuente y vocabulario                        resúmenes o descripciones.\n             temático                                       •   Reconocen conexiones de ideas que dan la\n                                                                secuencia al texto.\n                                                            •   Identifican palabras y expresiones clave para\n                                                                la comprensión de la idea principal y\n                                                                temática del texto.\n\n Leer y demostrar comprensión de textos                     •   Identifican información específica\n relacionados con temas conocidos, del                          respondiendo preguntas.\n contexto inmediato, de otras asignaturas                   •   Clasifican información relevante en el\n o de otras culturas, que contengan las                         desarrollo del texto.\n siguientes funciones:                                      •   Asocian información del texto con gustos\n       •     Justificar información                             personales.\n                                                            •   Describen personajes y conceptos clave\n       •     Expresar gustos, preferencias\n       •     Describir y preguntar por                          usando adjetivos.\n                                                            •   Siguen instrucciones y preguntan para\n             acciones que ocurren al\n             momento de hablar                                  expresar interés y opinar sobre los temas del\n                                                                texto.\n\n Usar estrategias para apoyar la                            •   Predicen tema general y vocabulario clave.\n comprensión de los textos leídos:                          •   Responden preguntas personales\n                                                                relacionadas previamente con el texto a\n       •     Pre lectura: leer con un propósito,\n             hacer predicciones, usar                           leer.\n                                                            •   Reconocen idea principal marcando\n             conocimientos previos\n       •     Lectura: hacer lectura rápida y                    oraciones y palabras clave en el texto.\n                                                            •   Describen tema del texto usando\n             lectura focalizada, visualizar,\n       •     Pos lectura: confirmar                             vocabulario relacionado.\n                                                            •   Clasifican ideas relevantes por párrafo.\n             predicciones, releer, recontar\n             con apoyo, preguntar para                      •   Comparan y contrastan predicciones con\n                                                                idea original del texto.\n             confirmar información\n                                                            •   Preguntan por información detallada sobre\n                                                                los sucesos del texto.\n                                                            •   Resumen el texto con el uso de imágenes o\n                                                                lista de oraciones breves.\n                                                            •   Representan partes de la historia de manera\n                                                                breve y clara a través de actuaciones\n                                                                teatrales.\n\n Reaccionar y demostrar interés por lo                      •   Expresan opiniones sobre el tema a través de\n leído estableciendo relaciones con                             dramatizaciones.\n experiencias personales y temas de otras                   •   Discuten sobre los temas del tema\n asignaturas, expresando preferencias,                          expresando sus preferencias.\n sentimientos y opiniones por medio de:                     •   Argumentan su postura sobre el tema,\n                                                                usando conceptos clave presentados\n                                                                anteriormente en el texto.\n\n\n\n\nSemestre 1                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 61,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       61\n\n\n\n   •    Ilustraciones, esquemas y                           •   Asocian sus experiencias personales con el\n        organizadores gráficos                                  contenido del texto presentado.\n   •    Dramatizaciones                                     •   Describen sus reacciones frente a los temas\n   •    Exposiciones orales                                     del texto a través de escritos breves.\n   •    Párrafos o resúmenes breves                         •   Resumen su visión sobre los temas, siguiendo\n                                                                una línea.\n\n Reproducir y producir textos orales,                       •   Repiten conceptos clave y expresiones\n como monólogos, canciones, poemas,                             frecuentes presentes en el texto.\n adivinanzas y diálogos, para identificar y                 •   Identifican sonidos repetitivos propios del\n usar sonidos propios del idioma, como                          inglés y los imitan con la entonación y fluidez\n los sonidos /g/ (go/ago/egg) y /ʤ/                             adecuada.\n (jacket/general/age)                                       •   Producen textos breves similares al\n                                                                presentado (crear una canción, escribir un\n                                                                poema, crear una adivinanza)\n                                                            •   Producen un texto simple utilizando\n                                                                conceptos y sonidos clave aprendidos del\n                                                                texto.\n\n Expresarse oralmente, ya sea en                            •   Describen rutinas diarias expresando gustos y\n diálogos, presentaciones o actividades                         usando conectores que les permitan\n grupales, con apoyo visual o digital, en                       expresarse coherentemente.\n torno a los temas del año.                                 •   Entregan información personal clara y\n                                                                detallada, deteniéndose en los puntos mas\n                                                                relevantes con un ritmo adecuado.\n                                                            •   Expresan opiniones argumentadas sobre\n                                                                temas relacionados a su contexto (el\n                                                                colegio, la familia y amigos, actividades en\n                                                                el tiempo libre).\n                                                            •   Interactúan entre ellos haciendo preguntas y\n                                                                respuestas (por ejemplo, una entrevista),\n                                                                compartiendo información sobre ellos\n                                                                mismos y su entorno.\n                                                            •   Discuten sobre temas de interés común y\n                                                                comparan opiniones.\n\n Demostrar conocimiento y uso del                           •   Identifican y aplican palabras\n vocabulario aprendido, por ejemplo:                            correspondientes a cada contexto al que se\n                                                                expresan.\n       •     Vocabulario temático\n                                                            •   Utilizan expresiones frecuentes propias del\n       •     Palabras de uso frecuente\n                                                                idioma para comunicar lo que quieren.\n       •     Expresiones de uso común\n                                                            •   Usan el vocabulario adecuado para\n             asociadas a las funciones del\n                                                                expresar sus ideas y dentro del contexto del\n             nivel (por ejemplo: it’s time to\n                                                                tema.\n             go…; it’s late)\n\n\n\n\nSemestre 1                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 62,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       62\n\n\n\n                                                            •   Usan el diccionario apropiadamente, para\n                                                                apoyo en el uso de vocabulario.\n                                                            •   Utilizan expresiones lingüísticas frecuentes\n                                                                para interactuar (hacer preguntas, expresar\n                                                                una opinión o preferencia, demostrar estar\n                                                                de acuerdo o en desacuerdo)\n                                                            •   Reconocen palabras clave en temas de su\n                                                                interés y contexto.\n\n Participar en diálogos con pares y                         •   Utilizan expresiones propias del idioma para\n profesores al realizar las siguientes                          expresar sus habilidades y talentos.\n funciones:                                                 •   Dan conocimiento de vocabulario de\n                                                                cantidades a través de expresiones orales\n       •     Expresar gustos y preferencias;\n             por ejemplo: I like/don’t like…                    donde se hablen temas relacionados\n                                                                (population, currency, my community\n       •     Describir personas en cuanto a\n             personalidad o estado; por                     •   Interactúan haciendo preguntas y dando\n                                                                respuestas sobre la vida de cada uno,\n             ejemplo: he is quiet/friendly; I feel\n             sad/ angry/ tired/ bored                           describiendo familia, amigos, vida escolar)\n                                                            •   Expresan gustos personales a través de\n       •     Describir y preguntar por\n             acciones que ocurren al                            dramatizaciones de personas que admiran y\n                                                                describen sus personalidades.\n             momento de hablar; por\n             ejemplo: He is/isn’t reading; is he            •   Discuten sobre las acciones de otros a través\n                                                                del uso de material audiovisual, donde\n             reading? Yes, he is/No, he isn’t;\n             Are they playing? Yes, they                        deban preguntar y describir lo que terceros\n                                                                hacen (Is he is walking? No, he isn’t. He is\n             are/No, they aren’t\n       •     Formular preguntas y justificar                    running).\n                                                            •   Da una opinión argumentada sobre\n             una opinión; por ejemplo: Why\n             do you like football? Because it’s                 preferencias, utilizando vocabulario\n                                                                apropiado y coherente con la idea que se\n             fun\n                                                                quiere expresar.\n\n Escribir de acuerdo a un modelo y con                      •   Completan un modelo de horario de\n apoyo de lenguaje visual, textos no                            agenda con sus deberes de la semana.\n literarios (como email, postal, agenda,                    •   Responden un email comentando sobre un\n invitación) y textos literarios (cuentos,                      tema especifico y contestando preguntas\n rimas, tiras cómicas) con el propósito de                      hechas en el mail recibido.\n compartir información en torno a los                       •   Escriben un texto breve compartiendo\n temas del año.                                                 información sobre su vida.\n                                                            •   Describen un día en su vida a través de un\n                                                                párrafo escrito hecho cuento o comic.\n                                                            •   Expresan preferencias e intenciones a través\n                                                                de un escrito de una invitación a un lugar de\n                                                                su interés.\n\n\n\n\nSemestre 1                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 63,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       63\n\n\n\n Escribir para realizar las siguientes                      •   Describen una imagen usando adjetivos y\n funciones:                                                     vocabulario de ocupaciones y vestimenta.\n                                                            •   Escriben sobre sus gustos y preferencias a\n       •     Expresar gustos y preferencias;\n                                                                través de ensayos breves.\n             por ejemplo: I like/don’t like…\n                                                            •   Hacen descripciones de personas usando\n       •     Describir personas en cuanto a\n                                                                adjetivos.\n             personalidad o estado; por\n                                                            •   Completan descripciones de conceptos\n             ejemplo: he is quiet/friendly; I feel\n                                                                específicos familiares.\n             sad/angry/tired/bored\n                                                            •   Escriben una carta expresando una opinión y\n       •     Describir y preguntar por\n                                                                dando los argumentos correspondientes.\n             acciones que ocurren al\n             momento de hablar; por\n             ejemplo: He is/isn’t reading; Is he\n             reading? Yes, he is/No, he isn’t;\n             Are they playing? Yes, they\n             are/No, they aren’t\n       •     Justificar una opinión; por\n             ejemplo: Because it’s fun\n\n\n Utilizar los pasos del proceso de escritura                •   Utilizan mapas conceptuales para organizar\n (organizar ideas, redactar, revisar, editar,                   la escritura de un párrafo.\n publicar), recurriendo a herramientas                      •   Completan una lluvia de ideas para\n como diccionario en línea y procesador                         identificar conceptos clave previamente a\n de texto para:                                                 escribir un texto.\n                                                            •   Usan el diccionario para obtener el\n       •     Escribir oraciones simples y\n                                                                vocabulario necesario al escribir oraciones\n             párrafos breves de acuerdo a un\n                                                                requeridas por el profesor.\n             modelo y con la ayuda del\n                                                            •   Aplican buena ortografía, signos de\n             docente\n                                                                puntuación, y estructuras de escritura\n       •     Demostrar conocimiento y uso de\n                                                                específicas.\n             vocabulario temático de uso\n                                                            •   Completan un párrafo sobre un tema\n             cotidiano, palabras de uso\n                                                                especifico con ayuda del profesor.\n             frecuente y expresiones de uso\n                                                            •   Incorporan expresiones de uso frecuente\n             común asociadas a las funciones\n                                                                para escribir un diálogo.\n             del nivel (por ejemplo: it’s time to\n             go, it’s late)\n\n\n\n\nSemestre 1                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u3",
+      "number": 3,
+      "name": "Friends",
+      "sourcePages": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "oaCandidates": [],
+      "sourceTablePages": [
+        {
+          "page": 75,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       75\n\n\n\n             Objetivos de Aprendizaje                          Indicadores de Evaluación sugeridos\n\n Demostrar comprensión de textos                      •     Identifican la idea principal, y el propósito del\n orales adaptados y auténticos simples,                     mensaje en el texto escuchado.\n leídos por un adulto o en formato                    •     Reproducen de manera clara textos auditivos\n audiovisual, como:                                         con los temas presentados en los textos\n     • Poemas y canciones                                   escuchados.\n     • Cuentos                                        •     Repiten la letra de las canciones y los poemas\n     • Diálogos                                             presentados.\n     • Exposiciones orales                            •     Identifican información explicita sobre el\n     • Artículos informativos                               contenido del texto escuchado.\n         (descripciones, instrucciones)\n\n Comprender textos orales acerca de                   •     Responden preguntas donde identifiquen\n temas variados (experiencias                               información específica sobre el texto.\n personales, temas de otras asignaturas,              •     Describen brevemente el tema del texto.\n del contexto inmediato, de interés                   •     Clasifican información relevante del texto.\n global o de otras culturas),                         •     Identifican palabras clave para el desarrollo\n identificando:                                             del tema en el texto escuchado a través de\n     • Ideas generales e información                        imágenes.\n          específica relacionada con                  •     Asocian conceptos sobre el tema del texto\n          personas y sus acciones,                          con sus descripciones correspondientes.\n          objetos, lugares, tiempo,                   •     Reconocen expresiones frecuentes y su\n          hablantes, pasos en                               significado contextual.\n          instrucciones                               •     Repiten claramente palabras del idioma con\n     • Palabras de vocabulario                              sonidos similares en las canciones y/o textos\n          aprendido, expresiones de uso                     presentados.\n          frecuente y algunas menos                   •     Representan expresiones frecuentes\n          frecuentes                                        oralmente.\n     • Sonidos propios del inglés que                 •     Discriminan sonidos que pueden sonar de\n          pueden interferir con la                          igual manera, reconociendo diferencias y\n          comprensión, tales como /g/                       posible cambio de significado.\n          (go/ago/egg) y /ʤ/\n          (jacket/general/age)\n\n Escuchar textos orales y aplicar                     •     Opinan sobre los temas escuchados en el\n estrategias para apoyar la                                 texto.\n comprensión, por ejemplo:                            •     Identifican el objetivo del mensaje transmitido\n     • Hacer predicciones                                   en los textos escuchados.\n     • Escuchar con un propósito                      •     Reconocen la intención del hablante en el\n     • Establecer relaciones con                            texto presentado.\n        conocimientos previos                         •     Asocian los temas del texto con experiencias\n     • Focalizar la atención en                             personales.\n        palabras y/o expresiones clave                •     Discuten sobre los temas presentados,\n     • Relacionar el texto con                              utilizando expresiones y palabras clave.\n        imágenes\n\n\n\nSemestre 2                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 76,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       76\n\n\n\n       •     Preguntar para clarificar o              •     Identifican sucesos en una historia inconclusa\n             corroborar información en                      y crean posibles finales.\n             interacciones                            •     Compraran y contrastan partes de textos.\n       •     Verificar predicciones\n\n Reaccionar y demostrar interés por lo                •     Expresan opiniones a través de un medio\n escuchado estableciendo relaciones                         artístico (dibujo o representación teatral).\n con experiencias personales y temas                  •     Describen relación del tema con su vida a\n de otras asignaturas, expresando                           través de presentaciones orales frente a la\n preferencias, sentimientos y opiniones                     clase, con apoyo de material visual (poster).\n por medio de:                                        •     Clasifican importancia del tema según su\n     • Ilustraciones y representaciones                     punto de vista a través de un escrito breve.\n        (maquetas, esquemas)\n     • Dramatizaciones\n     • Exposiciones orales\n     • Párrafos o resúmenes breves\n\n Leer y comprender textos literarios                  •     Identifican y enumeran las ideas principales\n (cuentos, poemas, tiras cómicas) y                         del texto.\n textos no literarios (procedimientos,                •     Reconocen palabras clave para comprender\n emails, diálogos, artículos informativos,                  el texto, y las utilizan para describir el tema de\n noticias) adaptados y auténticos                           la historia.\n simples, identificando:                              •     Clasifican información específica a través de\n     • Ideas generales e información                        tablas o gráficos.\n         específica asociada a                        •     Identifican información clave para\n         personas, objetos, lugares,                        comprender el contexto de una historia\n         fechas                                             (personajes, lugar, contexto histórico).\n     • Trama (inicio, desarrollo, final),             •     Asocian imágenes con la trama del texto.\n         personajes y sus acciones,                   •     Reconocen la secuencia cronológica de los\n         entorno (tiempo y lugar), tema                     sucesos en una historia.\n         como idea general                            •     Identifican acciones de texto y sus posibles\n     • Relaciones de causa-efecto y                         consecuencias a través de mapas\n         secuencia entre ideas                              conceptuales.\n     • Palabras clave, expresiones de                 •     Identifican temas del texto a través de\n         uso frecuente y vocabulario                        resúmenes o descripciones.\n         temático                                     •     Reconocen conexiones de ideas que dan la\n                                                            secuencia al texto.\n                                                      •     Identifican palabras y expresiones clave para\n                                                            la comprensión de la idea principal y\n                                                            temática del texto.\n\n Leer y demostrar comprensión de                      •     Identifican información específica\n textos relacionados con temas                              respondiendo preguntas.\n conocidos, del contexto inmediato, de                •     Clasifican información relevante en el\n otras asignaturas o de otras culturas,                     desarrollo del texto.\n\n\n\n\nSemestre 2                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 77,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      77\n\n\n\n que contengan las siguientes                         •     Describen personajes y conceptos clave\n funciones:                                                 usando adjetivos.\n    • Justificar información                          •     Siguen instrucciones y preguntan para\n    • Expresar gustos, preferencias                         expresar interés y opinar sobre los temas del\n    • Describir personas en cuanto a                        texto.\n        la personalidad                               •     Interactúan sobre los sucesos del texto\n    • Describir y preguntar por                             haciendo preguntas y respondiendo.\n        acciones que ocurren al\n        momento de hablar\n\n Usar estrategias para apoyar la                      •     Predicen tema general y vocabulario clave.\n comprensión de los textos leídos:                    •     Responden preguntas personales\n    • Pre lectura: leer con un                              relacionadas previamente con el texto a leer.\n         propósito, hacer predicciones,               •     Reconocen idea principal marcando\n         usar conocimientos previos                         oraciones y palabras clave en el texto.\n    • Lectura: hacer lectura rápida y                 •     Describen tema del texto usando vocabulario\n         lectura focalizada, visualizar,                    relacionado.\n    • Pos lectura: confirmar                          •     Clasifican ideas relevantes por párrafo.\n         predicciones, releer, recontar               •     Comparan y contrastan predicciones con\n         con apoyo, preguntar para                          idea original del texto.\n         confirmar información                        •     Preguntan por información detallada sobre los\n                                                            sucesos del texto.\n                                                      •     Resumen el texto con el uso de imágenes o\n                                                            lista de oraciones breves.\n                                                      •     Representan partes de la historia de manera\n                                                            breve y clara a través de actuaciones\n                                                            teatrales.\n\n Reaccionar y demostrar interés por lo                •     Expresan opiniones sobre el tema a través de\n leído estableciendo relaciones con                         dramatizaciones.\n experiencias personales y temas de                   •     Discuten sobre los temas del tema\n otras asignaturas, expresando                              expresando sus preferencias.\n preferencias, sentimientos y opiniones               •     Argumentan su postura sobre el tema, usando\n por medio de:                                              conceptos clave presentados anteriormente\n     • Ilustraciones, esquemas y                            en el texto.\n         organizadores gráficos                       •     Asocian sus experiencias personales con el\n     • Dramatizaciones                                      contenido del texto presentado.\n     • Exposiciones orales                            •     Describen sus reacciones frente a los temas\n     • Párrafos o resúmenes breves                          del texto a través de escritos breves.\n                                                      •     Resumen su visión sobre los temas, siguiendo\n                                                            una línea.\n Reproducir y producir textos orales,                 •     Repiten conceptos clave y expresiones\n como monólogos, canciones, poemas,                         frecuentes presentes en el texto.\n adivinanzas y diálogos, para identificar\n y usar sonidos propios del idioma,\n\n\n\n\nSemestre 2                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 78,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                       78\n\n\n\n como los sonidos /g/ (go/ago/egg) y                  •     Identifican sonidos repetitivos propios del\n /ʤ/ (jacket/general/age)                                   inglés y los imitan con la entonación y fluidez\n                                                            adecuada.\n                                                      •     Producen textos breves similares al\n                                                            presentado (crear una canción, escribir un\n                                                            poema, crear una adivinanza)\n                                                      •     Producen un texto simple utilizando\n                                                            conceptos y sonidos clave aprendidos del\n                                                            texto.\n\n Expresarse oralmente, ya sea en                      •     Describen rutinas diarias expresando gustos y\n diálogos, presentaciones o actividades                     usando conectores que les permitan\n grupales, con apoyo visual o digital, en                   expresarse coherentemente.\n torno a los temas del año.                           •     Entregan información personal clara y\n                                                            detallada, deteniéndose en los puntos mas\n                                                            relevantes con un ritmo adecuado.\n                                                      •     Expresan opiniones argumentadas sobre\n                                                            temas relacionados a su contexto (el colegio,\n                                                            la familia y amigos, actividades en el tiempo\n                                                            libre).\n                                                      •     Interactúan entre ellos haciendo preguntas y\n                                                            respuestas (por ejemplo, una entrevista),\n                                                            compartiendo información sobre ellos mismos\n                                                            y su entorno.\n                                                      •     Discuten sobre temas de interés común y\n                                                            comparan opiniones.\n\n Demostrar conocimiento y uso del                     •     Identifican y aplican palabras\n vocabulario aprendido, por ejemplo:                        correspondientes a cada contexto al que se\n    • Vocabulario temático                                  expresan.\n    • Palabras de uso frecuente                       •     Utilizan expresiones frecuentes propias del\n    • Expresiones de uso común                              idioma para comunicar lo que quieren.\n       asociadas a las funciones del                  •     Usan el vocabulario adecuado para expresar\n       nivel (por ejemplo: it’s time to                     sus ideas y dentro del contexto del tema.\n       go…; it’s late)                                •     Usan el diccionario apropiadamente, para\n                                                            apoyo en el uso de vocabulario.\n                                                      •     Utilizan expresiones lingüísticas frecuentes\n                                                            para interactuar (hacer preguntas, expresar\n                                                            una opinión o preferencia, demostrar estar de\n                                                            acuerdo o en desacuerdo)\n                                                      •     Reconocen palabras clave en temas de su\n                                                            interés y contexto.\n\n\n\n\nSemestre 2                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 79,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      79\n\n\n\n Participar en diálogos con pares y                         •   Utilizan expresiones propias del idioma\n profesores al realizar las siguientes                          para expresar sus habilidades y talentos.\n funciones:                                                 •   Dialogan con un compañero sobre sus\n  • Expresar inhabilidad; por ejemplo:                          fortalezas y debilidades.\n      They can’t fly, I can’t swim                          •   Utilizan expresiones sobre cantidades\n  • Contrastar información; por                             •   Expresan ideas contrastantes\n      ejemplo: it can run but if can’t fly\n  • Identificar y expresar cantidades;\n      por ejemplo: there is a/an/one…;\n      It’s an/a…\n  • Expresar cantidad y números\n      hasta mil; por ejemplo: Many /a lot\n      of…; child/chidren; 30 cars\n  • Describir personas en cuanto a\n      personalidad o estado; por\n      ejemplo: he is quiet/friendly; I feel\n      sad/ angry/ tired/ bored\n\n Escribir de acuerdo a un modelo y con                •     Completan un modelo de horario de agenda\n apoyo de lenguaje visual, textos no                        con sus deberes de la semana.\n literarios (como email, postal, agenda,              •     Responden un email comentando sobre un\n invitación) y textos literarios (cuentos,                  tema especifico y contestando preguntas\n rimas, tiras cómicas) con el propósito                     hechas en el mail recibido.\n de compartir información en torno a los              •     Escriben un texto breve compartiendo\n temas del año.                                             información sobre su vida.\n                                                      •     Describen un día en su vida a través de un\n                                                            párrafo escrito hecho cuento o comic.\n                                                      •     Expresan preferencias e intenciones a través\n                                                            de un escrito de una invitación a un lugar de\n                                                            su interés.\n\n Escribir para realizar las siguientes                •     Escriben textos breves expresando sus\n funciones:                                                 fortalezas y debilidades.\n  • Expresar inhabilidad; por ejemplo:                •     Grafican, etiquetan y describen vocabulario\n      They can’t fly, I can’t swim                          clave de un tema específico.\n  • Identificar y expresar cantidades;                •     Completan oraciones simples describiendo la\n      por ejemplo: there is a/an/one…;                      información de una tabla de cifras.\n      It’s an/a…                                      •     Hacen descripciones de personas usando\n  • Expresar cantidad y números                             adjetivos.\n      hasta mil; por ejemplo: Many/ a lot             •     Completan descripciones de conceptos\n      of…child/children; 30 cars                            específicos familiares.\n  • Describir personas en cuanto a\n      personalidad o estado; por\n      ejemplo: he is quiet/friendly; I feel\n      sad/angry/tired/bored\n\n\n\n\nSemestre 2                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 80,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      80\n\n\n\n Utilizar los pasos del proceso de                          •   Utilizan mapas conceptuales para\n escritura (organizar ideas, redactar,                          organizar la escritura de un párrafo.\n revisar, editar, publicar), recurriendo a                  •   Completan una lluvia de ideas para\n herramientas como diccionario en                               identificar conceptos clave previamente\n línea y procesador de texto para:                              a escribir un texto.\n      • Escribir oraciones simples y                        •   Usan el diccionario para obtener el\n           párrafos breves de acuerdo a                         vocabulario necesario al escribir\n           un modelo y con la ayuda del                         oraciones requeridas por el profesor.\n           docente                                          •   Aplican buena ortografía, signos de\n      • Demostrar conocimiento y uso                            puntuación, y estructuras de escritura\n           de vocabulario temático de                           específicas.\n           uso cotidiano, palabras de uso                   •   Completan un párrafo sobre un tema\n           frecuente y expresiones de uso                       especifico con ayuda del profesor.\n           común asociadas a las                            •   Incorporan expresiones de uso frecuente\n           funciones del nivel (por                             para escribir un diálogo.\n           ejemplo: it’s time to go, it’s late)\n\n\n\n\nSemestre 2                                                             Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u4",
+      "number": 4,
+      "name": "Inventions",
+      "sourcePages": [
+        102,
+        103,
+        104,
+        105,
+        106
+      ],
+      "oaCandidates": [],
+      "sourceTablePages": [
+        {
+          "page": 102,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      102\n\n\n\n  Actitudes\n - Manifestar un estilo de trabajo y estudio riguroso y perseverante para alcanzar los\n     propósitos de la asignatura.\n - Demostrar respeto ante otras personas, realidades o culturas, reconociendo sus aportes y\n     valorando la diversidad de modos de vida.\n\n\n\n\n             Objetivo de Aprendizaje                              Indicadores de Evaluación sugeridos\n\n Demostrar comprensión de textos orales                     •   Identifican la idea principal, y el propósito del\n adaptados y auténticos simples, leídos                         mensaje en el texto escuchado.\n por un adulto o en formato audiovisual,                    •   Reproducen de manera clara textos\n como:                                                          auditivos con los temas presentados en los\n     • Poemas y canciones                                       textos escuchados.\n     • Cuentos                                              •   Repiten la letra de las canciones y los\n     • Diálogos                                                 poemas presentados.\n     • Exposiciones orales                                  •   Identifican información explicita sobre el\n     • Artículos informativos                                   contenido del texto escuchado.\n        (descripciones, instrucciones)\n\n Comprender textos orales acerca de                         •   Responden preguntas donde identifiquen\n temas variados (experiencias personales,                       información específica sobre el texto.\n temas de otras asignaturas, del contexto                   •   Describen brevemente el tema del texto.\n inmediato, de interés global o de otras                    •   Clasifican información relevante del texto.\n culturas), identificando:                                  •   Identifican palabras clave para el desarrollo\n     • Ideas generales e información                            del tema en el texto escuchado a través de\n         específica relacionada con                             imágenes.\n         personas y sus acciones, objetos,                  •   Asocian conceptos sobre el tema del texto\n         lugares, tiempo, hablantes, pasos                      con sus descripciones correspondientes.\n         en instrucciones                                   •   Reconocen expresiones frecuentes y su\n     • Palabras de vocabulario                                  significado contextual.\n         aprendido, expresiones de uso                      •   Repiten claramente palabras del idioma con\n         frecuente y algunas menos                              sonidos similares en las canciones y/o textos\n         frecuentes                                             presentados.\n     • Sonidos propios del inglés que                       •   Representan expresiones frecuentes\n         pueden interferir con la                               oralmente.\n         comprensión, tales como /g/                        •   Discriminan sonidos que pueden sonar de\n         (go/ago/egg) y /ʤ/                                     igual manera, reconociendo diferencias y\n         (jacket/general/age)                                   posible cambio de significado.\n\n Escuchar textos orales y aplicar                           •   Opinan sobre los temas escuchados en el\n estrategias para apoyar la comprensión,                        texto.\n por ejemplo:                                               •   Identifican el objetivo del mensaje\n     • Hacer predicciones                                       transmitido en los textos escuchados.\n     • Escuchar con un propósito\n\n\n\nSemestre 2                                                               Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 103,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                     103\n\n\n\n       •     Establecer relaciones con                      •   Reconocen la intención del hablante en el\n             conocimientos previos                              texto presentado.\n       •     Focalizar la atención en palabras              •   Asocian los temas del texto con experiencias\n             y/o expresiones clave                              personales.\n       •     Relacionar el texto con imágenes               •   Discuten sobre los temas presentados,\n       •     Preguntar para clarificar o                        utilizando expresiones y palabras clave.\n             corroborar información en                      •   Identifican sucesos en una historia inconclusa\n             interacciones                                      y crean posibles finales.\n       •     Verificar predicciones                         •   Compraran y contrastan partes de textos.\n\n Reaccionar y demostrar interés por lo                      •   Expresan opiniones a través de un medio\n escuchado estableciendo relaciones                             artístico (dibujo o representación teatral).\n con experiencias personales y temas de                     •   Describen relación del tema con su vida a\n otras asignaturas, expresando                                  través de presentaciones orales frente a la\n preferencias, sentimientos y opiniones                         clase, con apoyo de material visual (poster).\n por medio de:                                              •   Clasifican importancia del tema según su\n  • Ilustraciones y representaciones                            punto de vista a través de un escrito breve.\n      (maquetas, esquemas)\n  • Dramatizaciones\n  • Exposiciones orales\n  • Párrafos o resúmenes breves\n\n Leer y comprender textos literarios                        •   Identifican y enumeran las ideas principales\n (cuentos, poemas, tiras cómicas) y textos                      del texto.\n no literarios (procedimientos, emails,                     •   Reconocen palabras clave para\n diálogos, artículos informativos, noticias)                    comprender el texto, y las utilizan para\n adaptados y auténticos simples,                                describir el tema de la historia.\n identificando:                                             •   Clasifican información específica a través de\n     • Ideas generales e información                            tablas o gráficos.\n          específica asociada a personas,                   •   Identifican información clave para\n          objetos, lugares, fechas                              comprender el contexto de una historia\n     • Trama (inicio, desarrollo, final),                       (personajes, lugar, contexto histórico).\n          personajes y sus acciones,                        •   Asocian imágenes con la trama del texto.\n          entorno (tiempo y lugar), tema                    •   Reconocen la secuencia cronológica de los\n          como idea general                                     sucesos en una historia.\n     • Relaciones de causa-efecto y                         •   Identifican acciones de texto y sus posibles\n          secuencia entre ideas                                 consecuencias a través de mapas\n     • Palabras clave, expresiones de                           conceptuales.\n          uso frecuente y vocabulario                       •   Identifican temas del texto a través de\n          temático                                              resúmenes o descripciones.\n                                                            •   Reconocen conexiones de ideas que dan la\n                                                                secuencia al texto.\n                                                            •   Identifican palabras y expresiones clave para\n                                                                la comprensión de la idea principal y\n                                                                temática del texto.\n\n\n\n\nSemestre 2                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 104,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                     104\n\n\n\n Leer y demostrar comprensión de textos                     •   Clasifican información relevante en el\n relacionados con temas conocidos, del                          desarrollo del texto.\n contexto inmediato, de otras asignaturas                   •   Describen sucesos del texto en tiempo\n o de otras culturas, que contengan las                         pasado a través de exposiciones orales junto\n siguientes funciones:                                          con el apoyo de ilustraciones.\n     • Identificar y expresar cantidades\n     • Describir y preguntar acerca de\n         acciones que ocurrieron en el\n         pasado\n\n Usar estrategias para apoyar la                            •   Predicen tema general y vocabulario clave.\n comprensión de los textos leídos:                          •   Responden preguntas personales\n    • Pre lectura: leer con un propósito,                       relacionadas previamente con el texto a\n         hacer predicciones, usar                               leer.\n         conocimientos previos                              •   Reconocen idea principal marcando\n    • Lectura: hacer lectura rápida y                           oraciones y palabras clave en el texto.\n         lectura focalizada, visualizar,                    •   Describen tema del texto usando\n    • Pos lectura: confirmar                                    vocabulario relacionado.\n         predicciones, releer, recontar                     •   Clasifican ideas relevantes por párrafo.\n         con apoyo, preguntar para                          •   Comparan y contrastan predicciones con\n         confirmar información                                  idea original del texto.\n                                                            •   Preguntan por información detallada sobre\n                                                                los sucesos del texto.\n                                                            •   Resumen el texto con el uso de imágenes o\n                                                                lista de oraciones breves.\n                                                            •   Representan partes de la historia de manera\n                                                                breve y clara a través de actuaciones\n                                                                teatrales.\n\n Reaccionar y demostrar interés por lo                      •   Expresan opiniones sobre el tema a través de\n leído estableciendo relaciones con                             dramatizaciones.\n experiencias personales y temas de otras                   •   Discuten sobre los temas del tema\n asignaturas, expresando preferencias,                          expresando sus preferencias.\n sentimientos y opiniones por medio de:                     •   Argumentan su postura sobre el tema,\n     • Ilustraciones, esquemas y                                usando conceptos clave presentados\n         organizadores gráficos                                 anteriormente en el texto.\n     • Dramatizaciones                                      •   Asocian sus experiencias personales con el\n     • Exposiciones orales                                      contenido del texto presentado.\n     • Párrafos o resúmenes breves                          •   Describen sus reacciones frente a los temas\n                                                                del texto a través de escritos breves.\n                                                            •   Resumen su visión sobre los temas, siguiendo\n                                                                una línea.\n\n Reproducir y producir textos orales,                       •   Repiten conceptos clave y expresiones\n como monólogos, canciones, poemas,                             frecuentes presentes en el texto.\n adivinanzas y diálogos, para identificar y\n\n\n\nSemestre 2                                                              Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 105,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      105\n\n\n\n usar sonidos propios del idioma, como                      •   Identifican sonidos repetitivos propios del\n los sonidos /g/ (go/ago/egg) y /ʤ/                             inglés y los imitan con la entonación y fluidez\n (jacket/general/age)                                           adecuada.\n                                                            •   Producen textos breves similares al\n                                                                presentado (crear una canción, escribir un\n                                                                poema, crear una adivinanza)\n                                                            •   Producen un texto simple utilizando\n                                                                conceptos y sonidos clave aprendidos del\n                                                                texto.\n\n Expresarse oralmente, ya sea en                            •   Describen rutinas diarias expresando gustos y\n diálogos, presentaciones o actividades                         usando conectores que les permitan\n grupales, con apoyo visual o digital, en                       expresarse coherentemente.\n torno a los temas del año.                                 •   Entregan información personal clara y\n                                                                detallada, deteniéndose en los puntos mas\n                                                                relevantes con un ritmo adecuado.\n                                                            •   Expresan opiniones argumentadas sobre\n                                                                temas relacionados a su contexto (el\n                                                                colegio, la familia y amigos, actividades en\n                                                                el tiempo libre).\n                                                            •   Interactúan entre ellos haciendo preguntas y\n                                                                respuestas (por ejemplo, una entrevista),\n                                                                compartiendo información sobre ellos\n                                                                mismos y su entorno.\n                                                            •   Discuten sobre temas de interés común y\n                                                                comparan opiniones.\n\n Demostrar conocimiento y uso del                           •   Identifican y aplican palabras\n vocabulario aprendido, por ejemplo:                            correspondientes a cada contexto al que se\n    • Vocabulario temático                                      expresan.\n    • Palabras de uso frecuente                             •   Utilizan expresiones frecuentes propias del\n    • Expresiones de uso común                                  idioma para comunicar lo que quieren.\n       asociadas a las funciones del                        •   Usan el vocabulario adecuado para\n       nivel (por ejemplo: it’s time to                         expresar sus ideas y dentro del contexto del\n       go…; it’s late)                                          tema.\n                                                            •   Usan el diccionario apropiadamente, para\n                                                                apoyo en el uso de vocabulario.\n                                                            •   Utilizan expresiones lingüísticas frecuentes\n                                                                para interactuar (hacer preguntas, expresar\n                                                                una opinión o preferencia, demostrar estar\n                                                                de acuerdo o en desacuerdo)\n                                                            •   Reconocen palabras clave en temas de su\n                                                                interés y contexto.\n\n\n\n\nSemestre 2                                                               Unidad de Currículum y Evaluación / Ministerio de Educación"
+        },
+        {
+          "page": 106,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 5° básico                                                                      106\n\n\n\n Participar en diálogos con pares y                         •   Describen su ambiente enumerando sus\n profesores al realizar las siguientes                          posesiones (en el hogar, en su casillero del\n funciones:                                                     colegio, etc.) con apoyo de ilustraciones.\n     • Identificar y expresar cantidades;                   •   Dan conocimiento de vocabulario de\n         por ejemplo: there is a/an/one…;                       cantidades a través de expresiones orales\n         It’s an/a…                                             donde se hablen temas relacionados\n     • Expresar cantidad y números                              (population, currency, my community)\n         hasta mil; por ejemplo: Many /a                    •   Comunican experiencias personales del\n         lot of…; child/chidren; 30 cars                        pasado, lo que se hizo el día anterior o el fin\n     • Describir acciones que ocurren                           de semana previo.\n         en el pasado; por ejemplo: I\n         was/made/ did/felt…\n\n Escribir de acuerdo a un modelo y con                      •   Completan un modelo de horario de\n apoyo de lenguaje visual, textos no                            agenda con sus deberes de la semana.\n literarios (como email, postal, agenda,                    •   Responden un email comentando sobre un\n invitación) y textos literarios (cuentos,                      tema especifico y contestando preguntas\n rimas, tiras cómicas) con el propósito de                      hechas en el mail recibido.\n compartir información en torno a los                       •   Escriben un texto breve compartiendo\n temas del año.                                                 información sobre su vida.\n                                                            •   Describen un día en su vida a través de un\n                                                                párrafo escrito hecho cuento o comic.\n                                                            •   Expresan preferencias e intenciones a través\n                                                                de un escrito de una invitación a un lugar de\n                                                                su interés.\n\n Escribir para realizar las siguientes                      •   Grafican, etiquetan y describen vocabulario\n funciones:                                                     clave de un tema específico.\n     • Identificar y expresar cantidades;                   •   Completan oraciones simples describiendo la\n          por ejemplo: there is a/an/one…;                      información de una tabla de cifras.\n          It’s an/a…                                        •   Responden preguntas sobre actividades\n     • Expresar cantidad y números                              pasadas (What did you do last summer?\n          hasta mil; por ejemplo: Many/ a                       What did you receive last Christmas? How did\n          lot of…child/children; 30 cars                        you feel).\n     • Describir acciones que ocurren\n          en el pasado; por ejemplo: I\n          was/made/did/ felt…\n\n Utilizar los pasos del proceso de escritura                •   Utilizan mapas conceptuales para organizar\n (organizar ideas, redactar, revisar, editar,                   la escritura de un párrafo.\n publicar), recurriendo a herramientas                      •   Completan una lluvia de ideas para\n como diccionario en línea y procesador                         identificar conceptos clave previamente a\n de texto para:                                                 escribir un texto.\n      • Escribir oraciones simples y                        •   Usan el diccionario para obtener el\n           párrafos breves de acuerdo a un                      vocabulario necesario al escribir oraciones\n                                                                requeridas por el profesor.\n\n\n\nSemestre 2                                                               Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    }
+  ]
+}

@@ -43,7 +43,7 @@ for (const row of manifest) {
     assert.ok(!oa.texto.trim().endsWith(":"), `${oa.id}: missing subitems`)
     assert.ok(oa.texto.length > 20)
   }
-  assert.deepEqual(getPlannerUnits(state).flatMap((u) => getPlannerOAOptions(state, u.id).map((o) => o.id)).sort(), oas.map((o) => o.id).sort())
+  assert.deepEqual([...new Set(getPlannerUnits(state).flatMap((u) => getPlannerOAOptions(state, u.id).map((o) => o.id)))].sort(), oas.map((o) => o.id).sort())
   const context = buildSelectedOAContext(state, [oas[0].id])
   assert.ok(context.includes(oas[0].texto))
   assert.equal(getCurriculumRecord("media", curso, row.asignatura.toUpperCase())?.sourceFile, `data/mineduc/${row.path}`)
@@ -77,3 +77,103 @@ assert.equal(getOA("media", "3° Medio", "Ciencias para la Ciudadanía", 1), nul
 assert.equal(normalizeAsignatura("LÍMITES, DERIVADAS E INTEGRALES", "media"), "Límites, derivadas e integrales")
 assert.equal(getOAs("basica", "1° Básico", "Matemática").length, 20)
 console.log(`Media: ${manifest.length} course/subject selections; ${objectives} OA occurrences; 27 HC electives and 8 FG elective options in both courses. All checks passed.`)
+
+// Official study-program relationships: preserve IDs and never invent an axis as a unit.
+const officialPrograms = json("data/mineduc/meta/official-program-units.json").programs
+const basicIndex = json("data/mineduc/index.json").niveles.find(n => n.id === "basica").files
+for (const [path, program] of Object.entries(officialPrograms)) {
+  const row = manifest.find(item => `data/mineduc/${item.path}` === path)
+  const basic = basicIndex.find(item => `data/mineduc/${item.path}` === path)
+  const basicMatch=path.match(/\/basica\/(\d)_basico\/[^/]+\.json$/)
+  assert.ok(row || (basic && basicMatch), path)
+  const state = row ? { nivel: "media", curso: `${row.curso}° Medio`, asignatura: row.asignatura } : {nivel:"basica",curso:`${basicMatch[1]}° Básico`,asignatura:json(path).metadata.asignatura}
+  assert.equal(getCurriculumRecord(state.nivel,state.curso,state.asignatura)?.sourceFile,path)
+  assert.deepEqual([...new Set(program.units.flatMap(u=>u.oaCodes))].sort(),getPlannerOAOptions(state).map(o=>o.codigoOficial).sort(),path)
+  const units = getPlannerUnits(state)
+  assert.equal(units.length, program.units.length, path)
+  assert.ok(program.units.length > 0, path)
+  assert.deepEqual(program.units.map(u=>u.number), Array.from({length:program.units.length},(_,i)=>i+1), path)
+  for (const [i, unit] of units.entries()) {
+    assert.equal(unit.kind, "official_program")
+    assert.equal(unit.sourceUrl, program.sourceUrl)
+    assert.deepEqual(getPlannerOAOptions(state, unit.id).map(o => o.codigoOficial).sort(), [...program.units[i].oaCodes].sort())
+    assert.deepEqual(unit.skillLetters, program.units[i].skillLetters)
+    assert.deepEqual(unit.sourcePages, program.units[i].sourcePages || program.sourcePages)
+    assert.equal(unit.estimatedHours, program.units[i].estimatedHours)
+    assert.equal(unit.estimatedWeeks, program.units[i].estimatedWeeks)
+  }
+  const raw = json(path)
+  assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), raw.unidades[0].oa.map(o => o.id), "legacy axis selection")
+}
+// Select an actually unmapped basic subject, rather than pinning this regression to an already integrated one.
+const pendingBasic = basicIndex.find(row => !officialPrograms["data/mineduc/"+row.path] && !row.path.endsWith("/ingles.json"))
+if (pendingBasic) {
+  const raw = json("data/mineduc/"+pendingBasic.path)
+  const pendingUnits = getPlannerUnits({nivel:"basica",curso:raw.metadata.curso,asignatura:raw.metadata.asignatura})
+  assert.ok(pendingUnits.length > 0 && pendingUnits.every(u => u.kind === "axis" && /unidad oficial pendiente/.test(u.label)))
+}
+for (const course of [1,2]) {
+  const units = getPlannerUnits({nivel:"media",curso:course+"° Medio",asignatura:"Ciencias Naturales"})
+  assert.equal(units.length,12)
+  assert.equal(new Set(units.map(u=>u.id)).size,12)
+  for (const axis of ["Biología","Física","Química"]) {
+    assert.equal(units.filter(u=>u.label.startsWith(axis+" · Unidad ")).length,4)
+    for (const n of [1,2,3,4]) assert.ok(units.some(u=>u.label.startsWith(axis+" · Unidad "+n+" ·")))
+  }
+}
+console.log(`Official programs: ${Object.keys(officialPrograms).length} course selections; legacy axis compatibility`)
+
+const { getPlannerSupplementalObjectives } = await import("../lib/planificador-curriculum.ts")
+const sharedObjectives = json("data/mineduc/meta/transversal-fg-hc.json")
+assert.equal(sharedObjectives.oat_7b_2m.length,34)
+assert.equal(sharedObjectives.actitudes_comunes_3m_4m.length,20)
+assert.equal(Object.values(sharedObjectives.actitudes_asignatura_7b_2m).flat().length,56)
+for (const item of [...sharedObjectives.oat_7b_2m,...sharedObjectives.actitudes_comunes_3m_4m,...Object.values(sharedObjectives.actitudes_asignatura_7b_2m).flat()]) {
+  const archived = Object.values(json(item.archivo_fuente))[item.linea_archivo]
+  assert.ok(archived.replace(/\s+/g," ").includes(item.texto), item.id)
+}
+const supp7 = getPlannerSupplementalObjectives({nivel:"basica",curso:"7° Básico",asignatura:"Matemática"})
+assert.equal(supp7.oat.length,34)
+assert.equal(supp7.actitudes.length,6)
+const supp3 = getPlannerSupplementalObjectives({nivel:"media",curso:"3° Medio",asignatura:"Matemática"})
+assert.equal(supp3.actitudesComunes.length,20)
+assert.equal(supp3.oat.length,0)
+console.log("110 supplementary normative objectives checked against archived source lines")
+
+const {getEnglishStudyProposal}=await import("../lib/planificador-curriculum.ts")
+const englishSamples=json("data/mineduc/meta/english-proposals/indicators.json")
+assert.equal(Object.keys(englishSamples.programs).length,14)
+assert.equal(Object.values(englishSamples.programs).flatMap(p=>p.units).length,56)
+assert.equal(Object.values(englishSamples.programs).flatMap(p=>p.units).flatMap(u=>u.indicators).length,696)
+for(const [k,p] of Object.entries(englishSamples.programs)){
+ for(const u of p.units){
+  assert.equal(u.indicators.length,u.expectedOA)
+  assert.deepEqual(u.indicators.map(x=>x.oa).sort((a,b)=>a-b),Array.from({length:u.expectedOA},(_,i)=>i+1))
+  for(const x of u.indicators)assert.ok(u.sourcePages.includes(x.pagina)&&x.indicador.length>8)
+ }
+}
+for(const k of ["1B","2B","3B","4B","3M","4M"]){
+ const state={nivel:k.endsWith("B")?"basica":"media",curso:k[0]+(k.endsWith("B")?"° Básico":"° Medio"),asignatura:"Inglés"}
+ const units=getPlannerUnits(state);assert.equal(units.length,4)
+ for(const u of units){
+  assert.equal(u.kind,"study_proposal")
+  const oas=getPlannerOAOptions(state,u.id)
+  assert.equal(oas.length,englishSamples.programs[k].units[0].expectedOA)
+  for(const oa of oas)assert.ok(oa.indicadoresDetalle.some(i=>i.origen==="indicador_propuesta_mineduc"&&i.unidadId===u.id))
+ }
+}
+const alternate={nivel:"basica",curso:"7° Básico",asignatura:"Inglés"}
+assert.equal(getEnglishStudyProposal(alternate).canonicalCompatibility,"separada_no_mapear_por_numero")
+assert.equal(getPlannerOAOptions(alternate).length,16)
+assert.ok(getPlannerUnits(alternate).every(u=>u.kind==="official_program"))
+assert.equal(getPlannerUnits(alternate).length,4)
+assert.ok(getPlannerUnits(alternate).every(u=>getPlannerOAOptions(alternate,u.id).length===16))
+assert.ok(getPlannerSupplementalObjectives({nivel:"basica",curso:"2° Básico",asignatura:"Matemática"}).actitudes.length>=6)
+assert.equal(Object.values(sharedObjectives.actitudes_asignatura_1b_6b).flat().length,59)
+console.log("English: 14 proposals, 56 units, 696 traceable assessment samples, 6 compatible courses; primary shared attitudes: 59")
+
+const math1=getPlannerUnits({nivel:"basica",curso:"1° Básico",asignatura:"Matemática"})
+assert.deepEqual(math1.map(u=>u.estimatedHours),[58,56,58,56])
+assert.equal(math1.filter(u=>u.oaIds.includes(getOA("basica","1° Básico","Matemática",1).id)).length,2)
+assert.equal(new Set(math1.flatMap(u=>u.oaIds)).size,20)
+console.log("Programas Matemática: distribución anual comprobada y relación muchos a muchos")

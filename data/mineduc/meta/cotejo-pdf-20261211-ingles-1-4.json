@@ -1,0 +1,311 @@
+{
+  "data/mineduc/basica/1_basico/ingles.json": {
+    "oa": 14,
+    "correcciones": [
+      {
+        "codigo": "EN01 OA 01",
+        "anterior": "Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como: rimas y chants; canciones; cuentos; diálogos.",
+        "nuevo": "Comprender textos leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como:\n- rimas y chants\n- cuentos\n- canciones"
+      },
+      {
+        "codigo": "EN01 OA 02",
+        "anterior": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas —la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)—, y que contengan las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar.",
+        "nuevo": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas que contengan las siguientes funciones:\n- seguir y dar instrucciones\n- saludar, despedirse e identificarse\n- identificar lugares, celebraciones, partes del cuerpo, comida\n- expresar cantidades hasta el diez\n- describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta\n- expresar posesiones"
+      },
+      {
+        "codigo": "EN01 OA 03",
+        "anterior": "Demostrar comprensión de textos orales: identificando personajes, objetos y animales —la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)—; siguiendo instrucciones simples; identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido; identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/-/z/, /w/-/th/.",
+        "nuevo": "Demostrar comprensión de textos orales:\n- identificando personajes, objetos y animales\n- siguiendo instrucciones simples\n- identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido\n- identificando sonidos propios del inglés para comenzar a familiarizarse con ellos"
+      },
+      {
+        "codigo": "EN01 OA 04",
+        "anterior": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; hacer conexiones con conocimientos previos; relacionar el texto con imágenes; focalizar la atención en palabras clave.",
+        "nuevo": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer conexiones con conocimientos previos\n- relacionar el texto con imágenes"
+      },
+      {
+        "codigo": "EN01 OA 05",
+        "anterior": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de: dibujos y representaciones (figuras); mímicas y acciones; dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias u opiniones por medio de:\n- palabras\n- dibujos\n- mímicas y acciones"
+      },
+      {
+        "codigo": "EN01 OA 06",
+        "anterior": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando: ideas generales del texto; personajes y acciones; vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want...; Here!).",
+        "nuevo": "Seguir la lectura y comprender textos como cuentos, rimas, chants,, listas, instrucciones, tarjetas de saludo y textos informativos, identificando:\n- personajes\n- palabras conocidas y vocabulario aprendido\n- expresiones de uso muy frecuente (Happy birthday!)"
+      },
+      {
+        "codigo": "EN01 OA 07",
+        "anterior": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas —la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)—, y con las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.",
+        "nuevo": "Seguir la lectura y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- seguir y dar instrucciones\n- saludar, despedirse e identificarse\n- identificar lugares, celebraciones, partes del cuerpo, comida\n- expresar cantidades hasta el diez\n- describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta\n- expresar posesiones"
+      },
+      {
+        "codigo": "EN01 OA 08",
+        "anterior": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; establecer relaciones con conocimientos previos; relacionar el texto con las imágenes que lo acompañan; releer o leer a otros en voz alta, dibujar o recontar con ayuda.",
+        "nuevo": "Seguir la lectura y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- establecer relaciones con conocimientos previos\n- relacionar el texto con las imágenes que lo acompañan\n- jugar a leer y dibujar de acuerdo a lo leído"
+      },
+      {
+        "codigo": "EN01 OA 09",
+        "anterior": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de: ilustraciones y representaciones (figuras); dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias y opiniones por medio de:\n- dibujos\n- palabras"
+      },
+      {
+        "codigo": "EN01 OA 10",
+        "anterior": "Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés: /w/, /th/ en particular y /s/-/z/ en particular.",
+        "nuevo": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los sonidos propios del inglés."
+      },
+      {
+        "codigo": "EN01 OA 11",
+        "anterior": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital; usando vocabulario aprendido y expresiones de uso muy frecuente (por ejemplo: How do you say...? I'm...).",
+        "nuevo": "Participar en interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas:\n- usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital\n- usando el vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: Good morning; thank you; My name is…)"
+      },
+      {
+        "codigo": "EN01 OA 12",
+        "anterior": "Expresarse oralmente con el apoyo del docente para: compartir información personal; expresar habilidad y cantidades hasta el veinte; identificar y describir animales, comida, ocupaciones y lugares (en la escuela); expresar prohibición; solicitar y dar información sobre comida y ubicación de objetos; describir acciones que ocurren al momento de hablar.",
+        "nuevo": "Expresarse oralmente con el apoyo del docente para:\n- saludar y despedirse, agradecer y pedir por favor; por ejemplo: hello/good morning, goodbye; thank you, please\n- describir acciones cotidianas y dar instrucciones ; por ejemplo: I play, I run and jump, sit down\n- identificar y describir objetos, personas, animales, ropa, partes del cuerpo, comida y clima y celebraciones; por ejemplo: a book; mother; green and yellow; it’s rainy, tall/big/happy/sad\n- expresar posesiones y cantidades hasta el diez; por ejemplo: I have 2 books; my/ your; two bags\n- dar información; por ejemplo: My name is…; I’m 6; yes/no; Monday"
+      },
+      {
+        "codigo": "EN01 OA 13",
+        "anterior": "Escribir (por ejemplo: copiar o completar) palabras y oraciones simples de acuerdo a un modelo, acerca de temas conocidos o de otras asignaturas.",
+        "nuevo": "Experimentar con la escritura de palabras (por ejemplo: trazar, copiar o completar), cuya ortografía tenga alta correspondencia con el español, acerca de temas conocidos o de otras asignaturas, de acuerdo a un modelo."
+      },
+      {
+        "codigo": "EN01 OA 14",
+        "anterior": "Escribir, sobre la base de imágenes, para: identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; expresar sentimientos; expresar cantidades en números hasta el veinte; describir ubicación de objetos y acciones que ocurren al momento de hablar.",
+        "nuevo": "Escribir, con apoyo de imágenes y tarjetas de palabras, para:\n- identificar y describir objetos, animales, personas, partes del cuerpo, acciones, clima y ropa, comida y lugares; por ejemplo: cat, pencil, doll, door, hands, dad, pants, dress, farm, rainy; red, big, hot, cold; I sing/play\n- expresar posesión y respuestas afirmativas y negativas; por ejemplo: my dog; yes, no\n- expresar cantidades en números hasta el diez; por ejemplo: two, three, four, etc."
+      }
+    ],
+    "estado": "cotejo_matriz_propuesta_pdf"
+  },
+  "data/mineduc/basica/2_basico/ingles.json": {
+    "oa": 14,
+    "correcciones": [
+      {
+        "codigo": "EN02 OA 01",
+        "anterior": "Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como: rimas y chants; canciones; cuentos; diálogos.",
+        "nuevo": "Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como:\n- rimas y chants\n- cuentos\n- canciones\n- diálogos"
+      },
+      {
+        "codigo": "EN02 OA 02",
+        "anterior": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, que contengan las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.",
+        "nuevo": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas, que contengan las siguientes funciones:\n- seguir y dar instrucciones\n- presentarse y presentar a otros\n- expresar habilidad, sentimientos, posesión y cantidades hasta el veinte\n- describir animales y objetos en un lugar\n- describir acciones que suceden al momento de hablar\n- solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos"
+      },
+      {
+        "codigo": "EN02 OA 03",
+        "anterior": "Demostrar comprensión de textos orales: identificando personajes, objetos y animales -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-; siguiendo instrucciones simples; identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido. Identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/-/z/, /w/-/th/.",
+        "nuevo": "Demostrar comprensión textos orales:\n- identificando personajes, objetos y animales\n- siguiendo instrucciones simples\n- identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido\n- identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/- /z/, /w/-/th/"
+      },
+      {
+        "codigo": "EN02 OA 04",
+        "anterior": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones, hacer conexiones con conocimientos previos, relacionar el texto con imágenes, focalizar la atención en palabras clave.",
+        "nuevo": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones\n- hacer conexiones con conocimientos previos\n- relacionar el texto con imágenes\n- focalizar la atención en palabras clave"
+      },
+      {
+        "codigo": "EN02 OA 05",
+        "anterior": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de: dibujos y representaciones (figuras); mímicas y acciones; dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de:\n- dibujos y representaciones (figuras)\n- mímicas y acciones\n- dramatizaciones\n- palabras o frases escritas"
+      },
+      {
+        "codigo": "EN02 OA 06",
+        "anterior": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando: ideas generales del texto; personajes y acciones; vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want...; Here!).",
+        "nuevo": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando:\n- ideas generales del texto\n- personajes y acciones\n- vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want…; Here!)"
+      },
+      {
+        "codigo": "EN02 OA 07",
+        "anterior": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y con las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.",
+        "nuevo": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- seguir y dar instrucciones\n- presentarse y presentar a otros\n- expresar habilidad, sentimientos, posesión y cantidades hasta el veinte\n- describir animales y objetos en un lugar\n- describir acciones que suceden al momento de hablar solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos"
+      },
+      {
+        "codigo": "EN02 OA 08",
+        "anterior": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; establecer relaciones con conocimientos previos; relacionar el texto con las imágenes que lo acompañan; releer o leer a otros en voz alta, dibujar o recontar con ayuda.",
+        "nuevo": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones,\n- establecer relaciones con conocimientos previos\n- relacionar el texto con las imágenes que lo acompañan\n- releer o leer a otros en voz alta, dibujar o recontar con ayuda"
+      },
+      {
+        "codigo": "EN02 OA 09",
+        "anterior": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de: ilustraciones y representaciones (figuras); dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (figuras)\n- dramatizaciones\n- palabras o frases escritas"
+      },
+      {
+        "codigo": "EN02 OA 10",
+        "anterior": "Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés: identificar los sonidos /w/, /th/ en particular y /s/-/z/ en particular.",
+        "nuevo": "Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés e identificar los sonidos /s/-/z/, /w/, /th/ en particular."
+      },
+      {
+        "codigo": "EN02 OA 11",
+        "anterior": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital; usando vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: How do you say?? I'm?).",
+        "nuevo": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas:\n- usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital\n- usando vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: How do you say…? I’m…)"
+      },
+      {
+        "codigo": "EN02 OA 12",
+        "anterior": "Expresarse oralmente con el apoyo del docente para: compartir información personal; expresar habilidad y cantidades hasta el veinte; identificar y describir animales, comida, ocupaciones y lugares (en la escuela); expresar prohibición; solicitar y dar información sobre comida y ubicación de objetos; describir acciones que ocurren al momento de hablar.",
+        "nuevo": "Expresarse oralmente con el apoyo del docente para:\n- compartir información personal; por ejemplo: I’m…; this is Pedro; I’m cold/hungry; He/she is sleepy\n- expresar habilidad y cantidades hasta el veinte; por ejemplo: They can/can’t fly; twelve chairs\n- identificar y describir animales, comida, ocupaciones y lugares; por ejemplo: kitchen/hospital/apple; This is a …; It’s big and brown; They are vets; There is a lamp; there are pears\n- expresar prohibición; por ejemplo: don’t jump\n- solicitar y dar información sobre comida y ubicación de objetos; por ejemplo: I want…; It’s cold/hot; Where is the lamp? in/on/under/here/there\n- describir acciones que ocurren al momento de hablar; por ejemplo: He is sleeping/playing"
+      },
+      {
+        "codigo": "EN02 OA 14",
+        "anterior": "Escribir, sobre la base de imágenes, para: identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; expresar sentimientos; expresar cantidades en números hasta el veinte; describir ubicación de objetos y acciones que ocurren al momento de hablar.",
+        "nuevo": "Escribir, de acuerdo a imágenes, para:\n- identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; por ejemplo: parro,, lamp; a lion/toy/nurse/hospital; It’s a…; They are vets\n- expresar sentimientos; por ejemplo: I’m cold /sad\n- expresar cantidades en números hasta el veinte\n- agregar información; por ejemplo: I run and jump\n- describir ubicación de objetos y acciones que ocurren al momento de hablar; por ejemplo: in/on/under …; is/are sleeping"
+      }
+    ],
+    "estado": "cotejo_matriz_propuesta_pdf"
+  },
+  "data/mineduc/basica/3_basico/ingles.json": {
+    "oa": 15,
+    "correcciones": [
+      {
+        "codigo": "EN03 OA 01",
+        "anterior": "Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como: rimas y chants; canciones; cuentos; diálogos.",
+        "nuevo": "Comprender textos leídos por un adulto o en formato audiovisual, como:\n- rimas y chants\n- canciones\n- cuentos\n- diálogos\n- textos informativos"
+      },
+      {
+        "codigo": "EN03 OA 02",
+        "anterior": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y que contengan las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar.",
+        "nuevo": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- compartir información personal\n- describir\n- expresar cantidades en números hasta el treinta\n- dar información y preguntar acerca de gustos, habilidades, la vestimenta\n- preguntar y expresar horas exactas"
+      },
+      {
+        "codigo": "EN03 OA 03",
+        "anterior": "Demostrar comprensión de textos orales: identificando personajes, objetos y animales -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-; siguiendo instrucciones simples; identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido. Identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/-/z/, /w/-/th/.",
+        "nuevo": "Demostrar comprensión de textos orales, identificando:\n- ideas generales e información explícita relacionada con personajes, objetos y lugares\n- palabras de vocabulario aprendido y expresiones de uso frecuente\n- sonidos propios del inglés que pueden interferir con la comprensión, como /b/, /v/, /d/, /r/ y /t/"
+      },
+      {
+        "codigo": "EN03 OA 04",
+        "anterior": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; hacer conexiones con conocimientos previos; relacionar el texto con imágenes; focalizar la atención en palabras clave.",
+        "nuevo": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones sobre la base de conocimientos previos\n- relacionar el texto con imágenes\n- focalizar atención en palabras clave\n- visualizar diferentes aspectos del texto\n- verificar predicciones"
+      },
+      {
+        "codigo": "EN03 OA 05",
+        "anterior": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de: dibujos y representaciones (figuras); mímicas y acciones; dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- mímica y acciones\n- dramatizaciones\n- frases u oraciones escritas"
+      },
+      {
+        "codigo": "EN03 OA 06",
+        "anterior": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando: ideas generales del texto; personajes y acciones; vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want...; Here!).",
+        "nuevo": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, canciones, invitaciones, tarjetas de saludo, menús, instrucciones, diálogos y textos informativos, en formato digital o impreso, identificando:\n- ideas generales\n- información explícita asociada a personajes y sus acciones, objetos y lugares vocabulario aprendido, palabras conocidas y expresiones de uso frecuente (Por ejemplo: When’s your birthday? I love pizza!)"
+      },
+      {
+        "codigo": "EN03 OA 07",
+        "anterior": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y con las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.",
+        "nuevo": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- compartir información personal\n- describir\n- expresar cantidades en números hasta el treinta\n- dar información y preguntar acerca de gustos, habilidades, la vestimenta\n- preguntar y expresar horas exactas"
+      },
+      {
+        "codigo": "EN03 OA 08",
+        "anterior": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; establecer relaciones con conocimientos previos; relacionar el texto con las imágenes que lo acompañan; releer o leer a otros en voz alta, dibujar o recontar con ayuda.",
+        "nuevo": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones\n- establecer relaciones con conocimientos previos\n- visualizar diferentes aspectos del texto\n- releer, leer a otros en voz alta, recontar con ayuda verificar predicciones"
+      },
+      {
+        "codigo": "EN03 OA 09",
+        "anterior": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de: ilustraciones y representaciones (figuras); dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- dramatizaciones\n- palabras y frases escritas"
+      },
+      {
+        "codigo": "EN03 OA 10",
+        "anterior": "Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés: identificar los sonidos /w/, /th/ en particular y /s/-/z/ en particular.",
+        "nuevo": "Reproducir chants, canciones, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés e identificar los sonidos /b/,/v/,/d/,/r/ y /t/ en particular."
+      },
+      {
+        "codigo": "EN03 OA 11",
+        "anterior": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital; usando vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: How do you say?? I'm?).",
+        "nuevo": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples acerca de temas conocidos o de otras asignaturas:\n- usando el apoyo de objetos, gestos e imágenes impresas o en formato digital\n- usando vocabulario aprendido y expresiones de uso frecuente (Por ejemplo: My surname is…; I’m… years old)"
+      },
+      {
+        "codigo": "EN03 OA 12",
+        "anterior": "Expresarse oralmente con el apoyo del docente para: compartir información personal; expresar habilidad y cantidades hasta el veinte; identificar y describir animales, comida, ocupaciones y lugares (en la escuela); expresar prohibición; solicitar y dar información sobre comida y ubicación de objetos; describir acciones que ocurren al momento de hablar.",
+        "nuevo": "Expresarse oralmente (en diálogos o exposiciones preparadas) para:\n- compartir información personal; por ejemplo: What’s your surname? It’s…; I have a dog\n- describir y hacer referencia a ubicación de objetos; por ejemplo: It has a long tail; It’s big; Where is the ball? It’s next to the table\n- expresar cantidades en números hasta el treinta; por ejemplo: There are twenty pencils\n- expresarse y preguntar acerca de gustos, habilidades y la vestimenta; por ejemplo: Do you like soup? Yes, I do; I like apples and bananas; Can you jump? Yes, I can; What’s he wearing? He’s wearing a jacket\n- preguntar y decir horas exactas; por ejemplo: What time is it? It’s 7:00 o’clock."
+      },
+      {
+        "codigo": "EN03 OA 13",
+        "anterior": "Escribir (por ejemplo: copiar o completar) palabras y oraciones simples de acuerdo a un modelo, acerca de temas conocidos o de otras asignaturas.",
+        "nuevo": "Escribir (por ejemplo: completar o responder preguntas), de acuerdo a un modelo y con apoyo de imágenes y vocabulario dado, textos tales como oraciones, invitaciones y diálogos de dos o tres intercambios acerca de temas conocidos o de otras asignaturas."
+      },
+      {
+        "codigo": "EN03 OA 14",
+        "anterior": "Escribir, sobre la base de imágenes, para: identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; expresar sentimientos; expresar cantidades en números hasta el veinte; describir ubicación de objetos y acciones que ocurren al momento de hablar.",
+        "nuevo": "Escribir para:\n- compartir información personal; por ejemplo: What’s your surname? It’s …; I have a dog\n- describir y hacer referencia a ubicación de objetos; por ejemplo: It has a long tail; It’s big; The giraffe is tall; The book is next to the table\n- expresar gustos, habilidades, características de la vestimenta; por ejemplo: I like fruit and salad; I can jump; the tiger can’t fly; He’s wearing a green jacket\n- decir horas exactas; por ejemplo: It’s 7:00 o’clock\n- expresar cantidades en números hasta el treinta; por ejemplo: I’m ten years old; I have two dogs"
+      },
+      {
+        "codigo": "EN03 OA 15",
+        "accion": "incorporado",
+        "nuevo": "Planificar, escribir, revisar y publicar textos muy breves y simples, recurriendo a apoyo del docente, de imágenes, organizadores gráficos, modelos, diccionario de imágenes (picture dictionary) y de herramientas como el procesador de textos8, para demostrar conocimiento y uso del vocabulario y expresiones de uso frecuente aprendidos."
+      }
+    ],
+    "estado": "cotejo_matriz_propuesta_pdf"
+  },
+  "data/mineduc/basica/4_basico/ingles.json": {
+    "oa": 15,
+    "correcciones": [
+      {
+        "codigo": "EN04 OA 01",
+        "anterior": "Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como: rimas y chants; canciones; cuentos; diálogos.",
+        "nuevo": "Comprender textos leídos por un adulto o en formato audiovisual, como:\n- poemas\n- chants y canciones\n- cuentos\n- diálogos\n- textos informativos"
+      },
+      {
+        "codigo": "EN04 OA 02",
+        "anterior": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y que contengan las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar.",
+        "nuevo": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- expresar y seguir acciones de la clase, direcciones e invitar\n- dar consejos y sugerencias y preguntar por la salud\n- solicitar y dar información acerca de ubicación de lugares, ocupaciones, fechas, clima, celebraciones presentes y pasadas\n- hacer referencia a rutinas y hábitos\n- expresar preferencias, posesiones y cantidades en decenas hasta el cien"
+      },
+      {
+        "codigo": "EN04 OA 03",
+        "anterior": "Demostrar comprensión de textos orales: identificando personajes, objetos y animales -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-; siguiendo instrucciones simples; identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido. Identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/-/z/, /w/-/th/.",
+        "nuevo": "Demostrar comprensión de textos orales, identificando:\n- ideas generales e información explícita relacionada con personajes, objetos, lugares y fechas\n- palabras de vocabulario aprendido y expresiones de uso frecuente\n- sonidos propios del inglés que pueden interferir con la comprensión, como /h/, /j/; /sh/, /ch/"
+      },
+      {
+        "codigo": "EN04 OA 04",
+        "anterior": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; hacer conexiones con conocimientos previos; relacionar el texto con imágenes; focalizar la atención en palabras clave.",
+        "nuevo": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones sobre la base de conocimientos previos\n- relacionar el texto con imágenes\n- focalizar la atención en palabras clave\n- visualizar diferentes aspectos del texto\n- verificar predicciones"
+      },
+      {
+        "codigo": "EN04 OA 05",
+        "anterior": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de: dibujos y representaciones (figuras); mímicas y acciones; dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- acciones\n- dramatizaciones\n- frases u oraciones escritas"
+      },
+      {
+        "codigo": "EN04 OA 06",
+        "anterior": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando: ideas generales del texto; personajes y acciones; vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want...; Here!).",
+        "nuevo": "Leer y demostrar comprensión de textos como cuentos, poemas, chants, canciones, invitaciones, menús, recetas, instrucciones, emails, diálogos y textos informativos, en formato digital o impreso, identificando:\n- ideas generales\n- información explícita asociada a personajes y sus acciones, objetos, lugares y fechas vocabulario aprendido, palabras conocidas y expresiones de uso frecuente (Por ejemplo: Let’s…; Congratulations!)"
+      },
+      {
+        "codigo": "EN04 OA 07",
+        "anterior": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y con las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.",
+        "nuevo": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- expresar y seguir acciones de la clase, direcciones e invitar\n- dar consejos y sugerencias y preguntar por la salud\n- solicitar y dar información acerca de ubicación de lugares, ocupaciones, fechas, clima, celebraciones presentes y pasadas\n- hacer referencia a rutinas y hábitos\n- expresar preferencias, posesiones y cantidades en decenas hasta el cien"
+      },
+      {
+        "codigo": "EN04 OA 08",
+        "anterior": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; establecer relaciones con conocimientos previos; relacionar el texto con las imágenes que lo acompañan; releer o leer a otros en voz alta, dibujar o recontar con ayuda.",
+        "nuevo": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones\n- establecer relaciones con conocimientos previos\n- visualizar diferentes aspectos del texto\n- releer, recontar con ayuda\n- verificar predicciones"
+      },
+      {
+        "codigo": "EN04 OA 09",
+        "anterior": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de: ilustraciones y representaciones (figuras); dramatizaciones; palabras o frases escritas.",
+        "nuevo": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- dramatizaciones palabras y frases escritas"
+      },
+      {
+        "codigo": "EN04 OA 10",
+        "anterior": "Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés: identificar los sonidos /w/, /th/ en particular y /s/-/z/ en particular.",
+        "nuevo": "Reproducir chants, canciones, rimas, poemas y diálogos breves y simples para familiarizarse con los sonidos del inglés e identificar los sonidos /h/, /j/; /sh/, /ch/ en particular."
+      },
+      {
+        "codigo": "EN04 OA 11",
+        "anterior": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital; usando vocabulario aprendido y expresiones de uso muy frecuente (por ejemplo: How do you say...? I'm...).",
+        "nuevo": "Participar en diálogos, interacciones de la clase y exposiciones breves y simples acerca de temas conocidos o de otras asignaturas:\n- usando el apoyo de objetos, gestos e imágenes impresas o en formato digital\n- usando vocabulario aprendido y expresiones de uso frecuente (Por ejemplo: You’re welcome; When’s your birthday?)"
+      },
+      {
+        "codigo": "EN04 OA 12",
+        "anterior": "Expresarse oralmente con el apoyo del docente para: compartir información personal; expresar habilidad y cantidades hasta el veinte; identificar y describir animales, comida, ocupaciones y lugares (en la escuela); expresar prohibición; solicitar y dar información sobre comida y ubicación de objetos; describir acciones que ocurren al momento de hablar.",
+        "nuevo": "Expresarse oralmente (en diálogos o exposiciones preparadas) para:\n- expresar y seguir acciones de la clase e invitar; por ejemplo: Take out your pencil; Stand up; Let’s play football\n- dar consejos y sugerencias y preguntar por la salud; por ejemplo: You should eat fruit; you shouldn’t eat candies; How do you feel? I feel sick\n- indicar direcciones y preguntar y dar información acerca de ubicación de lugares y ocupaciones; por ejemplo: Go straight ahead, turn left; Where is the park? It’s in front of the cinema; What does he do? He is a zookeeper\n- preguntar y dar información acerca de fechas, clima, estaciones del año y celebraciones presentes y pasadas; por ejemplo: When’s your birthday? It’s on 3rd March; What’s the weather like in spring? It’s warm; There was a birthday party"
+      },
+      {
+        "codigo": "EN04 OA 13",
+        "anterior": "Escribir (por ejemplo: copiar o completar) palabras y oraciones simples de acuerdo a un modelo, acerca de temas conocidos o de otras asignaturas.",
+        "nuevo": "Escribir (por ejemplo: completar o responder preguntas), de acuerdo a un modelo y con apoyo de imágenes y vocabulario dado, textos tales como oraciones, invitaciones, emails y diálogos de tres o cuatro intercambios acerca de temas conocidos o de otras asignaturas."
+      },
+      {
+        "codigo": "EN04 OA 14",
+        "anterior": "Escribir, sobre la base de imágenes, para: identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; expresar sentimientos; expresar cantidades en números hasta el veinte; describir ubicación de objetos y acciones que ocurren al momento de hablar.",
+        "nuevo": "Escribir para:\n- hacer referencia a estados de salud y dar consejos y sugerencias; por ejemplo: You should eat fruit; you shouldn’t eat candies; I feel sick\n- dar información acerca de la ubicación de lugares, ocupaciones y dónde estas se desarrollan; por ejemplo: The park is in front of the cinema; He works at the zoo; he is a zookeeper;\n- hacer referencia a rutinas, hábitos y posesiones; por ejemplo: I always / never / sometimes play football; I drink milk every day; This is my book; It’s Pedro’s bike\n- expresar gustos; por ejemplo: I like milk; I like apples but I don’t like bananas\n- expresar cantidades en decenas hasta el cien; por ejemplo: There are forty students; I have fifty marbles"
+      },
+      {
+        "codigo": "EN04 OA 15",
+        "accion": "incorporado",
+        "nuevo": "Planificar, escribir, revisar y publicar textos muy breves y simples, recurriendo a apoyo del docente, de imágenes, organizadores gráficos, modelos, diccionario de imágenes (picture dictionary) y de herramientas como el procesador de textos, para demostrar conocimiento y uso del vocabulario y expresiones de uso frecuente aprendidos."
+      }
+    ],
+    "estado": "cotejo_matriz_propuesta_pdf"
+  }
+}

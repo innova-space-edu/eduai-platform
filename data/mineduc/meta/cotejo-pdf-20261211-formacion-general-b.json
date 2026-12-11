@@ -1,0 +1,74 @@
+{
+  "data/mineduc/media/3_medio/artes_visuales.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/artes_visuales.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/danza.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/danza.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/musica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/musica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/teatro.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/teatro.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/mundo_global.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/mundo_global.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/chile_y_la_region_latinoamericana.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "FG-CHLA-3y4-OAC-02",
+        "anterior": "Explicar procesos comunes de los Estados latinoamericanos en la historia política reciente, incluyendo la relación entre el poder civil y las fuerzas armadas, transiciones, la defensa y promoción de los derechos humanos y el fortalecimiento de las democracias.",
+        "nuevo": "Explicar procesos comunes de los Estados latinoamericanos en la historia política reciente, incluyendo la relación entre el poder civil y las fuerzas armadas, transiciones, la defensa y promoción de los derechos humanos, y el fortalecimiento de las democracias."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/chile_y_la_region_latinoamericana.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "FG-CHLA-3y4-OAC-02",
+        "anterior": "Explicar procesos comunes de los Estados latinoamericanos en la historia política reciente, incluyendo la relación entre el poder civil y las fuerzas armadas, transiciones, la defensa y promoción de los derechos humanos y el fortalecimiento de las democracias.",
+        "nuevo": "Explicar procesos comunes de los Estados latinoamericanos en la historia política reciente, incluyendo la relación entre el poder civil y las fuerzas armadas, transiciones, la defensa y promoción de los derechos humanos, y el fortalecimiento de las democracias."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}

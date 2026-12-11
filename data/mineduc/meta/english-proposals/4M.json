@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "courseKey": "4M",
+  "documentType": "propuesta_curricular_mineduc",
+  "document": {
+    "filename": "articles-265893_programa.pdf",
+    "pages": 102,
+    "sha256": "ca0361f755909e424bbf550dfe0ca17ae09a9efafb0c41cc6aeac177f95015a1"
+  },
+  "expectedOA": 4,
+  "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+  "units": [
+    {
+      "id": "propuesta-ingles-u1",
+      "number": 1,
+      "name": "There Should Be an App for That!",
+      "sourcePages": [
+        34
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información relevante para un propósito específico en textos orales y escritos en contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos.",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Detectan información verdadera y falsa en un texto informativo.",
+              "pagina": 34
+            },
+            {
+              "texto": "Identifican información específica y palabras claves en un texto informativo.",
+              "pagina": 34
+            },
+            {
+              "texto": "Reconocen información específica mencionada en un video.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras vidas. posturas.",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Contrastan información presentada en el texto con su realidad.",
+              "pagina": 34
+            },
+            {
+              "texto": "Expresan sus puntos de vista en relación con las redes sociales presentes en sus",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la aplicación. comprensión y producción de textos orales y escritos claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Diseñan un plan para elaborar una",
+              "pagina": 34
+            },
+            {
+              "texto": "Reescribir sus errores al momento de planificar una aplicación.",
+              "pagina": 34
+            },
+            {
+              "texto": "Exponen todas sus ideas en inglés.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos claros en situaciones preguntas comunicativas que involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Demuestran comprensión de un video respondiendo correctamente",
+              "pagina": 34
+            },
+            {
+              "texto": "Crean un poster informativo",
+              "pagina": 34
+            },
+            {
+              "texto": "Crean una aplicación respondiendo a las necesidades de los adolescentes.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 34,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 4° medio                                                     34\n\n\n\n         OBJETIVOS DE APRENDIZAJE                           INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean                Los estudiantes que han alcanzado este nivel\n capaces de:                                       de aprendizaje:\n OA 1                                                  • Detectan información verdadera y\n Comprender información relevante para                     falsa en un texto informativo.\n un propósito específico en textos orales y            • Identifican información específica y\n escritos en contextos relacionados con sus                palabras claves en un texto informativo.\n intereses e inquietudes, con el fin de                • Reconocen información específica\n conocer las maneras en que otras culturas                 mencionada en un video.\n abordan dichos contextos.\n\n OA 2                                                  •   Contrastan información presentada en\n Producir textos orales y escritos claros en               el texto con su realidad.\n contextos relacionados con sus intereses e            •   Expresan sus puntos de vista en relación\n inquietudes, con el fin de expresar una                   con las redes sociales presentes en sus\n postura personal crítica que respeta otras                vidas.\n posturas.\n\n OA 3                                                  •   Diseñan un plan para elaborar una\n Utilizar su conocimiento del inglés en la                 aplicación.\n comprensión y producción de textos orales             •   Reescribir sus errores al momento de\n y escritos claros, con el fin de construir una            planificar una aplicación.\n postura personal crítica en contextos                 •   Exponen todas sus ideas en inglés.\n relacionados      con     sus   intereses    e\n inquietudes.\n\n OA 4                                                  •   Demuestran comprensión de un video\n Producir y comprender con fluidez textos                  respondiendo            correctamente\n orales y escritos claros en situaciones                   preguntas\n comunicativas que involucren otras                    •   Crean un poster informativo\n visiones de mundo y la propia, con el fin de          •   Crean una aplicación respondiendo a\n interactuar y tomar conciencia de su                      las necesidades de los adolescentes.\n propia identidad.\n\n\n\n\n                                                           Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u2",
+      "number": 2,
+      "name": "Getting to Know Myself",
+      "sourcePages": [
+        49
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información relevante para un propósito específico en textos orales y escritos en contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos.",
+          "pagina": 49,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas.",
+          "pagina": 49,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la comprensión y producción de textos orales y escritos claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 49,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos claros en situaciones comunicativas que involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 49,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 49,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 4° medio                                                     49\n\n\n\n\n           OBJETIVOS DE APRENDIZAJE                             INDICADORES DE EVALUACIÓN\n\n Se espera que los estudiantes sean capaces           Los estudiantes que han alcanzado este nivel\n de:                                                  de aprendizaje:\n\n OA 1                                                      -   Identifican  información    específica\n                                                               como frases y palabras de un video.\n Comprender información relevante para un\n                                                           -   Completan una encuesta\n propósito específico en textos orales y escritos\n en contextos relacionados con sus intereses e\n inquietudes, con el fin de conocer las maneras\n en que otras culturas abordan dichos\n contextos.\n\n\n\n OA 2                                                      -   Clasifican adjetivos\n\n Producir textos orales y escritos claros en\n contextos relacionados con sus intereses e\n inquietudes, con el fin de expresar una postura\n personal crítica que respeta otras posturas.\n\n\n\n OA 3                                                      -   Establecen conexión con lo escuchado\n                                                               en el video y su personalidad.\n Utilizar su conocimiento del inglés en la\n                                                           -   Analizan una frase explicándola con sus\n comprensión y producción de textos orales y\n                                                               propias palabras.\n escritos claros, con el fin de construir una\n                                                           -   Describen en sus propias palabras\n postura personal crítica en contextos\n                                                               información del texto.\n relacionados con sus intereses e inquietudes.\n\n\n\n OA 4                                                      -   Expresan con claridad una descripción\n                                                               personal de forma escrita.\n Producir y comprender con fluidez textos\n                                                           -   Revisan los pasos del proceso de\n orales y escritos claros en situaciones\n                                                               escritura.\n comunicativas que involucren otras visiones\n de mundo y la propia, con el fin de interactuar\n y tomar conciencia de su propia identidad.\n\n\n\n\n                                                           Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u3",
+      "number": 3,
+      "name": "How Did They Do It?",
+      "sourcePages": [
+        69
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información relevante para un propósito específico en textos orales y escritos en contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos.",
+          "pagina": 69,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos claros en contextos relacionados con sus intereses persona. e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas.",
+          "pagina": 69,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "- Utilizar su conocimiento del inglés en la - comprensión y producción de textos orales y escritos claros, con el fin de - construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 69,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "- Producir y comprender con fluidez textos - orales y escritos claros en situaciones - comunicativas que involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 69,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 69,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 4° medio                                                     69\n\n\n\n         OBJETIVOS DE APRENDIZAJE                        INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean              Los estudiantes que han alcanzado este nivel\n capaces de:                                     de aprendizaje:\n OA 1                                            - Clasifican los posibles subtítulos de acuerdo\n Comprender información relevante para               con el tema de cada párrafo.\n un propósito específico en textos orales y      - Identifican información esencial dentro del\n escritos en contextos relacionados con              texto para responder preguntas.\n sus intereses e inquietudes, con el fin de      - Deducen información relevante a partir de\n conocer las maneras en que otras                    un texto escrito.\n culturas abordan dichos contextos.              - Reconocen información y palabras claves\n                                                     dentro de un video.\n OA 2                                            - Interpretan con sus propias palabras el\n Producir textos orales y escritos claros en         sentido de una frase dicha por otra\n contextos relacionados con sus intereses            persona.\n e inquietudes, con el fin de expresar una       - Expresan sus puntos de vista e ideas.\n postura personal crítica que respeta otras\n posturas.\n\n OA 3                                             -   Expresan sus ideas\n Utilizar su conocimiento del inglés en la        -   Analizan las oraciones para encontrar\n comprensión y producción de textos                   posibles respuestas al ejercicio.\n orales y escritos claros, con el fin de          -   Exponen en palabras si están de acuerdo o\n construir una postura personal crítica en            en desacuerdo con las aseveraciones.\n contextos relacionados con sus intereses\n e inquietudes.\n\n OA 4                                             -   Expresan con claridad sus ideas\n Producir y comprender con fluidez textos         -   Corrigen su escritura en un ensayo.\n orales y escritos claros en situaciones          -   Utilizan conectores para dar cohesión y\n comunicativas que involucren otras                   coherencia a sus ideas.\n visiones de mundo y la propia, con el fin\n de interactuar y tomar conciencia de su\n propia identidad.\n\n\n\n\n                                                           Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u4",
+      "number": 4,
+      "name": "Teaching English",
+      "sourcePages": [
+        83
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información relevante para un propósito específico en textos orales y escritos en clase. contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos.",
+          "pagina": 83,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas.",
+          "pagina": 83,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la comprensión y producción de textos orales y escritos claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 83,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos claros en situaciones comunicativas que otros. involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 83,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 83,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 4° medio                                                     83\n\n\n\n            OBJETIVOS DE APRENDIZAJE                          INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean capaces de:            Los estudiantes que han alcanzado\n                                                           este nivel de aprendizaje:\n OA 1                                                       - Analizan las partes de una clase.\n Comprender información relevante para un                   - Reconocen las partes de una\n propósito específico en textos orales y escritos en            clase.\n contextos relacionados con sus intereses e\n inquietudes, con el fin de conocer las maneras en\n que otras culturas abordan dichos contextos.\n\n OA 2                                                       -    Diseñan una tabla.\n Producir textos orales y escritos claros en contextos\n relacionados con sus intereses e inquietudes, con\n el fin de expresar una postura personal crítica que\n respeta otras posturas.\n\n OA 3                                                       -    Crean una presentación.\n Utilizar su conocimiento del inglés en la\n comprensión y producción de textos orales y\n escritos claros, con el fin de construir una postura\n personal crítica en contextos relacionados con sus\n intereses e inquietudes.\n\n OA 4                                                       -    Explican a través de una\n Producir y comprender con fluidez textos orales y               presentación el contenido a\n escritos claros en situaciones comunicativas que                otros.\n involucren otras visiones de mundo y la propia, con\n el fin de interactuar y tomar conciencia de su\n propia identidad.\n\n\n\n\n                                                           Unidad de Currículum y Evaluación / Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    }
+  ]
+}

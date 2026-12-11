@@ -1,0 +1,76 @@
+{
+  "data/mineduc/basica/1_basico/tecnologia.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "TE01 OA 03",
+        "anterior": "Elaborar un objeto tecnológico según las indicaciones del profesor, seleccionando y experimentando con:\n- Técnicas y herramientas para medir, cortar, plegar, unir, pegar, pintar, entre otras.\n- Materiales como papeles, fibras, plásticos, desechos, entre otros.",
+        "nuevo": "Elaborar un objeto tecnológico según las indicaciones del profesor, seleccionando y experimentando con:\n- técnicas y herramientas para medir, cortar, plegar, unir, pegar, pintar, entre otras\n- materiales como papeles, fibras, plásticos, desechos, entre otros"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/tecnologia.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "TE02 OA 03",
+        "anterior": "Elaborar un objeto tecnológico según indicaciones del profesor, seleccionando y experimentando con:\n- técnicas y herramientas para medir, cortar, plegar, unir, pegar, pintar, entre otras;\n- materiales como papeles, cartones, fibras, plásticos, desechos, entre otros.",
+        "nuevo": "Elaborar un objeto tecnológico según las indicaciones del profesor, seleccionando y experimentando con:\n- técnicas y herramientas para medir, cortar, plegar, unir, pegar, pintar, entre otras\n- materiales como papeles, fibras, plásticos, desechos, entre otros"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/tecnologia.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "TE03 OA 01",
+        "anterior": "Crear diseños de objetos o sistemas tecnológicos simples para resolver problemas:\n- desde diversos ámbitos tecnológicos y tópicos de otras asignaturas\n- representando sus ideas a través de dibujos a mano alzada, modelos concretos o usando TIC\n- explorando y combinando productos existentes.",
+        "nuevo": "Crear diseños de objetos o sistemas tecnológicos simples para resolver problemas:\n- desde diversos ámbitos tecnológicos y tópicos de otras asignaturas\n- representando sus ideas a través de dibujos a mano alzada, modelos concretos o usando TIC\n- explorando y combinando productos existentes"
+      },
+      {
+        "codigo": "TE03 OA 03",
+        "anterior": "Elaborar un objeto tecnológico para resolver problemas, seleccionando y demostrando dominio de:\n- técnicas y herramientas para medir, marcar, cortar, plegar, unir, pegar, pintar, entre otras\n- materiales como papeles, cartones, fibras, plásticos, cerámicos, desechos, entre otros.",
+        "nuevo": "Elaborar un objeto tecnológico para resolver problemas, seleccionando y demostrando dominio de:\n- técnicas y herramientas para medir, marcar, cortar, plegar, unir, pegar, pintar, entre otras\n- materiales como papeles, cartones, fibras, plásticos, cerámicos, desechos, entre otros"
+      },
+      {
+        "codigo": "TE03 OA 05",
+        "anterior": "Usar software de presentación para organizar y comunicar ideas para diferentes propósitos.",
+        "nuevo": "Usar software de presentación para organizar y comunicar ideas con diferentes propósitos."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/tecnologia.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "TE04 OA 01",
+        "anterior": "Crear diseños de objetos o sistemas tecnológicos simples para resolver problemas:\n- desde diversos ámbitos tecnológicos y tópicos de otras asignaturas\n- representando sus ideas a través de dibujos a mano alzada, dibujo técnico o usando TIC\n- explorando y transformando productos existentes.",
+        "nuevo": "Crear diseños de objetos o sistemas tecnológicos simples para resolver problemas:\n- desde diversos ámbitos tecnológicos y tópicos de otras asignaturas\n- representando sus ideas a través de dibujos a mano alzada, dibujo técnico o usando TIC\n- explorando y transformando productos existentes"
+      },
+      {
+        "codigo": "TE04 OA 03",
+        "anterior": "Elaborar un objeto tecnológico para resolver problemas, seleccionando y demostrando dominio de:\n- técnicas y herramientas para medir, marcar, cortar, unir, pintar, perforar, serrar, plegar y pegar, entre otras\n- materiales como papeles, cartones, maderas, fibras, plásticos, cerámicos, desechos, entre otros.",
+        "nuevo": "Elaborar un objeto tecnológico para resolver problemas, seleccionando y demostrando dominio de:\n- técnicas y herramientas para medir, marcar, cortar, unir, pintar, perforar, serrar, plegar y pegar, entre otras\n- materiales como papeles, cartones, maderas, fibras, plásticos, cerámicos, desechos, entre otros"
+      },
+      {
+        "codigo": "TE04 OA 05",
+        "anterior": "Usar software para organizar y comunicar ideas e información con diferentes propósitos mediante:\n- programas de presentación para mostrar imágenes, diagramas y textos, entre otros\n- hojas de cálculo para ordenar datos y elaborar gráficos simples.",
+        "nuevo": "Usar software para organizar y comunicar ideas e información con diferentes propósitos mediante:\n- programas de presentación para mostrar imágenes, diagramas y textos, entre otros\n- hojas de cálculo para ordenar datos y elaborar gráficos simples"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/tecnologia.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/tecnologia.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}

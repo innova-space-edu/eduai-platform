@@ -1,0 +1,157 @@
+{
+  "data/mineduc/basica/7_basico/tecnologia.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "TE07 OA 04",
+        "anterior": "Comunicar el diseño, la planificación u otros procesos de la resolución de necesidades de reparación, adaptación o mejora de objetos o entornos, utilizando herramientas TIC, considerando el objetivo, la audiencia y aspectos éticos.",
+        "nuevo": "Comunicar el diseño, la planificación u otros procesos de la resolución de necesidades de reparación, adaptación o mejora de objetos o entornos, utilizando herramientas TIC y considerando el objetivo, la audiencia y aspectos éticos."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/tecnologia.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/tecnologia.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/2_medio/tecnologia.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "TE2M OA 03",
+        "anterior": "Evaluar las propuestas de soluciones que apunten a resolver necesidades de reducción de efectos perjudiciales relacionados con el uso de recursos energéticos y materiales considerando aspectos o dilemas éticos, legales, económicos, ambientales y sociales.",
+        "nuevo": "Evaluar las propuestas de soluciones que apunten a resolver necesidades de reducción de efectos perjudiciales relacionados con el uso de recursos energéticos y materiales, considerando aspectos o dilemas éticos, legales, económicos, ambientales y sociales."
+      },
+      {
+        "codigo": "TE2M OA 04",
+        "anterior": "Comunicar propuestas de soluciones para reducir los efectos perjudiciales proyectando posibles escenarios de cambio y sus impactos, utilizando herramientas TIC, considerando diferentes tipos de objetivos y audiencias, teniendo en cuenta aspectos éticos y aplicando normas de cuidado y seguridad.",
+        "nuevo": "Comunicar propuestas de soluciones de reducción de efectos perjudiciales proyectando posibles escenarios de cambio y sus impactos, utilizando herramientas TIC, considerando diferentes tipos de objetivos y audiencias, teniendo en cuenta aspectos éticos y aplicando normas de cuidado y seguridad."
+      },
+      {
+        "codigo": "TE2M OA 05",
+        "anterior": "Evaluar críticamente cómo las innovaciones tecnológicas actuales afectan a la sociedad y al ambiente, considerando criterios éticos, económicos, ambientales y sociales.",
+        "nuevo": "Evaluar críticamente cómo las innovaciones tecnológicas actuales afectan a la sociedad y el ambiente, considerando criterios éticos, económicos, ambientales y sociales."
+      },
+      {
+        "codigo": "TE2M OA 06",
+        "anterior": "Proyectar escenarios de posibles impactos positivos y/o negativos de las innovaciones tecnológicas actuales en ámbitos personales, sociales, ambientales, legales, económicos u otros.",
+        "nuevo": "Proyectar escenarios de posibles impactos positivos o negativos de las innovaciones tecnológicas actuales en ámbitos personales, sociales, ambientales, legales, económicos u otros."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/7_basico/orientacion.json": {
+    "oa": 10,
+    "correcciones": [
+      {
+        "codigo": "OR07 OA 01",
+        "anterior": "Construir, en forma individual y colectiva, representaciones positivas de sí mismos, incorporando sus características, motivaciones, intereses y capacidades, considerando las experiencias de cambio asociadas a la pubertad y adolescencia.",
+        "nuevo": "Construir en forma individual y colectiva representaciones positivas de sí mismos, incorporando sus características, motivaciones, intereses y capacidades, y considerando las experiencias de cambio asociadas a la pubertad y adolescencia."
+      },
+      {
+        "codigo": "OR07 OA 02",
+        "anterior": "Analizar, considerando sus experiencias e inquietudes, la importancia que tiene para el desarrollo personal la integración de las distintas dimensiones de la sexualidad, el cuidado del cuerpo y la intimidad, discriminando formas de relacionarse en un marco de respeto y el uso de fuentes de información apropiadas para su desarrollo personal.",
+        "nuevo": "Analizar, considerando sus experiencias e inquietudes, la importancia que tiene para el desarrollo personal la integración de las distintas dimensiones de la sexualidad, el cuidado del cuerpo y la intimidad, discriminando formas de relacionarse en un marco de respeto y utilizando fuentes de información apropiadas para su desarrollo personal."
+      },
+      {
+        "codigo": "OR07 OA 03",
+        "anterior": "Identificar situaciones que puedan exponer a las y los adolescentes al consumo de sustancias nocivas para el organismo, conductas sexuales riesgosas, conductas violentas, entre otras problemáticas; reconociendo la importancia de desarrollar estrategias para enfrentarlas, y contar con recursos tales como: la comunicación asertiva y la ayuda de personas significativas y/o especializadas, dentro o fuera del establecimiento.",
+        "nuevo": "Identificar situaciones que puedan exponer a las y los adolescentes al consumo de sustancias nocivas para el organismo, conductas sexuales riesgosas, conductas violentas, entre otras problemáticas, reconociendo la importancia de desarrollar estrategias para enfrentarlas, y contar con recursos tales como la comunicación asertiva y la ayuda de personas significativas y/o especializadas, dentro o fuera del establecimiento."
+      },
+      {
+        "codigo": "OR07 OA 04",
+        "anterior": "Integrar a su vida cotidiana acciones que favorezcan el bienestar y la vida saludable en el plano personal y en la comunidad escolar, optando por una alimentación saludable, un descanso apropiado, realizando actividad física o practicando deporte, resguardando la intimidad e integridad del cuerpo, incorporando medidas de seguridad en el uso de redes sociales, entre otros.",
+        "nuevo": "Integrar a su vida cotidiana acciones que favorezcan el bienestar y la vida saludable en el plano personal y en la comunidad escolar, optando por una alimentación saludable y un descanso apropiado, realizando actividad física o practicando deporte, resguardando la intimidad e integridad del cuerpo e incorporando medidas de seguridad en el uso de redes sociales, entre otros."
+      },
+      {
+        "codigo": "OR07 OA 05",
+        "anterior": "Analizar sus relaciones, presenciales o virtuales a través de las redes sociales, y las de su entorno inmediato atendiendo a los derechos de las personas involucradas considerando los principios de igualdad, dignidad, inclusión y no discriminación, identificando circunstancias en las que no se ha actuado conforme a estos derechos, y reconociendo el impacto en el bienestar de quienes se vean involucrados.",
+        "nuevo": "Analizar sus relaciones, presenciales o virtuales por medio de las redes sociales, y las de su entorno inmediato atendiendo a los derechos de las personas involucradas, considerando los principios de igualdad, dignidad, inclusión y no discriminación, identificando circunstancias en las que no se ha actuado conforme a estos derechos y reconociendo el impacto en el bienestar de quienes se vean involucrados."
+      },
+      {
+        "codigo": "OR07 OA 06",
+        "anterior": "Resolver conflictos y desacuerdos a través del diálogo, la escucha empática y la búsqueda de soluciones en forma respetuosa y sin violencia, reconociendo que el conflicto es una oportunidad de aprendizaje y desarrollo inherente a las relaciones humanas.",
+        "nuevo": "Resolver conflictos y desacuerdos mediante el diálogo, la escucha empática y la búsqueda de soluciones en forma respetuosa y sin violencia, reconociendo que el conflicto es una oportunidad de aprendizaje y desarrollo inherente a las relaciones humanas."
+      },
+      {
+        "codigo": "OR07 OA 07",
+        "anterior": "Reconocer intereses, inquietudes, problemas o necesidades compartidas con su grupo de pertenencia, ya sea dentro del curso u otros espacios de participación, y colaborar para alcanzar metas comunes valorando el trabajo en equipo y los aportes de cada uno de sus miembros.",
+        "nuevo": "Reconocer intereses, inquietudes, problemas o necesidades compartidas con sus grupos de pertenencia, ya sea dentro del curso u otros espacios de participación, y colaborar para alcanzar metas comunes valorando el trabajo en equipo y los aportes de cada uno de sus miembros."
+      },
+      {
+        "codigo": "OR07 OA 08",
+        "anterior": "Elaborar acuerdos orientados al logro de fines compartidos por el curso, utilizando para esto los espacios de participación disponibles, como Consejo de Curso, asambleas, encuentros u otros, contribuyendo democráticamente a través del diálogo, el debate y el reconocimiento de representantes democráticamente electos; respetando la diversidad de opiniones y el derecho de hombres y mujeres.",
+        "nuevo": "Elaborar acuerdos orientados al logro de fines compartidos por el curso utilizando los espacios de participación disponibles, como Consejo de curso, asambleas, encuentros u otros, contribuyendo democráticamente mediante el diálogo, el debate y el reconocimiento de representantes democráticamente electos, y respetando la diversidad de opiniones y el derecho de hombres y mujeres."
+      },
+      {
+        "codigo": "OR07 OA 09",
+        "anterior": "Reconocer sus intereses, motivaciones, necesidades y capacidades, comprendiendo la relevancia del aprendizaje escolar sistemático para la exploración y desarrollo de estos, así como para la elaboración de sus proyectos personales.",
+        "nuevo": "Reconocer sus intereses, motivaciones, necesidades y capacidades, comprendiendo la relevancia del aprendizaje escolar sistemático tanto para la exploración y desarrollo de estos como para la elaboración de sus proyectos personales."
+      },
+      {
+        "codigo": "OR07 OA 10",
+        "anterior": "Gestionar de manera autónoma su propio proceso de aprendizaje escolar, a través del establecimiento de metas progresivas de aprendizaje, la definición de líneas de acción para lograrlas, el monitoreo de logros y la redefinición de acciones que resulten necesarias.",
+        "nuevo": "Gestionar de manera autónoma sus propios procesos de aprendizaje escolar por medio del establecimiento de metas progresivas de aprendizaje, la definición de líneas de acción para lograrlas, el monitoreo de logros y la redefinición de acciones que resulten necesarias."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/orientacion.json": {
+    "oa": 10,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/orientacion.json": {
+    "oa": 10,
+    "correcciones": [
+      {
+        "codigo": "OR1M OA 02",
+        "anterior": "Analizar de manera fundamentada temáticas y situaciones relacionadas con la sexualidad y los vínculos afectivos, en función de valores como el respeto hacia todo ser humano, la responsabilidad y el cuidado de sí mismos y de los demás, considerando el resguardo de la salud, la intimidad, la integridad física y emocional.",
+        "nuevo": "Analizar de manera fundamentada temáticas y situaciones relacionadas con la sexualidad y los vínculos afectivos, en función de valores como el respeto hacia todo ser humano, la responsabilidad y el cuidado de sí mismos y de los demás, considerando el resg uardo de la salud, la intimidad, la integridad física y emocional."
+      },
+      {
+        "codigo": "OR1M OA 03",
+        "anterior": "Evaluar, en sí mismo y en su entorno, situaciones problemáticas y/o de riesgos relacionadas con el consumo de sustancias, conductas sexuales riesgosas y la violencia, entre otros, e identificar y recurrir a redes de apoyo a las que pueden pedir ayuda, como familia, profesores, instituciones de salud, centros comunitarios y fonos y páginas web especializadas, entre otros.",
+        "nuevo": "Evaluar, en sí mismos y en su entorno, situaciones problemáticas y/o de riesgos relacionadas con el consumo de sustancias, conductas sexuales riesgosas y la violencia, entre otros, e identificar y recurrir a redes de apoyo a las que pueden pedir ayuda, como familia, profesores, instituciones de salud, centros comunitarios y fonos y páginas web especializadas, entre otras."
+      },
+      {
+        "codigo": "OR1M OA 07",
+        "anterior": "Evaluar en su entorno social e institucional cercano, como curso, establecimiento, barrio u otro, instancias en las que pueda participar o contribuir a la resolución de problemáticas a partir del reconocimiento de sí mismo y de los demás como sujetos de derecho, considerando aspectos como el respeto por la dignidad, la diversidad, la equidad de género, la inclusión, la participación democrática, la justicia y el bienestar.",
+        "nuevo": "Evaluar en su entorno social e institucional cercano, como curso, establecimiento, barrio u otro, instancias en las que puedan participar o contribuir a la resolución de problemáticas a partir del reconocimiento de sí mismos y de los demás como sujetos de derecho, considerando aspectos como el respeto por la dignidad, la diversidad, la equidad de género, la inclusión, la participación democrática, la justicia y el bienestar."
+      },
+      {
+        "codigo": "OR1M OA 08",
+        "anterior": "Desarrollar iniciativas orientadas a promover el respeto, la justicia, el buen trato, las relaciones pacíficas y el bien común en el propio curso y la comunidad escolar, participando en instancias colectivas, como el Consejo de Curso, órganos de representación estudiantil u otros, de manera colaborativa y democrática, mediante el diálogo y el debate respetuoso ante la diversidad de opiniones.",
+        "nuevo": "Desarrollar iniciativas orientadas a promover el respeto, la justicia, el buen trato, las relaciones pacíficas y el bien común en el propio curso y la comunidad escolar, participando en instancias colectivas, como el Consejo de curso, órganos de representación estudiantil u otros, de manera colaborativa y democrática, mediante el diálogo y el debate respetuoso ante la diversidad de opiniones."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/2_medio/orientacion.json": {
+    "oa": 10,
+    "correcciones": [
+      {
+        "codigo": "OR2M OA 02",
+        "anterior": "Analizar de manera fundamentada temáticas y situaciones relacionadas con la sexualidad y los vínculos afectivos, en función de valores como el respeto hacia todo ser humano, la responsabilidad y el cuidado de sí mismos y de los demás, considerando el resguardo de la salud, la intimidad, la integridad física y emocional.",
+        "nuevo": "Analizar de manera fundamentada temáticas y situaciones relacionadas con la sexualidad y los vínculos afectivos, en función de valores como el respeto hacia todo ser humano, la responsabilidad y el cuidado de sí mismos y de los demás, considerando el resg uardo de la salud, la intimidad, la integridad física y emocional."
+      },
+      {
+        "codigo": "OR2M OA 06",
+        "anterior": "Discriminar alternativas para la resolución de conflictos en un marco de derechos, que promuevan la búsqueda de acuerdos que beneficien a las partes involucradas y que impliquen el compromiso recíproco.",
+        "nuevo": "Discriminar alternativas para la resolución de conflictos en un marco de derechos que promueva la búsqueda de acuerdos que beneficien a las partes involucradas y que impliquen el compromiso recíproco."
+      },
+      {
+        "codigo": "OR2M OA 08",
+        "anterior": "Desarrollar iniciativas orientadas a promover el respeto, la justicia, el buen trato, las relaciones pacíficas y el bien común en el propio curso y la comunidad escolar, participando en instancias colectivas, como el Consejo de Curso, órganos de representación estudiantil u otros, de manera colaborativa y democrática, mediante el diálogo y el debate respetuoso ante la diversidad de opiniones.",
+        "nuevo": "Desarrollar iniciativas orientadas a promover el respeto, la justicia, el buen trato, las relaciones pacíficas y el bien común en el propio curso y la comunidad escolar, participando en instancias colectivas, como el Consejo de curso, órganos de representación estudiantil u otros, de manera colaborativa y democrática, mediante el diálogo y el debate respetuoso ante la diversidad de opiniones."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}

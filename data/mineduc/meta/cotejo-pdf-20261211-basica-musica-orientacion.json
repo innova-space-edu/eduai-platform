@@ -1,0 +1,375 @@
+{
+  "data/mineduc/basica/1_basico/musica.json": {
+    "oa": 7,
+    "oa_cotejados": 7,
+    "correcciones": [
+      {
+        "codigo": "MU01 OA 01",
+        "anterior": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, secciones) y representarlos de distintas formas.",
+        "nuevo": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, secciones), y representarlos de distintas formas."
+      },
+      {
+        "codigo": "MU01 OA 02",
+        "anterior": "Expresar sensaciones, emociones e ideas que les sugiere el sonido y la música escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual).",
+        "nuevo": "Expresar sensaciones, emociones e ideas que les sugieren el sonido y la música escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual)."
+      },
+      {
+        "codigo": "MU01 OA 05",
+        "anterior": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), utilizando las cualidades del sonido y elementos del lenguaje musical.",
+        "nuevo": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), usando las cualidades del sonido y elementos del lenguaje musical."
+      },
+      {
+        "codigo": "MU01 OA 03",
+        "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), piezas instrumentales y vocales de corta duración; Tradición oral (folclor, música de pueblos originarios), canciones, rondas, bailes y versos rítmicos; Popular (jazz, rock, fusión, etcétera) poniendo énfasis en música infantil. Escuchar apreciativamente al menos 20 músicas variadas de corta duración al año.",
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - piezas instrumentales y vocales de corta duración (por ejemplo, piezas del Álbum para la juventud de R. Schumann, piezas de Juguetería de P. Bisquert)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, rondas, bailes y versos rítmicos\n- Popular (jazz, rock, fusión, etc.) - música infantil (por ejemplo canciones como El Negro Cirilo y videos como Los Gorrioncitos de Tikitiklip). (Escuchar apreciativamente al menos 20 músicas variadas de corta duración.)",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/musica.json": {
+    "oa": 7,
+    "oa_cotejados": 7,
+    "correcciones": [
+      {
+        "codigo": "MU02 OA 01",
+        "anterior": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, secciones) y representarlos de distintas formas.",
+        "nuevo": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, secciones), y representarlos de distintas formas."
+      },
+      {
+        "codigo": "MU02 OA 02",
+        "anterior": "Expresar sensaciones, emociones e ideas que les sugiere el sonido y la música escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual).",
+        "nuevo": "Expresar sensaciones, emociones e ideas que les sugieren el sonido y la música escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual)."
+      },
+      {
+        "codigo": "MU02 OA 05",
+        "anterior": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), utilizando las cualidades del sonido y elementos del lenguaje musical.",
+        "nuevo": "Explorar e improvisar ideas musicales con diversos medios sonoros (la voz, instrumentos convencionales y no convencionales, entre otros), usando las cualidades del sonido y elementos del lenguaje musical."
+      },
+      {
+        "codigo": "MU02 OA 03",
+        "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), piezas instrumentales y/o vocales de corta duración; Tradición oral (folclor, música de pueblos originarios), canciones, rondas, bailes y versos rítmicos; Popular (jazz, rock, fusión, etcétera), poniendo énfasis en música infantil. Escuchar apreciativamente al menos 20 músicas variadas de corta duración al año.",
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - piezas instrumentales y /o vocales de corta duración (por ejemplo, danzas medievales, selección del Cuaderno de A.M. Bach, selección del ballet Cascanueces de P.I. Tchaikowsky)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, rondas, bailes y versos rítmicos\n- Popular (jazz, rock, fusión, etc.) - música infantil (por ejemplo, canciones como La Elefanta Fresia y música de películas como El Libro de la Selva y El Rey León) (Escuchar apreciativamente al menos 20 músicas variadas de corta duración).",
+        "metodo": "reconciliacion_encabezados_o_ejemplos"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/musica.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "MU03 OA 01",
+        "anterior": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, reiteraciones, contrastes, variaciones, dinámica, tempo, preguntas-respuestas, secciones, A-AB-ABA) y representarlos de distintas formas.",
+        "nuevo": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, reiteraciones, contrastes, variaciones, dinámica, tempo, preguntas-respuestas, secciones, A-AB-BA), y representarlos de distintas formas."
+      },
+      {
+        "codigo": "MU03 OA 02",
+        "anterior": "Expresar, mostrando grados crecientes de elaboración, sensaciones, emociones e ideas que les sugiere la música escuchada usando diversos medios expresivos (verbal, corporal, musical, visual).",
+        "nuevo": "Expresar, mostrando grados crecientes de elaboración, sensaciones, emociones e ideas que les sugiere la música, escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual)."
+      },
+      {
+        "codigo": "MU03 OA 03",
+        "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), música inspirada en raíces folclóricas de Chile y el mundo (por ejemplo, Chile en cuatro cuerdas de G. Soublette, \"Danzas Eslavas\" de A. Dvorak), música descriptiva (por ejemplo, \"El Carnaval de los Animales\" de C. Saint-Saens, extractos de \"La Suite Gran Cañón\" de F. Gofré); Tradición oral (folclor, música de pueblos originarios), canciones, bailes, festividades, tradiciones de Chile y del mundo (por ejemplo, \"El chuico y la damajuana\" de V. Parra, música de la Tirana, \"El Pavo\"); Popular (jazz, rock, fusión, etc.), fusión con raíces folclóricas (por ejemplo, Los Jaivas y Congreso). Escuchar apreciativamente al menos 20 músicas variadas de corta duración.",
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - música inspirada en raíces folclóricas de Chile y el mundo (por ejemplo, Chile en cuatro cuerdas de G. Soublette, Danzas Eslavas de A. Dvorak) - música descriptiva (por ejemplo, El Carnaval de los Animales de C. Saint- Saens, extractos de La Suite Gran Cañón de F. Gofré)\n- Tradición oral (folclor, música de pueblos originarios) - canciones, bailes, festividades, tradiciones de Chile y del mundo (por ejemplo, El chuico y la damajuana de V. Parra, música de la Tirana, El Pavo)\n- Popular (jazz, rock, fusión, etc.) - fusión con raíces folclóricas (por ejemplo, Los Jaivas y Congreso) (Escuchar apreciativamente al menos 20 músicas de corta duración.)"
+      },
+      {
+        "codigo": "MU03 OA 05",
+        "anterior": "Improvisar y crear ideas musicales con diversos medios sonoros con un propósito dado, utilizando las cualidades del sonido y elementos del lenguaje musical.",
+        "nuevo": "Improvisar y crear ideas musicales con diversos medios sonoros con un propósito, utilizando las cualidades del sonido y elementos del lenguaje musical."
+      },
+      {
+        "codigo": "MU03 OA 07",
+        "anterior": "Identificar y describir experiencias musicales y sonoras en su propia vida y en la sociedad (celebraciones, reuniones, festividades, situaciones cotidianas, otros).",
+        "nuevo": "Identificar y describir experiencias musicales y sonoras en su propia vida y en la sociedad (celebraciones, reuniones, festividades, situaciones cotidianas u otros)."
+      },
+      {
+        "codigo": "MU03 OA 08",
+        "anterior": "Reflexionar sobre sus fortalezas y áreas en que pueden mejorar su audición, su interpretación y su creación.",
+        "nuevo": "Reflexionar sobre sus fortalezas y las áreas en que pueden mejorar su audición, su interpretación y su creación."
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/musica.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "MU04 OA 01",
+        "anterior": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, reiteraciones, contrastes, variaciones, dinámica, tempo, preguntas-respuestas, secciones, A-AB-ABA) y representarlos de distintas formas.",
+        "nuevo": "Escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, reiteraciones, contrastes, variaciones, dinámica, tempo, preguntas-respuestas, secciones, A-AB-ABA), y representarlos de distintas formas."
+      },
+      {
+        "codigo": "MU04 OA 02",
+        "anterior": "Expresar, mostrando grados crecientes de elaboración, sensaciones, emociones e ideas que les sugiere la música escuchada usando diversos medios expresivos (verbal, corporal, musical, visual).",
+        "nuevo": "Expresar, mostrando grados crecientes de elaboración, sensaciones, emociones e ideas que les sugiere la música escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual)."
+      },
+      {
+        "codigo": "MU04 OA 03",
+        "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), música para variadas agrupaciones instrumentales (por ejemplo, \"Entreacte\" de J. Ibert, \"Marcha Turca\" del Septimino de L. V. Beethoven, \"Sinfonía Turangalila\" de O. Messiaen), música descriptiva (por ejemplo, \"El tren de Caipira\" de H. Villalobos, \"Cuadros de una Exposición\" de M. Mussorsky, \"Los Peces\" de J. Amenábar); Tradición oral (folclor, música de pueblos originarios); Popular (jazz, rock, fusión etc.), música de diversas agrupaciones instrumentales (por ejemplo, canciones como \"El Rock del Mundial\", música de películas como \"The Yellow Submarine\", musicales como \"Jesucristo Superestrella\"). Escuchar apreciativamente al menos 20 músicas variadas de corta duración.",
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - música para variadas agrupaciones instrumentales (por ejemplo, Entreacte de J. Ibert, Marcha Turca de L. V. Beethoven, Sinfonía Turangalila de O. Messiaen) - música descriptiva (por ejemplo, El tren de Caipira de H. Villalobos, Cuadros de una Exposición de M. Mussorsky, Los Peces de J. Amenábar)\n- Tradición oral (folclor, música de pueblos originarios)\n- Popular (jazz, rock, fusión, etc.) - música de diversas agrupaciones instrumentales (por ejemplo, canciones como El Rock del Mundial, música de películas como The Yellow Submarine, musicales como Jesucristo Superestrella) (Escuchar apreciativamente al menos 20 músicas cariadas de corta duración.)"
+      },
+      {
+        "codigo": "MU04 OA 06",
+        "anterior": "Presentar y compartir su trabajo musical al curso y la comunidad, en forma individual y grupal, con compromiso y responsabilidad.",
+        "nuevo": "Presentar su trabajo musical al curso y la comunidad, en forma individual y grupal, con compromiso y responsabilidad."
+      },
+      {
+        "codigo": "MU04 OA 07",
+        "anterior": "Identificar y describir experiencias musicales y sonoras en su propia vida y en la sociedad (celebraciones, reuniones, festividades, situaciones cotidianas, otros).",
+        "nuevo": "Identificar y describir experiencias musicales y sonoras en su propia vida y en la sociedad (celebraciones, reuniones, festividades, situaciones cotidianas u otros)."
+      },
+      {
+        "codigo": "MU04 OA 08",
+        "anterior": "Reflexionar sobre sus fortalezas y áreas en que pueden mejorar su audición, su interpretación y su creación.",
+        "nuevo": "Reflexionar sobre sus fortalezas y las áreas en que pueden mejorar su audición, su interpretación y su creación."
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/musica.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "MU05 OA 01",
+        "anterior": "Describir la música escuchada e interpretada, basándose en los elementos del lenguaje musical (reiteraciones, contrastes, pulsos, acentos, patrones rítmicos y melódicos, diseños melódicos, variaciones, dinámica, tempo, secciones A-AB-ABA, otras, preguntas-respuestas y texturas) y su propósito expresivo.",
+        "nuevo": "Describir la música escuchada e interpretada, basándose en los elementos del lenguaje musical (reiteraciones, contrastes, pulsos, acentos, patrones rítmicos y melódicos, diseños melódicos, variaciones, dinámica, tempo, secciones A-AB-ABA-otras, preguntas-respuestas y texturas) y su propósito expresivo."
+      },
+      {
+        "codigo": "MU05 OA 03",
+        "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), música de compositores americanos y del mundo (por ejemplo, \"Cantos de México\" de C. Chávez, \"Malambo\" de C. Guastavino, \"Cinema\" de E. Satie); Tradición oral (folclor, música de pueblos originarios), música americana y sus orígenes (por ejemplo, música africana, huaynos, joropos); Popular (jazz, rock, fusión etc.), música de América (por ejemplo tangos, jazz, cumbias). Escuchar apreciativamente al menos 15 músicas variadas de corta y mediana duración.",
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - música de compositores americanos y del mundo (por ejemplo, Cantos de México de C. Chávez, Malambo de C. Guastavino, Cinema de E. Satie)\n- Tradición oral (folclor, música de pueblos originarios) - música americana y sus orígenes (por ejemplo, música africana, huaynos, joropos)\n- Popular (jazz, rock, fusión, etc.) - música de América (por ejemplo: tangos, jazz, cumbias) (Escuchar apreciativamente al menos 15 músicas variadas de corta y mediana duración)."
+      },
+      {
+        "codigo": "MU05 OA 05",
+        "anterior": "Improvisar y crear ideas musicales con un propósito dado y un adecuado dominio del lenguaje musical.",
+        "nuevo": "Improvisar y crear ideas musicales con un propósito dado y con un adecuado dominio del lenguaje musical."
+      },
+      {
+        "codigo": "MU05 OA 08",
+        "anterior": "Reflexionar sobre sus fortalezas y áreas en que pueden mejorar la audición, la interpretación y la creación, propia y de otros, con respeto y autocrítica.",
+        "nuevo": "Reflexionar sobre sus fortalezas y las áreas en que pueden mejorar la audición, la interpretación y la creación, propia y de los otros, con respeto y autocrítica."
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/musica.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "MU06 OA 01",
+        "anterior": "Describir la música escuchada e interpretada, basándose en los elementos del lenguaje musical (reiteraciones, contrastes, pulsos, acentos, patrones rítmicos y melódicos, diseños melódicos, variaciones, dinámica, tempo, secciones A-AB-ABA- otras, preguntas-respuestas y texturas) y su propósito expresivo.",
+        "nuevo": "Describir la música escuchada e interpretada, basándose en los elementos del lenguaje musical (reiteraciones, contrastes, pulsos, acentos, patrones rítmicos y melódicos, diseños melódicos, variaciones, dinámica, tempo, secciones A-AB-ABAotras, preguntas-respuestas y texturas) y su propósito expresivo."
+      },
+      {
+        "codigo": "MU06 OA 02",
+        "anterior": "Expresar, mostrando grados crecientes de elaboración y detalle, las sensaciones, emociones e ideas que les sugiere la música escuchada, usando diversos medios expresivos (verbal, corporal, musical, visual).",
+        "nuevo": "Expresar, mostrando grados crecientes de elaboración y detalle, las sensaciones, emociones e ideas que les sugiere la música escuchada e interpretada, usando diversos medios expresivos (verbal, corporal, musical, visual)."
+      },
+      {
+        "codigo": "MU06 OA 03",
+        "anterior": "Escuchar música en forma abundante de diversos contextos y culturas poniendo énfasis en: Tradición escrita (docta), música de compositores chilenos y del mundo (por ejemplo, \"La voz de las calles\" de P. H. Allende, \"Evocaciones Huilliches\" de Carlos Isamitt, \"Fanfarria para el hombre común\" de A. Copland); Tradición oral (folclor, música de pueblos originarios), música chilena y sus orígenes (por ejemplo, música mapuche, Rolando Alarcón, Grupo Cuncumén); Popular (jazz, rock, fusión etc.), música chilena y sus influencias (por ejemplo, Los porfiados de la Cueca y La Ley). Escuchar apreciativamente al menos 15 músicas variadas de corta y mediana duración.",
+        "nuevo": "Escuchar música en forma abundante de diversos contextos y culturas, poniendo énfasis en:\n- Tradición escrita (docta) - música de compositores chilenos y del mundo (por ejemplo, La voz de las calles de P. H. Allende, Evocaciones Huilliches de Carlos Isamitt, Fanfarria para el hombre común de A. Copland)\n- Tradición oral (folclor, música de pueblos originarios) - música chilena y sus orígenes (por ejemplo, música mapuche, Rolando Alarcón, Grupo Cuncumén)\n- Popular (jazz, rock, fusión, etc.) - música chilena y sus influencias (por ejemplo: Los porfiados de la Cueca y La Ley) (Escuchar apreciativamente al menos 15 músicas variadas de corta y mediana duración)"
+      },
+      {
+        "codigo": "MU06 OA 05",
+        "anterior": "Improvisar y crear ideas musicales con un propósito dado y un adecuado dominio del lenguaje musical.",
+        "nuevo": "Improvisar y crear ideas musicales con un propósito dado y con un adecuado dominio del lenguaje musical."
+      },
+      {
+        "codigo": "MU06 OA 08",
+        "anterior": "Reflexionar sobre sus fortalezas y las áreas en que pueden mejorar en relación con la audición, interpretación y creación, propia y de otros, con respeto y autocrítica.",
+        "nuevo": "Reflexionar sobre sus fortalezas y las áreas en que pueden mejorar la audición, la interpretación y la creación, propia y de otros, con respeto y autocrítica."
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/1_basico/orientacion.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "OR01 OA 04",
+        "anterior": "Identificar y practicar, en forma guiada, conductas protectoras y de autocuidado en relación a: rutinas de higiene; actividades de descanso, recreación y actividad física; hábitos de alimentación; resguardo del cuerpo y la intimidad; la entrega de información personal.",
+        "nuevo": "Identificar y practicar, en forma guiada, conductas protectoras y de autocuidado en relación a:\n- rutinas de higiene\n- actividades de descanso, recreación y actividad física\n- hábitos de alimentación\n- resguardo del cuerpo y la intimidad\n- la entrega de información personal"
+      },
+      {
+        "codigo": "OR01 OA 05",
+        "anterior": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: utilizar formas de buen trato (por ejemplo, saludar, despedirse, pedir por favor); actuar en forma respetuosa (por ejemplo, escuchar, respetar turnos, rutinas y pertenencias); compartir con los pares (por ejemplo, jugar juntos, prestarse útiles, ayudar al que lo necesita).",
+        "nuevo": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- utilizar formas de buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- actuar en forma respetuosa (por ejemplo, escuchar, respetar turnos, rutinas y pertenencias)\n- compartir con los pares (por ejemplo, jugar juntos, prestarse útiles, ayudar al que lo necesita)"
+      },
+      {
+        "codigo": "OR01 OA 07",
+        "anterior": "Reconocer, describir y valorar sus grupos de pertenencia (familia, curso, pares), las personas que los componen y sus características, y participar activamente en ellos (por ejemplo, ayudando en el orden de la casa y sala de clases).",
+        "nuevo": "Reconocer, describir y valorar sus grupos de pertenencia (familia, curso, pares), las personas que los componen y sus características y participar activamente en ellos (por ejemplo, ayudando en el orden de la casa y sala de clases)."
+      },
+      {
+        "codigo": "OR01 OA 08",
+        "anterior": "Practicar hábitos y actitudes que favorezcan el proceso de aprendizaje, como: traer y cuidar los útiles escolares; mantener el orden de la sala de clases y materiales; identificar los nuevos aprendizajes adquiridos para incentivar la motivación.",
+        "nuevo": "Practicar hábitos y actitudes que favorezcan el proceso de aprendizaje, como:\n- traer y cuidar los útiles escolares\n- mantener el orden de la sala de clases y materiales\n- identificar los nuevos aprendizajes adquiridos para incentivar la motivación"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/orientacion.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "OR02 OA 04",
+        "anterior": "Identificar y practicar, en forma guiada, conductas protectoras y de autocuidado en relación a: rutinas de higiene; actividades de descanso, recreación y actividad física; hábitos de alimentación; resguardo del cuerpo y la intimidad; la entrega de información personal.",
+        "nuevo": "Identificar y practicar, en forma guiada, conductas protectoras y de autocuidado en relación a:\n- rutinas de higiene\n- actividades de descanso, recreación y actividad física\n- hábitos de alimentación\n- resguardo del cuerpo y la intimidad\n- la entrega de información personal"
+      },
+      {
+        "codigo": "OR02 OA 05",
+        "anterior": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: utilizar formas de buen trato (por ejemplo, saludar, despedirse, pedir por favor); actuar en forma respetuosa (por ejemplo, escuchar, respetar turnos, rutinas y pertenencias); compartir con los pares (por ejemplo, jugar juntos, prestarse útiles, ayudar al que lo necesita).",
+        "nuevo": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- utilizar formas de buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- actuar en forma respetuosa (por ejemplo, escuchar, respetar turnos, rutinas y pertenencias)\n- compartir con los pares (por ejemplo, jugar juntos, prestarse útiles, ayudar al que lo necesita)"
+      },
+      {
+        "codigo": "OR02 OA 08",
+        "anterior": "Practicar hábitos y actitudes que favorezcan el proceso de aprendizaje, como: traer y cuidar los útiles escolares; mantener el orden de la sala de clases y materiales; identificar los nuevos aprendizajes adquiridos para incentivar la motivación.",
+        "nuevo": "Practicar hábitos y actitudes que favorezcan el proceso de aprendizaje, como:\n- traer y cuidar los útiles escolares\n- mantener el orden de la sala de clases y materiales\n- identificar los nuevos aprendizajes adquiridos para incentivar la motivación"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/orientacion.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "OR03 OA 04",
+        "anterior": "Identificar y practicar en forma autónoma conductas protectoras y de autocuidado en relación a: rutinas de higiene; actividades de descanso, recreación y actividad física; hábitos de alimentación; resguardo del cuerpo y la intimidad; la entrega de información personal; situaciones de potencial abuso; consumo de drogas.",
+        "nuevo": "Identificar y practicar, en forma guiada, conductas protectoras y de autocuidado en relación a:\n- rutinas de higiene\n- actividades de descanso, recreación y actividad física\n- hábitos de alimentación\n- resguardo del cuerpo y la intimidad\n- la entrega de información personal\n- situaciones de potencial abuso\n- consumo de drogas"
+      },
+      {
+        "codigo": "OR03 OA 05",
+        "anterior": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: actuar en forma empática (poniéndose en el lugar del otro); utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor); evitar y rechazar toda forma de violencia y discriminación, ya sea por etnia, género, religión, nacionalidad, etc.; respetar el derecho de todos a expresar opiniones y ser diferente; prestar ayuda especialmente a quien lo necesite; respetar el ambiente de aprendizaje.",
+        "nuevo": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- actuar en forma empática (poniéndose en el lugar del otro)\n- utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- evitar y rechazar toda forma de violencia y discriminación, ya sea por etnia, género, religión, nacionalidad, etc.\n- respetar el derecho de todos a expresar opiniones y ser diferente\n- prestar ayuda especialmente a quien lo necesite\n- respetar el ambiente de aprendizaje"
+      },
+      {
+        "codigo": "OR03 OA 07",
+        "anterior": "Participar en forma guiada en la comunidad escolar y en la organización del curso: proponiendo y aceptando iniciativas y asumiendo responsabilidades; respetando los derechos de los demás en la distribución de roles y responsabilidades.",
+        "nuevo": "Participar en forma guiada en la comunidad escolar y en la organización del curso:\n- proponiendo y aceptando iniciativas, y asumiendo responsabilidades\n- respetando los derechos de los demás en la distribución de roles y responsabilidades"
+      },
+      {
+        "codigo": "OR03 OA 08",
+        "anterior": "Manifestar hábitos y actitudes de esfuerzo e interés que favorezcan el aprendizaje, como: asistir puntualmente a clases y cumplir a tiempo con los trabajos pedidos; organizar su tiempo y sus útiles; respetar el estudio y el trabajo de otros; evitar el plagio y la copia; preguntar y buscar información sobre temas de su interés; desarrollar actividades en relación a sus propios intereses.",
+        "nuevo": "Manifestar hábitos y actitudes de esfuerzo e interés que favorezcan el aprendizaje, como:\n- asistir puntualmente a clases y cumplir a tiempo con los trabajos pedidos\n- organizar su tiempo y sus útiles\n- respetar el estudio y el trabajo de otros\n- evitar el plagio y la copia\n- preguntar y buscar información sobre temas de su interés\n- desarrollar actividades en relación a sus propios intereses"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/orientacion.json": {
+    "oa": 9,
+    "oa_cotejados": 9,
+    "correcciones": [
+      {
+        "codigo": "OR04 OA 05",
+        "anterior": "Identificar y practicar en forma autónoma conductas protectoras y de autocuidado en relación a: rutinas de higiene; actividades de descanso, recreación y actividad física; hábitos de alimentación; resguardo del cuerpo y la intimidad; la entrega de información personal; situaciones de potencial abuso; consumo de drogas.",
+        "nuevo": "Identificar y practicar en forma autónoma conductas protectoras y de autocuidado en relación a:\n- rutinas de higiene\n- actividades de descanso, recreación y actividad física\n- hábitos de alimentación\n- resguardo del cuerpo y la intimidad\n- la entrega de información personal\n- situaciones de potencial abuso\n- consumo de drogas"
+      },
+      {
+        "codigo": "OR04 OA 06",
+        "anterior": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: actuar en forma empática (poniéndose en el lugar del otro); utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor); evitar y rechazar toda forma de violencia y discriminación ya sea por etnias, género, religión, nacionalidad, etc.; respetar el derecho de todos a expresar opiniones y pensar diferente; prestar ayuda especialmente a quien lo necesite; respetar el ambiente de aprendizaje.",
+        "nuevo": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- actuar en forma empática (poniéndose en el lugar del otro)\n- utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- evitar y rechazar toda forma de violencia y discriminación, ya sea por etnias, género, religión, nacionalidad, etc.\n- respetar el derecho de todos a expresar opiniones y ser diferente\n- prestar ayuda especialmente a quien lo necesite\n- respetar el ambiente de aprendizaje"
+      },
+      {
+        "codigo": "OR04 OA 07",
+        "anterior": "Resolver conflictos entre pares en forma guiada, y aplicar estrategias diversas de resolución de problemas, tales como escuchar, describir los sentimientos del otro y buscar un acuerdo que satisfaga a ambas partes.",
+        "nuevo": "Resolver conflictos entre pares en forma guiada y aplicando estrategias diversas de resolución de problemas, tales como escuchar, describir los sentimientos del otro y buscar un acuerdo que satisfaga a ambas partes."
+      },
+      {
+        "codigo": "OR04 OA 08",
+        "anterior": "Participar en forma guiada en la comunidad escolar y en la organización del curso: proponiendo y aceptando iniciativas y asumiendo responsabilidades; estableciendo acuerdos a través del diálogo y de la toma de decisiones democrática; respetando los derechos de los demás en la distribución de roles y responsabilidades.",
+        "nuevo": "Participar en forma guiada en la comunidad escolar y en la organización del curso:\n- proponiendo y aceptando iniciativas, y asumiendo responsabilidades\n- estableciendo acuerdos a través del diálogo y de la toma de decisiones democráticas\n- respetando los derechos de los demás en la distribución de roles y responsabilidades"
+      },
+      {
+        "codigo": "OR04 OA 09",
+        "anterior": "Manifestar hábitos y actitudes de esfuerzo e interés que favorezcan el aprendizaje, como: asistir puntualmente a clases y cumplir a tiempo con los trabajos pedidos; organizar su tiempo y sus útiles; respetar el estudio y el trabajo de otros; evitar el plagio y la copia; preguntar y buscar información sobre temas de su interés; desarrollar actividades en relación a sus propios intereses.",
+        "nuevo": "Manifestar hábitos y actitudes de esfuerzo e interés que favorezcan el aprendizaje, como:\n- asistir puntualmente a clases y cumplir a tiempo con los trabajos pedidos\n- organizar su tiempo y sus útiles\n- respetar el estudio y el trabajo de otros\n- evitar el plagio y la copia\n- preguntar y buscar información sobre temas de su interés\n- desarrollar actividades en relación a sus propios intereses"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/orientacion.json": {
+    "oa": 9,
+    "oa_cotejados": 9,
+    "correcciones": [
+      {
+        "codigo": "OR05 OA 03",
+        "anterior": "Reconocer y valorar el proceso de desarrollo afectivo y sexual, que aprecia en sí mismo y en los demás, describiendo los cambios físicos, afectivos y sociales que ocurren en la pubertad considerando la manifestación de estos en las motivaciones, formas de relacionarse y expresar afecto a los demás.",
+        "nuevo": "Reconocer y valorar el proceso de desarrollo afectivo y sexual, que aprecia en sí mismo y en los demás, describiendo los cambios físicos, afectivos y sociales que ocurren en la pubertad, considerando la manifestación de estos en las motivaciones, formas de relacionarse y expresar afecto a los demás."
+      },
+      {
+        "codigo": "OR05 OA 04",
+        "anterior": "Practicar en forma autónoma conductas protectoras y de autocuidado como:mantener una comunicación efectiva con la familia o adulto de su confianza; resguardar la intimidad, (por ejemplo, evitando exponer información personal, fotos íntimas a través de redes sociales, protegiéndose de manifestaciones de índole sexual inapropiadas); seleccionar y acudir a fuentes de información confiables respecto a la sexualidad(personas significativas, libros y páginas de internet especializadas); realizar un uso seguro de redes sociales.",
+        "nuevo": "Practicar en forma autónoma conductas protectoras y de autocuidado, como:\n- mantener una comunicación efectiva con la familia o adulto de su confianza\n- resguardar la intimidad (por ejemplo, evitar exponer información personal, fotos íntimas a través de redes sociales, protegerse de manifestaciones de índole sexual inapropiadas)\n- seleccionar y acudir a fuentes de información confiables (personas significativas, libros y páginas de internet especializadas)\n- realizar un uso seguro de redes sociales"
+      },
+      {
+        "codigo": "OR05 OA 06",
+        "anterior": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: actuar en forma empática (poniéndose en el lugar del otro); utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor); evitar y rechazar toda forma de violencia y discriminación, ya sea por etnia, género, religión, nacionalidad, etc.; respetar el derecho de todos a expresar opiniones y ser diferente; prestar ayuda especialmente a quien lo necesite; respetar el ambiente de aprendizaje.",
+        "nuevo": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- actuar en forma empática (poniéndose en el lugar del otro)\n- utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- evitar y rechazar toda forma de violencia y discriminación, ya sea por etnia, género, religión, nacionalidad, etc.\n- respetar el derecho de todos a expresar opiniones y ser diferente\n- prestar ayuda especialmente a quien lo necesite\n- respetar el ambiente de aprendizaje"
+      },
+      {
+        "codigo": "OR05 OA 07",
+        "anterior": "Resolver conflictos de convivencia en forma autónoma seleccionando y aplicando diversas estrategias de resolución de problemas.",
+        "nuevo": "Resolver conflictos de convivencia en forma autónoma, seleccionando y aplicando diversas estrategias de resolución de problemas."
+      },
+      {
+        "codigo": "OR05 OA 08",
+        "anterior": "Participar activa y colaborativamente en la comunidad escolar y en la organización del curso:planificando y evaluando actividades encaminadas a un objetivo; organizándose para resolver problemas cotidianos de la comunidad; asumiendo y cumpliendo responsabilidades; participando en las elecciones de curso y aceptando los resultados; respetando los derechos de los demás, sin discriminar en la distribución de roles y responsabilidades, entre otros; estableciendo acuerdos a través del diálogo y la toma de decisiones democráticas; evaluando el cumplimiento de los acuerdos de curso.",
+        "nuevo": "Participar activa y colaborativamente en la comunidad escolar y en la organización del curso:\n- planificando y evaluando actividades encaminadas a un objetivo\n- organizándose para resolver problemas cotidianos de la comunidad\n- asumiendo y cumpliendo responsabilidades\n- participando en las elecciones de curso y aceptando los resultados\n- respetando los derechos de los demás, sin discriminar en la distribución de roles y responsabilidades, entre otros\n- estableciendo acuerdos a través del diálogo y la toma de decisiones democráticas\n- evaluando el cumplimiento de los acuerdos de curso"
+      },
+      {
+        "codigo": "OR05 OA 09",
+        "anterior": "Practicar en forma autónoma y perseverante, hábitos y actitudes orientadas a favorecer el aprendizaje y a desarrollar sus intereses, tales como: establecer metas de aprendizaje; estudiar con anticipación, organizando su tiempo; trabajar en forma colaborativa; respetar el estudio y el trabajo de otros; evitar el plagio y la copia; preguntar y buscar información sobre temas de su interés; desarrollar actividades en relación a sus propios intereses.\nUnidad de Currículum y Evaluación Ministerio de Educación\nTeléfono: +56 2 24066000\nAyuda Mineduc\nAcerca de este sitio\nPolíticas de Privacidad\n- Facebook\n- Twitter\n- Youtube\n- Instagram",
+        "nuevo": "Practicar en forma autónoma y perseverante, hábitos y actitudes orientadas a favorecer el aprendizaje y a desarrollar sus intereses, tales como:\n- establecer metas de aprendizaje\n- estudiar con anticipación, organizando su tiempo\n- trabajar en forma colaborativa\n- respetar el estudio y el trabajo de otros\n- evitar el plagio y la copia\n- preguntar y buscar información sobre temas de su interés\n- desarrollar actividades en relación a sus propios intereses"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/orientacion.json": {
+    "oa": 9,
+    "oa_cotejados": 9,
+    "correcciones": [
+      {
+        "codigo": "OR06 OA 04",
+        "anterior": "Practicar en forma autónoma conductas protectoras y de autocuidado, como: mantener una comunicación efectiva con la familia o adulto de su confianza; resguardar la intimidad (por ejemplo, evitar exponer información personal, fotos íntimas a través de redes sociales, protegerse de manifestaciones de índole sexual inapropiadas); seleccionar y acudir a fuentes de información confiables (personas significativas, libros y páginas de internet especializadas); realizar un uso seguro de redes sociales.",
+        "nuevo": "Practicar en forma autónoma conductas protectoras y de autocuidado, como:\n- mantener una comunicación efectiva con la familia o adulto de su confianza\n- resguardar la intimidad (por ejemplo, evitar exponer información personal, fotos íntimas a través de redes sociales, protegerse de manifestaciones de índole sexual inapropiadas)\n- seleccionar y acudir a fuentes de información confiables (personas significativas, libros y páginas de internet especializadas)\n- realizar un uso seguro de redes sociales"
+      },
+      {
+        "codigo": "OR06 OA 06",
+        "anterior": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: actuar en forma empática (poniéndose en el lugar del otro); utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor); evitar y rechazar toda forma de violencia y discriminación, ya sea por etnia, género, religión, nacionalidad, etc.; respetar el derecho de todos a expresar opiniones y ser diferente; prestar ayuda especialmente a quien lo necesite; respetar el ambiente de aprendizaje.",
+        "nuevo": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- actuar en forma empática (poniéndose en el lugar del otro)\n- utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- evitar y rechazar toda forma de violencia y discriminación, ya sea por etnia, género, religión, nacionalidad, etc.\n- respetar el derecho de todos a expresar opiniones y ser diferente\n- prestar ayuda especialmente a quien lo necesite\n- respetar el ambiente de aprendizaje"
+      },
+      {
+        "codigo": "OR06 OA 08",
+        "anterior": "Participar activa y colaborativamente en la comunidad escolar y en la organización del curso: planificando y evaluando actividades encaminadas a un objetivo; organizándose para resolver problemas cotidianos de la comunidad; asumiendo y cumpliendo responsabilidades; participando en las elecciones de curso y aceptando los resultados; respetando los derechos de los demás, sin discriminar en la distribución de roles y responsabilidades, entre otros; estableciendo acuerdos a través del diálogo y la toma de decisiones democráticas; evaluando el cumplimiento de los acuerdos de curso.",
+        "nuevo": "Participar activa y colaborativamente en la comunidad escolar y en la organización del curso:\n- planificando y evaluando actividades encaminadas a un objetivo\n- organizándose para resolver problemas cotidianos de la comunidad\n- asumiendo y cumpliendo responsabilidades\n- participando en las elecciones de curso y aceptando los resultados\n- respetando los derechos de los demás, sin discriminar en la distribución de roles y responsabilidades, entre otros\n- estableciendo acuerdos a través del diálogo y la toma de decisiones democráticas\n- evaluando el cumplimiento de los acuerdos de curso"
+      },
+      {
+        "codigo": "OR06 OA 09",
+        "anterior": "Practicar en forma autónoma y perseverante, hábitos y actitudes orientadas a favorecer el aprendizaje y a desarrollar sus intereses, tales como: establecer metas de aprendizaje; estudiar con anticipación, organizando su tiempo; trabajar en forma colaborativa; respetar el estudio y el trabajo de otros; evitar el plagio y la copia; preguntar y buscar información sobre temas de su interés; desarrollar actividades en relación a sus propios intereses.\nUnidad de Currículum y Evaluación Ministerio de Educación\nTeléfono: +56 2 24066000\nAyuda Mineduc\nAcerca de este sitio\nPolíticas de Privacidad\n- Facebook\n- Twitter\n- Youtube\n- Instagram",
+        "nuevo": "Practicar en forma autónoma y perseverante, hábitos y actitudes orientadas a favorecer el aprendizaje y a desarrollar sus intereses, tales como:\n- establecer metas de aprendizaje\n- estudiar con anticipación, organizando su tiempo\n- trabajar en forma colaborativa\n- respetar el estudio y el trabajo de otros\n- evitar el plagio y la copia\n- preguntar y buscar información sobre temas de su interés\n- desarrollar actividades en relación a sus propios intereses"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}

@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "status": "documentos_adjuntos_registrados_extraccion_pendiente_revision",
+  "note": "Las propuestas no reemplazan las bases obligatorias. Las tablas originales se conservan para comprobar la extracción; los indicadores candidatos no deben usarse como verificados hasta resolver la alineación de columnas.",
+  "programs": {
+    "NT1": {
+      "path": "data/mineduc/meta/english-proposals/NT1.json",
+      "document": {
+        "filename": "articles-264140_programa.pdf",
+        "pages": 122,
+        "sha256": "74d6882bc3c86567ea108c56cd616aa03d185e1dcc8ea797f3b85f63069705cb"
+      },
+      "expectedOA": 12,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Hello Miss, Hello Friend",
+          "sourcePages": [
+            32,
+            33,
+            34,
+            35
+          ],
+          "extractedCandidateOAs": 12,
+          "extractedCandidateIndicators": 61
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "My Body and Me",
+          "sourcePages": [
+            50,
+            51,
+            52,
+            53,
+            54
+          ],
+          "extractedCandidateOAs": 12,
+          "extractedCandidateIndicators": 61
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "My Family and My Pets",
+          "sourcePages": [
+            73,
+            74,
+            75,
+            76
+          ],
+          "extractedCandidateOAs": 11,
+          "extractedCandidateIndicators": 61
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Ways to Have Fun!",
+          "sourcePages": [
+            96,
+            97,
+            98,
+            99
+          ],
+          "extractedCandidateOAs": 12,
+          "extractedCandidateIndicators": 51
+        }
+      ]
+    },
+    "NT2": {
+      "path": "data/mineduc/meta/english-proposals/NT2.json",
+      "document": {
+        "filename": "articles-175765_programa.pdf",
+        "pages": 166,
+        "sha256": "3da6b31caa1a66262b0aa7ee9505289c2e68ed5b4ea3a95ac0cac45300a58127"
+      },
+      "expectedOA": 14,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "I go to school!",
+          "sourcePages": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43
+          ],
+          "extractedCandidateOAs": 12,
+          "extractedCandidateIndicators": 111
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "My home and family!",
+          "sourcePages": [
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75
+          ],
+          "extractedCandidateOAs": 14,
+          "extractedCandidateIndicators": 94
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Places around me",
+          "sourcePages": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 95
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "My favourite things",
+          "sourcePages": [
+            130,
+            131,
+            132,
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "extractedCandidateOAs": 14,
+          "extractedCandidateIndicators": 98
+        }
+      ]
+    },
+    "1B": {
+      "path": "data/mineduc/meta/english-proposals/1B.json",
+      "document": {
+        "filename": "articles-18984_programa.pdf",
+        "pages": 156,
+        "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f"
+      },
+      "expectedOA": 14,
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "My classroom",
+          "sourcePages": [
+            38,
+            39,
+            40,
+            41,
+            42
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 95
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "My family and me",
+          "sourcePages": [
+            65,
+            66,
+            67,
+            68,
+            69
+          ],
+          "extractedCandidateOAs": 14,
+          "extractedCandidateIndicators": 96
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "What’s the weather like today?",
+          "sourcePages": [
+            93,
+            94,
+            95,
+            96,
+            97
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 114
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Happy birthday!",
+          "sourcePages": [
+            120,
+            121,
+            122,
+            123,
+            124
+          ],
+          "extractedCandidateOAs": 12,
+          "extractedCandidateIndicators": 99
+        }
+      ]
+    },
+    "2B": {
+      "path": "data/mineduc/meta/english-proposals/2B.json",
+      "document": {
+        "filename": "Propuesta curricular Inglés 2° básico.pdf",
+        "pages": 145,
+        "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7"
+      },
+      "expectedOA": 14,
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "At the zoo",
+          "sourcePages": [
+            36,
+            37,
+            38,
+            39
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 107
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "My house",
+          "sourcePages": [
+            63,
+            64,
+            65,
+            66
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 119
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "I want to be a…",
+          "sourcePages": [
+            87,
+            88,
+            89,
+            90
+          ],
+          "extractedCandidateOAs": 11,
+          "extractedCandidateIndicators": 103
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Delicious food",
+          "sourcePages": [
+            110,
+            111,
+            112,
+            113,
+            114
+          ],
+          "extractedCandidateOAs": 14,
+          "extractedCandidateIndicators": 118
+        }
+      ]
+    },
+    "3B": {
+      "path": "data/mineduc/meta/english-proposals/3B.json",
+      "document": {
+        "filename": "articles-20546_programa.pdf",
+        "pages": 214,
+        "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+      },
+      "expectedOA": 15,
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "My clothes",
+          "sourcePages": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 101
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "The natural world",
+          "sourcePages": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89
+          ],
+          "extractedCandidateOAs": 14,
+          "extractedCandidateIndicators": 101
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "My house",
+          "sourcePages": [
+            127,
+            128,
+            129,
+            130,
+            131
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 102
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Food",
+          "sourcePages": [
+            164,
+            165,
+            166,
+            167,
+            168,
+            169
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 109
+        }
+      ]
+    },
+    "4B": {
+      "path": "data/mineduc/meta/english-proposals/4B.json",
+      "document": {
+        "filename": "Propuesta curricular Inglés 4° básico.pdf",
+        "pages": 173,
+        "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59"
+      },
+      "expectedOA": 15,
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "How do you feel?",
+          "sourcePages": [
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 101
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "The city: Means of transportation and occupations",
+          "sourcePages": [
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 103
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "What sport do you like?",
+          "sourcePages": [
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 109
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Let’s celebrate",
+          "sourcePages": [
+            133,
+            134,
+            135,
+            136,
+            137,
+            138
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 110
+        }
+      ]
+    },
+    "5B": {
+      "path": "data/mineduc/meta/english-proposals/5B.json",
+      "document": {
+        "filename": "articles-175766_programa.pdf",
+        "pages": 145,
+        "sha256": "948dc14065fe064af24dddb6e4d601884a74985a4931eb2994ee5a292cecee16"
+      },
+      "expectedOA": 15,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "People",
+          "sourcePages": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 87
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Daily life",
+          "sourcePages": [
+            58,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Friends",
+          "sourcePages": [
+            75,
+            76,
+            77,
+            78,
+            79,
+            80
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Inventions",
+          "sourcePages": [
+            102,
+            103,
+            104,
+            105,
+            106
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        }
+      ]
+    },
+    "6B": {
+      "path": "data/mineduc/meta/english-proposals/6B.json",
+      "document": {
+        "filename": "articles-175767_programa.pdf",
+        "pages": 169,
+        "sha256": "932977f5b4c9c33276f6e40aa67fbe263e5c50fbe760d5598010a43aba0fb874"
+      },
+      "expectedOA": 15,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Free time",
+          "sourcePages": [
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 85
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Places",
+          "sourcePages": [
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 87
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Travel",
+          "sourcePages": [
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 84
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "The Earth",
+          "sourcePages": [
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126
+          ],
+          "extractedCandidateOAs": 15,
+          "extractedCandidateIndicators": 89
+        }
+      ]
+    },
+    "7B": {
+      "path": "data/mineduc/meta/english-proposals/7B.json",
+      "document": {
+        "filename": "articles-239098_programa.pdf",
+        "pages": 164,
+        "sha256": "5d981bc46c11b47ad97c5288156e782b90081f6d6d94eedd16b6a9bd8fdcaa8f"
+      },
+      "expectedOA": 13,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Music & Leisure",
+          "sourcePages": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "extractedCandidateOAs": 2,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Climate change and natural disasters",
+          "sourcePages": [
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Travellers",
+          "sourcePages": [
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Media & the news",
+          "sourcePages": [
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        }
+      ]
+    },
+    "8B": {
+      "path": "data/mineduc/meta/english-proposals/8B.json",
+      "document": {
+        "filename": "articles-241780_programa.pdf",
+        "pages": 201,
+        "sha256": "79070dddc792d5bf3be6c8894ab763a61b258c9629d8758eaed96be3e3dd9b04"
+      },
+      "expectedOA": 13,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Artful Expressions",
+          "sourcePages": [
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Discoveries",
+          "sourcePages": [
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Technology and Innovation",
+          "sourcePages": [
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Equality and Diversity",
+          "sourcePages": [
+            149,
+            150,
+            151,
+            152,
+            153,
+            154,
+            155,
+            156,
+            157
+          ],
+          "extractedCandidateOAs": 0,
+          "extractedCandidateIndicators": 0
+        }
+      ]
+    },
+    "1M": {
+      "path": "data/mineduc/meta/english-proposals/1M.json",
+      "document": {
+        "filename": "articles-245617_programa.pdf",
+        "pages": 237,
+        "sha256": "dffd7ee3d75a5edfe8656ebebda1ba378090fb5e0955acf080dd87e1e39879ec"
+      },
+      "expectedOA": 13,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Ceremonies and Festivities",
+          "sourcePages": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 91
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Relationships",
+          "sourcePages": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 85
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Traveling in Chile",
+          "sourcePages": [
+            133,
+            134,
+            135,
+            136,
+            137,
+            138,
+            139,
+            140,
+            141
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 86
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Exploring the American Continent",
+          "sourcePages": [
+            177,
+            178,
+            179,
+            180,
+            181,
+            182,
+            183,
+            184,
+            185
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 89
+        }
+      ]
+    },
+    "2M": {
+      "path": "data/mineduc/meta/english-proposals/2M.json",
+      "document": {
+        "filename": "articles-246763_programa.pdf",
+        "pages": 241,
+        "sha256": "9765b4a611de919f71e681ca77e75cd54bfb7681cb364bcf67db3a03c377511a"
+      },
+      "expectedOA": 13,
+      "canonicalCompatibility": "separada_no_mapear_por_numero",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Global Citizenship",
+          "sourcePages": [
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 82
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Environmental Leaders",
+          "sourcePages": [
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 84
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Online Communities",
+          "sourcePages": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            146,
+            147,
+            148,
+            149
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 84
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Taking Action",
+          "sourcePages": [
+            185,
+            186,
+            187,
+            188,
+            189,
+            190,
+            191,
+            192
+          ],
+          "extractedCandidateOAs": 13,
+          "extractedCandidateIndicators": 87
+        }
+      ]
+    },
+    "3M": {
+      "path": "data/mineduc/meta/english-proposals/3M.json",
+      "document": {
+        "filename": "articles-264141_programa.pdf",
+        "pages": 148,
+        "sha256": "89bb4850692352e27de859fa7b92a080f5b268d66eedd92ba58c0e48f2720ceb"
+      },
+      "expectedOA": 4,
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "Speak Up! Voice Counts",
+          "sourcePages": [
+            32,
+            33
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 28
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Breaking Barriers",
+          "sourcePages": [
+            55,
+            56
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 30
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "Discover Your Inner Artist",
+          "sourcePages": [
+            87,
+            88
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 22
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Working My Way Up To The Top",
+          "sourcePages": [
+            114,
+            115
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 24
+        }
+      ]
+    },
+    "4M": {
+      "path": "data/mineduc/meta/english-proposals/4M.json",
+      "document": {
+        "filename": "articles-265893_programa.pdf",
+        "pages": 102,
+        "sha256": "ca0361f755909e424bbf550dfe0ca17ae09a9efafb0c41cc6aeac177f95015a1"
+      },
+      "expectedOA": 4,
+      "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+      "units": [
+        {
+          "id": "propuesta-ingles-u1",
+          "number": 1,
+          "name": "There Should Be an App for That!",
+          "sourcePages": [
+            34
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 11
+        },
+        {
+          "id": "propuesta-ingles-u2",
+          "number": 2,
+          "name": "Getting to Know Myself",
+          "sourcePages": [
+            49
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u3",
+          "number": 3,
+          "name": "How Did They Do It?",
+          "sourcePages": [
+            69
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 0
+        },
+        {
+          "id": "propuesta-ingles-u4",
+          "number": 4,
+          "name": "Teaching English",
+          "sourcePages": [
+            83
+          ],
+          "extractedCandidateOAs": 4,
+          "extractedCandidateIndicators": 0
+        }
+      ]
+    }
+  }
+}

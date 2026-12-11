@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "scope": "Educación regular básica y media FG/HC; no TP, EPJA ni diferenciada artística",
+  "indexUrl": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
+  "alternatePortal": "https://aprendoenlinea.mineduc.gob.cl/",
+  "status": "descubrimiento_y_cotejo_parcial",
+  "observedListingPages": [
+    90,
+    103,
+    106,
+    107,
+    108,
+    109
+  ],
+  "scanListingPages": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "verifiedResourcePages": {
+    "basica/1_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-1-basico",
+    "basica/2_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-2-basico",
+    "basica/3_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-3-basico",
+    "basica/4_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-4-basico",
+    "basica/5_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-5-basico",
+    "basica/6_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-6-basico",
+    "basica/7_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-7-basico",
+    "basica/8_basico/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-8-basico",
+    "media/1_medio/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-1-medio",
+    "media/2_medio/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-matematica-2-medio",
+    "media/4_medio/matematica.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-fg-matematica-4-medio",
+    "basica/1_basico/artes_visuales.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-1-basico",
+    "basica/3_basico/educacion_fisica_y_salud.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-educacion-fisica-salud-3-basico",
+    "basica/3_basico/lenguaje.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-lenguaje-comunicacion-3-basico",
+    "basica/7_basico/artes_visuales.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-7-basico",
+    "basica/8_basico/artes_visuales.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-8o-basico",
+    "media/1_medio/tecnologia.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-educacion-tecnologica-1-medio",
+    "media/2_medio/artes_visuales.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-artes-visuales-2-medio",
+    "media/2_medio/tecnologia.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-educacion-tecnologica-2-medio",
+    "media/3_medio/geografia_territorio_y_desafios_socioambientales.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-hc-geografia-territorio-desafios-socio-ambientales-3-4-medio",
+    "media/4_medio/geografia_territorio_y_desafios_socioambientales.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-hc-geografia-territorio-desafios-socio-ambientales-3-4-medio"
+  },
+  "note": "Las fichas comprobadas son fuentes, no certificación de contenido. Los candidatos de extracción no se importan al planificador sin cotejo. Las fuentes reviewOnly requieren confirmar versión/decreto y estructura modular; nunca se activan automáticamente. Se conserva la procedencia de los módulos y de las fichas históricas oficiales; no se presume que los extractos formen el programa completo.",
+  "reviewOnlyResourcePages": {
+    "media/2_medio/lengua_literatura.json": "https://aprendoenlinea.mineduc.gob.cl/recursos/programa-estudio-lengua-literatura-2-medio-decreto-tramite"
+  },
+  "reviewOnlyPdfUrls": {
+    "media/3_medio/ciencias_para_la_ciudadania.json": "https://www.curriculumnacional.cl/614/articles-140116_programa.pdf",
+    "media/4_medio/ciencias_para_la_ciudadania.json": "https://www.curriculumnacional.cl/614/articles-140116_programa.pdf",
+    "basica/7_basico/artes_visuales.json": "https://curriculumnacional.mineduc.cl/614/articles-34943_programa.pdf",
+    "basica/8_basico/artes_visuales.json": "https://curriculumnacional.mineduc.cl/614/articles-34944_programa.pdf",
+    "media/2_medio/artes_visuales.json": "https://curriculumnacional.mineduc.cl/614/articles-34355_programa.pdf"
+  },
+  "reviewOnlyAdditionalPdfs": [
+    {
+      "subject": "ciencias_para_la_ciudadania",
+      "module": "bienestar_salud",
+      "url": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140167_programa.pdf"
+    },
+    {
+      "subject": "ciencias_para_la_ciudadania",
+      "module": "seguridad_prevencion_autocuidado",
+      "url": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Seguridad%2C%20prevenci%C3%B3n%20y%20autocuidado.pdf"
+    },
+    {
+      "subject": "ciencias_para_la_ciudadania",
+      "module": "ambiente_sostenibilidad",
+      "url": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140119_programa.pdf"
+    }
+  ]
+}

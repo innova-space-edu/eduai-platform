@@ -35,7 +35,13 @@
         2987
       ],
       "id": "1-ciencias_naturales-OAH-a",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "b",
@@ -46,7 +52,13 @@
         2989
       ],
       "id": "1-ciencias_naturales-OAH-b",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "c",
@@ -90,7 +102,13 @@
         3003
       ],
       "id": "1-ciencias_naturales-OAH-f",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "g",
@@ -112,7 +130,13 @@
         3008
       ],
       "id": "1-ciencias_naturales-OAH-h",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "i",
@@ -123,7 +147,13 @@
         3010
       ],
       "id": "1-ciencias_naturales-OAH-i",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "j",
@@ -156,7 +186,13 @@
         3032
       ],
       "id": "1-ciencias_naturales-OAH-l",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 159,
+        "pagina_impresa": 157,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "m",
@@ -167,7 +203,13 @@
         3033
       ],
       "id": "1-ciencias_naturales-OAH-m",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 159,
+        "pagina_impresa": 157,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     }
   ],
   "objetivos_actitud": [],
@@ -180,7 +222,7 @@
       "oa": [
         {
           "numero_oficial": 9,
-          "descripcion": "Demostrar que comprende, por medio de la creación de modelos y experimentos, que las ondas transmiten energía y que se pueden reflejar, refractar y absorber, explicando y considerando:\n- Sus características (amplitud, frecuencia, longitud de onda y velocidad de propagación, entre otras).\n- Los criterios para clasificarlas (mecánicas, electromagnéticas, transversales, longitudinales, superficiales).",
+          "descripcion": "Demostrar que comprenden, por medio de la creación de modelos y experimentos, que las ondas transmiten energía y que se pueden reflejar, refractar y absorber, explicando y considerando:\n- Sus características (amplitud, frecuencia, longitud de onda y velocidad de propagación, entre otras).\n- Los criterios para clasificarlas (mecánicas, electromagnéticas, transversales, longitudinales, superficiales).",
           "eje": "FÍSICA",
           "referencia_lineas": [
             3087,
@@ -188,11 +230,17 @@
           ],
           "codigo_oficial": "CN1M OA 09",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-09"
+          "id": "CN1M-OA-09",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 160,
+            "pagina_impresa": 158,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 10,
-          "descripcion": "Explicar fenómenos del sonido perceptibles por las personas, como el eco, la resonancia y el efecto Doppler, entre otros, utilizando el modelo ondulatorio y por medio de la experimentación, considerando sus:\n- Características y cualidades (intensidad, tono, timbre y rapidez).\n- Emisiones (en cuerdas vocales, en parlantes e instrumentos musicales).\n- Consecuencias (contaminación y medio de comunicación).\n- Aplicaciones tecnológicas (ecógrafo, sonar y estetoscopio, entretención, entre otras).",
+          "descripcion": "Explicar fenómenos del sonido perceptibles por las personas, como el eco, la resonancia y el efecto Doppler, entre otros, utilizando el modelo ondulatorio y por medio de la experimentación, considerando sus:\n- Características y cualidades (intensidad, tono, timbre y rapidez).\n- Emisiones (en cuerdas vocales, en parlantes e instrumentos musicales).\n- Consecuencias (contaminación y medio de comunicación ).\n- Aplicaciones tecnológicas (ecógrafo, sonar y estetoscopio, entretención, entre otras).",
           "eje": "FÍSICA",
           "referencia_lineas": [
             3094,
@@ -200,7 +248,13 @@
           ],
           "codigo_oficial": "CN1M OA 10",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-10"
+          "id": "CN1M-OA-10",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 160,
+            "pagina_impresa": 158,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 11,
@@ -212,7 +266,13 @@
           ],
           "codigo_oficial": "CN1M OA 11",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-11"
+          "id": "CN1M-OA-11",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 12,
@@ -224,11 +284,17 @@
           ],
           "codigo_oficial": "CN1M OA 12",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-12"
+          "id": "CN1M-OA-12",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 13,
-          "descripcion": "Describir el origen y la propagación, por medio del modelo ondulatorio, de la energía liberada en un sismo, considerando:\n- Los parámetros que lo describen (epicentro, hipocentro, área de ruptura, magnitud e intensidad).\n- Los tipos de ondas sísmicas (primarias, secundarias y superficiales).\n- Su medición y registro (sismógrafo, escalas sísmicas).\n- Sus consecuencias directas e indirectas en la superficie de la Tierra (como tsunamis) y en la sociedad.\n- Su importancia en geología, por ejemplo, en el estudio de la estructura interna de la Tierra.",
+          "descripcion": "Describir el origen y la propagación, por medio del modelo ondulatorio, de la energía liberada en un sismo, considerando:\n- Los parámetros que las describen (epicentro, hipocentro, área de ruptura, magnitud e intensidad).\n- Los tipos de ondas sísmicas (primarias, secundarias y superficiales).\n- Su medición y registro (sismógrafo y escalas sísmicas).\n- Sus consecuencias directas e indirectas en la superficie de la Tierra (como tsunamis) y en la sociedad.\n- Su importancia en geología, por ejemplo, en el estudio de la estructura interna de la Tierra.",
           "eje": "FÍSICA",
           "referencia_lineas": [
             3127,
@@ -236,11 +302,17 @@
           ],
           "codigo_oficial": "CN1M OA 13",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-13"
+          "id": "CN1M-OA-13",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 14,
-          "descripcion": "Crear modelos que expliquen los fenómenos astronómicos del sistema solar relacionados con:\n- Los movimientos del sistema Tierra-Luna y los fenómenos de luz y sombra, como las fases lunares y los eclipses.\n- Los movimientos de la Tierra respecto del Sol y sus consecuencias, como las estaciones climáticas.\n- La comparación de los distintos planetas con la Tierra en cuanto a su distancia al Sol, su tamaño, su período orbital, su atmósfera y otros.",
+          "descripcion": "Crear modelos que expliquen los fenómenos astronómicos del sistema solar relacionados con:\n- Los movimientos del sistema Tierra-luna y los fenómenos de luz y sombra, como las fases lunares y los eclipses.\n- Los movimientos de la tierra respecto del sol y sus consecuencias, como las estaciones climáticas.\n- La comparación de los distintos planetas con la Tierra en cuanto a su distancia al sol, su tamaño, su período orbital, su atmósfera y otros.",
           "eje": "FÍSICA",
           "referencia_lineas": [
             3137,
@@ -248,7 +320,13 @@
           ],
           "codigo_oficial": "CN1M OA 14",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-14"
+          "id": "CN1M-OA-14",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 15,
@@ -260,7 +338,13 @@
           ],
           "codigo_oficial": "CN1M OA 15",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-15"
+          "id": "CN1M-OA-15",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 16,
@@ -272,7 +356,13 @@
           ],
           "codigo_oficial": "CN1M OA 16",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-16"
+          "id": "CN1M-OA-16",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }

@@ -1,0 +1,553 @@
+{
+  "data/mineduc/basica/7_basico/ciencias_naturales.json": {
+    "oa": 15,
+    "oa_cotejados": 15,
+    "correcciones": [
+      {
+        "codigo": "CN07 OA 04",
+        "anterior": "Desarrollar modelos que expliquen las barreras defensivas (primaria, secundaria y terciaria) del cuerpo humano, considerando:\n- Agentes patógenos como escherichia coli y el virus de la gripe.\n- Uso de vacunas contra infecciones comunes (influenza y meningitis, entre otras).\n- Alteraciones en sus respuestas como en las alergias, las enfermedades autoinmunes y los rechazos a trasplantes de órganos.",
+        "nuevo": "Desarrollar modelos que expliquen las barreras defensivas (primaria, secundaria y terciaria) del cuerpo humano, considerando:\n- Agentes patógenos como Escherichia coli y el virus de la gripe.\n- Uso de vacunas contra infecciones comunes (influenza y meningitis, entre otras).\n- Alteraciones en sus respuestas, como en las alergias, las enfermedades autoinmunes y los rechazos a trasplantes de órganos."
+      },
+      {
+        "codigo": "CN07 OA 05",
+        "anterior": "Comparar, usando modelos, microorganismos como virus, bacterias y hongos, en relación con:\n- Características estructurales (tamaño, forma y estructuras).\n- Características comunes de los seres vivos (alimentación, reproducción, respiración, etc.).\n- Efectos sobre la salud humana (positivos y negativos).",
+        "nuevo": "Comparar, usando modelos, microorganismos como virus, bacterias y hongos, en relación con:\n- Características estructurales (tamaño, forma y componentes).\n- Características comunes de los seres vivos (alimentación, reproducción, respiración, etc.).\n- Efectos sobre la salud humana (positivos y negativos)."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "CN07 OAH a",
+      "CN07 OAH b",
+      "CN07 OAH c",
+      "CN07 OAH d",
+      "CN07 OAH e",
+      "CN07 OAH f",
+      "CN07 OAH g",
+      "CN07 OAH h",
+      "CN07 OAH i",
+      "CN07 OAH j",
+      "CN07 OAH k",
+      "CN07 OAH l",
+      "CN07 OAH m"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/ciencias_naturales.json": {
+    "oa": 15,
+    "oa_cotejados": 15,
+    "correcciones": [],
+    "habilidades_incorporadas": [
+      "CN08 OAH a",
+      "CN08 OAH b",
+      "CN08 OAH c",
+      "CN08 OAH d",
+      "CN08 OAH e",
+      "CN08 OAH f",
+      "CN08 OAH g",
+      "CN08 OAH h",
+      "CN08 OAH i",
+      "CN08 OAH j",
+      "CN08 OAH k",
+      "CN08 OAH l",
+      "CN08 OAH m"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/ciencias_naturales.json": {
+    "oa": 20,
+    "oa_cotejados": 20,
+    "correcciones": [
+      {
+        "codigo": "CN1M OA 09",
+        "anterior": "Demostrar que comprende, por medio de la creación de modelos y experimentos, que las ondas transmiten energía y que se pueden reflejar, refractar y absorber, explicando y considerando:\n- Sus características (amplitud, frecuencia, longitud de onda y velocidad de propagación, entre otras).\n- Los criterios para clasificarlas (mecánicas, electromagnéticas, transversales, longitudinales, superficiales).",
+        "nuevo": "Demostrar que comprenden, por medio de la creación de modelos y experimentos, que las ondas transmiten energía y que se pueden reflejar, refractar y absorber, explicando y considerando:\n- Sus características (amplitud, frecuencia, longitud de onda y velocidad de propagación, entre otras).\n- Los criterios para clasificarlas (mecánicas, electromagnéticas, transversales, longitudinales, superficiales)."
+      },
+      {
+        "codigo": "CN1M OA 10",
+        "anterior": "Explicar fenómenos del sonido perceptibles por las personas, como el eco, la resonancia y el efecto Doppler, entre otros, utilizando el modelo ondulatorio y por medio de la experimentación, considerando sus:\n- Características y cualidades (intensidad, tono, timbre y rapidez).\n- Emisiones (en cuerdas vocales, en parlantes e instrumentos musicales).\n- Consecuencias (contaminación y medio de comunicación).\n- Aplicaciones tecnológicas (ecógrafo, sonar y estetoscopio, entretención, entre otras).",
+        "nuevo": "Explicar fenómenos del sonido perceptibles por las personas, como el eco, la resonancia y el efecto Doppler, entre otros, utilizando el modelo ondulatorio y por medio de la experimentación, considerando sus:\n- Características y cualidades (intensidad, tono, timbre y rapidez).\n- Emisiones (en cuerdas vocales, en parlantes e instrumentos musicales).\n- Consecuencias (contaminación y medio de comunicación ).\n- Aplicaciones tecnológicas (ecógrafo, sonar y estetoscopio, entretención, entre otras)."
+      },
+      {
+        "codigo": "CN1M OA 13",
+        "anterior": "Describir el origen y la propagación, por medio del modelo ondulatorio, de la energía liberada en un sismo, considerando:\n- Los parámetros que lo describen (epicentro, hipocentro, área de ruptura, magnitud e intensidad).\n- Los tipos de ondas sísmicas (primarias, secundarias y superficiales).\n- Su medición y registro (sismógrafo, escalas sísmicas).\n- Sus consecuencias directas e indirectas en la superficie de la Tierra (como tsunamis) y en la sociedad.\n- Su importancia en geología, por ejemplo, en el estudio de la estructura interna de la Tierra.",
+        "nuevo": "Describir el origen y la propagación, por medio del modelo ondulatorio, de la energía liberada en un sismo, considerando:\n- Los parámetros que las describen (epicentro, hipocentro, área de ruptura, magnitud e intensidad).\n- Los tipos de ondas sísmicas (primarias, secundarias y superficiales).\n- Su medición y registro (sismógrafo y escalas sísmicas).\n- Sus consecuencias directas e indirectas en la superficie de la Tierra (como tsunamis) y en la sociedad.\n- Su importancia en geología, por ejemplo, en el estudio de la estructura interna de la Tierra."
+      },
+      {
+        "codigo": "CN1M OA 14",
+        "anterior": "Crear modelos que expliquen los fenómenos astronómicos del sistema solar relacionados con:\n- Los movimientos del sistema Tierra-Luna y los fenómenos de luz y sombra, como las fases lunares y los eclipses.\n- Los movimientos de la Tierra respecto del Sol y sus consecuencias, como las estaciones climáticas.\n- La comparación de los distintos planetas con la Tierra en cuanto a su distancia al Sol, su tamaño, su período orbital, su atmósfera y otros.",
+        "nuevo": "Crear modelos que expliquen los fenómenos astronómicos del sistema solar relacionados con:\n- Los movimientos del sistema Tierra-luna y los fenómenos de luz y sombra, como las fases lunares y los eclipses.\n- Los movimientos de la tierra respecto del sol y sus consecuencias, como las estaciones climáticas.\n- La comparación de los distintos planetas con la Tierra en cuanto a su distancia al sol, su tamaño, su período orbital, su atmósfera y otros."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "e",
+        "anterior": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación exp erimental.",
+        "pdf_extraido": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación experimental.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "g",
+        "anterior": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad. Procesar Y Analizar La Evidencia",
+        "pdf_extraido": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 159
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal Comunicar",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 159
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/1_medio/biologia.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "e",
+        "anterior": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación exp erimental.",
+        "pdf_extraido": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación experimental.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "g",
+        "anterior": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad. Procesar Y Analizar La Evidencia",
+        "pdf_extraido": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 159
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal Comunicar",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 159
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/1_medio/fisica.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "CN1M OA 09",
+        "anterior": "Demostrar que comprende, por medio de la creación de modelos y experimentos, que las ondas transmiten energía y que se pueden reflejar, refractar y absorber, explicando y considerando:\n- Sus características (amplitud, frecuencia, longitud de onda y velocidad de propagación, entre otras).\n- Los criterios para clasificarlas (mecánicas, electromagnéticas, transversales, longitudinales, superficiales).",
+        "nuevo": "Demostrar que comprenden, por medio de la creación de modelos y experimentos, que las ondas transmiten energía y que se pueden reflejar, refractar y absorber, explicando y considerando:\n- Sus características (amplitud, frecuencia, longitud de onda y velocidad de propagación, entre otras).\n- Los criterios para clasificarlas (mecánicas, electromagnéticas, transversales, longitudinales, superficiales)."
+      },
+      {
+        "codigo": "CN1M OA 10",
+        "anterior": "Explicar fenómenos del sonido perceptibles por las personas, como el eco, la resonancia y el efecto Doppler, entre otros, utilizando el modelo ondulatorio y por medio de la experimentación, considerando sus:\n- Características y cualidades (intensidad, tono, timbre y rapidez).\n- Emisiones (en cuerdas vocales, en parlantes e instrumentos musicales).\n- Consecuencias (contaminación y medio de comunicación).\n- Aplicaciones tecnológicas (ecógrafo, sonar y estetoscopio, entretención, entre otras).",
+        "nuevo": "Explicar fenómenos del sonido perceptibles por las personas, como el eco, la resonancia y el efecto Doppler, entre otros, utilizando el modelo ondulatorio y por medio de la experimentación, considerando sus:\n- Características y cualidades (intensidad, tono, timbre y rapidez).\n- Emisiones (en cuerdas vocales, en parlantes e instrumentos musicales).\n- Consecuencias (contaminación y medio de comunicación ).\n- Aplicaciones tecnológicas (ecógrafo, sonar y estetoscopio, entretención, entre otras)."
+      },
+      {
+        "codigo": "CN1M OA 13",
+        "anterior": "Describir el origen y la propagación, por medio del modelo ondulatorio, de la energía liberada en un sismo, considerando:\n- Los parámetros que lo describen (epicentro, hipocentro, área de ruptura, magnitud e intensidad).\n- Los tipos de ondas sísmicas (primarias, secundarias y superficiales).\n- Su medición y registro (sismógrafo, escalas sísmicas).\n- Sus consecuencias directas e indirectas en la superficie de la Tierra (como tsunamis) y en la sociedad.\n- Su importancia en geología, por ejemplo, en el estudio de la estructura interna de la Tierra.",
+        "nuevo": "Describir el origen y la propagación, por medio del modelo ondulatorio, de la energía liberada en un sismo, considerando:\n- Los parámetros que las describen (epicentro, hipocentro, área de ruptura, magnitud e intensidad).\n- Los tipos de ondas sísmicas (primarias, secundarias y superficiales).\n- Su medición y registro (sismógrafo y escalas sísmicas).\n- Sus consecuencias directas e indirectas en la superficie de la Tierra (como tsunamis) y en la sociedad.\n- Su importancia en geología, por ejemplo, en el estudio de la estructura interna de la Tierra."
+      },
+      {
+        "codigo": "CN1M OA 14",
+        "anterior": "Crear modelos que expliquen los fenómenos astronómicos del sistema solar relacionados con:\n- Los movimientos del sistema Tierra-Luna y los fenómenos de luz y sombra, como las fases lunares y los eclipses.\n- Los movimientos de la Tierra respecto del Sol y sus consecuencias, como las estaciones climáticas.\n- La comparación de los distintos planetas con la Tierra en cuanto a su distancia al Sol, su tamaño, su período orbital, su atmósfera y otros.",
+        "nuevo": "Crear modelos que expliquen los fenómenos astronómicos del sistema solar relacionados con:\n- Los movimientos del sistema Tierra-luna y los fenómenos de luz y sombra, como las fases lunares y los eclipses.\n- Los movimientos de la tierra respecto del sol y sus consecuencias, como las estaciones climáticas.\n- La comparación de los distintos planetas con la Tierra en cuanto a su distancia al sol, su tamaño, su período orbital, su atmósfera y otros."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "e",
+        "anterior": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación exp erimental.",
+        "pdf_extraido": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación experimental.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "g",
+        "anterior": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad. Procesar Y Analizar La Evidencia",
+        "pdf_extraido": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 159
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal Comunicar",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 159
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/1_medio/quimica.json": {
+    "oa": 4,
+    "oa_cotejados": 4,
+    "correcciones": [],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "e",
+        "anterior": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación exp erimental.",
+        "pdf_extraido": "Planificar una investigación no experimental y/o documental que considere diversas fuentes de información para responder a preguntas científicas o para constituir el marco teórico de la investigación experimental.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "g",
+        "anterior": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad. Procesar Y Analizar La Evidencia",
+        "pdf_extraido": "Organizar el trabajo colaborativo, asignando responsabilidades, comunicándose en forma efectiva y siguiendo normas de seguridad.",
+        "pagina": 158
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 159
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal Comunicar",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 159
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/2_medio/ciencias_naturales.json": {
+    "oa": 18,
+    "oa_cotejados": 18,
+    "correcciones": [
+      {
+        "codigo": "CN2M OA 01",
+        "anterior": "Explicar cómo el sistema nervioso coordina las acciones del organismo para adaptarse a estímulos del ambiente, por medio de señales transmitidas por neuronas a lo largo del cuerpo, e investigar y comunicar sus cuidados, como las horas de sueño, el consumo de drogas, café y alcohol, y la prevención de traumatismos.",
+        "nuevo": "Explicar cómo el sistema nervioso coordina las acciones del organismo para adaptarse a estímulos del ambiente por medio de señales transmitidas por neuronas a lo largo del cuerpo, e investigar y comunicar sus cuidados, como las horas de sueño, el consumo de drogas, café y alcohol, y la prevención de traumatismos."
+      },
+      {
+        "codigo": "CN2M OA 02",
+        "anterior": "Crear modelos que expliquen la regulación de:\n- la glicemia por medio del control de las hormonas pancreáticas\n- los caracteres sexuales y las funciones reproductivas por medio del control de las hormonas sexuales en el organismo",
+        "nuevo": "Crear modelos que expliquen la regulación de:\n- La glicemia por medio del control de las hormonas pancreáticas.\n- Los caracteres sexuales y las funciones reproductivas por medio del control de las hormonas sexuales en el organismo."
+      },
+      {
+        "codigo": "CN2M OA 06",
+        "anterior": "Investigar y argumentar, en base a evidencias, que el material genético se transmite de generación en generación en organismos como plantas y animales, considerando:\n- la comparación de la mitosis y la meiosis\n- las causas y consecuencias de anomalías y pérdida de control de la división celular (tumor, cáncer, trisomía, entre otros)",
+        "nuevo": "Investigar y argumentar, basándose en evidencias, que el material genético se transmite de generación en generación en organismos como plantas y animales, considerando:\n- La comparación de la mitosis y la meiosis.\n- Las causas y consecuencias de anomalías y pérdida de control de la división celular (tumor, cáncer, trisomía, entre otros)."
+      },
+      {
+        "codigo": "CN2M OA 12",
+        "anterior": "Analizar e interpretar datos de investigaciones sobre colisiones entre objetos, considerando:\n- la cantidad de movimiento de un cuerpo en función del impulso que adquiere\n- la ley de conservación de cantidad de movimiento (momento lineal o momentum)",
+        "nuevo": "Analizar e interpretar datos de investigaciones sobre colisiones entre objetos, considerando:\n- La cantidad de movimiento de un cuerpo en función del impulso que adquiere.\n- La ley de conservación de cantidad de movimiento (momento lineal o momentum)."
+      },
+      {
+        "codigo": "CN2M OA 14",
+        "anterior": "Explicar cualitativamente, por medio de las leyes de Kepler y la de gravitación universal de Newton:\n- el origen de las mareas\n- la formación y dinámica de estructuras cósmicas naturales como el sistema solar y sus componentes, las estrellas y las galaxias\n- el movimiento de estructuras artificiales como sondas, satélites y naves espaciales",
+        "nuevo": "Explicar cualitativamente por medio de las leyes de Kepler y la de gravitación universal de Newton:\n- El origen de las mareas.\n- La formación y dinámica de estructuras cósmicas naturales, como el sistema solar y sus componentes, las estrellas y las galaxias.\n- El movimiento de estructuras artificiales como sondas, satélites y naves espaciales."
+      },
+      {
+        "codigo": "CN2M OA 15",
+        "anterior": "Explicar, por medio de modelos y la experimentación, las propiedades de las soluciones en ejemplos cercanos, considerando:\n- el estado físico (sólido, líquido y gaseoso)\n- sus componentes (soluto y solvente)\n- la cantidad de soluto disuelto (concentración)",
+        "nuevo": "Explicar, por medio de modelos y la experimentación, las propiedades de las soluciones en ejemplos cercanos, considerando:\n- El estado físico (sólido, líquido y gaseoso).\n- Sus componentes (soluto y solvente).\n- La cantidad de soluto disuelto (concentración)."
+      },
+      {
+        "codigo": "CN2M OA 16",
+        "anterior": "Planificar y conducir una investigación experimental para proveer evidencias, que expliquen las propiedades coligativas de las soluciones y su importancia en procesos cotidianos (la mantención de frutas y mermeladas en conserva) e industriales (aditivos en el agua de radiadores).",
+        "nuevo": "Planificar y conducir una investigación experimental para proveer evidencias que expliquen las propiedades coligativas de las soluciones y su importancia en procesos cotidianos (la mantención de frutas y mermeladas en conserva) e industriales (aditivos en el agua de radiadores)."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "i",
+        "anterior": "Crear, seleccionar usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pdf_extraido": "Crear, seleccionar, usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 165
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 165
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/2_medio/biologia.json": {
+    "oa": 8,
+    "oa_cotejados": 8,
+    "correcciones": [
+      {
+        "codigo": "CN2M OA 01",
+        "anterior": "Explicar cómo el sistema nervioso coordina las acciones del organismo para adaptarse a estímulos del ambiente, por medio de señales transmitidas por neuronas a lo largo del cuerpo, e investigar y comunicar sus cuidados, como las horas de sueño, el consumo de drogas, café y alcohol, y la prevención de traumatismos.",
+        "nuevo": "Explicar cómo el sistema nervioso coordina las acciones del organismo para adaptarse a estímulos del ambiente por medio de señales transmitidas por neuronas a lo largo del cuerpo, e investigar y comunicar sus cuidados, como las horas de sueño, el consumo de drogas, café y alcohol, y la prevención de traumatismos."
+      },
+      {
+        "codigo": "CN2M OA 02",
+        "anterior": "Crear modelos que expliquen la regulación de:\n- la glicemia por medio del control de las hormonas pancreáticas\n- los caracteres sexuales y las funciones reproductivas por medio del control de las hormonas sexuales en el organismo",
+        "nuevo": "Crear modelos que expliquen la regulación de:\n- La glicemia por medio del control de las hormonas pancreáticas.\n- Los caracteres sexuales y las funciones reproductivas por medio del control de las hormonas sexuales en el organismo."
+      },
+      {
+        "codigo": "CN2M OA 06",
+        "anterior": "Investigar y argumentar, en base a evidencias, que el material genético se transmite de generación en generación en organismos como plantas y animales, considerando:\n- la comparación de la mitosis y la meiosis\n- las causas y consecuencias de anomalías y pérdida de control de la división celular (tumor, cáncer, trisomía, entre otros)",
+        "nuevo": "Investigar y argumentar, basándose en evidencias, que el material genético se transmite de generación en generación en organismos como plantas y animales, considerando:\n- La comparación de la mitosis y la meiosis.\n- Las causas y consecuencias de anomalías y pérdida de control de la división celular (tumor, cáncer, trisomía, entre otros)."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "i",
+        "anterior": "Crear, seleccionar usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pdf_extraido": "Crear, seleccionar, usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 165
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 165
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/2_medio/fisica.json": {
+    "oa": 6,
+    "oa_cotejados": 6,
+    "correcciones": [
+      {
+        "codigo": "CN2M OA 12",
+        "anterior": "Analizar e interpretar datos de investigaciones sobre colisiones entre objetos, considerando:\n- la cantidad de movimiento de un cuerpo en función del impulso que adquiere\n- la ley de conservación de cantidad de movimiento (momento lineal o momentum)",
+        "nuevo": "Analizar e interpretar datos de investigaciones sobre colisiones entre objetos, considerando:\n- La cantidad de movimiento de un cuerpo en función del impulso que adquiere.\n- La ley de conservación de cantidad de movimiento (momento lineal o momentum)."
+      },
+      {
+        "codigo": "CN2M OA 14",
+        "anterior": "Explicar cualitativamente, por medio de las leyes de Kepler y la de gravitación universal de Newton:\n- el origen de las mareas\n- la formación y dinámica de estructuras cósmicas naturales como el sistema solar y sus componentes, las estrellas y las galaxias\n- el movimiento de estructuras artificiales como sondas, satélites y naves espaciales",
+        "nuevo": "Explicar cualitativamente por medio de las leyes de Kepler y la de gravitación universal de Newton:\n- El origen de las mareas.\n- La formación y dinámica de estructuras cósmicas naturales, como el sistema solar y sus componentes, las estrellas y las galaxias.\n- El movimiento de estructuras artificiales como sondas, satélites y naves espaciales."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "i",
+        "anterior": "Crear, seleccionar usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pdf_extraido": "Crear, seleccionar, usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 165
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 165
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/2_medio/quimica.json": {
+    "oa": 4,
+    "oa_cotejados": 4,
+    "correcciones": [
+      {
+        "codigo": "CN2M OA 15",
+        "anterior": "Explicar, por medio de modelos y la experimentación, las propiedades de las soluciones en ejemplos cercanos, considerando:\n- el estado físico (sólido, líquido y gaseoso)\n- sus componentes (soluto y solvente)\n- la cantidad de soluto disuelto (concentración)",
+        "nuevo": "Explicar, por medio de modelos y la experimentación, las propiedades de las soluciones en ejemplos cercanos, considerando:\n- El estado físico (sólido, líquido y gaseoso).\n- Sus componentes (soluto y solvente).\n- La cantidad de soluto disuelto (concentración)."
+      },
+      {
+        "codigo": "CN2M OA 16",
+        "anterior": "Planificar y conducir una investigación experimental para proveer evidencias, que expliquen las propiedades coligativas de las soluciones y su importancia en procesos cotidianos (la mantención de frutas y mermeladas en conserva) e industriales (aditivos en el agua de radiadores).",
+        "nuevo": "Planificar y conducir una investigación experimental para proveer evidencias que expliquen las propiedades coligativas de las soluciones y su importancia en procesos cotidianos (la mantención de frutas y mermeladas en conserva) e industriales (aditivos en el agua de radiadores)."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "c",
+        "anterior": "Formular y fundamentar hipótesis comprobables, basados en conocimiento científico.",
+        "pdf_extraido": "Formular y fundamentar hipótesis comprobables, basándose en conocimiento científico.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "d",
+        "anterior": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- el uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables\n- la manipulación de variables y sus relaciones\n- la explicación clara de procedimientos posibles de replicar",
+        "pdf_extraido": "Planificar diversos diseños de investigaciones experimentales que den respuesta a una pregunta y/o problema sobre la base de diversas fuentes de información científica, considerando:\n- El uso adecuado de instrumentos y materiales para asegurar la obtención de datos confiables.\n- La manipulación de variables y sus relaciones.\n- La explicación clara de procedimientos posibles de replicar.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "i",
+        "anterior": "Crear, seleccionar usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pdf_extraido": "Crear, seleccionar, usar y ajustar modelos para describir mecanismos y para predecir y apoyar explicaciones sobre las relaciones entre las partes de un sistema.",
+        "pagina": 164
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- comparando las relaciones, tendencias y patrones de las variables\n- usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual)\n- utilizando vocabulario disciplinar pertinente",
+        "pdf_extraido": "Analizar y explicar los resultados de una investigación científica*, para plantear inferencias y conclusiones:\n- Comparando las relaciones, tendencias y patrones de las variables.\n- Usando expresiones y operaciones matemáticas cuando sea pertinente (por ejemplo: potencias, razones, funciones, notación científica, medidas de tendencia central, cambio porcentual).\n- Utilizando vocabulario disciplinar pertinente.",
+        "pagina": 165
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "k",
+        "anterior": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- la validez y confiabilidad de los resultados\n- la replicabilidad de los procedimientos\n- las explicaciones, las predicciones y las conclusiones\n- las posibles aplicaciones tecnológicas\n- el desempeño personal y grupal",
+        "pdf_extraido": "Evaluar la investigación científica* con el fin de perfeccionarla, considerando:\n- La validez y confiabilidad de los resultados.\n- La replicabilidad de los procedimientos.\n- Las explicaciones, las predicciones y las conclusiones.\n- Las posibles aplicaciones tecnológicas.\n- El desempeño personal y grupal.",
+        "pagina": 165
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "data/mineduc/basica/1_basico/artes_visuales.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "AR01 OA 01",
+        "anterior": "Expresar y crear trabajos de arte a partir de la observación del: entorno natural: paisaje, animales y plantas; entorno cultural: vida cotidiana y familiar; entorno artístico: obras de arte local, chileno, latinoamericano y del resto del mundo.",
+        "nuevo": "Expresar y crear trabajos de arte a partir de la observación del:\n- entorno natural: paisaje, animales y plantas\n- entorno cultural: vida cotidiana y familiar\n- entorno artístico: obras de arte local, chileno, latinoamericano y del resto del mundo"
+      },
+      {
+        "codigo": "AR01 OA 02",
+        "anterior": "Experimentar y aplicar elementos del lenguaje visual en sus trabajos de arte: línea (gruesa, delgada, recta, ondulada e irregular); color (puros, mezclados, fríos y cálidos); textura (visual y táctil).",
+        "nuevo": "Experimentar y aplicar elementos del lenguaje visual en sus trabajos de arte:\n- línea (gruesa, delgada, recta, ondulada e irregular)\n- color (puro, mezclado, fríos y cálidos)\n- textura (visual y táctil)"
+      },
+      {
+        "codigo": "AR01 OA 03",
+        "anterior": "Expresar emociones e ideas en sus trabajos de arte a partir de la experimentación con: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales; herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, esteca, computador, entre otras); procedimientos de dibujo, pintura, collage, escultura, dibujo digital y otros.",
+        "nuevo": "Expresar emociones e ideas en sus trabajos de arte a partir de la experimentación con:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales\n- herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, esteca, computador, entre otras)\n- procedimientos de dibujo, pintura, collage, escultura, dibujo digital y otros"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/artes_visuales.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "AR02 OA 01",
+        "anterior": "Expresar y crear trabajos de arte a partir de la observación del: entorno natural: figura humana y paisajes chilenos; entorno cultural: personas y patrimonio cultural de Chile; entorno artístico: obras de arte local, chileno, latinoamericano y del resto del mundo.",
+        "nuevo": "Expresar y crear trabajos de arte a partir de la observación del:\n- entorno natural: figura humana y paisajes chilenos\n- entorno cultural: personas y patrimonio cultural de Chile\n- entorno artístico: obras de arte local, chileno, latinoamericano y del resto del mundo"
+      },
+      {
+        "codigo": "AR02 OA 02",
+        "anterior": "Experimentar y aplicar elementos de lenguaje visual (incluidos los del nivel anterior) en sus trabajos de arte: línea (vertical, horizontal, diagonal, espiral y quebrada); color (primarios y secundarios); formas (geométricas).",
+        "nuevo": "Experimentar y aplicar elementos de lenguaje visual (incluidos los del nivel anterior) en sus trabajos de arte:\n- línea (vertical, horizontal, diagonal, espiral y quebrada)\n- color (primarios y secundarios)\n- formas (geométricas)"
+      },
+      {
+        "codigo": "AR02 OA 03",
+        "anterior": "Expresar emociones e ideas en sus trabajos de arte, a partir de la experimentación con: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales; herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, mirete, computador, entre otras); procedimientos de dibujo, pintura, collage, escultura, dibujo digital, entre otros.",
+        "nuevo": "Expresar emociones e ideas en sus trabajos de arte, a partir de la experimentación con:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales\n- herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, mirete, computador, entre otras)\n- procedimientos de dibujo, pintura, collage, escultura, dibujo digital, entre otros"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/artes_visuales.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "AR03 OA 01",
+        "anterior": "Crear trabajos de arte con un propósito expresivo personal y basados en la observación del: entorno natural: animales, plantas y fenómenos naturales; entorno cultural: creencias de distintas culturas (mitos, seres imaginarios, dioses, fiestas, tradiciones, otros); entorno artístico: arte de la Antigüedad y movimientos artísticos como fauvismo, expresionismo y art nouveau.",
+        "nuevo": "Crear trabajos de arte con un propósito expresivo personal y basados en la observación del:\n- entorno natural: animales, plantas y fenómenos naturales\n- entorno cultural: creencias de distintas culturas (mitos, seres imaginarios, dioses, fiestas, tradiciones, otros)\n- entorno artístico: arte de la Antigüedad y movimientos artísticos como fauvismo, expresionismo y art nouveau"
+      },
+      {
+        "codigo": "AR03 OA 02",
+        "anterior": "Aplicar elementos del lenguaje visual (incluidos los de niveles anteriores) en sus trabajos de arte, con diversos propósitos expresivos y creativos: color (frío, cálido y expresivo); textura (en plano y volumen); forma (real y recreada).",
+        "nuevo": "Aplicar elementos del lenguaje visual (incluidos los de niveles anteriores) en sus trabajos de arte, con diversos propósitos expresivos y creativos:\n- color (frío, cálido y expresivo)\n- textura (en plano y volumen)\n- forma (real y recreada"
+      },
+      {
+        "codigo": "AR03 OA 03",
+        "anterior": "Crear trabajos de arte a partir de experiencias, intereses y temas del entorno natural y artístico, demostrando manejo de: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales; herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, mirete, computador, cámara fotográfica, entre otras); procedimientos de dibujo, pintura, grabado, escultura, técnicas mixtas, artesanía, fotografía, entre otros.",
+        "nuevo": "Crear trabajos de arte a partir de experiencias, intereses y temas del entorno natural y artístico, demostrando manejo de:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales\n- herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, mirete, computador, cámara fotográfica, entre otras)\n- procedimientos de dibujo, pintura, grabado, escultura, técnicas mixtas, artesanía, fotografía, entre otros"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/artes_visuales.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "AR04 OA 01",
+        "anterior": "Crear trabajos de arte con un propósito expresivo personal y basados en la observación del: entorno natural: naturaleza y paisaje americano; entorno cultural: América y sus tradiciones (cultura precolombina, tradiciones y artesanía americana); entorno artístico: arte precolombino y de movimientos artísticos como muralismo mexicano, naif y surrealismo en Chile, Latinoamérica y en el resto del mundo.",
+        "nuevo": "Crear trabajos de arte con un propósito expresivo personal y basados en la observación del:\n- entorno natural: naturaleza y paisaje americano\n- entorno cultural: América y sus tradiciones (cultura precolombina, tradiciones y artesanía americana)\n- entorno artístico: arte precolombino y de movimientos artísticos como muralismo mexicano, naif y surrealismo en Chile, Latinoamérica y en el resto del mundo"
+      },
+      {
+        "codigo": "AR04 OA 02",
+        "anterior": "Aplicar elementos del lenguaje visual (incluidos los de niveles anteriores) en sus trabajos de arte, con diversos propósitos expresivos y creativos: líneas de contorno; color (tono y matiz); forma (figurativa y no figurativa).",
+        "nuevo": "Aplicar elementos del lenguaje visual (incluidos los de niveles anteriores) en sus trabajos de arte, con diversos propósitos expresivos y creativos:\n- líneas de contorno\n- color (tono y matiz)\n- forma (figurativa y no figurativa)"
+      },
+      {
+        "codigo": "AR04 OA 03",
+        "anterior": "Crear trabajos de arte a partir de experiencias, intereses y temas del entorno natural, cultural y artístico, demostrando manejo de: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales; herramientas para dibujar, pintar, cortar, unir, modelar y tecnológicas (pincel, tijera, mirete, computador, cámara fotográfica, entre otras); procedimientos de dibujo, pintura, grabado, escultura, técnicas mixtas, artesanía, fotografía, entre otros.",
+        "nuevo": "Crear trabajos de arte a partir de experiencias, intereses y temas del entorno natural, cultural y artístico, demostrando manejo de:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales\n- herramientas para dibujar, pintar, cortar, unir, modelar y tecnológicas (pincel, tijera, mirete, computador, cámara fotográfica, entre otras)\n- procedimientos de dibujo, pintura, grabado, escultura, técnicas mixtas, artesanía, fotografía, entre otros"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/artes_visuales.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "AR05 OA 01",
+        "anterior": "Crear trabajos de arte y diseños a partir de sus propias ideas y de la observación del: entorno cultural: Chile, su paisaje y sus costumbres en el pasado y en el presente; entorno artístico: impresionismo y postimpresionismo; diseño en Chile, Latinoamérica y del resto del mundo.",
+        "nuevo": "Crear trabajos de arte y diseños a partir de sus propias ideas y de la observación del:\n- entorno cultural: Chile, su paisaje y sus costumbres en el pasado y en el presente\n- entorno artístico: impresionismo y postimpresionismo; y diseño en Chile, Latinoamérica y del resto del mundo"
+      },
+      {
+        "codigo": "AR05 OA 02",
+        "anterior": "Aplicar y combinar elementos del lenguaje visual (incluidos los de niveles anteriores) en trabajos de arte y diseño con diferentes propósitos expresivos y creativos: color (complementario); formas (abiertas y cerradas); luz y sombra.",
+        "nuevo": "Aplicar y combinar elementos del lenguaje visual (incluidos los de niveles anteriores) en trabajos de arte y diseños con diferentes propósitos expresivos y creativos:\n- color (complementario)\n- formas (abiertas y cerradas)\n- luz y sombra"
+      },
+      {
+        "codigo": "AR05 OA 03",
+        "anterior": "Crear trabajos de arte y diseños a partir de diferentes desafíos y temas del entorno cultural y artístico, demostrando dominio en el uso de: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales; herramientas para dibujar, pintar, cortar, unir, modelar y tecnológicas (brocha, sierra de calar, esteca, cámara de video y proyector multimedia, entre otros); procedimientos de pintura, escultura, construcción, fotografía, video, diseño gráfico digital, entre otros.",
+        "nuevo": "Crear trabajos de arte y diseños a partir de diferentes desafíos y temas del entorno cultural y artístico, demostrando dominio en el uso de:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales\n- herramientas para dibujar, pintar, cortar, unir, modelar y tecnológicas (brocha, sierra de calar, esteca, cámara de video y proyector multimedia, entre otros)\n- procedimientos de pintura, escultura, construcción, fotografía, video, diseño gráfico digital, entre otros"
+      },
+      {
+        "codigo": "AR05 OA 05",
+        "anterior": "Describir y comparar trabajos de arte y diseño personales y de sus pares, considerando: fortalezas y aspectos a mejorar; uso de materiales y procedimientos; aplicación de elementos del lenguaje visual; propósitos expresivos.",
+        "nuevo": "Describir y comparar trabajos de arte y diseños personales y de sus pares, considerando:\n- fortalezas y aspectos a mejorar\n- uso de materiales y procedimientos\n- aplicación de elementos del lenguaje visual\n- propósitos expresivos"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/artes_visuales.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "AR06 OA 01",
+        "anterior": "Crear trabajos de arte y diseños a partir de sus propias ideas y de la observación del: entorno cultural: el hombre contemporáneo y la ciudad; entorno artístico: el arte contemporáneo; el arte en el espacio público (murales y esculturas).",
+        "nuevo": "Crear trabajos de arte y diseños a partir de sus propias ideas y de la observación del:\n- entorno cultural: el hombre contemporáneo y la ciudad\n- entorno artístico: el arte contemporáneo y el arte en el espacio público (murales y esculturas)"
+      },
+      {
+        "codigo": "AR06 OA 02",
+        "anterior": "Aplicar y combinar elementos del lenguaje visual (incluidos los de los niveles anteriores)en trabajos de arte y diseños con diferentes propósitos expresivos y creativos:color (gamas y contrastes); volumen (lleno y vacío).",
+        "nuevo": "Aplicar y combinar elementos del lenguaje visual (incluidos los de niveles anteriores) en trabajos de arte y diseños con diferentes propósitos expresivos y creativos:\n- color (gamas y contrastes)\n- volumen (lleno y vacío)"
+      },
+      {
+        "codigo": "AR06 OA 03",
+        "anterior": "Crear trabajos de arte y diseños a partir de diferentes desafíos y temas del entorno cultural y artístico, demostrando dominio en el uso de: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas e imágenes digitales; herramientas para dibujar, pintar, cortar unir, modelar y tecnológicas (rodillos de grabado, sierra de calar, mirete, cámara de video y proyector multimedia, entre otros); procedimientos de pintura, grabado, escultura, instalación, técnicas mixtas, arte digital, fotografía, video, murales, entre otros.",
+        "nuevo": "Crear trabajos de arte y diseños a partir de diferentes desafíos y temas del entorno cultural y artístico, demostrando dominio en el uso de:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas e imágenes digitales\n- herramientas para dibujar, pintar, cortar, unir, modelar y tecnológicas (rodillos de grabado, sierra de calar, mirete, cámara de video y proyector multimedia, entre otros)\n- procedimientos de pintura, grabado, escultura, instalación, técnicas mixtas, arte digital, fotografía, video, murales, entre otros"
+      },
+      {
+        "codigo": "AR06 OA 04",
+        "anterior": "Analizar e interpretar obras de arte y objetos en relación con la aplicación del lenguaje visual, contextos, materiales, estilos u otros. (Observar anualmente al menos 50 obras de arte del arte chileno, latinoamericano y universal).",
+        "nuevo": "Analizar e interpretar obras de arte y objetos en relación con la aplicación del lenguaje visual, contextos, materiales, estilos u otros. (Observar anualmente al menos 50 obras de arte chileno, latinoamericano y universal)."
+      },
+      {
+        "codigo": "AR06 OA 05",
+        "anterior": "Evaluar críticamente trabajos de arte y diseños personales y de sus pares, considerando: expresión de emociones y problemáticas sociales; uso de materiales y procedimientos; aplicación de elementos del lenguaje visual; propósitos expresivos.",
+        "nuevo": "Evaluar críticamente trabajos de arte y diseños personales y de sus pares, considerando:\n- expresión de emociones y problemáticas sociales\n- uso de materiales y procedimientos\n- aplicación de elementos del lenguaje visual\n- propósitos expresivos"
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}

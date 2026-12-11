@@ -33,7 +33,7 @@
       "oa": [
         {
           "numero_oficial": 1,
-          "descripcion": "Perfeccionar y aplicar con precisión las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (gimnasia rítmica, natación, entre otros).\n- Un deporte de oposición (bádminton, tenis de mesa, entre otros).\n- Un deporte de colaboración (kayak, escalada, entre otros).\n- Un deporte de oposición/colaboración (fútbol, vóleibol, rugby, entre otros).\n- Una danza (folclórica, popular, entre otras).",
+          "descripcion": "Perfeccionar y aplicar con precisión las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (gimnasia rítmica, natación, entre otros).\n- Un deporte de oposición (bádminton, tenis de mesa, entre otros).\n- Un deporte de colaboración (kayak, escalada, entre otros).\n- Un deporte de oposición/colaboración (fútbol, vóleibol, rugby, entre otros) .\n- Una danza (folclórica, popular, entre otras).",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             5178,
@@ -41,7 +41,13 @@
           ],
           "codigo_oficial": "EF2M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/educacion-fisica-salud/2-medio",
-          "id": "EF2M-OA-01"
+          "id": "EF2M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 274,
+            "pagina_impresa": 272,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
@@ -53,7 +59,13 @@
           ],
           "codigo_oficial": "EF2M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/educacion-fisica-salud/2-medio",
-          "id": "EF2M-OA-02"
+          "id": "EF2M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 274,
+            "pagina_impresa": 272,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -73,7 +85,13 @@
           ],
           "codigo_oficial": "EF2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/educacion-fisica-salud/2-medio",
-          "id": "EF2M-OA-03"
+          "id": "EF2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 274,
+            "pagina_impresa": 272,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -85,7 +103,13 @@
           ],
           "codigo_oficial": "EF2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/educacion-fisica-salud/2-medio",
-          "id": "EF2M-OA-04"
+          "id": "EF2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 274,
+            "pagina_impresa": 272,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -105,7 +129,13 @@
           ],
           "codigo_oficial": "EF2M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/educacion-fisica-salud/2-medio",
-          "id": "EF2M-OA-05"
+          "id": "EF2M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 275,
+            "pagina_impresa": 273,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }

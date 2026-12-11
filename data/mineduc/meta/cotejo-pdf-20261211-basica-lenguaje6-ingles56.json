@@ -1,0 +1,146 @@
+{
+  "data/mineduc/basica/6_basico/lenguaje.json": {
+    "oa": 31,
+    "oa_cotejados": 31,
+    "correcciones": [
+      {
+        "codigo": "LE06 OA 02",
+        "anterior": "Comprender textos aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- formular preguntas sobre lo leído y responderlas\n- organizar la información en esquemas o mapas conceptuales\n- resumir",
+        "nuevo": "Comprender textos, aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- formular preguntas sobre lo leído y responderlas\n- organizar la información en esquemas o mapas conceptuales\n- resumir"
+      },
+      {
+        "codigo": "LE06 OA 28",
+        "anterior": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- otras situaciones que requieran el uso de fórmulas de cortesía como por favor, gracias, perdón, permiso",
+        "nuevo": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- otras situaciones que requieran el uso de fórmulas de cortesía, como por favor, gracias, perdón, permiso"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/ingles.json": {
+    "oa": 16,
+    "oa_cotejados": 16,
+    "correcciones": [
+      {
+        "codigo": "IN05 OA 01",
+        "anterior": "Escuchar y demostrar comprensión de información explícita en textos adaptados y auténticos simples, tanto no literarios (textos expositivos, diálogos) como literarios (rimas, canciones, cuentos), que estén enunciados en forma clara, tengan repetición de palabras y apoyo visual y gestual, y estén relacionados con las funciones del año y con los siguientes temas:\n- temas de la vida cotidiana: la escuela, la casa, la familia, la ropa, la comida, el clima\n- temas del contexto inmediato de los estudiantes como experiencias personales e información de interés relativa a eventos y aspectos de su entorno y de nuestro país\n- temas de otras asignaturas, como alimentación equilibrada y variada (Ciencias Naturales), descripción de lugares y clima (Geografía)\n- temas de actualidad e interés global como cultura de otros países, cuidado del medio ambiente y avances tecnológicos (redes sociales, medios de comunicación)",
+        "nuevo": "Escuchar y demostrar comprensión de información explícita en textos adaptados y auténticos simples, tanto no literarios (textos expositivos, diálogos) como literarios (rimas, canciones, cuentos), que estén enunciados en forma clara, tengan repetición de palabras y apoyo visual y gestual, y estén relacionados con las funciones del año y con los siguientes temas:\n- temas de la vida cotidiana: la escuela, la casa, la familia, la ropa, la comida, el clima\n- temas del contexto inmediato de los estudiantes, como experiencias personales e información de interés relativa a eventos y aspectos de su entorno y de nuestro país\n- temas de otras asignaturas, como alimentación equilibrada y variada (Ciencias Naturales) y descripción de lugares y clima (Geografía)\n- temas de actualidad e interés global, como cultura de otros países, cuidado del medioambiente y avances tecnológicos (redes sociales, medios de comunicación)"
+      },
+      {
+        "codigo": "IN05 OA 03",
+        "anterior": "Escuchar textos orales en diversos formatos audiovisuales, usando las siguientes estrategias para apoyar la comprensión:\n- hacer predicciones basándose en conocimientos previos\n- usar claves contextuales (tema, hablantes, lugar, tiempo, imágenes)\n- visualizar diferentes aspectos del texto\n- usar apoyo visual",
+        "nuevo": "Escuchar textos orales en diversos formatos audiovisuales, usando las siguientes estrategias para apoyar la comprensión:\n- hacer predicciones, basándose en conocimientos previos\n- usar claves contextuales (tema, hablantes, lugar, tiempo, imágenes)\n- visualizar diferentes aspectos del texto\n- usar apoyo visual"
+      },
+      {
+        "codigo": "IN05 OA 04",
+        "anterior": "Reaccionar a los textos escuchados, expresando preferencias o haciendo conexiones con experiencias personales, en forma oral, escrita o a través de ilustraciones.",
+        "nuevo": "Reaccionar a los textos escuchados, expresando preferencias o haciendo conexiones con experiencias personales, en forma oral, escrita o mediante ilustraciones. Idioma Extranjero Inglés 279 de lectura"
+      },
+      {
+        "codigo": "IN05 OA 06",
+        "anterior": "Leer comprensivamente textos no literarios, como notas, postales, invitaciones, tarjetas de saludo, menús, recetas, diálogos, instrucciones o emails, identificando:\n- propósito del texto\n- ideas generales\n- información explícita\n- palabras clave, expresiones de uso común asociadas a las funciones del nivel (por ejemplo: I'm sorry, excuse me ) y vocabulario temático",
+        "nuevo": "Leer comprensivamente textos no literarios, como notas, postales, invitaciones, tarjetas de saludo, menús, recetas, diálogos, instrucciones o emails, identificando:\n- propósito del texto\n- ideas generales\n- información explícita\n- palabras clave, expresiones de uso común asociadas a las funciones del nivel (por ejemplo: I’m sorry, excuse me) y vocabulario temático"
+      },
+      {
+        "codigo": "IN05 OA 07",
+        "anterior": "Leer comprensivamente textos literarios adaptados y auténticos simples como rimas, canciones y cuentos, que contengan palabras de uso frecuente, familias de palabras, repetición de palabras y frases y estén acompañados de abundante apoyo visual, identificando:\n- tema general del texto\n- personajes, lugares y tiempo\n- secuencia de eventos ( beginning - middle - end )\n- vocabulario temático y expresiones de uso común",
+        "nuevo": "Leer comprensivamente textos literarios adaptados y auténticos simples, como rimas, canciones y cuentos, que contengan palabras de uso frecuente, familias de palabras, repetición de palabras y frases y estén acompañados de abundante apoyo visual, identificando:\n- tema general del texto\n- personajes, lugares y tiempo\n- secuencia de eventos (beginning – middle – end)\n- vocabulario temático y expresiones de uso común"
+      },
+      {
+        "codigo": "IN05 OA 08",
+        "anterior": "Reaccionar a los textos leídos, expresando preferencias o haciendo conexiones con experiencias personales, en forma oral, escrita o por medio de ilustraciones.",
+        "nuevo": "Reaccionar a los textos leídos, expresando preferencias o haciendo conexiones con experiencias personales, en forma oral, escrita o mediante ilustraciones."
+      },
+      {
+        "codigo": "IN05 OA 12",
+        "anterior": "Participar en diálogos con pares y profesores al realizar las siguientes funciones:\n- saludar y despedirse, por ejemplo: hello/good morning, goodbye\n- dar instrucciones, por ejemplo: sit down, close the door\n- agradecer, disculparse y pedir permiso, por ejemplo: thank you, sorry, may I...?\n- describir acciones cotidianas, por ejemplo: I run, I sleep\n- identificar y describir objetos, personas y lugares en su apariencia, por ejemplo: the... is big, it is black\n- agregar información, por ejemplo: it is big and black; this is my bag and that is your bag\n- describir el clima, por ejemplo: today is sunny/cloudy\n- expresar gustos y preferencias, por ejemplo: I like/don't like\n- describir posesiones, por ejemplo: this/that is my/your...; I/They have\n- expresar cantidad numérica hasta el 20\n- identificar y expresar cantidades, por ejemplo: there is a/an/one...; there are two/twenty... It is a/an\n- solicitar y dar información, por ejemplo: How old/What/Where is/are...?; there is/are...; it /this/the... is/are...; Is/Are he/they...? yes/no; Is he your father? Yes he is/No, he isn't\n- identificar y describir posición de objetos, por ejemplo: the... is on/in/under the\n- dar información general sobre un tema conocido, por ejemplo: the/he/they... is/are/have/eat/read\n- re-contar cuentos con apoyo de ilustraciones, por ejemplo: the... run/play/have...; there is/are",
+        "nuevo": "Participar en diálogos con pares y profesores al realizar las siguientes funciones:\n- saludar y despedirse; por ejemplo: hello/good morning, goodbye\n- dar instrucciones; por ejemplo: sit down, close the door\n- agradecer, disculparse y pedir permiso; por ejemplo: thank you, sorry, may I...?\n- describir acciones cotidianas; por ejemplo: I run, I sleep\n- identificar y describir objetos, personas y lugares en su apariencia; por ejemplo: the... is big, it is black\n- agregar información; por ejemplo: it is big and black; this is my bag and that is your bag\n- describir el clima; por ejemplo: today is sunny/cloudy\n- expresar gustos y preferencias; por ejemplo: I like/don’t like...\n- describir posesiones; por ejemplo: this/that is my/your...; I/They have...\n- expresar cantidad numérica hasta el 20\n- identificar y expresar cantidades; por ejemplo: there is a/an/one...; there are two/twenty... It is a/an...\n- solicitar y dar información; por ejemplo: How old/What/ Where is/are...?; there is/are...; it/this/the... is/are...; Is/Are he/they...? yes/no; Is he your father? Yes, he is/ No, he isn’t\n- identificar y describir posición de objetos; por ejemplo: the... is on/in/under the...\n- dar información general sobre un tema conocido; por ejemplo: the/he/they... is/are/have/eat/read\n- re-contar cuentos con apoyo de ilustraciones; por ejemplo: the...run/play/ have...; there is/ are... Idioma Extranjero Inglés 281"
+      },
+      {
+        "codigo": "IN05 OA 13",
+        "anterior": "Demostrar conocimiento y uso del vocabulario aprendido:\n- vocabulario temático de uso cotidiano\n- palabras de uso frecuente\n- expresiones de uso común asociadas a las funciones del nivel (por ejemplo: Excuse me, How old...? )",
+        "nuevo": "Demostrar conocimiento y uso del vocabulario aprendido:\n- vocabulario temático de uso cotidiano\n- palabras de uso frecuente\n- expresiones de uso común asociadas a las funciones del nivel (por ejemplo: Excuse me, How old...?)"
+      },
+      {
+        "codigo": "IN05 OA 15",
+        "anterior": "Escribir para realizar las siguientes funciones:\n- describir acciones cotidianas, por ejemplo: I run, I sleep\n- expresar gustos y preferencias, por ejemplo: I like/don't like\n- identificar y expresar cantidades, por ejemplo: there is a/an/one...; there are two/twenty...; It is a/an\n- agregar información, por ejemplo: it is big and black\n- describir posesiones, por ejemplo: this is my/your... ...; I/They have\n- expresar cantidad numérica hasta el 12\n- identificar y describir objetos, personas y lugares por su apariencia, por ejemplo: the... is big; it is black\n- describir posición de objetos, por ejemplo: the... is on/in/under the\n- dar información general sobre un tema conocido, por ejemplo: the... is/are/have/eat/read...; he/they is/are/have/eat/read\n- describir el clima, por ejemplo: today is sunny/cloudy\n- solicitar y dar información, por ejemplo: What/ Where is/are...?; there is/are...; it/this/the... is/are; Is this...? Yes, it is/No, it isn't; Is he your father? Yes, he is/No, he isn't",
+        "nuevo": "Escribir para realizar las siguientes funciones:\n- describir acciones cotidianas; por ejemplo: I run, I sleep\n- expresar gustos y preferencias; por ejemplo: I like/don’t like\n- identificar y expresar cantidades; por ejemplo: there is a/an/one...; there are two/twenty...; It is a/an...\n- agregar información; por ejemplo: it is big and black\n- describir posesiones; por ejemplo: this is my/your... ...; I/They have...\n- expresar cantidad numérica hasta el 12\n- identificar y describir objetos, personas y lugares por su apariencia; por ejemplo: the... is big; it is black\n- describir posición de objetos; por ejemplo: the... is on/in/under the...\n- dar información general sobre un tema conocido; por ejemplo: the...is/are/ have/eat/ read...; he/they is/are/have/eat/read...\n- describir el clima; por ejemplo: today is sunny/cloudy\n- solicitar y dar información; por ejemplo: What/ Where is/are...?; there is/are...; it/this/ the... is/are...; Is this...? Yes, it is/No, it isn’t; Is he your father? Yes, he is/No, he isn’t"
+      },
+      {
+        "codigo": "IN05 OA 16",
+        "anterior": "Utilizar los pasos del proceso de escritura (organización de ideas, escritura, corrección y publicación), recurriendo a herramientas como diccionario en línea y procesador de texto, para:\n- escribir oraciones simples y párrafos breves de acuerdo a un modelo y con la ayuda del docente\n- demostrar conocimiento y uso de vocabulario temático de uso cotidiano, palabras de uso frecuente y expresiones de uso común asociadas a las funciones del nivel (por ejemplo: Excuse me, I'm sorry, How old... )",
+        "nuevo": "Utilizar los pasos del proceso de escritura (organización de ideas, escritura, corrección y publicación), recurriendo a herramientas como diccionario en línea y procesador de texto para:\n- escribir oraciones simples y párrafos breves de acuerdo a un modelo y con la ayuda del docente\n- demostrar conocimiento y uso de vocabulario temático de uso cotidiano, palabras de uso frecuente y expresiones de uso común asociadas a las funciones del nivel (por ejemplo: Excuse me, I’m sorry, How old...?)"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/ingles.json": {
+    "oa": 16,
+    "oa_cotejados": 16,
+    "correcciones": [
+      {
+        "codigo": "IN06 OA 01",
+        "anterior": "Escuchar y demostrar comprensión de información explícita en textos adaptados y auténticos simples, tanto no literarios (textos expositivos, diálogos) como literarios (rimas, poemas, canciones, cuentos) que estén enunciados en forma clara, tengan repetición de palabras y apoyo visual y gestual, y estén relacionados con las funciones del año y los siguientes temas:\n- la comida y la bebida, la salud, lugares de la ciudad, ocupaciones, el mundo natural, viajes y medios de transporte\n- temas relacionados con el contexto inmediato de los estudiantes como experiencias personales pasadas, sentimientos, historias ficticias e información de interés relativa a eventos y aspectos de su entorno y de nuestro país\n- temas de otras asignaturas: hábitos de limpieza e higiene, beneficios de actividad física, alimentación saludable (Ciencias Naturales); características geográficas como relieve y clima de Chile (Geografía)\n- temas de actualidad e interés global como cultura de otros países, cuidado del medio ambiente, avances tecnológicos (redes sociales, medios de comunicación)",
+        "nuevo": "Escuchar y demostrar comprensión de información explícita en textos adaptados y auténticos simples, tanto no literarios (textos expositivos, diálogos) como literarios (rimas, poemas, canciones, cuentos) que estén enunciados en forma clara, tengan repetición de palabras y apoyo visual y gestual, y estén relacionados con las funciones del año y los siguientes temas:\n- la comida y la bebida, la salud, lugares de la ciudad, ocupaciones, el mundo natural, viajes y medios de transporte\n- temas relacionados con el contexto inmediato de los estudiantes, como experiencias personales pasadas, sentimientos, historias ficticias e información de interés relativa a eventos y aspectos de su entorno y de nuestro país\n- temas de otras asignaturas: hábitos de limpieza e higiene, beneficios de actividad física, alimentación saludable (Ciencias Naturales); características geográficas como relieve y clima de Chile (Geografía)\n- temas de actualidad e interés global, como cultura de otros países, cuidado del medioambiente, avances tecnológicos (redes sociales, medios de comunicación)"
+      },
+      {
+        "codigo": "IN06 OA 02",
+        "anterior": "Identificar en los textos escuchados:\n- tema e ideas generales\n- información específica asociada a personas, lugares, tiempo y acciones\n- palabras, familias de palabras, expresiones de uso frecuente y vocabulario temático\n- repetición de sonidos y sonidos propios del idioma inglés que interfieren con la comunicación como los sonidos ch/sh en palabras como chip/ship ; b/v en palabras como boat/vote",
+        "nuevo": "Identificar en los textos escuchados:\n- tema e ideas generales\n- información específica asociada a personas, lugares, tiempo y acciones\n- palabras, familias de palabras, expresiones de uso frecuente y vocabulario temático\n- repetición de sonidos y sonidos propios del idioma inglés que interfieren con la comunicación, como los sonidos ch/sh en palabras como chip/ship; b/v en palabras como boat/vote"
+      },
+      {
+        "codigo": "IN06 OA 04",
+        "anterior": "Reaccionar a los textos escuchados, expresando opiniones y sentimientos o haciendo conexiones con experiencias personales, en forma oral o escrita.",
+        "nuevo": "Reaccionar a los textos escuchados, expresando opiniones y sentimientos o haciendo conexiones con experiencias personales, en forma oral o escrita. Idioma Extranjero Inglés 285 de lectura"
+      },
+      {
+        "codigo": "IN06 OA 05",
+        "anterior": "Leer y demostrar comprensión de textos adaptados y auténticos simples, no literarios, que contengan palabras de uso frecuente, familias de palabras y repetición de frases, y estén acompañados de apoyo visual y relacionados con los temas y las siguientes funciones del año:\n- expresar habilidad e inhabilidad\n- dar direcciones e indicar posición\n- solicitar y contrastar información\n- decir y preguntar la hora\n- referirse a acciones cotidianas que ocurren al momento de hablar y en el pasado\n- describir personas y acciones y cómo estas se realizan; expresar cantidades, necesidad y posesiones",
+        "nuevo": "Leer y demostrar comprensión de textos adaptados y auténticos simples, no literarios, que contengan palabras de uso frecuente, familias de palabras y repetición de frases, y estén acompañados de apoyo visual y relacionados con los temas y las siguientes funciones del año:\n- expresar habilidad e inhabilidad\n- dar direcciones e indicar posición\n- solicitar y contrastar información\n- decir y preguntar la hora\n- referirse a acciones cotidianas que ocurren al momento de hablar y en el pasado\n- describir personas y acciones y cómo estas se realizan\n- expresar cantidades, necesidad y posesiones"
+      },
+      {
+        "codigo": "IN06 OA 06",
+        "anterior": "Leer comprensivamente textos no literarios, como notas, postales, invitaciones, tarjetas de saludo, menús, recetas, instrucciones, avisos publicitarios, emails, diálogos o textos expositivos, identificando:\n- propósito del texto\n- ideas generales\n- información explícita\n- palabras clave, expresiones de uso común asociadas a las funciones del nivel (por ejemplo: have lunch, catch a cold ) y vocabulario temático",
+        "nuevo": "Leer comprensivamente textos no literarios, como notas, postales, invitaciones, tarjetas de saludo, menús, recetas, instrucciones, avisos publicitarios, emails, diálogos o textos expositivos, identificando:\n- propósito del texto\n- ideas generales\n- información explícita\n- palabras clave, expresiones de uso común asociadas a las funciones del nivel (por ejemplo: have lunch, catch a cold) y vocabulario temático"
+      },
+      {
+        "codigo": "IN06 OA 07",
+        "anterior": "Leer comprensivamente textos literarios adaptados y auténticos simples, como rimas, poemas, tiras cómicas y cuentos, que contengan palabras de uso frecuente, familias de palabras, repetición de frases y estén acompañados de apoyo visual, identificando:\n- tema general del texto\n- personajes, lugares, tiempo y acciones\n- secuencia de eventos ( beginning - middle - end )\n- vocabulario temático y expresiones de uso común",
+        "nuevo": "Leer comprensivamente textos literarios adaptados y auténticos simples, como rimas, poemas, tiras cómicas y cuentos, que contengan palabras de uso frecuente, familias de palabras, repetición de frases y estén acompañados de apoyo visual, identificando:\n- tema general del texto\n- personajes, lugares, tiempo y acciones\n- secuencia de eventos (beginning – middle – end)\n- vocabulario temático y expresiones de uso común"
+      },
+      {
+        "codigo": "IN06 OA 09",
+        "anterior": "Usar las siguientes estrategias para apoyar la comprensión de los textos leídos, tanto en formato digital como impreso:\n- prelectura: hacer predicciones basándose en conocimientos previos, elementos visuales y contextuales\n- lectura: usar organizadores, como títulos, subtítulos, ilustraciones, imágenes y notas\n- poslectura: organizar información en diagramas, releer, usar el texto leído como modelo para la expresión escrita",
+        "nuevo": "Usar las siguientes estrategias para apoyar la comprensión de los textos leídos, tanto en formato digital como impreso:\n- prelectura: hacer predicciones, basándose en conocimientos previos, elementos visuales y contextuales\n- lectura: usar organizadores, como títulos, subtítulos, ilustraciones, imágenes y notas\n- poslectura: organizar información en diagramas, releer, usar el texto leído como modelo para la expresión escrita"
+      },
+      {
+        "codigo": "IN06 OA 10",
+        "anterior": "Reproducir y producir textos orales, como monólogos, canciones, poemas, adivinanzas y diálogos, para identificar y familiarizarse con los sonidos propios del idioma, como, ch/sh en palabras como chip/ship ; b/v en palabras como boat/vote .",
+        "nuevo": "Reproducir y producir textos orales, como monólogos, canciones, poemas, adivinanzas y diálogos, para identificar y familiarizarse con los sonidos propios del idioma, como, ch/sh en palabras como chip/ship; b/v en palabras como boat/ vote."
+      },
+      {
+        "codigo": "IN06 OA 12",
+        "anterior": "Participar en diálogos con pares y profesores al realizar las siguientes funciones:\n- expresar habilidad e inhabilidad, por ejemplo: I can/can't\n- describir posición y dar indicaciones de dirección y su secuencia, por ejemplo: The zoo is in front of the park; turn right/left, then go straight\n- describir personas en cuanto a personalidad o estado, por ejemplo: he is quiet/friendly; I feel sad/angry/tired\n- contrastar información, por ejemplo: it can run but it can't jump; there is cheese but there isn't bread\n- expresar necesidad, por ejemplo: I have to \n- pedir y decir la hora, por ejemplo: What time is it? It's 4 o'clock\n- describir y preguntar por acciones que ocurren al momento de hablar, por ejemplo: He is/isn't reading; Is he reading? Yes, he is/No, he isn't; Are they playing? Yes, they are/No, they aren't\n- expresar cantidad y números hasta el 50, por ejemplo: there is/are a/many/a lot of ... child/children ; there are 30 cars\n- describir acciones que ocurren en el pasado, por ejemplo: I was/made/did/felt \n- describir acciones y cómo se realizan, por ejemplo: he reads fast/very slowly\n- expresar posesión, por ejemplo: it is his/her/our car; this is Pedro's pet\n- formular y responder preguntas, por ejemplo: Who...?/How much/many...?/Can...?/Where...?\n- dar información general sobre un tema conocido, por ejemplo: the/he/they... is/are/have/eat/read\n- re-contar cuentos con apoyo de ilustraciones, por ejemplo: the... run/play/have...; there is/are",
+        "nuevo": "Participar en diálogos con pares y profesores al realizar las siguientes funciones:\n- expresar habilidad e inhabilidad; por ejemplo: I can/can’t\n- describir posición y dar indicaciones de dirección y su secuencia; por ejemplo: The zoo is in front of the park; turn right/left, then go straight\n- describir personas en cuanto a personalidad o estado; por ejemplo: he is quiet/friendly; I feel sad/angry/tired\n- contrastar información; por ejemplo: it can run but it can’t jump; there is cheese but there isn’t bread\n- expresar necesidad; por ejemplo: I have to...\n- pedir y decir la hora; por ejemplo: What time is it? It’s 4 o’clock\n- describir y preguntar por acciones que ocurren al momento de hablar; por ejemplo: He is/isn’t reading; Is he reading? Yes, he is/No, he isn’t; Are they playing? Yes, they are/No, they aren’t\n- expresar cantidad y números hasta el 50; por ejemplo: there is/are a/many/a lot of...child/children; there are 30 cars\n- describir acciones que ocurren en el pasado; por ejemplo: I was/made/did/ felt...\n- describir acciones y cómo se realizan; por ejemplo: he reads fast/very slowly\n- expresar posesión; por ejemplo: it is his/her/our car; this is Pedro’s pet\n- formular y responder preguntas; por ejemplo: Who...?/How much/many...?/ Can...?/ Where...?\n- dar información general sobre un tema conocido; por ejemplo: the/he/they... is/are/have/eat/read\n- re-contar cuentos con apoyo de ilustraciones; por ejemplo: the...run/play/ have...; there is/are... Idioma Extranjero Inglés 287"
+      },
+      {
+        "codigo": "IN06 OA 13",
+        "anterior": "Demostrar conocimiento y uso del vocabulario aprendido:\n- vocabulario temático\n- palabras de uso frecuente\n- expresiones de uso común asociadas a las funciones del nivel (por ejemplo: have lunch, catch a cold )",
+        "nuevo": "Demostrar conocimiento y uso del vocabulario aprendido:\n- vocabulario temático\n- palabras de uso frecuente\n- expresiones de uso común asociadas a las funciones del nivel (por ejemplo: have lunch, catch a cold)"
+      },
+      {
+        "codigo": "IN06 OA 15",
+        "anterior": "Escribir para realizar las siguientes funciones:\n- indicar posición, por ejemplo: The zoo is in front of the park\n- describir personas en cuanto a personalidad o estado, por ejemplo: he is quiet/friendly; I feel sad/happy/angry\n- contrastar información, por ejemplo: it can fly but it can't swim\n- expresar necesidad, por ejemplo: I have to\n- describir y preguntar por acciones que ocurren al momento de hablar, por ejemplo: He is/isn't reading; Is he reading? Yes, he is/No, he isn't; Are they playing? Yes, they are/No, they aren't\n- expresar cantidad e identificar sustantivos plurales irregulares, por ejemplo: there is/are a/many/a lot of... child/children\n- describir acciones que ocurren en el pasado, por ejemplo: I was/made/did/felt\n- describir acciones y cómo estas se realizan, por ejemplo: he reads fast/very slowly\n- expresar posesión, por ejemplo: it is his/her/our car; this is Pedro's pet\n- expresar cantidad numérica hasta el 20;\n- formular y responder preguntas, por ejemplo: Who...?/How much/many...?/Can...?/Where...?",
+        "nuevo": "Escribir para realizar las siguientes funciones:\n- indicar posición; por ejemplo: The zoo is in front of the park\n- describir personas en cuanto a personalidad o estado; por ejemplo: he is quiet/friendly; I feel sad/happy/angry\n- contrastar información; por ejemplo: it can fly but it can’t swim\n- expresar necesidad; por ejemplo: I have to...\n- describir y preguntar por acciones que ocurren al momento de hablar; por ejemplo: He is/isn’t reading; Is he reading? Yes, he is/No, he isn’t; Are they playing? Yes, they are/No, they aren’t\n- expresar cantidad e identificar sustantivos plurales irregulares; por ejemplo: there is/are a/many/a lot of...child/children\n- describir acciones que ocurren en el pasado; por ejemplo: I was/made/did/ felt...\n- describir acciones y cómo estas se realizan; por ejemplo: he reads fast/very slowly\n- expresar posesión; por ejemplo: it is his/her/our car; this is Pedro’s pet\n- expresar cantidad numérica hasta el 20\n- formular y responder preguntas; por ejemplo: Who...?/How much/many...?/ Can...?/ Where...?"
+      },
+      {
+        "codigo": "IN06 OA 16",
+        "anterior": "Utilizar los pasos del proceso de escritura (organización de ideas, escritura, corrección y publicación), recurriendo a herramientas como diccionario en línea y procesador de texto, para:\n- crear sus propias oraciones y párrafos breves o diálogos con la ayuda del docente\n- utilizar los elementos ortográficos del nivel: mayúscula (en pronombre I) y signos de interrogación\n- demostrar conocimiento y uso del vocabulario temático, palabras de uso frecuente y expresiones de uso común asociadas a las funciones del nivel (por ejemplo: have lunch, catch a cold )",
+        "nuevo": "Utilizar los pasos del proceso de escritura (organización de ideas, escritura, corrección y publicación), recurriendo a herramientas como diccionario en línea y procesador de texto para:\n- crear sus propias oraciones y párrafos breves o diálogos con la ayuda del docente\n- utilizar los elementos ortográficos del nivel: mayúscula (en pronombre I) y signos de interrogación\n- demostrar conocimiento y uso del vocabulario temático, palabras de uso frecuente y expresiones de uso común asociadas a las funciones del nivel (por ejemplo: have lunch, catch a cold)"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}

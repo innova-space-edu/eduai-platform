@@ -1,0 +1,257 @@
+{
+  "data/mineduc/basica/7_basico/matematica.json": {
+    "oa": 19,
+    "oa_cotejados": 19,
+    "correcciones": [
+      {
+        "codigo": "MA07 OA 01",
+        "anterior": "Mostrar que comprenden la adición y la sustracción de números enteros:\n- Representando los números enteros en la recta numérica.\n- Representándolas de manera concreta, pictórica y simbólica.\n- Dándole significado a los símbolos + y - según el contexto (por ejemplo: un movimiento en una dirección seguido de un movimiento equivalente en la posición opuesta no representa ningún cambio de posición).\n- Resolviendo problemas en contextos cotidianos.",
+        "nuevo": "Mostrar que comprenden la adición y la sustracción de números enteros:\n- Representando los números enteros en la recta numérica.\n- Representándolas de manera concreta, pictórica y simbólica.\n- Dándole significado a los símbolos + y – según el contexto (por ejemplo: un movimiento en una dirección seguido de un movimiento equivalente en la posición opuesta no representa ningún cambio de posición).\n- Resolviendo problemas en contextos cotidianos."
+      },
+      {
+        "codigo": "MA07 OA 12",
+        "anterior": "Construir objetos geométricos de manera manual y/o con software educativo:\n- Líneas, como las perpendiculares, las paralelas, las bisectrices y alturas en triángulos y cuadriláteros.\n- Puntos, como el punto medio de un segmento, el centro de gravedad, el centro del círculo inscrito y del circunscrito de un triángulo.\n- Triángulos y cuadriláteros congruentes.",
+        "nuevo": "Construir objetos geométricos de manera manual y/o con software educativo:\n- Líneas, como las perpendiculares, las paralelas, las bisectrices y alturas en triángulos y cuadriláteros.\n- Puntos, como el punto medio, el centro de gravedad, el centro del círculo inscrito y del circunscrito de un triángulo.\n- Triángulos y cuadriláteros congruentes."
+      },
+      {
+        "codigo": "MA07 OA 07",
+        "anterior": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz (a, b, c ∈ Z).",
+        "nuevo": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz; a, b, c ∈ Z.",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA07 OA 09",
+        "anterior": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax = b; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax < b; ax > b; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
+        "nuevo": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax + b = c; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax + b < c; ax + b > c; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA07 OA 16",
+        "anterior": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.",
+        "nuevo": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.",
+        "metodo": "reconciliacion_formato_y_formulas"
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA07 OAH a",
+      "MA07 OAH b",
+      "MA07 OAH c",
+      "MA07 OAH d",
+      "MA07 OAH e",
+      "MA07 OAH f",
+      "MA07 OAH g",
+      "MA07 OAH h",
+      "MA07 OAH i",
+      "MA07 OAH j",
+      "MA07 OAH k",
+      "MA07 OAH l",
+      "MA07 OAH m"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/matematica.json": {
+    "oa": 17,
+    "oa_cotejados": 17,
+    "correcciones": [
+      {
+        "codigo": "MA08 OA 08",
+        "anterior": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
+        "nuevo": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x+b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
+        "metodo": "reconciliacion_formato_y_formulas"
+      }
+    ],
+    "habilidades_incorporadas": [
+      "MA08 OAH a",
+      "MA08 OAH b",
+      "MA08 OAH c",
+      "MA08 OAH d",
+      "MA08 OAH e",
+      "MA08 OAH f",
+      "MA08 OAH g",
+      "MA08 OAH h",
+      "MA08 OAH i",
+      "MA08 OAH j",
+      "MA08 OAH k",
+      "MA08 OAH l",
+      "MA08 OAH m"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/matematica.json": {
+    "oa": 15,
+    "oa_cotejados": 15,
+    "correcciones": [
+      {
+        "codigo": "MA1M OA 03",
+        "anterior": "Desarrollar los productos notables de manera concreta, pictórica y simbólica:\n- Transformando productos en sumas y viceversa.\n- Aplicándolos a situaciones concretas.\n- Completando el cuadrado del binomio.\n- Utilizándolas en la reducción y desarrollo de expresiones algebraicas.",
+        "nuevo": "Desarrollar los productos notables de manera concreta, pictórica y simbólica:\n- Transformando productos en sumas y viceversa.\n- Aplicándolos a situaciones concretas.\n- Completando el cuadrado del binomio.\n- Utilizándolos en la reducción y desarrollo de expresiones algebraicas."
+      },
+      {
+        "codigo": "MA1M OA 06",
+        "anterior": "Desarrollar la fórmula de los valores del área y del perímetro de sectores y segmentos circulares, respectivamente, a partir de ángulos centrales de 60°, 90°, 120° y 180°, por medio de representaciones concretas.",
+        "nuevo": "Desarrollar la fórmula de los valores del área y del perímetro de sectores y segmentos circulares respectivamente, a partir de ángulos centrales de 60°, 90°, 120° y 180°, por medio de representaciones concretas."
+      },
+      {
+        "codigo": "MA1M OA 13",
+        "anterior": "Comparar poblaciones mediante la confección de gráficos \"xy\" para dos atributos de muestras, de manera concreta y pictórica:\n- Utilizando nubes de puntos en dos colores.\n- Separando la nube por medio de una recta trazada de manera intuitiva.",
+        "nuevo": "Comparar poblaciones mediante la confección de gráficos “xy” para dos atributos de muestras, de manera concreta y pictórica:\n- Utilizando nubes de puntos en dos colores.\n- Separando la nube por medio de una recta trazada de manera intuitiva."
+      },
+      {
+        "codigo": "MA1M OA 14",
+        "anterior": "Desarrollar las reglas de las probabilidades, la regla aditiva, la regla multiplicativa y la combinación de ambas, de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo, en el contexto de la resolución de problemas.",
+        "nuevo": "Desarrollar las reglas de las probabilidades , la regla aditiva , la regla multiplicativa y la combinación de ambas, de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo, en el contexto de la resolución de problemas."
+      },
+      {
+        "codigo": "MA1M OA 15",
+        "anterior": "Mostrar que comprenden el concepto de azar:\n- Experimentando con la tabla de Galton y con paseos aleatorios sencillos de manera manual y/o con software educativo.\n- Realizando análisis estadísticos, empezando por frecuencias relativas.\n- Utilizando probabilidades para describir el comportamiento azaroso.\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
+        "nuevo": "Mostrar que comprenden el concepto de azar:\n- Experimentando con la tabla de galton y con paseos aleatorios sencillos de manera manual y/o con software educativo.\n- Realizando análisis estadísticos, empezando por frecuencias relativas.\n- Utilizando probabilidades para describir el comportamiento azaroso.\n- Resolviendo problemas de la vida diaria y de otras asignaturas."
+      },
+      {
+        "codigo": "MA1M OA 05",
+        "anterior": "Graficar relaciones lineales en dos variables de la forma f(x, y) = ax + by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c ; (a, b, c ϵ Q) (decimales hasta la décima).",
+        "nuevo": "Graficar relaciones lineales en dos variables de la forma f (x,y) = ax+by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c; a, b, c ∈ Q (decimales hasta la décima).",
+        "metodo": "reconciliacion_formato_y_formulas"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "a",
+        "anterior": "Resolver problemas utilizando estrategias como las siguientes:\n- simplificar el problema y estimar el resultado\n- descomponer el problema en subproblemas más sencillos\n- buscar patrones\n- usar herramientas computacionales",
+        "pdf_extraido": "Resolver problemas utilizando estrategias como las siguientes:\n- Simplificar el problema y estimar el resultado.\n- Descomponer el problema en subproblemas más sencillos.\n- Buscar patrones.\n- Usar herramientas computacionales.",
+        "pagina": 120
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "e",
+        "anterior": "Explicar\n- soluciones propias y los procedimientos utilizados\n- demostraciones de resultados mediante definiciones, axiomas, propiedades y teoremas\n- generalizaciones por medio de conectores lógicos y cuantificadores utilizándolos apropiadamente",
+        "pdf_extraido": "Explicar:\n- Soluciones propias y los procedimientos utilizados.\n- Demostraciones de resultados mediante definiciones, axiomas, propiedades y teoremas.\n- Generalizaciones por medio de conectores lógicos y cuantificadores utilizándolos apropiadamente.",
+        "pagina": 120
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "g",
+        "anterior": "Realizar demostraciones simples de resultados e identificar en una demostración, si hay saltos o errores.",
+        "pdf_extraido": "Realizar demostraciones simples de resultados e identificar en una demostración si hay saltos o errores.",
+        "pagina": 120
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "i",
+        "anterior": "Seleccionar modelos e identificar cuando dos variables dependen linealmente o afínmente en un intervalo de valores.",
+        "pdf_extraido": "Seleccionar modelos e identificar cuándo dos variables dependen linealmente o afínmente en un intervalo de valores.",
+        "pagina": 120
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Ajustar modelos, eligiendo los parámetros adecuados para que se acerque más a la realidad.",
+        "pdf_extraido": "Ajustar modelos, eligiendo los parámetros adecuados para que se acerquen más a la realidad.",
+        "pagina": 120
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "l",
+        "anterior": "Elegir o elaborar representaciones de acuerdo a las necesidades de la actividad, identificando sus limitaciones y validez de éstas.",
+        "pdf_extraido": "Elegir o elaborar representaciones de acuerdo a las necesidades de la actividad, identificando sus limitaciones y validez de estas.",
+        "pagina": 121
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/media/2_medio/matematica.json": {
+    "oa": 12,
+    "oa_cotejados": 12,
+    "correcciones": [
+      {
+        "codigo": "MA2M OA 08",
+        "anterior": "Mostrar que comprenden las razones trigonométricas de seno, coseno y tangente en triángulos rectángulos:\n- Relacionándolas con las propiedades de la semejanza y los ángulos.\n- Explicándolas de manera pictórica y simbólica, de manera manual y/o con software educativo.\n- Aplicándolas para determinar ángulos o medidas de lados.\n- Resolviendo problemas geométricos y de otras asignaturas.",
+        "nuevo": "Mostrar que comprenden lasrazonestrigonométricas de seno, coseno y tangente en triángulos rectángulos:\n- Relacionándolas con las propiedades de la semejanza y los ángulos.\n- Explicándolas de manera pictórica y simbólica, de manera manual y/o con software educativo.\n- Aplicándolas para determinar ángulos o medidas de lados.\n- Resolviendo problemas geométricos y de otras asignaturas."
+      },
+      {
+        "codigo": "MA2M OA 09",
+        "anterior": "Aplicar las razones trigonométricas en diversos contextos, en la composición y descomposición de vectores y determinar las proyecciones de vectores.",
+        "nuevo": "Aplicar las razones trigonométricas en diversos contextos en la composición y descomposición de vectores y determinar las proyecciones de vectores."
+      },
+      {
+        "codigo": "MA2M OA 12",
+        "anterior": "Mostrar que comprenden el rol de la probabilidad en la sociedad:\n- Revisando informaciones de los medios de comunicación.\n- Identificando suposiciones basadas en probabilidades.\n- Explicando cómo una probabilidad puede sustentar suposiciones opuestas.\n- Explicando decisiones basadas en situaciones subjetivas o en probabilidades.",
+        "nuevo": "Mostrar que comprenden el rol de la probabilidad en la sociedad:\n- Revisando informaciones de los medios de comunicación.\n- Identificando suposiciones basadas en probabilidades.\n- Explicando cómo una probabilidad puede sustentar suposiciones opuestas.\n- Explicando decisiones basadas en situaciones subjetivas o en probabilidades ."
+      },
+      {
+        "codigo": "MA2M OA 03",
+        "anterior": "Mostrar que comprenden la función cuadrática f(x)= ax^{2} + bx + c (a ≠ 0):\n- Reconociendo la función cuadrática f(x) = ax^{2} en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda.",
+        "nuevo": "Mostrar que comprenden la función cuadrática f(x) = ax² + bx + c: (a≠0)\n- Reconociendo la función cuadrática f(x) = ax² en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda.",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA2M OA 04",
+        "anterior": "Resolver, de manera concreta, pictórica y simbólica, o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax^{2} = b\n- (ax + b)^{2}= c\n- ax^{2} + bx = 0\n- ax^{2} + bx = c\n- (a, b, c son números racionales, a ≠ 0)",
+        "nuevo": "Resolver, de manera concreta, pictórica y simbólica o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax² = b\n- (ax + b)² = c\n- ax² + bx = 0\n- ax² + bx = c (a, b, c son números racionales, a ≠ 0).",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA2M OA 06",
+        "anterior": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) - f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
+        "nuevo": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) – f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
+        "metodo": "reconciliacion_formato_y_formulas"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidad",
+        "letra": "a",
+        "anterior": "Resolver problemas utilizando estrategias como las siguientes:\n- simplificar el problema y estimar el resultado\n- descomponer el problema en subproblemas más sencillos\n- buscar patrones\n- usar herramientas computacionales",
+        "pdf_extraido": "Resolver problemas utilizando estrategias como las siguientes:\n- Simplificar el problema y estimar el resultado.\n- Descomponer el problema en subproblemas más sencillos.\n- Buscar patrones.\n- Usar herramientas computacionales.",
+        "pagina": 124
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "e",
+        "anterior": "Explicar\n- soluciones propias y los procedimientos utilizados\n- demostraciones de resultados mediante definiciones, axiomas, propiedades y teoremas\n- generalizaciones por medio de conectores lógicos y cuantificadores utilizándolos apropiadamente",
+        "pdf_extraido": "Explicar:\n- Soluciones propias y los procedimientos utilizados.\n- Demostraciones de resultados mediante definiciones, axiomas, propiedades y teoremas.\n- Generalizaciones por medio de conectores lógicos y cuantificadores utilizándolos apropiadamente.",
+        "pagina": 124
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "g",
+        "anterior": "Realizar demostraciones simples de resultados e identificar en una demostración, si hay saltos o errores.",
+        "pdf_extraido": "Realizar demostraciones simples de resultados e identificar en una demostración si hay saltos o errores.",
+        "pagina": 124
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "i",
+        "anterior": "Seleccionar modelos e identificar cuando dos variables dependen cuadráticamente o inversamente en un intervalo de valores.",
+        "pdf_extraido": "Seleccionar modelos e identificar cuándo dos variables dependen cuadráticamente o inversamente en un intervalo de valores.",
+        "pagina": 124
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "j",
+        "anterior": "Ajustar modelos, eligiendo los parámetros adecuados para que se acerque más a la realidad.",
+        "pdf_extraido": "Ajustar modelos, eligiendo los parámetros adecuados para que se acerquen más a la realidad.",
+        "pagina": 124
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "l",
+        "anterior": "Elegir o elaborar representaciones de acuerdo a las necesidades de la actividad, identificando sus limitaciones y validez de éstas.",
+        "pdf_extraido": "Elegir o elaborar representaciones de acuerdo a las necesidades de la actividad, identificando sus limitaciones y validez de estas.",
+        "pagina": 125
+      },
+      {
+        "tipo": "habilidad",
+        "letra": "o",
+        "anterior": "Representar y ejemplificar utilizando analogías, metáforas y situaciones familiares para resolver problemas.",
+        "pdf_extraido": "Representar y ejemplificar utilizando analogías, metáforas y situacionesfamiliares para resolver problemas.",
+        "pagina": 125
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  }
+}

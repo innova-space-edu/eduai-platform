@@ -1,3 +1,4 @@
+import { enrichObjective, type Indicator, type ThinkingProfile } from "@/lib/curriculum-assessment"
 import { MEDIA_CURRICULUM } from "./mineduc-media.generated"
 import salaCunaMenorData from "../data/mineduc/parvularia/sala_cuna_menor.json"
 import salaCunaMayorData from "../data/mineduc/parvularia/sala_cuna_mayor.json"
@@ -130,6 +131,10 @@ export interface OA {
   texto: string
   habilidades?: string[]
   indicadores?: string[]
+  indicadoresDetalle?: Indicator[]
+  pensamiento?: ThinkingProfile
+  referenciaPdf?: { archivo: string; pagina_pdf: number; pagina_impresa?: number; sha256?: string }
+  notasReferenciaPdf?: string[]
   ejes?: string[]
   codigoOficial?: string
   unidadId?: string
@@ -151,6 +156,9 @@ interface RawOAItem {
   descripcion: string
   eje?: string
   indicadores?: string[]
+  indicadores_detalle?: Indicator[]
+  referencia_pdf?: { archivo: string; pagina_pdf: number; pagina_impresa?: number; sha256?: string }
+  notas_referencia_pdf?: string[]
 }
 
 interface RawUnidad {
@@ -639,7 +647,7 @@ function flattenStandardUnits(raw: StandardCurriculumFile, sourceFile: string): 
         id: oa.id,
         texto: oa.descripcion,
         codigoOficial: oa.codigo_oficial,
-        indicadores: oa.indicadores || [],
+        ...enrichObjective(oa, sourceFile),
         unidadId,
         unidadNombre,
         unidadNumero,
@@ -668,7 +676,7 @@ function flattenSharedModules(raw: StandardCurriculumFile, sourceFile: string): 
         id: oa.id,
         texto: oa.descripcion,
         codigoOficial: oa.codigo_oficial,
-        indicadores: oa.indicadores || [],
+        ...enrichObjective(oa, sourceFile),
         unidadId: modulo.id,
         unidadNombre: modulo.nombre,
         unidadNumero: modulo.id,
@@ -704,7 +712,7 @@ function flattenParvulariaNucleo(
           id: oa.id,
           texto: oa.descripcion,
           codigoOficial: oa.codigo_oficial,
-          indicadores: oa.indicadores || [],
+          ...enrichObjective(oa, sourceFile),
           ambito: ambito.nombre,
           nucleo: nucleo.nombre,
           ejes: [ambito.nombre, nucleo.nombre],
@@ -736,7 +744,7 @@ function flattenParvulariaAll(
           id: oa.id,
           texto: oa.descripcion,
           codigoOficial: oa.codigo_oficial,
-          indicadores: oa.indicadores || [],
+          ...enrichObjective(oa, sourceFile),
           ambito: ambito.nombre,
           nucleo: nucleo.nombre,
           ejes: [ambito.nombre, nucleo.nombre],
@@ -754,7 +762,7 @@ function flattenParvulariaAll(
           id: oat.id,
           texto: oat.descripcion,
           codigoOficial: oat.codigo_oficial,
-          indicadores: oat.indicadores || [],
+          ...enrichObjective(oat, sourceFile),
           ambito: ambito.nombre,
           nucleo: nucleo.nombre,
           ejes: [ambito.nombre, nucleo.nombre],
@@ -851,7 +859,10 @@ export function buildOAContext(
         const pieces = [
           oa.codigoOficial || oa.id,
           oa.texto,
-          oa.unidadNombre ? `(Unidad/Módulo: ${oa.unidadNombre})` : "",
+          oa.unidadNombre ? `(Agrupación curricular: ${oa.unidadNombre})` : "",
+          oa.referenciaPdf ? `(Base PDF: ${oa.referenciaPdf.archivo}, página ${oa.referenciaPdf.pagina_pdf})` : "",
+          oaNumero && oa.pensamiento ? `(Bloom, propuesta EDUAI: ${oa.pensamiento.principal || "requiere revisión contextual"})` : "",
+          oaNumero && oa.indicadoresDetalle?.length ? `Indicadores de evaluación: ${oa.indicadoresDetalle.map(i => `${i.texto} [${i.origen}]`).join("; ")}` : "",
           oa.ambito ? `(Ámbito: ${oa.ambito})` : "",
           oa.nucleo ? `(Núcleo: ${oa.nucleo})` : "",
           oa.verificationStatus !== "verificado_oficial"

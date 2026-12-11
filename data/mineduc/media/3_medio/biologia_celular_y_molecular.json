@@ -34,7 +34,7 @@
       "oa": [
         {
           "numero_oficial": 1,
-          "descripcion": "Investigar el desarrollo del conocimiento de biología celular y molecular a lo largo de la historia y su relación con diversas disciplinas como la química, la física y la matemática, entre otras.",
+          "descripcion": "Investigar el desarrollo del conocimiento de biología celular y molecular a lo largo de la historia y su relación con diversas disciplinas como la Química, la Física y la Matemática, entre otras.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             1970,
@@ -42,7 +42,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-01"
+          "id": "CN-BCMO-3y4-OAC-01",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
@@ -54,7 +60,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-02"
+          "id": "CN-BCMO-3y4-OAC-02",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
@@ -66,7 +78,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-03"
+          "id": "CN-BCMO-3y4-OAC-03",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 4,
@@ -78,7 +96,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-04"
+          "id": "CN-BCMO-3y4-OAC-04",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 5,
@@ -90,7 +114,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-05"
+          "id": "CN-BCMO-3y4-OAC-05",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 6,
@@ -102,7 +132,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-06"
+          "id": "CN-BCMO-3y4-OAC-06",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 7,
@@ -114,7 +150,13 @@
           ],
           "codigo_oficial": "CN-BCMO-3y4-OAC-07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/biologia-celular-molecular/3-medio-hc",
-          "id": "CN-BCMO-3y4-OAC-07"
+          "id": "CN-BCMO-3y4-OAC-07",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 189,
+            "pagina_impresa": 187,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }

@@ -1,0 +1,52 @@
+{
+  "data/mineduc/media/3_medio/limites_derivadas_e_integrales.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/limites_derivadas_e_integrales.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/probabilidades_y_estadistica_descriptiva_e_inferencial.json": {
+    "oa": 4,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/probabilidades_y_estadistica_descriptiva_e_inferencial.json": {
+    "oa": 4,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/pensamiento_computacional_y_programacion.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "MA-PCPR-3y4-OAC-01",
+        "anterior": "Aplicar conceptos de Ciencias de la Computación -abstracción, organización lógica de datos, análisis de soluciones alternativas y generalización- al crear el código de una solución computacional."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/pensamiento_computacional_y_programacion.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "MA-PCPR-3y4-OAC-01",
+        "anterior": "Aplicar conceptos de Ciencias de la Computación -abstracción, organización lógica de datos, análisis de soluciones alternativas y generalización- al crear el código de una solución computacional."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/geometria_3d.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/geometria_3d.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}

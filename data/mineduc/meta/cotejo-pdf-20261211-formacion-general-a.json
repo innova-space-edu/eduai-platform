@@ -1,0 +1,85 @@
+{
+  "data/mineduc/media/3_medio/educacion_ciudadana.json": {
+    "oa": 8,
+    "correcciones": [
+      {
+        "codigo": "FG-ECIU-3M-OAC-06",
+        "anterior": "Reflexionar personal y grupalmente sobre diversas formas de participación y su aporte al fortalecimiento del bien común, considerando experiencias personales, fenómenos sociales contemporáneos y las perspectivas del republicanismo, el liberalismo, y el comunitarismo.",
+        "nuevo": "Reflexionar personal y grupalmente sobre diversas formas de participación y su aporte al fortalecimiento del bien común, considerando experiencias personales, fenómenos sociales contemporáneos y las perspectivas del republicanismo, el liberalismo y el comunitarismo."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/educacion_ciudadana.json": {
+    "oa": 8,
+    "correcciones": [
+      {
+        "codigo": "FG-ECIU-4M-OAC-03",
+        "anterior": "Analizar el impacto de diversos modelos de desarrollo y las políticas económicas en la vida cotidiana y en el cambio climático, en función de la sustentabilidad y del aseguramiento de una vida digna y justa para todos y todas con condiciones para el desarrollo personal y colectivo.",
+        "nuevo": "Analizar el impacto de diversos modelos de desarrollo y las políticas económicas en la vida cotidiana y en el cambio climático, en función de la sustentabilidad y del aseguramiento de una vida digna y justa para todos con condiciones para el desarrollo personal y colectivo."
+      },
+      {
+        "codigo": "FG-ECIU-4M-OAC-05",
+        "anterior": "Relacionar de manera fundamentada los conceptos libertad, igualdad y solidaridad, con desafíos y problemas de la democracia como la desigualdad y superación de la pobreza, la equidad de género, la inclusión, la diversidad étnica, cultural y sexual, entre otras.",
+        "nuevo": "Relacionar de manera fundamentada los conceptos libertad, igualdad y solidaridad, con desafíos y problemas de la democracia como la desigualdad y superación de la pobreza, la equidad de género, la inclusión, la diversidad étnica, cultural y sexual, entre otros."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/filosofia.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/filosofia.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "FG-FILO-4M-OAC-03",
+        "anterior": "Dialogar sobre problemas contemporáneos(2) de la ética y la política, confrontando diversas perspectivas filosóficas y fundamentando visiones personales. (2) Se sugiere problemas relacionados con bioética, género, diversidad sexual, redes sociales y privacidad, inteligencia artificial, entre otros que se estime pertinentes.",
+        "nuevo": "Dialogar sobre problemas contemporáneos2 de la ética y la política, confrontando diversas perspectivas filosóficas y fundamentando visiones personales."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/ingles.json": {
+    "oa": 4,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/ingles.json": {
+    "oa": 4,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/matematica.json": {
+    "oa": 4,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/matematica.json": {
+    "oa": 4,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/educacion_fisica_y_salud_1.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/educacion_fisica_y_salud_1.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/educacion_fisica_y_salud_2.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/educacion_fisica_y_salud_2.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}

@@ -1,1 +1,160 @@
-{"metadata":{"nivel":"Básica","curso":"4° Básico","fuente":"Currículum Nacional - MINEDUC Chile","base_curricular":"Bases Curriculares 1° a 6° Básico","estado_verificacion":"verificado_oficial","alcance_verificacion":["oa_contenido"],"fecha_consulta":"2026-07-17","nota":"Los OA de contenido fueron cotejados con la página oficial vigente de Currículum Nacional. La agrupación siguiente corresponde a ejes curriculares y no inventa unidades del programa de estudio.","asignatura":"Orientación","source_url":"https://www.curriculumnacional.cl/curriculum/1o-6o-basico/orientacion/4-basico"},"objetivos_habilidad":[],"objetivos_actitud":[],"unidades":[{"numero":1,"id":"eje-crecimiento-personal","nombre":"Crecimiento personal","tipo_agrupacion":"eje_curricular","oa":[{"id":"OR4B-OA-01","codigo_oficial":"OR04 OA 01","descripcion":"Observar, describir y valorar sus características, habilidades y fortalezas (en lo familiar, afectivo, académico y social, entre otros) y proponerse acciones concretas para los aspectos que requiera superar.","eje":"Crecimiento personal"},{"id":"OR4B-OA-02","codigo_oficial":"OR04 OA 02","descripcion":"Identificar y aceptar sus propias emociones y las de los demás y practicar estrategias personales de manejo emocional (por ejemplo, esperar un tiempo, escuchar al otro y considerar su impacto en los demás).","eje":"Crecimiento personal"},{"id":"OR4B-OA-03","codigo_oficial":"OR04 OA 03","descripcion":"Reconocer y valorar la sexualidad como expresión de amor, vínculo e intimidad entre dos personas y como gestora de su propia vida.","eje":"Crecimiento personal"},{"id":"OR4B-OA-04","codigo_oficial":"OR04 OA 04","descripcion":"Reconocer y valorar el proceso de desarrollo afectivo y sexual, describiendo los cambios físicos y afectivos que ocurren en la pubertad y respetar los diferentes ritmos de desarrollo entre sus pares.","eje":"Crecimiento personal"},{"id":"OR4B-OA-05","codigo_oficial":"OR04 OA 05","descripcion":"Identificar y practicar en forma autónoma conductas protectoras y de autocuidado en relación a: rutinas de higiene; actividades de descanso, recreación y actividad física; hábitos de alimentación; resguardo del cuerpo y la intimidad; la entrega de información personal; situaciones de potencial abuso; consumo de drogas.","eje":"Crecimiento personal"}]},{"numero":2,"id":"eje-relaciones-interpersonales","nombre":"Relaciones interpersonales","tipo_agrupacion":"eje_curricular","oa":[{"id":"OR4B-OA-06","codigo_oficial":"OR04 OA 06","descripcion":"Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como: actuar en forma empática (poniéndose en el lugar del otro); utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor); evitar y rechazar toda forma de violencia y discriminación ya sea por etnias, género, religión, nacionalidad, etc.; respetar el derecho de todos a expresar opiniones y pensar diferente; prestar ayuda especialmente a quien lo necesite; respetar el ambiente de aprendizaje.","eje":"Relaciones interpersonales"},{"id":"OR4B-OA-07","codigo_oficial":"OR04 OA 07","descripcion":"Resolver conflictos entre pares en forma guiada, y aplicar estrategias diversas de resolución de problemas, tales como escuchar, describir los sentimientos del otro y buscar un acuerdo que satisfaga a ambas partes.","eje":"Relaciones interpersonales"}]},{"numero":3,"id":"eje-participacion-pertenencia","nombre":"Participación y pertenencia","tipo_agrupacion":"eje_curricular","oa":[{"id":"OR4B-OA-08","codigo_oficial":"OR04 OA 08","descripcion":"Participar en forma guiada en la comunidad escolar y en la organización del curso: proponiendo y aceptando iniciativas y asumiendo responsabilidades; estableciendo acuerdos a través del diálogo y de la toma de decisiones democrática; respetando los derechos de los demás en la distribución de roles y responsabilidades.","eje":"Participación y pertenencia"}]},{"numero":4,"id":"eje-trabajo-escolar","nombre":"Trabajo escolar","tipo_agrupacion":"eje_curricular","oa":[{"id":"OR4B-OA-09","codigo_oficial":"OR04 OA 09","descripcion":"Manifestar hábitos y actitudes de esfuerzo e interés que favorezcan el aprendizaje, como: asistir puntualmente a clases y cumplir a tiempo con los trabajos pedidos; organizar su tiempo y sus útiles; respetar el estudio y el trabajo de otros; evitar el plagio y la copia; preguntar y buscar información sobre temas de su interés; desarrollar actividades en relación a sus propios intereses.","eje":"Trabajo escolar"}]}]}
+{
+  "metadata": {
+    "nivel": "Básica",
+    "curso": "4° Básico",
+    "fuente": "Currículum Nacional - MINEDUC Chile",
+    "base_curricular": "Bases Curriculares 1° a 6° Básico",
+    "estado_verificacion": "verificado_oficial",
+    "alcance_verificacion": [
+      "oa_contenido"
+    ],
+    "fecha_consulta": "2026-07-17",
+    "nota": "Los OA de contenido fueron cotejados con la página oficial vigente de Currículum Nacional. La agrupación siguiente corresponde a ejes curriculares y no inventa unidades del programa de estudio.",
+    "asignatura": "Orientación",
+    "source_url": "https://www.curriculumnacional.cl/curriculum/1o-6o-basico/orientacion/4-basico"
+  },
+  "objetivos_habilidad": [],
+  "objetivos_actitud": [],
+  "unidades": [
+    {
+      "numero": 1,
+      "id": "eje-crecimiento-personal",
+      "nombre": "Crecimiento personal",
+      "tipo_agrupacion": "eje_curricular",
+      "oa": [
+        {
+          "id": "OR4B-OA-01",
+          "codigo_oficial": "OR04 OA 01",
+          "descripcion": "Observar, describir y valorar sus características, habilidades y fortalezas (en lo familiar, afectivo, académico y social, entre otros) y proponerse acciones concretas para los aspectos que requiera superar.",
+          "eje": "Crecimiento personal",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "OR4B-OA-02",
+          "codigo_oficial": "OR04 OA 02",
+          "descripcion": "Identificar y aceptar sus propias emociones y las de los demás y practicar estrategias personales de manejo emocional (por ejemplo, esperar un tiempo, escuchar al otro y considerar su impacto en los demás).",
+          "eje": "Crecimiento personal",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "OR4B-OA-03",
+          "codigo_oficial": "OR04 OA 03",
+          "descripcion": "Reconocer y valorar la sexualidad como expresión de amor, vínculo e intimidad entre dos personas y como gestora de su propia vida.",
+          "eje": "Crecimiento personal",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "OR4B-OA-04",
+          "codigo_oficial": "OR04 OA 04",
+          "descripcion": "Reconocer y valorar el proceso de desarrollo afectivo y sexual, describiendo los cambios físicos y afectivos que ocurren en la pubertad y respetar los diferentes ritmos de desarrollo entre sus pares.",
+          "eje": "Crecimiento personal",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "OR4B-OA-05",
+          "codigo_oficial": "OR04 OA 05",
+          "descripcion": "Identificar y practicar en forma autónoma conductas protectoras y de autocuidado en relación a:\n- rutinas de higiene\n- actividades de descanso, recreación y actividad física\n- hábitos de alimentación\n- resguardo del cuerpo y la intimidad\n- la entrega de información personal\n- situaciones de potencial abuso\n- consumo de drogas",
+          "eje": "Crecimiento personal",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "id": "eje-relaciones-interpersonales",
+      "nombre": "Relaciones interpersonales",
+      "tipo_agrupacion": "eje_curricular",
+      "oa": [
+        {
+          "id": "OR4B-OA-06",
+          "codigo_oficial": "OR04 OA 06",
+          "descripcion": "Manifestar actitudes de solidaridad y respeto, que favorezcan la convivencia, como:\n- actuar en forma empática (poniéndose en el lugar del otro)\n- utilizar un buen trato (por ejemplo, saludar, despedirse, pedir por favor)\n- evitar y rechazar toda forma de violencia y discriminación, ya sea por etnias, género, religión, nacionalidad, etc.\n- respetar el derecho de todos a expresar opiniones y ser diferente\n- prestar ayuda especialmente a quien lo necesite\n- respetar el ambiente de aprendizaje",
+          "eje": "Relaciones interpersonales",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "OR4B-OA-07",
+          "codigo_oficial": "OR04 OA 07",
+          "descripcion": "Resolver conflictos entre pares en forma guiada y aplicando estrategias diversas de resolución de problemas, tales como escuchar, describir los sentimientos del otro y buscar un acuerdo que satisfaga a ambas partes.",
+          "eje": "Relaciones interpersonales",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 397,
+            "pagina_impresa": 395,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "id": "eje-participacion-pertenencia",
+      "nombre": "Participación y pertenencia",
+      "tipo_agrupacion": "eje_curricular",
+      "oa": [
+        {
+          "id": "OR4B-OA-08",
+          "codigo_oficial": "OR04 OA 08",
+          "descripcion": "Participar en forma guiada en la comunidad escolar y en la organización del curso:\n- proponiendo y aceptando iniciativas, y asumiendo responsabilidades\n- estableciendo acuerdos a través del diálogo y de la toma de decisiones democráticas\n- respetando los derechos de los demás en la distribución de roles y responsabilidades",
+          "eje": "Participación y pertenencia",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 398,
+            "pagina_impresa": 396,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "id": "eje-trabajo-escolar",
+      "nombre": "Trabajo escolar",
+      "tipo_agrupacion": "eje_curricular",
+      "oa": [
+        {
+          "id": "OR4B-OA-09",
+          "codigo_oficial": "OR04 OA 09",
+          "descripcion": "Manifestar hábitos y actitudes de esfuerzo e interés que favorezcan el aprendizaje, como:\n- asistir puntualmente a clases y cumplir a tiempo con los trabajos pedidos\n- organizar su tiempo y sus útiles\n- respetar el estudio y el trabajo de otros\n- evitar el plagio y la copia\n- preguntar y buscar información sobre temas de su interés\n- desarrollar actividades en relación a sus propios intereses",
+          "eje": "Trabajo escolar",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 398,
+            "pagina_impresa": 396,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
+      ]
+    }
+  ]
+}

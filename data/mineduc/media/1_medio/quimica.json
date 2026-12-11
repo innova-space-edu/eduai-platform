@@ -35,7 +35,13 @@
         2987
       ],
       "id": "1-ciencias_naturales-OAH-a",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "b",
@@ -46,7 +52,13 @@
         2989
       ],
       "id": "1-ciencias_naturales-OAH-b",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "c",
@@ -90,7 +102,13 @@
         3003
       ],
       "id": "1-ciencias_naturales-OAH-f",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "g",
@@ -112,7 +130,13 @@
         3008
       ],
       "id": "1-ciencias_naturales-OAH-h",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "i",
@@ -123,7 +147,13 @@
         3010
       ],
       "id": "1-ciencias_naturales-OAH-i",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 158,
+        "pagina_impresa": 156,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "j",
@@ -156,7 +186,13 @@
         3032
       ],
       "id": "1-ciencias_naturales-OAH-l",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 159,
+        "pagina_impresa": 157,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "m",
@@ -167,7 +203,13 @@
         3033
       ],
       "id": "1-ciencias_naturales-OAH-m",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 159,
+        "pagina_impresa": 157,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     }
   ],
   "objetivos_actitud": [],
@@ -188,7 +230,13 @@
           ],
           "codigo_oficial": "CN1M OA 17",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-17"
+          "id": "CN1M-OA-17",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 162,
+            "pagina_impresa": 160,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 18,
@@ -200,7 +248,13 @@
           ],
           "codigo_oficial": "CN1M OA 18",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-18"
+          "id": "CN1M-OA-18",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 162,
+            "pagina_impresa": 160,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 19,
@@ -212,7 +266,13 @@
           ],
           "codigo_oficial": "CN1M OA 19",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-19"
+          "id": "CN1M-OA-19",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 162,
+            "pagina_impresa": 160,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 20,
@@ -224,7 +284,13 @@
           ],
           "codigo_oficial": "CN1M OA 20",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/1-medio",
-          "id": "CN1M-OA-20"
+          "id": "CN1M-OA-20",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 162,
+            "pagina_impresa": 160,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }

@@ -8,9 +8,13 @@
     "base_curricular": "Propuesta curricular Inglés 3° básico",
     "estado_verificacion": "verificado_propuesta_oficial",
     "caracter_documento": "propuesta_curricular",
-    "alcance_verificacion": ["oa_contenido"],
+    "alcance_verificacion": [
+      "oa_contenido"
+    ],
     "fecha_consulta": "2026-07-17",
-    "nota": "Los catorce OA fueron cotejados con la propuesta curricular oficial publicada por MINEDUC. No corresponde a una base curricular obligatoria."
+    "nota": "Propuesta curricular MINEDUC, no base obligatoria. Texto reconciliado con matriz de progresión 1°–4° del documento de 3° básico adjunto, páginas 206–214. Se conservan incluso erratas de la matriz; las variantes y los indicadores de cada unidad se consultan en su programa específico.",
+    "fecha_cotejo_pdf": "2026-12-11",
+    "nota_propuesta_unidades": "Cuatro unidades de la propuesta curricular adjunta. Una muestra ministerial por OA y unidad; no equivale a cobertura exhaustiva de indicadores."
   },
   "objetivos_habilidad": [],
   "objetivos_actitud": [],
@@ -21,11 +25,296 @@
       "nombre": "Comprensión oral",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-01","codigo_oficial":"EN03 OA 01","descripcion":"Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como: rimas y chants; canciones; cuentos; diálogos.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-02","codigo_oficial":"EN03 OA 02","descripcion":"Comprender textos orales relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y que contengan las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-03","codigo_oficial":"EN03 OA 03","descripcion":"Demostrar comprensión de textos orales: identificando personajes, objetos y animales -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-; siguiendo instrucciones simples; identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido. Identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/-/z/, /w/-/th/.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-04","codigo_oficial":"EN03 OA 04","descripcion":"Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; hacer conexiones con conocimientos previos; relacionar el texto con imágenes; focalizar la atención en palabras clave.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-05","codigo_oficial":"EN03 OA 05","descripcion":"Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de: dibujos y representaciones (figuras); mímicas y acciones; dramatizaciones; palabras o frases escritas.","eje":"Comprensión oral"}
+        {
+          "id": "EN3B-OA-01",
+          "codigo_oficial": "EN03 OA 01",
+          "descripcion": "Comprender textos leídos por un adulto o en formato audiovisual, como:\n- rimas y chants\n- canciones\n- cuentos\n- diálogos\n- textos informativos",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 206,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-01-IE-MIN-U1-01",
+              "texto": "Repiten y dramatizan un diálogo simple y breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-01-IE-MIN-U2-01",
+              "texto": "Repiten y dramatizan un diálogo simple y breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 84,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-01-IE-MIN-U3-01",
+              "texto": "Siguen, repiten y cantan rimas, chants y canciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 127,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-01-IE-MIN-U4-01",
+              "texto": "Repiten y dramatizan un diálogo simple y breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 164,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-02",
+          "codigo_oficial": "EN03 OA 02",
+          "descripcion": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- compartir información personal\n- describir\n- expresar cantidades en números hasta el treinta\n- dar información y preguntar acerca de gustos, habilidades, la vestimenta\n- preguntar y expresar horas exactas",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 206,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-02-IE-MIN-U1-01",
+              "texto": "Responden a preguntas acerca de información personal.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-02-IE-MIN-U2-01",
+              "texto": "Identifican palabras que nombran animales en los textos escuchados.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 84,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-02-IE-MIN-U3-01",
+              "texto": "Identifican cantidades en números hasta el treinta.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 127,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-02-IE-MIN-U4-01",
+              "texto": "Responden preguntas acerca de la hora.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 164,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-03",
+          "codigo_oficial": "EN03 OA 03",
+          "descripcion": "Demostrar comprensión de textos orales, identificando:\n- ideas generales e información explícita relacionada con personajes, objetos y lugares\n- palabras de vocabulario aprendido y expresiones de uso frecuente\n- sonidos propios del inglés que pueden interferir con la comprensión, como /b/, /v/, /d/, /r/ y /t/",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 207,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-03-IE-MIN-U1-01",
+              "texto": "Identifican información explícita del texto, como nombres de personajes, lugares u objetos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-03-IE-MIN-U2-01",
+              "texto": "Identifican información explícita del texto como nombres de personajes, animales o lugares.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 84,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-03-IE-MIN-U3-01",
+              "texto": "Identifican sonido inicial /r/ como en rug, room, radio.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-03-IE-MIN-U4-01",
+              "texto": "Identifican horas en punto y horarios de comidas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 165,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-04",
+          "codigo_oficial": "EN03 OA 04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones sobre la base de conocimientos previos\n- relacionar el texto con imágenes\n- focalizar atención en palabras clave\n- visualizar diferentes aspectos del texto\n- verificar predicciones",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 207,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-04-IE-MIN-U1-01",
+              "texto": "Siguen un texto oral como cuento o diálogo con el apoyo de imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 42,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-04-IE-MIN-U2-01",
+              "texto": "Verifican predicciones con el apoyo del docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 85,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-04-IE-MIN-U3-01",
+              "texto": "Ordenan imágenes de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-04-IE-MIN-U4-01",
+              "texto": "Ordenan imágenes de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 165,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-05",
+          "codigo_oficial": "EN03 OA 05",
+          "descripcion": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- mímica y acciones\n- dramatizaciones\n- frases u oraciones escritas",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 208,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-05-IE-MIN-U1-01",
+              "texto": "Describen, por medio de palabras o frases, sus representaciones de lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 42,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-05-IE-MIN-U2-01",
+              "texto": "Describen, por medio de palabras o frases, sus representaciones de lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 85,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-05-IE-MIN-U3-01",
+              "texto": "Describen sus representaciones de lo escuchado con frases u oraciones simples,.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-05-IE-MIN-U4-01",
+              "texto": "Describen, por medio de frases u oraciones simples, sus representaciones de lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 165,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        }
       ]
     },
     {
@@ -34,10 +323,238 @@
       "nombre": "Comprensión de lectura",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-06","codigo_oficial":"EN03 OA 06","descripcion":"Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando: ideas generales del texto; personajes y acciones; vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want...; Here!).","eje":"Comprensión de lectura"},
-        {"id":"EN3B-OA-07","codigo_oficial":"EN03 OA 07","descripcion":"Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y con las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.","eje":"Comprensión de lectura"},
-        {"id":"EN3B-OA-08","codigo_oficial":"EN03 OA 08","descripcion":"Leer y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; establecer relaciones con conocimientos previos; relacionar el texto con las imágenes que lo acompañan; releer o leer a otros en voz alta, dibujar o recontar con ayuda.","eje":"Comprensión de lectura"},
-        {"id":"EN3B-OA-09","codigo_oficial":"EN03 OA 09","descripcion":"Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de: ilustraciones y representaciones (figuras); dramatizaciones; palabras o frases escritas.","eje":"Comprensión de lectura"}
+        {
+          "id": "EN3B-OA-06",
+          "codigo_oficial": "EN03 OA 06",
+          "descripcion": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, canciones, invitaciones, tarjetas de saludo, menús, instrucciones, diálogos y textos informativos, en formato digital o impreso, identificando:\n- ideas generales\n- información explícita asociada a personajes y sus acciones, objetos y lugares vocabulario aprendido, palabras conocidas y expresiones de uso frecuente (Por ejemplo: When’s your birthday? I love pizza!)",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 208,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-06-IE-MIN-U1-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 43,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-06-IE-MIN-U2-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 85,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-06-IE-MIN-U3-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-06-IE-MIN-U4-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 166,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-07",
+          "codigo_oficial": "EN03 OA 07",
+          "descripcion": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- compartir información personal\n- describir\n- expresar cantidades en números hasta el treinta\n- dar información y preguntar acerca de gustos, habilidades, la vestimenta\n- preguntar y expresar horas exactas",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 209,
+            "pagina_impresa": 209,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-07-IE-MIN-U1-01",
+              "texto": "Identifican información personal en los textos, como nombre, apellido, mes del cumpleaños.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 43,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-07-IE-MIN-U2-01",
+              "texto": "Reconocen animales de acuerdo a sus descripciones y características.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 86,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-07-IE-MIN-U3-01",
+              "texto": "Reconocen ubicación de objetos de acuerdo a lo leído.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 129,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-07-IE-MIN-U4-01",
+              "texto": "Reconocen preguntas, frases y expresiones acerca de la hora.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 166,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-08",
+          "codigo_oficial": "EN03 OA 08",
+          "descripcion": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones\n- establecer relaciones con conocimientos previos\n- visualizar diferentes aspectos del texto\n- releer, leer a otros en voz alta, recontar con ayuda verificar predicciones",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 209,
+            "pagina_impresa": 209,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-08-IE-MIN-U1-01",
+              "texto": "Asocian imágenes con información del texto, como personajes, acciones, eventos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 43,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-08-IE-MIN-U2-01",
+              "texto": "Asocian imágenes con información del texto como personajes, acciones, eventos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 86,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-08-IE-MIN-U3-01",
+              "texto": "Verifican sus predicciones con el apoyo del docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 129,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-08-IE-MIN-U4-01",
+              "texto": "Asocian imágenes con información del texto, como personajes, acciones, eventos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 167,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-09",
+          "codigo_oficial": "EN03 OA 09",
+          "descripcion": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- dramatizaciones\n- palabras y frases escritas",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 210,
+            "pagina_impresa": 210,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-09-IE-MIN-U1-01",
+              "texto": "Dramatizan alguna rima o parte de un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 44,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-09-IE-MIN-U2-01",
+              "texto": "Dramatizan alguna rima o parte de un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-09-IE-MIN-U3-01",
+              "texto": "Dramatizan alguna rima, diálogo o parte de un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 129,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-09-IE-MIN-U4-01",
+              "texto": "Dramatizan alguna rima, diálogo o cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 167,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        }
       ]
     },
     {
@@ -46,9 +563,180 @@
       "nombre": "Expresión oral",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-10","codigo_oficial":"EN03 OA 10","descripcion":"Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés: identificar los sonidos /w/, /th/ en particular y /s/-/z/ en particular.","eje":"Expresión oral"},
-        {"id":"EN3B-OA-11","codigo_oficial":"EN03 OA 11","descripcion":"Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital; usando vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: How do you say?? I'm?).","eje":"Expresión oral"},
-        {"id":"EN3B-OA-12","codigo_oficial":"EN03 OA 12","descripcion":"Expresarse oralmente con el apoyo del docente para: compartir información personal; expresar habilidad y cantidades hasta el veinte; identificar y describir animales, comida, ocupaciones y lugares (en la escuela); expresar prohibición; solicitar y dar información sobre comida y ubicación de objetos; describir acciones que ocurren al momento de hablar.","eje":"Expresión oral"}
+        {
+          "id": "EN3B-OA-10",
+          "codigo_oficial": "EN03 OA 10",
+          "descripcion": "Reproducir chants, canciones, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés e identificar los sonidos /b/,/v/,/d/,/r/ y /t/ en particular.",
+          "eje": "Expresión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 210,
+            "pagina_impresa": 210,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-10-IE-MIN-U1-01",
+              "texto": "Reproducen y cantan rimas, canciones y chants junto al docente en la clase.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 44,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-10-IE-MIN-U2-01",
+              "texto": "Reproducen diálogos de dos o tres intercambios.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-10-IE-MIN-U3-01",
+              "texto": "Reproducen diálogos de dos o tres intercambios.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 130,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-10-IE-MIN-U4-01",
+              "texto": "Reproducen diálogos de dos o tres intercambios.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 167,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-11",
+          "codigo_oficial": "EN03 OA 11",
+          "descripcion": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples acerca de temas conocidos o de otras asignaturas:\n- usando el apoyo de objetos, gestos e imágenes impresas o en formato digital\n- usando vocabulario aprendido y expresiones de uso frecuente (Por ejemplo: My surname is…; I’m… years old)",
+          "eje": "Expresión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 210,
+            "pagina_impresa": 210,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-11-IE-MIN-U1-01",
+              "texto": "Utilizan algún apoyo en sus presentaciones, como objetos, imágenes, música u otros.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 45,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-11-IE-MIN-U2-01",
+              "texto": "Presentan información acerca de un tema de su interés por medio de dos o tres oraciones simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-11-IE-MIN-U3-01",
+              "texto": "Deletrean palabras de vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 130,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-11-IE-MIN-U4-01",
+              "texto": "Deletrean palabras de vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 168,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-12",
+          "codigo_oficial": "EN03 OA 12",
+          "descripcion": "Expresarse oralmente (en diálogos o exposiciones preparadas) para:\n- compartir información personal; por ejemplo: What’s your surname? It’s…; I have a dog\n- describir y hacer referencia a ubicación de objetos; por ejemplo: It has a long tail; It’s big; Where is the ball? It’s next to the table\n- expresar cantidades en números hasta el treinta; por ejemplo: There are twenty pencils\n- expresarse y preguntar acerca de gustos, habilidades y la vestimenta; por ejemplo: Do you like soup? Yes, I do; I like apples and bananas; Can you jump? Yes, I can; What’s he wearing? He’s wearing a jacket\n- preguntar y decir horas exactas; por ejemplo: What time is it? It’s 7:00 o’clock.",
+          "eje": "Expresión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 211,
+            "pagina_impresa": 211,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-12-IE-MIN-U1-01",
+              "texto": "Hacen referencia a números y cantidades en sus interacciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 45,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-12-IE-MIN-U2-01",
+              "texto": "Deletrean palabras de vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-12-IE-MIN-U3-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-12-IE-MIN-U4-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        }
       ]
     },
     {
@@ -57,8 +745,180 @@
       "nombre": "Expresión escrita",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-13","codigo_oficial":"EN03 OA 13","descripcion":"Escribir (por ejemplo: copiar o completar) palabras y oraciones simples de acuerdo a un modelo, acerca de temas conocidos o de otras asignaturas.","eje":"Expresión escrita"},
-        {"id":"EN3B-OA-14","codigo_oficial":"EN03 OA 14","descripcion":"Escribir, sobre la base de imágenes, para: identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; expresar sentimientos; expresar cantidades en números hasta el veinte; describir ubicación de objetos y acciones que ocurren al momento de hablar.","eje":"Expresión escrita"}
+        {
+          "id": "EN3B-OA-13",
+          "codigo_oficial": "EN03 OA 13",
+          "descripcion": "Escribir (por ejemplo: completar o responder preguntas), de acuerdo a un modelo y con apoyo de imágenes y vocabulario dado, textos tales como oraciones, invitaciones y diálogos de dos o tres intercambios acerca de temas conocidos o de otras asignaturas.",
+          "eje": "Expresión escrita",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 212,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-13-IE-MIN-U1-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 45,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-13-IE-MIN-U2-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-13-IE-MIN-U3-01",
+              "texto": "Escriben números del 1 al 30 en oraciones o listas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-13-IE-MIN-U4-01",
+              "texto": "Escriben nombres de alimentos con el apoyo de imágenes; por ejemplo: pizza, banana, hotdog, salad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-14",
+          "codigo_oficial": "EN03 OA 14",
+          "descripcion": "Escribir para:\n- compartir información personal; por ejemplo: What’s your surname? It’s …; I have a dog\n- describir y hacer referencia a ubicación de objetos; por ejemplo: It has a long tail; It’s big; The giraffe is tall; The book is next to the table\n- expresar gustos, habilidades, características de la vestimenta; por ejemplo: I like fruit and salad; I can jump; the tiger can’t fly; He’s wearing a green jacket\n- decir horas exactas; por ejemplo: It’s 7:00 o’clock\n- expresar cantidades en números hasta el treinta; por ejemplo: I’m ten years old; I have two dogs",
+          "eje": "Expresión escrita",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 213,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-14-IE-MIN-U1-01",
+              "texto": "Escriben cantidades en números del 1 al 30.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 46,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-14-IE-MIN-U2-01",
+              "texto": "Completan oraciones referidas a posesiones; por ejemplo: I have a dog.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-14-IE-MIN-U3-01",
+              "texto": "Completan un texto, identificando y copiando palabras dadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-14-IE-MIN-U4-01",
+              "texto": "Completan un texto, identificando y copiando palabras dadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        },
+        {
+          "id": "EN3B-OA-15",
+          "codigo_oficial": "EN03 OA 15",
+          "eje": "Expresión escrita",
+          "descripcion": "Planificar, escribir, revisar y publicar textos muy breves y simples, recurriendo a apoyo del docente, de imágenes, organizadores gráficos, modelos, diccionario de imágenes (picture dictionary) y de herramientas como el procesador de textos8, para demostrar conocimiento y uso del vocabulario y expresiones de uso frecuente aprendidos.",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 214,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-15-IE-MIN-U1-01",
+              "texto": "Hacen dibujos o completan un esquema",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 46,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-15-IE-MIN-U2-01",
+              "texto": "Leen los textos que han escrito, propios y de compañeros de la clase.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-15-IE-MIN-U3-01",
+              "texto": "Hacen dibujos o completan un esquema sobre el que escribirán una o dos oraciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-15-IE-MIN-U4-01",
+              "texto": "Hacen dibujos o completan un esquema sobre el que escribirán dos o tres oraciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
+        }
       ]
     }
   ]

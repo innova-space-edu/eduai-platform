@@ -1,0 +1,49 @@
+{
+  "data/mineduc/basica/7_basico/educacion_fisica_y_salud.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "EF07 OA 01",
+        "anterior": "Aplicar, combinar y ajustar las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (atletismo, gimnasia artística, entre otros).\n- Un deporte de oposición (tenis, bádminton, entre otros).\n- Un deporte de colaboración (escalada, vóleibol duplas, entre otros).\n- Un deporte de oposición/colaboración (básquetbol, hándbol, hockey, entre otros).\n- Una danza (folclórica, moderna, entre otras).",
+        "nuevo": "Aplicar, combinar y ajustar las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (atletismo, gimnasia artística, entre otros).\n- Un deporte de oposición (tenis, bádminton, entre otros).\n- Un deporte de colaboración (escalada, remo, entre otros).\n- Un deporte de oposición/colaboración (básquetbol, hándbol, hockey, entre otros).\n- Una danza (folclórica, moderna, entre otras)."
+      },
+      {
+        "codigo": "EF07 OA 02",
+        "anterior": "Seleccionar y aplicar estrategias y tácticas específicas para la resolución de problemas durante la práctica de juegos o deportes; por ejemplo: ubicar la pelota lejos de un contrincante, utilizar los espacios para recibir un objeto sin oponentes, aplicar un sistema de juego (uno contra uno, tres contra tres, entre otros), entre otros.",
+        "nuevo": "Seleccionar y aplicar estrategias y tácticas específicas para la resolución de problemas durante la práctica de juegos o deportes; por ejemplo: ubicar la pelota lejos de un contrincante, utilizar los espacios para recibir un objeto sin oponentes, aplicar un sistema de juego (uno contra uno, tres contra tres, etc.), entre otros."
+      },
+      {
+        "codigo": "EF07 OA 04",
+        "anterior": "Practicar regularmente una variedad de actividades físicas alternativas y/o deportivas en diferentes entornos, aplicando conductas de autocuidado y seguridad, como realizar al menos 30 minutos diarios de actividades físicas de su interés, evitar el consumo de drogas, tabaco y alcohol, ejecutar un calentamiento, aplicar reglas y medidas de seguridad, hidratarse con agua de forma permanente, entre otras.",
+        "nuevo": "Practicar regularmente una variedad de actividades físicas alternativas y/o deportivas, en diferentes entornos, aplicando conductas de autocuidado y seguridad, como realizar al menos 30 minutos diarios de actividades físicas de su interés; evitar el consumo de drogas, tabaco y alcohol; ejecutar un calentamiento; aplicar reglas y medidas de seguridad; hidratarse con agua de forma permanente; entre otras."
+      },
+      {
+        "codigo": "EF07 OA 05",
+        "anterior": "Participar en una variedad actividades físicas y/o deportivas de su interés y que se desarrollan en su comunidad escolar y/o en su entorno; por ejemplo:\n- Integrarse en talleres de actividades físicas y/o deportivas extraprogramáticas que se desarrollan en su comunidad y/o entorno.\n- Asumir variados roles en la participación y promoción de una vida activa.\n- Utilizar los entornos cercanos para realizar alguna actividad física y/o deportiva (plazas, parques, entre otros).",
+        "nuevo": "Participar en una variedad actividades físicas y/o deportivas de su interés y que se desarrollan en su comunidad escolar y/o en su entorno; por ejemplo:\n- Integrarse en talleres extraprogramáticos de actividades físicas y/o deportivas que se desarrollan en su comunidad y/o entorno.\n- Asumir variados roles en la participación y promoción de una vida activa.\n- Utilizar los entornos cercanos para realizar alguna actividad física y/o deportiva (plazas, parques, entre otros)."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/educacion_fisica_y_salud.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/educacion_fisica_y_salud.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/2_medio/educacion_fisica_y_salud.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "EF2M OA 01",
+        "anterior": "Perfeccionar y aplicar con precisión las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (gimnasia rítmica, natación, entre otros).\n- Un deporte de oposición (bádminton, tenis de mesa, entre otros).\n- Un deporte de colaboración (kayak, escalada, entre otros).\n- Un deporte de oposición/colaboración (fútbol, vóleibol, rugby, entre otros).\n- Una danza (folclórica, popular, entre otras).",
+        "nuevo": "Perfeccionar y aplicar con precisión las habilidades motrices específicas de locomoción, manipulación y estabilidad en, al menos:\n- Un deporte individual (gimnasia rítmica, natación, entre otros).\n- Un deporte de oposición (bádminton, tenis de mesa, entre otros).\n- Un deporte de colaboración (kayak, escalada, entre otros).\n- Un deporte de oposición/colaboración (fútbol, vóleibol, rugby, entre otros) .\n- Una danza (folclórica, popular, entre otras)."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}

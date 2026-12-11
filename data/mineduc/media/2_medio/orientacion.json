@@ -42,11 +42,17 @@
           ],
           "codigo_oficial": "OR2M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-01"
+          "id": "OR2M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 366,
+            "pagina_impresa": 364,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
-          "descripcion": "Analizar de manera fundamentada temáticas y situaciones relacionadas con la sexualidad y los vínculos afectivos, en función de valores como el respeto hacia todo ser humano, la responsabilidad y el cuidado de sí mismos y de los demás, considerando el resguardo de la salud, la intimidad, la integridad física y emocional.",
+          "descripcion": "Analizar de manera fundamentada temáticas y situaciones relacionadas con la sexualidad y los vínculos afectivos, en función de valores como el respeto hacia todo ser humano, la responsabilidad y el cuidado de sí mismos y de los demás, considerando el resg uardo de la salud, la intimidad, la integridad física y emocional.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             226,
@@ -54,7 +60,13 @@
           ],
           "codigo_oficial": "OR2M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-02"
+          "id": "OR2M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 366,
+            "pagina_impresa": 364,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -74,7 +86,13 @@
           ],
           "codigo_oficial": "OR2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-03"
+          "id": "OR2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 366,
+            "pagina_impresa": 364,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -86,7 +104,13 @@
           ],
           "codigo_oficial": "OR2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-04"
+          "id": "OR2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 366,
+            "pagina_impresa": 364,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -106,11 +130,17 @@
           ],
           "codigo_oficial": "OR2M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-05"
+          "id": "OR2M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 366,
+            "pagina_impresa": 364,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 6,
-          "descripcion": "Discriminar alternativas para la resolución de conflictos en un marco de derechos, que promuevan la búsqueda de acuerdos que beneficien a las partes involucradas y que impliquen el compromiso recíproco.",
+          "descripcion": "Discriminar alternativas para la resolución de conflictos en un marco de derechos que promueva la búsqueda de acuerdos que beneficien a las partes involucradas y que impliquen el compromiso recíproco.",
           "eje": "EJE RELACIONES INTERPERSONALES",
           "referencia_lineas": [
             242,
@@ -118,7 +148,13 @@
           ],
           "codigo_oficial": "OR2M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-06"
+          "id": "OR2M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 366,
+            "pagina_impresa": 364,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -138,11 +174,17 @@
           ],
           "codigo_oficial": "OR2M OA 07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-07"
+          "id": "OR2M-OA-07",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 367,
+            "pagina_impresa": 365,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 8,
-          "descripcion": "Desarrollar iniciativas orientadas a promover el respeto, la justicia, el buen trato, las relaciones pacíficas y el bien común en el propio curso y la comunidad escolar, participando en instancias colectivas, como el Consejo de Curso, órganos de representación estudiantil u otros, de manera colaborativa y democrática, mediante el diálogo y el debate respetuoso ante la diversidad de opiniones.",
+          "descripcion": "Desarrollar iniciativas orientadas a promover el respeto, la justicia, el buen trato, las relaciones pacíficas y el bien común en el propio curso y la comunidad escolar, participando en instancias colectivas, como el Consejo de curso, órganos de representación estudiantil u otros, de manera colaborativa y democrática, mediante el diálogo y el debate respetuoso ante la diversidad de opiniones.",
           "eje": "EJE PARTICIPACIÓN Y PERTENENCIA",
           "referencia_lineas": [
             251,
@@ -150,7 +192,13 @@
           ],
           "codigo_oficial": "OR2M OA 08",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-08"
+          "id": "OR2M-OA-08",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 367,
+            "pagina_impresa": 365,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -170,7 +218,13 @@
           ],
           "codigo_oficial": "OR2M OA 09",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-09"
+          "id": "OR2M-OA-09",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 367,
+            "pagina_impresa": 365,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 10,
@@ -182,7 +236,13 @@
           ],
           "codigo_oficial": "OR2M OA 10",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/orientacion/2-medio",
-          "id": "OR2M-OA-10"
+          "id": "OR2M-OA-10",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 367,
+            "pagina_impresa": 365,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }

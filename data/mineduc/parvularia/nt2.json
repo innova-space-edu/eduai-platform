@@ -33,67 +33,145 @@
             {
               "id": "OAT-01-IA-NT",
               "codigo_oficial": "OAT 01 IA NT",
-              "descripcion": "Comunicar a los demás, emociones y sentimientos tales como: amor, miedo, alegría, ira, que le provocan diversas narraciones o situaciones observadas en forma directa o a través de TICs."
+              "descripcion": "Comunicar a los demás, emociones y sentimientos tales como: amor, miedo, alegría, ira, que le provocan diversas narraciones o situaciones observadas en forma directa o a través de TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-02-IA-NT",
               "codigo_oficial": "OAT 02 IA NT",
-              "descripcion": "Manifestar disposición y confianza para relacionarse con algunos adultos y pares que no son parte del grupo o curso."
+              "descripcion": "Manifestar disposición y confianza para relacionarse con algunos adultos y pares que no son parte del grupo o curso.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-03-IA-NT",
               "codigo_oficial": "OAT 03 IA NT",
-              "descripcion": "Reconocer emociones y sentimientos en otras personas, observadas en forma directa o a través de TICs."
+              "descripcion": "Reconocer emociones y sentimientos en otras personas, observadas en forma directa o a través de TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-04-IA-NT",
               "codigo_oficial": "OAT 04 IA NT",
-              "descripcion": "Expresar sus emociones y sentimientos autorregulándose en función de las necesidades propias, de los demás y las normas de funcionamiento grupal."
+              "descripcion": "Expresar sus emociones y sentimientos autorregulándose en función de las necesidades propias, de los demás y las normas de funcionamiento grupal.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-05-IA-NT",
               "codigo_oficial": "OAT 05 IA NT",
-              "descripcion": "Comunicar sus preferencias, opiniones, ideas, en diversas situaciones cotidianas y juegos."
+              "descripcion": "Comunicar sus preferencias, opiniones, ideas, en diversas situaciones cotidianas y juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-06-IA-NT",
               "codigo_oficial": "OAT 06 IA NT",
-              "descripcion": "Planificar proyectos y juegos, en función de sus ideas e intereses, proponiendo actividades, organizando los recursos, incorporando los ajustes necesarios e iniciándose en la apreciación de sus resultados."
+              "descripcion": "Planificar proyectos y juegos, en función de sus ideas e intereses, proponiendo actividades, organizando los recursos, incorporando los ajustes necesarios e iniciándose en la apreciación de sus resultados.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-07-IA-NT",
               "codigo_oficial": "OAT 07 IA NT",
-              "descripcion": "Comunicar rasgos de su identidad de género, roles (nieta/o, vecino/a, entre otros), sentido de pertenencia y cualidades personales."
+              "descripcion": "Comunicar rasgos de su identidad de género, roles (nieta/o, vecino/a, entre otros), sentido de pertenencia y cualidades personales.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-08-IA-NT",
               "codigo_oficial": "OAT 08 IA NT",
-              "descripcion": "Comunicar sus características identitarias, fortalezas, habilidades y desafíos personales."
+              "descripcion": "Comunicar sus características identitarias, fortalezas, habilidades y desafíos personales.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-09-IA-NT",
               "codigo_oficial": "OAT 09 IA NT",
-              "descripcion": "Cuidar su bienestar personal, llevando a cabo sus prácticas de higiene, alimentación y vestuario, con independencia y progresiva responsabilidad."
+              "descripcion": "Cuidar su bienestar personal, llevando a cabo sus prácticas de higiene, alimentación y vestuario, con independencia y progresiva responsabilidad.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-10-IA-NT",
               "codigo_oficial": "OAT 10 IA NT",
-              "descripcion": "Comunicar a otras personas desafíos alcanzados, identificando acciones que aportaron a su logro y definiendo nuevas metas."
+              "descripcion": "Comunicar a otras personas desafíos alcanzados, identificando acciones que aportaron a su logro y definiendo nuevas metas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-11-IA-NT",
               "codigo_oficial": "OAT 11 IA NT",
-              "descripcion": "Distinguir parámetros establecidos para la regulación de alimentos, tales como: etiquetado de sellos, fechas de vencimiento, entre otros."
+              "descripcion": "Distinguir parámetros establecidos para la regulación de alimentos, tales como: etiquetado de sellos, fechas de vencimiento, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-12-IA-NT",
               "codigo_oficial": "OAT 12 IA NT",
-              "descripcion": "Anticipar acciones y prever algunas situaciones o desafíos que se pueden presentar, en juegos, proyectos, sucesos que experimenta o que observa a través de TICs."
+              "descripcion": "Anticipar acciones y prever algunas situaciones o desafíos que se pueden presentar, en juegos, proyectos, sucesos que experimenta o que observa a través de TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-13-IA-NT",
               "codigo_oficial": "OAT 13 IA NT",
-              "descripcion": "Representar en juegos sociodramáticos, sus pensamientos y experiencias atribuyendo significados a objetos, personas y situaciones."
+              "descripcion": "Representar en juegos sociodramáticos, sus pensamientos y experiencias atribuyendo significados a objetos, personas y situaciones.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 54,
+                "pagina_impresa": 52,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ],
           "oa_contenido": []
@@ -105,57 +183,123 @@
             {
               "id": "OAT-01-CC-NT",
               "codigo_oficial": "OAT 01 CC NT",
-              "descripcion": "Participar en actividades y juegos colaborativos, planificando, acordando estrategias para un propósito común y asumiendo progresivamente responsabilidades en ellos."
+              "descripcion": "Participar en actividades y juegos colaborativos, planificando, acordando estrategias para un propósito común y asumiendo progresivamente responsabilidades en ellos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-02-CC-NT",
               "codigo_oficial": "OAT 02 CC NT",
-              "descripcion": "Participar en actividades solidarias, que integran a las familias, la comunidad educativa y local."
+              "descripcion": "Participar en actividades solidarias, que integran a las familias, la comunidad educativa y local.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-03-CC-NT",
               "codigo_oficial": "OAT 03 CC NT",
-              "descripcion": "Manifestar empatía y solidaridad frente a situaciones que vivencian sus pares, o que observa en textos o TICs, practicando acciones de escucha, apoyo y colaboración."
+              "descripcion": "Manifestar empatía y solidaridad frente a situaciones que vivencian sus pares, o que observa en textos o TICs, practicando acciones de escucha, apoyo y colaboración.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-04-CC-NT",
               "codigo_oficial": "OAT 04 CC NT",
-              "descripcion": "Apreciar el significado que tienen para las personas y las comunidades, diversas manifestaciones culturales que se desarrollan en su entorno."
+              "descripcion": "Apreciar el significado que tienen para las personas y las comunidades, diversas manifestaciones culturales que se desarrollan en su entorno.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-05-CC-NT",
               "codigo_oficial": "OAT 05 CC NT",
-              "descripcion": "Aplicar estrategias pacíficas frente a la resolución de conflictos cotidianos con otros niños y niñas."
+              "descripcion": "Aplicar estrategias pacíficas frente a la resolución de conflictos cotidianos con otros niños y niñas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-06-CC-NT",
               "codigo_oficial": "OAT 06 CC NT",
-              "descripcion": "Respetar normas y acuerdos creados colaborativamente con pares y adultos, para el bienestar del grupo."
+              "descripcion": "Respetar normas y acuerdos creados colaborativamente con pares y adultos, para el bienestar del grupo.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-07-CC-NT",
               "codigo_oficial": "OAT 07 CC NT",
-              "descripcion": "Identificar objetos, comportamientos y situaciones de riesgo que pueden atentar contra su bienestar y seguridad, o la de los demás, proponiendo alternativas para enfrentarlas."
+              "descripcion": "Identificar objetos, comportamientos y situaciones de riesgo que pueden atentar contra su bienestar y seguridad, o la de los demás, proponiendo alternativas para enfrentarlas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-08-CC-NT",
               "codigo_oficial": "OAT 08 CC NT",
-              "descripcion": "Comprender que algunas de sus acciones y decisiones respecto al desarrollo de juegos y proyectos colectivos, influyen en las de sus pares."
+              "descripcion": "Comprender que algunas de sus acciones y decisiones respecto al desarrollo de juegos y proyectos colectivos, influyen en las de sus pares.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-09-CC-NT",
               "codigo_oficial": "OAT 09 CC NT",
-              "descripcion": "Reconocer, y progresivamente hacer respetar el derecho a expresarse libremente, a ser escuchado y a que su opinión sea tomada en cuenta."
+              "descripcion": "Reconocer, y progresivamente hacer respetar el derecho a expresarse libremente, a ser escuchado y a que su opinión sea tomada en cuenta.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-10-CC-NT",
               "codigo_oficial": "OAT 10 CC NT",
-              "descripcion": "Reconocer progresivamente requerimientos esenciales de las prácticas de convivencia democrática, tales como: escucha de opiniones divergentes, el respeto por los demás, de los turnos, de los acuerdos de las mayorías."
+              "descripcion": "Reconocer progresivamente requerimientos esenciales de las prácticas de convivencia democrática, tales como: escucha de opiniones divergentes, el respeto por los demás, de los turnos, de los acuerdos de las mayorías.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-11-CC-NT",
               "codigo_oficial": "OAT 11 CC NT",
-              "descripcion": "Apreciar la diversidad de las personas y sus formas de vida, tales como: singularidades fisonómicas, lingüísticas, religiosas, de género, entre otras."
+              "descripcion": "Apreciar la diversidad de las personas y sus formas de vida, tales como: singularidades fisonómicas, lingüísticas, religiosas, de género, entre otras.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 60,
+                "pagina_impresa": 58,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ],
           "oa_contenido": []
@@ -167,47 +311,101 @@
             {
               "id": "OAT-01-CM-NT",
               "codigo_oficial": "OAT 01 CM NT",
-              "descripcion": "Manifestar iniciativa para resguardar el autocuidado de su cuerpo y su confortabilidad, en función de su propio bienestar."
+              "descripcion": "Manifestar iniciativa para resguardar el autocuidado de su cuerpo y su confortabilidad, en función de su propio bienestar.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-02-CM-NT",
               "codigo_oficial": "OAT 02 CM NT",
-              "descripcion": "Apreciar sus características corporales, manifestando interés y cuidado por su bienestar y apariencia personal."
+              "descripcion": "Apreciar sus características corporales, manifestando interés y cuidado por su bienestar y apariencia personal.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-03-CM-NT",
               "codigo_oficial": "OAT 03 CM NT",
-              "descripcion": "Tomar conciencia de su cuerpo, de algunas de sus características internas (tales como: ritmo cardíaco, de respiración), de su esquema y progresivamente de su tono corporal y lateralidad, por medio de juegos."
+              "descripcion": "Tomar conciencia de su cuerpo, de algunas de sus características internas (tales como: ritmo cardíaco, de respiración), de su esquema y progresivamente de su tono corporal y lateralidad, por medio de juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-04-CM-NT",
               "codigo_oficial": "OAT 04 CM NT",
-              "descripcion": "Comunicar nuevas posibilidades de acción logradas a través de su cuerpo en situaciones cotidianas y de juego, empleando vocabulario preciso."
+              "descripcion": "Comunicar nuevas posibilidades de acción logradas a través de su cuerpo en situaciones cotidianas y de juego, empleando vocabulario preciso.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-05-CM-NT",
               "codigo_oficial": "OAT 05 CM NT",
-              "descripcion": "Comunicar el bienestar que le produce el movimiento, al ejercitar y recrear su cuerpo en forma habitual, con y sin implementos u obstáculos."
+              "descripcion": "Comunicar el bienestar que le produce el movimiento, al ejercitar y recrear su cuerpo en forma habitual, con y sin implementos u obstáculos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-06-CM-NT",
               "codigo_oficial": "OAT 06 CM NT",
-              "descripcion": "Coordinar con precisión y eficiencia sus habilidades psicomotrices finas en función de sus intereses de exploración y juego."
+              "descripcion": "Coordinar con precisión y eficiencia sus habilidades psicomotrices finas en función de sus intereses de exploración y juego.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-07-CM-NT",
               "codigo_oficial": "OAT 07 CM NT",
-              "descripcion": "Resolver desafíos prácticos manteniendo control, equilibrio y coordinación al combinar diversos movimientos, posturas y desplazamientos tales como: lanzar y recibir, desplazarse en planos inclinados, seguir ritmos, en una variedad de juegos."
+              "descripcion": "Resolver desafíos prácticos manteniendo control, equilibrio y coordinación al combinar diversos movimientos, posturas y desplazamientos tales como: lanzar y recibir, desplazarse en planos inclinados, seguir ritmos, en una variedad de juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-08-CM-NT",
               "codigo_oficial": "OAT 08 CM NT",
-              "descripcion": "Coordinar sus habilidades psicomotoras practicando posturas y movimientos de fuerza, resistencia y tracción tales como: tirar la cuerda, transportar objetos, utilizar implementos, en situaciones cotidianas y de juego."
+              "descripcion": "Coordinar sus habilidades psicomotoras practicando posturas y movimientos de fuerza, resistencia y tracción tales como: tirar la cuerda, transportar objetos, utilizar implementos, en situaciones cotidianas y de juego.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-09-CM-NT",
               "codigo_oficial": "OAT 09 CM NT",
-              "descripcion": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás/al lado/entre, día/noche, hoy/ mañana, antes/durante/después, en situaciones cotidianas y lúdicas."
+              "descripcion": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás/al lado/entre, día/noche, hoy/ mañana, antes/durante/después, en situaciones cotidianas y lúdicas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 66,
+                "pagina_impresa": 64,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ],
           "oa_contenido": []
@@ -225,52 +423,112 @@
             {
               "id": "OA-01-LV-NT",
               "codigo_oficial": "OA 01 LV NT",
-              "descripcion": "Expresarse oralmente en forma clara y comprensible, empleando estructuras oracionales completas, conjugaciones verbales adecuadas y precisas con los tiempos, personas e intenciones comunicativas."
+              "descripcion": "Expresarse oralmente en forma clara y comprensible, empleando estructuras oracionales completas, conjugaciones verbales adecuadas y precisas con los tiempos, personas e intenciones comunicativas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-LV-NT",
               "codigo_oficial": "OA 02 LV NT",
-              "descripcion": "Comprender textos orales como preguntas, explicaciones, relatos, instrucciones y algunos conceptos abstractos en distintas situaciones comunicativas, identificando la intencionalidad comunicativa de diversos interlocutores."
+              "descripcion": "Comprender textos orales como preguntas, explicaciones, relatos, instrucciones y algunos conceptos abstractos en distintas situaciones comunicativas, identificando la intencionalidad comunicativa de diversos interlocutores.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-LV-NT",
               "codigo_oficial": "OA 03 LV NT",
-              "descripcion": "Descubrir en contextos lúdicos, atributos fonológicos de palabras conocidas, tales como conteo de palabras, segmentación y conteo de sílabas, identificación de sonidos finales e iniciales."
+              "descripcion": "Descubrir en contextos lúdicos, atributos fonológicos de palabras conocidas, tales como conteo de palabras, segmentación y conteo de sílabas, identificación de sonidos finales e iniciales.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-LV-NT",
               "codigo_oficial": "OA 04 LV NT",
-              "descripcion": "Comunicar oralmente temas de su interés, empleando un vocabulario variado e incorporando palabras nuevas y pertinentes a las distintas situaciones comunicativas e interlocutores."
+              "descripcion": "Comunicar oralmente temas de su interés, empleando un vocabulario variado e incorporando palabras nuevas y pertinentes a las distintas situaciones comunicativas e interlocutores.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-LV-NT",
               "codigo_oficial": "OA 05 LV NT",
-              "descripcion": "Manifestar interés por descubrir el contenido y algunos propósitos de diferentes textos escritos (manipulando, explorando, realizando descripciones y conjeturas) a través del contacto cotidiano con algunos de ellos, o del uso de TICs."
+              "descripcion": "Manifestar interés por descubrir el contenido y algunos propósitos de diferentes textos escritos (manipulando, explorando, realizando descripciones y conjeturas) a través del contacto cotidiano con algunos de ellos, o del uso de TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-LV-NT",
               "codigo_oficial": "OA 06 LV NT",
-              "descripcion": "Comprender contenidos explícitos de textos literarios y no literarios, a partir de la escucha atenta, describiendo información y realizando progresivamente inferencias y predicciones."
+              "descripcion": "Comprender contenidos explícitos de textos literarios y no literarios, a partir de la escucha atenta, describiendo información y realizando progresivamente inferencias y predicciones.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-LV-NT",
               "codigo_oficial": "OA 07 LV NT",
-              "descripcion": "Reconocer palabras que se encuentran en diversos soportes asociando algunos fonemas a sus correspondientes grafemas."
+              "descripcion": "Reconocer palabras que se encuentran en diversos soportes asociando algunos fonemas a sus correspondientes grafemas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-LV-NT",
               "codigo_oficial": "OA 08 LV NT",
-              "descripcion": "Representar gráficamente algunos trazos, letras, signos, palabras significativas y mensajes simples legibles, utilizando diferentes recursos y soportes en situaciones auténticas."
+              "descripcion": "Representar gráficamente algunos trazos, letras, signos, palabras significativas y mensajes simples legibles, utilizando diferentes recursos y soportes en situaciones auténticas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-09-LV-NT",
               "codigo_oficial": "OA 09 LV NT",
-              "descripcion": "Comunicar mensajes simples en la lengua indígena pertinente a la comunidad donde habita."
+              "descripcion": "Comunicar mensajes simples en la lengua indígena pertinente a la comunidad donde habita.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-10-LV-NT",
               "codigo_oficial": "OA 10 LV NT",
-              "descripcion": "Reconocer algunas palabras o mensajes sencillos de lenguas maternas de sus pares, distintas al castellano."
+              "descripcion": "Reconocer algunas palabras o mensajes sencillos de lenguas maternas de sus pares, distintas al castellano.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 74,
+                "pagina_impresa": 72,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         },
@@ -282,37 +540,79 @@
             {
               "id": "OA-01-LA-NT",
               "codigo_oficial": "OA 01 LA NT",
-              "descripcion": "Apreciar producciones artísticas de diversos contextos (en forma directa o a través de medios tecnológicos), describiendo y comparando algunas características visuales, musicales o escénicas (desplazamiento, ritmo, carácter expresivo, colorido, formas, diseño, entre otros)."
+              "descripcion": "Apreciar producciones artísticas de diversos contextos (en forma directa o a través de medios tecnológicos), describiendo y comparando algunas características visuales, musicales o escénicas (desplazamiento, ritmo, carácter expresivo, colorido, formas, diseño, entre otros).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-LA-NT",
               "codigo_oficial": "OA 02 LA NT",
-              "descripcion": "Comunicar sus impresiones, emociones e ideas respecto de diversas obras de arte, producciones propias y de sus pares (artesanías, piezas musicales, obras plásticas y escénicas, entre otras)."
+              "descripcion": "Comunicar sus impresiones, emociones e ideas respecto de diversas obras de arte, producciones propias y de sus pares (artesanías, piezas musicales, obras plásticas y escénicas, entre otras).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-LA-NT",
               "codigo_oficial": "OA 03 LA NT",
-              "descripcion": "Interpretar canciones y juegos musicales, utilizando de manera integrada diversos recursos tales como, la voz, el cuerpo, instrumentos musicales y objetos."
+              "descripcion": "Interpretar canciones y juegos musicales, utilizando de manera integrada diversos recursos tales como, la voz, el cuerpo, instrumentos musicales y objetos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-LA-NT",
               "codigo_oficial": "OA 04 LA NT",
-              "descripcion": "Expresar corporalmente sensaciones, emociones e ideas a partir de la improvisación de escenas dramáticas, juegos teatrales, mímica y danza."
+              "descripcion": "Expresar corporalmente sensaciones, emociones e ideas a partir de la improvisación de escenas dramáticas, juegos teatrales, mímica y danza.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-LA-NT",
               "codigo_oficial": "OA 05 LA NT",
-              "descripcion": "Representar plásticamente emociones, ideas, experiencias e intereses, a través de líneas, formas, colores, texturas, con recursos y soportes en plano y volumen."
+              "descripcion": "Representar plásticamente emociones, ideas, experiencias e intereses, a través de líneas, formas, colores, texturas, con recursos y soportes en plano y volumen.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-LA-NT",
               "codigo_oficial": "OA 06 LA NT",
-              "descripcion": "Experimentar diversas combinaciones de expresión plástica, corporal y musical, comunicando las razones del proceso realizado."
+              "descripcion": "Experimentar diversas combinaciones de expresión plástica, corporal y musical, comunicando las razones del proceso realizado.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-LA-NT",
               "codigo_oficial": "OA 07 LA NT",
-              "descripcion": "Representar a través del dibujo, sus ideas, intereses y experiencias, incorporando detalles a las figuras humanas y a objetos de su entorno, ubicándolos en parámetros básicos de organización espacial (arriba/abajo, dentro/fuera)."
+              "descripcion": "Representar a través del dibujo, sus ideas, intereses y experiencias, incorporando detalles a las figuras humanas y a objetos de su entorno, ubicándolos en parámetros básicos de organización espacial (arriba/abajo, dentro/fuera).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 80,
+                "pagina_impresa": 78,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         }
@@ -329,62 +629,134 @@
             {
               "id": "OA-01-EEN-NT",
               "codigo_oficial": "OA 01 EEN NT",
-              "descripcion": "Manifestar interés y asombro al ampliar información sobre cambios que ocurren en el entorno natural, a las personas, animales, plantas, lugares y cuerpos celestes, utilizando diversas fuentes y procedimientos."
+              "descripcion": "Manifestar interés y asombro al ampliar información sobre cambios que ocurren en el entorno natural, a las personas, animales, plantas, lugares y cuerpos celestes, utilizando diversas fuentes y procedimientos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-EEN-NT",
               "codigo_oficial": "OA 02 EEN NT",
-              "descripcion": "Formular conjeturas y predicciones acerca de las causas o consecuencias de fenómenos naturales que observa, a partir de sus conocimientos y experiencias previas."
+              "descripcion": "Formular conjeturas y predicciones acerca de las causas o consecuencias de fenómenos naturales que observa, a partir de sus conocimientos y experiencias previas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-EEN-NT",
               "codigo_oficial": "OA 03 EEN NT",
-              "descripcion": "Reconocer la importancia del agua y la energía solar para la vida humana, los animales y las plantas, a partir de experiencias directas o TICs."
+              "descripcion": "Reconocer la importancia del agua y la energía solar para la vida humana, los animales y las plantas, a partir de experiencias directas o TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-EEN-NT",
               "codigo_oficial": "OA 04 EEN NT",
-              "descripcion": "Comunicar propiedades básicas de los objetos y elementos naturales que explora, tales como: transparencia/opacidad, flexibilidad/rigidez, rugosidad/lisura, relacionándolos con posibles usos."
+              "descripcion": "Comunicar propiedades básicas de los objetos y elementos naturales que explora, tales como: transparencia/opacidad, flexibilidad/rigidez, rugosidad/lisura, relacionándolos con posibles usos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-EEN-NT",
               "codigo_oficial": "OA 05 EEN NT",
-              "descripcion": "Explorar los cambios o efectos que se producen en los materiales al aplicarles fuerza, calor o agua."
+              "descripcion": "Explorar los cambios o efectos que se producen en los materiales al aplicarles fuerza, calor o agua.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-EEN-NT",
               "codigo_oficial": "OA 06 EEN NT",
-              "descripcion": "Establecer relaciones de semejanzas y diferencias de animales y plantas, a partir de algunas características (tamaño, color, textura y morfología), sus necesidades básicas (formas de alimentación y abrigo), y los lugares que habitan, al observarlos en forma directa, en libros ilustrados o en TICs."
+              "descripcion": "Establecer relaciones de semejanzas y diferencias de animales y plantas, a partir de algunas características (tamaño, color, textura y morfología), sus necesidades básicas (formas de alimentación y abrigo), y los lugares que habitan, al observarlos en forma directa, en libros ilustrados o en TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-EEN-NT",
               "codigo_oficial": "OA 07 EEN NT",
-              "descripcion": "Describir semejanzas y diferencias respecto a características, necesidades básicas y cambios que ocurren en el proceso de crecimiento, en personas, animales y plantas."
+              "descripcion": "Describir semejanzas y diferencias respecto a características, necesidades básicas y cambios que ocurren en el proceso de crecimiento, en personas, animales y plantas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-EEN-NT",
               "codigo_oficial": "OA 08 EEN NT",
-              "descripcion": "Practicar algunas acciones cotidianas, que contribuyen al cuidado de ambientes sostenibles, tales como manejo de desechos en paseos al aire libre, separación de residuos, utilizar envases o papeles, plantar flores o árboles."
+              "descripcion": "Practicar algunas acciones cotidianas, que contribuyen al cuidado de ambientes sostenibles, tales como manejo de desechos en paseos al aire libre, separación de residuos, utilizar envases o papeles, plantar flores o árboles.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-09-EEN-NT",
               "codigo_oficial": "OA 09 EEN NT",
-              "descripcion": "Comunicar sus observaciones, los instrumentos utilizados y los hallazgos obtenidos en experiencias de indagación en el entorno natural, mediante relatos, representaciones gráficas o fotografías."
+              "descripcion": "Comunicar sus observaciones, los instrumentos utilizados y los hallazgos obtenidos en experiencias de indagación en el entorno natural, mediante relatos, representaciones gráficas o fotografías.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-10-EEN-NT",
               "codigo_oficial": "OA 10 EEN NT",
-              "descripcion": "Formular conjeturas a partir de los cambios observados en mezclas y disoluciones, estableciendo relaciones de posible causalidad y comunicándolas a través de diferentes medios."
+              "descripcion": "Formular conjeturas a partir de los cambios observados en mezclas y disoluciones, estableciendo relaciones de posible causalidad y comunicándolas a través de diferentes medios.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 88,
+                "pagina_impresa": 86,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-11-EEN-NT",
               "codigo_oficial": "OA 11 EEN NT",
-              "descripcion": "Identificar las condiciones que caracterizan los ambientes saludables, tales como: aire y agua limpia, combustión natural, reciclaje, reutilización y reducción de basura, tomando conciencia progresiva de cómo estas contribuyen a su salud."
+              "descripcion": "Identificar las condiciones que caracterizan los ambientes saludables, tales como: aire y agua limpia, combustión natural, reciclaje, reutilización y reducción de basura, tomando conciencia progresiva de cómo estas contribuyen a su salud.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 89,
+                "pagina_impresa": 87,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-12-EEN-NT",
               "codigo_oficial": "OA 12 EEN NT",
-              "descripcion": "Comprender que la acción humana puede aportar al desarrollo de ambientes sostenibles y también al deterioro de estos."
+              "descripcion": "Comprender que la acción humana puede aportar al desarrollo de ambientes sostenibles y también al deterioro de estos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 89,
+                "pagina_impresa": 87,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         },
@@ -396,57 +768,123 @@
             {
               "id": "OA-01-CES-NT",
               "codigo_oficial": "OA 01 CES NT",
-              "descripcion": "Comprender los roles que desarrollan miembros de su familia y de su comunidad, y su aporte para el bienestar común."
+              "descripcion": "Comprender los roles que desarrollan miembros de su familia y de su comunidad, y su aporte para el bienestar común.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-CES-NT",
               "codigo_oficial": "OA 02 CES NT",
-              "descripcion": "Apreciar diversas formas de vida de comunidades, del país y del mundo, en el pasado y en el presente, tales como: viviendas, paisajes, alimentación, costumbres, identificando mediante diversas fuentes de documentación gráfica y audiovisual, sus características relevantes."
+              "descripcion": "Apreciar diversas formas de vida de comunidades, del país y del mundo, en el pasado y en el presente, tales como: viviendas, paisajes, alimentación, costumbres, identificando mediante diversas fuentes de documentación gráfica y audiovisual, sus características relevantes.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-CES-NT",
               "codigo_oficial": "OA 03 CES NT",
-              "descripcion": "Comparar características de diseño, funcionamiento, utilidad, precaución de uso e impacto en el entorno, de diferentes objetos tecnológicos."
+              "descripcion": "Comparar características de diseño, funcionamiento, utilidad, precaución de uso e impacto en el entorno, de diferentes objetos tecnológicos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-CES-NT",
               "codigo_oficial": "OA 04 CES NT",
-              "descripcion": "Formular interpretaciones respecto de las necesidades y situaciones que dieron origen a creaciones e inventos, tales como: refrigerador, radio, avión, naves espaciales, cámara fotográfica, entre otros."
+              "descripcion": "Formular interpretaciones respecto de las necesidades y situaciones que dieron origen a creaciones e inventos, tales como: refrigerador, radio, avión, naves espaciales, cámara fotográfica, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-CES-NT",
               "codigo_oficial": "OA 05 CES NT",
-              "descripcion": "Comunicar algunos relatos sociales sobre hechos significativos del pasado de su comunidad y país, apoyándose en recursos tales como: fotografías, videos, utensilios u objetos representativos."
+              "descripcion": "Comunicar algunos relatos sociales sobre hechos significativos del pasado de su comunidad y país, apoyándose en recursos tales como: fotografías, videos, utensilios u objetos representativos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-CES-NT",
               "codigo_oficial": "OA 06 CES NT",
-              "descripcion": "Reconocer diversas acciones para el cuidado del patrimonio cultural material (construcciones, obras de carácter arqueológico, lugares) e inmaterial (tradiciones, celebraciones), de su comunidad local."
+              "descripcion": "Reconocer diversas acciones para el cuidado del patrimonio cultural material (construcciones, obras de carácter arqueológico, lugares) e inmaterial (tradiciones, celebraciones), de su comunidad local.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-CES-NT",
               "codigo_oficial": "OA 07 CES NT",
-              "descripcion": "Reconocer la importancia del servicio que prestan instituciones, organizaciones, lugares y obras de interés patrimonial, tales como: escuelas, transporte público, empresas, iglesias, museos, bibliotecas, entre otros."
+              "descripcion": "Reconocer la importancia del servicio que prestan instituciones, organizaciones, lugares y obras de interés patrimonial, tales como: escuelas, transporte público, empresas, iglesias, museos, bibliotecas, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-CES-NT",
               "codigo_oficial": "OA 08 CES NT",
-              "descripcion": "Conocer sobre la vida de algunas mujeres y hombres, que han realizado en el pasado y en el presente, aportes diversos en su comunidad, país, y el mundo, a través de relatos, o con apoyo de TICs."
+              "descripcion": "Conocer sobre la vida de algunas mujeres y hombres, que han realizado en el pasado y en el presente, aportes diversos en su comunidad, país, y el mundo, a través de relatos, o con apoyo de TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-09-CES-NT",
               "codigo_oficial": "OA 09 CES NT",
-              "descripcion": "Ampliar sus estrategias de indagación utilizando diversas fuentes, instrumentos y tecnologías de la información y comunicación, que le permitan expandir su entorno."
+              "descripcion": "Ampliar sus estrategias de indagación utilizando diversas fuentes, instrumentos y tecnologías de la información y comunicación, que le permitan expandir su entorno.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-10-CES-NT",
               "codigo_oficial": "OA 10 CES NT",
-              "descripcion": "Comprender normas de protección y seguridad referidas a tránsito, incendios, inundaciones, sismos, y otras pertinentes a su contexto geográfico."
+              "descripcion": "Comprender normas de protección y seguridad referidas a tránsito, incendios, inundaciones, sismos, y otras pertinentes a su contexto geográfico.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-11-CES-NT",
               "codigo_oficial": "OA 11 CES NT",
-              "descripcion": "Identificar lugares de su entorno a través de su representación geográfica, tales como: maquetas, fotografías aéreas, dibujos y planos."
+              "descripcion": "Identificar lugares de su entorno a través de su representación geográfica, tales como: maquetas, fotografías aéreas, dibujos y planos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 95,
+                "pagina_impresa": 93,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         },
@@ -458,62 +896,134 @@
             {
               "id": "OA-01-PM-NT",
               "codigo_oficial": "OA 01 PM NT",
-              "descripcion": "Crear patrones sonoros, visuales, gestuales, corporales u otros, de dos o tres elementos."
+              "descripcion": "Crear patrones sonoros, visuales, gestuales, corporales u otros, de dos o tres elementos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-PM-NT",
               "codigo_oficial": "OA 02 PM NT",
-              "descripcion": "Experimentar con diversos objetos estableciendo relaciones al clasificar por dos o tres atributos a la vez (forma, color, tamaño, función, masa, materialidad, entre otros) y seriar por altura, ancho, longitud o capacidad para contener."
+              "descripcion": "Experimentar con diversos objetos estableciendo relaciones al clasificar por dos o tres atributos a la vez (forma, color, tamaño, función, masa, materialidad, entre otros) y seriar por altura, ancho, longitud o capacidad para contener.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-PM-NT",
               "codigo_oficial": "OA 03 PM NT",
-              "descripcion": "Comunicar la posición de objetos y personas respecto de un punto u objeto de referencia, empleando conceptos de ubicación (dentro/fuera; encima/debajo/entre; al frente de/detrás de); distancia (cerca/lejos) y dirección (adelante/atrás/hacia el lado), en situaciones lúdicas."
+              "descripcion": "Comunicar la posición de objetos y personas respecto de un punto u objeto de referencia, empleando conceptos de ubicación (dentro/fuera; encima/debajo/entre; al frente de/detrás de); distancia (cerca/lejos) y dirección (adelante/atrás/hacia el lado), en situaciones lúdicas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-PM-NT",
               "codigo_oficial": "OA 04 PM NT",
-              "descripcion": "Emplear cuantificadores, tales como: \"más que\", \"menos que\", \"igual que\", al comparar cantidades de objetos en situaciones cotidianas."
+              "descripcion": "Emplear cuantificadores, tales como: “más que”, “menos que”, “igual que”, al comparar cantidades de objetos en situaciones cotidianas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-PM-NT",
               "codigo_oficial": "OA 05 PM NT",
-              "descripcion": "Orientarse temporalmente en situaciones cotidianas, empleando nociones y relaciones de secuencia (antes/ahora/después/al mismo tiempo, día/noche), frecuencia (siempre/a veces/ nunca) y duración (larga/corta)."
+              "descripcion": "Orientarse temporalmente en situaciones cotidianas, empleando nociones y relaciones de secuencia (antes/ahora/después/al mismo tiempo, día/noche), frecuencia (siempre/a veces/ nunca) y duración (larga/corta).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-PM-NT",
               "codigo_oficial": "OA 06 PM NT",
-              "descripcion": "Emplear los números, para contar, identificar, cuantificar y comparar cantidades hasta el 20 e indicar orden o posición de algunos elementos en situaciones cotidianas o juegos."
+              "descripcion": "Emplear los números, para contar, identificar, cuantificar y comparar cantidades hasta el 20 e indicar orden o posición de algunos elementos en situaciones cotidianas o juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-PM-NT",
               "codigo_oficial": "OA 07 PM NT",
-              "descripcion": "Representar números y cantidades hasta el 10, en forma concreta, pictórica y simbólica."
+              "descripcion": "Representar números y cantidades hasta el 10, en forma concreta, pictórica y simbólica.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-PM-NT",
               "codigo_oficial": "OA 08 PM NT",
-              "descripcion": "Resolver problemas simples de manera concreta y pictórica agregando o quitando hasta 10 elementos, comunicando las acciones llevadas a cabo."
+              "descripcion": "Resolver problemas simples de manera concreta y pictórica agregando o quitando hasta 10 elementos, comunicando las acciones llevadas a cabo.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-09-PM-NT",
               "codigo_oficial": "OA 09 PM NT",
-              "descripcion": "Representar objetos desde arriba, del lado, abajo, a través de dibujos, fotografías o TICs, formulando conjeturas frente a sus descubrimientos."
+              "descripcion": "Representar objetos desde arriba, del lado, abajo, a través de dibujos, fotografías o TICs, formulando conjeturas frente a sus descubrimientos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-10-PM-NT",
               "codigo_oficial": "OA 10 PM NT",
-              "descripcion": "Identificar atributos de figuras 2D y 3D, tales como: forma, cantidad de lados, vértices, caras, que observa en forma directa o a través de TICs."
+              "descripcion": "Identificar atributos de figuras 2D y 3D, tales como: forma, cantidad de lados, vértices, caras, que observa en forma directa o a través de TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-11-PM-NT",
               "codigo_oficial": "OA 11 PM NT",
-              "descripcion": "Emplear medidas no estandarizadas, para determinar longitud de objetos, registrando datos, en diversas situaciones lúdicas o actividades cotidianas."
+              "descripcion": "Emplear medidas no estandarizadas, para determinar longitud de objetos, registrando datos, en diversas situaciones lúdicas o actividades cotidianas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-12-PM-NT",
               "codigo_oficial": "OA 12 PM NT",
-              "descripcion": "Comunicar el proceso desarrollado en la resolución de problemas concretos, identificando la pregunta, acciones y posibles respuestas."
+              "descripcion": "Comunicar el proceso desarrollado en la resolución de problemas concretos, identificando la pregunta, acciones y posibles respuestas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 101,
+                "pagina_impresa": 99,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         }

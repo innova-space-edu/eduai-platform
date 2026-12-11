@@ -57,7 +57,9 @@
     "test:training": "node scripts/test-training-contributions.mjs && python training/eduai-local/campaign/test_campaign.py",
     "test:planning-export": "tsx scripts/test-planning-export-layout.ts",
     "test:school-calendar": "tsx scripts/test-chile-school-calendar.ts",
-    "test:whiteboard-smart": "tsx scripts/test-whiteboard-smart-math.ts"
+    "test:whiteboard-smart": "tsx scripts/test-whiteboard-smart-math.ts",
+    "test:curriculum:assessment": "node --experimental-strip-types scripts/test-curriculum-assessment.mjs && node --experimental-strip-types scripts/generate-curriculum-assessment.mjs",
+    "curriculum:assessment:generate": "node --experimental-strip-types scripts/generate-curriculum-assessment.mjs --write"
   },
   "dependencies": {
     "@andresaya/edge-tts": "^1.8.0",

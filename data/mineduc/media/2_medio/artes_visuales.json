@@ -41,7 +41,13 @@
           ],
           "codigo_oficial": "AR2M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/artes-visuales/2-medio",
-          "id": "AR2M-OA-01"
+          "id": "AR2M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 334,
+            "pagina_impresa": 332,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
@@ -53,7 +59,13 @@
           ],
           "codigo_oficial": "AR2M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/artes-visuales/2-medio",
-          "id": "AR2M-OA-02"
+          "id": "AR2M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 334,
+            "pagina_impresa": 332,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 3,
@@ -65,7 +77,13 @@
           ],
           "codigo_oficial": "AR2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/artes-visuales/2-medio",
-          "id": "AR2M-OA-03"
+          "id": "AR2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 334,
+            "pagina_impresa": 332,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -85,7 +103,13 @@
           ],
           "codigo_oficial": "AR2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/artes-visuales/2-medio",
-          "id": "AR2M-OA-04"
+          "id": "AR2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 334,
+            "pagina_impresa": 332,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 5,
@@ -97,7 +121,13 @@
           ],
           "codigo_oficial": "AR2M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/artes-visuales/2-medio",
-          "id": "AR2M-OA-05"
+          "id": "AR2M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 334,
+            "pagina_impresa": 332,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -117,7 +147,13 @@
           ],
           "codigo_oficial": "AR2M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/artes-visuales/2-medio",
-          "id": "AR2M-OA-06"
+          "id": "AR2M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 334,
+            "pagina_impresa": 332,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }

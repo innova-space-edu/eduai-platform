@@ -25,32 +25,62 @@
         {
           "id": "EF6B-OA-01",
           "codigo_oficial": "EF06 OA 01",
-          "descripcion": "Demostrar la aplicación de las habilidades motrices básicas adquiridas, en una variedad de actividades deportivas; por ejemplo: realizar un giro sobre una viga de equilibrio, lanzar un balón hacia la portería y correr una distancia determinada (por ejemplo, 50 o 100 metros), superando pequeños obstáculos.",
-          "eje": "Habilidades motrices"
+          "descripcion": "Demostrar la aplicación de las habilidades motrices básicas adquiridas, en una variedad de actividades deportivas, por ejemplo, realizar un giro sobre una viga de equilibrio, lanzar un balón hacia la portería y correr una distancia determinada (por ejemplo, 50 u 80 metros), superando pequeños obstáculos.",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 137,
+            "pagina_impresa": 135,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-02",
           "codigo_oficial": "EF06 OA 02",
-          "descripcion": "Ejecutar juegos colectivos y deportes que requieran tomar decisiones y evaluar las estrategias utilizadas para perfeccionar su juego; por ejemplo: aplicar las orientaciones dadas por el entrenador durante el tiempo solicitado o parcial reglamentado durante el juego.",
-          "eje": "Habilidades motrices"
+          "descripcion": "Ejecutar juegos colectivos y deportes que requieran tomar decisiones y evaluar las estrategias utilizadas para perfeccionar su juego, por ejemplo, aplicar las orientaciones dadas por el profesor durante el tiempo solicitado o reglamentado durante el juego.",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 137,
+            "pagina_impresa": 135,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-03",
           "codigo_oficial": "EF06 OA 03",
-          "descripcion": "Practicar deportes individuales y colectivos que apliquen reglas y estrategias específicas del juego; por ejemplo: generar superioridad numérica, cambiar la posición o la función de los jugadores durante el partido.",
-          "eje": "Habilidades motrices"
+          "descripcion": "Practicar deportes individuales y colectivos que apliquen reglas y estrategias específicas del juego, por ejemplo, generar superioridad numérica, cambiar la posición o la función de los jugadores durante el partido.",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 137,
+            "pagina_impresa": 135,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-04",
           "codigo_oficial": "EF06 OA 04",
-          "descripcion": "Planificar y ejecutar actividades físicas y deportivas, utilizando diversos entornos y aplicando medidas para conservar limpios y ordenados los espacios; por ejemplo: planificar un campamento, incluyendo actividades deportivas.",
-          "eje": "Habilidades motrices"
+          "descripcion": "Planificar y ejecutar actividades físicas y deportivas, utilizando diversos entornos y aplicando medidas para conservar limpios y ordenados los espacios, por ejemplo: planificar un campamento, incluyendo actividades deportivas, en el entorno natural.",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 137,
+            "pagina_impresa": 135,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-05",
           "codigo_oficial": "EF06 OA 05",
-          "descripcion": "Demostrar la correcta ejecución de una danza nacional, utilizando pasos básicos y música folclórica de forma individual o grupal; por ejemplo: danzas de la zona norte, central, sur e Isla de Pascua.",
-          "eje": "Habilidades motrices"
+          "descripcion": "Demostrar la correcta ejecución de una danza nacional, utilizando pasos básicos y música folclórica de forma individual o grupal, por ejemplo, danzas de la zona norte, central, sur e Isla de Pascua.",
+          "eje": "Habilidades motrices",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 137,
+            "pagina_impresa": 135,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     },
@@ -64,25 +94,49 @@
           "id": "EF6B-OA-06",
           "codigo_oficial": "EF06 OA 06",
           "descripcion": "Ejecutar actividades físicas de intensidad moderada a vigorosa que desarrollen la condición física por medio de la práctica de ejercicios de resistencia cardiovascular, fuerza, flexibilidad y velocidad, estableciendo metas de superación personal.",
-          "eje": "Vida activa y saludable"
+          "eje": "Vida activa y saludable",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 138,
+            "pagina_impresa": 136,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-07",
           "codigo_oficial": "EF06 OA 07",
           "descripcion": "Practicar y planificar de forma regular actividades físicas y/o deportivas de intensidad moderada a vigorosa, como planificar un partido, participar en una caminata, corrida o cicletada familiar e integrar talleres deportivos.",
-          "eje": "Vida activa y saludable"
+          "eje": "Vida activa y saludable",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 138,
+            "pagina_impresa": 136,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-08",
           "codigo_oficial": "EF06 OA 08",
           "descripcion": "Determinar la intensidad del esfuerzo físico de forma manual, mediante el pulso o utilizando escalas de percepción de esfuerzo.",
-          "eje": "Vida activa y saludable"
+          "eje": "Vida activa y saludable",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 138,
+            "pagina_impresa": 136,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-09",
           "codigo_oficial": "EF06 OA 09",
           "descripcion": "Practicar actividades físicas en forma segura, demostrando la adquisición de hábitos de higiene, posturales y de vida saludable, como ducharse después de realizar actividad física, utilizar una ropa distinta para la clase, mantener una correcta postura, utilizar protectores solares e hidratarse con agua antes, durante y después de la clase.",
-          "eje": "Vida activa y saludable"
+          "eje": "Vida activa y saludable",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 138,
+            "pagina_impresa": 136,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     },
@@ -95,14 +149,26 @@
         {
           "id": "EF6B-OA-10",
           "codigo_oficial": "EF06 OA 10",
-          "descripcion": "Practicar actividades físicas y/o juegos colectivos, demostrando responsabilidad, liderazgo y respeto al participar; por ejemplo: conversar y plantear discrepancias, aceptar las diferencias individuales e intentar llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo.",
-          "eje": "Seguridad, juego limpio y liderazgo"
+          "descripcion": "Practicar actividades físicas y/o juegos colectivos, demostrando responsabilidad, liderazgo y respeto al participar, por ejemplo: conversar y plantear discrepancias, aceptar las diferencias individuales e intentar llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo.",
+          "eje": "Seguridad, juego limpio y liderazgo",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 138,
+            "pagina_impresa": 136,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "EF6B-OA-11",
           "codigo_oficial": "EF06 OA 11",
-          "descripcion": "Practicar actividades físicas y/o deportivas, demostrando comportamientos seguros y un manejo adecuado de los materiales y los procedimientos, como: realizar un calentamiento específico individual o grupal; usar ropa adecuada para la actividad; cuidar sus pertenencias; manipular de forma segura los implementos y las instalaciones.",
-          "eje": "Seguridad, juego limpio y liderazgo"
+          "descripcion": "Practicar actividades físicas y/o deportivas, demostrando comportamientos seguros y un manejo adecuado de los materiales y los procedimientos, como:\n- realizar un calentamiento específico individual o grupal\n- usar ropa adecuada para la actividad\n- cuidar sus pertenencias\n- manipular de forma segura los implementos y las instalaciones",
+          "eje": "Seguridad, juego limpio y liderazgo",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 138,
+            "pagina_impresa": 136,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     }

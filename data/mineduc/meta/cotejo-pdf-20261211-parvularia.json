@@ -1,0 +1,66 @@
+{
+  "data/mineduc/parvularia/sala_cuna_menor.json": {
+    "oa_y_oat": 50,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/parvularia/sala_cuna_mayor.json": {
+    "oa_y_oat": 50,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/parvularia/medio_menor.json": {
+    "oa_y_oat": 71,
+    "correcciones": [
+      {
+        "codigo": "OAT 08 CM NM",
+        "anterior": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás, arriba/ abajo, adentro/afuera, antes/después, rápido/lento, en situaciones cotidianas y lúdicas",
+        "nuevo": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás, arriba/ abajo, adentro/afuera, antes/ después, rápido/lento, en situaciones cotidianas y lúdicas."
+      },
+      {
+        "codigo": "OA 04 PM NM",
+        "anterior": "Orientarse temporalmente en situaciones cotidianas, mediante la utilización progresiva de algunas nociones y relaciones de secuencias, tales como: antes/después, día/noche, hoy/mañana.",
+        "nuevo": "Orientarse temporalmente en situaciones cotidianas, mediante la utilización progresiva de algunas nociones y relaciones de secuencias, tales como: antes/ después, día/noche, hoy/mañana."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/parvularia/medio_mayor.json": {
+    "oa_y_oat": 71,
+    "correcciones": [
+      {
+        "codigo": "OAT 08 CM NM",
+        "anterior": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás, arriba/ abajo, adentro/afuera, antes/después, rápido/lento, en situaciones cotidianas y lúdicas",
+        "nuevo": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás, arriba/ abajo, adentro/afuera, antes/ después, rápido/lento, en situaciones cotidianas y lúdicas."
+      },
+      {
+        "codigo": "OA 04 PM NM",
+        "anterior": "Orientarse temporalmente en situaciones cotidianas, mediante la utilización progresiva de algunas nociones y relaciones de secuencias, tales como: antes/después, día/noche, hoy/mañana.",
+        "nuevo": "Orientarse temporalmente en situaciones cotidianas, mediante la utilización progresiva de algunas nociones y relaciones de secuencias, tales como: antes/ después, día/noche, hoy/mañana."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/parvularia/nt1.json": {
+    "oa_y_oat": 85,
+    "correcciones": [
+      {
+        "codigo": "OA 04 PM NT",
+        "anterior": "Emplear cuantificadores, tales como: \"más que\", \"menos que\", \"igual que\", al comparar cantidades de objetos en situaciones cotidianas.",
+        "nuevo": "Emplear cuantificadores, tales como: “más que”, “menos que”, “igual que”, al comparar cantidades de objetos en situaciones cotidianas."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/parvularia/nt2.json": {
+    "oa_y_oat": 85,
+    "correcciones": [
+      {
+        "codigo": "OA 04 PM NT",
+        "anterior": "Emplear cuantificadores, tales como: \"más que\", \"menos que\", \"igual que\", al comparar cantidades de objetos en situaciones cotidianas.",
+        "nuevo": "Emplear cuantificadores, tales como: “más que”, “menos que”, “igual que”, al comparar cantidades de objetos en situaciones cotidianas."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}

@@ -41,7 +41,13 @@
           ],
           "codigo_oficial": "TE2M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/tecnologia/2-medio",
-          "id": "TE2M-OA-01"
+          "id": "TE2M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 392,
+            "pagina_impresa": 390,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
@@ -53,11 +59,17 @@
           ],
           "codigo_oficial": "TE2M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/tecnologia/2-medio",
-          "id": "TE2M-OA-02"
+          "id": "TE2M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 392,
+            "pagina_impresa": 390,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 3,
-          "descripcion": "Evaluar las propuestas de soluciones que apunten a resolver necesidades de reducción de efectos perjudiciales relacionados con el uso de recursos energéticos y materiales considerando aspectos o dilemas éticos, legales, económicos, ambientales y sociales.",
+          "descripcion": "Evaluar las propuestas de soluciones que apunten a resolver necesidades de reducción de efectos perjudiciales relacionados con el uso de recursos energéticos y materiales, considerando aspectos o dilemas éticos, legales, económicos, ambientales y sociales.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             242,
@@ -65,11 +77,17 @@
           ],
           "codigo_oficial": "TE2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/tecnologia/2-medio",
-          "id": "TE2M-OA-03"
+          "id": "TE2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 392,
+            "pagina_impresa": 390,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
-          "descripcion": "Comunicar propuestas de soluciones para reducir los efectos perjudiciales proyectando posibles escenarios de cambio y sus impactos, utilizando herramientas TIC, considerando diferentes tipos de objetivos y audiencias, teniendo en cuenta aspectos éticos y aplicando normas de cuidado y seguridad.",
+          "descripcion": "Comunicar propuestas de soluciones de reducción de efectos perjudiciales proyectando posibles escenarios de cambio y sus impactos, utilizando herramientas TIC, considerando diferentes tipos de objetivos y audiencias, teniendo en cuenta aspectos éticos y aplicando normas de cuidado y seguridad.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             245,
@@ -77,7 +95,13 @@
           ],
           "codigo_oficial": "TE2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/tecnologia/2-medio",
-          "id": "TE2M-OA-04"
+          "id": "TE2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 392,
+            "pagina_impresa": 390,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -89,7 +113,7 @@
       "oa": [
         {
           "numero_oficial": 5,
-          "descripcion": "Evaluar críticamente cómo las innovaciones tecnológicas actuales afectan a la sociedad y al ambiente, considerando criterios éticos, económicos, ambientales y sociales.",
+          "descripcion": "Evaluar críticamente cómo las innovaciones tecnológicas actuales afectan a la sociedad y el ambiente, considerando criterios éticos, económicos, ambientales y sociales.",
           "eje": "Eje Tecnología, ambiente y sociedad",
           "referencia_lineas": [
             250,
@@ -97,11 +121,17 @@
           ],
           "codigo_oficial": "TE2M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/tecnologia/2-medio",
-          "id": "TE2M-OA-05"
+          "id": "TE2M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 392,
+            "pagina_impresa": 390,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 6,
-          "descripcion": "Proyectar escenarios de posibles impactos positivos y/o negativos de las innovaciones tecnológicas actuales en ámbitos personales, sociales, ambientales, legales, económicos u otros.",
+          "descripcion": "Proyectar escenarios de posibles impactos positivos o negativos de las innovaciones tecnológicas actuales en ámbitos personales, sociales, ambientales, legales, económicos u otros.",
           "eje": "Eje Tecnología, ambiente y sociedad",
           "referencia_lineas": [
             253,
@@ -109,7 +139,13 @@
           ],
           "codigo_oficial": "TE2M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/tecnologia/2-medio",
-          "id": "TE2M-OA-06"
+          "id": "TE2M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 392,
+            "pagina_impresa": 390,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }

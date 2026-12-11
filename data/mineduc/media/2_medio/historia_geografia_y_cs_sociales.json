@@ -33,7 +33,13 @@
         3854
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-a",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 210,
+        "pagina_impresa": 208,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "b",
@@ -44,7 +50,13 @@
         3856
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-b",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 210,
+        "pagina_impresa": 208,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "c",
@@ -55,7 +67,13 @@
         3858
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-c",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 210,
+        "pagina_impresa": 208,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "d",
@@ -66,7 +84,13 @@
         3859
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-d",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 210,
+        "pagina_impresa": 208,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "e",
@@ -99,7 +123,13 @@
         3872
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-g",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 210,
+        "pagina_impresa": 208,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "h",
@@ -110,7 +140,13 @@
         3873
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-h",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 210,
+        "pagina_impresa": 208,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "i",
@@ -143,7 +179,13 @@
         3910
       ],
       "id": "2-historia_geografia_y_cs_sociales-OAH-k",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 211,
+        "pagina_impresa": 209,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "l",
@@ -186,7 +228,13 @@
           ],
           "codigo_oficial": "HI2M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-01"
+          "id": "HI2M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
@@ -198,7 +246,13 @@
           ],
           "codigo_oficial": "HI2M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-02"
+          "id": "HI2M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 3,
@@ -210,7 +264,13 @@
           ],
           "codigo_oficial": "HI2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-03"
+          "id": "HI2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -222,7 +282,13 @@
           ],
           "codigo_oficial": "HI2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-04"
+          "id": "HI2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 5,
@@ -234,7 +300,13 @@
           ],
           "codigo_oficial": "HI2M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-05"
+          "id": "HI2M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 6,
@@ -246,7 +318,13 @@
           ],
           "codigo_oficial": "HI2M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-06"
+          "id": "HI2M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 7,
@@ -258,7 +336,13 @@
           ],
           "codigo_oficial": "HI2M OA 07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-07"
+          "id": "HI2M-OA-07",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 8,
@@ -270,7 +354,13 @@
           ],
           "codigo_oficial": "HI2M OA 08",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-08"
+          "id": "HI2M-OA-08",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 210,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 9,
@@ -282,7 +372,13 @@
           ],
           "codigo_oficial": "HI2M OA 09",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-09"
+          "id": "HI2M-OA-09",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 10,
@@ -294,7 +390,13 @@
           ],
           "codigo_oficial": "HI2M OA 10",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-10"
+          "id": "HI2M-OA-10",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 11,
@@ -306,11 +408,17 @@
           ],
           "codigo_oficial": "HI2M OA 11",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-11"
+          "id": "HI2M-OA-11",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 12,
-          "descripcion": "Caracterizar la extendida pobreza y precariedad de la sociedad chilena de mediados del siglo XX (magros indicadores sociodemográficos, bajo poder adquisitivo y de acceso al crédito, desnutrición y marginalidad) y evaluar el impacto que generó en esta sociedad la migración del campo a la ciudad (por ejemplo, el progresivo crecimiento de la población urbana, la segregación urbana y la escasez de viviendas.",
+          "descripcion": "Caracterizar la extendida pobreza y precariedad de la sociedad chilena de mediados del siglo XX (magros indicadores sociodemográficos, bajo poder adquisitivo y de acceso al crédito, desnutrición y marginalidad) y evaluar el impacto que generó en esta sociedad la migración del campo a la ciudad (por ejemplo, el progresivo crecimiento de la población urbana, la segregación urbana y la escasez de viviendas).",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3936,
@@ -318,11 +426,17 @@
           ],
           "codigo_oficial": "HI2M OA 12",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-12"
+          "id": "HI2M-OA-12",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 13,
-          "descripcion": "Analizar el Chile de la década de 1960 como un escenario caracterizado por la organización y la movilización de nuevos actores sociales (por ejemplo, jóvenes, campesinado, pobladores), y evaluar cómo el sistema político respondió a estas demandas, considerando las reformas estructurales y los proyectos excluyentes de la Democracia Cristiana (\"revolución en libertad\") y de la Unidad Popular (\"vía chilena al socialismo\").",
+          "descripcion": "Analizar el Chile de la década de 1960 como un escenario caracterizado por la organización y la movilización de nuevos actores sociales (por ejemplo, jóvenes, campesinado, pobladores), y evaluar cómo el sistema político respondió a estas demandas, considerando las reformas estructurales y los proyectos excluyentes de la Democracia Cristiana (“revolución en libertad”) y de la Unidad Popular (“vía chilena al socialismo”).",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3937,
@@ -330,7 +444,13 @@
           ],
           "codigo_oficial": "HI2M OA 13",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-13"
+          "id": "HI2M-OA-13",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 14,
@@ -342,7 +462,13 @@
           ],
           "codigo_oficial": "HI2M OA 14",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-14"
+          "id": "HI2M-OA-14",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 15,
@@ -354,7 +480,13 @@
           ],
           "codigo_oficial": "HI2M OA 15",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-15"
+          "id": "HI2M-OA-15",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 16,
@@ -366,7 +498,13 @@
           ],
           "codigo_oficial": "HI2M OA 16",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-16"
+          "id": "HI2M-OA-16",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 17,
@@ -378,7 +516,13 @@
           ],
           "codigo_oficial": "HI2M OA 17",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-17"
+          "id": "HI2M-OA-17",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 211,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 18,
@@ -390,7 +534,13 @@
           ],
           "codigo_oficial": "HI2M OA 18",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-18"
+          "id": "HI2M-OA-18",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 19,
@@ -402,11 +552,17 @@
           ],
           "codigo_oficial": "HI2M OA 19",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-19"
+          "id": "HI2M-OA-19",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 20,
-          "descripcion": "Analizar la transición a la democracia como un proceso marcado por el plebiscito de 1988, la búsqueda de acuerdos entre el gobierno y la oposición, las reformas constitucionales, las tensiones cívico militares, el consenso generado en torno a la democracia representativa como sistema político y la reivindicación de los derechos humanos mediante diversas políticas de reparación.",
+          "descripcion": "Analizar la transición a la democracia como un proceso marcado por el plebiscito de 1988, la búsqueda de acuerdos entre el gobierno y la oposición, las reformas constitucionales, las tensiones cívico-militares, el consenso generado en torno a la democracia representativa como sistema político y la reivindicación de los derechos humanos mediante diversas políticas de reparación.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3947,
@@ -414,7 +570,13 @@
           ],
           "codigo_oficial": "HI2M OA 20",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-20"
+          "id": "HI2M-OA-20",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 21,
@@ -426,11 +588,17 @@
           ],
           "codigo_oficial": "HI2M OA 21",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-21"
+          "id": "HI2M-OA-21",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 22,
-          "descripcion": "Analizar el concepto de derechos humanos, considerando características como su universalidad, indivisibilidad, interdependencia e imprescriptibilidad y la institucionalidad creada para resguardarlos a nivel nacional e internacional, reconociendo, en este contexto, los derechos vinculados a los grupos de especial protección.",
+          "descripcion": "Analizar el concepto de Derechos Humanos, considerando características como su universalidad, indivisibilidad, interdependencia e imprescriptibilidad y la institucionalidad creada para resguardarlos a nivel nacional e internacional, reconociendo, en este contexto, los derechos vinculados a los grupos de especial protección.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3951,
@@ -438,7 +606,13 @@
           ],
           "codigo_oficial": "HI2M OA 22",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-22"
+          "id": "HI2M-OA-22",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 23,
@@ -450,7 +624,13 @@
           ],
           "codigo_oficial": "HI2M OA 23",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-23"
+          "id": "HI2M-OA-23",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 24,
@@ -462,7 +642,13 @@
           ],
           "codigo_oficial": "HI2M OA 24",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-24"
+          "id": "HI2M-OA-24",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 25,
@@ -474,7 +660,13 @@
           ],
           "codigo_oficial": "HI2M OA 25",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/historia-geografia-ciencias-sociales/2-medio",
-          "id": "HI2M-OA-25"
+          "id": "HI2M-OA-25",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 212,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }
