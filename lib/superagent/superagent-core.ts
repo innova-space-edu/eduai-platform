@@ -286,6 +286,11 @@ export async function runCoreCycle(
     const tool = getToolByName(toolName)
     if (tool?.enabled) {
       const args = extractToolArgs(toolName, userText)
+      if (["plan_curriculum","generate_exam_questions","generate_rubric"].includes(toolName)) {
+        args.originalMessage = userText
+        if (context.subject) args.subject = context.subject
+        if (context.studentCourse && !/\\b[1-8]\\s*[°ºo]?\\s*(?:b[aá]sico|medio)\\b/i.test(userText)) args.level = context.studentCourse
+      }
       const result = await tool.execute(args, baseUrl, options)
 
       if (result.success) {
