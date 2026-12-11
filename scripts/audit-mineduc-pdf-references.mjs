@@ -9,6 +9,7 @@ const source={
  "articles-69957_bases.pdf":[136,"2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"],
  "articles-91414_bases.pdf":[372,"88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"]
 }
+for(const p of Object.values(read("meta/english-proposals/indicators.json").programs))source[p.document.filename]=[p.document.pages,p.document.sha256]
 const errors=[]
 const valid=(item,path)=>{
  const r=item.referencia_pdf
@@ -31,6 +32,8 @@ const expectedExceptions=new Set()
 for(const r of rows)if(r.missing.length&&!expectedExceptions.has(r.path))errors.push(r.path+": OA sin referencia PDF")
 const oats=read("meta/transversal-fg-hc.json").oat_1b_6b
 if(oats.length!==32||oats.some((o,i)=>o.numero_oficial!==i+1||!o.texto||!valid(o,"oat_1b_6b")))errors.push("OAT 1-6 incompletos")
+const primaryAttitudes=Object.values(read("meta/transversal-fg-hc.json").actitudes_asignatura_1b_6b).flat()
+if(primaryAttitudes.length!==59||primaryAttitudes.some(a=>!a.texto||!valid(a,"actitudes_1b_6b")))errors.push("Actitudes 1-6 incompletas")
 const totals={files:rows.length,filesWithAllReferences:rows.filter(r=>r.objectives>0&&r.referenced===r.objectives).length,objectives:rows.reduce((s,r)=>s+r.objectives,0),referenced:rows.reduce((s,r)=>s+r.referenced,0),skills:rows.reduce((s,r)=>s+r.skills,0),skillsReferenced:rows.reduce((s,r)=>s+r.skillsReferenced,0),primaryOAT:oats.length}
 console.log(JSON.stringify({status:"referencias_documentales_no_certificacion_literal",totals,exceptions:[...expectedExceptions],errors,rows},null,2))
 if(errors.length)process.exitCode=1

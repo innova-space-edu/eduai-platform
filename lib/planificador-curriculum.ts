@@ -471,9 +471,13 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
     if (!item.id || !description) return value
     return { ...item, ...enrichObjective({ ...item, id: item.id, descripcion: description }, record.sourceFile) }
   })
+  const previousAttitudes = raw.objetivos_actitud || []
+  const normalizedText=(a:unknown)=>{const x=a as {texto?:string;descripcion?:string};return (x.texto || x.descripcion || "").normalize("NFC").toLowerCase().replace(/[.\s]+/g," ").trim()}
+  // Keep prior objective IDs when the literal attitude is the same; retain unmatched legacy items explicitly.
+  const mergeAttitudes=(reference:unknown[])=>reference.length ? [...reference.map(a=>{const match=previousAttitudes.find(p=>normalizedText(p)===normalizedText(a));return match ? {...(a as object),...(match as object)} : a}),...previousAttitudes.filter(p=>!reference.some(a=>normalizedText(a)===normalizedText(p))).map(p=>({...p as object,estado_revision:"preexistente_pendiente_cotejo"}))] : previousAttitudes
   return {
     habilidades: enrich(raw.objetivos_habilidad || []),
-    actitudes: enrich(middle && shared.length ? shared : primaryAttitudes.length ? primaryAttitudes : raw.objetivos_actitud || []),
+    actitudes: enrich(middle && shared.length ? shared : mergeAttitudes(primaryAttitudes)),
     oat: enrich(primary ? transversal.oat_1b_6b : middle ? transversal.oat_7b_2m : []),
     actitudesComunes: enrich(senior ? transversal.actitudes_comunes_3m_4m : []),
     estado: transversal.estado,
