@@ -1,0 +1,200 @@
+{
+  "data/mineduc/basica/1_basico/educacion_fisica_y_salud.json": {
+    "oa": 11,
+    "oa_cotejados": 11,
+    "correcciones": [
+      {
+        "codigo": "EF01 OA 01",
+        "anterior": "Demostrar habilidades motrices básicas de locomoción, manipulación y estabilidad en una variedad de juegos y actividades físicas, como saltar con dos pies consecutivamente en una dirección, lanzar un balón hacia un compañero, caminar y correr consecutivamente, lanzar y recoger un balón, caminar sobre una línea manteniendo el control del cuerpo, realizar suspensiones, giros y rodadas o volteos.",
+        "nuevo": "Demostrar habilidades motrices básicas de locomoción, manipulación y estabilidad en una variedad de juegos y actividades físicas, como saltar con dos pies en una dirección, caminar y correr alternadamente, lanzar y recoger un balón, caminar sobre una línea manteniendo el control del cuerpo, realizar suspensiones, giros y rodadas o volteos."
+      },
+      {
+        "codigo": "EF01 OA 02",
+        "anterior": "Ejecutar acciones motrices con relación a sí mismo, a un objeto o un compañero, usando diferentes categorías de ubicación espacial y temporal, como derecha, izquierda, adelante, atrás, arriba, abajo, adentro, afuera, entre, al lado, antes, durante, después, rápido y lento.",
+        "nuevo": "Ejecutar acciones motrices en relación a sí mismo, a un objeto o un compañero, usando diferentes categorías de ubicación espacial y temporal, como derecha, izquierda, adelante, atrás, arriba, abajo, adentro, afuera, entre, al lado, antes, durante, después, rápido y lento."
+      },
+      {
+        "codigo": "EF01 OA 07",
+        "anterior": "Practicar en su vida cotidiana actividades físicas de intensidad moderada a vigorosa de forma guiada, por medio de juegos tradicionales y actividades lúdicas.",
+        "nuevo": "Practicar en su vida cotidiana de forma guiada actividades físicas de intensidad moderada a vigorosa por medio de juegos tradicionales y actividades lúdicas."
+      },
+      {
+        "codigo": "EF01 OA 09",
+        "anterior": "Practicar actividades físicas en forma segura, demostrando la adquisición de hábitos de higiene, posturales y de vida saludable, como lavarse las manos y la cara después de la clase, mantener una correcta postura y comer una colación saludable antes y después de practicar actividad física.",
+        "nuevo": "Practicar actividades físicas en forma segura, demostrando la adquisición de hábitos de higiene, posturales y de vida saludable, como lavarse las manos y la cara después de la clase, mantener una correcta postura y comer una colación saludable antes y luego de la práctica de actividad física."
+      },
+      {
+        "codigo": "EF01 OA 11",
+        "anterior": "Practicar actividades físicas, demostrando comportamientos seguros como: realizar un calentamiento mediante un juego; escuchar y seguir instrucciones; utilizar implementos bajo supervisión; mantener su posición dentro de los límites establecidos para la actividad.",
+        "nuevo": "Practicar actividades físicas, demostrando comportamientos seguros, como:\n- realizar un calentamiento mediante un juego\n- escuchar y seguir instrucciones\n- utilizar implementos bajo supervisión\n- mantener su posición dentro de los límites establecidos para la actividad"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/educacion_fisica_y_salud.json": {
+    "oa": 11,
+    "oa_cotejados": 11,
+    "correcciones": [
+      {
+        "codigo": "EF02 OA 11",
+        "anterior": "Practicar actividades físicas, demostrando comportamientos seguros, como: realizar un calentamiento mediante un juego; escuchar y seguir instrucciones; utilizar implementos bajo supervisión; mantener su posición dentro de los límites establecidos para la actividad.",
+        "nuevo": "Practicar actividades físicas, demostrando comportamientos seguros, como:\n- realizar un calentamiento mediante un juego\n- escuchar y seguir instrucciones\n- utilizar implementos bajo supervisión\n- mantener su posición dentro de los límites establecidos para la actividad"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/educacion_fisica_y_salud.json": {
+    "oa": 11,
+    "oa_cotejados": 11,
+    "correcciones": [
+      {
+        "codigo": "EF03 OA 01",
+        "anterior": "Demostrar capacidad para ejecutar de forma combinada las habilidades motrices básicas de locomoción, manipulación y estabilidad en diferentes direcciones, alturas y niveles, ejemplo, correr y lanzar un objeto con una mano, caminar sobre una línea y realizar un giro de 180° en un pie.",
+        "nuevo": "Demostrar capacidad para ejecutar de forma combinada las habilidades motrices básicas de locomoción, manipulación y estabilidad en diferentes direcciones, alturas y niveles, como correr y lanzar un objeto con una mano, caminar sobre una línea y realizar un giro de 180° en un pie."
+      },
+      {
+        "codigo": "EF03 OA 04",
+        "anterior": "Ejecutar actividades físicas y/o lúdicas en diferentes entornos, aplicando medidas para conservar limpios y ordenados los espacios, por ejemplo: jugar en plazas activas; jugar un partido en la plaza o la playa; realizar caminatas en el entorno natural; andar en bicicleta en un parque o en un camino rural.",
+        "nuevo": "Ejecutar actividades físicas y/o lúdicas en diferentes entornos, aplicando medidas para conservar limpios y ordenados los espacios, por ejemplo:\n- jugar en plazas activas\n- jugar un partido en la plaza o la playa\n- realizar caminatas en el entorno natural\n- andar en bicicleta en un parque o en un camino rural"
+      },
+      {
+        "codigo": "EF03 OA 10",
+        "anterior": "Practicar actividades físicas y/o juegos colectivos con responsabilidad y honestidad, cumpliendo las reglas, los roles asignados y los principios de un juego limpio.",
+        "nuevo": "Practicar actividades físicas y /o juegos colectivos con responsabilidad y honestidad, cumpliendo las reglas, los roles asignados y los principios de un juego limpio."
+      },
+      {
+        "codigo": "EF03 OA 11",
+        "anterior": "Practicar actividades físicas, demostrando comportamientos seguros, como: participar en actividades de calentamiento en forma apropiada; escuchar y seguir instrucciones; mantener su posición dentro de los límites establecidos para la actividad; asegurar que el espacio está libre de obstáculos.",
+        "nuevo": "Practicar actividades físicas, demostrando comportamientos seguros, como:\n- participar en actividades de calentamiento en forma apropiada\n- escuchar y seguir instrucciones\n- mantener su posición dentro de los límites establecidos para la actividad\n- asegurar que el espacio está libre de obstáculos"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/educacion_fisica_y_salud.json": {
+    "oa": 11,
+    "oa_cotejados": 11,
+    "correcciones": [
+      {
+        "codigo": "EF04 OA 01",
+        "anterior": "Demostrar control en la ejecución de las habilidades motrices básicas de locomoción, manipulación y estabilidad en diferentes direcciones, alturas y niveles; por ejemplo: atrapar un objeto con una mano a diferentes alturas, desplazarse botando un objeto en zigzag y saltar, caminar sobre una base a una pequeña altura y realizar un giro de 360° en un solo pie.",
+        "nuevo": "Demostrar control en la ejecución de las habilidades motrices básicas de locomoción, manipulación y estabilidad en diferentes direcciones, alturas y niveles, por ejemplo, atrapar un objeto con una mano a diferentes alturas, desplazarse boteando un objeto en zig-zag y saltar, caminar sobre una base a una pequeña altura y realizar un giro de 360° en un solo pie."
+      },
+      {
+        "codigo": "EF04 OA 02",
+        "anterior": "Ejecutar juegos colectivos y crear estrategias con el apoyo del docente para resolver problemas en relación con el tiempo, el espacio y el número de personas; por ejemplo: dar cinco pases sin que el equipo rival lo intercepte o sin que el objeto caiga.",
+        "nuevo": "Ejecutar juegos colectivos y crear estrategias con el apoyo del docente para resolver problemas en relación al tiempo, el espacio y el número de personas, por ejemplo, dar cinco pases sin que el equipo rival lo intercepte o sin que el objeto caiga."
+      },
+      {
+        "codigo": "EF04 OA 03",
+        "anterior": "Practicar juegos predeportivos con reglas y espacios adaptados, aplicando los principios generales de juego, como acoplarse en ataque y replegarse en defensa, utilizar el campo de juego a lo largo y ancho o reconocer el espacio del adversario.",
+        "nuevo": "Practicar juegos pre-deportivos con reglas y espacios adaptados, aplicando los principios generales de juego, como acoplarse en ataque y replegarse en defensa, utilizar el campo de juego a lo largo y ancho o reconocer el espacio del adversario."
+      },
+      {
+        "codigo": "EF04 OA 04",
+        "anterior": "Ejecutar actividades físicas y/o lúdicas en diferentes entornos, aplicando medidas para conservar limpios y ordenados los espacios, como: jugar en plazas activas; jugar un partido en la plaza o la playa; realizar caminatas en el entorno natural; andar en bicicleta en un parque o en un camino rural.",
+        "nuevo": "Ejecutar actividades físicas y/o lúdicas en diferentes entornos, aplicando medidas para conservar limpios y ordenados los espacios, como:\n- jugar en plazas activas\n- jugar un partido en la plaza o la playa\n- realizar caminatas en el entorno natural\n- andar en bicicleta en un parque o en un camino rural"
+      },
+      {
+        "codigo": "EF04 OA 10",
+        "anterior": "Practicar actividades físicas y/o juegos colectivos con responsabilidad y honestidad, cumpliendo las reglas y los roles asignados, respetando las decisiones de la autoridad, y organizar equitativamente los equipos.",
+        "nuevo": "Practicar actividades físicas y /o juegos colectivos con responsabilidad y honestidad, cumpliendo las reglas y los roles asignados, respetando las decisiones de la autoridad y organizar equitativamente los equipos."
+      },
+      {
+        "codigo": "EF04 OA 11",
+        "anterior": "Practicar actividades físicas, demostrando comportamientos seguros, como: realizar un calentamiento en forma apropiada; utilizar de manera adecuada los materiales y las instalaciones para evitar el riesgo personal y de otros; escuchar y seguir instrucciones; asegurar de que el espacio está libre de obstáculos.",
+        "nuevo": "Practicar actividades físicas, demostrando comportamientos seguros, como:\n- realizar un calentamiento en forma apropiada\n- utilizar de manera adecuada los materiales y las instalaciones para evitar el riesgo personal y de otros\n- escuchar y seguir instrucciones\n- asegurar que el espacio está libre de obstáculos"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/educacion_fisica_y_salud.json": {
+    "oa": 11,
+    "oa_cotejados": 11,
+    "correcciones": [
+      {
+        "codigo": "EF05 OA 01",
+        "anterior": "Demostrar la aplicación de las habilidades motrices básicas adquiridas, en una variedad de actividades deportivas; por ejemplo: realizar un giro sobre una viga de equilibrio, lanzar un balón hacia la portería y correr una distancia determinada (por ejemplo: 50 o 100 metros).",
+        "nuevo": "Demostrar la aplicación de las habilidades motrices básicas adquiridas, en una variedad de actividades deportivas, por ejemplo, realizar un giro sobre una viga de equilibrio, lanzar un balón hacia la portería y correr una distancia determinada (por ejemplo, 50 u 80 metros)."
+      },
+      {
+        "codigo": "EF05 OA 02",
+        "anterior": "Ejecutar juegos colectivos y deportes, creando tácticas y estrategias y demostrando formas para resolver un problema en relación con el espacio, el objeto y los adversarios; por ejemplo: dar tres pases en cinco segundos o dar tres pasos y dar un pase a un compañero.",
+        "nuevo": "Ejecutar juegos colectivos y deportes, creando tácticas y estrategias y demostrando formas para resolver un problema en relación al espacio, el objeto y los adversarios, por ejemplo, dar tres pases en cinco segundos o dar tres pasos y dar un pase a un compañero."
+      },
+      {
+        "codigo": "EF05 OA 03",
+        "anterior": "Practicar deportes individuales y colectivos con reglas y espacios adaptados en los que aplican estrategias defensivas y ofensivas; por ejemplo: reducir y ampliar espacios, obtener y mantener la posesión del balón y transportar el balón de forma controlada.",
+        "nuevo": "Practicar deportes individuales y colectivos con reglas y espacios adaptados en los que aplican estrategias defensivas y ofensivas, por ejemplo, reducir y ampliar espacios, obtener y mantener la posesión del balón y transportar el balón de forma controlada."
+      },
+      {
+        "codigo": "EF05 OA 04",
+        "anterior": "Ejecutar actividades físicas y/o deportivas, utilizando diferentes entornos y aplicando medidas para conservar limpios y ordenados los espacios; por ejemplo: caminatas recreativas urbanas, bailes recreativos, cicletadas, juegos de balón en plazas y parques.",
+        "nuevo": "Ejecutar actividades físicas y/o deportivas, utilizando diferentes entornos y aplicando medidas para conservar limpios y ordenados los espacios, ejemplo:\n- caminatas recreativas urbanas\n- bailes recreativos\n- cicletadas\n- juegos de balón en plazas y parques"
+      },
+      {
+        "codigo": "EF05 OA 05",
+        "anterior": "Demostrar la correcta ejecución de una danza nacional, utilizando pasos básicos y música folclórica de forma individual o grupal; por ejemplo: danzas de la zona norte, central, sur e Isla de Pascua.",
+        "nuevo": "Demostrar la correcta ejecución de una danza nacional, utilizando pasos básicos y música folclórica de forma individual o grupal, por ejemplo, danzas de la zona norte, central, sur e Isla de Pascua."
+      },
+      {
+        "codigo": "EF05 OA 10",
+        "anterior": "Practicar actividades físicas y /o juegos colectivos, demostrando responsabilidad, liderazgo y respeto al participar; por ejemplo: conversar y plantear discrepancias, aceptar las diferencias individuales e intentar llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo.",
+        "nuevo": "Practicar actividades físicas y /o juegos colectivos, demostrando responsabilidad, liderazgo y respeto al participar, por ejemplo: conversar y plantear discrepancias, aceptar las diferencias individuales e intentar llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo."
+      },
+      {
+        "codigo": "EF05 OA 11",
+        "anterior": "Practicar actividades físicas y/o deportivas, demostrando comportamientos seguros y un manejo adecuado de los materiales y los procedimientos, como: realizar un calentamiento específico individual o grupal; usar ropa adecuada para la actividad; cuidar sus pertenencias; manipular de forma segura los implementos y las instalaciones.",
+        "nuevo": "Practicar actividades físicas y/o deportivas, demostrando comportamientos seguros y un manejo adecuado de los materiales y los procedimientos, como:\n- realizar un calentamiento específico individual o grupal\n- usar ropa adecuada para la actividad\n- cuidar sus pertenencias\n- manipular de forma segura los implementos y las instalaciones"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/6_basico/educacion_fisica_y_salud.json": {
+    "oa": 11,
+    "oa_cotejados": 11,
+    "correcciones": [
+      {
+        "codigo": "EF06 OA 01",
+        "anterior": "Demostrar la aplicación de las habilidades motrices básicas adquiridas, en una variedad de actividades deportivas; por ejemplo: realizar un giro sobre una viga de equilibrio, lanzar un balón hacia la portería y correr una distancia determinada (por ejemplo, 50 o 100 metros), superando pequeños obstáculos.",
+        "nuevo": "Demostrar la aplicación de las habilidades motrices básicas adquiridas, en una variedad de actividades deportivas, por ejemplo, realizar un giro sobre una viga de equilibrio, lanzar un balón hacia la portería y correr una distancia determinada (por ejemplo, 50 u 80 metros), superando pequeños obstáculos."
+      },
+      {
+        "codigo": "EF06 OA 02",
+        "anterior": "Ejecutar juegos colectivos y deportes que requieran tomar decisiones y evaluar las estrategias utilizadas para perfeccionar su juego; por ejemplo: aplicar las orientaciones dadas por el entrenador durante el tiempo solicitado o parcial reglamentado durante el juego.",
+        "nuevo": "Ejecutar juegos colectivos y deportes que requieran tomar decisiones y evaluar las estrategias utilizadas para perfeccionar su juego, por ejemplo, aplicar las orientaciones dadas por el profesor durante el tiempo solicitado o reglamentado durante el juego."
+      },
+      {
+        "codigo": "EF06 OA 03",
+        "anterior": "Practicar deportes individuales y colectivos que apliquen reglas y estrategias específicas del juego; por ejemplo: generar superioridad numérica, cambiar la posición o la función de los jugadores durante el partido.",
+        "nuevo": "Practicar deportes individuales y colectivos que apliquen reglas y estrategias específicas del juego, por ejemplo, generar superioridad numérica, cambiar la posición o la función de los jugadores durante el partido."
+      },
+      {
+        "codigo": "EF06 OA 04",
+        "anterior": "Planificar y ejecutar actividades físicas y deportivas, utilizando diversos entornos y aplicando medidas para conservar limpios y ordenados los espacios; por ejemplo: planificar un campamento, incluyendo actividades deportivas.",
+        "nuevo": "Planificar y ejecutar actividades físicas y deportivas, utilizando diversos entornos y aplicando medidas para conservar limpios y ordenados los espacios, por ejemplo: planificar un campamento, incluyendo actividades deportivas, en el entorno natural."
+      },
+      {
+        "codigo": "EF06 OA 05",
+        "anterior": "Demostrar la correcta ejecución de una danza nacional, utilizando pasos básicos y música folclórica de forma individual o grupal; por ejemplo: danzas de la zona norte, central, sur e Isla de Pascua.",
+        "nuevo": "Demostrar la correcta ejecución de una danza nacional, utilizando pasos básicos y música folclórica de forma individual o grupal, por ejemplo, danzas de la zona norte, central, sur e Isla de Pascua."
+      },
+      {
+        "codigo": "EF06 OA 10",
+        "anterior": "Practicar actividades físicas y/o juegos colectivos, demostrando responsabilidad, liderazgo y respeto al participar; por ejemplo: conversar y plantear discrepancias, aceptar las diferencias individuales e intentar llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo.",
+        "nuevo": "Practicar actividades físicas y/o juegos colectivos, demostrando responsabilidad, liderazgo y respeto al participar, por ejemplo: conversar y plantear discrepancias, aceptar las diferencias individuales e intentar llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo."
+      },
+      {
+        "codigo": "EF06 OA 11",
+        "anterior": "Practicar actividades físicas y/o deportivas, demostrando comportamientos seguros y un manejo adecuado de los materiales y los procedimientos, como: realizar un calentamiento específico individual o grupal; usar ropa adecuada para la actividad; cuidar sus pertenencias; manipular de forma segura los implementos y las instalaciones.",
+        "nuevo": "Practicar actividades físicas y/o deportivas, demostrando comportamientos seguros y un manejo adecuado de los materiales y los procedimientos, como:\n- realizar un calentamiento específico individual o grupal\n- usar ropa adecuada para la actividad\n- cuidar sus pertenencias\n- manipular de forma segura los implementos y las instalaciones"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
