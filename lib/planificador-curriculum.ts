@@ -278,6 +278,30 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
     }
   }
 
+  const program = (officialPrograms.programs as Record<string, {
+    sourceUrl: string
+    sourcePages?: number[]
+    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[]; sourceUnitNumber?:number; axisName?:string; sourceUrl?:string; moduleId?:string }>
+  }>)[record.sourceFile]
+  if (program) {
+    const all = getOAs(state.nivel, state.curso, state.asignatura)
+    const byCode = new Map(all.map(oa => [oa.codigoOficial, oa.id]))
+    // Never expose a partially resolved mapping as an official program.
+    if (program.units.length > 0 && new Set(program.units.flatMap(unit => unit.oaCodes)).size === byCode.size && program.units.every(unit => unit.oaCodes.length > 0 && unit.oaCodes.every(code => byCode.has(code)))) {
+      return program.units.map(unit => ({
+        id: unit.id,
+        label: unit.axisName ? `${unit.axisName} · Unidad ${unit.sourceUnitNumber ?? unit.number} · ${unit.name}` : unit.name === `Unidad ${unit.number}` ? unit.name : `Unidad ${unit.number} · ${unit.name}`,
+        oaIds: unit.oaCodes.map(code => byCode.get(code)!),
+        kind: "official_program",
+        sourceUrl: unit.sourceUrl || program.sourceUrl,
+        skillLetters: unit.skillLetters,
+        sourcePages: unit.sourcePages || program.sourcePages,
+        estimatedHours: unit.estimatedHours,
+        estimatedWeeks: unit.estimatedWeeks,
+      }))
+    }
+  }
+
   if (record.sharedBaseKey) {
     const sharedOAs = getOAs(state.nivel, state.curso, state.asignatura)
     const grouped = new Map<string, PlannerUnit>()
@@ -298,30 +322,6 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
     }
 
     return [...grouped.values()]
-  }
-
-  const program = (officialPrograms.programs as Record<string, {
-    sourceUrl: string
-    sourcePages?: number[]
-    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[]; sourceUnitNumber?:number; axisName?:string }>
-  }>)[record.sourceFile]
-  if (program) {
-    const all = getOAs(state.nivel, state.curso, state.asignatura)
-    const byCode = new Map(all.map(oa => [oa.codigoOficial, oa.id]))
-    // Never expose a partially resolved mapping as an official program.
-    if (program.units.every(unit => unit.oaCodes.length > 0 && unit.oaCodes.every(code => byCode.has(code)))) {
-      return program.units.map(unit => ({
-        id: unit.id,
-        label: unit.axisName ? `${unit.axisName} · Unidad ${unit.sourceUnitNumber ?? unit.number} · ${unit.name}` : unit.name === `Unidad ${unit.number}` ? unit.name : `Unidad ${unit.number} · ${unit.name}`,
-        oaIds: unit.oaCodes.map(code => byCode.get(code)!),
-        kind: "official_program",
-        sourceUrl: program.sourceUrl,
-        skillLetters: unit.skillLetters,
-        sourcePages: unit.sourcePages || program.sourcePages,
-        estimatedHours: unit.estimatedHours,
-        estimatedWeeks: unit.estimatedWeeks,
-      }))
-    }
   }
 
   if (raw.unidades?.length) {
