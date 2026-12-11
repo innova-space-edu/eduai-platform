@@ -42,7 +42,13 @@
           ],
           "codigo_oficial": "FG-DANZ-3y4-OAC-01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/danza/3-medio-fg",
-          "id": "FG-DANZ-3y4-OAC-01"
+          "id": "FG-DANZ-3y4-OAC-01",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
@@ -54,7 +60,13 @@
           ],
           "codigo_oficial": "FG-DANZ-3y4-OAC-02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/danza/3-medio-fg",
-          "id": "FG-DANZ-3y4-OAC-02"
+          "id": "FG-DANZ-3y4-OAC-02",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
@@ -66,7 +78,13 @@
           ],
           "codigo_oficial": "FG-DANZ-3y4-OAC-03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/danza/3-medio-fg",
-          "id": "FG-DANZ-3y4-OAC-03"
+          "id": "FG-DANZ-3y4-OAC-03",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     },
@@ -86,7 +104,13 @@
           ],
           "codigo_oficial": "FG-DANZ-3y4-OAC-04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/danza/3-medio-fg",
-          "id": "FG-DANZ-3y4-OAC-04"
+          "id": "FG-DANZ-3y4-OAC-04",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 5,
@@ -98,7 +122,13 @@
           ],
           "codigo_oficial": "FG-DANZ-3y4-OAC-05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/danza/3-medio-fg",
-          "id": "FG-DANZ-3y4-OAC-05"
+          "id": "FG-DANZ-3y4-OAC-05",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     },
@@ -118,7 +148,13 @@
           ],
           "codigo_oficial": "FG-DANZ-3y4-OAC-06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/danza/3-medio-fg",
-          "id": "FG-DANZ-3y4-OAC-06"
+          "id": "FG-DANZ-3y4-OAC-06",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }
