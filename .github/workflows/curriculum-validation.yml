@@ -5,6 +5,8 @@ on:
     paths:
       - "data/mineduc/**"
       - "lib/mineduc-oa.ts"
+      - "lib/curriculum-assessment.ts"
+      - "scripts/*curriculum-assessment.mjs"
       - "lib/mineduc-media.generated.ts"
       - "scripts/audit-media-2026.py"
       - "scripts/test-media-curriculum.mjs"
@@ -21,6 +23,8 @@ on:
     paths:
       - "data/mineduc/**"
       - "lib/mineduc-oa.ts"
+      - "lib/curriculum-assessment.ts"
+      - "scripts/*curriculum-assessment.mjs"
       - "lib/mineduc-media.generated.ts"
       - "scripts/audit-media-2026.py"
       - "scripts/test-media-curriculum.mjs"
@@ -65,6 +69,8 @@ jobs:
           npm run test:curriculum
           npm run test:curriculum:media
           node scripts/audit-mineduc-fg-hc.mjs > curriculum-audit.json
+          npm run test:curriculum:assessment
+          npm run curriculum:assessment:generate
       - name: Compilar plataforma
         shell: bash
         run: |
@@ -78,5 +84,6 @@ jobs:
           path: |
             curriculum-build.log
             curriculum-audit.json
+            data/mineduc/meta/assessment-catalog.generated.json
           if-no-files-found: warn
 

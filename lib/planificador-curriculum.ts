@@ -378,7 +378,9 @@ export function buildSelectedOAContext(
       extra.push(oa.verificationLabel || "Pendiente de verificación oficial")
     }
 
-    return `- ${oa.id}: ${oa.texto}${extra.length ? ` [${extra.join(" · ")}]` : ""}`
+    const indicators = (oa.indicadoresDetalle || []).map(i => `  - ${i.texto} (${i.origen})`)
+    const thinking = oa.pensamiento ? `  Bloom (propuesta pendiente de revisión): inferior=${oa.pensamiento.ordenInferior.join(", ") || "no explícito"}; superior=${oa.pensamiento.ordenSuperior.join(", ") || "no explícito"}; dominio=${oa.pensamiento.dominio}` : ""
+    return [`- ${oa.id}: ${oa.texto}${extra.length ? ` [${extra.join(" · ")}]` : ""}`, thinking, ...indicators].filter(Boolean).join("\n")
   })
 
   return [

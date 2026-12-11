@@ -1,0 +1,18 @@
+import assert from "node:assert/strict"
+import { classifyThinking,enrichObjective } from "../lib/curriculum-assessment.ts"
+const t=classifyThinking("Analizar y evaluar los resultados de una investigación.")
+assert.deepEqual(t.ordenSuperior,["analizar","evaluar"])
+assert.equal(t.principal,"evaluar")
+assert.deepEqual(t.ordenInferior,[])
+assert.equal(classifyThinking("Recordar y aplicar reglas matemáticas.").principal,"aplicar")
+assert.equal(classifyThinking("Manifestar interés por el entorno natural.").dominio,"socioafectivo")
+assert.equal(classifyThinking("Coordinar movimientos de manipulación.").dominio,"psicomotor")
+const x=enrichObjective({id:"test",descripcion:"Explicar los efectos de la contaminación atmosférica."},"data/mineduc/basica/5_basico/ciencias_naturales.json")
+assert.ok(x.indicadores[0].includes("contaminación atmosférica"))
+assert.equal(x.indicadoresDetalle[0].origen,"propuesta_eduai")
+assert.equal(x.pensamiento.principal,"comprender")
+const y=enrichObjective({id:"test2",descripcion:"Calcular el área de un triángulo.",indicadores:["Determina base y altura."]},"data/mineduc/basica/5_basico/matematica.json")
+assert.deepEqual(y.indicadores,["Determina base y altura."])
+const z=enrichObjective({id:"MA-LIDI-3y4-OAC-05",descripcion:"Modelar situaciones que involucren el concepto de integral."},"data/mineduc/media/4_medio/limites_derivadas_e_integrales.json")
+assert.ok(z.indicadoresDetalle.every(i=>i.origen==="adaptado_programa_mineduc"&&i.paginaPdf===180))
+console.log("PASS: evaluación, clasificación y procedencia; 7 casos")

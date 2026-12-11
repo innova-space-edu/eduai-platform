@@ -91,7 +91,7 @@
     "habilidades": "incompleto",
     "actitudes": "incompleto",
     "oat": "pendiente",
-    "indicadores": "pendiente",
+    "indicadores": "motor_de_propuestas_y_adaptaciones_en_rama_pendiente_pruebas",
     "asignaturas_faltantes": [
       "Religión según programa aprobado",
       "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
@@ -101,6 +101,13 @@
       "actitudes_asignatura_7b_2m": 56,
       "actitudes_comunes_3m_4m": 20,
       "estado": "pendiente_cotejo_vigente"
-    }
+    },
+    "comparacion_pdf_adjuntos": {
+      "electivos_hc": 27,
+      "combinaciones": 54,
+      "oa_apariciones": 332,
+      "estado": "avance_parcial"
+    },
+    "habilidades_pensamiento": "clasificacion_pedagogica_automatica_pendiente_revision_docente"
   }
 }

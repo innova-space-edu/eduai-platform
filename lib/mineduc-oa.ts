@@ -1,3 +1,4 @@
+import { enrichObjective, type Indicator, type ThinkingProfile } from "@/lib/curriculum-assessment"
 import { MEDIA_CURRICULUM } from "./mineduc-media.generated"
 import salaCunaMenorData from "../data/mineduc/parvularia/sala_cuna_menor.json"
 import salaCunaMayorData from "../data/mineduc/parvularia/sala_cuna_mayor.json"
@@ -130,6 +131,8 @@ export interface OA {
   texto: string
   habilidades?: string[]
   indicadores?: string[]
+  indicadoresDetalle?: Indicator[]
+  pensamiento?: ThinkingProfile
   ejes?: string[]
   codigoOficial?: string
   unidadId?: string
@@ -151,6 +154,7 @@ interface RawOAItem {
   descripcion: string
   eje?: string
   indicadores?: string[]
+  indicadores_detalle?: Indicator[]
 }
 
 interface RawUnidad {
@@ -639,7 +643,7 @@ function flattenStandardUnits(raw: StandardCurriculumFile, sourceFile: string): 
         id: oa.id,
         texto: oa.descripcion,
         codigoOficial: oa.codigo_oficial,
-        indicadores: oa.indicadores || [],
+        ...enrichObjective(oa, sourceFile),
         unidadId,
         unidadNombre,
         unidadNumero,
@@ -668,7 +672,7 @@ function flattenSharedModules(raw: StandardCurriculumFile, sourceFile: string): 
         id: oa.id,
         texto: oa.descripcion,
         codigoOficial: oa.codigo_oficial,
-        indicadores: oa.indicadores || [],
+        ...enrichObjective(oa, sourceFile),
         unidadId: modulo.id,
         unidadNombre: modulo.nombre,
         unidadNumero: modulo.id,
@@ -704,7 +708,7 @@ function flattenParvulariaNucleo(
           id: oa.id,
           texto: oa.descripcion,
           codigoOficial: oa.codigo_oficial,
-          indicadores: oa.indicadores || [],
+          ...enrichObjective(oa, sourceFile),
           ambito: ambito.nombre,
           nucleo: nucleo.nombre,
           ejes: [ambito.nombre, nucleo.nombre],
@@ -736,7 +740,7 @@ function flattenParvulariaAll(
           id: oa.id,
           texto: oa.descripcion,
           codigoOficial: oa.codigo_oficial,
-          indicadores: oa.indicadores || [],
+          ...enrichObjective(oa, sourceFile),
           ambito: ambito.nombre,
           nucleo: nucleo.nombre,
           ejes: [ambito.nombre, nucleo.nombre],
@@ -754,7 +758,7 @@ function flattenParvulariaAll(
           id: oat.id,
           texto: oat.descripcion,
           codigoOficial: oat.codigo_oficial,
-          indicadores: oat.indicadores || [],
+          ...enrichObjective(oat, sourceFile),
           ambito: ambito.nombre,
           nucleo: nucleo.nombre,
           ejes: [ambito.nombre, nucleo.nombre],
