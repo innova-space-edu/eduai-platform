@@ -127,16 +127,39 @@ def overview_review(pages):
         out.append({"page":j+1,"unitsMentioned":sorted({int(x) for x in UNIT_ALL_RE.findall(t)}),"oaNumbers":sorted({int(x) for x in OA_RE.findall(t)}),"text":t[:32000]})
     return out
 
+def indicator_heading(text):
+    nt=norm(text)
+    compact=re.sub(r"\s+", "", nt)
+    return bool(re.search(r"\b(?:indicadores (?:sugeridos )?de evaluacion|indicadores de evaluacion sugeridos|indicadores de logro|siguientes indicadores)\b",nt) or
+                (re.search(r"indicadores(?:sugeridos)?deevaluacion|indicadoresdelogro",compact) and
+                 re.search(r"objetivos?deaprendizaje|hanalcanzadoesteaprendizaje",compact)))
+
 def indicator_review(pages):
-    """Capture candidate tables and adjacent continuation pages with their PDF page numbers."""
-    hits=set()
+    """Retain candidate tables and continuation pages; never certify a relation automatically."""
+    hits={}
     for j,t in enumerate(pages):
-        if j<15:continue
-        nt=norm(t)
-        if re.search(r"\b(?:indicadores (?:sugeridos )?de evaluacion|indicadores de evaluacion sugeridos|indicadores de logro|siguientes indicadores)\b",nt):
-            hits.add(j)
-            if j+1<len(pages) and not re.search(r"\b(?:bibliografia|anexo 1)\b",norm(pages[j+1])):hits.add(j+1)
-    return [{"page":j+1,"oaNumbers":sorted({int(x) for x in OA_RE.findall(pages[j])}),"text":pages[j][:32000]} for j in sorted(hits)]
+        if not indicator_heading(t):continue
+        # Exclude introductory references without an OA or a table-style heading.
+        compact=re.sub(r"\s+","",norm(t))
+        if j<15 and not OA_RE.search(t) and not re.search(r"objetivos?deaprendizaje|hanalcanzadoesteaprendizaje",compact):continue
+        hits[j]="table_heading_candidate"
+        if j+1<len(pages) and not re.search(r"\b(?:bibliografia|anexo 1)\b",norm(pages[j+1])):hits.setdefault(j+1,"continuation_candidate")
+    return [{"page":j+1,"reason":hits[j],"oaNumbers":sorted({int(x) for x in OA_RE.findall(pages[j])}),"unitMentions":sorted({int(x) for x in UNIT_ALL_RE.findall(pages[j])}),"skillLetters":sorted({x.lower() for x in SKILL_RE.findall(pages[j])}),"text":pages[j][:32000]} for j in sorted(hits)]
+
+def complementary_review(pages):
+    """Candidate headings only; skills/attitudes/OAT must be reviewed against the source."""
+    out=[]
+    for j,t in enumerate(pages):
+        headings=[]
+        for line in t.splitlines():
+            nt=norm(line).strip()
+            compact=re.sub(r"\s+","",nt)
+            if compact in ("habilidades","actitudes","objetivosdeaprendizajetransversales","objetivosdeaprendizajedehabilidades","objetivosdeaprendizajedeactitudes"):
+                headings.append(compact)
+        if headings:
+            out.append({"page":j+1,"headings":sorted(set(headings)),"unitMentions":sorted({int(x) for x in UNIT_ALL_RE.findall(t)}),"skillLetters":sorted({x.lower() for x in SKILL_RE.findall(t)}),"text":t[:32000]})
+    return out
+
 def extract_pdf(url, full_review=False):
     data,final=fetch(url,MAX_PDF)
     if not data.startswith(b"%PDF-"):raise ValueError("not a PDF")
@@ -161,9 +184,9 @@ def extract_pdf(url, full_review=False):
     for j,t in enumerate(pages):
         nt=norm(t)
         if j<20:continue
-        if "indicadores de evaluacion" in nt and OA_RE.search(t):
+        if indicator_heading(t) and OA_RE.search(t):
             indicator_pages.append({"page":j+1,"oaNumbers":sorted({int(x) for x in OA_RE.findall(t)}),"unitMentions":[int(m) for m in UNIT_RE.findall(t)]})
-    result={"pdfUrl":final,"sha256":digest,"bytes":len(data),"pages":len(pages),"overviewCandidates":overview,"overviewReviewPages":overview_review(pages),"indicatorPageCandidates":indicator_pages,"indicatorReviewPages":indicator_review(pages),"status":"candidate_review_required"}
+    result={"pdfUrl":final,"sha256":digest,"bytes":len(data),"pages":len(pages),"overviewCandidates":overview,"overviewReviewPages":overview_review(pages),"indicatorPageCandidates":indicator_pages,"indicatorReviewPages":indicator_review(pages),"complementaryReviewPages":complementary_review(pages),"status":"candidate_review_required"}
     # Pending programs: preserve every page (within existing PDF size and extraction limits)
     # so that split tables, missing continuation pages, and activities can be checked in context.
     if full_review:
@@ -188,7 +211,11 @@ def check():
     assert overview_review(five)[-1]["unitsMentioned"]==[5]
     testpages=[""]*15+["Indicadores de evaluación sugeridos\nOA 1","Continuación de tabla","Otra página"]
     assert [p["page"] for p in indicator_review(testpages)]==[16,17]
-    print("PASS: scope, titles, source host, multi-column and indicator evidence")
+    spaced=["O b j e t i v o s   d e  a p r e n d i z a j e   I n d i c a d o r e s   d e   e v a l u a c i ó n\nOA 1","continuación"]
+    assert [p["page"] for p in indicator_review(spaced)]==[1,2]
+    assert indicator_review(spaced)[1]["reason"]=="continuation_candidate"
+    assert complementary_review(["Unidad 2\n A c t i t u d e s \n OA a"])[0]["headings"]==["actitudes"]
+    print("PASS: scope, titles, source host, multi-column, indicator and complementary evidence")
 
 def main():
     ap=argparse.ArgumentParser()
