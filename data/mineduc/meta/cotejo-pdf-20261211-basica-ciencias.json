@@ -1,0 +1,257 @@
+{
+  "data/mineduc/basica/1_basico/ciencias_naturales.json": {
+    "oa": 12,
+    "oa_cotejados": 12,
+    "correcciones": [
+      {
+        "codigo": "CN01 OA 05",
+        "anterior": "Reconocer y comparar diversas plantas y animales de nuestro país, considerando las características observables, y proponiendo medidas para su cuidado.",
+        "nuevo": "Reconocer y comparar diversas plantas y animales de nuestro país, considerando las características observables y proponiendo medidas para su cuidado."
+      },
+      {
+        "codigo": "CN01 OA 06",
+        "anterior": "Identificar y describir la ubicación y la función de los sentidos proponiendo medidas para protegerlos y para prevenir situaciones de riesgo.",
+        "nuevo": "Identificar y describir la ubicación y la función de los sentidos, proponiendo medidas para protegerlos y para prevenir situaciones de riesgo."
+      },
+      {
+        "codigo": "CN01 OA 10",
+        "anterior": "Diseñar instrumentos tecnológicos simples considerando diversos materiales y sus propiedades para resolver problemas cotidianos.",
+        "nuevo": "Diseñar instrumentos tecnológicos simples, considerando diversos materiales y sus propiedades para resolver problemas cotidianos."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/ciencias_naturales.json": {
+    "oa": 14,
+    "oa_cotejados": 14,
+    "correcciones": [
+      {
+        "codigo": "CN02 OA 04",
+        "anterior": "Observar y comparar las características de distintos hábitat, identificando la luminosidad, humedad y temperatura necesarias para la supervivencia de los animales que habitan en él.",
+        "nuevo": "Observar y comparar las características de distintos hábitat, identificando la luminosidad, la humedad y la temperatura necesarias para la supervivencia de los animales que habitan en él."
+      },
+      {
+        "codigo": "CN02 OA 09",
+        "anterior": "Observar y describir, por medio de la investigación experimental, algunas características del agua, como:\n- escurrir;\n- adaptarse a la forma del recipiente;\n- disolver algunos sólidos, como el azúcar y la sal;\n- ser transparente e inodora;\n- evaporarse y congelarse con los cambios de temperatura.",
+        "nuevo": "Observar y describir, por medio de la investigación experimental, algunas características del agua, como:\n- escurrir\n- adaptarse a la forma del recipiente\n- disolver algunos sólidos, como el azúcar y la sal\n- ser transparente e inodora\n- evaporarse y congelarse con los cambios de temperatura"
+      }
+    ],
+    "habilidades_incorporadas": [
+      "CN02 OAH a",
+      "CN02 OAH b",
+      "CN02 OAH c",
+      "CN02 OAH d",
+      "CN02 OAH e"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/ciencias_naturales.json": {
+    "oa": 13,
+    "oa_cotejados": 13,
+    "correcciones": [
+      {
+        "codigo": "CN03 OA 03",
+        "anterior": "Observar y describir y algunos cambios de las plantas con flor durante su ciclo de vida (germinación, crecimiento, reproducción, formación de la flor y del fruto), reconociendo la importancia de la polinización y de la dispersión de la semilla.",
+        "nuevo": "Observar y describir algunos cambios de las plantas con flor durante su ciclo de vida (germinación, crecimiento, reproducción, formación de la flor y del fruto), reconociendo la importancia de la polinización y de la dispersión de la semilla."
+      },
+      {
+        "codigo": "CN03 OA 04",
+        "anterior": "Describir la importancia de las plantas para los seres vivos, el ser humano y el medio ambiente (por ejemplo: alimentación, aire para respirar, productos derivados, ornamentación, uso medicinal) proponiendo y comunicando medidas de cuidado.",
+        "nuevo": "Describir la importancia de las plantas para los seres vivos, el ser humano y el medioambiente (por ejemplo: alimentación, aire para respirar, productos derivados, ornamentación, uso medicinal), proponiendo y comunicando medidas de cuidado."
+      },
+      {
+        "codigo": "CN03 OA 06",
+        "anterior": "Clasificar los alimentos, distinguiendo sus efectos sobre la salud y proponer hábitos alimenticios saludables.",
+        "nuevo": "Clasificar los alimentos, distinguiendo sus efectos sobre la salud, y proponer hábitos alimenticios saludables."
+      },
+      {
+        "codigo": "CN03 OA 13",
+        "anterior": "Diseñar y construir modelos tecnológicos para explicar eventos del sistema solar, como la sucesión de las fases de la Luna y los eclipses de Luna y de Sol, entre otros.",
+        "nuevo": "Diseñar y construir modelos tecnológicos para explicar eventos del Sistema Solar, como la sucesión de las fases de la Luna y los eclipses de Luna y de Sol, entre otros."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "CN03 OAH a",
+      "CN03 OAH b",
+      "CN03 OAH c",
+      "CN03 OAH d",
+      "CN03 OAH e",
+      "CN03 OAH f"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/ciencias_naturales.json": {
+    "oa": 17,
+    "oa_cotejados": 17,
+    "correcciones": [
+      {
+        "codigo": "CN04 OA 01",
+        "anterior": "Reconocer, por medio de la exploración, que un ecosistema está compuesto por elementos vivos (animales, plantas, etc.) y no vivos (piedras, aguas, tierra, etc.) que interactúan entre sí.",
+        "nuevo": "Reconocer, por medio de la exploración, que un ecosistema está compuesto por elementos vivos (animales, plantas, etc.) y no vivos (piedras, agua, tierra, etc.) que interactúan entre sí."
+      },
+      {
+        "codigo": "CN04 OA 06",
+        "anterior": "Explicar, con apoyo de modelos, el movimiento del cuerpo, considerando la acción coordinada de músculos, huesos, tendones y articulación (ejemplo: brazo y pierna), y describir los beneficios de la actividad física para el sistema musculo-esquelético.",
+        "nuevo": "Explicar, con apoyo de modelos, el movimiento del cuerpo, considerando la acción coordinada de músculos, huesos, tendones y articulación (ejemplo: brazo y pierna), y describir los beneficios de la actividad física para el sistema músculo-esquelético."
+      },
+      {
+        "codigo": "CN04 OA 10",
+        "anterior": "Comparar los tres estados de la materia (sólido, líquido y gaseoso) en relación con criterios como la capacidad de fluir, cambiar de forma y volumen, entre otros.",
+        "nuevo": "Comparar los tres estados de la materia (sólido, líquido y gaseoso) en relación con criterios como la capacidad de fluir y cambiar de forma y volumen, entre otros."
+      },
+      {
+        "codigo": "CN04 OA 13",
+        "anterior": "Identificar, por medio de la investigación experimental, diferentes tipos de fuerzas y sus efectos en situaciones concretas:\n- fuerza de roce (arrastrando objetos)\n- peso (fuerza de gravedad)\n- fuerza magnética (en imanes).",
+        "nuevo": "Identificar, por medio de la investigación experimental, diferentes tipos de fuerzas y sus efectos en situaciones concretas:\n- fuerza de roce (arrastrando objetos)\n- peso (fuerza de gravedad)\n- fuerza magnética (en imanes)"
+      },
+      {
+        "codigo": "CN04 OA 14",
+        "anterior": "Diseñar y construir objetos tecnológicos que usen la fuerza para resolver problemas cotidianos.",
+        "nuevo": "Diseñar y construir objetos tecnológicos que usen la fuerza, para resolver problemas cotidianos."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "CN04 OAH a",
+      "CN04 OAH b",
+      "CN04 OAH c",
+      "CN04 OAH d",
+      "CN04 OAH e",
+      "CN04 OAH f"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/ciencias_naturales.json": {
+    "oa": 14,
+    "oa_cotejados": 14,
+    "correcciones": [
+      {
+        "codigo": "CN05 OA 02",
+        "anterior": "Identificar y describir por medio de modelos las estructuras básicas del sistema digestivo (boca, esófago, estómago, hígado, intestino delgado, intestino grueso, recto y ano) y sus funciones en la digestión, la absorción de alimentos y la eliminación de desechos.",
+        "nuevo": "Identificar y describir, por medio de modelos, las estructuras básicas del sistema digestivo (boca, esófago, estómago, hígado, intestino delgado, intestino grueso, recto y ano) y sus funciones en la digestión, la absorción de alimentos y la eliminación de desechos."
+      },
+      {
+        "codigo": "CN05 OA 03",
+        "anterior": "Explicar por medio de modelos la respiración (inspiración-espiración-intercambio de oxígeno y dióxido de carbono), identificando las estructuras básicas del sistema respiratorio (nariz, tráquea, bronquios, alvéolos, pulmones).",
+        "nuevo": "Explicar, por medio de modelos, la respiración (inspiración-espiración-intercambio de oxígeno y dióxido de carbono), identificando las estructuras básicas del sistema respiratorio (nariz, tráquea, bronquios, alvéolos, pulmones)."
+      },
+      {
+        "codigo": "CN05 OA 05",
+        "anterior": "Analizar el consumo de alimento diario (variedad, tamaño y frecuencia de porciones) reconociendo los alimentos para el crecimiento, la reparación, el desarrollo y el movimiento del cuerpo.",
+        "nuevo": "Analizar el consumo de alimento diario (variedad, tamaño y frecuencia de porciones), reconociendo los alimentos para el crecimiento, la reparación, el desarrollo y el movimiento del cuerpo."
+      },
+      {
+        "codigo": "CN05 OA 08",
+        "anterior": "Reconocer los cambios que experimenta la energía eléctrica al pasar de una forma a otra (eléctrica a calórica, sonora, lumínica etc.) e investigar los principales aportes de científicos en su estudio a lo largo del tiempo.",
+        "nuevo": "Reconocer los cambios que experimenta la energía eléctrica al pasar de una forma a otra (eléctrica a calórica, sonora, lumínica, etc.) e investigar los principales aportes de científicos en su estudio a lo largo del tiempo."
+      },
+      {
+        "codigo": "CN05 OA 11",
+        "anterior": "Explicar la importancia de la energía eléctrica en la vida cotidiana y proponer medidas para promover su ahorro y uso responsable.",
+        "nuevo": "Explicar la importancia de la energía eléctrica en la vida cotidiana y proponer medidas para promover su ahorro y su uso responsable."
+      },
+      {
+        "codigo": "CN05 OA 12",
+        "anterior": "Describir la distribución del agua dulce y salada en la Tierra, considerando océanos, glaciares, ríos y lagos, aguas subterráneas, nubes, vapor de agua, etc. y comparar sus volúmenes, reconociendo la escasez relativa de agua dulce.",
+        "nuevo": "Describir la distribución del agua dulce y salada en la Tierra, considerando océanos, glaciares, ríos y lagos, aguas subterráneas, nubes, vapor de agua, etc., y comparar sus volúmenes, reconociendo la escasez relativa de agua dulce."
+      },
+      {
+        "codigo": "CN05 OA 14",
+        "anterior": "Investigar y explicar efectos positivos y negativos de la actividad humana en los océanos, lagos, ríos, glaciares, entre otros, proponiendo acciones de protección de las reservas hídricas en Chile y comunicando sus resultados.",
+        "nuevo": "Investigar y explicar efectos positivos y negativos de la actividad humana en océanos, lagos, ríos, glaciares, entre otros, proponiendo acciones de protección de las reservas hídricas en Chile y comunicando sus resultados."
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
+      {
+        "tipo": "habilidades",
+        "extraidas": 8,
+        "esperadas": 7,
+        "fuente": [
+          {
+            "n": "a",
+            "text": "Seleccionar preguntas significativas que se puedan investigar.",
+            "page": 102
+          },
+          {
+            "n": "b",
+            "text": "Formular predicciones de resultados de una investigación, de forma autónoma, fundamentándolas.",
+            "page": 102
+          },
+          {
+            "n": "c",
+            "text": "Planificar y llevar a cabo investigaciones guiadas experimentales y no experimentales:\n- sobre la base de una pregunta formulada por ellos u otros\n- considerando el cambio de una sola variable\n- trabajando de forma individual o colaborativa\n- obteniendo información sobre el tema en estudio a partir de diversas fuentes y aplicando estrategias para organizar y comunicar la información.",
+            "page": 102
+          },
+          {
+            "n": "d",
+            "text": "Medir y registrar datos en forma precisa con instrumentos de medición, especificando las unidades de medida y comparándolos, utilizando tablas, gráficos y TIC cuando corresponda.",
+            "page": 102
+          },
+          {
+            "n": "e",
+            "text": "Seleccionar materiales e instrumentos, usándolos de manera segura y adecuada e identificando los riesgos potenciales.",
+            "page": 102
+          },
+          {
+            "n": "f",
+            "text": "Formular explicaciones razonables y conclusiones a partir de la comparación entre los resultados obtenidos y sus predicciones.",
+            "page": 102
+          },
+          {
+            "n": "g",
+            "text": "Comunicar evidencias y conclusiones de una investigación, utilizando modelos, presentaciones, TIC e informes, entre otros.",
+            "page": 102
+          },
+          {
+            "n": "h",
+            "text": "Reflexionar y comunicar fortalezas y debilidades en la planificación y el desarrollo de sus investigaciones, en forma oral y escrita.",
+            "page": 102
+          }
+        ]
+      }
+    ],
+    "estado": "cotejo_parcial_pdf"
+  },
+  "data/mineduc/basica/6_basico/ciencias_naturales.json": {
+    "oa": 18,
+    "oa_cotejados": 18,
+    "correcciones": [
+      {
+        "codigo": "CN06 OA 01",
+        "anterior": "Explicar, a partir de una investigación experimental, los requerimientos de agua, dióxido de carbono y energía lumínica para la producción de azúcar y liberación de oxígeno en la fotosíntesis, comunicando sus resultados y los aportes de científicos en este campo a través del tiempo.",
+        "nuevo": "Explicar, a partir de una investigación experimental, los requerimientos de agua, dióxido de carbono y energía lumínica para la producción de azúcar y la liberación de oxígeno en la fotosíntesis, comunicando sus resultados y los aportes de científicos en este campo a lo largo del tiempo."
+      },
+      {
+        "codigo": "CN06 OA 05",
+        "anterior": "Describir y comparar los cambios que se producen en la pubertad en mujeres y hombres, reconociéndola, como una etapa del desarrollo humano.",
+        "nuevo": "Describir y comparar los cambios que se producen en la pubertad en mujeres y hombres, reconociéndola como una etapa del desarrollo humano."
+      },
+      {
+        "codigo": "CN06 OA 08",
+        "anterior": "Explicar que la energía es necesaria para que los objetos cambien y los seres vivos realicen sus procesos vitales y que la mayoría de los recursos energéticos proviene directa o indirectamente del Sol, dando ejemplos de ello.",
+        "nuevo": "Explicar que la energía es necesaria para que los objetos cambien y los seres vivos realicen sus procesos vitales, y que la mayoría de los recursos energéticos proviene directa o indirectamente del Sol, dando ejemplos de ello."
+      },
+      {
+        "codigo": "CN06 OA 14",
+        "anterior": "Diferenciar entre calor y temperatura, considerando que el calor es una forma de energía y la temperatura es una medida de lo caliente de un objeto.",
+        "nuevo": "Diferenciar entre calor y temperatura, considerando que el calor es una forma de energía y la temperatura es la medida de lo caliente de un objeto."
+      }
+    ],
+    "habilidades_incorporadas": [
+      "CN06 OAH a",
+      "CN06 OAH b",
+      "CN06 OAH c",
+      "CN06 OAH d",
+      "CN06 OAH e",
+      "CN06 OAH f",
+      "CN06 OAH g"
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}

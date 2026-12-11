@@ -7,11 +7,69 @@
     "source_url": "https://www.curriculumnacional.cl/curriculum/1o-6o-basico/ciencias-naturales/2-basico",
     "base_curricular": "Bases Curriculares 1° a 6° Básico",
     "estado_verificacion": "verificado_oficial",
-    "alcance_verificacion": ["oa_contenido"],
+    "alcance_verificacion": [
+      "oa_contenido"
+    ],
     "fecha_consulta": "2026-07-17",
     "nota": "Los catorce OA de contenido fueron cotejados con la página oficial vigente. La agrupación corresponde a ejes curriculares."
   },
-  "objetivos_habilidad": [],
+  "objetivos_habilidad": [
+    {
+      "id": "CN02 OAH a",
+      "numero_oficial": "a",
+      "descripcion": "Explorar, observar y formular inferencias y predicciones, en forma guiada, sobre objetos y eventos del entorno.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 90,
+        "pagina_impresa": 88,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "CN02 OAH b",
+      "numero_oficial": "b",
+      "descripcion": "Explorar y experimentar, en forma guiada, con elementos del entorno:\n- a partir de preguntas dadas\n- en forma individual y colaborativa\n- utilizando la observación, la manipulación y la clasificación de materiales simples",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 90,
+        "pagina_impresa": 88,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "CN02 OAH c",
+      "numero_oficial": "c",
+      "descripcion": "Observar, medir y registrar los datos cuidadosamente, utilizando unidades no estandarizadas.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 90,
+        "pagina_impresa": 88,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "CN02 OAH d",
+      "numero_oficial": "d",
+      "descripcion": "Seguir las instrucciones para utilizar los materiales y los instrumentos en forma segura.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 90,
+        "pagina_impresa": 88,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    },
+    {
+      "id": "CN02 OAH e",
+      "numero_oficial": "e",
+      "descripcion": "Comunicar y comparar con otros sus ideas, observaciones, mediciones y experiencias de forma oral y escrita, y por medio de presentaciones, TIC, dibujos, entre otros.",
+      "referencia_pdf": {
+        "archivo": "articles-22394_bases.pdf",
+        "pagina_pdf": 90,
+        "pagina_impresa": 88,
+        "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+      }
+    }
+  ],
   "objetivos_actitud": [],
   "unidades": [
     {
@@ -20,14 +78,102 @@
       "nombre": "Ciencias de la Vida",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"CN2B-OA-01","codigo_oficial":"CN02 OA 01","descripcion":"Observar, describir y clasificar los vertebrados en mamíferos, aves, reptiles, anfibios y peces, a partir de características como cubierta corporal, presencia de mamas y estructuras para la respiración, entre otras.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-02","codigo_oficial":"CN02 OA 02","descripcion":"Observar, describir y clasificar, por medio de la exploración, las características de los animales sin columna vertebral, como insectos, arácnidos, crustáceos, entre otros, y compararlos con los vertebrados.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-03","codigo_oficial":"CN02 OA 03","descripcion":"Observar y comparar las características de las etapas del ciclo de vida de distintos animales (mamíferos, aves, insectos y anfibios), relacionándolas con su hábitat.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-04","codigo_oficial":"CN02 OA 04","descripcion":"Observar y comparar las características de distintos hábitat, identificando la luminosidad, humedad y temperatura necesarias para la supervivencia de los animales que habitan en él.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-05","codigo_oficial":"CN02 OA 05","descripcion":"Observar e identificar algunos animales nativos que se encuentran en peligro de extinción, así como el deterioro de su hábitat, proponiendo medidas para protegerlos.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-06","codigo_oficial":"CN02 OA 06","descripcion":"Identificar y comunicar los efectos de la actividad humana sobre los animales y su hábitat.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-07","codigo_oficial":"CN02 OA 07","descripcion":"Identificar la ubicación y explicar la función de algunas partes del cuerpo que son fundamentales para vivir: corazón, pulmones, estómago, esqueleto y músculos.","eje":"Ciencias de la Vida"},
-        {"id":"CN2B-OA-08","codigo_oficial":"CN02 OA 08","descripcion":"Explicar la importancia de la actividad física para el desarrollo de los músculos y el fortalecimiento del corazón, proponiendo formas de ejercitarla e incorporarla en sus hábitos diarios.","eje":"Ciencias de la Vida"}
+        {
+          "id": "CN2B-OA-01",
+          "codigo_oficial": "CN02 OA 01",
+          "descripcion": "Observar, describir y clasificar los vertebrados en mamíferos, aves, reptiles, anfibios y peces, a partir de características como cubierta corporal, presencia de mamas y estructuras para la respiración, entre otras.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-02",
+          "codigo_oficial": "CN02 OA 02",
+          "descripcion": "Observar, describir y clasificar, por medio de la exploración, las características de los animales sin columna vertebral, como insectos, arácnidos, crustáceos, entre otros, y compararlos con los vertebrados.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-03",
+          "codigo_oficial": "CN02 OA 03",
+          "descripcion": "Observar y comparar las características de las etapas del ciclo de vida de distintos animales (mamíferos, aves, insectos y anfibios), relacionándolas con su hábitat.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-04",
+          "codigo_oficial": "CN02 OA 04",
+          "descripcion": "Observar y comparar las características de distintos hábitat, identificando la luminosidad, la humedad y la temperatura necesarias para la supervivencia de los animales que habitan en él.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-05",
+          "codigo_oficial": "CN02 OA 05",
+          "descripcion": "Observar e identificar algunos animales nativos que se encuentran en peligro de extinción, así como el deterioro de su hábitat, proponiendo medidas para protegerlos.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-06",
+          "codigo_oficial": "CN02 OA 06",
+          "descripcion": "Identificar y comunicar los efectos de la actividad humana sobre los animales y su hábitat.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-07",
+          "codigo_oficial": "CN02 OA 07",
+          "descripcion": "Identificar la ubicación y explicar la función de algunas partes del cuerpo que son fundamentales para vivir: corazón, pulmones, estómago, esqueleto y músculos.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-08",
+          "codigo_oficial": "CN02 OA 08",
+          "descripcion": "Explicar la importancia de la actividad física para el desarrollo de los músculos y el fortalecimiento del corazón, proponiendo formas de ejercitarla e incorporarla en sus hábitos diarios.",
+          "eje": "Ciencias de la Vida",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
       ]
     },
     {
@@ -36,9 +182,42 @@
       "nombre": "Ciencias Físicas y Químicas",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"CN2B-OA-09","codigo_oficial":"CN02 OA 09","descripcion":"Observar y describir, por medio de la investigación experimental, algunas características del agua, como:\n- escurrir;\n- adaptarse a la forma del recipiente;\n- disolver algunos sólidos, como el azúcar y la sal;\n- ser transparente e inodora;\n- evaporarse y congelarse con los cambios de temperatura.","eje":"Ciencias Físicas y Químicas"},
-        {"id":"CN2B-OA-10","codigo_oficial":"CN02 OA 10","descripcion":"Identificar y comparar, por medio de la exploración, los estados sólido, líquido y gaseoso del agua.","eje":"Ciencias Físicas y Químicas"},
-        {"id":"CN2B-OA-11","codigo_oficial":"CN02 OA 11","descripcion":"Describir el ciclo del agua en la naturaleza, reconociendo que el agua es un recurso preciado y proponiendo acciones cotidianas para su cuidado.","eje":"Ciencias Físicas y Químicas"}
+        {
+          "id": "CN2B-OA-09",
+          "codigo_oficial": "CN02 OA 09",
+          "descripcion": "Observar y describir, por medio de la investigación experimental, algunas características del agua, como:\n- escurrir\n- adaptarse a la forma del recipiente\n- disolver algunos sólidos, como el azúcar y la sal\n- ser transparente e inodora\n- evaporarse y congelarse con los cambios de temperatura",
+          "eje": "Ciencias Físicas y Químicas",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 91,
+            "pagina_impresa": 89,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-10",
+          "codigo_oficial": "CN02 OA 10",
+          "descripcion": "Identificar y comparar, por medio de la exploración, los estados sólido, líquido y gaseoso del agua.",
+          "eje": "Ciencias Físicas y Químicas",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 92,
+            "pagina_impresa": 90,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-11",
+          "codigo_oficial": "CN02 OA 11",
+          "descripcion": "Describir el ciclo del agua en la naturaleza, reconociendo que el agua es un recurso preciado y proponiendo acciones cotidianas para su cuidado.",
+          "eje": "Ciencias Físicas y Químicas",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 92,
+            "pagina_impresa": 90,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
       ]
     },
     {
@@ -47,9 +226,42 @@
       "nombre": "Ciencias de la Tierra y el Universo",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"CN2B-OA-12","codigo_oficial":"CN02 OA 12","descripcion":"Reconocer y describir algunas características del tiempo atmosférico, como precipitaciones (lluvia, granizo, nieve), viento y temperatura ambiente, entre otras, y sus cambios a lo largo del año.","eje":"Ciencias de la Tierra y el Universo"},
-        {"id":"CN2B-OA-13","codigo_oficial":"CN02 OA 13","descripcion":"Medir algunas características del tiempo atmosférico, construyendo y/o usando algunos instrumentos tecnológicos útiles para su localidad, como termómetro, pluviómetro o veleta.","eje":"Ciencias de la Tierra y el Universo"},
-        {"id":"CN2B-OA-14","codigo_oficial":"CN02 OA 14","descripcion":"Describir la relación de los cambios del tiempo atmosférico con las estaciones del año y sus efectos sobre los seres vivos y el ambiente.","eje":"Ciencias de la Tierra y el Universo"}
+        {
+          "id": "CN2B-OA-12",
+          "codigo_oficial": "CN02 OA 12",
+          "descripcion": "Reconocer y describir algunas características del tiempo atmosférico, como precipitaciones (lluvia, granizo, nieve), viento y temperatura ambiente, entre otras, y sus cambios a lo largo del año.",
+          "eje": "Ciencias de la Tierra y el Universo",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 92,
+            "pagina_impresa": 90,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-13",
+          "codigo_oficial": "CN02 OA 13",
+          "descripcion": "Medir algunas características del tiempo atmosférico, construyendo y/o usando algunos instrumentos tecnológicos útiles para su localidad, como termómetro, pluviómetro o veleta.",
+          "eje": "Ciencias de la Tierra y el Universo",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 92,
+            "pagina_impresa": 90,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "CN2B-OA-14",
+          "codigo_oficial": "CN02 OA 14",
+          "descripcion": "Describir la relación de los cambios del tiempo atmosférico con las estaciones del año y sus efectos sobre los seres vivos y el ambiente.",
+          "eje": "Ciencias de la Tierra y el Universo",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 92,
+            "pagina_impresa": 90,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
       ]
     }
   ]
