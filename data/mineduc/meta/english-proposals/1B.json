@@ -1,0 +1,2246 @@
+{
+  "version": 1,
+  "courseKey": "1B",
+  "documentType": "propuesta_curricular_mineduc",
+  "document": {
+    "filename": "articles-18984_programa.pdf",
+    "pages": 156,
+    "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f"
+  },
+  "expectedOA": 14,
+  "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+  "units": [
+    {
+      "id": "propuesta-ingles-u1",
+      "number": 1,
+      "name": "My classroom",
+      "sourcePages": [
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como: • rimas y chants • cuentos • canciones",
+          "pagina": 38,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen y repiten un chant con apoyo.",
+              "pagina": 38
+            },
+            {
+              "texto": "Juegan al ritmo y la letra de un chant con apoyo del docente.",
+              "pagina": 38
+            },
+            {
+              "texto": "Escuchan rimas tradicionales muy breves y simples acompañadas de gestos o imágenes.",
+              "pagina": 38
+            },
+            {
+              "texto": "Realizan acciones, gestos o mímica de acuerdo a lo escuchado en canciones y rimas.",
+              "pagina": 38
+            },
+            {
+              "texto": "Juegan a seguir instrucciones; por ejemplo: Simon Says.",
+              "pagina": 38
+            },
+            {
+              "texto": "Siguen cuentos muy breves y simples leídos en voz alta.",
+              "pagina": 38
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas que contengan las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar cantidades hasta el diez teacher. • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 38,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y siguen instrucciones de la clase.",
+              "pagina": 38
+            },
+            {
+              "texto": "Saludan y se despiden diariamente.",
+              "pagina": 38
+            },
+            {
+              "texto": "Comprenden cuando alguien se identifica.",
+              "pagina": 38
+            },
+            {
+              "texto": "Escuchan el nombre de objetos de la sala y los identifican.",
+              "pagina": 38
+            },
+            {
+              "texto": "Escuchan e identifican el nombre equivalente a personas, como boy, girl,",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican números hasta el diez.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican descripción de objetos en cuanto a colores.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican respuestas afirmativa y negativa.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican número de objetos.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican y comprenden preguntas como what's your name? How are you? What’s this? How old are you?, how many…? Is it…?",
+              "pagina": 38
+            },
+            {
+              "texto": "Reconocen y comprenden instrucciones como sit down, stand up, etc.",
+              "pagina": 38
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar comprensión de textos orales: • identificando personajes, objetos y animales • siguiendo instrucciones simples • identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido • identificando sonidos propios del inglés window,etc. para comenzar a familiarizarse con ellos",
+          "pagina": 38,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y comprenden información de un texto muy breve y simple.",
+              "pagina": 38
+            },
+            {
+              "texto": "Escuchan e identifican algunos sonidos que se repiten en una oración muy breve",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican vocabulario escuchado de la sala de clases; por ejemplo: ruler, book, bag, door,",
+              "pagina": 38
+            },
+            {
+              "texto": "Reconocen características de objetos, como blue pencil, long ruler, etc.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican los colores.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican expresiones de saludos y despedidas como hello, good morning, etc.",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican personas: boy, girl, teacher",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican palabras escuchadas que pertenecen a una misma familia: red, green, blue (colors), two, four, six, ten (numbers), book, bag, desk (classroom objects).",
+              "pagina": 38
+            },
+            {
+              "texto": "Identifican número de objetos.",
+              "pagina": 39
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: • hacer conexiones con conocimientos previos imagen. • relacionar el texto con imágenes",
+          "pagina": 39,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian palabra escuchada a imagen u objeto, persona, color, número.",
+              "pagina": 39
+            },
+            {
+              "texto": "Asocian instrucción escuchada a acción o",
+              "pagina": 39
+            },
+            {
+              "texto": "Asocian palabra escuchada a objetos conocidos de la sala de clases.",
+              "pagina": 39
+            },
+            {
+              "texto": "Asocian expresiones de uso común a expresiones conocidas en español; por ejemplo: good morning, hello, good bye.",
+              "pagina": 39
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias u opiniones por medio de: • palabras • dibujos • mímicas y acciones",
+          "pagina": 39,
+          "indicadores_candidatos": [
+            {
+              "texto": "Dibujan objetos o números escuchados.",
+              "pagina": 39
+            },
+            {
+              "texto": "Identifican vocabulario por medio de gestos o marcas en papel.",
+              "pagina": 39
+            },
+            {
+              "texto": "Dibujan características de objetos: long/short.",
+              "pagina": 39
+            },
+            {
+              "texto": "Pintan color mencionado.",
+              "pagina": 39
+            },
+            {
+              "texto": "Siguen instrucciones, realizando acciones.",
+              "pagina": 39
+            },
+            {
+              "texto": "Realizan acciones o gestos de una canción.",
+              "pagina": 39
+            },
+            {
+              "texto": "Hacen mímica de acciones escuchadas.",
+              "pagina": 39
+            },
+            {
+              "texto": "Participan oralmente, intentando usar palabras aprendidas, con apoyo del docente.",
+              "pagina": 39
+            },
+            {
+              "texto": "Responden preguntas del profesor (por ejemplo: What’s this? How many…? Is it…?)consu ayuda.",
+              "pagina": 39
+            },
+            {
+              "texto": "Siguen rimas muy simples y breves, con",
+              "pagina": 39
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir la lectura y comprender textos como cuentos, rimas, chants, listas, instrucciones, tarjetas de saludo y textos informativos, identificando: • personajes • palabras conocidas y vocabulario aprendido • expresiones de uso muy frecuente (Happy birthday!)",
+          "pagina": 39,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican personajes.",
+              "pagina": 39
+            },
+            {
+              "texto": "Siguen la lectura e identifican expresiones como hello, thank you, good morning, it’s (a) …",
+              "pagina": 39
+            },
+            {
+              "texto": "Identifican objetos de la sala declases.",
+              "pagina": 39
+            },
+            {
+              "texto": "Siguen la lectura e identifican colores y números hasta el diez.",
+              "pagina": 39
+            },
+            {
+              "texto": "Siguen la lecturae identifican palabras que describen imagen.",
+              "pagina": 39
+            },
+            {
+              "texto": "Reconocen y comprenden",
+              "pagina": 39
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir la lectura y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar gustos, preferencias y cantidades hasta el diez • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 39,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican vocabulario de objetos de la sala de clases y colores.",
+              "pagina": 39
+            },
+            {
+              "texto": "Reconocen características de objetos, como long/short, pink/green.",
+              "pagina": 39
+            },
+            {
+              "texto": "Identifican números hasta el diez.",
+              "pagina": 39
+            },
+            {
+              "texto": "Identifican y comprenden expresiones de saludos y despedidas, como good morning, I’m fine, hello, good bye.",
+              "pagina": 39
+            },
+            {
+              "texto": "Identifican y comprenden expresiones como thank you, please.",
+              "pagina": 39
+            },
+            {
+              "texto": "Identifican preguntas como Is it…? How many…?",
+              "pagina": 40
+            },
+            {
+              "texto": "Identifican personas: boy, girl, teacher",
+              "pagina": 40
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir la lectura y aplicar estrategias para apoyar la comprensión; por ejemplo: • establecer relaciones con conocimientos tema. previos • relacionar el texto con las imágenes que lo acompañan • jugar a leer6 y dibujar de acuerdo a lo leído",
+          "pagina": 40,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan imagen de la tapa de un libro con algún conocimiento personal sobre el",
+              "pagina": 40
+            },
+            {
+              "texto": "Relacionan palabras con imágenes.",
+              "pagina": 40
+            },
+            {
+              "texto": "Dibujan personajes.",
+              "pagina": 40
+            },
+            {
+              "texto": "Hacen mímica de leer a otros.",
+              "pagina": 40
+            },
+            {
+              "texto": "Asocian aspectos del cuento o artículo leído con conocimientos personales sobre el tema.",
+              "pagina": 40
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias y opiniones por medio de • dibujos • palabras",
+          "pagina": 40,
+          "indicadores_candidatos": [
+            {
+              "texto": "Dibujan imágenes relacionadas con cuentos o artículos leídos.",
+              "pagina": 40
+            },
+            {
+              "texto": "Responden preguntasorales (como what’s this? How many…? Is it…?What color…?) sobre textos leídos, con una palabra (como yes, no, bag, desk, white, one).",
+              "pagina": 40
+            },
+            {
+              "texto": "Dibujan objetos preferidos de la escuela.",
+              "pagina": 40
+            },
+            {
+              "texto": "Dibujan, pintan y copian nombres de colores preferidos.",
+              "pagina": 40
+            },
+            {
+              "texto": "Copian su nombre y el número correspondiente a su edad.",
+              "pagina": 40
+            },
+            {
+              "texto": "Participan intentando usar palabras aprendidas en forma oral.",
+              "pagina": 40
+            },
+            {
+              "texto": "Cantan canciones sobre el alfabeto y",
+              "pagina": 40
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los sonidos propios del inglés.",
+          "pagina": 40,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten rimas tradicionales muy breves y simples; por ejemplo: Roses are red…",
+              "pagina": 40
+            },
+            {
+              "texto": "Repiten chants relacionados con juegos de palmas y saltos (handclapping, ropejumping).",
+              "pagina": 40
+            },
+            {
+              "texto": "Imitan pronunciación de palabras y frases en canciones, rimas y cuentos.",
+              "pagina": 40
+            },
+            {
+              "texto": "Participan en diálogos muy breves y simples con pares y docente; por ejemplo: saludos y despedidas.",
+              "pagina": 40
+            },
+            {
+              "texto": "Responden preguntas del docente; por",
+              "pagina": 40
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Participar en interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: • usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital7 • usando el vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: Good morning; thank you; My name is…)",
+          "pagina": 40,
+          "indicadores_candidatos": [
+            {
+              "texto": "Describen la sala de clases usando vocabulario; por ejemplo: bag, desk, chair, pencil, eraser, book, ruler, door, window.",
+              "pagina": 40
+            },
+            {
+              "texto": "Usan expresiones de saludos y despedidas como Hello, good morning, good bye, How are you? I’m fine.",
+              "pagina": 41
+            },
+            {
+              "texto": "Usan números hasta el diez y colores.",
+              "pagina": 41
+            },
+            {
+              "texto": "Dan instrucciones comostand up, sit down, open/close the book/door, raise your hand.",
+              "pagina": 41
+            },
+            {
+              "texto": "Usan plural y singular de objetos.",
+              "pagina": 41
+            },
+            {
+              "texto": "Usan apoyo de gestos, objetos, imágenes para contar o describir objetos.",
+              "pagina": 41
+            },
+            {
+              "texto": "Responden preguntas del docente sobre cantidad y colores de objetos; por ejemplo: What’s the color of…? How many…? Is it…?",
+              "pagina": 41
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • saludar y despedirse, agradecer y pedir por favor; por ejemplo: hello/good morning, goodbye; thank you, please • describir acciones cotidianas y dar instrucciones; por ejemplo: I play, I run and jump, sit down many…? • identificar y describir objetos, personas, animales, ropa, partes del cuerpo, comida, clima y celebraciones; por ejemplo: a book; mother; green and yellow; it’s rainy; tall/big/happy/sad • expresar posesiones y cantidades hasta el diez; por ejemplo: I have 2 books, my/your; two bags • dar información; por ejemplo: My name is…;I’m 6;yes/no; Monday",
+          "pagina": 41,
+          "indicadores_candidatos": [
+            {
+              "texto": "Saludan y se despiden; por ejemplo: good morning, hello, good bye.",
+              "pagina": 41
+            },
+            {
+              "texto": "Dan instrucciones; por ejemplo: sit down, close/open the book, etc.",
+              "pagina": 41
+            },
+            {
+              "texto": "Agradecen y piden por favor: close the door, please, thank you.",
+              "pagina": 41
+            },
+            {
+              "texto": "Formulan preguntas: What's your name?, How",
+              "pagina": 41
+            },
+            {
+              "texto": "Identifican objetos de la sala de clases; por ejemplo: pencil, book, it’s a ruler.",
+              "pagina": 41
+            },
+            {
+              "texto": "Describen objetos: long ruler, short pencil, green book.",
+              "pagina": 41
+            },
+            {
+              "texto": "Cuentan hasta diez.",
+              "pagina": 41
+            },
+            {
+              "texto": "Describen cantidades de objetos, como 2 bags, 3 erasers.",
+              "pagina": 41
+            },
+            {
+              "texto": "Dan información personal como My name is…; I’m 12.",
+              "pagina": 41
+            },
+            {
+              "texto": "Responden preguntas con yes o no,",
+              "pagina": 41
+            },
+            {
+              "texto": "Identifican personas: boy, girl, teacher.",
+              "pagina": 41
+            },
+            {
+              "texto": "Copian palabras sobre objetos de la sala de",
+              "pagina": 42
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 13,
+          "id": "oa-13",
+          "descripcion": "Experimentar con la escritura de palabras (por ejemplo: trazar, copiar o completar), cuya ortografía tenga alta correspondencia con el español, acerca de temas conocidos o de otras asignaturas, de acuerdo a un modelo.",
+          "pagina": 42,
+          "indicadores_candidatos": [
+            {
+              "texto": "Completan letras de palabras de acuerdo a imagen.",
+              "pagina": 42
+            },
+            {
+              "texto": "Copian palabras y frases: a book; it’s a book.",
+              "pagina": 42
+            },
+            {
+              "texto": "Copian descripciones de objetos: red book.",
+              "pagina": 42
+            },
+            {
+              "texto": "Copian números hasta el diez, usando tarjetas de palabras.",
+              "pagina": 42
+            },
+            {
+              "texto": "Completan con números y objetos de la sala de clases de acuerdo a imágenes: two books, one chair.",
+              "pagina": 42
+            },
+            {
+              "texto": "Copian respuestas yes, no.",
+              "pagina": 42
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 38,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      38\n\n\n                                                  Unidad 1\n                                              In My classroom\n\n             Objetivos de Aprendizaje                              Indicadores de Evaluación Sugeridos\n\n                                                                 Los estudiantes que han alcanzado este\n Se espera que los estudiantes sean capaces de:\n                                                                               aprendizaje:\nComprensión oral\nComprender textos leídos por un adulto o en                 • Siguen y repiten un chant con apoyo.\nformato audiovisual, muy breves y simples, con un           • Juegan al ritmo y la letra de un chant con\npatrón que se repite, como:                                   apoyo del docente.\n   •   rimas y chants                                       • Escuchan rimas tradicionales muy breves y\n   •   cuentos                                                simples acompañadas de gestos o imágenes.\n   •   canciones (OA 1)                                     • Realizan acciones, gestos o mímica de acuerdo a\n                                                              lo escuchado en canciones y rimas.\n                                                            • Juegan a seguir instrucciones; por ejemplo:\n                                                              Simon Says.\n                                                            • Siguen cuentos muy breves y simples leídos en\n                                                              voz alta.\n\nComprender textos orales relacionados con                   •   Escuchan y siguen instrucciones de la clase.\ntemas conocidos o de otras asignaturas que                  •   Saludan y se despiden diariamente.\ncontengan las siguientes funciones:                         •   Comprenden cuando alguien se identifica.\n   •  seguir y dar instrucciones                            •   Escuchan el nombre de objetos de la sala y\n   •  saludar, despedirse e identificarse                       los identifican.\n   •  identificar lugares, celebraciones, partes            •   Escuchan e identifican el nombre\n      del cuerpo, comida                                        equivalente a personas, como boy, girl,\n   •  expresar cantidades hasta el diez                         teacher.\n   •  describir la familia, objetos y animales,             •   Identifican números hasta el diez.\n      acciones cotidianas, clima y la vestimenta            •   Identifican descripción de objetos en cuanto\n   •  expresar posesiones (OA 2)                                a colores.\n                                                            •   Identifican respuestas afirmativa y negativa.\n                                                            •   Identifican número de objetos.\n                                                            •   Identifican y comprenden preguntas como\n                                                                what's your name? How are you? What’s\n                                                                this? How old are you?, how many…? Is it…?\n                                                            •   Reconocen y comprenden instrucciones\n                                                                como sit down, stand up, etc.\n\nDemostrar comprensión de textos orales:                     •   Escuchan y comprenden información de un\n  •  identificando personajes, objetos y                        texto muy breve y simple.\n     animales                                               •   Escuchan e identifican algunos sonidos que se\n  •  siguiendo instrucciones simples                            repiten en una oración muy breve\n  •  identificando palabras, expresiones de uso             •   Identifican vocabulario escuchado de la sala\n     muy frecuente y vocabulario aprendido                      de clases; por ejemplo: ruler, book, bag, door,\n  •  identificando sonidos propios del inglés                   window,etc.\n     para comenzar a familiarizarse con ellos               •   Reconocen características de objetos, como\n     (OA 3)                                                     blue pencil, long ruler, etc.\n                                                            •   Identifican los colores.\n                                                            •   Identifican expresiones de saludos y\n                                                                despedidas como hello, good morning, etc.\n                                                            •   Identifican personas: boy, girl, teacher\n                                                            •   Identifican palabras escuchadas que\n                                                                pertenecen a una misma familia: red, green,\n\n\n\n\nSemestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 39,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      39\n\n\n                                                                blue (colors), two, four, six, ten (numbers),\n                                                                book, bag, desk (classroom objects).\n                                                            •   Identifican número de objetos.\n\n\n\nEscuchar textos orales y aplicar estrategias para           •   Asocian palabra escuchada a imagen u\napoyar la comprensión; por ejemplo:                             objeto, persona, color, número.\n   •  hacer conexiones con conocimientos                    •   Asocian instrucción escuchada a acción o\n      previos                                                   imagen.\n   •  relacionar el texto con imágenes (OA 4)               •   Asocian palabra escuchada a objetos\n                                                                conocidos de la sala de clases.\n                                                            •   Asocian expresiones de uso común a\n                                                                expresiones conocidas en español; por\n                                                                ejemplo: good morning, hello, good bye.\n\n\n\nReaccionar a lo escuchado, estableciendo                    •   Dibujan objetos o números escuchados.\nrelaciones con experiencias personales y/o                  •   Identifican vocabulario por medio de gestos o\nexpresando preferencias u opiniones por medio                   marcas en papel.\nde:                                                         •   Dibujan características de objetos: long/short.\n    • palabras                                              •   Pintan color mencionado.\n    • dibujos                                               •   Siguen instrucciones, realizando acciones.\n    • mímicas y acciones (OA 5)                             •   Realizan acciones o gestos de una canción.\n                                                            •   Hacen mímica de acciones escuchadas.\n                                                            •   Participan oralmente, intentando usar\n                                                                palabras aprendidas, con apoyo del\n                                                                docente.\n                                                            •   Responden preguntas del profesor (por\n                                                                ejemplo: What’s this? How many…? Is\n                                                                it…?)consu ayuda.\n\nComprensión de lectura\n                                                            •   Siguen rimas muy simples y breves, con\nSeguir la lectura y comprender textos como\n                                                                apoyo del docente.\ncuentos, rimas, chants, listas, instrucciones, tarjetas\n                                                            •   Identifican personajes.\nde saludo y textos informativos, identificando:\n                                                            •   Siguen la lectura e identifican expresiones\n   •    personajes\n                                                                como hello, thank you, good morning, it’s (a)\n   •    palabras conocidas y vocabulario\n                                                                …\n        aprendido\n                                                            •   Identifican objetos de la sala declases.\n   •    expresiones de uso muy frecuente (Happy\n                                                            •   Siguen la lectura e identifican colores y\n        birthday!)(OA 6)\n                                                                números hasta el diez.\n                                                            •   Siguen la lecturae identifican palabras que\n                                                                describen imagen.\n\n                                                            •   Reconocen y comprenden\nSeguir la lectura y demostrar comprensión de\n                                                                instruccionescomo: color, paint, read, draw\ntextos relacionados con temas conocidos o de\n                                                            •   Identifican vocabulario de objetos de la sala\notras asignaturas y con las siguientes funciones:\n                                                                de clases y colores.\n   •    seguir y dar instrucciones\n                                                            •   Reconocen características de objetos, como\n   •    saludar, despedirse e identificarse\n                                                                long/short, pink/green.\n   •    identificar lugares, celebraciones, partes\n                                                            •   Identifican números hasta el diez.\n        del cuerpo, comida\n                                                            •   Identifican y comprenden expresiones de\n   •    expresar gustos, preferencias y cantidades\n                                                                saludos y despedidas, como good morning,\n        hasta el diez\n                                                                I’m fine, hello, good bye.\n   •    describir la familia, objetos y animales,\n                                                            •   Identifican y comprenden expresiones como\n        acciones cotidianas, clima y la vestimenta\n                                                                thank you, please.\n\n\n\nSemestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 40,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                             40\n\n\n   •    expresar posesiones (OA7)                                •   Identifican preguntas como Is it…? How\n                                                                     many…?\n                                                                 •   Identifican personas: boy, girl, teacher\n\n\n\nSeguir la lectura y aplicar estrategias para apoyar              •   Relacionan imagen de la tapa de un libro\nla comprensión; por ejemplo:                                         con algún conocimiento personal sobre el\n   •    establecer relaciones con conocimientos                      tema.\n        previos                                                  •   Relacionan palabras con imágenes.\n   •    relacionar el texto con las imágenes que lo              •   Dibujan personajes.\n        acompañan                                                •   Hacen mímica de leer a otros.\n   •    jugar a leer6 y dibujar de acuerdo a lo                  •   Asocian aspectos del cuento o artículo leído\n        leído (OA8)                                                  con conocimientos personales sobre el tema.\n\n\n\n\nReaccionar a lo leído, estableciendo relaciones                  •   Dibujan imágenes relacionadas con cuentos\ncon experiencias personales y/o expresando                           o artículos leídos.\npreferencias y opiniones por medio de                            •   Responden preguntasorales (como what’s\n   •   dibujos                                                       this? How many…? Is it…?What color…?)\n   •   palabras (OA9)                                                sobre textos leídos, con una palabra (como\n                                                                     yes, no, bag, desk, white, one).\n                                                                 •   Dibujan objetos preferidos de la escuela.\n                                                                 •   Dibujan, pintan y copian nombres de colores\n                                                                     preferidos.\n                                                                 •   Copian su nombre y el número\n                                                                     correspondiente a su edad.\n                                                                 •   Participan intentando usar palabras\n                                                                     aprendidas en forma oral.\n\n\nExpresión oral\n                                                                 •   Cantan canciones sobre el alfabeto y\nReproducir chants, rimas y canciones muy breves\n                                                                     números; por ejemplo: Abc,Little indians.\ny simples para familiarizarse con los sonidos\n                                                                 •   Repiten rimas tradicionales muy breves y\npropios del inglés. (OA10)\n                                                                     simples; por ejemplo: Roses are red…\n                                                                 •   Repiten chants relacionados con juegos de\n                                                                     palmas y saltos (handclapping, ropejumping).\n                                                                 •   Imitan pronunciación de palabras y frases en\n                                                                     canciones, rimas y cuentos.\n                                                                 •   Participan en diálogos muy breves y simples\n                                                                     con pares y docente; por ejemplo: saludos y\n                                                                     despedidas.\n\n\n\n                                                                 •   Responden preguntas del docente; por\nParticipar en interacciones de la clase y\n                                                                     ejemplo: sobre información personal como\nexposiciones muy breves y simples, acerca de\n                                                                     nombre y edad.\ntemas conocidos o de otras asignaturas:\n                                                                 •   Describen la sala de clases usando\n   •    usando apoyo del docente y de objetos,\n                                                                     vocabulario; por ejemplo: bag, desk, chair,\n        gestos e imágenes impresas o en formato\n                                                                     pencil, eraser, book, ruler, door, window.\n        digital7\n\n\n6 Jugar a leer: cuando los niños imitan leer, aunque no saben hacerlo, y repiten lo que han memorizado de un cuento que han\n\nescuchado varias veces. Esta actividad permite memorizar palabras, visualizar lenguaje hablado –es decir, formarse en la mente\nuna imagen visual del idioma– y familiarizarse con características del lenguaje escrito.\n7 Formato digital: se refiere al uso de imágenes, recursos de internet y computador.\n\n\n\n\nSemestre 1                                                    Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 41,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      41\n\n\n   •   usando el vocabulario aprendido y                    •   Usan expresiones de saludos y despedidas\n       expresiones de uso muy frecuente (Por                    como Hello, good morning, good bye, How\n       ejemplo: Good morning; thank you; My                     are you? I’m fine.\n       name is…) (OA 11)                                    •   Usan números hasta el diez y colores.\n                                                            •   Dan instrucciones comostand up, sit down,\n                                                                open/close the book/door, raise your hand.\n                                                            •    Usan plural y singular de objetos.\n                                                            •    Usan apoyo de gestos, objetos, imágenes\n                                                                 para contar o describir objetos.\n                                                            •    Responden preguntas del docente sobre\n                                                                 cantidad y colores de objetos; por ejemplo:\n                                                                 What’s the color of…? How many…? Is it…?\n\n\n\nExpresarse oralmente con el apoyo del docente               •   Saludan y se despiden; por ejemplo: good\npara:                                                           morning, hello, good bye.\n   •   saludar y despedirse, agradecer y pedir              •   Dan instrucciones; por ejemplo: sit down,\n       por favor; por ejemplo: hello/good                       close/open the book, etc.\n       morning, goodbye; thank you, please                  •   Agradecen y piden por favor: close the door,\n   •   describir acciones cotidianas y dar                      please, thank you.\n       instrucciones; por ejemplo: I play, I run and        •   Formulan preguntas: What's your name?, How\n       jump, sit down                                           many…?\n   •   identificar y describir objetos, personas,           •   Identifican objetos de la sala de clases; por\n       animales, ropa, partes del cuerpo, comida,               ejemplo: pencil, book, it’s a ruler.\n       clima y celebraciones; por ejemplo: a                •   Describen objetos: long ruler, short pencil,\n       book; mother; green and yellow; it’s rainy;              green book.\n       tall/big/happy/sad                                   •   Cuentan hasta diez.\n   •   expresar posesiones y cantidades hasta el            •   Describen cantidades de objetos, como 2\n       diez; por ejemplo: I have 2 books, my/your;              bags, 3 erasers.\n       two bags                                             •   Dan información personal como My name\n   •   dar información; por ejemplo: My name                    is…; I’m 12.\n       is…;I’m 6;yes/no; Monday(OA12)                       •   Responden preguntas con yes o no,\n                                                            •   Identifican personas: boy, girl, teacher.\n\n\n\n\nSemestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 42,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                        42\n\n\n\nExpresión escrita\n                                                             •   Copian palabras sobre objetos de la sala de\nExperimentar con la escritura de palabras (por\n                                                                 clases, números, colores.\nejemplo: trazar, copiar o completar), cuya\n                                                             •   Completan letras de palabras de acuerdo a\nortografía tenga alta correspondencia con el\n                                                                 imagen.\nespañol, acerca de temas conocidos o de otras\nasignaturas, de acuerdo a un modelo. (OA 13)\n\nEscribir, con apoyo de imágenes y de tarjetas de\n                                                             •   Copian palabras y frases: a book; it’s a book.\npalabras, para:\n                                                             •   Copian descripciones de objetos: red book.\n   •     identificar y describir objetos, animales,\n                                                             •   Copian números hasta el diez, usando tarjetas\n         personas, partes del cuerpo, acciones,\n                                                                 de palabras.\n         clima y ropa, comida y lugares; por\n                                                             •   Completan con números y objetos de la sala\n         ejemplo: cat, pencil, doll, door, hands,\n                                                                 de clases de acuerdo a imágenes: two books,\n         dad, pants, dress, farm, rainy; red, big, hot,\n                                                                 one chair.\n         cold; I sing/play\n                                                             •   Copian respuestas yes, no.\n   •     expresar posesión y respuestas afirmativas\n         y negativas; por ejemplo: my dog; yes, no\n   •     expresar cantidades en números hasta el\n         diez; por ejemplo: two, three, four, etc.(OA\n         14)\n\n\n\n\nSemestre 1                                                Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u2",
+      "number": 2,
+      "name": "My family and me",
+      "sourcePages": [
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como: • rimas y chants • cuentos • canciones alta.",
+          "pagina": 65,
+          "indicadores_candidatos": [
+            {
+              "texto": "Juegan según el ritmo y la letra de un chant con algún apoyo.",
+              "pagina": 65
+            },
+            {
+              "texto": "Escuchan rimas tradicionales breves acompañadas de gestos o imágenes.",
+              "pagina": 65
+            },
+            {
+              "texto": "Siguen cuentos simples y breves leídos en voz",
+              "pagina": 65
+            },
+            {
+              "texto": "Realizan acciones de acuerdo a lo escuchado en canciones, rimas; por ejemplo: This is the way…",
+              "pagina": 65
+            },
+            {
+              "texto": "Siguen instrucciones en juego sobre partes del cuerpo; por ejemplo: Touch your nose, touch your head, etc.",
+              "pagina": 65
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas que contengan las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar cantidades hasta el diez • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 65,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y siguen instrucciones como touch your head/legs/face, etc.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican partes del cuerpo nombradas.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican palabras he/she en reemplazo de nombres o miembros de la familia.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican a miembros de la familia.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican acciones como I wash my face/teeth, I dance/run/walk/climb/jump.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican palabras que describen a personas, como tall/short.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican cantidad de objetos o personas, como 7 brothers.",
+              "pagina": 65
+            },
+            {
+              "texto": "Comprenden expresiones de posesión; por ejemplo: my/your mother, my eyes.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican y comprenden preguntas sobre personas, como Who is she/he?",
+              "pagina": 65
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar comprensión de textos orales: • identificando personajes, objetos y animales • siguiendo instrucciones simples • identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido • identificando sonidos propios del inglés para comenzar a familiarizarse con ellos",
+          "pagina": 65,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y comprenden información de un texto muy simple.",
+              "pagina": 65
+            },
+            {
+              "texto": "Escuchan e identifican algunos sonidos que se repiten en una oración muy breve.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican vocabulario escuchado sobre miembros de la familia; por ejemplo: father, sister, etc.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican personas: he/she.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican vocabulario escuchado sobre partes del cuerpo, como head, hands, feet, etc.",
+              "pagina": 65
+            },
+            {
+              "texto": "Identifican características de partes del cuerpo; por ejemplo: brown eyes, black hair, long hair.",
+              "pagina": 66
+            },
+            {
+              "texto": "Reconocen y comprenden acciones cotidianas como play, dance, sing, eat, draw, etc.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican expresiones de uso común como I don’t know.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican palabras que pertenecen a una misma familia; por ejemplo: hair, eyes, mouth, teeth (parts of the body).",
+              "pagina": 66
+            },
+            {
+              "texto": "Asocian la palabra escuchada a partes del",
+              "pagina": 66
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para cuerpo. apoyar la comprensión; por ejemplo: • hacer conexiones con conocimientos previos • relacionar el texto con imágenes",
+          "pagina": 66,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian la imagen a palabras escuchadas sobre miembros de la familia.",
+              "pagina": 66
+            },
+            {
+              "texto": "Asocian la palabra escuchada a una imagen de acción.",
+              "pagina": 66
+            },
+            {
+              "texto": "Asocian la imagen de palabras escuchadas a he/she.",
+              "pagina": 66
+            },
+            {
+              "texto": "Asocian la expresión Touch you head/legs a una acción o una imagen de acción.",
+              "pagina": 66
+            },
+            {
+              "texto": "Dibujan partes del cuerpo escuchadas.",
+              "pagina": 66
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias u opiniones, por medio de: • palabras • dibujos • mímicas y acciones",
+          "pagina": 66,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican vocabulario por medio de gestos y marcas en el papel.",
+              "pagina": 66
+            },
+            {
+              "texto": "Dibujan a miembros de la familia.",
+              "pagina": 66
+            },
+            {
+              "texto": "Realizan acciones de una canción.",
+              "pagina": 66
+            },
+            {
+              "texto": "Hacen mímica de acciones escuchadas.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican he/she.",
+              "pagina": 66
+            },
+            {
+              "texto": "Participan oralmente, intentando usar palabras aprendidas con apoyo del docente.",
+              "pagina": 66
+            },
+            {
+              "texto": "Responden preguntascomo Who is he/she? Do you wash your hands/run? con apoyo del docente.",
+              "pagina": 66
+            },
+            {
+              "texto": "Siguen cuentos e identifican vocabulario",
+              "pagina": 66
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir la lectura y comprender textos como cuentos, rimas, chants, listas, instrucciones, tarjetas de saludo y textos informativos, identificando: • personajes • palabras conocidas y vocabulario aprendido • expresiones de uso muy frecuente (Happy birthday!)",
+          "pagina": 66,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen rimas muy simples con apoyo del docente.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican personajes por medio de palabras como he/she con apoyo del docente.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican algunas palabras sobre miembros de la familia y partes del cuerpo en una lista.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican acciones; por ejemplo: I read, I climb.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican algunas palabras sobre partes del cuerpo en textos informativos.",
+              "pagina": 66
+            },
+            {
+              "texto": "Identifican palabras con imagen.",
+              "pagina": 66
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir la lectura y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar gustos, preferencias y cantidades hasta el diez • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta my/your. • expresar posesiones",
+          "pagina": 67,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican vocabulario relativo a miembros de la familia y partes del cuerpo.",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican y comprenden números hasta el diez; por ejemplo: two eyes, four brothers.",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican pronombres he/she.",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican y comprenden acciones cotidianas: I sing/run/read/sleep, etc.",
+              "pagina": 67
+            },
+            {
+              "texto": "Comprenden descripción de personas.",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican palabras que expresan posesión",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican preguntas como Who is he/she?",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican y comprenden algunas instrucciones, como Touch your head.",
+              "pagina": 67
+            },
+            {
+              "texto": "Identifican y comprenden palabrasrelacionadas con hábitos de higiene; por ejemplo: I wash my teeth, wash your hands.",
+              "pagina": 67
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir la lectura y aplicar estrategias para apoyar la comprensión; por ejemplo: • establecer relaciones con conocimientos previos • relacionar el texto con las imágenes que lo acompañan • jugar a leery dibujar de acuerdo a lo leído",
+          "pagina": 67,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan imagen de la portada del libro con algún conocimiento previo.",
+              "pagina": 67
+            },
+            {
+              "texto": "Relacionan palabras con imágenes.",
+              "pagina": 67
+            },
+            {
+              "texto": "Hacen mímica de leer a otros.",
+              "pagina": 67
+            },
+            {
+              "texto": "Dibujan alguna parte del cuento leído.",
+              "pagina": 67
+            },
+            {
+              "texto": "Relacionan descripción con descripciones de personas conocidas.",
+              "pagina": 67
+            },
+            {
+              "texto": "Relacionan aspectos del cuento o artículo con conocimientos propios sobre el tema.",
+              "pagina": 67
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias y opiniones por medio de: • dibujos • palabras sister.",
+          "pagina": 67,
+          "indicadores_candidatos": [
+            {
+              "texto": "Dibujan imágenes relacionadascon cuentos o artículos leídos.",
+              "pagina": 67
+            },
+            {
+              "texto": "Responden preguntas orales sobre textos leídoscon una palabra como yes, no, mouth,",
+              "pagina": 67
+            },
+            {
+              "texto": "Expresan similitudes con familias o situaciones descritas en textos en forma oral.",
+              "pagina": 67
+            },
+            {
+              "texto": "Dibujan aspectos que les son familiares de un texto.",
+              "pagina": 67
+            },
+            {
+              "texto": "Dibujan y copian acciones por las cuales sienten preferencia.",
+              "pagina": 67
+            },
+            {
+              "texto": "Participan en forma oral, intentando usar palabras aprendidas.",
+              "pagina": 67
+            },
+            {
+              "texto": "Copian palabras relacionadas con cuento o artículos leídos.",
+              "pagina": 67
+            },
+            {
+              "texto": "Cantan canciones sobre partes del cuerpo,",
+              "pagina": 67
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los sonidos propios del inglés.",
+          "pagina": 67,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten rimas tradicionales breves y simples.",
+              "pagina": 67
+            },
+            {
+              "texto": "Repiten chants asociados a juegos de palmas y saltos (handclapping, ropejumping).",
+              "pagina": 67
+            },
+            {
+              "texto": "Imitan pronunciación de palabras y frases en canciones, rimas y cuentos.",
+              "pagina": 67
+            },
+            {
+              "texto": "Participan en diálogos con pares y docente;",
+              "pagina": 68
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Participar en interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: mother… • usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital9 • usando el vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: Good morning; thank you; My name is…)",
+          "pagina": 68,
+          "indicadores_candidatos": [
+            {
+              "texto": "Hablan sobre su familia; por ejemplo: My",
+              "pagina": 68
+            },
+            {
+              "texto": "Hablan sobre acciones que realizan o gustan de realizar; por ejemplo: I run, I jump.",
+              "pagina": 68
+            },
+            {
+              "texto": "Hablan sobre sí mismos; por ejemplo: I’m tall/short, I run/read.",
+              "pagina": 68
+            },
+            {
+              "texto": "Usan apoyo de objetos, imágenes o gestos para describir personas.",
+              "pagina": 68
+            },
+            {
+              "texto": "Usan vocabulario relativo a los miembros de la familia, como father, mother, brother, sister, baby, grandmother, grandfather.",
+              "pagina": 68
+            },
+            {
+              "texto": "Usan vocabulario relativo a las partes del cuerpo, como head, face, eyes, nose, mouth, hands, feet, foot, fingers, teeth, tummy.",
+              "pagina": 68
+            },
+            {
+              "texto": "Dan instrucciones como touch your nose/face/head.",
+              "pagina": 68
+            },
+            {
+              "texto": "Usan colores para describir algunas partes del cuerpo: green eyes, black hair.",
+              "pagina": 68
+            },
+            {
+              "texto": "Usan expresiones como I don’t know.",
+              "pagina": 68
+            },
+            {
+              "texto": "Describen partes del cuerpo: black hair.",
+              "pagina": 68
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • saludar y despedirse, agradecer y pedir por favor; por ejemplo: hello/good morning, goodbye; thank you, please • describir acciones cotidianas y dar sister/brother. instrucciones; por ejemplo: I play, I run and jump, sit down read. • identificar y describir objetos, personas, animales, ropa, partes del cuerpo, comida, clima y celebraciones; por ejemplo: a book; mother; green and yellow; it’s rainy; tall/big/happy/sad • expresar posesiones y cantidades hasta el diez; por ejemplo: I have 2 books, my/your; two bags • dar información; por ejemplo: My name is…;I’m 6;yes/no; Monday",
+          "pagina": 68,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican partes del cuerpo, como head, feet, hands, etc.",
+              "pagina": 68
+            },
+            {
+              "texto": "Identifican a miembros de la familia, comofather, baby, brother, etc.",
+              "pagina": 68
+            },
+            {
+              "texto": "Describen a su familia: My mother/",
+              "pagina": 68
+            },
+            {
+              "texto": "Expresan acciones cotidianas: I wash, I eat, I",
+              "pagina": 68
+            },
+            {
+              "texto": "Usan pronombres he/she en frases: he is Pedro, she is Maria.",
+              "pagina": 68
+            },
+            {
+              "texto": "Dan instrucciones: touch your nose/mouth/head, etc.",
+              "pagina": 68
+            },
+            {
+              "texto": "Expresan cantidad hasta el diez: two eyes, one mouth, ten fingers, three sisters.",
+              "pagina": 68
+            },
+            {
+              "texto": "Expresan posesión: my eyes.",
+              "pagina": 68
+            },
+            {
+              "texto": "Describen a personas: he is tall/short.",
+              "pagina": 68
+            },
+            {
+              "texto": "Copian palabras sobre miembros de la familia",
+              "pagina": 68
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 13,
+          "id": "oa-13",
+          "descripcion": "Experimentar con la escritura de palabras (por ejemplo: trazar, copiar o completar), cuya ortografía tenga alta correspondencia con el español, acerca de temas conocidos o de otras asignaturas, de acuerdo a un modelo.",
+          "pagina": 68,
+          "indicadores_candidatos": [
+            {
+              "texto": "Completan letras de palabras de acuerdo a una imagen.",
+              "pagina": 68
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 14,
+          "id": "oa-14",
+          "descripcion": "Escribir, con apoyo de imágenes y de tarjetas de palabras, para: mouth. • identificar y describir objetos, animales, personas, partes del cuerpo, acciones, clima y ropa, comida y lugares; por ejemplo: cat, pencil, doll, door, hands, climb. dad, pants, dress, farm, rainy; red, big, hot, cold; I sing/play • expresar posesión y respuestas afirmativas y negativas; por ejemplo: my dog; yes, no • expresar cantidades en números hasta el diez; por ejemplo: two, three, four, etc.",
+          "pagina": 69,
+          "indicadores_candidatos": [
+            {
+              "texto": "Copian palabras y frases: My mother, my",
+              "pagina": 69
+            },
+            {
+              "texto": "Copian palabras relativas a partes del cuerpo.",
+              "pagina": 69
+            },
+            {
+              "texto": "Copian números.",
+              "pagina": 69
+            },
+            {
+              "texto": "Copian frases sobre acciones: I sing, I run, I",
+              "pagina": 69
+            },
+            {
+              "texto": "Completan palabras que describen a personas: tall/ short.",
+              "pagina": 69
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 65,
+          "text": " Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      65\n\n\n\n\n                                                 Unidad 2\n                                             My family and me\n\n             Objetivos de Aprendizaje                              Indicadores de Evaluación Sugeridos\n\n                                                             Los estudiantes que han alcanzado este\nSe espera que los estudiantes sean capaces de:\n                                                             aprendizaje:\n\n\nComprensión oral                                             •   Siguen y repiten un chant.\nComprender textos leídos por un adulto o en                  •   Juegan según el ritmo y la letra de un chant\nformato audiovisual, muy breves y simples, con                   con algún apoyo.\nun patrón que se repite, como:                               •   Escuchan rimas tradicionales breves\n   •  rimas y chants                                             acompañadas de gestos o imágenes.\n   •  cuentos                                                •   Siguen cuentos simples y breves leídos en voz\n   •  canciones (OA 1)                                           alta.\n                                                             •   Realizan acciones de acuerdo a lo\n                                                                 escuchado en canciones, rimas; por ejemplo:\n                                                                 This is the way…\n                                                             •   Siguen instrucciones en juego sobre partes del\n                                                                 cuerpo; por ejemplo: Touch your nose, touch\n                                                                 your head, etc.\n\n\n\nComprender textos orales relacionados con                    •   Escuchan y siguen instrucciones como touch\ntemas conocidos o de otras asignaturas que                       your head/legs/face, etc.\ncontengan las siguientes funciones:                          •   Identifican partes del cuerpo nombradas.\n  •   seguir y dar instrucciones                             •   Identifican palabras he/she en reemplazo de\n  •   saludar, despedirse e identificarse                        nombres o miembros de la familia.\n  •   identificar lugares, celebraciones, partes             •   Identifican a miembros de la familia.\n      del cuerpo, comida                                     •   Identifican acciones como I wash my\n  •   expresar cantidades hasta el diez                          face/teeth, I dance/run/walk/climb/jump.\n  •   describir la familia, objetos y animales,              •   Identifican palabras que describen a\n      acciones cotidianas, clima y la vestimenta                 personas, como tall/short.\n  •   expresar posesiones (OA 2)                             •   Identifican cantidad de objetos o personas,\n                                                                 como 7 brothers.\n                                                             •   Comprenden expresiones de posesión; por\n                                                                 ejemplo: my/your mother, my eyes.\n                                                             •   Identifican y comprenden preguntas sobre\n                                                                 personas, como Who is she/he?\n\n\n\nDemostrar comprensión de textos orales:                      •   Escuchan y comprenden información de un\n  •  identificando personajes, objetos y                         texto muy simple.\n     animales                                                •   Escuchan e identifican algunos sonidos que se\n  •  siguiendo instrucciones simples                             repiten en una oración muy breve.\n  •  identificando palabras, expresiones de                  •   Identifican vocabulario escuchado sobre\n     uso muy frecuente y vocabulario                             miembros de la familia; por ejemplo: father,\n     aprendido                                                   sister, etc.\n  •  identificando sonidos propios del inglés                •   Identifican personas: he/she.\n     para comenzar a familiarizarse con ellos                •   Identifican vocabulario escuchado sobre\n     (OA 3)                                                      partes del cuerpo, como head, hands, feet,\n                                                                 etc.\n\n\n\n\n Semestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 66,
+          "text": " Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      66\n\n\n                                                             •   Identifican características de partes del\n                                                                 cuerpo; por ejemplo: brown eyes, black hair,\n                                                                 long hair.\n                                                             •   Reconocen y comprenden acciones\n                                                                 cotidianas como play, dance, sing, eat, draw,\n                                                                 etc.\n                                                             •   Identifican expresiones de uso común como I\n                                                                 don’t know.\n                                                             •   Identifican palabras que pertenecen a una\n                                                                 misma familia; por ejemplo: hair, eyes, mouth,\n                                                                 teeth (parts of the body).\n\n\n\n                                                             •   Asocian la palabra escuchada a partes del\nEscuchar textos orales y aplicar estrategias para                cuerpo.\napoyar la comprensión; por ejemplo:                          •   Asocian la imagen a palabras escuchadas\n   •  hacer conexiones con conocimientos                         sobre miembros de la familia.\n      previos                                                •   Asocian la palabra escuchada a una imagen\n   •  relacionar el texto con imágenes (OA 4)                    de acción.\n                                                             •   Asocian la imagen de palabras escuchadas a\n                                                                 he/she.\n                                                             •   Asocian la expresión Touch you head/legs a\n                                                                 una acción o una imagen de acción.\n\n\n\n                                                             •   Dibujan partes del cuerpo escuchadas.\nReaccionar a lo escuchado, estableciendo                     •   Identifican vocabulario por medio de gestos y\nrelaciones con experiencias personales y/o                       marcas en el papel.\nexpresando preferencias u opiniones, por medio               •   Dibujan a miembros de la familia.\nde:                                                          •   Realizan acciones de una canción.\n    •   palabras                                             •   Hacen mímica de acciones escuchadas.\n    •   dibujos                                              •   Identifican he/she.\n    •   mímicas y acciones (OA 5)                            •   Participan oralmente, intentando usar\n                                                                 palabras aprendidas con apoyo del docente.\n                                                             •   Responden preguntascomo Who is he/she?\n                                                                 Do you wash your hands/run? con apoyo del\n                                                                 docente.\n\nComprensión de lectura\n                                                             •   Siguen cuentos e identifican vocabulario\nSeguir la lectura y comprender textos como\n                                                                 relativo a la familia.\ncuentos, rimas, chants, listas, instrucciones,\n                                                             •   Siguen rimas muy simples con apoyo del\ntarjetas de saludo y textos informativos,\n                                                                 docente.\nidentificando:\n                                                             •   Identifican personajes por medio de palabras\n   •    personajes\n                                                                 como he/she con apoyo del docente.\n   •    palabras conocidas y vocabulario\n                                                             •   Identifican algunas palabras sobre miembros\n        aprendido\n                                                                 de la familia y partes del cuerpo en una lista.\n   •    expresiones de uso muy frecuente (Happy\n                                                             •   Identifican acciones; por ejemplo: I read, I\n        birthday!)(OA 6)\n                                                                 climb.\n                                                             •   Identifican algunas palabras sobre partes del\n                                                                 cuerpo en textos informativos.\n                                                             •   Identifican palabras con imagen.\n\n\n\n\n Semestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 67,
+          "text": " Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      67\n\n\nSeguir la lectura y demostrar comprensión de\ntextos relacionados con temas conocidos o de                 •   Identifican vocabulario relativo a miembros de\notras asignaturas y con las siguientes funciones:                la familia y partes del cuerpo.\n   •   seguir y dar instrucciones                            •   Identifican y comprenden números hasta el\n   •   saludar, despedirse e identificarse                       diez; por ejemplo: two eyes, four brothers.\n   •   identificar lugares, celebraciones, partes            •   Identifican pronombres he/she.\n       del cuerpo, comida                                    •   Identifican y comprenden acciones cotidianas:\n   •   expresar gustos, preferencias y                           I sing/run/read/sleep, etc.\n       cantidades hasta el diez                              •   Comprenden descripción de personas.\n   •   describir la familia, objetos y animales,             •   Identifican palabras que expresan posesión\n       acciones cotidianas, clima y la vestimenta                my/your.\n   •   expresar posesiones (OA 7)                            •   Identifican preguntas como Who is he/she?\n                                                             •   Identifican y comprenden algunas\n                                                                 instrucciones, como Touch your head.\n                                                             •   Identifican y comprenden\n                                                                 palabrasrelacionadas con hábitos de higiene;\n                                                                 por ejemplo: I wash my teeth, wash your hands.\n\n\n\nSeguir la lectura y aplicar estrategias para                 •   Relacionan imagen de la portada del libro con\napoyar la comprensión; por ejemplo:                              algún conocimiento previo.\n  •    establecer relaciones con conocimientos               •   Relacionan palabras con imágenes.\n       previos                                               •   Hacen mímica de leer a otros.\n  •    relacionar el texto con las imágenes que              •   Dibujan alguna parte del cuento leído.\n       lo acompañan                                          •   Relacionan descripción con descripciones de\n  •    jugar a leery dibujar de acuerdo a lo leído               personas conocidas.\n       (OA 8)                                                •   Relacionan aspectos del cuento o artículo con\n                                                                 conocimientos propios sobre el tema.\n\n\n\nReaccionar a lo leído, estableciendo relaciones              •   Dibujan imágenes relacionadascon cuentos o\ncon experiencias personales y/o expresando                       artículos leídos.\npreferencias y opiniones por medio de:                       •   Responden preguntas orales sobre textos\n  •    dibujos                                                   leídoscon una palabra como yes, no, mouth,\n  •    palabras (OA 9)                                           sister.\n                                                             •   Expresan similitudes con familias o situaciones\n                                                                 descritas en textos en forma oral.\n                                                             •   Dibujan aspectos que les son familiares de un\n                                                                 texto.\n                                                             •   Dibujan y copian acciones por las cuales\n                                                                 sienten preferencia.\n                                                             •   Participan en forma oral, intentando usar\n                                                                 palabras aprendidas.\n                                                             •   Copian palabras relacionadas con cuento o\n                                                                 artículos leídos.\n\n\nExpresión oral\n                                                             •   Cantan canciones sobre partes del cuerpo,\nReproducir chants, rimas y canciones muy\n                                                                 como Head, shoulders, knees and toes.\nbreves y simples para familiarizarse con los\n                                                             •   Repiten rimas tradicionales breves y simples.\nsonidos propios del inglés. (OA 10)\n                                                             •   Repiten chants asociados a juegos de palmas\n                                                                 y saltos (handclapping, ropejumping).\n                                                             •   Imitan pronunciación de palabras y frases en\n                                                                 canciones, rimas y cuentos.\n\n\n\n\n Semestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 68,
+          "text": " Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      68\n\n\n\n                                                             •   Participan en diálogos con pares y docente;\nParticipar en interacciones de la clase y                        por ejemplo: Who is he? Pedro/my brother.\nexposiciones muy breves y simples, acerca de                 •   Hablan sobre su familia; por ejemplo: My\ntemas conocidos o de otras asignaturas:                          mother…\n  •    usando apoyo del docente y de objetos,                •   Hablan sobre acciones que realizan o gustan\n       gestos e imágenes impresas o en formato                   de realizar; por ejemplo: I run, I jump.\n       digital9                                              •   Hablan sobre sí mismos; por ejemplo: I’m\n  •    usando el vocabulario aprendido y                         tall/short, I run/read.\n       expresiones de uso muy frecuente (Por                 •   Usan apoyo de objetos, imágenes o gestos\n       ejemplo: Good morning; thank you; My                      para describir personas.\n       name is…) (OA 11)                                     •   Usan vocabulario relativo a los miembros de la\n                                                                 familia, como father, mother, brother, sister,\n                                                                 baby, grandmother, grandfather.\n                                                             •   Usan vocabulario relativo a las partes del\n                                                                 cuerpo, como head, face, eyes, nose, mouth,\n                                                                 hands, feet, foot, fingers, teeth, tummy.\n                                                             •   Dan instrucciones como touch your\n                                                                 nose/face/head.\n                                                             •   Usan colores para describir algunas partes del\n                                                                 cuerpo: green eyes, black hair.\n                                                             •   Usan expresiones como I don’t know.\n\n\n\n                                                             •   Describen partes del cuerpo: black hair.\nExpresarse oralmente con el apoyo del docente                •   Identifican partes del cuerpo, como head,\npara:                                                            feet, hands, etc.\n  •   saludar y despedirse, agradecer y pedir                •   Identifican a miembros de la familia,\n      por favor; por ejemplo: hello/good                         comofather, baby, brother, etc.\n      morning, goodbye; thank you, please                    •   Describen a su familia: My mother/\n  •   describir acciones cotidianas y dar                        sister/brother.\n      instrucciones; por ejemplo: I play, I run              •   Expresan acciones cotidianas: I wash, I eat, I\n      and jump, sit down                                         read.\n  •   identificar y describir objetos, personas,             •   Usan pronombres he/she en frases: he is Pedro,\n      animales, ropa, partes del cuerpo,                         she is Maria.\n      comida, clima y celebraciones; por                     •   Dan instrucciones: touch your\n      ejemplo: a book; mother; green and                         nose/mouth/head, etc.\n      yellow; it’s rainy; tall/big/happy/sad                 •   Expresan cantidad hasta el diez: two eyes, one\n  •   expresar posesiones y cantidades hasta el                  mouth, ten fingers, three sisters.\n      diez; por ejemplo: I have 2 books,                     •   Expresan posesión: my eyes.\n      my/your; two bags                                      •   Describen a personas: he is tall/short.\n  •   dar información; por ejemplo: My name\n      is…;I’m 6;yes/no; Monday (OA 12)\n\n\nExpresión escrita\n                                                             •   Copian palabras sobre miembros de la familia\nExperimentar con la escritura de palabras (por\n                                                                 y del cuerpo humano.\nejemplo: trazar, copiar o completar), cuya\n                                                             •   Completan letras de palabras de acuerdo a\nortografía tenga alta correspondencia con el\n                                                                 una imagen.\nespañol, acerca de temas conocidos o de otras\nasignaturas, de acuerdo a un modelo. (OA 13)\n\n\n\n\n 9\n     Formato digital: se refiere al uso de imágenes, recursos de internet y computador.\n\n\n\n Semestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 69,
+          "text": " Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      69\n\n\nEscribir, con apoyo de imágenes y de tarjetas de             •   Copian palabras y frases: My mother, my\npalabras, para:                                                  mouth.\n   •    identificar y describir objetos, animales,           •   Copian palabras relativas a partes del cuerpo.\n        personas, partes del cuerpo, acciones,               •   Copian números.\n        clima y ropa, comida y lugares; por                  •   Copian frases sobre acciones: I sing, I run, I\n        ejemplo: cat, pencil, doll, door, hands,                 climb.\n        dad, pants, dress, farm, rainy; red, big,            •   Completan palabras que describen a\n        hot, cold; I sing/play                                   personas: tall/ short.\n   •    expresar posesión y respuestas afirmativas\n        y negativas; por ejemplo: my dog; yes, no\n   •    expresar cantidades en números hasta el\n        diez; por ejemplo: two, three, four, etc.\n        (OA 14)\n\n\n\n\n Semestre 1                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u3",
+      "number": 3,
+      "name": "What’s the weather like today?",
+      "sourcePages": [
+        93,
+        94,
+        95,
+        96,
+        97
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos leídos por un adulto o en formato audiovisual, muy breves y simples, con un apoyo. patrón que se repite, como: • rimas y chants • cuentos alta. • canciones",
+          "pagina": 93,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen, repiten y cantan un chant con algún",
+              "pagina": 93
+            },
+            {
+              "texto": "Juegan al ritmo y la letra de un chant.",
+              "pagina": 93
+            },
+            {
+              "texto": "Siguen cuentos breves y simples leídos en voz",
+              "pagina": 93
+            },
+            {
+              "texto": "Escuchan, rimas tradicionales sobre números o animales; por ejemplo: Old MacDonald.",
+              "pagina": 93
+            },
+            {
+              "texto": "Realizan acciones de acuerdo a lo escuchado en canciones, rimas.",
+              "pagina": 93
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas que contengan las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar cantidades hasta el diez • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 93,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican vocabulario relativo al clima y estaciones del año.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican animales.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican lugares.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican descripción de ropa.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican descripción de animales en cuanto a color y tamaño.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican algunos días de la semana.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican descripción de clima.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican preguntas sobre días de la semana y clima, como What day is today? How’s the weather today?",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican cantidad de animales.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican y comprenden preguntas sobre ubicación: Where’s the cat?",
+              "pagina": 93
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar comprensión de textos orales: • identificando personajes, objetos y animales • siguiendo instrucciones simples • identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido • identificando sonidos propios del inglés para comenzar a familiarizarse con ellos",
+          "pagina": 93,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y comprenden información de un texto muy simple.",
+              "pagina": 93
+            },
+            {
+              "texto": "Escuchan e identifican algunos sonidos que se repiten en una oración breve.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican días de la semana.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican vocabulario relativo al clima, ropa, animales domésticos y lugares.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican características de animales, como big cow, small pig, white cat.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican características de ropa, como blue shirt, big hat.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican ubicación de animales: in the pond/farm/house/tree.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican expresiones comoit’s sunny, today is Monday.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican palabras que describen objetos y animales: big, small.",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican palabras escuchadas que pertenecen a una misma familia; por ejemplo: cat, pig, duck (animals), dress, pants, boots (clothes).",
+              "pagina": 93
+            },
+            {
+              "texto": "Identifican they para grupo de animales o para referirse a algunas prendas de ropa; por ejemplo: they’re horses, they’re shoes.",
+              "pagina": 94
+            },
+            {
+              "texto": "Asocian día de la semana escuchado a",
+              "pagina": 94
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: • hacer conexiones con conocimientos previos • relacionar el texto con imágenes escuchadas.",
+          "pagina": 94,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian imágenes de clima, estaciones del año, ropa, animales y lugares a palabras",
+              "pagina": 94
+            },
+            {
+              "texto": "Asocian palabras escuchadas a imágenes que describen: small/big.",
+              "pagina": 94
+            },
+            {
+              "texto": "Asocian it para referirse a imágenes de objetos, animales y ropa; por ejemplo: it is black/small.",
+              "pagina": 94
+            },
+            {
+              "texto": "Asocian palabras escuchadas a clima, ropa y animales que conocen.",
+              "pagina": 94
+            },
+            {
+              "texto": "Dibujan ropa, animales y lugares.",
+              "pagina": 94
+            },
+            {
+              "texto": "Identifican vocabulario, señalándolo por medio",
+              "pagina": 94
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias u opiniones, por medio de: • palabras • dibujos • mímicas y acciones",
+          "pagina": 94,
+          "indicadores_candidatos": [
+            {
+              "texto": "Dibujan descripción de objetos: big/small.",
+              "pagina": 94
+            },
+            {
+              "texto": "Realizan acciones de una canción.",
+              "pagina": 94
+            },
+            {
+              "texto": "Escuchan un diálogo muy simple y lo actúan.",
+              "pagina": 94
+            },
+            {
+              "texto": "Asocian clima conocido a descripción de clima, con apoyo del profesor.",
+              "pagina": 94
+            },
+            {
+              "texto": "Responden preguntas sobre ropa, clima y estaciones del año que prefieren con algo de apoyo del docente; por ejemplo: What clothes do you wear in summer? What season are we.",
+              "pagina": 94
+            },
+            {
+              "texto": "Describen clima o ropa que conocen.",
+              "pagina": 94
+            },
+            {
+              "texto": "Participan activamente, intentando usar palabras aprendidas en forma oral con apoyo del profesor.",
+              "pagina": 94
+            },
+            {
+              "texto": "Siguen rimas muy simples.",
+              "pagina": 94
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir la lectura y comprender textos como cuentos, rimas, chants, listas, instrucciones, tarjetas de saludo y textos informativos, identificando: • personajes • palabras conocidas y vocabulario aprendido • expresiones de uso muy frecuente (Happy birthday!)",
+          "pagina": 94,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen cuentos con frases y oraciones muy breves.",
+              "pagina": 94
+            },
+            {
+              "texto": "Siguen la lectura de un cuento e identifican animales, clima y ropa.",
+              "pagina": 94
+            },
+            {
+              "texto": "Leen cuentos y rimas e identifican expresiones como today is….; it’s …",
+              "pagina": 94
+            },
+            {
+              "texto": "Identifican personajes.",
+              "pagina": 94
+            },
+            {
+              "texto": "Identifican palabras aprendidas en una lista.",
+              "pagina": 94
+            },
+            {
+              "texto": "Identifican expresiones y vocabulario sobre el clima y estaciones del año: it’s summer; sunny, windy.",
+              "pagina": 94
+            },
+            {
+              "texto": "Identifican descripción de animales y ropa: black shoes, big dog.",
+              "pagina": 94
+            },
+            {
+              "texto": "Siguen la lectura de textos informativos muy simples sobre animales y ropa.",
+              "pagina": 94
+            },
+            {
+              "texto": "Siguen la lectura de textos informativos sobre el clima y estaciones del año.",
+              "pagina": 94
+            },
+            {
+              "texto": "Identifican palabras que describen imágenes.",
+              "pagina": 95
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir la lectura y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar gustos, preferencias y cantidades hasta el diez • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 95,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican los días de la semana.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican vocabulario relativo al clima y estaciones del año, ropa y animales.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican cantidad de animales expresada en números hasta el diez.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican características de ropa: blue dress",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican características de animales: big dog, brown hen, small chicken.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican lugares.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican la palabra it para referirse a animales, ropa y objetos.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican they para referirse a grupos de animales o algunas prendas de ropa; por ejemplo: they are dogs, they are shoes.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican y comprenden preguntas sobre ubicación; por ejemplo: Where is…?",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican conector and;por ejemplo: a cat and a dog.",
+              "pagina": 95
+            },
+            {
+              "texto": "Identifican y comprenden vocabulario relativo al clima asociado a diferentes lugares del mundo.",
+              "pagina": 95
+            },
+            {
+              "texto": "Relacionan imagen de la portada de un libro",
+              "pagina": 95
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir la lectura y aplicar estrategias para apoyar la comprensión; por ejemplo: • establecer relaciones con conocimientos previos • relacionar el texto con las imágenes que lo acompañan • jugar a leery dibujar de acuerdo a lo leído conocen.",
+          "pagina": 95,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan palabras o frases con imagen.",
+              "pagina": 95
+            },
+            {
+              "texto": "Leen o hacen mímica de leer a otros.",
+              "pagina": 95
+            },
+            {
+              "texto": "Dibujan el final de un cuento.",
+              "pagina": 95
+            },
+            {
+              "texto": "Relacionan descripciones de animales y clima de un cuento o artículo con descripciones que",
+              "pagina": 95
+            },
+            {
+              "texto": "Relacionan descripción de ropa con vestuario que conocen o usan.",
+              "pagina": 95
+            },
+            {
+              "texto": "Relacionan lugares de cuentos y artículos con lugares que conocen.",
+              "pagina": 95
+            },
+            {
+              "texto": "Dibujan las partes que más les gustaron de un cuento o un artículo.",
+              "pagina": 95
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias y opiniones por medio de: • dibujos • palabras",
+          "pagina": 95,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden oralmente preguntas sobre textos leídos con una palabra o frase como yes, no, it’s sunny/fall, Monday, dog, a duck, two dogs.",
+              "pagina": 95
+            },
+            {
+              "texto": "Copian palabras relacionadas con texto leído.",
+              "pagina": 95
+            },
+            {
+              "texto": "Dibujan un aspecto de un cuento que les sea familiar y copian palabras relacionadas.",
+              "pagina": 95
+            },
+            {
+              "texto": "Participan activamente, intentando usar palabras aprendidas.",
+              "pagina": 95
+            },
+            {
+              "texto": "Describen el clima del lugar en que viven y la ropa que usan normalmente, en forma oral.",
+              "pagina": 95
+            },
+            {
+              "texto": "Nombran mascotas que tienen o conocen.",
+              "pagina": 95
+            },
+            {
+              "texto": "Repiten rimas tradicionales breves y simples.",
+              "pagina": 96
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los sonidos propios del inglés.",
+          "pagina": 96,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten diálogos muy breves y simples.",
+              "pagina": 96
+            },
+            {
+              "texto": "Repiten chants asociados a juegos de palmas y saltos (handclapping, ropejumping).",
+              "pagina": 96
+            },
+            {
+              "texto": "Imitan pronunciación de palabras y frases en canciones, rimas y cuentos.",
+              "pagina": 96
+            },
+            {
+              "texto": "Cantan canciones sobre animales como Old MacDonald.",
+              "pagina": 96
+            },
+            {
+              "texto": "Participan en diálogos muy breves con pares y docente.",
+              "pagina": 96
+            },
+            {
+              "texto": "Participan en diálogos con pares y docente; por",
+              "pagina": 96
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Participar en interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: • usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital • usando el vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: Good morning; thank you; My name is…)",
+          "pagina": 96,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden preguntas del profesor; por ejemplo: Where is…?In the farm/tree; What color is the dress? Pink, blue; What’s the weather today? Windy.",
+              "pagina": 96
+            },
+            {
+              "texto": "Nombran días de la semana.",
+              "pagina": 96
+            },
+            {
+              "texto": "Hablan sobre animales.",
+              "pagina": 96
+            },
+            {
+              "texto": "Hablan sobre ropa.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan apoyo de objetos, imágenes y gestos para describir.",
+              "pagina": 96
+            },
+            {
+              "texto": "Describen cómo está el clima; por ejemplo: today is sunny; it’s windy.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan vocabulario relativo al clima y las estaciones del año, como sunny, windy, cloudy, rainy, summer, fall, winter, spring.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan vocabulario relativo a ropa,comoshoes, socks, hat, dress, pants, shirt, sweater, T-shirt, sneakers, coat, shirt, blouse, scarf, jeans, boots.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan vocabulario relativo a animales,comohorse, duck, cat, dog, mouse, bird, cow, pig, puppy, kitten, chicken.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan expresiones de lugares: In the house/pond/farm/tree.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan colores para describir ropa, como red dress.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan adjetivos de tamaño y colores para describir animales,como big/small horse, brown cat.",
+              "pagina": 96
+            },
+            {
+              "texto": "Usan pronombre it/they en reemplazo de",
+              "pagina": 96
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • saludar y despedirse, agradecer y pedir por favor; por ejemplo: hello/good morning, goodbye; thank you, please • describir acciones cotidianas y dar instrucciones; por ejemplo: I play, I run and jump, sit down • identificar y describir objetos, personas, animales, ropa, partes del cuerpo, comida, clima y celebraciones; por ejemplo: a book; mother; green and yellow; it’s rainy;tall/big/happy/sad • expresar posesiones y cantidades hasta el diez; por ejemplo: I have 2 books, my/your; two bags • dar información; por ejemplo: My name pond/farm/tree/house. is…;I’m 6;yes/no; Monday",
+          "pagina": 96,
+          "indicadores_candidatos": [
+            {
+              "texto": "Señalan los días de la semana.",
+              "pagina": 96
+            },
+            {
+              "texto": "Señalan las estaciones del año y usan vocabulario relativo al clima; por ejemplo: sunny, spring.",
+              "pagina": 96
+            },
+            {
+              "texto": "Identifican ropa; por ejemplo: shoes, dress, pants, shirt, etc.",
+              "pagina": 96
+            },
+            {
+              "texto": "Identifican animales; por ejemplo: cow, horse, pig dog, etc.",
+              "pagina": 96
+            },
+            {
+              "texto": "Describen ropa; por ejemplo: long dress, big shoes, pretty/ugly shorts.",
+              "pagina": 96
+            },
+            {
+              "texto": "Describen número de animales presentes en una imagen: 3 cats, 4 rabbits.",
+              "pagina": 97
+            },
+            {
+              "texto": "Describen ubicación de animales: in the",
+              "pagina": 97
+            },
+            {
+              "texto": "Describen animales: big dog, brown cow.",
+              "pagina": 97
+            },
+            {
+              "texto": "Usan and para agregar información.",
+              "pagina": 97
+            },
+            {
+              "texto": "Copian palabras sobre clima, ropa y animales.",
+              "pagina": 97
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 13,
+          "id": "oa-13",
+          "descripcion": "Experimentar con la escritura de palabras (por ejemplo: trazar, copiar o completar), cuya ortografía tenga alta correspondencia con el español, acerca de temas conocidos o de otras asignaturas, de acuerdo a un modelo.",
+          "pagina": 97,
+          "indicadores_candidatos": [
+            {
+              "texto": "Completan letras de palabras de acuerdo a imagen.",
+              "pagina": 97
+            },
+            {
+              "texto": "Copian palabras y frases: It’s a cat, It’s a dress, they’re dogs.",
+              "pagina": 97
+            },
+            {
+              "texto": "Completan descripciones de animales y ropa: big cat, red shoes.",
+              "pagina": 97
+            },
+            {
+              "texto": "Copian palabras de lugares: pond, house, farm, etc.",
+              "pagina": 97
+            },
+            {
+              "texto": "Completan frases sobre clima y estaciones del año: It’s windy; It’sfall.",
+              "pagina": 97
+            },
+            {
+              "texto": "Copian palabras que describen animales: big, small.",
+              "pagina": 97
+            },
+            {
+              "texto": "Copian números.",
+              "pagina": 97
+            },
+            {
+              "texto": "Completan palabras.",
+              "pagina": 97
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 93,
+          "text": "  Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      93\n\n\n\n\n                                                 Unidad 3\n                                      What’s the weatherlike today?\n\n             Objetivos de Aprendizaje                                Indicadores de Evaluación Sugeridos\n\n                                                              Los estudiantes que han alcanzado este\n Se espera que los estudiantes sean capaces de:\n                                                              aprendizaje:\nComprensión oral\nComprender textos leídos por un adulto o en                   •   Siguen, repiten y cantan un chant con algún\nformato audiovisual, muy breves y simples, con un                 apoyo.\npatrón que se repite, como:                                   •   Juegan al ritmo y la letra de un chant.\n   •  rimas y chants                                          •   Siguen cuentos breves y simples leídos en voz\n   •  cuentos                                                     alta.\n   •  canciones (OA 1)                                        •   Escuchan, rimas tradicionales sobre números o\n                                                                  animales; por ejemplo: Old MacDonald.\n                                                              •   Realizan acciones de acuerdo a lo escuchado\n                                                                  en canciones, rimas.\n\nComprender textos orales relacionados con temas               •   Identifican vocabulario relativo al clima y\nconocidos o de otras asignaturas que contengan                    estaciones del año.\nlas siguientes funciones:                                     •   Identifican animales.\n   •    seguir y dar instrucciones                            •   Identifican lugares.\n   •    saludar, despedirse e identificarse                   •   Identifican descripción de ropa.\n   •    identificar lugares, celebraciones, partes            •   Identifican descripción de animales en cuanto\n        del cuerpo, comida                                        a color y tamaño.\n   •    expresar cantidades hasta el diez                     •   Identifican algunos días de la semana.\n   •    describir la familia, objetos y animales,             •   Identifican descripción de clima.\n        acciones cotidianas, clima y la vestimenta            •   Identifican preguntas sobre días de la semana y\n   •    expresar posesiones (OA 2)                                clima, como What day is today? How’s the\n                                                                  weather today?\n                                                              •   Identifican cantidad de animales.\n                                                              •   Identifican y comprenden preguntas sobre\n                                                                  ubicación: Where’s the cat?\n\nDemostrar comprensión de textos orales:                       •   Escuchan y comprenden información de un\n  •  identificando personajes, objetos y                          texto muy simple.\n     animales                                                 •   Escuchan e identifican algunos sonidos que se\n  •  siguiendo instrucciones simples                              repiten en una oración breve.\n  •  identificando palabras, expresiones de uso               •   Identifican días de la semana.\n     muy frecuente y vocabulario aprendido                    •   Identifican vocabulario relativo al clima, ropa,\n  •  identificando sonidos propios del inglés                     animales domésticos y lugares.\n     para comenzar a familiarizarse con ellos                 •   Identifican características de animales, como\n     (OA 3)                                                       big cow, small pig, white cat.\n                                                              •   Identifican características de ropa, como blue\n                                                                  shirt, big hat.\n                                                              •   Identifican ubicación de animales: in the\n                                                                  pond/farm/house/tree.\n                                                              •   Identifican expresiones comoit’s sunny, today is\n                                                                  Monday.\n                                                              •   Identifican palabras que describen objetos y\n                                                                  animales: big, small.\n                                                              •   Identifican palabras escuchadas que\n                                                                  pertenecen a una misma familia; por ejemplo:\n\n\n\n\n  Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 94,
+          "text": "   Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      94\n\n\n                                                                   cat, pig, duck (animals), dress, pants, boots\n                                                                   (clothes).\n                                                               •   Identifican they para grupo de animales o para\n                                                                   referirse a algunas prendas de ropa; por\n                                                                   ejemplo: they’re horses, they’re shoes.\n\n                                                               •   Asocian día de la semana escuchado a\nEscuchar textos orales y aplicar estrategias para                  palabra conocida en español en un calendario\napoyar la comprensión; por ejemplo:                                o agenda.\n   •  hacer conexiones con conocimientos                       •   Asocian imágenes de clima, estaciones del\n      previos                                                      año, ropa, animales y lugares a palabras\n   •  relacionar el texto con imágenes (OA 4)                      escuchadas.\n                                                               •   Asocian palabras escuchadas a imágenes que\n                                                                   describen: small/big.\n                                                               •   Asocian it para referirse a imágenes de objetos,\n                                                                   animales y ropa; por ejemplo: it is black/small.\n                                                               •   Asocian palabras escuchadas a clima, ropa y\n                                                                   animales que conocen.\n\n                                                               •   Dibujan ropa, animales y lugares.\n                                                               •   Identifican vocabulario, señalándolo por medio\nReaccionar a lo escuchado, estableciendo                           de palabras escritas y asociando sonidos a la\nrelaciones con experiencias personales y/o                         palabra o imagen que lo representa.\nexpresando preferencias u opiniones, por medio                 •   Dibujan descripción de objetos: big/small.\nde:                                                            •   Realizan acciones de una canción.\n    •   palabras                                               •   Escuchan un diálogo muy simple y lo actúan.\n    •   dibujos                                                •   Asocian clima conocido a descripción de\n    •   mímicas y acciones (OA 5)                                  clima, con apoyo del profesor.\n                                                               •   Responden preguntas sobre ropa, clima y\n                                                                   estaciones del año que prefieren con algo de\n                                                                   apoyo del docente; por ejemplo: What clothes\n                                                                   do you wear in summer? What season are we.\n                                                               •   Describen clima o ropa que conocen.\n                                                               •   Participan activamente, intentando usar\n                                                                   palabras aprendidas en forma oral con apoyo\n                                                                   del profesor.\n\nComprensión de lectura\n                                                               •   Siguen rimas muy simples.\nSeguir la lectura y comprender textos como\n                                                               •   Siguen cuentos con frases y oraciones muy\ncuentos, rimas, chants, listas, instrucciones, tarjetas\n                                                                   breves.\nde saludo y textos informativos, identificando:\n                                                               •   Siguen la lectura de un cuento e identifican\n  •    personajes\n                                                                   animales, clima y ropa.\n  •    palabras conocidas y vocabulario\n                                                               •   Leen cuentos y rimas e identifican expresiones\n       aprendido\n                                                                   como today is….; it’s …\n  •    expresiones de uso muy frecuente (Happy\n                                                               •   Identifican personajes.\n       birthday!) (OA 6)\n                                                               •   Identifican palabras aprendidas en una lista.\n                                                               •   Identifican expresiones y vocabulario sobre el\n                                                                   clima y estaciones del año: it’s summer; sunny,\n                                                                   windy.\n                                                               •   Identifican descripción de animales y ropa:\n                                                                   black shoes, big dog.\n                                                               •   Siguen la lectura de textos informativos muy\n                                                                   simples sobre animales y ropa.\n                                                               •   Siguen la lectura de textos informativos sobre el\n                                                                   clima y estaciones del año.\n\n\n\n   Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 95,
+          "text": "  Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      95\n\n\n                                                              •   Identifican palabras que describen imágenes.\n\n\n\nSeguir la lectura y demostrar comprensión de                  •   Identifican los días de la semana.\ntextos relacionados con temas conocidos o de                  •   Identifican vocabulario relativo al clima y\notras asignaturas y con las siguientes funciones:                 estaciones del año, ropa y animales.\n   •   seguir y dar instrucciones                             •   Identifican cantidad de animales expresada en\n   •   saludar, despedirse e identificarse                        números hasta el diez.\n   •   identificar lugares, celebraciones, partes             •   Identifican características de ropa: blue dress\n       del cuerpo, comida                                     •   Identifican características de animales: big dog,\n   •   expresar gustos, preferencias y cantidades                 brown hen, small chicken.\n       hasta el diez                                          •   Identifican lugares.\n   •   describir la familia, objetos y animales,              •   Identifican la palabra it para referirse a animales,\n       acciones cotidianas, clima y la vestimenta                 ropa y objetos.\n   •   expresar posesiones (OA 7)                             •   Identifican they para referirse a grupos de\n                                                                  animales o algunas prendas de ropa; por\n                                                                  ejemplo: they are dogs, they are shoes.\n                                                              •   Identifican y comprenden preguntas sobre\n                                                                  ubicación; por ejemplo: Where is…?\n                                                              •   Identifican conector and;por ejemplo: a cat and\n                                                                  a dog.\n                                                              •   Identifican y comprenden vocabulario relativo al\n                                                                  clima asociado a diferentes lugares del mundo.\n\n                                                              •   Relacionan imagen de la portada de un libro\nSeguir la lectura y aplicar estrategias para apoyar               con algún conocimiento previo.\nla comprensión; por ejemplo:                                  •   Relacionan palabras o frases con imagen.\n   •   establecer relaciones con conocimientos                •   Leen o hacen mímica de leer a otros.\n       previos                                                •   Dibujan el final de un cuento.\n   •   relacionar el texto con las imágenes que lo            •   Relacionan descripciones de animales y clima\n       acompañan                                                  de un cuento o artículo con descripciones que\n   •   jugar a leery dibujar de acuerdo a lo leído                conocen.\n       (OA 8)                                                 •   Relacionan descripción de ropa con vestuario\n                                                                  que conocen o usan.\n                                                              •   Relacionan lugares de cuentos y artículos con\n                                                                  lugares que conocen.\n\n                                                              •   Dibujan las partes que más les gustaron de un\n                                                                  cuento o un artículo.\nReaccionar a lo leído, estableciendo relaciones               •   Responden oralmente preguntas sobre textos\ncon experiencias personales y/o expresando                        leídos con una palabra o frase como yes, no, it’s\npreferencias y opiniones por medio de:                            sunny/fall, Monday, dog, a duck, two dogs.\n  •    dibujos                                                •   Copian palabras relacionadas con texto leído.\n  •    palabras (OA 9)                                        •   Dibujan un aspecto de un cuento que les sea\n                                                                  familiar y copian palabras relacionadas.\n                                                              •   Participan activamente, intentando usar\n                                                                  palabras aprendidas.\n                                                              •   Describen el clima del lugar en que viven y la\n                                                                  ropa que usan normalmente, en forma oral.\n                                                              •   Nombran mascotas que tienen o conocen.\n\n\n\n\n  Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 96,
+          "text": "  Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                      96\n\n\n\nExpresión oral\n                                                              •   Repiten rimas tradicionales breves y simples.\nReproducir chants, rimas y canciones muy breves\n                                                              •   Repiten diálogos muy breves y simples.\ny simples para familiarizarse con los sonidos propios\n                                                              •   Repiten chants asociados a juegos de palmas y\ndel inglés. (OA 10)\n                                                                  saltos (handclapping, ropejumping).\n                                                              •   Imitan pronunciación de palabras y frases en\n                                                                  canciones, rimas y cuentos.\n                                                              •   Cantan canciones sobre animales como Old\n                                                                  MacDonald.\n                                                              •   Participan en diálogos muy breves con pares y\n                                                                  docente.\n\n                                                              •   Participan en diálogos con pares y docente; por\nParticipar en interacciones de la clase y\n                                                                  ejemplo: Where is the dog? In the house.\nexposiciones muy breves y simples, acerca de\n                                                              •   Responden preguntas del profesor; por ejemplo:\ntemas conocidos o de otras asignaturas:\n                                                                  Where is…?In the farm/tree; What color is the\n  •    usando apoyo del docente y de objetos,\n                                                                  dress? Pink, blue; What’s the weather today?\n       gestos e imágenes impresas o en formato\n                                                                  Windy.\n       digital\n                                                              •   Nombran días de la semana.\n  •    usando el vocabulario aprendido y\n                                                              •   Hablan sobre animales.\n       expresiones de uso muy frecuente (Por\n                                                              •   Hablan sobre ropa.\n       ejemplo: Good morning; thank you; My\n                                                              •   Usan apoyo de objetos, imágenes y gestos para\n       name is…) (OA 11)\n                                                                  describir.\n                                                              •   Describen cómo está el clima; por ejemplo:\n                                                                  today is sunny; it’s windy.\n                                                              •   Usan vocabulario relativo al clima y las\n                                                                  estaciones del año, como sunny, windy, cloudy,\n                                                                  rainy, summer, fall, winter, spring.\n                                                              •   Usan vocabulario relativo a ropa,comoshoes,\n                                                                  socks, hat, dress, pants, shirt, sweater, T-shirt,\n                                                                  sneakers, coat, shirt, blouse, scarf, jeans, boots.\n                                                              •   Usan vocabulario relativo a animales,comohorse,\n                                                                  duck, cat, dog, mouse, bird, cow, pig, puppy,\n                                                                  kitten, chicken.\n                                                              •   Usan expresiones de lugares: In the\n                                                                  house/pond/farm/tree.\n                                                              •   Usan colores para describir ropa, como red dress.\n                                                              •   Usan adjetivos de tamaño y colores para\n                                                                  describir animales,como big/small horse, brown\n                                                                  cat.\n\n                                                              •   Usan pronombre it/they en reemplazo de\nExpresarse oralmente con el apoyo del docente\n                                                                  animales, objetos y ropa: it’s big, it’s blue, they’re\npara:\n                                                                  shoes.\n  •   saludar y despedirse, agradecer y pedir por\n                                                              •   Señalan los días de la semana.\n      favor; por ejemplo: hello/good morning,\n                                                              •   Señalan las estaciones del año y usan\n      goodbye; thank you, please\n                                                                  vocabulario relativo al clima; por ejemplo: sunny,\n  •   describir acciones cotidianas y dar\n                                                                  spring.\n      instrucciones; por ejemplo: I play, I run and\n                                                              •   Identifican ropa; por ejemplo: shoes, dress, pants,\n      jump, sit down\n                                                                  shirt, etc.\n  •   identificar y describir objetos, personas,\n                                                              •   Identifican animales; por ejemplo: cow, horse,\n      animales, ropa, partes del cuerpo, comida,\n                                                                  pig dog, etc.\n      clima y celebraciones; por ejemplo: a book;\n                                                              •   Describen ropa; por ejemplo: long dress, big\n      mother; green and yellow; it’s\n                                                                  shoes, pretty/ugly shorts.\n      rainy;tall/big/happy/sad\n\n\n\n\n  Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 97,
+          "text": "   Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                       97\n\n\n  •    expresar posesiones y cantidades hasta el               •   Describen número de animales presentes en una\n       diez; por ejemplo: I have 2 books, my/your;                 imagen: 3 cats, 4 rabbits.\n       two bags                                                •   Describen ubicación de animales: in the\n  •    dar información; por ejemplo: My name                       pond/farm/tree/house.\n       is…;I’m 6;yes/no; Monday (OA 12)                        •   Describen animales: big dog, brown cow.\n                                                               •   Usan and para agregar información.\n\n\n\nExpresión escrita\n                                                               •   Copian palabras sobre clima, ropa y animales.\nExperimentar con la escritura de palabras (por\n                                                               •   Completan letras de palabras de acuerdo a\nejemplo: trazar, copiar o completar), cuya\n                                                                   imagen.\nortografía tenga alta correspondencia con el\nespañol, acerca de temas conocidos o de otras\nasignaturas, de acuerdo a un modelo. (OA 13)\n\nEscribir, con apoyo de imágenes y de tarjetas de\n                                                               •   Copian palabras y frases: It’s a cat, It’s a dress,\npalabras, para:\n                                                                   they’re dogs.\n   •    identificar y describir objetos, animales,\n                                                               •   Completan descripciones de animales y ropa:\n        personas, partes del cuerpo, acciones,\n                                                                   big cat, red shoes.\n        clima y ropa, comida y lugares; por\n                                                               •   Copian palabras de lugares: pond, house, farm,\n        ejemplo: cat, pencil, doll, door, hands, dad,\n                                                                   etc.\n        pants, dress, farm, rainy; red, big, hot, cold; I\n                                                               •   Completan frases sobre clima y estaciones del\n        sing/play\n                                                                   año: It’s windy; It’sfall.\n   •    expresar posesión y respuestas afirmativas y\n                                                               •   Copian palabras que describen animales: big,\n        negativas; por ejemplo: my dog; yes, no\n                                                                   small.\n   •    expresar cantidades en números hasta el\n                                                               •   Copian números.\n        diez; por ejemplo: two, three, four, etc.(OA\n                                                               •   Completan palabras.\n        14)\n\n\n\n\n   Semestre 2                                               Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u4",
+      "number": 4,
+      "name": "Happy birthday!",
+      "sourcePages": [
+        120,
+        121,
+        122,
+        123,
+        124
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como: • rimas y chants • cuentos • canciones",
+          "pagina": 120,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen, repiten y cantan un chant.",
+              "pagina": 120
+            },
+            {
+              "texto": "Juegan al ritmo y la letra de chant.",
+              "pagina": 120
+            },
+            {
+              "texto": "Escuchan y repiten canciones breves, como Happy birthday.",
+              "pagina": 120
+            },
+            {
+              "texto": "Siguen cuentos leídos en voz alta.",
+              "pagina": 120
+            },
+            {
+              "texto": "Realizan acciones de acuerdo a lo escuchado en canciones, rimas y clientes.",
+              "pagina": 120
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas que contengan las siguientes funciones: sad. • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del cuerpo, comida • expresar cantidades hasta el diez • describir la familia, objetos y animales, acciones cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 120,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican palabras que describen personas y objetos, como old, new, happy,",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican comida y juguetes.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican descripción de juguetes en cuanto a color y tamaño.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican objetos de cumpleaños.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican posesiones de acuerdo a imagen, como I have 1 apple, I have 3 pears, I don’t have apples.",
+              "pagina": 120
+            },
+            {
+              "texto": "Escuchan y comprenden información de un",
+              "pagina": 120
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar comprensión de textos orales: • identificando personajes, objetos y animales • siguiendo instrucciones simples • identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido • identificando sonidos propios del inglés para etc. comenzar a familiarizarse con ellos",
+          "pagina": 120,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan e identifican algunos sonidos que se repiten en una oración breve.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican vocabulario escuchado sobre comida, como eggs, milk, pasta, an apple,",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican vocabulario escuchado sobre juguetes, como rope, robot, etc.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican características de juguetes: brown, new/old.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican descripción de personas: old, happy, sad, she is happy/they are sad.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican posesión: I have…",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican cantidad de juguetes y alimentos: two balls, an apple, etc.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican y comprenden preguntas: What’s your favorite food? How many…do you have?",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican elementos de cumpleaños como candles, cake, etc.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican expresiones comoHappy birthday, thank you.",
+              "pagina": 120
+            },
+            {
+              "texto": "Identifican palabras que pertenecen a una misma familia; por ejemplo: eggs, bread, milk (food); cake, candles, balloon",
+              "pagina": 120
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para (birthday). apoyar la comprensión; por ejemplo: • hacer conexiones con conocimientos previos • relacionar el texto con imágenes",
+          "pagina": 121,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian imagen de comida, juguetes y elementos de cumpleaños a palabras escuchadas.",
+              "pagina": 121
+            },
+            {
+              "texto": "Asocian imagen a palabras escuchadas que describen; por ejemplo: new/old,",
+              "pagina": 121
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado, estableciendo relaciones happy/sad. con experiencias personales y/o expresando preferencias u opiniones por medio de: • palabras • dibujos • mímicas y acciones cumpleaños.",
+          "pagina": 121,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian expresión escuchada Happy birthdaya expresión conocida en español.",
+              "pagina": 121
+            },
+            {
+              "texto": "Dibujan comida, juguetes y elementos de",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican vocabulario aprendido, señalándolo o por medio de palabras escritas, asociando sonidos a la palabra o imagen que lo representa.",
+              "pagina": 121
+            },
+            {
+              "texto": "Describen o relacionan en forma oral experiencia de cumpleaños con descripción escuchada, con apoyo del docente.",
+              "pagina": 121
+            },
+            {
+              "texto": "Realizan acciones de una canción.",
+              "pagina": 121
+            },
+            {
+              "texto": "Escuchan un cuento muy simple y lo actúan.",
+              "pagina": 121
+            },
+            {
+              "texto": "Relacionan, en forma oral, información escuchada con comidas conocidas, con apoyo del docente.",
+              "pagina": 121
+            },
+            {
+              "texto": "Copian nombres de juguetes que conocen.",
+              "pagina": 121
+            },
+            {
+              "texto": "Participan activamente, intentando usar palabras aprendidas en forma oral.",
+              "pagina": 121
+            },
+            {
+              "texto": "Responden preguntas comoWhat do you eat? What’s your favorite food?",
+              "pagina": 121
+            },
+            {
+              "texto": "Siguen rimas muy simples.",
+              "pagina": 121
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir la lectura y comprender textos como cuentos, rimas, chants, listas, instrucciones, tarjetas de saludo y textos informativos, identificando: • personajes • palabras conocidas y vocabulario aprendido • expresiones de uso muy frecuente (Happy birthday!)",
+          "pagina": 121,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen la lectura de cuentos con frases y oraciones muy breves.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican juguetes y elementos de cumpleaños en una lista.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican expresiones, como Happy birthday en cuentos, rimas y diálogos.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican acciones relacionadas con cumpleaños.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican personajes en un cuento.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican palabras clave en una tarjeta de cumpleaños.",
+              "pagina": 121
+            },
+            {
+              "texto": "Siguen la lectura de textos informativos muy simples sobre comida.",
+              "pagina": 121
+            },
+            {
+              "texto": "Siguen la lectura de textos informativos muy simples sobre juguetes.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican palabras y frases que describen imagen: new/old, he’s/she’s sad/happy.",
+              "pagina": 121
+            },
+            {
+              "texto": "Identifican palabras aprendidas.",
+              "pagina": 121
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir la lectura y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones: • seguir y dar instrucciones • saludar, despedirse e identificarse • identificar lugares, celebraciones, partes del diez. cuerpo, comida • expresar gustos, preferencias y cantidades hasta el diez • describir la familia, objetos y animales, acciones eat? cotidianas, clima y la vestimenta • expresar posesiones",
+          "pagina": 122,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican características de juguetes: red bike, new/old ball.",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican descripción de personas: she ishappy/ sad/ old, they are happy.",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican cantidad de juguetes hasta el",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican acciones relacionadas con cumpleaños: eat, play, open presents, sing.",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican preguntas como What do you",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican posesión; por ejemplo: my/your ball, I have 2 dolls.",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican vocabulario relativo a juguetes, comida y cumpleaños; por ejemplo: an apple, a ball, balloons.",
+              "pagina": 122
+            },
+            {
+              "texto": "Identifican y comprenden una descripción de un cumpleaños.",
+              "pagina": 122
+            },
+            {
+              "texto": "Relacionan imagen de la portada de un",
+              "pagina": 122
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Seguir la lectura y aplicar estrategias para apoyar la comprensión; por ejemplo: • establecer relaciones con conocimientos previos • relacionar el texto con las imágenes que lo leído. acompañan • jugar a leery dibujar de acuerdo a lo leído Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias y gustó. opiniones por medio de: • dibujos • palabras",
+          "pagina": 122,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan palabras o frases con imagen.",
+              "pagina": 122
+            },
+            {
+              "texto": "Dibujan algún aspecto del cuento o artículo",
+              "pagina": 122
+            },
+            {
+              "texto": "Leen o leen a otros, apoyándose en las imágenes del texto.",
+              "pagina": 122
+            },
+            {
+              "texto": "Relacionan aspectos del cuento o artículo con conocimientos propios sobre el tema.",
+              "pagina": 122
+            },
+            {
+              "texto": "Dibujan la parte del cuento que más les",
+              "pagina": 122
+            },
+            {
+              "texto": "Responden preguntas en forma oral sobre cuentos o artículos leídos con una palabra o frase como egg, milk, bike, candles, it’s/it isn’t red/new; I have a…; …my birthday.",
+              "pagina": 122
+            },
+            {
+              "texto": "Escriben palabras o frases sobre un dibujo relacionado conun cuento o artículo leído.",
+              "pagina": 122
+            },
+            {
+              "texto": "Dibujan y escriben palabras sobre una experiencia personal relacionada con la comida.",
+              "pagina": 122
+            },
+            {
+              "texto": "Describen una experiencia personal sobre cumpleaños en forma oral, con tres o más palabras.",
+              "pagina": 122
+            },
+            {
+              "texto": "Participan activamente, intentando usar palabras aprendidas en forma oral.",
+              "pagina": 122
+            },
+            {
+              "texto": "Cantan canciones; por ejemplo: Happy",
+              "pagina": 122
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los sonidos propios del inglés.",
+          "pagina": 122,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten chants asociados a juegos de palmas y saltos (handclapping, ropejumping).",
+              "pagina": 122
+            },
+            {
+              "texto": "Repiten o recitan rimas tradicionales breves.",
+              "pagina": 122
+            },
+            {
+              "texto": "Imitan pronunciación de palabras y frases en canciones, rimas y cuentos.",
+              "pagina": 122
+            },
+            {
+              "texto": "Repiten diálogos breves y simples.",
+              "pagina": 123
+            },
+            {
+              "texto": "Participan en diálogos breves con pares y docente.",
+              "pagina": 123
+            },
+            {
+              "texto": "Participan en diálogos con pares y docente; por ejemplo: Today is my birthday, Happy birthday! Thank you",
+              "pagina": 123
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Participar en interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: • usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital • usando el vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: Good morning; thank you; My name is…)",
+          "pagina": 123,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden preguntas del docente; por ejemplo: Do you like…?Yes/no, What do you like to eat? Pasta and apple. Is it new? Yes/no. How is he/she? Happy/sad.",
+              "pagina": 123
+            },
+            {
+              "texto": "Hablan sobre juguetes que conocen.",
+              "pagina": 123
+            },
+            {
+              "texto": "Describen un cumpleaños.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan vocabulario relativo a comida, como pizza, chicken, egg, milk, ice cream, meat, potatoe, tomatoe, cookies, juice, water, carrot, bread, cheese, ham, pasta, rice, soup, apples, bananas, oranges, pears.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan a/an al referirse a vocabulario relativo a comida.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan vocabulario relativo a juguetes, como bike, truck, doll, ball, car, plane, robot, rope, marbles, yoyo, roller blades, skateboard, video games.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan vocabulario relativo a cumpleaños, como candles, cake, presents, balloons, party.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan adjetivos new/old para describir juguetes, como old truck, new bike.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan expresiones comoHappy birthday, thank you.",
+              "pagina": 123
+            },
+            {
+              "texto": "Usan apoyo de imágenes, objetos y gestos para describir o hablar de comida, juguetes y cumpleaños.",
+              "pagina": 123
+            },
+            {
+              "texto": "Identifican comida,comoa/an...",
+              "pagina": 123
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • saludar y despedirse, agradecer y pedir por favor; por ejemplo: hello/good morning, a... goodbye; thank you, please • describir acciones cotidianas y dar instrucciones; por ejemplo: I play, I run and jump, sit down • identificar y describir objetos, personas, animales, ropa, partes del cuerpo, comida, clima y celebraciones; por ejemplo: a book; mother; green and yellow; it’s rainy; tall/big/happy/sad • expresar posesiones y cantidades hasta el diez; por ejemplo: I have 2 books, my/your; two bags • dar información; por ejemplo: My name is…;I’m 6;yes/no; Monday",
+          "pagina": 123,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican juguetes, como robot, rope, It’s",
+              "pagina": 123
+            },
+            {
+              "texto": "Identifican elementos de cumpleaños, como candles, etc.",
+              "pagina": 123
+            },
+            {
+              "texto": "Describen acciones de un cumpleaños: I eat cake, I run, I play, I sing Happy birthday.",
+              "pagina": 123
+            },
+            {
+              "texto": "Describen juguetes: a red ball, a small doll, new/old toy.",
+              "pagina": 123
+            },
+            {
+              "texto": "Expresan posesión: My…, your …; I have…",
+              "pagina": 123
+            },
+            {
+              "texto": "Describen cantidad de juguetes o alimentos hasta el diez en un lugar.",
+              "pagina": 123
+            },
+            {
+              "texto": "Describen personas: she is old/happy/sad; they are happy.",
+              "pagina": 123
+            },
+            {
+              "texto": "Copian palabras sobre comida, juguetes,",
+              "pagina": 124
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 13,
+          "id": "oa-13",
+          "descripcion": "Experimentar con la escritura de palabras (por ejemplo: trazar, copiar o completar), cuya ortografía tenga alta correspondencia con el español, acerca de temas conocidos o de otras asignaturas, de acuerdo a un modelo.",
+          "pagina": 124,
+          "indicadores_candidatos": [
+            {
+              "texto": "Completan letras de palabras de acuerdo a imagen.",
+              "pagina": 124
+            },
+            {
+              "texto": "Escriben algunas palabras con errores.",
+              "pagina": 124
+            },
+            {
+              "texto": "Copian palabras y frases: cake, egg, cookies, It’s a doll.",
+              "pagina": 124
+            },
+            {
+              "texto": "Copian descripciones de juguetes: big robot, blue yoyo, new bike.",
+              "pagina": 124
+            },
+            {
+              "texto": "Copian palabras que describen personas: happy, sad, old.",
+              "pagina": 124
+            },
+            {
+              "texto": "Copian frases sobre posesión: My doll, your ball.",
+              "pagina": 124
+            },
+            {
+              "texto": "Completan información en una invitación: números, día, nombre.",
+              "pagina": 124
+            },
+            {
+              "texto": "Copian números.",
+              "pagina": 124
+            },
+            {
+              "texto": "Completan descripción de juguetes y comida; por ejemplo: red apple, black ball, new/old toy.",
+              "pagina": 124
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 120,
+          "text": "   Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                    120\n\n\n\n\n                                                    Unidad 4\n                                                 Happy birthday!\n\n                Objetivos de Aprendizaje                                Indicadores de Evaluación Sugeridos\n\n                                                                 Los estudiantes que han alcanzado este\nSe espera que los estudiantes sean capaces de:\n                                                                 aprendizaje:\nComprensión oral\nComprender textos leídos por un adulto o en formato              •   Siguen, repiten y cantan un chant.\naudiovisual, muy breves y simples, con un patrón que             •   Juegan al ritmo y la letra de chant.\nse repite, como:                                                 •   Escuchan y repiten canciones breves, como\n   •   rimas y chants                                                Happy birthday.\n   •   cuentos                                                   •   Siguen cuentos leídos en voz alta.\n   •   canciones (OA 1)                                          •   Realizan acciones de acuerdo a lo\n                                                                     escuchado en canciones, rimas y clientes.\n\nComprender textos orales relacionados con temas                  •     Identifican palabras que describen\nconocidos o de otras asignaturas que contengan las                     personas y objetos, como old, new, happy,\nsiguientes funciones:                                                  sad.\n   •   seguir y dar instrucciones                                •     Identifican comida y juguetes.\n   •   saludar, despedirse e identificarse                       •     Identifican descripción de juguetes en\n   •   identificar lugares, celebraciones, partes del                  cuanto a color y tamaño.\n       cuerpo, comida                                            •     Identifican objetos de cumpleaños.\n   •   expresar cantidades hasta el diez                         •     Identifican posesiones de acuerdo a\n   •   describir la familia, objetos y animales, acciones              imagen, como I have 1 apple, I have 3\n       cotidianas, clima y la vestimenta                               pears, I don’t have apples.\n   •   expresar posesiones (OA 2)\n                                                                 •   Escuchan y comprenden información de un\nDemostrar comprensión de textos orales:                              texto muy simple.\n  •  identificando personajes, objetos y animales                •   Escuchan e identifican algunos sonidos que\n  •  siguiendo instrucciones simples                                 se repiten en una oración breve.\n  •  identificando palabras, expresiones de uso muy              •   Identifican vocabulario escuchado sobre\n     frecuente y vocabulario aprendido                               comida, como eggs, milk, pasta, an apple,\n  •  identificando sonidos propios del inglés para                   etc.\n     comenzar a familiarizarse con ellos (OA 3)                  •   Identifican vocabulario escuchado sobre\n                                                                     juguetes, como rope, robot, etc.\n                                                                 •   Identifican características de juguetes:\n                                                                     brown, new/old.\n                                                                 •   Identifican descripción de personas: old,\n                                                                     happy, sad, she is happy/they are sad.\n                                                                 •   Identifican posesión: I have…\n                                                                 •   Identifican cantidad de juguetes y\n                                                                     alimentos: two balls, an apple, etc.\n                                                                 •   Identifican y comprenden preguntas: What’s\n                                                                     your favorite food? How many…do you\n                                                                     have?\n                                                                 •   Identifican elementos de cumpleaños como\n                                                                     candles, cake, etc.\n                                                                 •   Identifican expresiones comoHappy\n                                                                     birthday, thank you.\n                                                                 •   Identifican palabras que pertenecen a una\n                                                                     misma familia; por ejemplo: eggs, bread,\n\n\n\n\n   Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 121,
+          "text": "   Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                    121\n\n\n                                                                     milk (food); cake, candles, balloon\nEscuchar textos orales y aplicar estrategias para                    (birthday).\napoyar la comprensión; por ejemplo:\n   •  hacer conexiones con conocimientos previos\n   •  relacionar el texto con imágenes (OA 4)                    •   Asocian imagen de comida, juguetes y\n                                                                     elementos de cumpleaños a palabras\n                                                                     escuchadas.\n                                                                 •   Asocian imagen a palabras escuchadas\n                                                                     que describen; por ejemplo: new/old,\nReaccionar a lo escuchado, estableciendo relaciones                  happy/sad.\ncon experiencias personales y/o expresando                       •   Asocian expresión escuchada Happy\npreferencias u opiniones por medio de:                               birthdaya expresión conocida en español.\n   •    palabras\n   •    dibujos                                                  •   Dibujan comida, juguetes y elementos de\n   •    mímicas y acciones (OA 5)                                    cumpleaños.\n                                                                 •   Identifican vocabulario aprendido,\n                                                                     señalándolo o por medio de palabras\n                                                                     escritas, asociando sonidos a la palabra o\n                                                                     imagen que lo representa.\n                                                                 •   Describen o relacionan en forma oral\n                                                                     experiencia de cumpleaños con descripción\n                                                                     escuchada, con apoyo del docente.\n                                                                 •   Realizan acciones de una canción.\n                                                                 •   Escuchan un cuento muy simple y lo actúan.\n                                                                 •   Relacionan, en forma oral, información\n                                                                     escuchada con comidas conocidas, con\n                                                                     apoyo del docente.\n                                                                 •   Copian nombres de juguetes que conocen.\n                                                                 •   Participan activamente, intentando usar\n                                                                     palabras aprendidas en forma oral.\n                                                                 •   Responden preguntas comoWhat do you\n                                                                     eat? What’s your favorite food?\n\nComprensión de lectura\n                                                                 •   Siguen rimas muy simples.\nSeguir la lectura y comprender textos como cuentos,\n                                                                 •   Siguen la lectura de cuentos con frases y\nrimas, chants, listas, instrucciones, tarjetas de saludo y\n                                                                     oraciones muy breves.\ntextos informativos, identificando:\n                                                                 •   Identifican juguetes y elementos de\n   •    personajes\n                                                                     cumpleaños en una lista.\n   •    palabras conocidas y vocabulario aprendido\n                                                                 •   Identifican expresiones, como Happy\n   •    expresiones de uso muy frecuente (Happy\n                                                                     birthday en cuentos, rimas y diálogos.\n        birthday!)(OA 6)\n                                                                 •   Identifican acciones relacionadas con\n                                                                     cumpleaños.\n                                                                 •   Identifican personajes en un cuento.\n                                                                 •   Identifican palabras clave en una tarjeta de\n                                                                     cumpleaños.\n                                                                 •   Siguen la lectura de textos informativos muy\n                                                                     simples sobre comida.\n                                                                 •   Siguen la lectura de textos informativos muy\n                                                                     simples sobre juguetes.\n                                                                 •   Identifican palabras y frases que describen\n                                                                     imagen: new/old, he’s/she’s sad/happy.\n                                                                 •   Identifican palabras aprendidas.\n\n\n\n\n   Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 122,
+          "text": "   Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                    122\n\n\n\nSeguir la lectura y demostrar comprensión de textos              •   Identifican características de juguetes: red\nrelacionados con temas conocidos o de otras                          bike, new/old ball.\nasignaturas y con las siguientes funciones:                      •   Identifican descripción de personas: she\n   •   seguir y dar instrucciones                                    ishappy/ sad/ old, they are happy.\n   •   saludar, despedirse e identificarse                       •   Identifican cantidad de juguetes hasta el\n   •   identificar lugares, celebraciones, partes del                diez.\n       cuerpo, comida                                            •   Identifican acciones relacionadas con\n   •   expresar gustos, preferencias y cantidades hasta              cumpleaños: eat, play, open presents, sing.\n       el diez                                                   •   Identifican preguntas como What do you\n   •   describir la familia, objetos y animales, acciones            eat?\n       cotidianas, clima y la vestimenta                         •   Identifican posesión; por ejemplo: my/your\n   •   expresar posesiones (OA 7)                                    ball, I have 2 dolls.\n                                                                 •   Identifican vocabulario relativo a juguetes,\n                                                                     comida y cumpleaños; por ejemplo: an\n                                                                     apple, a ball, balloons.\n                                                                 •   Identifican y comprenden una descripción\n                                                                     de un cumpleaños.\n\n                                                                 •   Relacionan imagen de la portada de un\nSeguir la lectura y aplicar estrategias para apoyar la               libro con algún conocimiento previo.\ncomprensión; por ejemplo:                                        •   Relacionan palabras o frases con imagen.\n  •    establecer relaciones con conocimientos previos           •   Dibujan algún aspecto del cuento o artículo\n  •    relacionar el texto con las imágenes que lo                   leído.\n       acompañan                                                 •   Leen o leen a otros, apoyándose en las\n  •    jugar a leery dibujar de acuerdo a lo leído (OA               imágenes del texto.\n       8)                                                        •   Relacionan aspectos del cuento o artículo\n                                                                     con conocimientos propios sobre el tema.\n\nReaccionar a lo leído, estableciendo relaciones con              •   Dibujan la parte del cuento que más les\nexperiencias personales y/o expresando preferencias y                gustó.\nopiniones por medio de:                                          •   Responden preguntas en forma oral sobre\n  •   dibujos                                                        cuentos o artículos leídos con una palabra o\n  •   palabras (OA 9)                                                frase como egg, milk, bike, candles, it’s/it\n                                                                     isn’t red/new; I have a…; …my birthday.\n                                                                 •   Escriben palabras o frases sobre un dibujo\n                                                                     relacionado conun cuento o artículo leído.\n                                                                 •   Dibujan y escriben palabras sobre una\n                                                                     experiencia personal relacionada con la\n                                                                     comida.\n                                                                 •   Describen una experiencia personal sobre\n                                                                     cumpleaños en forma oral, con tres o más\n                                                                     palabras.\n                                                                 •   Participan activamente, intentando usar\n                                                                     palabras aprendidas en forma oral.\n\n\nExpresión oral\n                                                                 •   Cantan canciones; por ejemplo: Happy\nReproducir chants, rimas y canciones muy breves y\n                                                                     birthday.\nsimples para familiarizarse con los sonidos propios del\n                                                                 •   Repiten chants asociados a juegos de\ninglés. (OA 10)\n                                                                     palmas y saltos (handclapping,\n                                                                     ropejumping).\n                                                                 •   Repiten o recitan rimas tradicionales breves.\n                                                                 •   Imitan pronunciación de palabras y frases\n                                                                     en canciones, rimas y cuentos.\n\n\n\n   Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 123,
+          "text": "   Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                    123\n\n\n                                                                 •   Repiten diálogos breves y simples.\n                                                                 •   Participan en diálogos breves con pares y\n                                                                     docente.\n\n                                                                 •   Participan en diálogos con pares y docente;\n                                                                     por ejemplo: Today is my birthday, Happy\n                                                                     birthday! Thank you\nParticipar en interacciones de la clase y exposiciones           •   Responden preguntas del docente; por\nmuy breves y simples, acerca de temas conocidos o                    ejemplo: Do you like…?Yes/no, What do you\nde otras asignaturas:                                                like to eat? Pasta and apple. Is it new?\n  •    usando apoyo del docente y de objetos, gestos                 Yes/no. How is he/she? Happy/sad.\n       e imágenes impresas o en formato digital                  •   Hablan sobre juguetes que conocen.\n  •    usando el vocabulario aprendido y expresiones             •   Describen un cumpleaños.\n       de uso muy frecuente (Por ejemplo: Good                   •   Usan vocabulario relativo a comida, como\n       morning; thank you; My name is…) (OA 11)                      pizza, chicken, egg, milk, ice cream, meat,\n                                                                     potatoe, tomatoe, cookies, juice, water,\n                                                                     carrot, bread, cheese, ham, pasta, rice,\n                                                                     soup, apples, bananas, oranges, pears.\n                                                                 •   Usan a/an al referirse a vocabulario relativo\n                                                                     a comida.\n                                                                 •   Usan vocabulario relativo a juguetes, como\n                                                                     bike, truck, doll, ball, car, plane, robot, rope,\n                                                                     marbles, yoyo, roller blades, skateboard,\n                                                                     video games.\n                                                                 •   Usan vocabulario relativo a cumpleaños,\n                                                                     como candles, cake, presents, balloons,\n                                                                     party.\n                                                                 •   Usan adjetivos new/old para describir\n                                                                     juguetes, como old truck, new bike.\n                                                                 •   Usan expresiones comoHappy birthday,\n                                                                     thank you.\n                                                                 •   Usan apoyo de imágenes, objetos y gestos\n                                                                     para describir o hablar de comida, juguetes\n                                                                     y cumpleaños.\n\n                                                                 •   Identifican comida,comoa/an...\nExpresarse oralmente con el apoyo del docente para:                  apple/pear/orange, cookies, water, pasta.\n  •   saludar y despedirse, agradecer y pedir por                •   Identifican juguetes, como robot, rope, It’s\n      favor; por ejemplo: hello/good morning,                        a...\n      goodbye; thank you, please                                 •   Identifican elementos de cumpleaños,\n  •   describir acciones cotidianas y dar instrucciones;             como candles, etc.\n      por ejemplo: I play, I run and jump, sit down              •   Describen acciones de un cumpleaños: I eat\n  •   identificar y describir objetos, personas,                     cake, I run, I play, I sing Happy birthday.\n      animales, ropa, partes del cuerpo, comida,                 •   Describen juguetes: a red ball, a small doll,\n      clima y celebraciones; por ejemplo: a book;                    new/old toy.\n      mother; green and yellow; it’s rainy;                      •   Expresan posesión: My…, your …; I have…\n      tall/big/happy/sad                                         •   Describen cantidad de juguetes o alimentos\n  •   expresar posesiones y cantidades hasta el diez;                hasta el diez en un lugar.\n      por ejemplo: I have 2 books, my/your; two bags             •   Describen personas: she is old/happy/sad;\n  •   dar información; por ejemplo: My name is…;I’m                  they are happy.\n      6;yes/no; Monday(OA 12)\n\n\n\n\n   Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 124,
+          "text": " Propuesta Curricular Idioma Extranjero Inglés – 1° básico                                                    124\n\n\n\nExpresión escrita\n                                                             •    Copian palabras sobre comida, juguetes,\nExperimentar con la escritura de palabras (por\n                                                                  acciones, cumpleaños.\nejemplo: trazar, copiar o completar), cuya\n                                                             •    Completan letras de palabras de acuerdo a\nortografía tenga alta correspondencia con el\n                                                                  imagen.\nespañol, acerca de temas conocidos o de otras\n                                                             •    Escriben algunas palabras con errores.\nasignaturas, de acuerdo a un modelo. (OA 13)\n\n                                                             •    Copian palabras y frases: cake, egg,\nEscribir, con apoyo de imágenes y de tarjetas de\n                                                                  cookies, It’s a doll.\npalabras, para:\n                                                             •    Copian descripciones de juguetes: big\n   •    identificar y describir objetos, animales,\n                                                                  robot, blue yoyo, new bike.\n        personas, partes del cuerpo, acciones, clima\n                                                             •    Copian palabras que describen personas:\n        y ropa, comida y lugares; por ejemplo: cat,\n                                                                  happy, sad, old.\n        pencil, doll, door, hands, dad, pants, dress,\n                                                             •    Copian frases sobre posesión: My doll, your\n        farm, rainy; red, big, hot, cold; I sing/play\n                                                                  ball.\n   •    expresar posesión y respuestas afirmativas y\n                                                             •    Completan información en una invitación:\n        negativas; por ejemplo: my dog; yes, no\n                                                                  números, día, nombre.\n   •    expresar cantidades en números hasta el\n                                                             •    Copian números.\n        diez; por ejemplo: two, three, four, etc. (OA\n                                                             •    Completan descripción de juguetes y\n        14)\n                                                                  comida; por ejemplo: red apple, black ball,\n                                                                  new/old toy.\n\n\n\n\n Semestre 2                                              Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    }
+  ]
+}

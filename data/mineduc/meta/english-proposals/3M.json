@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "courseKey": "3M",
+  "documentType": "propuesta_curricular_mineduc",
+  "document": {
+    "filename": "articles-264141_programa.pdf",
+    "pages": 148,
+    "sha256": "89bb4850692352e27de859fa7b92a080f5b268d66eedd92ba58c0e48f2720ceb"
+  },
+  "expectedOA": 4,
+  "canonicalCompatibility": "numeracion_compatible_revisar_texto",
+  "units": [
+    {
+      "id": "propuesta-ingles-u1",
+      "number": 1,
+      "name": "Speak Up! Voice Counts",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información central de textos orales y escritos en contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos. ideas.",
+          "pagina": 32,
+          "indicadores_candidatos": [
+            {
+              "texto": "Sintetizan ideas en grupo utilizando organizadores gráficos.",
+              "pagina": 32
+            },
+            {
+              "texto": "Establecen conexiones entre elementos de textos orales y escritos con lo que pasa en el mundo y con sus experiencias personales.",
+              "pagina": 32
+            },
+            {
+              "texto": "Establecen relaciones entre diferentes textos y generan conexiones de problema-solución entre",
+              "pagina": 32
+            },
+            {
+              "texto": "Formulan preguntas para mantener la conversación, aclarar y extraer información en interacciones.",
+              "pagina": 32
+            },
+            {
+              "texto": "Sintetizan información específica y detalles claves asociados a personas, sus acciones y opiniones.",
+              "pagina": 32
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos breves y claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas.",
+          "pagina": 32,
+          "indicadores_candidatos": [
+            {
+              "texto": "Establecen relaciones de contraste y problema – solución entre ideas.",
+              "pagina": 32
+            },
+            {
+              "texto": "Distinguen similitudes y diferencias entre ideas e información de textos orales y escritos.",
+              "pagina": 32
+            },
+            {
+              "texto": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva.",
+              "pagina": 32
+            },
+            {
+              "texto": "Organizan información principal y secundaria en organizadores gráficos para resumir y presentar la información.",
+              "pagina": 32
+            },
+            {
+              "texto": "Exponen ideas de otras personas de forma escrita de manera literal y parafraseada.",
+              "pagina": 32
+            },
+            {
+              "texto": "Exponen ideas empleando de forma apropiada las funciones del lenguaje, el vocabulario y las expresiones esperadas para el nivel.",
+              "pagina": 32
+            },
+            {
+              "texto": "Formulan preguntas para profundizar en la información y sacar conclusiones de ella.",
+              "pagina": 32
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la comprensión y producción de textos orales y escritos breves y claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 32,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican ideas de un texto oral o escrito para sacar conclusiones acerca de eventos o acciones sobre temas globales polémicos.",
+              "pagina": 32
+            },
+            {
+              "texto": "Expresan sus ideas en conversaciones y exposiciones orales, empleando de forma apropiada las funciones del lenguaje y el vocabulario temático de la unidad.",
+              "pagina": 32
+            },
+            {
+              "texto": "Argumentan sobre temas de interés, utilizando técnicas persuasivas con un objetivo en mente.",
+              "pagina": 32
+            },
+            {
+              "texto": "Analizan su desempeño a la hora de comunicarse oralmente e identifican áreas para mejorar.",
+              "pagina": 33
+            },
+            {
+              "texto": "Diseñan un apoyo visual con el fin de informar y persuadir a la comunidad a interesarse en él.",
+              "pagina": 33
+            },
+            {
+              "texto": "Investigan sobre un tema de interés considerando el proceso de investigación: definir un tema, reunir información, redefinir tema, procesar y evaluar la información recolectada, construir proyecto.",
+              "pagina": 33
+            },
+            {
+              "texto": "Evalúan y seleccionan información recolectada para facilitar su entrega considerando al público, el contexto y el propósito de la situación comunicativa determinada por ellos.",
+              "pagina": 33
+            },
+            {
+              "texto": "Expresan sus ideas sobre textos leídos y retroalimentan el trabajo de otros compañeros.",
+              "pagina": 33
+            },
+            {
+              "texto": "Exponen sobre lo que leen y comparten sus impresiones como fruto de una reflexión.",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos breves y claros en situaciones comunicativas que involucren otras visiones de mundo y la propia, con el fin de interactuar y cohesiva. tomar conciencia de su propia identidad.",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Sintetizan ideas en grupo con un objetivo en mente para luego explicarlo.",
+              "pagina": 33
+            },
+            {
+              "texto": "Diseñan apoyo visual en variados formatos para apoyar la presentación.",
+              "pagina": 33
+            },
+            {
+              "texto": "Estructuran textos escritos y hablados en base a una idea central de forma clara, coherente y",
+              "pagina": 33
+            },
+            {
+              "texto": "Practican presentaciones orales y las repiten, identificando errores y corrigiéndolos.",
+              "pagina": 33
+            },
+            {
+              "texto": "Identifican errores en textos escritos y hablados por ellos mismos y los modifican para que las ideas se den a comprender de forma efectiva.",
+              "pagina": 33
+            },
+            {
+              "texto": "Utilizan expresiones de apoyo para expresar continuidad al hablar (por ejemplo: I’d like to move to another part of the presentation…; this leads me to my next point, which is…; the significance of this is…).",
+              "pagina": 33
+            },
+            {
+              "texto": "Expresan con claridad la información recolectada en base a una investigación.",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 32,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                         32\n\n\n\n\n     OBJETIVOS DE APRENDIZAJE                           INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean          Los estudiantes que han alcanzado este nivel de\n capaces de:                                 aprendizaje:\n OA1                                         • Sintetizan ideas en grupo utilizando organizadores\n                                                gráficos.\n Comprender información central de           • Establecen conexiones entre elementos de textos\n textos orales y escritos en contextos          orales y escritos con lo que pasa en el mundo y\n relacionados con sus intereses e               con sus experiencias personales.\n inquietudes, con el fin de conocer las      • Establecen relaciones entre diferentes textos y\n maneras en que otras culturas                  generan conexiones de problema-solución entre\n abordan dichos contextos.                      ideas.\n                                             • Formulan      preguntas     para    mantener     la\n                                                conversación, aclarar y extraer información en\n                                                interacciones.\n                                             • Sintetizan información específica y detalles claves\n                                                asociados a personas, sus acciones y opiniones.\n\n OA2                                          • Establecen relaciones de contraste y problema –\n                                                solución entre ideas.\n Producir textos orales y escritos breves     • Distinguen similitudes y diferencias entre ideas e\n y claros en contextos relacionados             información de textos orales y escritos.\n con sus intereses e inquietudes, con el      • Estructuran la escritura en base a una idea central\n fin de expresar una postura personal           de forma clara, coherente y cohesiva.\n crítica que respeta otras posturas.          • Organizan información principal y secundaria en\n                                                organizadores gráficos para resumir y presentar la\n                                                información.\n                                              • Exponen ideas de otras personas de forma escrita\n                                                de manera literal y parafraseada.\n                                              • Exponen ideas empleando de forma apropiada\n                                                las funciones del lenguaje, el vocabulario y las\n                                                expresiones esperadas para el nivel.\n                                              • Formulan preguntas para profundizar en la\n                                                información y sacar conclusiones de ella.\n\n OA3                                          • Identifican ideas de un texto oral o escrito para\n                                                sacar conclusiones acerca de eventos o\n Utilizar su conocimiento del inglés en         acciones sobre temas globales polémicos.\n la comprensión y producción de               • Expresan sus ideas en conversaciones y\n textos orales y escritos breves y claros,      exposiciones orales, empleando de forma\n con el fin de construir una postura            apropiada las funciones del lenguaje y el\n personal      crítica   en    contextos        vocabulario temático de la unidad.\n relacionados con sus intereses e             • Argumentan sobre temas de interés, utilizando\n inquietudes.                                   técnicas persuasivas con un objetivo en mente.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación/Ministerio de Educación"
+        },
+        {
+          "page": 33,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                         33\n\n\n\n                                              • Analizan su desempeño a la hora de\n                                                comunicarse oralmente e identifican áreas para\n                                                mejorar.\n                                              • Diseñan un apoyo visual con el fin de informar y\n                                                persuadir a la comunidad a interesarse en él.\n                                              • Investigan sobre un tema de interés considerando\n                                                el proceso de investigación: definir un tema,\n                                                reunir información, redefinir tema, procesar y\n                                                evaluar la información recolectada, construir\n                                                proyecto.\n                                              • Evalúan y seleccionan información recolectada\n                                                para facilitar su entrega considerando al público,\n                                                el contexto y el propósito de la situación\n                                                comunicativa determinada por ellos.\n                                              • Expresan sus ideas sobre textos leídos y\n                                                retroalimentan el trabajo de otros compañeros.\n                                              • Exponen sobre lo que leen y comparten sus\n                                                impresiones como fruto de una reflexión.\n\n OA4                                          • Sintetizan ideas en grupo con un objetivo en\n                                                mente para luego explicarlo.\n Producir y comprender con fluidez            • Diseñan apoyo visual en variados formatos para\n textos orales y escritos breves y claros       apoyar la presentación.\n en situaciones comunicativas que             • Estructuran textos escritos y hablados en base a\n involucren otras visiones de mundo y           una idea central de forma clara, coherente y\n la propia, con el fin de interactuar y         cohesiva.\n tomar conciencia de su propia                • Practican presentaciones orales y las repiten,\n identidad.                                     identificando errores y corrigiéndolos.\n                                              • Identifican errores en textos escritos y hablados\n                                                por ellos mismos y los modifican para que las\n                                                ideas se den a comprender de forma efectiva.\n                                              • Utilizan expresiones de apoyo para expresar\n                                                continuidad al hablar (por ejemplo: I’d like to\n                                                move to another part of the presentation…; this\n                                                leads me to my next point, which is…; the\n                                                significance of this is…).\n                                              • Expresan     con       claridad  la    información\n                                                recolectada en base a una investigación.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación/Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u2",
+      "number": 2,
+      "name": "Breaking Barriers",
+      "sourcePages": [
+        55,
+        56
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información central de textos orales y escritos en contextos opiniones. relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos.",
+          "pagina": 55,
+          "indicadores_candidatos": [
+            {
+              "texto": "Sintetizan información específica y detalles claves asociados a personas, sus acciones y",
+              "pagina": 55
+            },
+            {
+              "texto": "Identifican las ideas principales y secundarias de un texto escrito y comparten sus impresiones con compañeros.",
+              "pagina": 55
+            },
+            {
+              "texto": "Infieren ideas principales y secundarias de textos orales y escritos.",
+              "pagina": 55
+            },
+            {
+              "texto": "Identifican ideas principales y secundarias de textos orales y escritos, entregando evidencia para fundamentar ideas.",
+              "pagina": 55
+            },
+            {
+              "texto": "Conectan elementos de textos orales y escritos con lo que pasa en el mundo y con sus experiencias personales.",
+              "pagina": 55
+            },
+            {
+              "texto": "Registran errores y los corrigen con recursos (diccionarios, traductor, preguntas).",
+              "pagina": 55
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos breves y claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas.",
+          "pagina": 55,
+          "indicadores_candidatos": [
+            {
+              "texto": "Expresan sentimientos, interpretaciones o puntos de vista de forma clara, basándose en la información de un texto y utilizando vocabulario clave de la unidad.",
+              "pagina": 55
+            },
+            {
+              "texto": "Distinguen sonidos y los reproducen con la pronunciación, acentuación y velocidad, adecuándolos al tipo de discurso y audiencia.",
+              "pagina": 55
+            },
+            {
+              "texto": "Registran ideas de textos orales y escritos discriminando ideas relevantes de secundarias.",
+              "pagina": 55
+            },
+            {
+              "texto": "Utilizan los pasos del proceso de escritura en la creación de un texto narrativo: prewriting, drafting, revising, editing y publishing.",
+              "pagina": 55
+            },
+            {
+              "texto": "Redactan un borrador de texto utilizando las estructuras aprendidas y del nivel.",
+              "pagina": 55
+            },
+            {
+              "texto": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva.",
+              "pagina": 55
+            },
+            {
+              "texto": "Examinan y modifican borradores de un texto escrito incluyendo palabras y expresiones de uso frecuente y conectores variados.",
+              "pagina": 55
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la comprensión y producción de textos orales y escritos breves y claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 55,
+          "indicadores_candidatos": [
+            {
+              "texto": "Expresan sentimientos, interpretaciones o puntos de vista de forma clara, basándose en la información de un texto.",
+              "pagina": 55
+            },
+            {
+              "texto": "Distinguen similitudes y diferencias entre culturas y procesos globales, comparándolos con su propia experiencia personal y cultura.",
+              "pagina": 55
+            },
+            {
+              "texto": "Practican presentaciones orales y las repiten, identificando errores y corrigiéndolos.",
+              "pagina": 56
+            },
+            {
+              "texto": "Analizan letras de canciones chilenas y de otros países para descubrir los mensajes de sus autores.",
+              "pagina": 56
+            },
+            {
+              "texto": "Exponen ideas sobre lo que leen y retroalimentan el trabajo de otros compañeros.",
+              "pagina": 56
+            },
+            {
+              "texto": "Exponen ideas empleando de forma apropiada las funciones del lenguaje y el vocabulario temático del nivel.",
+              "pagina": 56
+            },
+            {
+              "texto": "Seleccionan y evalúan la información recolectada para facilitar su entrega considerando al público, el contexto y el propósito de la situación comunicativa.",
+              "pagina": 56
+            },
+            {
+              "texto": "Resumen información de forma grupal a través de conversaciones y discusiones de textos leídos.",
+              "pagina": 56
+            },
+            {
+              "texto": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva.",
+              "pagina": 56
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos breves y claros en situaciones comunicativas que involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 56,
+          "indicadores_candidatos": [
+            {
+              "texto": "Identifican experiencias personales y otras culturas.",
+              "pagina": 56
+            },
+            {
+              "texto": "Aplican palabras y/o expresiones clave, estructuras y funciones del lenguaje en su propia producción de textos orales y escritos.",
+              "pagina": 56
+            },
+            {
+              "texto": "Detectan relaciones de contraste y problema – solución entre ideas en textos orales.",
+              "pagina": 56
+            },
+            {
+              "texto": "Exponen ideas de forma clara y efectiva, demostrando conocimiento del contenido.",
+              "pagina": 56
+            },
+            {
+              "texto": "Expresan sentimientos, interpretaciones o puntos de vista de forma clara.",
+              "pagina": 56
+            },
+            {
+              "texto": "Diseñan apoyo visual en variados formatos para apoyar la presentación.",
+              "pagina": 56
+            },
+            {
+              "texto": "Redactan su escritura utilizando modelos de escritura narrativos y no narrativos.",
+              "pagina": 56
+            },
+            {
+              "texto": "Revisan su texto y hacen modificaciones para que las ideas se comprendan de forma efectiva.",
+              "pagina": 56
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 55,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                         55\n\n\n\n\n OBJETIVOS DE APRENDIZAJE                    INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean          Los estudiantes que han alcanzado este nivel de\n capaces de:                                 aprendizaje:\n OA1                                          • Sintetizan información específica y detalles\n Comprender información central de              claves asociados a personas, sus acciones y\n textos orales y escritos en contextos          opiniones.\n relacionados con sus intereses e             • Identifican las ideas principales y secundarias de\n inquietudes, con el fin de conocer las         un texto escrito y comparten sus impresiones\n maneras en que otras culturas                  con compañeros.\n abordan dichos contextos.                    • Infieren ideas principales y secundarias de textos\n                                                orales y escritos.\n                                              • Identifican ideas principales y secundarias de\n                                                textos orales y escritos, entregando evidencia\n                                                para fundamentar ideas.\n                                              • Conectan elementos de textos orales y escritos\n                                                con lo que pasa en el mundo y con sus\n                                                experiencias personales.\n                                              • Registran errores y los corrigen con recursos\n                                                (diccionarios, traductor, preguntas).\n OA2                                          • Expresan sentimientos, interpretaciones o puntos\n Producir textos orales y escritos breves       de vista de forma clara, basándose en la\n y claros en contextos relacionados             información de un texto y utilizando vocabulario\n con sus intereses e inquietudes, con el        clave de la unidad.\n fin de expresar una postura personal         • Distinguen sonidos y los reproducen con la\n crítica que respeta otras posturas.            pronunciación, acentuación y velocidad,\n                                                adecuándolos al tipo de discurso y audiencia.\n                                              • Registran ideas de textos orales y escritos\n                                                discriminando ideas relevantes de secundarias.\n                                              • Utilizan los pasos del proceso de escritura en la\n                                                creación de un texto narrativo: prewriting,\n                                                drafting, revising, editing y publishing.\n                                              • Redactan un borrador de texto utilizando las\n                                                estructuras aprendidas y del nivel.\n                                              • Estructuran la escritura en base a una idea\n                                                central de forma clara, coherente y cohesiva.\n                                              • Examinan y modifican borradores de un texto\n                                                escrito incluyendo palabras y expresiones de\n                                                uso frecuente y conectores variados.\n OA3                                          • Expresan sentimientos, interpretaciones o puntos\n Utilizar su conocimiento del inglés en         de vista de forma clara, basándose en la\n la comprensión y producción de                 información de un texto.\n textos orales y escritos breves y claros,    • Distinguen similitudes y diferencias entre culturas\n con el fin de construir una postura            y procesos globales, comparándolos con su\n personal      crítica   en    contextos        propia experiencia personal y cultura.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación/Ministerio de Educación"
+        },
+        {
+          "page": 56,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                         56\n\n\n\n relacionados con sus intereses e             • Practican presentaciones orales y las repiten,\n inquietudes.                                   identificando errores y corrigiéndolos.\n                                              • Analizan letras de canciones chilenas y de otros\n                                                países para descubrir los mensajes de sus\n                                                autores.\n                                              • Exponen ideas sobre lo que leen y\n                                                retroalimentan el trabajo de otros compañeros.\n                                              • Exponen ideas empleando de forma apropiada\n                                                las funciones del lenguaje y el vocabulario\n                                                temático del nivel.\n                                              • Seleccionan      y   evalúan      la   información\n                                                recolectada      para     facilitar   su   entrega\n                                                considerando al público, el contexto y el\n                                                propósito de la situación comunicativa.\n                                              • Resumen información de forma grupal a través\n                                                de conversaciones y discusiones de textos\n                                                leídos.\n                                              • Estructuran la escritura en base a una idea\n                                                central de forma clara, coherente y cohesiva.\n OA4                                          • Identifican experiencias personales y otras\n                                                culturas.\n Producir y comprender con fluidez            • Aplican palabras y/o expresiones clave,\n textos orales y escritos breves y claros       estructuras y funciones del lenguaje en su propia\n en situaciones comunicativas que               producción de textos orales y escritos.\n involucren otras visiones de mundo y         • Detectan relaciones de contraste y problema –\n la propia, con el fin de interactuar y         solución entre ideas en textos orales.\n tomar conciencia de su propia                • Exponen ideas de forma clara y efectiva,\n identidad.                                     demostrando conocimiento del contenido.\n                                              • Expresan sentimientos, interpretaciones o puntos\n                                                de vista de forma clara.\n                                              • Diseñan apoyo visual en variados formatos para\n                                                apoyar la presentación.\n                                              • Redactan su escritura utilizando modelos de\n                                                escritura narrativos y no narrativos.\n                                              • Revisan su texto y hacen modificaciones para\n                                                que las ideas se comprendan de forma\n                                                efectiva.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación/Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u3",
+      "number": 3,
+      "name": "Discover Your Inner Artist",
+      "sourcePages": [
+        87,
+        88
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información central de opiniones. textos orales y escritos en contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas abordan dichos contextos.",
+          "pagina": 87,
+          "indicadores_candidatos": [
+            {
+              "texto": "Sintetizan información específica y detalles claves asociados a personas, sus acciones y",
+              "pagina": 87
+            },
+            {
+              "texto": "Generan preguntas para aclarar ideas y corroborar información en interacciones.",
+              "pagina": 87
+            },
+            {
+              "texto": "Evalúan la efectividad de la información presentando propuestas de acción en torno a temáticas de la unidad.",
+              "pagina": 87
+            },
+            {
+              "texto": "Infieren ideas principales y secundarias de textos orales y escritos.",
+              "pagina": 87
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos breves y claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas. nivel.",
+          "pagina": 87,
+          "indicadores_candidatos": [
+            {
+              "texto": "Utilizan palabras claves y expresiones idiomáticas en textos orales y escritos y las aplican en una variedad de contextos.",
+              "pagina": 87
+            },
+            {
+              "texto": "Exponen ideas empleando de forma apropiada las funciones del lenguaje, el vocabulario y las expresiones esperadas para el",
+              "pagina": 87
+            },
+            {
+              "texto": "Expresan sentimientos, interpretaciones o puntos de vista de forma clara, utilizando lenguaje apropiado, por ejemplo In my opinion…; according to…; I couldn’t agree with you more.",
+              "pagina": 87
+            },
+            {
+              "texto": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva.",
+              "pagina": 87
+            },
+            {
+              "texto": "Redactan un borrador de texto utilizando las estructuras aprendidas y del nivel.",
+              "pagina": 87
+            },
+            {
+              "texto": "Describen acciones que ocurrieron en el pasado y se mantuvieron en el tiempo hasta otro punto en el pasado.",
+              "pagina": 87
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la comprensión y producción de textos orales y escritos breves y claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes.",
+          "pagina": 87,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relatan experiencias personales demostrando conocimiento del contenido y coherencia en la organización de ideas.",
+              "pagina": 87
+            },
+            {
+              "texto": "Exponen ideas empleando de forma apropiada las funciones del lenguaje y el vocabulario temático del nivel.",
+              "pagina": 87
+            },
+            {
+              "texto": "Resumen información de forma grupal a través de conversaciones y discusiones de textos leídos y escuchados.",
+              "pagina": 88
+            },
+            {
+              "texto": "Expresan opiniones y sentimientos con respecto a temáticas de la unidad, argumentando decisiones y utilizando expresiones como: there’s no doubt about…; I can guarantee that…; Right before….",
+              "pagina": 88
+            },
+            {
+              "texto": "Expresan ideas sobre lo que leen y comparten sus impresiones, como parte de una reflexión.",
+              "pagina": 88
+            },
+            {
+              "texto": "Expresan sentimientos, interpretaciones o puntos de vista de forma clara, basándose en la información de un texto.",
+              "pagina": 88
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos breves y claros en situaciones comunicativas que ideas. involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 88,
+          "indicadores_candidatos": [
+            {
+              "texto": "Exponen ideas de forma clara y efectiva, demostrando conocimiento del contenido.",
+              "pagina": 88
+            },
+            {
+              "texto": "Identifican el propósito o finalidad en un texto oral, entregando evidencia para fundamentar",
+              "pagina": 88
+            },
+            {
+              "texto": "Seleccionan palabras y expresiones temáticas, y funciones del lenguaje que les permiten comunicarse oralmente dentro del tema de la unidad.",
+              "pagina": 88
+            },
+            {
+              "texto": "Expresan opiniones y hacen referencia a las opiniones de otros; por ejemplo: I appreciate what you think, but…; you have a point there.",
+              "pagina": 88
+            },
+            {
+              "texto": "Formulan preguntas para comprender de forma más profunda las opiniones y motivaciones de otras personas.",
+              "pagina": 88
+            },
+            {
+              "texto": "Revisan sus textos de acuerdo a criterios de evaluación.",
+              "pagina": 88
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 87,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                        87\n\n\n\n\n                                          UNIT 3\n                                DISCOVER YOUR INNER ARTIST\n      OBJETIVOS DE APRENDIZAJE                           INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean            Los estudiantes que han alcanzado este nivel de\n capaces de:                                   aprendizaje:\n OA1                                           • Sintetizan información específica y detalles\n                                                  claves asociados a personas, sus acciones y\n Comprender información central de                opiniones.\n textos orales y escritos en contextos         • Generan preguntas para aclarar ideas y\n relacionados con sus intereses e                 corroborar información en interacciones.\n inquietudes, con el fin de conocer las        • Evalúan la efectividad de la información\n maneras en que otras culturas abordan            presentando propuestas de acción en torno a\n dichos contextos.                                temáticas de la unidad.\n                                               • Infieren ideas principales y secundarias de\n                                                  textos orales y escritos.\n\n OA2                                           • Utilizan  palabras    claves    y   expresiones\n                                                 idiomáticas en textos orales y escritos y las\n Producir textos orales y escritos breves y      aplican en una variedad de contextos.\n claros en contextos relacionados con          • Exponen     ideas    empleando      de   forma\n sus intereses e inquietudes, con el fin de      apropiada las funciones del lenguaje, el\n expresar una postura personal crítica           vocabulario y las expresiones esperadas para el\n que respeta otras posturas.                     nivel.\n                                               • Expresan sentimientos, interpretaciones o\n                                                 puntos de vista de forma clara, utilizando\n                                                 lenguaje apropiado, por ejemplo In my\n                                                 opinion…; according to…; I couldn’t agree with\n                                                 you more.\n                                               • Estructuran la escritura en base a una idea\n                                                 central de forma clara, coherente y cohesiva.\n                                               • Redactan un borrador de texto utilizando las\n                                                 estructuras aprendidas y del nivel.\n                                               • Describen acciones que ocurrieron en el\n                                                 pasado y se mantuvieron en el tiempo hasta\n                                                 otro punto en el pasado.\n\n OA3                                           • Relatan experiencias personales demostrando\n                                                 conocimiento del contenido y coherencia en la\n Utilizar su conocimiento del inglés en la       organización de ideas.\n comprensión y producción de textos            • Exponen    ideas   empleando     de    forma\n orales y escritos breves y claros, con el       apropiada las funciones del lenguaje y el\n fin de construir una postura personal           vocabulario temático del nivel.\n\n\n\n\n                                                           Unidad de Currículum y Evaluación/Ministerio de Educación"
+        },
+        {
+          "page": 88,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                        88\n\n\n\n crítica en contextos relacionados con         • Resumen información de forma grupal a través\n sus intereses e inquietudes.                    de conversaciones y discusiones de textos\n                                                 leídos y escuchados.\n                                               • Expresan opiniones y sentimientos con respecto\n                                                 a temáticas de la unidad, argumentando\n                                                 decisiones y utilizando expresiones como:\n                                                 there’s no doubt about…; I can guarantee\n                                                 that…; Right before….\n                                               • Expresan ideas sobre lo que leen y comparten\n                                                 sus impresiones, como parte de una reflexión.\n                                               • Expresan sentimientos, interpretaciones o\n                                                 puntos de vista de forma clara, basándose en\n                                                 la información de un texto.\n\n OA4                                           • Exponen ideas de forma clara y efectiva,\n                                                 demostrando conocimiento del contenido.\n Producir y comprender con fluidez             • Identifican el propósito o finalidad en un texto\n textos orales y escritos breves y claros        oral, entregando evidencia para fundamentar\n en situaciones comunicativas que                ideas.\n involucren otras visiones de mundo y la       • Seleccionan palabras y expresiones temáticas,\n propia, con el fin de interactuar y tomar       y funciones del lenguaje que les permiten\n conciencia de su propia identidad.              comunicarse oralmente dentro del tema de la\n                                                 unidad.\n                                               • Expresan opiniones y hacen referencia a las\n                                                 opiniones de otros; por ejemplo: I appreciate\n                                                 what you think, but…; you have a point there.\n                                               • Formulan preguntas para comprender de\n                                                 forma más profunda las opiniones y\n                                                 motivaciones de otras personas.\n                                               • Revisan sus textos de acuerdo a criterios de\n                                                 evaluación.\n\n\n\n\n                                                           Unidad de Currículum y Evaluación/Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u4",
+      "number": 4,
+      "name": "Working My Way Up To The Top",
+      "sourcePages": [
+        114,
+        115
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender información central de textos orales y escritos en contextos relacionados con sus intereses e inquietudes, con el fin de conocer las maneras en que otras culturas ideas. abordan dichos contextos.",
+          "pagina": 114,
+          "indicadores_candidatos": [
+            {
+              "texto": "Establecen conexiones entre elementos de textos orales y escritos con lo que pasa en el mundo y con sus experiencias personales.",
+              "pagina": 114
+            },
+            {
+              "texto": "Identifican el propósito o finalidad en un texto oral, entregando evidencia para fundamentar",
+              "pagina": 114
+            },
+            {
+              "texto": "Identifican ideas principales y secundarias de textos orales y escritos, entregando evidencia para fundamentar ideas.",
+              "pagina": 114
+            },
+            {
+              "texto": "Comparten ideas sobre textos leídos y escuchado como parte de una reflexión de la información recibida.",
+              "pagina": 114
+            },
+            {
+              "texto": "Toman apuntes tanto de textos escritos como escuchados para luego compartirlos con otros compañeros.",
+              "pagina": 114
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Producir textos orales y escritos breves y claros en contextos relacionados con sus intereses e inquietudes, con el fin de expresar una postura personal crítica que respeta otras posturas.",
+          "pagina": 114,
+          "indicadores_candidatos": [
+            {
+              "texto": "Utilizan palabras claves y expresiones idiomáticas en textos orales y escritos y las aplican en una variedad de contextos.",
+              "pagina": 114
+            },
+            {
+              "texto": "Exponen ideas empleando de forma apropiada las funciones del lenguaje, el vocabulario y las expresiones esperadas para el nivel.",
+              "pagina": 114
+            },
+            {
+              "texto": "Interpretan el mensaje principal de un texto no literario y lo expresan con sus palabras.",
+              "pagina": 114
+            },
+            {
+              "texto": "Establecen relaciones de contraste y problema – solución entre ideas.",
+              "pagina": 114
+            },
+            {
+              "texto": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva",
+              "pagina": 114
+            },
+            {
+              "texto": "Editan y modifican información con el fin de adecuarla a los propósitos expresivos que quieran presentar en textos escritos o hablados.",
+              "pagina": 114
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Utilizar su conocimiento del inglés en la comprensión y producción de escritos. textos orales y escritos breves y claros, con el fin de construir una postura personal crítica en contextos relacionados con sus intereses e inquietudes. información.",
+          "pagina": 114,
+          "indicadores_candidatos": [
+            {
+              "texto": "Detectan relaciones de contraste y problema – solución entre la información planteada en textos",
+              "pagina": 114
+            },
+            {
+              "texto": "Exponen ideas empleando de forma apropiada las funciones del lenguaje y el vocabulario temático del nivel.",
+              "pagina": 114
+            },
+            {
+              "texto": "Distinguen similitudes y diferencias entre ideas o",
+              "pagina": 115
+            },
+            {
+              "texto": "Diseñan apoyo visual en variados formatos para apoyar la presentación.",
+              "pagina": 115
+            },
+            {
+              "texto": "Exponen ideas sobre lo que leen y retroalimentan el trabajo de otros compañeros.",
+              "pagina": 115
+            },
+            {
+              "texto": "Estructuran la escritura en base a una idea central de forma clara, coherente y cohesiva, siguiendo un formato establecido.",
+              "pagina": 115
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Producir y comprender con fluidez textos orales y escritos breves y claros en situaciones comunicativas que involucren otras visiones de mundo y la propia, con el fin de interactuar y tomar conciencia de su propia identidad.",
+          "pagina": 115,
+          "indicadores_candidatos": [
+            {
+              "texto": "Aplican palabras y/o expresiones clave, estructuras y funciones del lenguaje en su propia producción de textos orales y escritos.",
+              "pagina": 115
+            },
+            {
+              "texto": "Exponen ideas de forma clara y efectiva, demostrando conocimiento del contenido.",
+              "pagina": 115
+            },
+            {
+              "texto": "Expresan sentimientos, interpretaciones o puntos de vista de forma clara.",
+              "pagina": 115
+            },
+            {
+              "texto": "Identifican el propósito o finalidad en un texto oral, entregando evidencia para fundamentar ideas.",
+              "pagina": 115
+            },
+            {
+              "texto": "Comparan experiencias/ expresiones con la lengua maternal y su cultura.",
+              "pagina": 115
+            },
+            {
+              "texto": "Formulan preguntas para extraer información adicional y luego utilizarla para presentar argumentos e ideas.",
+              "pagina": 115
+            },
+            {
+              "texto": "Planifican las ideas o temas principales a desarrollar para ordenar y presentar la información de manera clara y efectiva.",
+              "pagina": 115
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 114,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                       114\n\n\n\n\n                                        UNIT 4\n                              WORKING MY WAY UP TO THE TOP\n      OBJETIVOS DE APRENDIZAJE                          INDICADORES DE EVALUACIÓN\n Se espera que los estudiantes sean          Los estudiantes que han alcanzado este nivel de\n capaces de:                                 aprendizaje:\n OA1                                         • Establecen conexiones entre elementos de textos\n Comprender información central de              orales y escritos con lo que pasa en el mundo y\n textos orales y escritos en contextos          con sus experiencias personales.\n relacionados con sus intereses e            • Identifican el propósito o finalidad en un texto\n inquietudes, con el fin de conocer las         oral, entregando evidencia para fundamentar\n maneras en que otras culturas                  ideas.\n abordan dichos contextos.                   • Identifican ideas principales y secundarias de\n                                                textos orales y escritos, entregando evidencia\n                                                para fundamentar ideas.\n                                             • Comparten ideas sobre textos leídos y\n                                                escuchado como parte de una reflexión de la\n                                                información recibida.\n                                             • Toman apuntes tanto de textos escritos como\n                                                escuchados para luego compartirlos con otros\n                                                compañeros.\n\n OA2                                          • Utilizan palabras claves y expresiones idiomáticas\n Producir textos orales y escritos breves       en textos orales y escritos y las aplican en una\n y claros en contextos relacionados             variedad de contextos.\n con sus intereses e inquietudes, con el      • Exponen ideas empleando de forma apropiada\n fin de expresar una postura personal           las funciones del lenguaje, el vocabulario y las\n crítica que respeta otras posturas.            expresiones esperadas para el nivel.\n                                              • Interpretan el mensaje principal de un texto no\n                                                literario y lo expresan con sus palabras.\n                                              • Establecen relaciones de contraste y problema –\n                                                solución entre ideas.\n                                              • Estructuran la escritura en base a una idea central\n                                                de forma clara, coherente y cohesiva\n                                              • Editan y modifican información con el fin de\n                                                adecuarla a los propósitos expresivos que quieran\n                                                presentar en textos escritos o hablados.\n\n OA3                                          • Detectan relaciones de contraste y problema –\n Utilizar su conocimiento del inglés en         solución entre la información planteada en textos\n la comprensión y producción de                 escritos.\n textos orales y escritos breves y claros,    • Exponen ideas empleando de forma apropiada\n con el fin de construir una postura            las funciones del lenguaje y el vocabulario\n personal      crítica   en    contextos        temático del nivel.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación/Ministerio de Educación"
+        },
+        {
+          "page": 115,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – 3° medio                                                       115\n\n\n\n relacionados con sus intereses e             • Distinguen similitudes y diferencias entre ideas o\n inquietudes.                                   información.\n                                              • Diseñan apoyo visual en variados formatos para\n                                                apoyar la presentación.\n                                              • Exponen ideas sobre lo que leen y retroalimentan\n                                                el trabajo de otros compañeros.\n                                              • Estructuran la escritura en base a una idea central\n                                                de forma clara, coherente y cohesiva, siguiendo\n                                                un formato establecido.\n\n OA4                                          • Aplican palabras y/o expresiones clave,\n Producir y comprender con fluidez              estructuras y funciones del lenguaje en su propia\n textos orales y escritos breves y claros       producción de textos orales y escritos.\n en situaciones comunicativas que             • Exponen ideas de forma clara y efectiva,\n involucren otras visiones de mundo y           demostrando conocimiento del contenido.\n la propia, con el fin de interactuar y       • Expresan sentimientos, interpretaciones o puntos\n tomar conciencia de su propia                  de vista de forma clara.\n identidad.                                   • Identifican el propósito o finalidad en un texto\n                                                oral, entregando evidencia para fundamentar\n                                                ideas.\n                                              • Comparan experiencias/ expresiones con la\n                                                lengua maternal y su cultura.\n                                              • Formulan preguntas para extraer información\n                                                adicional y luego utilizarla para presentar\n                                                argumentos e ideas.\n                                              • Planifican las ideas o temas principales a\n                                                desarrollar para ordenar y presentar la\n                                                información de manera clara y efectiva.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación/Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    }
+  ]
+}

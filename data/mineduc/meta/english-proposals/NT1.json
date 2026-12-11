@@ -1,0 +1,1505 @@
+{
+  "version": 1,
+  "courseKey": "NT1",
+  "documentType": "propuesta_curricular_mineduc",
+  "document": {
+    "filename": "articles-264140_programa.pdf",
+    "pages": 122,
+    "sha256": "74d6882bc3c86567ea108c56cd616aa03d185e1dcc8ea797f3b85f63069705cb"
+  },
+  "expectedOA": 12,
+  "canonicalCompatibility": "separada_no_mapear_por_numero",
+  "units": [
+    {
+      "id": "propuesta-ingles-u1",
+      "number": 1,
+      "name": "Hello Miss, Hello Friend",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos acompañados por imágenes, leídos por un adulto o en formato audiovisual, muy breves y simples, canciones. con un patrón que se repite, como: • Rimas y chants (nursery rhymes) • Canciones",
+          "pagina": 32,
+          "indicadores_candidatos": [
+            {
+              "texto": "Manifiestan mediante gestos o repeticiones la idea principal de rimas o",
+              "pagina": 32
+            },
+            {
+              "texto": "Repiten verbalmente partes breves de un chant o rima.",
+              "pagina": 32
+            },
+            {
+              "texto": "Escuchan y continúan partes de canciones y rimas simples.",
+              "pagina": 32
+            },
+            {
+              "texto": "Relacionan una rima o un chant a una imagen física o en formato audiovisual.",
+              "pagina": 32
+            },
+            {
+              "texto": "Realizan preguntas simples relacionadas a las rimas, canciones o chants escuchados.",
+              "pagina": 32
+            },
+            {
+              "texto": "Reproducen acciones o instrucciones simples mencionadas en canciones o rhymes.",
+              "pagina": 32
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales acompañados de imágenes o gestos, relacionados con temas familiares y del entorno cercano, que contengan las siguientes funciones: • Seguir y dar instrucciones (sit down, stand up, touch your…) • Seguir normas de comportamiento en clases (silence, quiet, line up…) • Saludar, despedirse, identificarse, estableciendo rutinas diarias. • Identificar objetos o materiales de la sala, partes del cuerpo, colores (rojo, verde, azul, amarillo, blanco, negro), días de la semana, alimentos (propios de la colación) • Expresar cantidades hasta tres • Describir miembros de la familia (nuclear), lugares comunes y familiares (school, house, park), objetos de la sala, animales domésticos y de la granja, acciones cotidianas (ir al baño, vestirse)",
+          "pagina": 32,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y siguen instrucciones simples mencionadas en textos orales.",
+              "pagina": 32
+            },
+            {
+              "texto": "Dan instrucciones simples al resto de la clase (“silence”, “stop”, “listen”) con ayuda de apoyo visual.",
+              "pagina": 32
+            },
+            {
+              "texto": "Saludan y se despiden diariamente verbalizando breves palabras como “hello”, “good bye”.",
+              "pagina": 32
+            },
+            {
+              "texto": "Relacionan objetos mencionados en téxtos o imágenes, con los de la sala como: “table, door, window”",
+              "pagina": 32
+            },
+            {
+              "texto": "Identifican y relacionan nombres de algunos alimentos con los de su entorno.",
+              "pagina": 32
+            },
+            {
+              "texto": "Escuchan y verbalizan palabras como: boy, girl, miss",
+              "pagina": 32
+            },
+            {
+              "texto": "Identifican en imágenes o textos simples acciones cotidianas.",
+              "pagina": 32
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar comprensión de textos orales: • Identificando objetos y animales comunes • Siguiendo instrucciones simples en contextos lúdicos y de trabajo • Identificando palabras de uso muy frecuente y vocabulario breves. aprendido",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan objetos nombrándolos en un texto simple con sus respectivas imágenes.",
+              "pagina": 33
+            },
+            {
+              "texto": "Reproducen verbalmente nombres de objetos enseñados en ilustraciones.",
+              "pagina": 33
+            },
+            {
+              "texto": "Realizan acciones simples al escucharlas en canciones, juegos, rimas o cuentos",
+              "pagina": 33
+            },
+            {
+              "texto": "Verbalizan palabras simples y aisladas como objetos del entorno cercano.",
+              "pagina": 33
+            },
+            {
+              "texto": "Responden a expresiones de saludos y despedidas como hello, good morning, etc.",
+              "pagina": 33
+            },
+            {
+              "texto": "Identifican vocabulario escuchado de forma cotidiana en la sala de actividades como “children, teacher, pencil”",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar la siguiente estrategia para apoyar la comprensión: • Relacionar el texto con imágenes",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 33
+            },
+            {
+              "texto": "Relacionan instrucciones escuchadas a una imagen.",
+              "pagina": 33
+            },
+            {
+              "texto": "Relacionan portadas ilustradas con téxtos escuchados.",
+              "pagina": 33
+            },
+            {
+              "texto": "Completan secuencias de una historia escuchada con diversas imágenes.",
+              "pagina": 33
+            },
+            {
+              "texto": "Ilustran dibujos relacionados a textos narrados simples.",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado por medio de: • Respuestas a preguntas cerradas (yes/no, cat, red…) • Completación de una frase con una palabra conocida • Mímicas y acciones",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden a preguntas cerradas y habituales con “yes” o “no” ,como por ejemplo: “do you like this?”, “do you want to do this?”",
+              "pagina": 33
+            },
+            {
+              "texto": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 33
+            },
+            {
+              "texto": "Realizan mímicas simples de acciones mencionadas en cuentos o ilustraciones",
+              "pagina": 33
+            },
+            {
+              "texto": "Finaliza oraciones cortas dichas por el docente, con vocabulario habitual (como colores, animales)",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir una lectura guiada con apoyo de imágenes, como etiquetas, rimas, chants, frases descriptivas, identificando: • Palabras conocidas y familiares aprendidos. • Vocabulario aprendido",
+          "pagina": 33,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 33
+            },
+            {
+              "texto": "Señalan y verbalizan nombres de objetos",
+              "pagina": 33
+            },
+            {
+              "texto": "Relacionan frases descriptivas simples (como “It’s red, It’s big”) con su respectiva imagen.",
+              "pagina": 33
+            },
+            {
+              "texto": "Siguen la lectura e identifican vocabulario simple y conocido como “hello, goodbye, happy, sad.”",
+              "pagina": 33
+            },
+            {
+              "texto": "Siguen la lectura e identifican grupos de palabras",
+              "pagina": 33
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir una lectura guiada de textos con patrones repetidos, con apoyo de imágenes y con las siguientes funciones; • Identificar vocabulario de uso frecuente • Expresar cantidades hasta tres",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 34
+            },
+            {
+              "texto": "Continúan lecturas guiadas nombrando palabras de uso diario.",
+              "pagina": 34
+            },
+            {
+              "texto": "Siguen la lectura guiada relacionando imágenes con objetos del entorno.",
+              "pagina": 34
+            },
+            {
+              "texto": "Siguen secuencias de patrones numéricos expresando la cantidad con ayuda de imágenes.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir la lectura de palabras aisladas apoyadas con imágenes, y aplicar la siguiente estrategia de comprensión: texto. • Jugar a leer relacionando la imagen con el texto que la acompaña imágenes.",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Crean y narran una historia utilizando vocabulario simple, según imágenes del",
+              "pagina": 34
+            },
+            {
+              "texto": "Relacionan palabras leídas con ayuda del docente, con sus respectivas",
+              "pagina": 34
+            },
+            {
+              "texto": "Asocian palabras aisladas de diversas rimas o chants a imágenes u objetos.",
+              "pagina": 34
+            },
+            {
+              "texto": "Realizan mímica de lectura junto a sus pares y otros adultos, verbalizando vocabulario conocido simple (“animals, objects, colours”).",
+              "pagina": 34
+            },
+            {
+              "texto": "Juegan a leer textos, chants o rimas enseñando imágenes relacionadas.",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los simple. sonidos propios del inglés",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten oralmente una rima o un chant",
+              "pagina": 34
+            },
+            {
+              "texto": "Reproducen fragmentos de canciones con vocabulario conocido y en rima (“bed and head”, “clap and tap”)",
+              "pagina": 34
+            },
+            {
+              "texto": "Reproducen patrones de palabras con sonidos simples en chants o rimas.",
+              "pagina": 34
+            },
+            {
+              "texto": "Imitan o repiten pronunciación de palabras del vocabulario aprendido.",
+              "pagina": 34
+            },
+            {
+              "texto": "Repiten rimas o “ecos” de palabras aisladas y familiares",
+              "pagina": 34
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Participar en interacciones de la clase relacionadas con la rutina diaria • Usando apoyo del docente e imágenes happy” • Comenzando a usar y repetir con apoyo del adulto el vocabulario aprendido, imágenes de la rutina y año. expresiones de uso muy frecuentes (por ejemplo, Good morning; thank you; my name is…)",
+          "pagina": 34,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responde preguntas de rutina simples y acotadas, realizadas diariamente por el docente: “I’m fine, my name is”, “I’m",
+              "pagina": 34
+            },
+            {
+              "texto": "Responde con ayuda de canciones o rimas los días de la semana y meses del",
+              "pagina": 34
+            },
+            {
+              "texto": "Responden a preguntas cerradas sobre las actividades de la rutina diaria, usando yes, no.",
+              "pagina": 34
+            },
+            {
+              "texto": "Dan instrucciones simples a sus pares como “silence”, “sit down”.",
+              "pagina": 34
+            },
+            {
+              "texto": "Escogen actividades a realizar con ayuda de imágenes y verbalizando brevemente su contenido.",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • Saludar y despedirse, agradecer y pedir por favor, por ejemplo: hello/Good morning, goodbye, thank you, please… • Utilizar vocabulario aprendido al nombrar objetos, miembros de la familia, animales, partes del ruler. cuerpo, colores, cantidades, objetos de la sala; por ejemplo: book, mother, green, yellow • Responder yes/no frente a preguntas simples",
+          "pagina": 35,
+          "indicadores_candidatos": [
+            {
+              "texto": "Saludan y se despiden verbalizando palabras con apoyo como: good morning, hello, good bye.",
+              "pagina": 35
+            },
+            {
+              "texto": "Expresan agradecimiento y piden por favor verbalizando palabras con apoyo como please, thank you.",
+              "pagina": 35
+            },
+            {
+              "texto": "Nombran objetos cotidianos de la sala de clases; por ejemplo: pencil, book,",
+              "pagina": 35
+            },
+            {
+              "texto": "Responden a preguntas cerradas de la rutina diaria, usando yes, no.",
+              "pagina": 35
+            },
+            {
+              "texto": "Reproducen trazos al calcar palabras",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Experimentar con la escritura de sonidos iniciales de palabras conocidas y/o aprendidas. palabras cuya ortografía tenga alta correspondencia con el español (CVC words: consonante/vocal/consonante), con apoyo de imagen y de acuerdo a un modelo: • Trazar o copiar sonidos iniciales",
+          "pagina": 35,
+          "indicadores_candidatos": [
+            {
+              "texto": "Reproducen copias escritas de sonidos iniciales con apoyo de alfabeto",
+              "pagina": 35
+            },
+            {
+              "texto": "Trazan con ayuda de flash cards o trajetas, palabras simples y conocidas",
+              "pagina": 35
+            },
+            {
+              "texto": "Identifican y marcan en láminas o tarjetas, el sonido inicial de palabras mencionadas por el docente.",
+              "pagina": 35
+            },
+            {
+              "texto": "Arman palabras del tipo CVC con tarjetas o fichas, copiando un modelo.",
+              "pagina": 35
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 32,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                        32\n\n\n\n            Objetivos de Aprendizaje                                Indicadores de Evaluación\n Comprensión Oral\n Comprender textos acompañados por                          •   Manifiestan mediante gestos o\n imágenes, leídos por un adulto o en                            repeticiones la idea principal de rimas o\n formato audiovisual, muy breves y simples,                     canciones.\n con un patrón que se repite, como:                         •   Repiten verbalmente partes breves de\n     • Rimas y chants (nursery rhymes)                          un chant o rima.\n     • Canciones (OA 1)                                     •   Escuchan y continúan partes de\n                                                                canciones y rimas simples.\n                                                            •   Relacionan una rima o un chant a una\n                                                                imagen física o en formato audiovisual.\n                                                            •   Realizan preguntas simples relacionadas\n                                                                a las rimas, canciones o chants\n                                                                escuchados.\n                                                            •   Reproducen acciones o instrucciones\n                                                                simples mencionadas en canciones o\n                                                                rhymes.\n\n Comprender textos orales acompañados                       •   Escuchan y siguen instrucciones simples\n de imágenes o gestos, relacionados con                         mencionadas en textos orales.\n temas familiares y del entorno cercano,                    •   Dan instrucciones simples al resto de la\n que contengan las siguientes funciones:                        clase (“silence”, “stop”, “listen”) con\n  • Seguir y dar instrucciones (sit down,                       ayuda de apoyo visual.\n     stand up, touch your…)                                 •   Saludan y se despiden diariamente\n  • Seguir normas de comportamiento en                          verbalizando breves palabras como\n     clases (silence, quiet, line up…)                          “hello”, “good bye”.\n  • Saludar, despedirse,          identificarse,            •   Relacionan objetos mencionados en\n     estableciendo rutinas diarias.                             téxtos o imágenes, con los de la sala\n  • Identificar objetos o materiales de la                      como: “table, door, window”\n     sala, partes del cuerpo, colores (rojo,                •   Identifican y relacionan nombres de\n     verde, azul, amarillo, blanco, negro),                     algunos alimentos con los de su entorno.\n     días de la semana, alimentos (propios                  •   Escuchan y verbalizan palabras como:\n     de la colación)                                            boy, girl, miss\n  • Expresar cantidades hasta tres                          •   Identifican en imágenes o textos simples\n  • Describir miembros de la familia                            acciones cotidianas.\n     (nuclear),     lugares     comunes        y\n     familiares (school, house, park),\n     objetos     de    la    sala,   animales\n     domésticos y de la granja, acciones\n     cotidianas (ir al baño, vestirse) (OA 2)\n\n\n\n\n                                                            Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 33,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                                33\n\n\n Demostrar comprensión de textos orales:                    •        Relacionan objetos nombrándolos en un\n    • Identificando objetos y animales                               texto simple con sus respectivas imágenes.\n        comunes                                             •        Reproducen verbalmente nombres de\n    • Siguiendo instrucciones simples en                             objetos enseñados en ilustraciones.\n        contextos lúdicos y de trabajo                      •        Realizan acciones simples al escucharlas\n    • Identificando palabras de uso muy                              en canciones, juegos, rimas o cuentos\n        frecuente      y       vocabulario                           breves.\n        aprendido (OA 3)                                    •        Verbalizan palabras simples y aisladas\n                                                                     como objetos del entorno cercano.\n                                                            •        Responden a expresiones de saludos y\n                                                                     despedidas como hello, good morning,\n                                                                     etc.\n                                                            •        Identifican vocabulario escuchado de\n                                                                     forma cotidiana en la sala de actividades\n                                                                     como “children, teacher, pencil”\n Escuchar textos orales y aplicar la siguiente              •        Asocian palabras escuchadas a una\n estrategia para apoyar la comprensión:                              imagen, persona u objeto.\n      • Relacionar el texto con imágenes                    •        Relacionan instrucciones escuchadas a\n         (OA 4)                                                      una imagen.\n                                                            •        Relacionan portadas ilustradas con téxtos\n                                                                     escuchados.\n                                                            •        Completan secuencias de una historia\n                                                                     escuchada con diversas imágenes.\n                                                            •        Ilustran dibujos relacionados a textos\n                                                                     narrados simples.\n Reaccionar a lo escuchado por medio de:                    •        Responden a preguntas cerradas y\n    • Respuestas a preguntas cerradas                                habituales con “yes” o “no” ,como por\n        (yes/no, cat, red…)                                          ejemplo: “do you like this?”, “do you want\n    • Completación de una frase con                                  to do this?”\n        una palabra conocida                                •        Ejecutan acciones mencionadas en\n    • Mímicas y acciones (OA 5)                                      cuentos o canciones\n                                                            •        Realizan mímicas simples de acciones\n                                                                     mencionadas en cuentos o ilustraciones\n                                                            •        Finaliza oraciones cortas dichas por el\n                                                                     docente, con vocabulario habitual (como\n                                                                     colores, animales)\n Comprensión de lectura\n Seguir una lectura guiada con apoyo de                         •      Siguen rimas o chants muy simples y\n imágenes, como etiquetas, rimas, chants,                              breves, con apoyo del docente.\n frases descriptivas, identificando:                            •      Señalan y verbalizan nombres de objetos\n      • Palabras conocidas y familiares                                aprendidos.\n      • Vocabulario aprendido (OA 6)                            •      Relacionan frases descriptivas simples\n                                                                       (como “It’s red, It’s big”) con su\n                                                                       respectiva imagen.\n                                                                •      Siguen la lectura e identifican\n                                                                       vocabulario simple y conocido como\n                                                                       “hello, goodbye, happy, sad.”\n                                                                •      Siguen la lectura e identifican grupos de\n                                                                       palabras\n\n\n\n\n                                                                    Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 34,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                            34\n\n\n      Seguir una lectura guiada de textos                   •      Siguen secuencias de textos simples con\n      con patrones repetidos, con apoyo de                         apoyo de imágenes.\n      imágenes y con las siguientes                         •      Continúan lecturas guiadas nombrando\n      funciones;                                                   palabras de uso diario.\n       • Identificar vocabulario de uso                     •      Siguen la lectura guiada relacionando\n          frecuente                                                imágenes con objetos del entorno.\n       • Expresar cantidades hasta tres                     •      Siguen    secuencias    de     patrones\n          (OA 7)                                                   numéricos expresando la cantidad con\n                                                                   ayuda de imágenes.\n      Seguir la lectura de palabras aisladas                •      Crean y narran una historia utilizando\n      apoyadas con imágenes, y aplicar la                          vocabulario simple, según imágenes del\n      siguiente estrategia de comprensión:                         texto.\n       • Jugar a leer relacionando la                       •      Relacionan palabras leídas con ayuda\n           imagen con el texto que la                              del docente, con sus respectivas\n           acompaña (OA 8)                                         imágenes.\n                                                            •      Asocian palabras aisladas de diversas\n                                                                   rimas o chants a imágenes u objetos.\n                                                            •      Realizan mímica de lectura junto a sus\n                                                                   pares y otros adultos, verbalizando\n                                                                   vocabulario conocido simple (“animals,\n                                                                   objects, colours”).\n                                                            •      Juegan a leer textos, chants o rimas\n                                                                   enseñando imágenes relacionadas.\n Expresión Oral\n\n\n Reproducir chants, rimas y canciones muy                   •      Repiten oralmente una rima o un chant\n breves y simples para familiarizarse con los                      simple.\n sonidos propios del inglés (OA 9)                          •      Reproducen fragmentos de canciones\n                                                                   con vocabulario conocido y en rima\n                                                                   (“bed and head”, “clap and tap”)\n                                                            •      Reproducen patrones de palabras con\n                                                                   sonidos simples en chants o rimas.\n                                                            •      Imitan o repiten pronunciación de\n                                                                   palabras del vocabulario aprendido.\n                                                            •      Repiten rimas o “ecos” de palabras\n                                                                   aisladas y familiares\n Participar en interacciones de la clase                    •      Responde preguntas de rutina simples y\n relacionadas con la rutina diaria                                 acotadas, realizadas diariamente por el\n      • Usando apoyo del docente e                                 docente: “I’m fine, my name is”, “I’m\n         imágenes                                                  happy”\n      • Comenzando a usar y repetir con                     •      Responde con ayuda de canciones o\n         apoyo del adulto el vocabulario                           rimas los días de la semana y meses del\n         aprendido, imágenes de la rutina y                        año.\n         expresiones de uso muy frecuentes                  •      Responden a preguntas cerradas sobre\n         (por ejemplo, Good morning;                               las actividades de la rutina diaria,\n         thank you; my name is…) (OA 10)                           usando yes, no.\n                                                            •      Dan instrucciones simples a sus pares\n                                                                   como “silence”, “sit down”.\n\n\n\n\n                                                                Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 35,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                            35\n\n\n                                                            •      Escogen actividades a realizar con\n                                                                   ayuda de imágenes y verbalizando\n                                                                   brevemente su contenido.\n\n Expresarse oralmente con el apoyo del                      •      Saludan y se despiden verbalizando\n docente para:                                                     palabras con apoyo como: good\n     • Saludar y despedirse, agradecer y                           morning, hello, good bye.\n         pedir por favor, por ejemplo:                      •      Expresan agradecimiento y piden por\n         hello/Good morning, goodbye,                              favor verbalizando palabras con apoyo\n         thank you, please…                                        como please, thank you.\n     • Utilizar vocabulario aprendido al                    •      Nombran objetos cotidianos de la sala\n         nombrar objetos, miembros de la                           de clases; por ejemplo: pencil, book,\n         familia, animales, partes del                             ruler.\n         cuerpo,    colores,   cantidades,                  •      Responden a preguntas cerradas de la\n         objetos de la sala; por ejemplo:                          rutina diaria, usando yes, no.\n         book, mother, green, yellow\n     • Responder       yes/no   frente  a\n         preguntas simples (OA 11)\n\n Expresión Escrita\n\n                                                            •      Reproducen trazos al calcar palabras\n Experimentar con la escritura de sonidos                          CVC             (vocal-consonante-vocal)\n iniciales de palabras conocidas y/o                               aprendidas.\n palabras cuya ortografía tenga alta                        •      Reproducen copias escritas de sonidos\n correspondencia con el español (CVC                               iniciales con apoyo de alfabeto\n words:    consonante/vocal/consonante),                    •      Trazan con ayuda de flash cards o\n con apoyo de imagen y de acuerdo a un                             trajetas, palabras simples y conocidas\n modelo:                                                    •      Identifican y marcan en láminas o\n      • Trazar o copiar sonidos iniciales                          tarjetas, el sonido inicial de palabras\n          (OA 12)                                                  mencionadas por el docente.\n                                                            •      Arman palabras del tipo CVC con tarjetas\n                                                                   o fichas, copiando un modelo.\n\n\n\n\n                                                                Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u2",
+      "number": 2,
+      "name": "My Body and Me",
+      "sourcePages": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos acompañados por imágenes, leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como: • Rimas y chants (nursery rhymes) • Canciones",
+          "pagina": 50,
+          "indicadores_candidatos": [
+            {
+              "texto": "Manifiestan mediante gestos o repeticiones la idea principal de rimas o canciones.",
+              "pagina": 50
+            },
+            {
+              "texto": "Repiten verbalmente partes breves de un chant o rima.",
+              "pagina": 50
+            },
+            {
+              "texto": "Escuchan y continúan partes de canciones y rimas simples.",
+              "pagina": 50
+            },
+            {
+              "texto": "Relacionan una rima o un chant a una imagen física o en formato audiovisual.",
+              "pagina": 50
+            },
+            {
+              "texto": "Realizan preguntas simples relacionadas a las rimas, canciones o chants escuchados.",
+              "pagina": 50
+            },
+            {
+              "texto": "Reproducen acciones o instrucciones simples mencionadas en canciones o rhymes.",
+              "pagina": 50
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales acompañados de imágenes o gestos, relacionados con temas familiares y del entorno cercano, que contengan las siguientes funciones: • Seguir y dar instrucciones (sit down, stand up, touch your…) • Seguir normas de comportamiento en clases (silence, quiet, line up…) • Saludar, despedirse, identificarse, estableciendo rutinas diarias. • Identificar objetos o materiales de la legs” sala, partes del cuerpo, colores (rojo, verde, azul, amarillo, blanco, negro), cuerpo días de la semana, alimentos (propios de la colación) • Expresar cantidades hasta tres • Describir miembros de la familia (nuclear), lugares comunes y familiares (school, house, park), objetos de la sala, animales domésticos y de la granja, partes del cuerpo y acciones cotidianas (ir al baño, vestirse)",
+          "pagina": 50,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y siguen instrucciones simples mencionadas en textos orales como “clap”, “touch…”.",
+              "pagina": 50
+            },
+            {
+              "texto": "Dan instrucciones simples al resto de la clase con ayuda de apoyo visual.",
+              "pagina": 50
+            },
+            {
+              "texto": "Saludan y se despiden diariamente verbalizando breves palabras",
+              "pagina": 50
+            },
+            {
+              "texto": "Relacionan partes del cuerpo mencionados en textos o imágenes, con los propios como: “nose, hand,",
+              "pagina": 50
+            },
+            {
+              "texto": "Escuchan y verbalizan partes del",
+              "pagina": 50
+            },
+            {
+              "texto": "Identifican en imágenes o textos simples acciones cotidianas como “raise your hand” “open your eyes”",
+              "pagina": 50
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar comprensión de textos orales: • Identificando objetos y animales comunes • Siguiendo instrucciones simples en contextos lúdicos y de trabajo • Identificando palabras de uso muy frecuente y vocabulario aprendido",
+          "pagina": 51,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan partes del cuerpo nombrado en un texto simple con sus respectivas imágenes",
+              "pagina": 51
+            },
+            {
+              "texto": "Reproducen verbalmente nombres de partes del cuerpo u objetos enseñados en ilustraciones.",
+              "pagina": 51
+            },
+            {
+              "texto": "Realizan acciones simples al escucharlas en canciones, juegos, rimas o cuentos breves.",
+              "pagina": 51
+            },
+            {
+              "texto": "Verbalizan palabras simples y aisladas.",
+              "pagina": 51
+            },
+            {
+              "texto": "Responden a expresiones de saludos y despedidas como hello, good morning, etc.",
+              "pagina": 51
+            },
+            {
+              "texto": "Identifican vocabulario escuchado de forma cotidiana en la sala de actividades como “hands, ears”",
+              "pagina": 51
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar la siguiente estrategia para apoyar la comprensión: • Relacionar el texto con imágenes",
+          "pagina": 51,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 51
+            },
+            {
+              "texto": "Relacionan instrucciones escuchadas a una imagen.",
+              "pagina": 51
+            },
+            {
+              "texto": "Relacionan portadas ilustradas con textos escuchados.",
+              "pagina": 51
+            },
+            {
+              "texto": "Completan secuencias de una historia escuchada con diversas imágenes.",
+              "pagina": 51
+            },
+            {
+              "texto": "Ilustran dibujos relacionados a textos narrados simples.",
+              "pagina": 51
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado por medio de: • Respuestas a preguntas cerradas (yes/no, cat, red…) • Completación de una frase con una palabra conocida • Mímicas y acciones",
+          "pagina": 51,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden a preguntas cerradas y habituales con “yes” o “no”, como por ejemplo: “do you like this?”, “do you want to do this?”",
+              "pagina": 51
+            },
+            {
+              "texto": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 51
+            },
+            {
+              "texto": "Realizan mímicas simples de acciones mencionadas en cuentos o ilustraciones",
+              "pagina": 51
+            },
+            {
+              "texto": "Finaliza oraciones cortas dichas por el docente, con vocabulario habitual (como partes del cuerpo)",
+              "pagina": 51
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir una lectura guiada con apoyo de imágenes, como etiquetas, rimas, chants, frases descriptivas, identificando: • Palabras conocidas y familiares • Vocabulario aprendido",
+          "pagina": 52,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 52
+            },
+            {
+              "texto": "Señalan y verbalizan nombres de partes del cuerpo aprendidos.",
+              "pagina": 52
+            },
+            {
+              "texto": "Relacionan frases descriptivas simples con su respectiva imagen.",
+              "pagina": 52
+            },
+            {
+              "texto": "Siguen la lectura e identifican vocabulario simple y conocido como “touch your nose, raise your hand, touch your ears”",
+              "pagina": 52
+            },
+            {
+              "texto": "Siguen la lectura e identifican grupos de palabras (partes del cuerpo)",
+              "pagina": 52
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir una lectura guiada de textos con patrones repetidos, con apoyo de imágenes y con las siguientes funciones; • Identificar vocabulario de uso frecuente • Expresar cantidades hasta tres",
+          "pagina": 52,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 52
+            },
+            {
+              "texto": "Continúan lecturas guiadas nombrando palabras de uso diario.",
+              "pagina": 52
+            },
+            {
+              "texto": "Siguen la lectura guiada relacionando imágenes con objetos del entorno.",
+              "pagina": 52
+            },
+            {
+              "texto": "Siguen secuencias de patrones numéricos expresando la cantidad con ayuda de imágenes",
+              "pagina": 52
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir la lectura de palabras aisladas apoyadas con imágenes, aplicando la siguiente estrategia para apoyar la comprensión: • Jugar a leer relacionando la imagen con el texto que la acompaña",
+          "pagina": 52,
+          "indicadores_candidatos": [
+            {
+              "texto": "Crean y narran una historia utilizando vocabulario simple, según imágenes del texto.",
+              "pagina": 52
+            },
+            {
+              "texto": "Relacionan palabras leídas con ayuda del docente, con sus respectivas imágenes.",
+              "pagina": 52
+            },
+            {
+              "texto": "Asocian palabras aisladas de diversas rimas o chants a imágenes u objetos.",
+              "pagina": 52
+            },
+            {
+              "texto": "Realizan mímica de lectura junto a sus pares y otros adultos, verbalizando vocabulario conocido simple.",
+              "pagina": 52
+            },
+            {
+              "texto": "Juegan a leer textos, chants o rimas enseñando imágenes relacionadas.",
+              "pagina": 52
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los simple. sonidos propios del inglés",
+          "pagina": 53,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten oralmente una rima o un chant",
+              "pagina": 53
+            },
+            {
+              "texto": "Reproducen fragmentos de canciones con vocabulario conocido y en rima",
+              "pagina": 53
+            },
+            {
+              "texto": "Reproducen patrones de palabras con sonidos simples en chants o rimas.",
+              "pagina": 53
+            },
+            {
+              "texto": "Imitan o repiten pronunciaciones de palabras del vocabulario aprendido.",
+              "pagina": 53
+            },
+            {
+              "texto": "Repiten rimas o “ecos” de palabras aisladas y familiares",
+              "pagina": 53
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Participar en interacciones de la clase relacionadas con la rutina diaria • Usando apoyo del docente e imágenes • Comenzando a usar y repetir con apoyo del adulto el vocabulario aprendido, imágenes de la rutina y expresiones de uso muy frecuentes (por ejemplo, Good morning; thank you; my name is…)",
+          "pagina": 53,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden preguntas de rutina simples y acotadas, realizadas diariamente por el docente:",
+              "pagina": 53
+            },
+            {
+              "texto": "Describen de forma simple con ayuda de imágenes u objetos, condiciones del día",
+              "pagina": 53
+            },
+            {
+              "texto": "Responden a preguntas cerradas sobre las actividades de la rutina diaria",
+              "pagina": 53
+            },
+            {
+              "texto": "Dan instrucciones simples a sus pares como “put your hand on your nose”",
+              "pagina": 53
+            },
+            {
+              "texto": "Escogen actividades a realizar con ayuda de imágenes y verbalizando brevemente su contenido",
+              "pagina": 53
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • Saludar y despedirse, agradecer y pedir por favor, por ejemplo: hello/Good morning, goodbye, thank you, please… • Utilizar vocabulario aprendido al nombrar objetos, miembros de la familia, animales, partes del cuerpo, colores, cantidades, objetos de la sala; por ejemplo: book, mother, green, yellow cuerpo. • Responder yes/no frente a preguntas simples",
+          "pagina": 53,
+          "indicadores_candidatos": [
+            {
+              "texto": "Saludan y se despiden verbalizando palabras con apoyo como: good morning, hello, good bye.",
+              "pagina": 53
+            },
+            {
+              "texto": "Expresan agradecimiento y piden por favor verbalizando palabras con apoyo como please, thank you.",
+              "pagina": 53
+            },
+            {
+              "texto": "Nombran objetos cotidianos de la sala de clases.",
+              "pagina": 53
+            },
+            {
+              "texto": "Reconocen y nombran partes del",
+              "pagina": 53
+            },
+            {
+              "texto": "Responden a preguntas cerradas de la rutina diaria, usando yes, no.",
+              "pagina": 53
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Experimentar con la escritura de sonidos iniciales de palabras conocidas y/o palabras cuya ortografía tenga alta correspondencia con el aprendidas. español (CVC words: consonante/vocal/consonante), con apoyo de imagen y de acuerdo a un modelo: • Trazar o copiar sonidos iniciales",
+          "pagina": 54,
+          "indicadores_candidatos": [
+            {
+              "texto": "Reproducen trazos al calcar palabras CVC (vocal-consonante-vocal)",
+              "pagina": 54
+            },
+            {
+              "texto": "Reproducen copias escritas de sonidos iniciales con apoyo de alfabeto",
+              "pagina": 54
+            },
+            {
+              "texto": "Trazan con ayuda de flash cards o trajetas, palabras simples y conocidas",
+              "pagina": 54
+            },
+            {
+              "texto": "Identifican y marcan en láminas o tarjetas, el sonido inicial de palabras mencionadas por el docente.",
+              "pagina": 54
+            },
+            {
+              "texto": "Arman palabras del tipo CVC con tarjetas o fichas, copiando un modelo.",
+              "pagina": 54
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 50,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                        50\n\n\n\n                Objetivos de Aprendizaje                               Indicadores de Evaluación\n\n Comprensión Oral\n\n      Comprender textos acompañados por                     •    Manifiestan mediante gestos o\n      imágenes, leídos por un adulto o en formato                repeticiones la idea principal de rimas\n      audiovisual, muy breves y simples, con un                  o canciones.\n      patrón que se repite, como:                           •    Repiten verbalmente partes breves de\n       • Rimas y chants (nursery rhymes)                         un chant o rima.\n       • Canciones (OA 1)                                   •    Escuchan y continúan partes de\n                                                                 canciones y rimas simples.\n                                                            •    Relacionan una rima o un chant a una\n                                                                 imagen física o en formato audiovisual.\n                                                            •    Realizan preguntas simples\n                                                                 relacionadas a las rimas, canciones o\n                                                                 chants escuchados.\n                                                            •    Reproducen acciones o instrucciones\n                                                                 simples mencionadas en canciones o\n                                                                 rhymes.\n\n      Comprender textos orales acompañados                  •    Escuchan y siguen instrucciones simples\n      de imágenes o gestos, relacionados con                     mencionadas en textos orales como\n      temas familiares y del entorno cercano, que                “clap”, “touch…”.\n      contengan las siguientes funciones:                   •    Dan instrucciones simples al resto de la\n       • Seguir y dar instrucciones (sit down,                   clase con ayuda de apoyo visual.\n          stand up, touch your…)                            •    Saludan y se despiden diariamente\n       • Seguir normas de comportamiento en                      verbalizando breves palabras\n          clases (silence, quiet, line up…)                 •    Relacionan partes del cuerpo\n       • Saludar,       despedirse,      identificarse,          mencionados en textos o imágenes,\n          estableciendo rutinas diarias.                         con los propios como: “nose, hand,\n       • Identificar objetos o materiales de la                  legs”\n          sala, partes del cuerpo, colores (rojo,           •    Escuchan y verbalizan partes del\n          verde, azul, amarillo, blanco, negro),                 cuerpo\n          días de la semana, alimentos (propios de          •    Identifican en imágenes o textos\n          la colación)                                           simples acciones cotidianas como\n       • Expresar cantidades hasta tres                          “raise your hand” “open your eyes”\n       • Describir miembros de la familia\n          (nuclear), lugares comunes y familiares\n          (school, house, park), objetos de la sala,\n          animales domésticos y de la granja,\n          partes del cuerpo y acciones cotidianas\n          (ir al baño, vestirse) (OA 2)\n\n\n\n\n                                                            Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 51,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                        51\n\n\n      Demostrar comprensión de textos orales:                 •    Relacionan     partes   del    cuerpo\n      • Identificando    objetos    y   animales                   nombrado en un texto simple con sus\n         comunes                                                   respectivas imágenes\n      • Siguiendo instrucciones simples en                    •    Reproducen verbalmente nombres de\n         contextos lúdicos y de trabajo                            partes    del   cuerpo    u    objetos\n      • Identificando palabras de uso muy                          enseñados en ilustraciones.\n         frecuente y vocabulario aprendido                    •    Realizan     acciones    simples     al\n         (OA 3)                                                    escucharlas en canciones, juegos,\n                                                                   rimas o cuentos breves.\n                                                              •    Verbalizan palabras simples y aisladas.\n                                                              •    Responden a expresiones de saludos\n                                                                   y despedidas como hello, good\n                                                                   morning, etc.\n                                                              •    Identifican vocabulario escuchado\n                                                                   de forma cotidiana en la sala de\n                                                                   actividades como “hands, ears”\n\n      Escuchar textos orales y aplicar la siguiente           •    Asocian palabras escuchadas a una\n      estrategia para apoyar la comprensión:                       imagen, persona u objeto.\n       • Relacionar el texto con imágenes (OA 4)              •    Relacionan instrucciones escuchadas\n                                                                   a una imagen.\n                                                              •    Relacionan portadas ilustradas con\n                                                                   textos escuchados.\n                                                              •    Completan secuencias de una\n                                                                   historia escuchada con diversas\n                                                                   imágenes.\n                                                              •    Ilustran dibujos relacionados a textos\n                                                                   narrados simples.\n\n      Reaccionar a lo escuchado por medio de:                 •    Responden a preguntas cerradas y\n       • Respuestas a preguntas cerradas                           habituales con “yes” o “no”, como\n         (yes/no, cat, red…)                                       por ejemplo: “do you like this?”, “do\n       • Completación de una frase con una                         you want to do this?”\n         palabra conocida                                     •    Ejecutan acciones mencionadas en\n       • Mímicas y acciones (OA 5)                                 cuentos o canciones\n                                                              •    Realizan mímicas simples de acciones\n                                                                   mencionadas en cuentos o\n                                                                   ilustraciones\n                                                              •    Finaliza oraciones cortas dichas por el\n                                                                   docente, con vocabulario habitual\n                                                                   (como partes del cuerpo)\n\n\n\n\n                                                            Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 52,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                        52\n\n\n Comprensión de lectura\n   Seguir una lectura guiada con apoyo de                        •    Siguen rimas o chants muy simples y\n   imágenes, como etiquetas, rimas, chants,                           breves, con apoyo del docente.\n   frases descriptivas, identificando:                           •    Señalan y verbalizan nombres de\n    • Palabras conocidas y familiares                                 partes del cuerpo aprendidos.\n    • Vocabulario aprendido (OA 6)                               •    Relacionan frases descriptivas\n                                                                      simples con su respectiva imagen.\n                                                                 •    Siguen la lectura e identifican\n                                                                      vocabulario simple y conocido\n                                                                      como “touch your nose, raise your\n                                                                      hand, touch your ears”\n                                                                 •    Siguen la lectura e identifican\n                                                                      grupos de palabras (partes del\n                                                                      cuerpo)\n\n      Seguir una lectura guiada de textos con                     •    Siguen secuencias de textos\n      patrones repetidos, con apoyo de imágenes                        simples con apoyo de imágenes.\n      y con las siguientes funciones;                             •    Continúan      lecturas   guiadas\n       • Identificar vocabulario de uso frecuente                      nombrando palabras de uso diario.\n       • Expresar cantidades hasta tres (OA 7)                    •    Siguen    la     lectura   guiada\n                                                                       relacionando      imágenes    con\n                                                                       objetos del entorno.\n                                                                  •    Siguen secuencias de patrones\n                                                                       numéricos expresando la cantidad\n                                                                       con ayuda de imágenes\n\n      Seguir la lectura de palabras aisladas                     •    Crean y narran una historia\n      apoyadas con imágenes, aplicando la                             utilizando vocabulario simple,\n      siguiente estrategia para apoyar la                             según imágenes del texto.\n      comprensión:                                               •    Relacionan palabras leídas con\n       • Jugar a leer relacionando la imagen                          ayuda del docente, con sus\n           con el texto que la acompaña (OA 8)                        respectivas imágenes.\n                                                                 •    Asocian palabras aisladas de\n                                                                      diversas rimas o chants a imágenes\n                                                                      u objetos.\n                                                                 •    Realizan mímica de lectura junto a\n                                                                      sus pares y otros adultos,\n                                                                      verbalizando vocabulario\n                                                                      conocido simple.\n                                                                 •    Juegan a leer textos, chants o rimas\n                                                                      enseñando imágenes relacionadas.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 53,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                        53\n\n\n Expresión Oral\n\n Reproducir chants, rimas y canciones muy                   •    Repiten oralmente una rima o un chant\n breves y simples para familiarizarse con los                    simple.\n sonidos propios del inglés (OA 9)\n                                                            •    Reproducen fragmentos de canciones\n                                                                 con vocabulario conocido y en rima\n                                                            •    Reproducen patrones de palabras con\n                                                                 sonidos simples en chants o rimas.\n                                                            •    Imitan o repiten pronunciaciones de\n                                                                 palabras del vocabulario aprendido.\n                                                            •    Repiten rimas o “ecos” de palabras\n                                                                 aisladas y familiares\n\n Participar en interacciones de la clase                    •    Responden preguntas de rutina simples\n relacionadas con la rutina diaria                               y acotadas, realizadas diariamente por\n      • Usando apoyo del docente e imágenes                      el docente:\n      • Comenzando a usar y repetir con apoyo               •    Describen de forma simple con ayuda\n         del adulto el vocabulario aprendido,                    de imágenes u objetos, condiciones\n         imágenes de la rutina y expresiones de                  del día\n         uso muy frecuentes (por ejemplo, Good              •    Responden a preguntas cerradas sobre\n         morning; thank you; my name is…)                        las actividades de la rutina diaria\n         (OA 10)                                            •    Dan instrucciones simples a sus pares\n                                                                 como “put your hand on your nose”\n                                                            •    Escogen actividades a realizar con\n                                                                 ayuda de imágenes y verbalizando\n                                                                 brevemente su contenido\n\n      Expresarse oralmente con el apoyo del                 •    Saludan y se despiden verbalizando\n      docente para:                                              palabras con apoyo como: good\n       • Saludar y despedirse, agradecer y pedir                 morning, hello, good bye.\n          por favor, por ejemplo: hello/Good                •    Expresan agradecimiento y piden por\n          morning, goodbye, thank you, please…                   favor verbalizando palabras con\n       • Utilizar   vocabulario   aprendido     al               apoyo como please, thank you.\n          nombrar objetos, miembros de la familia,          •    Nombran objetos cotidianos de la sala\n          animales, partes del cuerpo, colores,                  de clases.\n          cantidades, objetos de la sala; por               •    Reconocen y nombran partes del\n          ejemplo: book, mother, green, yellow                   cuerpo.\n       • Responder yes/no frente a preguntas                •    Responden a preguntas cerradas de la\n          simples (OA 11)                                        rutina diaria, usando yes, no.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 54,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                        54\n\n\n Expresión Escrita\n Experimentar con la escritura de sonidos iniciales         •    Reproducen trazos al calcar palabras\n de palabras conocidas y/o palabras cuya                         CVC            (vocal-consonante-vocal)\n ortografía tenga alta correspondencia con el                    aprendidas.\n español\n                                                            •    Reproducen copias escritas de sonidos\n (CVC words: consonante/vocal/consonante),\n con apoyo de imagen y de acuerdo a un                           iniciales con apoyo de alfabeto\n modelo:                                                    •    Trazan con ayuda de flash cards o\n     • Trazar o copiar sonidos iniciales (OA 12)                 trajetas, palabras simples y conocidas\n                                                            •    Identifican y marcan en láminas o\n                                                                 tarjetas, el sonido inicial de palabras\n                                                                 mencionadas por el docente.\n                                                            •    Arman palabras del tipo CVC con\n                                                                 tarjetas o fichas, copiando un modelo.\n\n\n\n\n                                                            Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u3",
+      "number": 3,
+      "name": "My Family and My Pets",
+      "sourcePages": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos acompañados por imágenes, leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como: • Rimas y chants (nursery rhymes) • Canciones",
+          "pagina": 73,
+          "indicadores_candidatos": [
+            {
+              "texto": "Manifiestan mediante gestos o repeticiones la idea principal de rimas o canciones.",
+              "pagina": 73
+            },
+            {
+              "texto": "Repiten verbalmente partes breves de un chant o rima.",
+              "pagina": 73
+            },
+            {
+              "texto": "Escuchan y continúan partes de canciones y rimas simples.",
+              "pagina": 73
+            },
+            {
+              "texto": "Relacionan una rima o un chant a una imagen física o en formato audiovisual.",
+              "pagina": 73
+            },
+            {
+              "texto": "Realizan preguntas simples relacionadas a las rimas, canciones o chants escuchados.",
+              "pagina": 73
+            },
+            {
+              "texto": "Reproducen acciones o instrucciones simples mencionadas en canciones o rhymes.",
+              "pagina": 73
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales acompañados de imágenes o gestos, relacionados con temas familiares y del entorno cercano, que contengan las siguientes funciones: • Seguir y dar instrucciones (sit down, stand up, touch your…) • Seguir normas de comportamiento en clases (silence, quiet, line up…) • Saludar, despedirse, identificarse, estableciendo rutinas diarias. • Identificar objetos o materiales de la sala, partes del cuerpo, colores (rojo, verde, azul, amarillo, blanco, negro), días de la semana, alimentos (propios de la colación) • Expresar cantidades hasta tres • Describir miembros de la familia (nuclear), lugares comunes y familiares (school, house, park), objetos de la sala, animales domésticos y de la granja, acciones cotidianas (ir al baño, vestirse)",
+          "pagina": 73,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y siguen instrucciones simples mencionadas en textos orales como “sit down”, “touch”.",
+              "pagina": 73
+            },
+            {
+              "texto": "Dan instrucciones simples al resto de la clase (“silence”, “stop”, “listen”) con ayuda de apoyo visual.",
+              "pagina": 73
+            },
+            {
+              "texto": "Saludan y se despiden diariamente verbalizando breves palabras como “hello”, “good bye”.",
+              "pagina": 73
+            },
+            {
+              "texto": "Relacionan objetos mencionados en téxtos o imágenes, con los de la sala como: “table, door, window”",
+              "pagina": 73
+            },
+            {
+              "texto": "Identifican y relacionan nombres de algunos alimentos con los de su entorno.",
+              "pagina": 73
+            },
+            {
+              "texto": "Escuchan y verbalizan palabras como: boy, girl, miss",
+              "pagina": 73
+            },
+            {
+              "texto": "Identifican en imágenes o textos simples acciones cotidianas.",
+              "pagina": 73
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Demostrar compresión de textos orales: • Identificando objetos y animales comunes • Siguiendo instrucciones simples en contextos lúdicos y de trabajo • Identificando palabras de uso muy frecuente y vocabulario breves. aprendido",
+          "pagina": 74,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan objetos nombrándolos en un texto simple con sus respectivas imágenes.",
+              "pagina": 74
+            },
+            {
+              "texto": "Reproducen verbalmente nombres de objetos enseñados en ilustraciones.",
+              "pagina": 74
+            },
+            {
+              "texto": "Realizan acciones simples al escucharlas en canciones, juegos, rimas o cuentos",
+              "pagina": 74
+            },
+            {
+              "texto": "Verbalizan palabras simples y aisladas como objetos del entorno cercano.",
+              "pagina": 74
+            },
+            {
+              "texto": "Responden a expresiones de saludos y despedidas como hello, good morning, etc.",
+              "pagina": 74
+            },
+            {
+              "texto": "Identifican vocabulario escuchado de forma cotidiana en la sala de actividades como “children, teacher, pencil”",
+              "pagina": 74
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión: • Relacionar el texto con imágenes",
+          "pagina": 74,
+          "indicadores_candidatos": [
+            {
+              "texto": "Asocian palabras escuchadas a una imagen, persona u objeto.",
+              "pagina": 74
+            },
+            {
+              "texto": "Relacionan instrucciones escuchadas a una imagen.",
+              "pagina": 74
+            },
+            {
+              "texto": "Relacionan portadas ilustradas con téxtos escuchados.",
+              "pagina": 74
+            },
+            {
+              "texto": "Completan secuencias de una historia escuchada con diversas imágenes.",
+              "pagina": 74
+            },
+            {
+              "texto": "Ilustran dibujos relacionados a textos narrados simples.",
+              "pagina": 74
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado por medio de: • Respuestas a preguntas cerradas (yes/no, cat, red…) • Completación de una frase con una palabra conocida • Mímicas y acciones",
+          "pagina": 74,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responden a preguntas cerradas y habituales con “yes” o “no”, como, por ejemplo: “do you like this?”, “do you want to do this?”",
+              "pagina": 74
+            },
+            {
+              "texto": "Ejecutan acciones mencionadas en cuentos o canciones",
+              "pagina": 74
+            },
+            {
+              "texto": "Realizan mímicas simples de acciones mencionadas en cuentos o ilustraciones",
+              "pagina": 74
+            },
+            {
+              "texto": "Finaliza oraciones cortas dichas por el docente, con vocabulario habitual (como colores, animales)",
+              "pagina": 74
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir una lectura guiada con apoyo de imágenes, como etiquetas, rimas, chants, frases descriptivas, identificando: • Palabras conocidas y familiares • Vocabulario aprendido",
+          "pagina": 74,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 74
+            },
+            {
+              "texto": "Señalan y verbalizan nombres de objetos aprendidos.",
+              "pagina": 74
+            },
+            {
+              "texto": "Relacionan frases descriptivas simples (como “it’s red, it’s big”) con su respectiva imagen.",
+              "pagina": 75
+            },
+            {
+              "texto": "Siguen la lectura e identifican vocabulario simple y conocido como “hello, goodbye, happy, sad.”",
+              "pagina": 75
+            },
+            {
+              "texto": "Siguen la lectura e identifican grupos de palabras",
+              "pagina": 75
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir una lectura guiada de textos con patrones repetidos, con apoyo de imágenes y con las siguientes funciones; • Identificar vocabulario de uso frecuente • Expresar cantidades hasta tres Seguir la lectura de palabras aisladas apoyadas con imágenes, y aplicar la siguiente estrategia para apoyar la texto. comprensión: • Jugar a leer relacionando la imagen con el texto que la acompaña",
+          "pagina": 75,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 75
+            },
+            {
+              "texto": "Continúan lecturas guiadas nombrando palabras de uso diario.",
+              "pagina": 75
+            },
+            {
+              "texto": "Siguen la lectura guiada relacionando imágenes con objetos del entorno.",
+              "pagina": 75
+            },
+            {
+              "texto": "Siguen secuencias de patrones numéricos expresando la cantidad con ayuda de imágenes.",
+              "pagina": 75
+            },
+            {
+              "texto": "Crean y narran una historia utilizando vocabulario simple, según imágenes del",
+              "pagina": 75
+            },
+            {
+              "texto": "Relacionan palabras leídas con ayuda del docente, con sus respectivas imágenes.",
+              "pagina": 75
+            },
+            {
+              "texto": "Asocian palabras aisladas de diversas rimas o chants a imágenes u objetos.",
+              "pagina": 75
+            },
+            {
+              "texto": "Realizan mímica de lectura junto a sus pares y otros adultos, verbalizando vocabulario conocido simple (“animals, objects, colours”).",
+              "pagina": 75
+            },
+            {
+              "texto": "Juegan a leer textos, chants o rimas enseñando imágenes relacionadas.",
+              "pagina": 75
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los simple. sonidos propios del inglés",
+          "pagina": 75,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten oralmente una rima o un chant",
+              "pagina": 75
+            },
+            {
+              "texto": "Reproducen fragmentos de canciones con vocabulario conocido y en rima (“bed and head”, “clap and tap”)",
+              "pagina": 75
+            },
+            {
+              "texto": "Reproducen patrones de palabras con sonidos simples en chants o rimas.",
+              "pagina": 75
+            },
+            {
+              "texto": "Imitan o repiten pronunciaciones de palabras del vocabulario aprendido.",
+              "pagina": 75
+            },
+            {
+              "texto": "Repiten rimas o “ecos” de palabras aisladas y familiares",
+              "pagina": 76
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Participar en interacciones de la clase relacionadas con la rutina diaria • Usando apoyo del docente e imágenes • Comenzando a usar y repetir con apoyo del adulto el vocabulario aprendido, imágenes de la rutina y expresiones de uso muy frecuentes (por no. ejemplo, Good morning; thank you; my name is…)",
+          "pagina": 76,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responde preguntas de rutina simples y acotadas, realizadas diariamente por el docente: “I’m fine, my name is”, “I’m happy”",
+              "pagina": 76
+            },
+            {
+              "texto": "Responde con ayuda de canciones o rimas los días de la semana y meses del año.",
+              "pagina": 76
+            },
+            {
+              "texto": "Responden a preguntas cerradas sobre las actividades de la rutina diaria, usando yes,",
+              "pagina": 76
+            },
+            {
+              "texto": "Dan instrucciones simples a sus pares como “silence”, “sit down”.",
+              "pagina": 76
+            },
+            {
+              "texto": "Escogen actividades a realizar con ayuda de imágenes y verbalizando brevemente su contenido.",
+              "pagina": 76
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • Saludar y despedirse, agradecer y pedir por favor, por ejemplo: hello/Good morning, goodbye, thank you, please… • Utilizar vocabulario aprendido al nombrar objetos, miembros de la familia, animales, partes del cuerpo, colores, cantidades, objetos de la sala; por ejemplo: book, mother, green, yellow • Responder yes/no frente a preguntas simples",
+          "pagina": 76,
+          "indicadores_candidatos": [
+            {
+              "texto": "Saludan y se despiden verbalizando palabras con apoyo como: good morning, hello, good bye.",
+              "pagina": 76
+            },
+            {
+              "texto": "Expresan agradecimiento y piden por favor verbalizando palabras con apoyo como please, thank you.",
+              "pagina": 76
+            },
+            {
+              "texto": "Nombran objetos cotidianos de la sala de clases; por ejemplo: pencil, book, ruler.",
+              "pagina": 76
+            },
+            {
+              "texto": "Responden a preguntas cerradas de la rutina diaria, usando yes, no.",
+              "pagina": 76
+            },
+            {
+              "texto": "Reproducen trazos al calcar palabras CVC",
+              "pagina": 76
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Experimentar con la escritura de sonidos iniciales de palabras conocidas y/o palabras cuya ortografía tenga alta correspondencia con el español (CVC words: consonante/vocal/consonante), con apoyo de imagen y de acuerdo a un modelo: • Trazar o copiar sonidos iniciales",
+          "pagina": 76,
+          "indicadores_candidatos": [
+            {
+              "texto": "Reproducen copias escritas de sonidos iniciales con apoyo de alfabeto",
+              "pagina": 76
+            },
+            {
+              "texto": "Trazan con ayuda de flashcards o trajetas, palabras simples y conocidas",
+              "pagina": 76
+            },
+            {
+              "texto": "Identifican y marcan en láminas o tarjetas, el sonido inicial de palabras mencionadas por el docente.",
+              "pagina": 76
+            },
+            {
+              "texto": "Arman palabras del tipo CVC con tarjetas o fichas, copiando un modelo.",
+              "pagina": 76
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 73,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                            73\n\n\n         Objetivos de Aprendizaje                                       Indicadores de Evaluación\n Comprensión Oral\n Comprender textos acompañados por                          •   Manifiestan mediante gestos o repeticiones\n imágenes, leídos por un adulto o en                            la idea principal de rimas o canciones.\n formato audiovisual, muy breves y simples,                 •   Repiten verbalmente partes breves de un\n con un patrón que se repite, como:\n                                                                chant o rima.\n     • Rimas y chants (nursery rhymes)\n                                                            •   Escuchan y continúan partes de canciones\n     • Canciones (OA 1)\n                                                                y rimas simples.\n                                                            •   Relacionan una rima o un chant a una\n                                                                imagen física o en formato audiovisual.\n                                                            •   Realizan preguntas simples relacionadas a\n                                                                las rimas, canciones o chants escuchados.\n                                                            •   Reproducen acciones o instrucciones\n                                                                simples mencionadas en canciones o\n                                                                rhymes.\n\n Comprender textos orales acompañados                       •   Escuchan y siguen instrucciones simples\n de imágenes o gestos, relacionados con                         mencionadas en textos orales como “sit\n temas familiares y del entorno cercano,                        down”, “touch”.\n que contengan las siguientes funciones:\n                                                            •   Dan instrucciones simples al resto de la clase\n     • Seguir y dar instrucciones (sit down,\n                                                                (“silence”, “stop”, “listen”) con ayuda de\n        stand up, touch your…)\n                                                                apoyo visual.\n     • Seguir normas de comportamiento\n                                                            •   Saludan y se despiden diariamente\n        en clases (silence, quiet, line up…)\n                                                                verbalizando breves palabras como “hello”,\n     • Saludar, despedirse, identificarse,\n                                                                “good bye”.\n        estableciendo rutinas diarias.\n                                                            •   Relacionan objetos mencionados en téxtos\n     • Identificar objetos o materiales de\n                                                                o imágenes, con los de la sala como: “table,\n        la sala, partes del cuerpo, colores\n                                                                door, window”\n        (rojo, verde, azul, amarillo, blanco,\n                                                            •   Identifican y relacionan nombres de algunos\n        negro), días de la semana,\n                                                                alimentos con los de su entorno.\n        alimentos (propios de la colación)\n                                                            •   Escuchan y verbalizan palabras como: boy,\n     • Expresar cantidades hasta tres\n                                                                girl, miss\n     • Describir miembros de la familia\n                                                            •   Identifican en imágenes o textos simples\n        (nuclear), lugares comunes y\n                                                                acciones cotidianas.\n        familiares (school, house, park),\n        objetos de la sala, animales\n        domésticos y de la granja,\n        acciones cotidianas (ir al baño,\n        vestirse) (OA 2)\n\n\n\n\n                                                                Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 74,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                            74\n\n\n Demostrar compresión de textos orales:                     •    Relacionan objetos nombrándolos en un\n    • Identificando objetos y animales                           texto simple con sus respectivas imágenes.\n        comunes                                             •    Reproducen verbalmente nombres de\n    • Siguiendo instrucciones simples en                         objetos enseñados en ilustraciones.\n        contextos lúdicos y de trabajo                      •    Realizan acciones simples al escucharlas\n    • Identificando palabras de uso muy                          en canciones, juegos, rimas o cuentos\n        frecuente      y       vocabulario                       breves.\n        aprendido (OA 3)                                    •    Verbalizan palabras simples y aisladas\n                                                                 como objetos del entorno cercano.\n                                                            •    Responden a expresiones de saludos y\n                                                                 despedidas como hello, good morning,\n                                                                 etc.\n                                                            •    Identifican vocabulario escuchado de\n                                                                 forma cotidiana en la sala de actividades\n                                                                 como “children, teacher, pencil”\n\n Escuchar textos orales y aplicar estrategias               •    Asocian palabras escuchadas a una\n para apoyar la comprensión:                                     imagen, persona u objeto.\n     • Relacionar el texto con imágenes                     •    Relacionan instrucciones escuchadas a\n        (OA 4)                                                   una imagen.\n                                                            •    Relacionan portadas ilustradas con téxtos\n                                                                 escuchados.\n                                                            •    Completan secuencias de una historia\n                                                                 escuchada con diversas imágenes.\n                                                            •    Ilustran dibujos relacionados a textos\n                                                                 narrados simples.\n\n Reaccionar a lo escuchado por medio de:                    •    Responden a preguntas cerradas y\n    • Respuestas a preguntas cerradas                            habituales con “yes” o “no”, como, por\n        (yes/no, cat, red…)                                      ejemplo: “do you like this?”, “do you want\n    • Completación de una frase con                              to do this?”\n        una palabra conocida                                •    Ejecutan acciones mencionadas en\n    • Mímicas y acciones (OA 5)                                  cuentos o canciones\n                                                            •    Realizan mímicas simples de acciones\n                                                                 mencionadas en cuentos o ilustraciones\n                                                            •    Finaliza oraciones cortas dichas por el\n                                                                 docente, con vocabulario habitual (como\n                                                                 colores, animales)\n\n Comprensión de lectura\n Seguir una lectura guiada con apoyo de                     •    Siguen rimas o chants muy simples y breves,\n imágenes, como etiquetas, rimas, chants,                        con apoyo del docente.\n frases descriptivas, identificando:                        •    Señalan y verbalizan nombres de objetos\n      • Palabras conocidas y familiares\n                                                                 aprendidos.\n      • Vocabulario aprendido (OA 6)\n\n\n\n\n                                                                Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 75,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                                75\n\n\n                                                                •    Relacionan frases descriptivas simples\n                                                                     (como “it’s red, it’s big”) con su respectiva\n                                                                     imagen.\n                                                                •    Siguen la lectura e identifican vocabulario\n                                                                     simple y conocido como “hello, goodbye,\n                                                                     happy, sad.”\n                                                                •    Siguen la lectura e identifican grupos de\n                                                                     palabras\n\n Seguir una lectura guiada de textos con                    •       Siguen secuencias de textos simples con\n patrones repetidos, con apoyo de                                   apoyo de imágenes.\n imágenes y con las siguientes funciones;                   •       Continúan lecturas guiadas nombrando\n     • Identificar vocabulario de uso\n                                                                    palabras de uso diario.\n         frecuente\n                                                            •       Siguen la lectura guiada relacionando\n     • Expresar cantidades hasta tres (OA\n                                                                    imágenes con objetos del entorno.\n         7)\n                                                            •       Siguen secuencias de patrones numéricos\n                                                                    expresando la cantidad con ayuda de\n                                                                    imágenes.\n\n Seguir la lectura de palabras aisladas                     •       Crean y narran una historia utilizando\n apoyadas con imágenes, y aplicar la                                vocabulario simple, según imágenes del\n siguiente estrategia para apoyar la                                texto.\n comprensión:\n                                                            •       Relacionan palabras leídas con ayuda del\n • Jugar a leer relacionando la imagen\n                                                                    docente, con sus respectivas imágenes.\n     con el texto que la acompaña (OA8)\n                                                            •       Asocian palabras aisladas de diversas rimas\n                                                                    o chants a imágenes u objetos.\n                                                            •       Realizan mímica de lectura junto a sus pares\n                                                                    y otros adultos, verbalizando vocabulario\n                                                                    conocido     simple   (“animals,    objects,\n                                                                    colours”).\n                                                            •       Juegan a leer textos, chants o rimas\n                                                                    enseñando imágenes relacionadas.\n\n Expresión Oral\n\n\n Reproducir chants, rimas y canciones muy                   •       Repiten oralmente una rima o un chant\n breves y simples para familiarizarse con los                       simple.\n sonidos propios del inglés (OA 9)\n                                                            •       Reproducen fragmentos de canciones con\n                                                                    vocabulario conocido y en rima (“bed and\n                                                                    head”, “clap and tap”)\n                                                            •       Reproducen patrones de palabras con\n                                                                    sonidos simples en chants o rimas.\n                                                            •       Imitan o repiten pronunciaciones de\n                                                                    palabras del vocabulario aprendido.\n\n\n\n\n                                                                    Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 76,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                                 76\n\n\n                                                                •    Repiten rimas o “ecos” de palabras aisladas\n                                                                     y familiares\n\n Participar en interacciones de la clase                    •       Responde preguntas de rutina simples y\n relacionadas con la rutina diaria                                  acotadas, realizadas diariamente por el\n • Usando apoyo del docente e                                       docente: “I’m fine, my name is”, “I’m happy”\n     imágenes                                               •       Responde con ayuda de canciones o rimas\n • Comenzando a usar y repetir con                                  los días de la semana y meses del año.\n     apoyo del adulto el vocabulario                        •       Responden a preguntas cerradas sobre las\n     aprendido, imágenes de la rutina y                             actividades de la rutina diaria, usando yes,\n     expresiones de uso muy frecuentes (por                         no.\n     ejemplo, Good morning; thank you; my                   •       Dan instrucciones simples a sus pares como\n     name is…) (OA 10)                                              “silence”, “sit down”.\n                                                            •       Escogen actividades a realizar con ayuda de\n                                                                    imágenes y verbalizando brevemente su\n                                                                    contenido.\n\n Expresarse oralmente con el apoyo del                          •    Saludan y se despiden verbalizando\n docente para:                                                       palabras con apoyo como: good morning,\n     • Saludar y despedirse, agradecer y                             hello, good bye.\n         pedir por favor, por ejemplo:                          •    Expresan agradecimiento y piden por favor\n         hello/Good morning, goodbye,                                verbalizando palabras con apoyo como\n         thank you, please…                                          please, thank you.\n     • Utilizar vocabulario aprendido al                        •    Nombran objetos cotidianos de la sala de\n         nombrar objetos, miembros de la                             clases; por ejemplo: pencil, book, ruler.\n         familia, animales, partes del                          •    Responden a preguntas cerradas de la\n         cuerpo,    colores,   cantidades,                           rutina diaria, usando yes, no.\n         objetos de la sala; por ejemplo:\n         book, mother, green, yellow\n     • Responder       yes/no   frente  a\n         preguntas simples (OA 11)\n\n Expresión Escrita\n                                                                •    Reproducen trazos al calcar palabras CVC\n Experimentar con la escritura de sonidos                            (vocal-consonante-vocal) aprendidas.\n iniciales de palabras conocidas y/o                            •    Reproducen copias escritas de sonidos\n palabras cuya ortografía tenga alta                                 iniciales con apoyo de alfabeto\n correspondencia con el español (CVC\n                                                                •    Trazan con ayuda de flashcards o trajetas,\n words:     consonante/vocal/consonante),\n con apoyo de imagen y de acuerdo a un                               palabras simples y conocidas\n modelo:                                                        •    Identifican y marcan en láminas o tarjetas,\n      • Trazar o copiar sonidos iniciales                            el sonido inicial de palabras mencionadas\n          (OA 12)                                                    por el docente.\n                                                                •    Arman palabras del tipo CVC con tarjetas o\n                                                                     fichas, copiando un modelo.\n\n\n\n\n                                                                     Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    },
+    {
+      "id": "propuesta-ingles-u4",
+      "number": 4,
+      "name": "Ways to Have Fun!",
+      "sourcePages": [
+        96,
+        97,
+        98,
+        99
+      ],
+      "oaCandidates": [
+        {
+          "numero": 1,
+          "id": "oa-01",
+          "descripcion": "Comprender textos acompañados por imágenes, leídos por un adulto o en formato audiovisual, muy breves y simples, con un patrón que se repite, como: • Rimas y chants (nursery rhymes) • Canciones",
+          "pagina": 96,
+          "indicadores_candidatos": [
+            {
+              "texto": "Manifiestan mediante gestos o repeticiones la idea principal de rimas o canciones.",
+              "pagina": 96
+            },
+            {
+              "texto": "Repiten verbalmente partes breves de un chant o rima.",
+              "pagina": 96
+            },
+            {
+              "texto": "Escuchan y continúan partes de canciones y rimas simples.",
+              "pagina": 96
+            },
+            {
+              "texto": "Relacionan una rima o un chant a una imagen física o en formato audiovisual.",
+              "pagina": 96
+            },
+            {
+              "texto": "Realizan preguntas simples relacionadas a las rimas, canciones o chants escuchados.",
+              "pagina": 96
+            },
+            {
+              "texto": "Reproducen acciones o instrucciones simples mencionadas en canciones o rhymes.",
+              "pagina": 96
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 2,
+          "id": "oa-02",
+          "descripcion": "Comprender textos orales acompañados de imágenes o gestos, relacionados con temas familiares y del entorno cercano, que contengan las siguientes funciones: • Seguir y dar instrucciones (sit down, stand up, touch your…) • Seguir normas de comportamiento en clases (silence, quiet, line up…) • Saludar, despedirse, identificarse, Car” estableciendo rutinas diarias. • Identificar objetos o materiales de la sala, partes del cuerpo, colores (rojo, verde, azul, amarillo, blanco, negro), días de la semana, alimentos (propios de la colación) • Expresar cantidades hasta tres • Describir miembros de la familia (nuclear), lugares comunes y familiares (school, house, park), objetos de la sala, animales domésticos y de la granja, acciones cotidianas (ir al baño, vestirse)",
+          "pagina": 96,
+          "indicadores_candidatos": [
+            {
+              "texto": "Escuchan y siguen instrucciones simples mencionadas en textos orales",
+              "pagina": 96
+            },
+            {
+              "texto": "Dan instrucciones simples al resto de la clase con ayuda de apoyo visual.",
+              "pagina": 96
+            },
+            {
+              "texto": "Saludan y se despiden diariamente verbalizando breves palabras como “hello”, “good bye”.",
+              "pagina": 96
+            },
+            {
+              "texto": "Relacionan objetos mencionados en téxtos o imágenes, con los de la sala como: “Doll, Ball,",
+              "pagina": 96
+            },
+            {
+              "texto": "Escuchan y verbalizan palabras como: Sports, Basketball, Tennis",
+              "pagina": 96
+            },
+            {
+              "texto": "Identifican en imágenes o textos simples acciones cotidianas.",
+              "pagina": 96
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 3,
+          "id": "oa-03",
+          "descripcion": "Compresión de textos orales: • Identificando objetos y animales comunes • Siguiendo instrucciones simples en contextos lúdicos y de trabajo • Identificando palabras de uso muy frecuente y vocabulario aprendido",
+          "pagina": 96,
+          "indicadores_candidatos": [
+            {
+              "texto": "Relacionan objetos nombrándolos en un texto simple con sus respectivas imágenes.",
+              "pagina": 97
+            },
+            {
+              "texto": "Reproducen verbalmente nombres de objetos enseñados en ilustraciones.",
+              "pagina": 97
+            },
+            {
+              "texto": "Realizan acciones simples al escucharlas en canciones, juegos, rimas o cuentos breves.",
+              "pagina": 97
+            },
+            {
+              "texto": "Verbalizan palabras simples y aisladas como objetos del entorno cercano.",
+              "pagina": 97
+            },
+            {
+              "texto": "Identifican vocabulario escuchado de forma cotidiana en la sala de actividades como “Toys, Sports”",
+              "pagina": 97
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 4,
+          "id": "oa-04",
+          "descripcion": "Escuchar textos orales y aplicar • estrategias para apoyar la comprensión: • • Relacionar el texto con imágenes imagen. •",
+          "pagina": 97,
+          "indicadores_candidatos": [
+            {
+              "texto": "Completan secuencias de una historia escuchada con diversas imágenes.",
+              "pagina": 97
+            },
+            {
+              "texto": "Ilustran dibujos relacionados a textos narrados simples.",
+              "pagina": 97
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 5,
+          "id": "oa-05",
+          "descripcion": "Reaccionar a lo escuchado por medio • de: • Respuestas a preguntas cerradas (yes/no, cat, red…) • • Completación de una frase con canciones una palabra conocida • • Mímicas y acciones",
+          "pagina": 97,
+          "indicadores_candidatos": [],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 6,
+          "id": "oa-06",
+          "descripcion": "Seguir una lectura guiada con apoyo de imágenes, como etiquetas, rimas, chants, frases descriptivas, identificando: aprendidos. • Palabras conocidas y familiares • Vocabulario aprendido",
+          "pagina": 97,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen rimas o chants muy simples y breves, con apoyo del docente.",
+              "pagina": 97
+            },
+            {
+              "texto": "Señalan y verbalizan nombres de objetos",
+              "pagina": 97
+            },
+            {
+              "texto": "Relacionan frases descriptivas simples (como “It’s red, It’s big”) con su respectiva imagen.",
+              "pagina": 97
+            },
+            {
+              "texto": "Siguen la lectura e identifican vocabulario simple y conocido como “Car, doll, soccer, train.”",
+              "pagina": 97
+            },
+            {
+              "texto": "Siguen la lectura e identifican grupos de palabras",
+              "pagina": 97
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 7,
+          "id": "oa-07",
+          "descripcion": "Seguir una lectura guiada de textos con patrones repetidos, con apoyo de imágenes y con las siguientes funciones; • Identificar vocabulario de uso frecuente • Expresar cantidades hasta tres",
+          "pagina": 98,
+          "indicadores_candidatos": [
+            {
+              "texto": "Siguen secuencias de textos simples con apoyo de imágenes.",
+              "pagina": 98
+            },
+            {
+              "texto": "Continúan lecturas guiadas nombrando palabras de uso diario.",
+              "pagina": 98
+            },
+            {
+              "texto": "Siguen la lectura guiada relacionando imágenes con objetos del entorno.",
+              "pagina": 98
+            },
+            {
+              "texto": "Siguen secuencias de patrones numéricos expresando la cantidad con ayuda de imágenes.",
+              "pagina": 98
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 8,
+          "id": "oa-08",
+          "descripcion": "Seguir la lectura de palabras aisladas apoyadas con imágenes, y aplicar estrategias para apoyar la comprensión: • Jugar a leer relacionando la imagen con el texto que la acompaña",
+          "pagina": 98,
+          "indicadores_candidatos": [
+            {
+              "texto": "Crean y narran una historia utilizando vocabulario simple, según imágenes del texto.",
+              "pagina": 98
+            },
+            {
+              "texto": "Relacionan palabras leídas con ayuda del docente, con sus respectivas imágenes.",
+              "pagina": 98
+            },
+            {
+              "texto": "Asocian palabras aisladas de diversas rimas o chants a imágenes u objetos.",
+              "pagina": 98
+            },
+            {
+              "texto": "Realizan mímica de lectura junto a sus pares y otros adultos, verbalizando vocabulario conocido simple (“Toys, Car, Doll”).",
+              "pagina": 98
+            },
+            {
+              "texto": "Juegan a leer textos, chants o rimas enseñando imágenes relacionadas.",
+              "pagina": 98
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 9,
+          "id": "oa-09",
+          "descripcion": "Reproducir chants, rimas y canciones muy breves y simples para familiarizarse con los sonidos propios del inglés",
+          "pagina": 98,
+          "indicadores_candidatos": [
+            {
+              "texto": "Repiten oralmente una rima o un chant simple.",
+              "pagina": 98
+            },
+            {
+              "texto": "Reproducen fragmentos de canciones con vocabulario conocido y en rima (“bed and head”, “clap and tap”)",
+              "pagina": 98
+            },
+            {
+              "texto": "Reproducen patrones de palabras con sonidos simples en chants o rimas.",
+              "pagina": 98
+            },
+            {
+              "texto": "Imitan o repiten pronunciaciones de palabras del vocabulario aprendido.",
+              "pagina": 98
+            },
+            {
+              "texto": "Repiten rimas o “ecos” de palabras aisladas y familiares",
+              "pagina": 98
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 10,
+          "id": "oa-10",
+          "descripcion": "Participar en interacciones de la clase relacionadas con la rutina diaria • Usando apoyo del docente e imágenes • Comenzando a usar y repetir con apoyo del adulto el vocabulario aprendido, imágenes de la rutina y expresiones de uso muy frecuentes (por ejemplo, Good morning; thank you; my name is…)",
+          "pagina": 98,
+          "indicadores_candidatos": [
+            {
+              "texto": "Responde preguntas de rutina simples y acotadas, realizadas diariamente por el docente: “This is my doll, this is my car”",
+              "pagina": 98
+            },
+            {
+              "texto": "Responde con ayuda de canciones o rimas los días de la semana y meses del año.",
+              "pagina": 98
+            },
+            {
+              "texto": "Responden a preguntas cerradas sobre las actividades de la rutina diaria, usando yes, no.",
+              "pagina": 98
+            },
+            {
+              "texto": "Dan instrucciones simples a sus pares",
+              "pagina": 98
+            },
+            {
+              "texto": "Escogen actividades a realizar con ayuda de imágenes y verbalizando brevemente su contenido.",
+              "pagina": 98
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 11,
+          "id": "oa-11",
+          "descripcion": "Expresarse oralmente con el apoyo del docente para: • Saludar y despedirse, agradecer y pedir por favor, por ejemplo: hello/Good morning, goodbye, thank you, please… • Utilizar vocabulario aprendido al nombrar objetos, miembros de la familia, animales, partes del cuerpo, colores, cantidades, objetos de la sala; por ejemplo: book, mother, green, yellow • Responder yes/no frente a preguntas simples",
+          "pagina": 99,
+          "indicadores_candidatos": [
+            {
+              "texto": "Expresan agradecimiento y piden por favor verbalizando palabras con apoyo como.",
+              "pagina": 99
+            },
+            {
+              "texto": "Nombran objetos cotidianos de la sala de clases; por ejemplo: Car, doll, ball",
+              "pagina": 99
+            },
+            {
+              "texto": "Responden a preguntas cerradas de la rutina diaria, usando yes, no.",
+              "pagina": 99
+            },
+            {
+              "texto": "Reproducen trazos al calcar palabras CVC",
+              "pagina": 99
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        },
+        {
+          "numero": 12,
+          "id": "oa-12",
+          "descripcion": "Experimentar con la escritura de sonidos iniciales de palabras conocidas y/o palabras cuya ortografía tenga alta correspondencia con el español (CVC words: consonante/vocal/consonante), con apoyo de imagen y de acuerdo a un modelo: • Trazar o copiar sonidos iniciales docente.",
+          "pagina": 99,
+          "indicadores_candidatos": [
+            {
+              "texto": "Reproducen copias escritas de sonidos iniciales con apoyo de alfabeto",
+              "pagina": 99
+            },
+            {
+              "texto": "Trazan con ayuda de flash cards o trajetas, palabras simples y conocidas",
+              "pagina": 99
+            },
+            {
+              "texto": "Identifican y marcan en láminas o tarjetas, el sonido inicial de palabras mencionadas por el",
+              "pagina": 99
+            },
+            {
+              "texto": "Arman palabras del tipo CVC con tarjetas o fichas, copiando un modelo.",
+              "pagina": 99
+            }
+          ],
+          "revision": "pendiente_verificacion_columnas_y_correspondencia"
+        }
+      ],
+      "sourceTablePages": [
+        {
+          "page": 96,
+          "text": "    Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                            96\n\n\n\n                    Objetivos                                                       Indicadores\n     Comprensión Oral\n     Comprender textos acompañados por                    •     Manifiestan mediante gestos o repeticiones la\n     imágenes, leídos por un adulto o en                        idea principal de rimas o canciones.\n     formato audiovisual, muy breves y                    •     Repiten verbalmente partes breves de un chant\n     simples, con un patrón que se repite,                      o rima.\n     como:                                                •     Escuchan y continúan partes de canciones y\n•    Rimas y chants (nursery rhymes)                            rimas simples.\n•    Canciones (OA 1)                                     •     Relacionan una rima o un chant a una imagen\n                                                                física o en formato audiovisual.\n                                                          •     Realizan preguntas simples relacionadas a las\n                                                                rimas, canciones o chants escuchados.\n                                                          •     Reproducen acciones o instrucciones simples\n                                                                mencionadas en canciones o rhymes.\n\n     Comprender textos orales                             •     Escuchan y siguen instrucciones simples\n     acompañados de imágenes o gestos,                          mencionadas en textos orales\n     relacionados con temas familiares y del              •     Dan instrucciones simples al resto de la clase\n     entorno cercano, que contengan las                         con ayuda de apoyo visual.\n     siguientes funciones:                                •     Saludan y se despiden diariamente\n•    Seguir y dar instrucciones (sit down,                      verbalizando breves palabras como “hello”,\n     stand up, touch your…)                                     “good bye”.\n•    Seguir normas de comportamiento en                   •     Relacionan objetos mencionados en téxtos o\n     clases (silence, quiet, line up…)                          imágenes, con los de la sala como: “Doll, Ball,\n•    Saludar,     despedirse,      identificarse,               Car”\n     estableciendo rutinas diarias.                       •     Escuchan y verbalizan palabras como: Sports,\n•    Identificar objetos o materiales de la                     Basketball, Tennis\n     sala, partes del cuerpo, colores (rojo,              •     Identifican en imágenes o textos simples\n     verde, azul, amarillo, blanco, negro),                     acciones cotidianas.\n     días de la semana, alimentos (propios\n     de la colación)\n•    Expresar cantidades hasta tres\n•    Describir miembros de la familia\n     (nuclear), lugares comunes y familiares\n     (school, house, park), objetos de la sala,\n     animales domésticos y de la granja,\n     acciones cotidianas (ir al baño, vestirse)\n     (OA 2)\n\n\n\n\n                                                                    Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 97,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                              97\n\n\n Compresión de textos orales:                         •       Relacionan objetos nombrándolos en un texto\n• Identificando objetos y animales                            simple con sus respectivas imágenes.\n   comunes                                            •       Reproducen verbalmente nombres de objetos\n• Siguiendo instrucciones simples en                          enseñados en ilustraciones.\n   contextos lúdicos y de trabajo                     •       Realizan acciones simples al escucharlas en\n• Identificando palabras de uso muy                           canciones, juegos, rimas o cuentos breves.\n   frecuente y vocabulario aprendido                  •       Verbalizan palabras simples y aisladas como\n   (OA 3)                                                     objetos del entorno cercano.\n                                                      •       Identifican vocabulario escuchado de forma\n                                                              cotidiana en la sala de actividades como “Toys,\n                                                              Sports”\n\n Escuchar textos orales y aplicar •                           Asocian palabras escuchadas a una imagen,\n estrategias   para      apoyar     la                        persona u objeto.\n comprensión:                          •                      Relacionan instrucciones escuchadas a una\n  • Relacionar el texto con imágenes                          imagen.\n      (OA 4)                           •                      Relacionan portadas ilustradas con textos\n                                                              escuchados.\n                                                      •       Completan secuencias de una historia\n                                                              escuchada con diversas imágenes.\n                                                      •       Ilustran dibujos relacionados a textos narrados\n                                                              simples.\n\n Reaccionar a lo escuchado por medio •                        Responden a preguntas cerradas y habituales\n de:                                                          con “yes” o “no” como, por ejemplo: “do you\n  • Respuestas a preguntas cerradas                           like this?”, “do you want to do this?”\n     (yes/no, cat, red…)             •                        Ejecutan acciones mencionadas en cuentos o\n  • Completación de una frase con                             canciones\n     una palabra conocida            •                        Realizan mímicas simples de acciones\n  • Mímicas y acciones (OA 5)                                 mencionadas en cuentos o ilustraciones\n                                     •                        Finaliza oraciones cortas dichas por el docente,\n                                                              con vocabulario habitual (como colores,\n                                                              animales)\n\n Comprensión de lectura\n Seguir una lectura guiada con apoyo                      •    Siguen rimas o chants muy simples y breves,\n de imágenes, como etiquetas, rimas,                           con apoyo del docente.\n chants,        frases    descriptivas,                   •    Señalan y verbalizan nombres de objetos\n identificando:                                                aprendidos.\n  • Palabras conocidas y familiares                       •    Relacionan frases descriptivas simples (como\n  • Vocabulario aprendido (OA 6)                               “It’s red, It’s big”) con su respectiva imagen.\n                                                          •    Siguen la lectura e identifican vocabulario\n                                                               simple y conocido como “Car, doll, soccer,\n                                                               train.”\n                                                          •    Siguen la lectura e identifican grupos de\n                                                               palabras\n\n\n\n\n                                                                  Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 98,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                           98\n\n\n Seguir una lectura guiada de textos con                •   Siguen secuencias de textos simples con apoyo\n patrones repetidos, con apoyo de                           de imágenes.\n imágenes y con las siguientes funciones;               •   Continúan lecturas guiadas nombrando\n  • Identificar vocabulario de uso                          palabras de uso diario.\n     frecuente                                          •   Siguen la lectura guiada relacionando\n  • Expresar cantidades hasta tres                          imágenes con objetos del entorno.\n     (OA 7)                                             •   Siguen secuencias de patrones numéricos\n                                                            expresando la cantidad con ayuda de\n                                                            imágenes.\n\n Seguir la lectura de palabras aisladas                 •   Crean y narran una historia utilizando\n apoyadas con imágenes, y aplicar                           vocabulario simple, según imágenes del texto.\n estrategias      para     apoyar    la                 •   Relacionan palabras leídas con ayuda del\n comprensión:                                               docente, con sus respectivas imágenes.\n• Jugar a leer relacionando la imagen                   •   Asocian palabras aisladas de diversas rimas o\n     con el texto que la acompaña                           chants a imágenes u objetos.\n     (OA 8)                                             •   Realizan mímica de lectura junto a sus pares y\n                                                            otros adultos, verbalizando vocabulario\n                                                            conocido simple (“Toys, Car, Doll”).\n                                                        •   Juegan a leer textos, chants o rimas enseñando\n                                                            imágenes relacionadas.\n\n Expresión Oral\n\n\n Reproducir chants, rimas y canciones                   •   Repiten oralmente una rima o un chant simple.\n muy breves y simples para familiarizarse               •   Reproducen fragmentos de canciones con\n con los sonidos propios del inglés (OA 9)                  vocabulario conocido y en rima (“bed and\n                                                            head”, “clap and tap”)\n                                                        •   Reproducen patrones de palabras con\n                                                            sonidos simples en chants o rimas.\n                                                        •   Imitan o repiten pronunciaciones de palabras\n                                                            del vocabulario aprendido.\n                                                        •   Repiten rimas o “ecos” de palabras aisladas y\n                                                            familiares\n\n Participar en interacciones de la clase                •   Responde preguntas de rutina simples y\n relacionadas con la rutina diaria                          acotadas, realizadas diariamente por el\n  • Usando apoyo del docente e                              docente: “This is my doll, this is my car”\n      imágenes                                          •   Responde con ayuda de canciones o rimas los\n  • Comenzando a usar y repetir con                         días de la semana y meses del año.\n      apoyo del adulto el vocabulario                   •   Responden a preguntas cerradas sobre las\n      aprendido, imágenes de la rutina y                    actividades de la rutina diaria, usando yes, no.\n      expresiones de uso muy frecuentes                 •   Dan instrucciones simples a sus pares\n      (por ejemplo, Good morning; thank                 •   Escogen actividades a realizar con ayuda de\n      you; my name is…) (OA 10)                             imágenes y verbalizando brevemente su\n                                                            contenido.\n\n\n\n\n                                                               Unidad de Currículum y Evaluación – Ministerio de Educación"
+        },
+        {
+          "page": 99,
+          "text": "Propuesta Curricular Idioma Extranjero Inglés – Prekinder                                                           99\n\n\n Expresarse oralmente con el apoyo del                  •   Expresan agradecimiento y piden por favor\n docente para:                                              verbalizando palabras con apoyo como.\n  • Saludar y despedirse, agradecer y                   •   Nombran objetos cotidianos de la sala de\n     pedir por favor, por ejemplo:                          clases; por ejemplo: Car, doll, ball\n     hello/Good morning, goodbye,                       •   Responden a preguntas cerradas de la rutina\n     thank you, please…                                     diaria, usando yes, no.\n  • Utilizar vocabulario aprendido al\n     nombrar objetos, miembros de la\n     familia,   animales,  partes   del\n     cuerpo,     colores,  cantidades,\n     objetos de la sala; por ejemplo:\n     book, mother, green, yellow\n  • Responder      yes/no    frente  a\n     preguntas simples (OA 11)\n\n Expresión Escrita\n                                                        •   Reproducen trazos al calcar palabras CVC\n Experimentar con la escritura de sonidos                   (vocal-consonante-vocal) aprendidas.\n iniciales de palabras conocidas y/o                    •   Reproducen copias escritas de sonidos iniciales\n palabras cuya ortografía tenga alta                        con apoyo de alfabeto\n correspondencia con el español (CVC                    •   Trazan con ayuda de flash cards o trajetas,\n words: consonante/vocal/consonante),                       palabras simples y conocidas\n con apoyo de imagen y de acuerdo a                     •   Identifican y marcan en láminas o tarjetas, el\n un modelo:                                                 sonido inicial de palabras mencionadas por el\n    • Trazar o copiar sonidos iniciales                     docente.\n        (OA 12)                                         •   Arman palabras del tipo CVC con tarjetas o\n                                                            fichas, copiando un modelo.\n\n\n\n\n                                                               Unidad de Currículum y Evaluación – Ministerio de Educación"
+        }
+      ],
+      "reviewStatus": "fuente_adjunta_cotejo_estructural_pendiente"
+    }
+  ]
+}
