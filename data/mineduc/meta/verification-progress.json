@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "resolver_3_programas_artes_y_cotejar_indicadores_habilidades_actitudes",
+  "siguiente_bloque": "cotejar_indicadores_habilidades_actitudes_oat_y_aplicabilidad_religion_lenguas_originarias",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -85,13 +85,13 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 179,
-    "programas_pendientes_en_catalogo": 9,
+    "programas_con_mapeo_oa_de_contenido": 182,
+    "programas_pendientes_en_catalogo": 6,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
     "oat": "pendiente",
-    "indicadores": "primera_generacion_2336_oa_oat_verificada_ci_no_certificacion_docente",
+    "indicadores": "candidatos_documentales_en_revision_no_certificacion_docente",
     "asignaturas_faltantes": [
       "Religión según programa aprobado",
       "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
@@ -163,9 +163,9 @@
       "indice": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
       "portal_alternativo": "https://aprendoenlinea.mineduc.gob.cl/",
       "mapeos_adicionales": 10,
-      "estado": "parcial",
+      "estado": "distribucion_catalogo_completa_con_6_propuestas_ingles",
       "recuperacion_masiva": {
-        "estado": "cotejo_distribucion_parcial_ampliado",
+        "estado": "distribucion_completa_cotejo_integral_pendiente",
         "fuentes_directas_comprobadas": 11,
         "workflow": ".github/workflows/mineduc-program-review.yml",
         "criterio": "candidatos_no_publicados_sin_cotejo",
@@ -179,29 +179,28 @@
         "rowsWithIndicatorPageCandidates": 172,
         "ambiguousOrMissing": 0,
         "counts": {
-          "programas": 179,
-          "unidades": 738,
-          "nuevas_combinaciones": 7
+          "programas": 182,
+          "unidades": 750,
+          "nuevas_combinaciones": 10
         },
         "discrepancias_pendientes": [
-          "Historia 5° y 6° básico: cotejar páginas completas",
-          "Lengua y Literatura 1° medio: localizar OA 15 y 22",
-          "Artes y Música básica: recuperar primera página de visión global cuando falta",
-          "Ciencias para la Ciudadanía: estructura modular y PDF pendiente"
+          "Artes Visuales 7B, 8B y 2M: huella binaria de los PDFs del portal ministerial pendiente; panorama cotejado en copia pública. 8B unidad 2: OA 5 confirmado por tabla de indicadores, errata OA 6 del panorama."
         ],
-        "nota": "Revisión de páginas completas: Lenguaje 1B, Lengua y Literatura 7B (OA18 en p.290) y 4M, Participación y Argumentación 3M/4M. Ciencias para la Ciudadanía: cuatro módulos optables, dos unidades por módulo y fuente propia. Tecnología y Sociedad cotejado en PDF oficial web, huella binaria pendiente; no implica certificación exhaustiva de indicadores.",
+        "nota": "Distribución de las diez combinaciones restantes cotejada. Cuatro módulos CPC con huellas documentales. 182 combinaciones programa + 6 propuestas compatibles de inglés, no certificación normativa exhaustiva. Indicadores, habilidades, actitudes y OAT aún requieren cotejo.",
         "rowsWithOverviewReviewEvidence": 160,
         "rowsWithIndicatorReviewEvidence": 183,
-        "pending": [
-          "basica/7_basico/artes_visuales.json",
-          "basica/8_basico/artes_visuales.json",
-          "media/2_medio/artes_visuales.json"
-        ],
-        "fullReviewPDFs": 13
+        "pending": [],
+        "fullReviewPDFs": 13,
+        "ultimo_artefacto": {
+          "run": 48873818574,
+          "artifact": 16568412306,
+          "sha256": "07f8d9f2f48b5c4bc662a0d163df431fab978c859851934930d4360e357db43d",
+          "downloadedPDFs": 144
+        }
       }
     },
     "programas_con_propuesta_ingles_integrada": 6,
-    "cobertura_unidades_incluyendo_propuestas_ingles": 185,
-    "pendientes_unidades_incluyendo_propuestas_ingles": 3
+    "cobertura_unidades_incluyendo_propuestas_ingles": 188,
+    "pendientes_unidades_incluyendo_propuestas_ingles": 0
   }
 }
