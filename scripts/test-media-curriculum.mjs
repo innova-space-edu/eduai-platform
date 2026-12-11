@@ -105,8 +105,22 @@ for (const [path, program] of Object.entries(officialPrograms)) {
   const raw = json(path)
   assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), raw.unidades[0].oa.map(o => o.id), "legacy axis selection")
 }
-const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "2° Básico", asignatura: "Lenguaje y Comunicación" })
-assert.ok(pendingUnits.length > 0 && pendingUnits.every(u => u.kind === "axis" && u.label.startsWith("Eje ·")))
+// Select an actually unmapped basic subject, rather than pinning this regression to an already integrated one.
+const pendingBasic = basicIndex.find(row => !officialPrograms["data/mineduc/"+row.path] && !row.path.endsWith("/ingles.json"))
+if (pendingBasic) {
+  const raw = json("data/mineduc/"+pendingBasic.path)
+  const pendingUnits = getPlannerUnits({nivel:"basica",curso:raw.metadata.curso,asignatura:raw.metadata.asignatura})
+  assert.ok(pendingUnits.length > 0 && pendingUnits.every(u => u.kind === "axis" && /unidad oficial pendiente/.test(u.label)))
+}
+for (const course of [1,2]) {
+  const units = getPlannerUnits({nivel:"media",curso:course+"° Medio",asignatura:"Ciencias Naturales"})
+  assert.equal(units.length,12)
+  assert.equal(new Set(units.map(u=>u.id)).size,12)
+  for (const axis of ["Biología","Física","Química"]) {
+    assert.equal(units.filter(u=>u.label.startsWith(axis+" · Unidad ")).length,4)
+    for (const n of [1,2,3,4]) assert.ok(units.some(u=>u.label.startsWith(axis+" · Unidad "+n+" ·")))
+  }
+}
 console.log(`Official programs: ${Object.keys(officialPrograms).length} course selections; legacy axis compatibility`)
 
 const { getPlannerSupplementalObjectives } = await import("../lib/planificador-curriculum.ts")
@@ -151,7 +165,9 @@ for(const k of ["1B","2B","3B","4B","3M","4M"]){
 const alternate={nivel:"basica",curso:"7° Básico",asignatura:"Inglés"}
 assert.equal(getEnglishStudyProposal(alternate).canonicalCompatibility,"separada_no_mapear_por_numero")
 assert.equal(getPlannerOAOptions(alternate).length,16)
-assert.ok(getPlannerUnits(alternate).every(u=>u.kind!=="study_proposal"))
+assert.ok(getPlannerUnits(alternate).every(u=>u.kind==="official_program"))
+assert.equal(getPlannerUnits(alternate).length,4)
+assert.ok(getPlannerUnits(alternate).every(u=>getPlannerOAOptions(alternate,u.id).length===16))
 assert.ok(getPlannerSupplementalObjectives({nivel:"basica",curso:"2° Básico",asignatura:"Matemática"}).actitudes.length>=6)
 assert.equal(Object.values(sharedObjectives.actitudes_asignatura_1b_6b).flat().length,59)
 console.log("English: 14 proposals, 56 units, 696 traceable assessment samples, 6 compatible courses; primary shared attitudes: 59")
