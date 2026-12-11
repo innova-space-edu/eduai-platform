@@ -427,8 +427,8 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
   if (!record || record.kind === "parvularia") return empty
   const raw = record.raw as StandardCurriculumFile
   const course = cursoToKey(state.curso)
-  const middle = ["7_basico", "8_basico", "1_medio", "2_medio"].includes(course)
-  const senior = ["3_medio", "4_medio"].includes(course)
+  const middle = ["7B", "8B", "1M", "2M"].includes(course)
+  const senior = ["3M", "4M"].includes(course)
   const slug = record.sourceFile.split("/").pop()?.replace(/\.json$/, "") || ""
   const subject = ["biologia", "fisica", "quimica"].includes(slug) && middle ? "ciencias_naturales" : slug
   const shared = (transversal.actitudes_asignatura_7b_2m as Record<string, unknown[]>)[subject] || []
