@@ -1,0 +1,91 @@
+{
+  "data/mineduc/basica/7_basico/musica.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "MU07 OA 01",
+        "anterior": "Reconocer sentimientos, sensaciones e ideas al escuchar manifestaciones y obras musicales de Chile y el mundo, presentes en la tradición oral, escrita y popular, manifestándolos a través de medios verbales, visuales, sonoros y corporales.",
+        "nuevo": "Reconocer sentimientos, sensaciones e ideas al escuchar manifestaciones y obras musicales de Chile y el mundo presentes en la tradición oral, escrita y popular, y manifestarlos mediante medios verbales, visuales, sonoros y corporales."
+      },
+      {
+        "codigo": "MU07 OA 03",
+        "anterior": "Cantar y tocar repertorio diverso, desarrollando habilidades tales como precisión rítmica y melódica, expresividad, conciencia de fraseo y dinámica, entre otros, fortaleciendo el interés por el hacer musical individual y grupal.",
+        "nuevo": "Cantar y tocar repertorio diverso, desarrollando habilidades tales como precisión rítmica y melódica, expresividad, consciencia de fraseo y dinámica, entre otras, y fortaleciendo el interés por el hacer musical individual y grupal."
+      },
+      {
+        "codigo": "MU07 OA 05",
+        "anterior": "Improvisar y crear música dando énfasis a ambientaciones sonoras libres, acompañamientos rítmicos, melódicos y/o armónicos simples.",
+        "nuevo": "Improvisar y crear música dando énfasis a ambientaciones sonoras libres, acompañamientos rítmicos, melódicos o armónicos simples."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/musica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/musica.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "MU1M OA 02",
+        "anterior": "Comparar músicas con características diferentes, basándose tanto en elementos del lenguaje musical y en los procedimientos compositivos, como en su relación con el propósito expresivo.",
+        "nuevo": "Comparar músicas con características diferentes, basándose tanto en elementos del lenguaje musical y en los procedimientos compositivos como en su relación con el propósito expresivo."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/2_medio/musica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/7_basico/artes_visuales.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "AR07 OA 01",
+        "anterior": "Crear trabajos visuales basados en las percepciones, sentimientos e ideas generadas a partir de la observación de manifestaciones estéticas referidas a diversidad cultural, género e íconos sociales, patrimoniales y contemporáneas.",
+        "nuevo": "Crear trabajos visuales basados en las percepciones, sentimientos e ideas generadas a partir de la observación de manifestaciones estéticas referidas a diversidad cultural, género e íconos sociales, patrimoniales y contemporáneos."
+      },
+      {
+        "codigo": "AR07 OA 04",
+        "anterior": "Interpretar manifestaciones visuales patrimoniales y contemporáneas, atendiendo a criterios como características del medio de expresión, materialidad y lenguaje visual.",
+        "nuevo": "Interpretar manifestaciones visuales patrimoniales y contemporáneas atendiendo a criterios como las características del medio de expresión, la materialidad y el lenguaje visual."
+      },
+      {
+        "codigo": "AR07 OA 05",
+        "anterior": "Interpretar relaciones entre propósito expresivo del trabajo artístico personal y de sus pares, y la utilización del lenguaje visual.",
+        "nuevo": "Interpretar relaciones entre el propósito expresivo del trabajo artístico personal y de sus pares y la utilización del lenguaje visual."
+      },
+      {
+        "codigo": "AR07 OA 06",
+        "anterior": "Caracterizar y apreciar espacios de difusión de las artes visuales contemplando medios de expresión presentes, espacio, montaje y público, entre otros.",
+        "nuevo": "Caracterizar y apreciar espacios de difusión de las artes visuales contemplando los medios de expresión presentes, el espacio, el montaje y el público, entre otros."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/8_basico/artes_visuales.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/1_medio/artes_visuales.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "AR1M OA 06",
+        "anterior": "Diseñar propuestas de difusión hacia la comunidad de trabajos y proyectos de arte, en el contexto escolar y local, de forma directa o virtual, teniendo presente las manifestaciones visuales a exponer, el espacio, el montaje, el público y el aporte a la comunidad, entre otros.",
+        "nuevo": "Diseñar propuestas de difusión hacia la comunidad de trabajos y proyectos de arte, en el contexto escolar o local, de forma directa o virtual, teniendo presente las manifestaciones visuales a exponer, el espacio, el montaje, el público y el aporte a la comunidad, entre otros."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/2_medio/artes_visuales.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
