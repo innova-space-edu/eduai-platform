@@ -3457,6 +3457,2347 @@
           "estimatedWeeks": 9
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20714_programa.pdf",
+      "sourceSha256": "de341db7f965da89fdd8cbe85890416f45c223f0e2e4624be2f5b2fb51e0685d",
+      "sourcePages": [
+        50,
+        51
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "CN01 OA 01",
+            "CN01 OA 06",
+            "CN01 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            50
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "CN01 OA 02",
+            "CN01 OA 03",
+            "CN01 OA 04",
+            "CN01 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            50
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "CN01 OA 08",
+            "CN01 OA 09",
+            "CN01 OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "CN01 OA 11",
+            "CN01 OA 12"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51
+          ],
+          "estimatedHours": 24
+        }
+      ]
+    },
+    "data/mineduc/basica/1_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20730_programa.pdf",
+      "sourceSha256": "35c8d82c15ea3f56e9a2b087160e71d47ed12233570d6f9fb54ab56639757081",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE01 OA 05",
+            "TE01 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE01 OA 01",
+            "TE01 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE01 OA 03",
+            "TE01 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE01 OA 01",
+            "TE01 OA 02",
+            "TE01 OA 03",
+            "TE01 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 12
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20715_programa.pdf",
+      "sourceSha256": "30e2a5542ac87620a38d13dcf8152aa1b8e7bd3f4447bb6e44d6ffd9eb988674",
+      "sourcePages": [
+        27
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "CN02 OA 01",
+            "CN02 OA 07",
+            "CN02 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            27
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "CN02 OA 02",
+            "CN02 OA 03",
+            "CN02 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            27
+          ],
+          "estimatedHours": 27
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "CN02 OA 05",
+            "CN02 OA 06",
+            "CN02 OA 09",
+            "CN02 OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            27
+          ],
+          "estimatedHours": 33
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "CN02 OA 11",
+            "CN02 OA 12",
+            "CN02 OA 13",
+            "CN02 OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            27
+          ],
+          "estimatedHours": 24
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20731_programa.pdf",
+      "sourceSha256": "f2fcd3eb35f36b2c0eeb2879f9eb4f65f1f71405e0f767a05157dfa925e1084e",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE02 OA 05",
+            "TE02 OA 06",
+            "TE02 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE02 OA 01",
+            "TE02 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE02 OA 03",
+            "TE02 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE02 OA 01",
+            "TE02 OA 02",
+            "TE02 OA 03",
+            "TE02 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 12
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20716_programa.pdf",
+      "sourceSha256": "b7edc01ee7fbf38c47c9f36882b70358dcbce53961e869bed583ed4355f00693",
+      "sourcePages": [
+        52,
+        53
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "CN03 OA 08",
+            "CN03 OA 09",
+            "CN03 OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 27
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "CN03 OA 11",
+            "CN03 OA 12",
+            "CN03 OA 13"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 27
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "CN03 OA 01",
+            "CN03 OA 02",
+            "CN03 OA 03",
+            "CN03 OA 04",
+            "CN03 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "CN03 OA 06",
+            "CN03 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 24
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Tecnolog%C3%ADa%203.pdf",
+      "sourceSha256": "4a3bb05be3c9d97534d4f041706c34f0274de11841869b09b3cce74f577ddfa5",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE03 OA 05",
+            "TE03 OA 06",
+            "TE03 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE03 OA 01",
+            "TE03 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE03 OA 03",
+            "TE03 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE03 OA 01",
+            "TE03 OA 02",
+            "TE03 OA 03",
+            "TE03 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 12
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20733_programa.pdf",
+      "sourceSha256": "374f0483f2398a4c69dca464501a8cf1bff2ea67d93701a6364d6ed17b7efb34",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE04 OA 05",
+            "TE04 OA 06",
+            "TE04 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE04 OA 01",
+            "TE04 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE04 OA 03",
+            "TE04 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE04 OA 01",
+            "TE04 OA 02",
+            "TE04 OA 03",
+            "TE04 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 12
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/ciencias_naturales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/CN%205.pdf",
+      "sourceSha256": "134aec11b54da471e33dfb8eafa8acb422f59ee3f6c60c7bedb1ba5292891165",
+      "sourcePages": [
+        52,
+        53
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "CN05 OA 12",
+            "CN05 OA 13",
+            "CN05 OA 14"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "CN05 OA 01",
+            "CN05 OA 02",
+            "CN05 OA 04",
+            "CN05 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            52
+          ],
+          "estimatedHours": 48
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "CN05 OA 03",
+            "CN05 OA 06",
+            "CN05 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 36
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "CN05 OA 08",
+            "CN05 OA 09",
+            "CN05 OA 10",
+            "CN05 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 40
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20734_programa.pdf",
+      "sourceSha256": "8c7a25233b8c5ef020ff31c36e3baa9d9f8906f94e4e54ce6142eb88d990cf9b",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE05 OA 05",
+            "TE05 OA 06",
+            "TE05 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE05 OA 01",
+            "TE05 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE05 OA 03",
+            "TE05 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE05 OA 01",
+            "TE05 OA 02",
+            "TE05 OA 03",
+            "TE05 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 12
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/tecnologia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Tecnolog%C3%ADa%206.pdf",
+      "sourceSha256": "aa09554ff15ff177be6f8dd0f1c3733ec9040b48bfbbe62a45c096b7520549e7",
+      "sourcePages": [
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "TE06 OA 05",
+            "TE06 OA 06",
+            "TE06 OA 07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "TE06 OA 01",
+            "TE06 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "TE06 OA 03",
+            "TE06 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "TE06 OA 01",
+            "TE06 OA 02",
+            "TE06 OA 03",
+            "TE06 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 12
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/biologia_celular_y_molecular.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140138_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "d694c895623f55e2ef479d9c3f730a8e209b8b859deeaedd92a1155b816f7af1",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Comprendiendo la estructura y la función de la célula",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-01",
+            "CN-BCMO-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Estudiando la versatilidad de las proteínas",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "f",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Analizando la relación entre expresión y regulación génica",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-03",
+            "CN-BCMO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Analizando aplicaciones en biología celular y molecular",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-06",
+            "CN-BCMO-3y4-OAC-07"
+          ],
+          "skillLetters": [
+            "c",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/biologia_celular_y_molecular.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140138_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "d694c895623f55e2ef479d9c3f730a8e209b8b859deeaedd92a1155b816f7af1",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Comprendiendo la estructura y la función de la célula",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-01",
+            "CN-BCMO-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Estudiando la versatilidad de las proteínas",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "f",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Analizando la relación entre expresión y regulación génica",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-03",
+            "CN-BCMO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Analizando aplicaciones en biología celular y molecular",
+          "oaCodes": [
+            "CN-BCMO-3y4-OAC-06",
+            "CN-BCMO-3y4-OAC-07"
+          ],
+          "skillLetters": [
+            "c",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/biologia_de_los_ecosistemas.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140136_programa.pdf",
+      "sourceSha256": "e4844dc3ca4bc0bc9e6731c666ddb47c5c608322558247cb5d948e870c6d6b22",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Analizando el estado actual de la biodiversidad",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Analizando la relación entre los servicios ecosistémicos y la sociedad",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Investigando evidencias del cambio climático para generar conciencia ambiental",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-03",
+            "CN-BECO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "f",
+            "g",
+            "h"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Integrando la biología con otras ciencias para dar solución a problemas",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/biologia_de_los_ecosistemas.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140136_programa.pdf",
+      "sourceSha256": "e4844dc3ca4bc0bc9e6731c666ddb47c5c608322558247cb5d948e870c6d6b22",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Analizando el estado actual de la biodiversidad",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "e",
+            "f",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Analizando la relación entre los servicios ecosistémicos y la sociedad",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "b",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Investigando evidencias del cambio climático para generar conciencia ambiental",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-03",
+            "CN-BECO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "c",
+            "d",
+            "f",
+            "g",
+            "h"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Integrando la biología con otras ciencias para dar solución a problemas",
+          "oaCodes": [
+            "CN-BECO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/ciencias_de_la_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140139_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "48441d82d252563756f648b15733ffe34868cbebc881fa8920638eaeb00f085f",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Salud, sociedad y estilos de vida",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-03",
+            "CN-CSAL-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Problemas en salud pública",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Genética y salud",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Ciencia y tecnología al servicio de la salud",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/ciencias_de_la_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140139_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "48441d82d252563756f648b15733ffe34868cbebc881fa8920638eaeb00f085f",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Salud, sociedad y estilos de vida",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-03",
+            "CN-CSAL-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Problemas en salud pública",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Genética y salud",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "c",
+            "d",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Ciencia y tecnología al servicio de la salud",
+          "oaCodes": [
+            "CN-CSAL-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/quimica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140141_programa.pdf",
+      "sourceSha256": "76fcbdfa1e50816bd91c994f7613e9b5f1cdbe8c243116d8f628a90a801869b4",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Fenómenos químicos del entorno y sus efectos",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-02",
+            "CN-QUIM-3y4-OAC-07"
+          ],
+          "skillLetters": [
+            "e",
+            "f",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Química y tecnología: aplicaciones para la vida",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-01",
+            "CN-QUIM-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Reacciones químicas: espontaneidad y cinética",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-03",
+            "CN-QUIM-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "b",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Química para la sustentabilidad",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-04",
+            "CN-QUIM-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "e",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/quimica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140141_programa.pdf",
+      "sourceSha256": "76fcbdfa1e50816bd91c994f7613e9b5f1cdbe8c243116d8f628a90a801869b4",
+      "sourcePages": [
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Fenómenos químicos del entorno y sus efectos",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-02",
+            "CN-QUIM-3y4-OAC-07"
+          ],
+          "skillLetters": [
+            "e",
+            "f",
+            "i"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Química y tecnología: aplicaciones para la vida",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-01",
+            "CN-QUIM-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Reacciones químicas: espontaneidad y cinética",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-03",
+            "CN-QUIM-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "b",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            32
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Química para la sustentabilidad",
+          "oaCodes": [
+            "CN-QUIM-3y4-OAC-04",
+            "CN-QUIM-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "e",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/fisica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140140_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "94a3d509bebc6feba9739a7ca0d7e2edefd70e262bc36ac8dca7be4a9a9f476e",
+      "sourcePages": [
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Cosmos: ¿en qué momento y lugar del universo nos encontramos?",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Fuerzas centrales: ¿de qué tratan y cómo se manifiestan en mi vida?",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-03",
+            "CN-FISI-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Cambio climático: del saber a la acción sostenible",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-01",
+            "CN-FISI-3y4-OAC-05",
+            "CN-FISI-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Física moderna: ¿qué sabemos de lo más pequeño y lo más grande de la naturaleza?",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-04",
+            "CN-FISI-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            31
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/fisica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140140_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "94a3d509bebc6feba9739a7ca0d7e2edefd70e262bc36ac8dca7be4a9a9f476e",
+      "sourcePages": [
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Cosmos: ¿en qué momento y lugar del universo nos encontramos?",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Fuerzas centrales: ¿de qué tratan y cómo se manifiestan en mi vida?",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-03",
+            "CN-FISI-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "b",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Cambio climático: del saber a la acción sostenible",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-01",
+            "CN-FISI-3y4-OAC-05",
+            "CN-FISI-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Física moderna: ¿qué sabemos de lo más pequeño y lo más grande de la naturaleza?",
+          "oaCodes": [
+            "CN-FISI-3y4-OAC-04",
+            "CN-FISI-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "e",
+            "f",
+            "h"
+          ],
+          "sourcePages": [
+            31
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/lectura_y_escritura_especializadas.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140132_programa_procesado_NTG_Sin_Disegno.pdf",
+      "sourceSha256": "ee8a56fad7dc55d5dd6ebb556d6e0e41d1070db2e698d608d0ca58586a98201e",
+      "sourcePages": [
+        28
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Procesando información",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-03",
+            "LL-LEES-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Conociendo comunidades especializadas",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-01",
+            "LL-LEES-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Transformando la información",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-02",
+            "LL-LEES-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Colaborando en la construcción del conocimiento",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-01",
+            "LL-LEES-3y4-OAC-02",
+            "LL-LEES-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/lectura_y_escritura_especializadas.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140132_programa_procesado_NTG_Sin_Disegno.pdf",
+      "sourceSha256": "ee8a56fad7dc55d5dd6ebb556d6e0e41d1070db2e698d608d0ca58586a98201e",
+      "sourcePages": [
+        28
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Procesando información",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-03",
+            "LL-LEES-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Conociendo comunidades especializadas",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-01",
+            "LL-LEES-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Transformando la información",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-02",
+            "LL-LEES-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Colaborando en la construcción del conocimiento",
+          "oaCodes": [
+            "LL-LEES-3y4-OAC-01",
+            "LL-LEES-3y4-OAC-02",
+            "LL-LEES-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/taller_de_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140130_programa_0.pdf",
+      "sourceSha256": "9189b7c108dd41256a59f5b0bd4e8dc05c0f221d94f17854238e0547ed9ffe11",
+      "sourcePages": [
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Construyamos trayectorias de lectura",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-01",
+            "LL-TALI-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Transformemos experiencias reales",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-02",
+            "LL-TALI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Aprendamos a crear colaborativamente",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-02",
+            "LL-TALI-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Conozcamos nuevos formatos artísticos",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-04",
+            "LL-TALI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/taller_de_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140130_programa_0.pdf",
+      "sourceSha256": "9189b7c108dd41256a59f5b0bd4e8dc05c0f221d94f17854238e0547ed9ffe11",
+      "sourcePages": [
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Construyamos trayectorias de lectura",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-01",
+            "LL-TALI-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Transformemos experiencias reales",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-02",
+            "LL-TALI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Aprendamos a crear colaborativamente",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-02",
+            "LL-TALI-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Conozcamos nuevos formatos artísticos",
+          "oaCodes": [
+            "LL-TALI-3y4-OAC-04",
+            "LL-TALI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            31
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/matematica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140137_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "5d0b4f5edcefa0129a75ae2d81bd4e53324e7ff096cc92339d91126a8282f64c",
+      "sourcePages": [
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "El uso de datos estadísticos y de modelos probabilísticos para tomar decisiones",
+          "oaCodes": [
+            "FG-MATE-3M-OAC-02"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Predecir acerca de situaciones, utilizando modelos matemáticos",
+          "oaCodes": [
+            "FG-MATE-3M-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Relaciones métricas en geometría",
+          "oaCodes": [
+            "FG-MATE-3M-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "d"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Necesidad y aplicación de los números complejos",
+          "oaCodes": [
+            "FG-MATE-3M-OAC-01"
+          ],
+          "skillLetters": [
+            "a",
+            "d",
+            "g"
+          ],
+          "sourcePages": [
+            31
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/matematica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140142_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "76ec5329f9047c6d91a494ca36665dfffd7f9c8754490ffe6947544323071721",
+      "sourcePages": [
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; distribución por columnas cotejada con códigos del catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "La toma de decisiones en situaciones de incerteza",
+          "oaCodes": [
+            "FG-MATE-4M-OAC-02"
+          ],
+          "skillLetters": [
+            "c",
+            "f"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "La toma de decisiones en situaciones financieras y económicas",
+          "oaCodes": [
+            "FG-MATE-4M-OAC-01"
+          ],
+          "skillLetters": [
+            "d",
+            "f"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Modelamiento matemático para describir y predecir",
+          "oaCodes": [
+            "FG-MATE-4M-OAC-03"
+          ],
+          "skillLetters": [
+            "e",
+            "f"
+          ],
+          "sourcePages": [
+            31
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Geometría con coordenadas",
+          "oaCodes": [
+            "FG-MATE-4M-OAC-04"
+          ],
+          "skillLetters": [
+            "d",
+            "e"
+          ],
+          "sourcePages": [
+            31
+          ]
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/comprension_historica_del_presente.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140121_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "e1c90e06f78c4b0cb1d9de2b171fa8c3eb4bd3fd3cfd52c3915d2895253b81b7",
+      "sourcePages": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Presente y conocimiento histórico: la historia reciente y sus principales procesos",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-01",
+            "HI-CHDP-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Sujetos históricos en la democratización de Chile durante su historia reciente",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-01",
+            "HI-CHDP-3y4-OAC-02",
+            "HI-CHDP-3y4-OAC-03"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Problematizando los cambios y continuidades en la historia de la vida cotidiana",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-02",
+            "HI-CHDP-3y4-OAC-03",
+            "HI-CHDP-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Construyendo historia reciente para contribuir a nuestra comunidad",
+          "oaCodes": [
+            "HI-CHDP-3y4-OAC-03",
+            "HI-CHDP-3y4-OAC-04",
+            "HI-CHDP-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/economia_y_sociedad.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140129_programa.pdf",
+      "sourceSha256": "3fba0dc10b12fe54a186219c49dfe492914b6d4bf56d79fc98631ba3da3bcbd1",
+      "sourcePages": [
+        31,
+        32,
+        33,
+        34
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Economía, de la teoría a la práctica: los agentes económicos y sus decisiones",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-01",
+            "HI-ECSO-3y4-OAC-02",
+            "HI-ECSO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            31
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "El mercado: imperfecciones y externalidades",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-03",
+            "HI-ECSO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            32
+          ],
+          "estimatedWeeks": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Políticas macroeconómicas",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-03",
+            "HI-ECSO-3y4-OAC-07",
+            "HI-ECSO-3y4-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Globalización, comercio y desarrollo económico",
+          "oaCodes": [
+            "HI-ECSO-3y4-OAC-06",
+            "HI-ECSO-3y4-OAC-08"
+          ],
+          "skillLetters": [
+            "a",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g"
+          ],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/mundo_global.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Mundo%20global.pdf",
+      "sourceSha256": "e01c2235d7d4aa739598b2988cdf534fe06b14b350022a8c0b8d18e499eb8217",
+      "sourcePages": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; cotejo de distribución OA con catálogo, no certificación literal",
+      "reviewArtifact": {
+        "runId": 48859468892,
+        "artifactId": 16561108308
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Los desafíos de los procesos migratorios para el Estado-nación y su transformación",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-01",
+            "FG-MGLO-3y4-OAC-05",
+            "FG-MGLO-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Los conflictos internacionales y su impacto en la economía en múltiples escalas",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-02",
+            "FG-MGLO-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Las decisiones económicas, las acciones de distintos actores y el cambio climático",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-02",
+            "FG-MGLO-3y4-OAC-03",
+            "FG-MGLO-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            36
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Cambio climático y desastres socio-naturales, la necesidad de replantear la relación entre ser humano y medio",
+          "oaCodes": [
+            "FG-MGLO-3y4-OAC-03",
+            "FG-MGLO-3y4-OAC-04",
+            "FG-MGLO-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            37
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
     }
   }
 }
