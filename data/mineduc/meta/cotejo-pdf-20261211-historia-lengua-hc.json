@@ -1,0 +1,152 @@
+{
+  "data/mineduc/media/3_medio/comprension_historica_del_presente.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "HI-CHDP-3y4-OAC-01",
+        "anterior": "Analizar diversas perspectivas historiográficas sobre cambios recientes en la sociedad chilena y su impacto a nivel local, considerando procesos de democratización como el fortalecimiento de la sociedad civil y el respeto a los derechos humanos, la búsqueda de la disminución de la desigualdad y la inclusión creciente de nuevos grupos y movimientos sociales.",
+        "nuevo": "Analizar diversas perspectivas historiográficas sobre cambios recientes en la sociedad chilena y su impacto a nivel local, considerando procesos de democratización como el fortalecimiento de la sociedad civil y el respeto a los derechos humanos, la búsqueda de la disminución de la desigualdad, y la inclusión creciente de nuevos grupos y movimientos sociales."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/comprension_historica_del_presente.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "HI-CHDP-3y4-OAC-01",
+        "anterior": "Analizar diversas perspectivas historiográficas sobre cambios recientes en la sociedad chilena y su impacto a nivel local, considerando procesos de democratización como el fortalecimiento de la sociedad civil y el respeto a los derechos humanos, la búsqueda de la disminución de la desigualdad y la inclusión creciente de nuevos grupos y movimientos sociales.",
+        "nuevo": "Analizar diversas perspectivas historiográficas sobre cambios recientes en la sociedad chilena y su impacto a nivel local, considerando procesos de democratización como el fortalecimiento de la sociedad civil y el respeto a los derechos humanos, la búsqueda de la disminución de la desigualdad, y la inclusión creciente de nuevos grupos y movimientos sociales."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/geografia_territorio_y_desafios_socioambientales.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "HI-GTYD-3y4-OAC-02",
+        "anterior": "Reconocer las dinámicas físico-naturales que configuran el territorio nacional, considerando la interdependencia y fragilidad de los ambientes, y su importancia para la vida en sociedad.",
+        "nuevo": "Reconocer las dinámicas físiconaturales que configuran el territorio nacional, considerando la interdependencia y fragilidad de los ambientes, y su importancia para la vida en sociedad."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/geografia_territorio_y_desafios_socioambientales.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "HI-GTYD-3y4-OAC-02",
+        "anterior": "Reconocer las dinámicas físico-naturales que configuran el territorio nacional, considerando la interdependencia y fragilidad de los ambientes, y su importancia para la vida en sociedad.",
+        "nuevo": "Reconocer las dinámicas físiconaturales que configuran el territorio nacional, considerando la interdependencia y fragilidad de los ambientes, y su importancia para la vida en sociedad."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/economia_y_sociedad.json": {
+    "oa": 8,
+    "correcciones": [
+      {
+        "codigo": "HI-ECSO-3y4-OAC-02",
+        "anterior": "Analizar críticamente la manera en que los economistas estudian la toma de decisiones de los agentes, considerando incentivos, escasez, costos y beneficios marginales y sociales y los aportes de la economía del comportamiento.",
+        "nuevo": "Analizar críticamente la manera en que los economistas estudian la toma de decisiones de los agentes, considerando incentivos, escasez, costos y beneficios marginales y sociales, y los aportes de la economía del comportamiento."
+      },
+      {
+        "codigo": "HI-ECSO-3y4-OAC-04",
+        "anterior": "Investigar los distintos sistemas económicos, de mercado, mixto y centralizado, considerando las teorías que los sustentan, las maneras como resuelven el problema económico y las relaciones que establecen entre los distintos agentes económicos y algunas experiencias de su implementación.",
+        "nuevo": "Investigar los distintos sistemas económicos, de mercado, mixto y centralizado, considerando las teorías que los sustentan, las maneras como resuelven el problema económico, y las relaciones que establecen entre los distintos agentes económicos y algunas experiencias de su implementación."
+      },
+      {
+        "codigo": "HI-ECSO-3y4-OAC-06",
+        "anterior": "Analizar el comercio internacional considerando ventajas comparativas, términos de intercambio, alianzas y tratados a las que subscriben los países, el impacto en las economías locales y nacionales y los desafíos que enfrentan al insertarse en el mercado global.",
+        "nuevo": "Analizar el comercio internacional considerando ventajas comparativas, términos de intercambio, alianzas y tratados a las que subscriben los países, el impacto en las economías locales y nacionales, y los desafíos que enfrentan al insertarse en el mercado global."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/economia_y_sociedad.json": {
+    "oa": 8,
+    "correcciones": [
+      {
+        "codigo": "HI-ECSO-3y4-OAC-02",
+        "anterior": "Analizar críticamente la manera en que los economistas estudian la toma de decisiones de los agentes, considerando incentivos, escasez, costos y beneficios marginales y sociales y los aportes de la economía del comportamiento.",
+        "nuevo": "Analizar críticamente la manera en que los economistas estudian la toma de decisiones de los agentes, considerando incentivos, escasez, costos y beneficios marginales y sociales, y los aportes de la economía del comportamiento."
+      },
+      {
+        "codigo": "HI-ECSO-3y4-OAC-04",
+        "anterior": "Investigar los distintos sistemas económicos, de mercado, mixto y centralizado, considerando las teorías que los sustentan, las maneras como resuelven el problema económico y las relaciones que establecen entre los distintos agentes económicos y algunas experiencias de su implementación.",
+        "nuevo": "Investigar los distintos sistemas económicos, de mercado, mixto y centralizado, considerando las teorías que los sustentan, las maneras como resuelven el problema económico, y las relaciones que establecen entre los distintos agentes económicos y algunas experiencias de su implementación."
+      },
+      {
+        "codigo": "HI-ECSO-3y4-OAC-06",
+        "anterior": "Analizar el comercio internacional considerando ventajas comparativas, términos de intercambio, alianzas y tratados a las que subscriben los países, el impacto en las economías locales y nacionales y los desafíos que enfrentan al insertarse en el mercado global.",
+        "nuevo": "Analizar el comercio internacional considerando ventajas comparativas, términos de intercambio, alianzas y tratados a las que subscriben los países, el impacto en las economías locales y nacionales, y los desafíos que enfrentan al insertarse en el mercado global."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/taller_de_literatura.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/taller_de_literatura.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/lectura_y_escritura_especializadas.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "LL-LEES-3y4-OAC-02",
+        "anterior": "Participar de manera activa en procesos colaborativos de producción de textos especializados -como autor, lector, revisor- al interior de una comunidad de \"pares especialistas\" que leen, escriben y aprenden sobre un tema en particular.",
+        "nuevo": "Participar de manera activa en procesos colaborativos de producción de textos especializados —como autor, lector, revisor— al interior de una comunidad de “pares especialistas” que leen, escriben y aprenden sobre un tema en particular."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/lectura_y_escritura_especializadas.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "LL-LEES-3y4-OAC-02",
+        "anterior": "Participar de manera activa en procesos colaborativos de producción de textos especializados -como autor, lector, revisor- al interior de una comunidad de \"pares especialistas\" que leen, escriben y aprenden sobre un tema en particular.",
+        "nuevo": "Participar de manera activa en procesos colaborativos de producción de textos especializados —como autor, lector, revisor— al interior de una comunidad de “pares especialistas” que leen, escriben y aprenden sobre un tema en particular."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/participacion_y_argumentacion_en_democracia.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "LL-PADM-3y4-OAC-01",
+        "anterior": "Construir colectivamente conclusiones, soluciones, preguntas, hipótesis o acuerdos o que surjan de discusiones argumentadas y razonadas, en torno a temas controversiales de la vida y la sociedad actual.",
+        "nuevo": "Construir colectivamente conclusiones, soluciones, preguntas, hipótesis o acuerdos que surjan de discusiones argumentadas y razonadas, en torno a temas controversiales de la vida y la sociedad actual."
+      },
+      {
+        "codigo": "LL-PADM-3y4-OAC-07",
+        "anterior": "Construir una postura personal sobre diversos temas controversiales y problemáticas de la sociedad, a partir de sus investigaciones y de la evaluación y confrontación de argumentaciones y evidencias en torno a estos.",
+        "nuevo": "Construir una postura personal sobre diversos temas controversiales y problemáticas de la sociedad, a partir de sus investigaciones, y de la evaluación y confrontación de argumentaciones y evidencias en torno a estos."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/participacion_y_argumentacion_en_democracia.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "LL-PADM-3y4-OAC-01",
+        "anterior": "Construir colectivamente conclusiones, soluciones, preguntas, hipótesis o acuerdos o que surjan de discusiones argumentadas y razonadas, en torno a temas controversiales de la vida y la sociedad actual.",
+        "nuevo": "Construir colectivamente conclusiones, soluciones, preguntas, hipótesis o acuerdos que surjan de discusiones argumentadas y razonadas, en torno a temas controversiales de la vida y la sociedad actual."
+      },
+      {
+        "codigo": "LL-PADM-3y4-OAC-07",
+        "anterior": "Construir una postura personal sobre diversos temas controversiales y problemáticas de la sociedad, a partir de sus investigaciones y de la evaluación y confrontación de argumentaciones y evidencias en torno a estos.",
+        "nuevo": "Construir una postura personal sobre diversos temas controversiales y problemáticas de la sociedad, a partir de sus investigaciones, y de la evaluación y confrontación de argumentaciones y evidencias en torno a estos."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}
