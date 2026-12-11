@@ -110,6 +110,33 @@ def resource(url):
 OA_RE=re.compile(r"\bOA\s*0*(\d{1,2})\b",re.I)
 SKILL_RE=re.compile(r"\bOA\s*([a-o])\b",re.I)
 UNIT_RE=re.compile(r"^\s*unidad\s+([1-4])\b",re.I|re.M)
+UNIT_ALL_RE=re.compile(r"\bunidad\s*([1-4])\b",re.I)
+OVERVIEW_RE=re.compile(r"\bvision global\b")
+def overview_review(pages):
+    """Review evidence, not a certified unit assignment. Preserve column alignment and continuation pages."""
+    starts=[i for i,t in enumerate(pages[:100]) if OVERVIEW_RE.search(norm(t)) and UNIT_ALL_RE.search(t) and OA_RE.search(t)]
+    if not starts:
+        # Some spreads have the heading on a preceding page.
+        starts=[i for i,t in enumerate(pages[:100]) if OVERVIEW_RE.search(norm(t)) and any(UNIT_ALL_RE.search(x) and OA_RE.search(x) for x in pages[i:min(i+3,len(pages))])]
+    if not starts:return []
+    out=[]
+    for j in range(starts[0],min(starts[0]+16,len(pages))):
+        t=pages[j]; nt=norm(t)
+        if j>starts[0] and re.search(r"\b(?:proposito de la unidad|proposito de esta unidad|actividades de aprendizaje y evaluacion|bibliografia|anexo 1)\b",nt) and not OVERVIEW_RE.search(nt):break
+        # Retain continuations, including those with no explicit OA or unit heading.
+        out.append({"page":j+1,"unitsMentioned":sorted({int(x) for x in UNIT_ALL_RE.findall(t)}),"oaNumbers":sorted({int(x) for x in OA_RE.findall(t)}),"text":t[:32000]})
+    return out
+
+def indicator_review(pages):
+    """Capture candidate tables and adjacent continuation pages with their PDF page numbers."""
+    hits=set()
+    for j,t in enumerate(pages):
+        if j<15:continue
+        nt=norm(t)
+        if re.search(r"\b(?:indicadores (?:sugeridos )?de evaluacion|indicadores de evaluacion sugeridos|indicadores de logro|siguientes indicadores)\b",nt):
+            hits.add(j)
+            if j+1<len(pages) and not re.search(r"\b(?:bibliografia|anexo 1)\b",norm(pages[j+1])):hits.add(j+1)
+    return [{"page":j+1,"oaNumbers":sorted({int(x) for x in OA_RE.findall(pages[j])}),"text":pages[j][:32000]} for j in sorted(hits)]
 def extract_pdf(url):
     data,final=fetch(url,MAX_PDF)
     if not data.startswith(b"%PDF-"):raise ValueError("not a PDF")
@@ -136,7 +163,7 @@ def extract_pdf(url):
         if j<20:continue
         if "indicadores de evaluacion" in nt and OA_RE.search(t):
             indicator_pages.append({"page":j+1,"oaNumbers":sorted({int(x) for x in OA_RE.findall(t)}),"unitMentions":[int(m) for m in UNIT_RE.findall(t)]})
-    return {"pdfUrl":final,"sha256":digest,"bytes":len(data),"pages":len(pages),"overviewCandidates":overview,"indicatorPageCandidates":indicator_pages,"status":"candidate_review_required"}
+    return {"pdfUrl":final,"sha256":digest,"bytes":len(data),"pages":len(pages),"overviewCandidates":overview,"overviewReviewPages":overview_review(pages),"indicatorPageCandidates":indicator_pages,"indicatorReviewPages":indicator_review(pages),"status":"candidate_review_required"}
 
 def check():
     p=parse_title("Programa HC: Biología celular y molecular 3° y 4° medio")
@@ -148,7 +175,13 @@ def check():
     assert not allowed("https://aprendoenlinea.mineduc.gob.cl.evil.example/test")
     assert not allowed("https://evil.example/")
     assert links('<a href="/recursos/test">Programa de Estudio Matemática</a>'.encode("utf-8"),PORTAL)[0][0]==PORTAL+"/recursos/test"
-    print("PASS: scope, titles, source host and URL parsing")
+    sample=["Visión global del año\n Unidad 1       Unidad 2\n OA 1           OA 2"," continuación OA 3"," Unidad 3       Unidad 4\n OA 4           OA 5","Propósito de la unidad\n OA 2"]
+    review=overview_review(sample)
+    assert [p["page"] for p in review]==[1,2,3],review
+    assert review[0]["unitsMentioned"]==[1,2] and review[2]["unitsMentioned"]==[3,4],review
+    testpages=[""]*15+["Indicadores de evaluación sugeridos\nOA 1","Continuación de tabla","Otra página"]
+    assert [p["page"] for p in indicator_review(testpages)]==[16,17]
+    print("PASS: scope, titles, source host, multi-column and indicator evidence")
 
 def main():
     ap=argparse.ArgumentParser()
@@ -172,16 +205,17 @@ def main():
     for f in records:
         path=f["path"];subject=norm(f["asignatura"])
         candidates=[{"url":u,"title":found[u]} for u,p in parsed.items() if matches(f,p,subject,plans.get(path,""))]
-        explicit=seeds["verifiedResourcePages"].get(path)
+        explicit=seeds["verifiedResourcePages"].get(path) or seeds.get("reviewOnlyResourcePages",{}).get(path)
+        direct_review=seeds.get("reviewOnlyPdfUrls",{}).get(path)
         if explicit:candidates=[{"url":explicit,"title":"Ficha verificada anteriormente"}]+[c for c in candidates if c["url"]!=explicit]
         old=mapped.get("data/mineduc/"+path)
-        rows.append({"path":path,"currentMapping":bool(old),"currentPdf":old.get("sourceUrl") if old else None,"candidates":candidates,"selectedResource":explicit or (candidates[0]["url"] if len(candidates)==1 else None),"status":"source_candidate" if candidates or old else "not_found"})
+        rows.append({"path":path,"currentMapping":bool(old),"currentPdf":old.get("sourceUrl") if old else None,"reviewOnlyPdf":direct_review,"reviewOnly":bool(direct_review or path in seeds.get("reviewOnlyResourcePages",{})),"candidates":candidates,"selectedResource":explicit or (candidates[0]["url"] if len(candidates)==1 else None),"status":"source_candidate" if candidates or old or direct_review else "not_found"})
     urls=sorted({r["selectedResource"] for r in rows if r["selectedResource"]})
     def safe_resource(u):
         try:return resource(u)
         except Exception as e:return {"resourceUrl":u,"status":"fetch_error","error":str(e)}
     with cf.ThreadPoolExecutor(max_workers=3) as pool: resources=dict(zip(urls,pool.map(safe_resource,urls)))
-    pdfs=sorted({r["pdfUrl"] for r in resources.values() if r.get("pdfUrl")}|{r["currentPdf"] for r in rows if r["currentPdf"] and urlsplit(r["currentPdf"]).path.lower().endswith(".pdf")})
+    pdfs=sorted({r["pdfUrl"] for r in resources.values() if r.get("pdfUrl")}|{r["currentPdf"] for r in rows if r["currentPdf"] and urlsplit(r["currentPdf"]).path.lower().endswith(".pdf")}|{r["reviewOnlyPdf"] for r in rows if r.get("reviewOnlyPdf")})
     def safe_pdf(u):
         try:return extract_pdf(u)
         except Exception as e:return {"pdfUrl":u,"status":"fetch_or_extract_error","error":str(e)}
@@ -192,13 +226,17 @@ def main():
             (out/(p["sha256"]+".json")).write_text(json.dumps(p,ensure_ascii=False,indent=2))
     for r in rows:
         x=resources.get(r["selectedResource"],{})
-        u=x.get("pdfUrl") or r["currentPdf"]
+        u=x.get("pdfUrl") or r.get("reviewOnlyPdf") or r["currentPdf"]
         p=extracted.get(u,{})
         r["resource"]=x;r["pdfUrl"]=u;r["pdfSha256"]=p.get("sha256");r["pdfStatus"]=p.get("status","pending")
         r["overviewPages"]=[x["page"] for x in p.get("overviewCandidates",[])]
         r["indicatorPages"]=[x["page"] for x in p.get("indicatorPageCandidates",[])]
-    report={"generatedAt":datetime.now(timezone.utc).isoformat(),"status":"candidate_review_required","scope":seeds["scope"],"listings":listings,"resources":resources,"pdfResults":{u:{k:v for k,v in p.items() if k!="overviewCandidates" and k!="indicatorPageCandidates"} for u,p in extracted.items()},"rows":rows}
-    counts={"catalogueRows":len(rows),"existingMapped":sum(r["currentMapping"] for r in rows),"listingPagesOK":sum("error" not in l for l in listings),"candidateRows":sum(bool(r["candidates"] or r["currentPdf"]) for r in rows),"uniqueResourcePages":len(urls),"identifiedPDFs":len(pdfs),"downloadedPDFs":sum(bool(p.get("sha256")) for p in extracted.values()),"rowsWithOverviewCandidates":sum(bool(r["overviewPages"]) for r in rows),"rowsWithIndicatorPageCandidates":sum(bool(r["indicatorPages"]) for r in rows),"ambiguousOrMissing":sum(not r["selectedResource"] and not r["currentPdf"] for r in rows)}
+        r["overviewReviewPages"]=[x["page"] for x in p.get("overviewReviewPages",[])]
+        r["indicatorReviewPages"]=[x["page"] for x in p.get("indicatorReviewPages",[])]
+    report={"generatedAt":datetime.now(timezone.utc).isoformat(),"status":"candidate_review_required","scope":seeds["scope"],"listings":listings,"resources":resources,"pdfResults":{u:{k:v for k,v in p.items() if k not in ("overviewCandidates","indicatorPageCandidates","overviewReviewPages","indicatorReviewPages")} for u,p in extracted.items()},"rows":rows}
+    counts={"catalogueRows":len(rows),"existingMapped":sum(r["currentMapping"] for r in rows),"listingPagesOK":sum("error" not in l for l in listings),"candidateRows":sum(bool(r["candidates"] or r["currentPdf"] or r.get("reviewOnlyPdf")) for r in rows),"uniqueResourcePages":len(urls),"identifiedPDFs":len(pdfs),"downloadedPDFs":sum(bool(p.get("sha256")) for p in extracted.values()),"rowsWithOverviewCandidates":sum(bool(r["overviewPages"]) for r in rows),"rowsWithIndicatorPageCandidates":sum(bool(r["indicatorPages"]) for r in rows),"ambiguousOrMissing":sum(not r["selectedResource"] and not r["currentPdf"] and not r.get("reviewOnlyPdf") for r in rows)}
+    counts["rowsWithOverviewReviewEvidence"]=sum(bool(r["overviewReviewPages"]) for r in rows)
+    counts["rowsWithIndicatorReviewEvidence"]=sum(bool(r["indicatorReviewPages"]) for r in rows)
     report["counts"]=counts
     (out/"index.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print("PROGRAM_REVIEW_COUNTS "+json.dumps(counts))
