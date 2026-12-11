@@ -18,6 +18,10 @@ import {
 import {
   buildPlanningHorizonText,
   buildSelectedOAContext,
+  getCurriculumSnapshot,
+  buildCurriculumSequence,
+  buildSupplementalCurriculumContext,
+  resolveCurricularSelection,
   getParvulariaAmbito,
   getParvulariaOAT,
   getPlannerOAOptions,
@@ -208,7 +212,7 @@ function buildWeeklyOAContext(params: {
   return params.weeklyOAPlan.map((week) => {
     const assigned = week.oaIds.map((id) => byId.get(id)).filter((oa): oa is NonNullable<typeof oa> => Boolean(oa))
     const oaText = assigned.map((oa) => {
-      const indicators = oa.indicadores?.length ? ` Indicadores curriculares disponibles: ${oa.indicadores.join(" / ")}` : ""
+      const indicators = oa.indicadoresDetalle?.length ? ` Indicadores disponibles: ${oa.indicadoresDetalle.map(i=>i.texto+" ("+i.origen+")").join(" / ")}` : ""
       return `${oa.codigoOficial || oa.id}: ${oa.texto}${indicators}`
     }).join(" || ")
     return `- ${schoolPlanningMonthLabel(week.month)} · semana ${week.week}${week.dates ? ` · fechas lectivas: ${week.dates.join(", ")}` : ""}: ${oaText || "SIN OA"}`
@@ -613,7 +617,7 @@ function buildPromptContext(params: {
     ? buildOAContext(nivel, curso, asignatura, oaNum)
     : !selectedOAContext ? buildOAContext(nivel, curso, asignatura) : ""
 
-  const oaContext = selectedOAContext || fallbackOAContext
+  const oaContext = [selectedOAContext || fallbackOAContext, nivel !== "parvularia" ? buildSupplementalCurriculumContext({ nivel, curso, asignatura }) : ""].filter(Boolean).join("\n\n")
   const unitContext = buildUnitContext(nivel, curso, asignatura, unidadId)
   const localCoverage = buildLocalCoverageNotice(nivel, curso, asignatura)
   const ambito = nivel === "parvularia" ? getParvulariaAmbito(curso, asignatura) : ""
@@ -1578,6 +1582,10 @@ REGLAS:
 
   const requestedPlanningProfile: PlanningProfileId = isPlanningProfileId(cfg.planningProfile) ? cfg.planningProfile : "auto"
   const planningProfile = inferPlanningProfile(`${contexto}\n${message}`, nivel, requestedPlanningProfile)
+  if (nivel !== "parvularia") {
+    const selection = resolveCurricularSelection({ nivel, curso, asignatura }, isInstitutionalMacro ? undefined : unidadId, selectedOAIds)
+    if (!selection.validUnit || selection.invalidIds.length) return NextResponse.json({error:"La unidad o los OA no corresponden a la selección curricular vigente."},{status:400})
+  }
   const oaConnection = resolveOAConnection({
     state: { nivel, curso, asignatura },
     unidadId: isInstitutionalMacro ? "" : unidadId,
@@ -1588,7 +1596,7 @@ REGLAS:
   const connectedOAContext = buildConnectedOAContext(oaConnection)
 
   const promptContext = buildPromptContext({
-    nivel, curso, asignatura, contexto, mes, unidadId,
+    nivel, curso, asignatura, contexto, mes, unidadId: isInstitutionalMacro ? "" : unidadId,
     selectedOAIds, selectedOATIds, tiempoPlanificacion,
     sesiones, duracionMinutos, userMessage: message,
     parvulariaHeterogenea, parvulariaSegundoCurso, parvulariaMotivoFusion,
@@ -1600,7 +1608,7 @@ REGLAS:
     resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: designTemplateId || null, calendarVersion: CALENDAR_VERSION, allowedDates, region },
     message, history: history.filter(isChatHistoryItem),
     curriculum: [
-      getOAs(nivel, curso, asignatura).map((oa) => ({ id: oa.id, text: oa.texto })),
+      getCurriculumSnapshot({ nivel, curso, asignatura }),
       nivel === "parvularia" ? parvulariaJourneyNucleos.map((nucleo) => ({ nucleo,
         oa: getPlannerOAOptions({ nivel, curso, asignatura: nucleo }), oat: getParvulariaOAT(curso, nucleo) })) : [],
       parvulariaHeterogenea && parvulariaSegundoCurso ? getOAs(nivel, parvulariaSegundoCurso, asignatura) : [],
@@ -2169,7 +2177,7 @@ ${planningProfile.directive}
 Integra este enfoque dentro de la progresión semanal, especialmente en "OBJETIVO DE LA CLASE", sin crear secciones adicionales fuera de la tabla institucional.
 
 DISTRIBUCIÓN SEMANAL OBLIGATORIA DE OA:
-${weeklyOAContext}
+${weeklyOAContext}\n${buildCurriculumSequence({ nivel, curso, asignatura }, selectedOAIds)}\n${buildSupplementalCurriculumContext({ nivel, curso, asignatura })}
 
 REGLAS CURRICULARES:
 1. Usa exclusivamente los OA de la distribución semanal. No inventes códigos ni cambies el texto oficial.
