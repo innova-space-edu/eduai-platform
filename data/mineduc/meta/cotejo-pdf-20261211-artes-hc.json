@@ -1,0 +1,142 @@
+{
+  "data/mineduc/media/3_medio/artes_visuales_audiovisuales_y_multimediales.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-AVAM-3y4-OAC-01",
+        "anterior": "Innovar al resolver desafíos y problemas de las artes visuales, audiovisuales y multimediales, considerando aspectos expresivos, estéticos y las evaluaciones críticas personal y de otros.",
+        "nuevo": "Innovar al resolver desafíos y problemas de las artes visuales, audiovisuales y multimediales, considerando aspectos expresivos, estéticos y la evaluación crítica personal y de otros."
+      },
+      {
+        "codigo": "AR-AVAM-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de obras y trabajos, empleando materiales, herramientas y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso, y resultados de obras y trabajos, empleando materiales, herramientas y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/artes_visuales_audiovisuales_y_multimediales.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-AVAM-3y4-OAC-01",
+        "anterior": "Innovar al resolver desafíos y problemas de las artes visuales, audiovisuales y multimediales, considerando aspectos expresivos, estéticos y las evaluaciones críticas personal y de otros.",
+        "nuevo": "Innovar al resolver desafíos y problemas de las artes visuales, audiovisuales y multimediales, considerando aspectos expresivos, estéticos y la evaluación crítica personal y de otros."
+      },
+      {
+        "codigo": "AR-AVAM-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de obras y trabajos, empleando materiales, herramientas y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso, y resultados de obras y trabajos, empleando materiales, herramientas y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/creacion_y_composicion_musical.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-CCMU-3y4-OAC-01",
+        "anterior": "Innovar al resolver desafíos durante el proceso creativo, considerando aspectos expresivos y técnicos, procedimientos compositivos (repetición, variación, contraste) y la evaluación crítica personal y de otros.",
+        "nuevo": "Innovar al resolver desafíos durante el proceso creativo, considerando aspectos expresivos y técnicos, procedimientos compositivos (repetición, variación, contraste), y la evaluación crítica personal y de otros."
+      },
+      {
+        "codigo": "AR-CCMU-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones y composiciones musicales, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones y composiciones musicales, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/creacion_y_composicion_musical.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-CCMU-3y4-OAC-01",
+        "anterior": "Innovar al resolver desafíos durante el proceso creativo, considerando aspectos expresivos y técnicos, procedimientos compositivos (repetición, variación, contraste) y la evaluación crítica personal y de otros.",
+        "nuevo": "Innovar al resolver desafíos durante el proceso creativo, considerando aspectos expresivos y técnicos, procedimientos compositivos (repetición, variación, contraste), y la evaluación crítica personal y de otros."
+      },
+      {
+        "codigo": "AR-CCMU-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones y composiciones musicales, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones y composiciones musicales, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/diseno_y_arquitectura.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-DARQ-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de proyectos de diseño y arquitectura, empleando materiales, herramientas y tecnologías emergentes y tradicionales.",
+        "nuevo": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de proyectos de diseño y arquitectura, empleando materiales, herramientas, y tecnologías emergentes y tradicionales."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/diseno_y_arquitectura.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-DARQ-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de proyectos de diseño y arquitectura, empleando materiales, herramientas y tecnologías emergentes y tradicionales.",
+        "nuevo": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de proyectos de diseño y arquitectura, empleando materiales, herramientas, y tecnologías emergentes y tradicionales."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/interpretacion_y_creacion_en_danza.json": {
+    "oa": 8,
+    "correcciones": [
+      {
+        "codigo": "AR-ICDA-3y4-OAC-04",
+        "anterior": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones e interpretaciones de danza, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones e interpretaciones de danza, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/interpretacion_y_creacion_en_danza.json": {
+    "oa": 8,
+    "correcciones": [
+      {
+        "codigo": "AR-ICDA-3y4-OAC-04",
+        "anterior": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones e interpretaciones de danza, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones e interpretaciones de danza, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/interpretacion_y_creacion_en_teatro.json": {
+    "oa": 8,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/interpretacion_y_creacion_en_teatro.json": {
+    "oa": 8,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/interpretacion_musical.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-IMUS-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso de interpretación y ejecución, y resultados de proyectos de interpretación musical, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso de interpretación y ejecución, y resultados de proyectos de interpretación musical, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/interpretacion_musical.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "AR-IMUS-3y4-OAC-03",
+        "anterior": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso de interpretación y ejecución, y resultados de proyectos de interpretación musical, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+        "nuevo": "Diseñar y gestionar presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso de interpretación y ejecución, y resultados de proyectos de interpretación musical, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  }
+}

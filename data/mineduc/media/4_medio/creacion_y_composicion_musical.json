@@ -34,7 +34,7 @@
       "oa": [
         {
           "numero_oficial": 1,
-          "descripcion": "Innovar al resolver desafíos durante el proceso creativo, considerando aspectos expresivos y técnicos, procedimientos compositivos (repetición, variación, contraste) y la evaluación crítica personal y de otros.",
+          "descripcion": "Innovar al resolver desafíos durante el proceso creativo, considerando aspectos expresivos y técnicos, procedimientos compositivos (repetición, variación, contraste), y la evaluación crítica personal y de otros.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             1792,
@@ -42,7 +42,13 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-01"
+          "id": "AR-CCMU-3y4-OAC-01",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
@@ -54,11 +60,17 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-02"
+          "id": "AR-CCMU-3y4-OAC-02",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
-          "descripcion": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones y composiciones musicales, empleando diversidad de medios, recursos y tecnologías tradicionales y emergentes.",
+          "descripcion": "Diseñar y gestionar, personal o colectivamente, presentaciones a públicos específicos para comunicar propósitos, aspectos del proceso y resultados de sus creaciones y composiciones musicales, empleando diversidad de medios, recursos, y tecnologías tradicionales y emergentes.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             1794,
@@ -66,7 +78,13 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-03"
+          "id": "AR-CCMU-3y4-OAC-03",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 4,
@@ -78,7 +96,13 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-04"
+          "id": "AR-CCMU-3y4-OAC-04",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 5,
@@ -90,7 +114,13 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-05"
+          "id": "AR-CCMU-3y4-OAC-05",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 6,
@@ -102,7 +132,13 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-06"
+          "id": "AR-CCMU-3y4-OAC-06",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 7,
@@ -114,7 +150,13 @@
           ],
           "codigo_oficial": "AR-CCMU-3y4-OAC-07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/creacion-composicion-musical/3-medio-hc",
-          "id": "AR-CCMU-3y4-OAC-07"
+          "id": "AR-CCMU-3y4-OAC-07",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 161,
+            "pagina_impresa": 159,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }
