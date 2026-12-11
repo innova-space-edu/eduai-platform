@@ -1,3 +1,4 @@
+import { resolveCurricularSelection } from "@/lib/planificador-curriculum"
 import { resolveGroqTextModel } from "@/lib/ai/groq-models"
 // src/app/api/agents/examen-docente/route.ts
 import { NextRequest, NextResponse } from "next/server"
@@ -894,6 +895,12 @@ export async function POST(request: NextRequest) {
       if(Array.isArray(settings?.rosterCourses)&&!cleanCourses(settings.rosterCourses).length) return NextResponse.json({error:"Agrega al menos un curso de la nómina."},{status:400})
       const correctionIssue = correctionPublicationIssue(questions, examAnswerConsistencyIssues)
       if(correctionIssue) return NextResponse.json({error:correctionIssue},{status:422})
+      const scope = settings?.curriculum
+      if (scope?.asignatura && Array.isArray(scope.selectedOAIds) && ["basica","media","parvularia"].includes(scope.nivel) && typeof scope.curso==="string") {
+        const selected = resolveCurricularSelection({nivel:scope.nivel,curso:scope.curso,asignatura:scope.asignatura},scope.unidadId,scope.selectedOAIds)
+        const allowed = new Set(selected.picked.map(o=>o.codigoOficial||o.id))
+        if (!selected.validUnit || selected.invalidIds.length || questions.some((q:any)=>Array.isArray(q.oaCodes)&&q.oaCodes.some((c:unknown)=>typeof c!=="string"||!allowed.has(c)))) return NextResponse.json({error:"Hay preguntas u OA que no corresponden al contexto curricular seleccionado."},{status:422})
+      }
       const sanitizedQuestions = sanitizeQuestions(questions)
 
       let code = generateCode()
