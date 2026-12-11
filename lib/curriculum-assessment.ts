@@ -2,7 +2,7 @@
 export type BloomLevel = "recordar" | "comprender" | "aplicar" | "analizar" | "evaluar" | "crear"
 export type Indicator = { id: string; texto: string; origen: "catalogo_preexistente_sin_cotejo" | "adaptado_programa_mineduc" | "propuesta_eduai"; fuente?: string; paginaPdf?: number; revision: "pendiente" | "referencia_consultada"; evidencia?: string }
 export type ThinkingProfile = { taxonomia: "Bloom revisada (2001)"; origen: "clasificacion_pedagogica_eduai"; revision: "pendiente_revision_docente"; ordenInferior: BloomLevel[]; ordenSuperior: BloomLevel[]; principal: BloomLevel | null; acciones: Array<{ verbo: string; nivel: BloomLevel }>; dominio: "cognitivo" | "socioafectivo" | "psicomotor" | "mixto" | "sin_clasificar" }
-type Objective = { id: string; codigo_oficial?: string; descripcion: string; indicadores?: string[]; indicadores_detalle?: Indicator[] }
+type Objective = { id: string; codigo_oficial?: string; descripcion: string; indicadores?: string[]; indicadores_detalle?: Indicator[]; referencia_pdf?: { archivo: string; pagina_pdf: number; pagina_impresa?: number; sha256?: string }; notas_referencia_pdf?: string[] }
 const levels: BloomLevel[] = ["recordar","comprender","aplicar","analizar","evaluar","crear"]
 type Rule = { nivel: BloomLevel; presente: string; evidencia: string }
 const rules: Record<string,Rule> = {}
@@ -15,14 +15,19 @@ add("aplicar","ejecución correcta del procedimiento o desempeño","aplicar:Apli
 add("analizar","relaciones entre elementos y evidencia que las sustenta","analizar:Analiza|contrastar:Contrasta|diferenciar:Diferencia|examinar:Examina|investigar:Investiga|descomponer:Descompone|correlacionar:Correlaciona|indagar:Indaga|sintetizar:Sintetiza|problematizar:Problematiza|deducir:Deduce|cuestionar:Cuestiona")
 add("evaluar","juicio explícito fundamentado en criterios y evidencias","evaluar:Evalúa|argumentar:Argumenta|justificar:Justifica|fundamentar:Fundamenta|verificar:Verifica|comprobar:Comprueba|criticar:Critica|juzgar:Juzga|validar:Valida|defender:Defiende|revisar:Revisa|decidir:Decide|reflexionar:Reflexiona|valorar:Valora|apreciar:Aprecia|concluir:Concluye|debatir:Debate")
 add("crear","producto, propuesta o modelo coherente con sus requisitos","crear:Crea|diseñar:Diseña|elaborar:Elabora|construir:Construye|producir:Produce|modelar:Modela|planificar:Planifica|proponer:Propone|inventar:Inventa|innovar:Innova|componer:Compone|desarrollar:Desarrolla|generar:Genera|programar:Programa|improvisar:Improvisa|redactar:Redacta|reescribir:Reescribe|gestionar:Gestiona")
-const affective = /^(manifestar|mostrar|disfrutar|respetar|cuidar|colaborar|cooperar|asumir|aceptar|fortalecer|favorecer|adquirir|progresar|demostrar\s+(?:inter[eé]s|disposici[oó]n|respeto|valoraci[oó]n|confianza|actitud)|valorar\s+(?:la importancia|la diversidad)|apreciar\s+(?:la importancia|la diversidad))/iu
-const motor = /^(coordinar|desplazarse|saltar|correr|caminar|gatear|lanzar|atrapar|mantener\s+(?:el equilibrio|una postura)|controlar\s+(?:el cuerpo|sus movimientos)|ejecutar\s+(?:movimientos|habilidades motrices)|practicar\s+(?:actividad f[ií]sica|ejercicios))/iu
+add("recordar","identificación correcta de información o elementos del entorno","conocer:Identifica|ubicar:Ubica")
+add("comprender","explicación, relación, ejemplo o expresión comprensible","reaccionar:Responde|expresarse:Se expresa|presentar:Presenta|dar ejemplos:Da ejemplos|secuenciar:Secuencia|establecer relaciones:Establece relaciones|anticipar:Anticipa|profundizar:Profundiza|ampliar:Amplía")
+add("aplicar","uso observable del recurso o procedimiento en la situación indicada","incorporar:Incorpora|orientarse:Se orienta|explorar:Explora|descubrir:Descubre|imitar:Imita|conjugar:Conjuga|trasladar:Traslada|rotar:Rota|reflejar:Refleja|reducir:Reduce|graficar:Grafica|manejar:Maneja|integrar:Integra|compartir:Comparte|buscar:Busca|informarse:Se informa|perfeccionar:Perfecciona")
+add("analizar","relaciones, patrones o efectos identificados con evidencia","discriminar:Discrimina|establecer impactos:Establece impactos|conjeturar:Conjetura|proyectar:Proyecta")
+add("evaluar","postura o decisión justificada mediante evidencia y criterios","dialogar:Dialoga|opinar:Opina|tomar decisiones:Toma decisiones|mejorar:Mejora|refutar:Refuta")
+const affective = /^(manifestar|mostrar|disfrutar|respetar|cuidar|colaborar|cooperar|asumir|aceptar|fortalecer|favorecer|adquirir|progresar|asistir|interactuar|actuar|mantener|promover|contribuir|trabajar en equipo|desempeñar|iniciarse|tomar conciencia|demostrar\s+(?:inter[eé]s|disposici[oó]n|respeto|valoraci[oó]n|confianza|actitud)|valorar\s+(?:la importancia|la diversidad)|apreciar\s+(?:la importancia|la diversidad))/iu
+const motor = /^(coordinar|desplazarse|saltar|correr|caminar|gatear|lanzar|atrapar|perfeccionar\s+(?:su|la)\s+coordinaci[oó]n|mantener\s+(?:el equilibrio|una postura)|controlar\s+(?:el cuerpo|sus movimientos)|ejecutar\s+(?:movimientos|habilidades motrices)|practicar\s+(?:actividad f[ií]sica|ejercicios))/iu
 const verbPattern=Object.keys(rules).sort((a,b)=>b.length-a.length).join("|")
 const normalize=(s:string)=>s.replace(/\u0002\s*/g,"").replace(/\s+/g," ").trim()
 function actions(text:string) {
   const found:Array<{verbo:string;nivel:BloomLevel}>=[] 
   // Enunciado principal y verbos coordinados explícitos. No clasificar sustantivos como acciones.
-  const rx=new RegExp("(^|(?:;|\\by\\b|\\be\\b|\\bo\\b)\\s*)("+verbPattern+")\\b","giu")
+  const rx=new RegExp("(^|(?:[;,]|\\by\\b|\\be\\b|\\bo\\b)\\s*)("+verbPattern+")\\b","giu")
   for(const match of text.matchAll(rx)){
     const verbo=match[2].toLowerCase()
     if(!found.some(x=>x.verbo===verbo)) found.push({verbo,nivel:rules[verbo].nivel})
@@ -33,6 +38,11 @@ export function classifyThinking(description:string):ThinkingProfile {
   const text=normalize(description)
   const socio=affective.test(text), motriz=motor.test(text)
   const parsed=actions(text)
+  // Una comprensión demostrada no es sinónimo de aplicación; una creación expresiva no se reduce a comunicar.
+  if (/^demostrar\s+comprensi[oó]n/i.test(text) && parsed[0]) parsed[0].nivel="comprender"
+  if (/^expresarse\s+en forma creativa/i.test(text) && parsed[0]) parsed[0].nivel="crear"
+  if (/^dialogar\s+constructivamente/i.test(text) && parsed[0]) parsed[0].nivel="comprender"
+  if (/^descubrir\s+(?:alguna regla|relaciones)/i.test(text) && parsed[0]) parsed[0].nivel="analizar"
   // Valorar actitudes, participar o desarrollar hábitos no equivalen automáticamente a evaluar/crear.
   const explicit=parsed.filter((a,i)=>!(i===0&&(socio||motriz)))
   const active=levels.filter(n=>explicit.some(a=>a.nivel===n))
@@ -58,7 +68,16 @@ function proposed(item:Objective, sourceFile:string, profile:ThinkingProfile):In
   // Transform the actual OA's infinitive into an observable statement; retain its objects/conditions.
   const first=rule&&goal.toLowerCase().startsWith(verb+" ")?rule.presente+goal.slice(verb.length):"Evidencia, en "+(isEarly?"una experiencia de juego o rutina":"una tarea pertinente")+", su capacidad de "+goal.charAt(0).toLowerCase()+goal.slice(1)
   const evidence=profile.dominio==="socioafectivo"?"observación situada y registro anecdótico":profile.dominio==="psicomotor"?"ejecución observable y registro de desempeño":rule?.evidencia??"registro observable del desempeño descrito"
-  const sentences=[first+". "+(isEarly?"Se registra el desempeño durante una experiencia adecuada al tramo.":"Se comprueba el cumplimiento de las condiciones explícitas del OA.")]
+  const criteria:Record<BloomLevel,string> = {
+    recordar:"Identifica los elementos solicitados sin confundirlos con otros.",
+    comprender:"Comunica una explicación, representación o ejemplo consistente con lo solicitado.",
+    aplicar:"Realiza el procedimiento y muestra un resultado coherente con la situación.",
+    analizar:"Explicita las relaciones, patrones o diferencias que permiten sustentar su análisis.",
+    evaluar:"Explicita el criterio utilizado y fundamenta el juicio o decisión con evidencia pertinente.",
+    crear:"Presenta un producto o modelo que responde a los requisitos y al propósito del objetivo.",
+  }
+  const criterion=profile.dominio==="socioafectivo"?"Se registra una conducta observable en el contexto indicado, sin inferir estados internos.":profile.dominio==="psicomotor"?"Se observa el desempeño motriz en condiciones adecuadas y seguras.":profile.acciones[0]?criteria[profile.acciones[0].nivel]:"Se registra una manifestación observable del desempeño descrito."
+  const sentences=[first+". "+criterion]
   // Coordinated verbs may describe separate assessment evidence; avoid imposing unrelated higher-level skills.
   for(const action of profile.acciones.slice(1,4)){
     const pattern=new RegExp("\\b(?:y|e|o)\\s+"+action.verbo+"\\b","iu")
@@ -81,7 +100,8 @@ export function enrichObjective(item:Objective,sourceFile:string){
   const official=adapted[code]
   const found:Indicator[]=official?official.texts.map((texto,i)=>({id:item.id+"-IE-M"+String(i+1).padStart(2,"0"),texto,origen:"adaptado_programa_mineduc",fuente:program,paginaPdf:official.page,revision:"referencia_consultada"})):[]
   const nonProposal=[...details.filter(x=>x.origen!=="propuesta_eduai"),...recorded,...found]
-  const indicators=nonProposal.length?nonProposal:[...details,...proposed(item,sourceFile,thinking)]
+  // Preserve explicitly authored proposals unless a validated replacement is made by a reviewer.
+  const indicators=nonProposal.length?[...nonProposal,...details.filter(x=>x.origen==="propuesta_eduai")]:[...details,...proposed(item,sourceFile,thinking)]
   const unique=indicators.filter((x,i,a)=>a.findIndex(y=>y.texto===x.texto)===i)
-  return {indicadores:unique.map(x=>x.texto),indicadoresDetalle:unique,pensamiento:thinking}
+  return {indicadores:unique.map(x=>x.texto),indicadoresDetalle:unique,pensamiento:thinking,referenciaPdf:item.referencia_pdf,notasReferenciaPdf:item.notas_referencia_pdf}
 }

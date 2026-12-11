@@ -19,7 +19,7 @@ for(const f of index.niveles.flatMap(l=>l.files)){
   const result=enrichObjective(oa,"data/mineduc/"+f.path)
   assert.ok(result.indicadores.length,oa.id)
   assert.ok(result.indicadoresDetalle.every(i=>i.origen&&i.texto.trim()),oa.id)
-  for(const previous of oa.indicadores??[])if(previous.trim())assert.ok(result.indicadores.includes(previous),oa.id+" lost indicator")
+  for(const previous of oa.indicadores??[])if(typeof previous==="string"&&previous.trim())assert.ok(result.indicadores.includes(previous),oa.id+" lost indicator")
   assert.ok(result.pensamiento.ordenInferior.every(x=>["recordar","comprender","aplicar"].includes(x)))
   assert.ok(result.pensamiento.ordenSuperior.every(x=>["analizar","evaluar","crear"].includes(x)))
   if(result.pensamiento.dominio==="sin_clasificar")missing++

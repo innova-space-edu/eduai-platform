@@ -1,3 +1,4 @@
+import { enrichObjective } from "@/lib/curriculum-assessment"
 import transversal from "@/data/mineduc/meta/transversal-fg-hc.json"
 import officialPrograms from "@/data/mineduc/meta/official-program-units.json"
 import {
@@ -434,11 +435,18 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
   const slug = record.sourceFile.split("/").pop()?.replace(/\.json$/, "") || ""
   const subject = ["biologia", "fisica", "quimica"].includes(slug) && middle ? "ciencias_naturales" : slug
   const shared = (transversal.actitudes_asignatura_7b_2m as Record<string, unknown[]>)[subject] || []
+  const enrich = (list: unknown[]) => list.map((value) => {
+    if (!value || typeof value !== "object") return value
+    const item = value as { id?: string; descripcion?: string; texto?: string; codigo_oficial?: string; indicadores?: string[] }
+    const description = item.descripcion || item.texto
+    if (!item.id || !description) return value
+    return { ...item, ...enrichObjective({ ...item, id: item.id, descripcion: description }, record.sourceFile) }
+  })
   return {
-    habilidades: raw.objetivos_habilidad || [],
-    actitudes: middle && shared.length ? shared : raw.objetivos_actitud || [],
-    oat: middle ? transversal.oat_7b_2m : [],
-    actitudesComunes: senior ? transversal.actitudes_comunes_3m_4m : [],
+    habilidades: enrich(raw.objetivos_habilidad || []),
+    actitudes: enrich(middle && shared.length ? shared : raw.objetivos_actitud || []),
+    oat: enrich(middle ? transversal.oat_7b_2m : []),
+    actitudesComunes: enrich(senior ? transversal.actitudes_comunes_3m_4m : []),
     estado: transversal.estado,
   }
 }

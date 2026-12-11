@@ -91,7 +91,7 @@
     "habilidades": "incompleto",
     "actitudes": "incompleto",
     "oat": "pendiente",
-    "indicadores": "motor_de_propuestas_y_adaptaciones_en_rama_pendiente_pruebas",
+    "indicadores": "primera_generacion_2336_oa_oat_verificada_ci_no_certificacion_docente",
     "asignaturas_faltantes": [
       "Religión según programa aprobado",
       "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
@@ -104,10 +104,24 @@
     },
     "comparacion_pdf_adjuntos": {
       "electivos_hc": 27,
-      "combinaciones": 54,
-      "oa_apariciones": 332,
-      "estado": "avance_parcial"
+      "combinaciones_media_3_4": 82,
+      "oa_apariciones_media_3_4": 514,
+      "parvularia_combinaciones": 6,
+      "oa_oat_parvularia_unicos": 206,
+      "oa_oat_parvularia_apariciones": 412,
+      "estado": "avance_parcial_restantes_basica_y_media_1_2"
     },
-    "habilidades_pensamiento": "clasificacion_pedagogica_automatica_pendiente_revision_docente"
+    "habilidades_pensamiento": "clasificacion_pedagogica_contextual_pendiente_revision_docente",
+    "primer_resultado_ci": {
+      "commit": "7c01de276ff4778410142bac11cbb02202904aad",
+      "run": 48829330542,
+      "archivos": 194,
+      "objetivos": 2336,
+      "propuestas": 4576,
+      "adaptaciones": 20,
+      "sin_clasificar": 186,
+      "compilacion": "success",
+      "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
+    }
   }
 }
