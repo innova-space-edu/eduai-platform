@@ -80,11 +80,15 @@ console.log(`Media: ${manifest.length} course/subject selections; ${objectives} 
 
 // Official study-program relationships: preserve IDs and never invent an axis as a unit.
 const officialPrograms = json("data/mineduc/meta/official-program-units.json").programs
+const basicIndex = json("data/mineduc/index.json").niveles.find(n => n.id === "basica").files
 for (const [path, program] of Object.entries(officialPrograms)) {
   const row = manifest.find(item => `data/mineduc/${item.path}` === path)
-  const basicMatch=path.match(/\/basica\/(\d)_basico\/matematica\.json$/)
-  assert.ok(row || basicMatch, path)
-  const state = row ? { nivel: "media", curso: `${row.curso}° Medio`, asignatura: row.asignatura } : {nivel:"basica",curso:`${basicMatch[1]}° Básico`,asignatura:"Matemática"}
+  const basic = basicIndex.find(item => `data/mineduc/${item.path}` === path)
+  const basicMatch=path.match(/\/basica\/(\d)_basico\/[^/]+\.json$/)
+  assert.ok(row || (basic && basicMatch), path)
+  const state = row ? { nivel: "media", curso: `${row.curso}° Medio`, asignatura: row.asignatura } : {nivel:"basica",curso:`${basicMatch[1]}° Básico`,asignatura:json(path).metadata.asignatura}
+  assert.equal(getCurriculumRecord(state.nivel,state.curso,state.asignatura)?.sourceFile,path)
+  assert.deepEqual([...new Set(program.units.flatMap(u=>u.oaCodes))].sort(),getPlannerOAOptions(state).map(o=>o.codigoOficial).sort(),path)
   const units = getPlannerUnits(state)
   assert.equal(units.length, 4)
   for (const [i, unit] of units.entries()) {
@@ -92,6 +96,9 @@ for (const [path, program] of Object.entries(officialPrograms)) {
     assert.equal(unit.sourceUrl, program.sourceUrl)
     assert.deepEqual(getPlannerOAOptions(state, unit.id).map(o => o.codigoOficial).sort(), [...program.units[i].oaCodes].sort())
     assert.deepEqual(unit.skillLetters, program.units[i].skillLetters)
+    assert.deepEqual(unit.sourcePages, program.units[i].sourcePages || program.sourcePages)
+    assert.equal(unit.estimatedHours, program.units[i].estimatedHours)
+    assert.equal(unit.estimatedWeeks, program.units[i].estimatedWeeks)
   }
   const raw = json(path)
   assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), raw.unidades[0].oa.map(o => o.id), "legacy axis selection")
