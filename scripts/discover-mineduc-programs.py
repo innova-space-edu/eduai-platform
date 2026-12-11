@@ -227,7 +227,9 @@ def main():
     pending_sources={r.get("reviewOnlyPdf") or resources.get(r.get("selectedResource"),{}).get("pdfUrl") for r in rows if not r["currentMapping"]}
     pending_sources.discard(None)
     pending_sources.update(x["url"] for x in extra)
-    pdfs=sorted(set(pdfs)|{x["url"] for x in extra}, key=lambda u:(u not in pending_sources,u))
+    alternatives=seeds.get("reviewOnlyPdfAlternatives",{})
+    pending_sources.update(u for r in rows if not r["currentMapping"] for u in alternatives.get(r["path"],[]))
+    pdfs=sorted(set(pdfs)|pending_sources|{x["url"] for x in extra}, key=lambda u:(u not in pending_sources,u))
     def safe_pdf(u):
         try:return extract_pdf(u,full_review=u in pending_sources)
         except Exception as e:return {"pdfUrl":u,"status":"fetch_or_extract_error","error":str(e)}
@@ -238,8 +240,10 @@ def main():
             (out/(p["sha256"]+".json")).write_text(json.dumps(p,ensure_ascii=False,indent=2))
     for r in rows:
         x=resources.get(r["selectedResource"],{})
-        u=x.get("pdfUrl") or r.get("reviewOnlyPdf") or r["currentPdf"]
+        options=list(dict.fromkeys(u for u in [x.get("pdfUrl"),r.get("reviewOnlyPdf"),r["currentPdf"],*alternatives.get(r["path"],[])] if u))
+        u=next((u for u in options if extracted.get(u,{}).get("sha256")),options[0] if options else None)
         p=extracted.get(u,{})
+        r["pdfAttempts"]=[{"url":v,"status":extracted.get(v,{}).get("status","not_attempted")} for v in options]
         r["resource"]=x;r["pdfUrl"]=u;r["pdfSha256"]=p.get("sha256");r["pdfStatus"]=p.get("status","pending")
         r["overviewPages"]=[x["page"] for x in p.get("overviewCandidates",[])]
         r["indicatorPages"]=[x["page"] for x in p.get("indicatorPageCandidates",[])]
