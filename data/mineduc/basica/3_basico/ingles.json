@@ -8,9 +8,12 @@
     "base_curricular": "Propuesta curricular Inglés 3° básico",
     "estado_verificacion": "verificado_propuesta_oficial",
     "caracter_documento": "propuesta_curricular",
-    "alcance_verificacion": ["oa_contenido"],
+    "alcance_verificacion": [
+      "oa_contenido"
+    ],
     "fecha_consulta": "2026-07-17",
-    "nota": "Los catorce OA fueron cotejados con la propuesta curricular oficial publicada por MINEDUC. No corresponde a una base curricular obligatoria."
+    "nota": "Propuesta curricular MINEDUC, no base obligatoria. Texto reconciliado con matriz de progresión 1°–4° del documento de 3° básico adjunto, páginas 206–214. Se conservan incluso erratas de la matriz; las variantes y los indicadores de cada unidad se consultan en su programa específico.",
+    "fecha_cotejo_pdf": "2026-12-11"
   },
   "objetivos_habilidad": [],
   "objetivos_actitud": [],
@@ -21,11 +24,66 @@
       "nombre": "Comprensión oral",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-01","codigo_oficial":"EN03 OA 01","descripcion":"Comprender textos leídos por un adulto o en formato audiovisual, breves y simples, como: rimas y chants; canciones; cuentos; diálogos.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-02","codigo_oficial":"EN03 OA 02","descripcion":"Comprender textos orales relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y que contengan las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-03","codigo_oficial":"EN03 OA 03","descripcion":"Demostrar comprensión de textos orales: identificando personajes, objetos y animales -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-; siguiendo instrucciones simples; identificando palabras, expresiones de uso muy frecuente y vocabulario aprendido. Identificando sonidos propios del inglés que pueden interferir en la comprensión, como /s/-/z/, /w/-/th/.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-04","codigo_oficial":"EN03 OA 04","descripcion":"Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; hacer conexiones con conocimientos previos; relacionar el texto con imágenes; focalizar la atención en palabras clave.","eje":"Comprensión oral"},
-        {"id":"EN3B-OA-05","codigo_oficial":"EN03 OA 05","descripcion":"Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de: dibujos y representaciones (figuras); mímicas y acciones; dramatizaciones; palabras o frases escritas.","eje":"Comprensión oral"}
+        {
+          "id": "EN3B-OA-01",
+          "codigo_oficial": "EN03 OA 01",
+          "descripcion": "Comprender textos leídos por un adulto o en formato audiovisual, como:\n- rimas y chants\n- canciones\n- cuentos\n- diálogos\n- textos informativos",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 206,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-02",
+          "codigo_oficial": "EN03 OA 02",
+          "descripcion": "Comprender textos orales relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- compartir información personal\n- describir\n- expresar cantidades en números hasta el treinta\n- dar información y preguntar acerca de gustos, habilidades, la vestimenta\n- preguntar y expresar horas exactas",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 206,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-03",
+          "codigo_oficial": "EN03 OA 03",
+          "descripcion": "Demostrar comprensión de textos orales, identificando:\n- ideas generales e información explícita relacionada con personajes, objetos y lugares\n- palabras de vocabulario aprendido y expresiones de uso frecuente\n- sonidos propios del inglés que pueden interferir con la comprensión, como /b/, /v/, /d/, /r/ y /t/",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 207,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-04",
+          "codigo_oficial": "EN03 OA 04",
+          "descripcion": "Escuchar textos orales y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones sobre la base de conocimientos previos\n- relacionar el texto con imágenes\n- focalizar atención en palabras clave\n- visualizar diferentes aspectos del texto\n- verificar predicciones",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 207,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-05",
+          "codigo_oficial": "EN03 OA 05",
+          "descripcion": "Reaccionar a lo escuchado, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- mímica y acciones\n- dramatizaciones\n- frases u oraciones escritas",
+          "eje": "Comprensión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 208,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        }
       ]
     },
     {
@@ -34,10 +92,54 @@
       "nombre": "Comprensión de lectura",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-06","codigo_oficial":"EN03 OA 06","descripcion":"Leer y demostrar comprensión de textos como cuentos, rimas, chants, tarjetas de saludo, instrucciones y textos informativos, identificando: ideas generales del texto; personajes y acciones; vocabulario aprendido, palabras conocidas y expresiones de uso muy frecuente (I want...; Here!).","eje":"Comprensión de lectura"},
-        {"id":"EN3B-OA-07","codigo_oficial":"EN03 OA 07","descripcion":"Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas -la escuela, animales salvajes, partes de la casa y muebles, figuras geométricas, ocupaciones, lugares en la ciudad, comida, celebraciones (Easter)-, y con las siguientes funciones: seguir y dar instrucciones; presentarse y presentar a otros; expresar habilidad, sentimientos, posesión y cantidades hasta el veinte; describir animales y objetos en un lugar; describir acciones que suceden al momento de hablar; solicitar y dar información sobre ocupaciones, comida y ubicación de personas y objetos.","eje":"Comprensión de lectura"},
-        {"id":"EN3B-OA-08","codigo_oficial":"EN03 OA 08","descripcion":"Leer y aplicar estrategias para apoyar la comprensión; por ejemplo: hacer predicciones; establecer relaciones con conocimientos previos; relacionar el texto con las imágenes que lo acompañan; releer o leer a otros en voz alta, dibujar o recontar con ayuda.","eje":"Comprensión de lectura"},
-        {"id":"EN3B-OA-09","codigo_oficial":"EN03 OA 09","descripcion":"Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones por medio de: ilustraciones y representaciones (figuras); dramatizaciones; palabras o frases escritas.","eje":"Comprensión de lectura"}
+        {
+          "id": "EN3B-OA-06",
+          "codigo_oficial": "EN03 OA 06",
+          "descripcion": "Leer y demostrar comprensión de textos como cuentos, rimas, chants, canciones, invitaciones, tarjetas de saludo, menús, instrucciones, diálogos y textos informativos, en formato digital o impreso, identificando:\n- ideas generales\n- información explícita asociada a personajes y sus acciones, objetos y lugares vocabulario aprendido, palabras conocidas y expresiones de uso frecuente (Por ejemplo: When’s your birthday? I love pizza!)",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 208,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-07",
+          "codigo_oficial": "EN03 OA 07",
+          "descripcion": "Leer y demostrar comprensión de textos relacionados con temas conocidos o de otras asignaturas y con las siguientes funciones:\n- compartir información personal\n- describir\n- expresar cantidades en números hasta el treinta\n- dar información y preguntar acerca de gustos, habilidades, la vestimenta\n- preguntar y expresar horas exactas",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 209,
+            "pagina_impresa": 209,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-08",
+          "codigo_oficial": "EN03 OA 08",
+          "descripcion": "Leer y aplicar estrategias para apoyar la comprensión; por ejemplo:\n- hacer predicciones\n- establecer relaciones con conocimientos previos\n- visualizar diferentes aspectos del texto\n- releer, leer a otros en voz alta, recontar con ayuda verificar predicciones",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 209,
+            "pagina_impresa": 209,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-09",
+          "codigo_oficial": "EN03 OA 09",
+          "descripcion": "Reaccionar a lo leído, estableciendo relaciones con experiencias personales y/o expresando preferencias, sentimientos u opiniones, por medio de:\n- ilustraciones y representaciones (maquetas, figuras, modelos)\n- dramatizaciones\n- palabras y frases escritas",
+          "eje": "Comprensión de lectura",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 210,
+            "pagina_impresa": 210,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        }
       ]
     },
     {
@@ -46,9 +148,42 @@
       "nombre": "Expresión oral",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-10","codigo_oficial":"EN03 OA 10","descripcion":"Reproducir chants, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés: identificar los sonidos /w/, /th/ en particular y /s/-/z/ en particular.","eje":"Expresión oral"},
-        {"id":"EN3B-OA-11","codigo_oficial":"EN03 OA 11","descripcion":"Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples, acerca de temas conocidos o de otras asignaturas: usando apoyo del docente y de objetos, gestos e imágenes impresas o en formato digital; usando vocabulario aprendido y expresiones de uso muy frecuente (Por ejemplo: How do you say?? I'm?).","eje":"Expresión oral"},
-        {"id":"EN3B-OA-12","codigo_oficial":"EN03 OA 12","descripcion":"Expresarse oralmente con el apoyo del docente para: compartir información personal; expresar habilidad y cantidades hasta el veinte; identificar y describir animales, comida, ocupaciones y lugares (en la escuela); expresar prohibición; solicitar y dar información sobre comida y ubicación de objetos; describir acciones que ocurren al momento de hablar.","eje":"Expresión oral"}
+        {
+          "id": "EN3B-OA-10",
+          "codigo_oficial": "EN03 OA 10",
+          "descripcion": "Reproducir chants, canciones, rimas y diálogos muy breves y simples para familiarizarse con los sonidos propios del inglés e identificar los sonidos /b/,/v/,/d/,/r/ y /t/ en particular.",
+          "eje": "Expresión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 210,
+            "pagina_impresa": 210,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-11",
+          "codigo_oficial": "EN03 OA 11",
+          "descripcion": "Participar en diálogos, interacciones de la clase y exposiciones muy breves y simples acerca de temas conocidos o de otras asignaturas:\n- usando el apoyo de objetos, gestos e imágenes impresas o en formato digital\n- usando vocabulario aprendido y expresiones de uso frecuente (Por ejemplo: My surname is…; I’m… years old)",
+          "eje": "Expresión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 210,
+            "pagina_impresa": 210,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-12",
+          "codigo_oficial": "EN03 OA 12",
+          "descripcion": "Expresarse oralmente (en diálogos o exposiciones preparadas) para:\n- compartir información personal; por ejemplo: What’s your surname? It’s…; I have a dog\n- describir y hacer referencia a ubicación de objetos; por ejemplo: It has a long tail; It’s big; Where is the ball? It’s next to the table\n- expresar cantidades en números hasta el treinta; por ejemplo: There are twenty pencils\n- expresarse y preguntar acerca de gustos, habilidades y la vestimenta; por ejemplo: Do you like soup? Yes, I do; I like apples and bananas; Can you jump? Yes, I can; What’s he wearing? He’s wearing a jacket\n- preguntar y decir horas exactas; por ejemplo: What time is it? It’s 7:00 o’clock.",
+          "eje": "Expresión oral",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 211,
+            "pagina_impresa": 211,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        }
       ]
     },
     {
@@ -57,8 +192,42 @@
       "nombre": "Expresión escrita",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"EN3B-OA-13","codigo_oficial":"EN03 OA 13","descripcion":"Escribir (por ejemplo: copiar o completar) palabras y oraciones simples de acuerdo a un modelo, acerca de temas conocidos o de otras asignaturas.","eje":"Expresión escrita"},
-        {"id":"EN3B-OA-14","codigo_oficial":"EN03 OA 14","descripcion":"Escribir, sobre la base de imágenes, para: identificar animales, acciones, objetos y partes de la casa, ocupaciones, lugares, comida; expresar sentimientos; expresar cantidades en números hasta el veinte; describir ubicación de objetos y acciones que ocurren al momento de hablar.","eje":"Expresión escrita"}
+        {
+          "id": "EN3B-OA-13",
+          "codigo_oficial": "EN03 OA 13",
+          "descripcion": "Escribir (por ejemplo: completar o responder preguntas), de acuerdo a un modelo y con apoyo de imágenes y vocabulario dado, textos tales como oraciones, invitaciones y diálogos de dos o tres intercambios acerca de temas conocidos o de otras asignaturas.",
+          "eje": "Expresión escrita",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 212,
+            "pagina_impresa": 212,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-14",
+          "codigo_oficial": "EN03 OA 14",
+          "descripcion": "Escribir para:\n- compartir información personal; por ejemplo: What’s your surname? It’s …; I have a dog\n- describir y hacer referencia a ubicación de objetos; por ejemplo: It has a long tail; It’s big; The giraffe is tall; The book is next to the table\n- expresar gustos, habilidades, características de la vestimenta; por ejemplo: I like fruit and salad; I can jump; the tiger can’t fly; He’s wearing a green jacket\n- decir horas exactas; por ejemplo: It’s 7:00 o’clock\n- expresar cantidades en números hasta el treinta; por ejemplo: I’m ten years old; I have two dogs",
+          "eje": "Expresión escrita",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 213,
+            "pagina_impresa": 213,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        },
+        {
+          "id": "EN3B-OA-15",
+          "codigo_oficial": "EN03 OA 15",
+          "eje": "Expresión escrita",
+          "descripcion": "Planificar, escribir, revisar y publicar textos muy breves y simples, recurriendo a apoyo del docente, de imágenes, organizadores gráficos, modelos, diccionario de imágenes (picture dictionary) y de herramientas como el procesador de textos8, para demostrar conocimiento y uso del vocabulario y expresiones de uso frecuente aprendidos.",
+          "referencia_pdf": {
+            "archivo": "articles-20546_programa.pdf",
+            "pagina_pdf": 214,
+            "pagina_impresa": 214,
+            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
+          }
+        }
       ]
     }
   ]
