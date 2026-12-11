@@ -148,8 +148,8 @@ export default function PlanificadorCurricularPage() {
   )
 
   const oaOptions = useMemo(
-    () => getPlannerOAOptions(curriculumState, config.unidadId || undefined),
-    [curriculumState, config.unidadId]
+    () => getPlannerOAOptions(curriculumState, config.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(config.tiempoPlanificacion) ? undefined : config.unidadId || undefined),
+    [curriculumState, config.unidadId, config.nivel, config.tiempoPlanificacion]
   )
 
   const summary = useMemo(
@@ -192,7 +192,8 @@ export default function PlanificadorCurricularPage() {
   useEffect(() => {
     setConfig((prev) => {
       const nextUnits = getPlannerUnits({ nivel: prev.nivel, curso: prev.curso, asignatura: prev.asignatura })
-      const nextUnitId = nextUnits.find((unit) => unit.id === prev.unidadId)?.id || nextUnits[0]?.id || ""
+      const macro = prev.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(prev.tiempoPlanificacion)
+      const nextUnitId = macro ? "" : nextUnits.find((unit) => unit.id === prev.unidadId)?.id || nextUnits[0]?.id || ""
       const allowedOA = new Set(getPlannerOAOptions({ nivel: prev.nivel, curso: prev.curso, asignatura: prev.asignatura }, nextUnitId || undefined).map((oa) => oa.id))
 
       return {
@@ -201,7 +202,7 @@ export default function PlanificadorCurricularPage() {
         selectedOAIds: prev.selectedOAIds.filter((id) => allowedOA.has(id)),
       }
     })
-  }, [config.nivel, config.curso, config.asignatura])
+  }, [config.nivel, config.curso, config.asignatura, config.tiempoPlanificacion])
 
   function updateHorizon(tiempo: TiempoPlanificacion) {
     const next = getPlanningHorizonConfig(tiempo)
