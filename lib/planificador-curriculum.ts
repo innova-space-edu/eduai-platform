@@ -303,7 +303,7 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
   const program = (officialPrograms.programs as Record<string, {
     sourceUrl: string
     sourcePages?: number[]
-    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[] }>
+    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[]; sourceUnitNumber?:number; axisName?:string }>
   }>)[record.sourceFile]
   if (program) {
     const all = getOAs(state.nivel, state.curso, state.asignatura)
@@ -312,7 +312,7 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
     if (program.units.every(unit => unit.oaCodes.length > 0 && unit.oaCodes.every(code => byCode.has(code)))) {
       return program.units.map(unit => ({
         id: unit.id,
-        label: unit.name === `Unidad ${unit.number}` ? unit.name : `Unidad ${unit.number} · ${unit.name}`,
+        label: unit.axisName ? `${unit.axisName} · Unidad ${unit.sourceUnitNumber ?? unit.number} · ${unit.name}` : unit.name === `Unidad ${unit.number}` ? unit.name : `Unidad ${unit.number} · ${unit.name}`,
         oaIds: unit.oaCodes.map(code => byCode.get(code)!),
         kind: "official_program",
         sourceUrl: program.sourceUrl,
