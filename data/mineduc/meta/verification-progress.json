@@ -163,7 +163,13 @@
       "indice": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
       "portal_alternativo": "https://aprendoenlinea.mineduc.gob.cl/",
       "mapeos_adicionales": 3,
-      "estado": "parcial"
+      "estado": "parcial",
+      "recuperacion_masiva": {
+        "estado": "script_incorporado_ejecucion_pendiente",
+        "fuentes_directas_comprobadas": 11,
+        "workflow": ".github/workflows/mineduc-program-review.yml",
+        "criterio": "candidatos_no_publicados_sin_cotejo"
+      }
     }
   }
 }

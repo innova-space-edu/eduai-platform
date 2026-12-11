@@ -1,0 +1,34 @@
+name: Recuperación de programas MINEDUC (revisión)
+on:
+  pull_request:
+    paths:
+      - "scripts/discover-mineduc-programs.py"
+      - "data/mineduc/meta/program-sources.json"
+      - ".github/workflows/mineduc-program-review.yml"
+permissions:
+  contents: read
+concurrency:
+  group: mineduc-program-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check parser and install PDF tooling
+        run: |
+          python3 scripts/discover-mineduc-programs.py --self-test
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Recover official program candidates (read only)
+        run: python3 scripts/discover-mineduc-programs.py --output program-review
+      - name: Preserve review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mineduc-program-review
+          path: program-review/
+          if-no-files-found: warn
+          retention-days: 14
