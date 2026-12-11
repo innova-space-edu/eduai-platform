@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useRef, useState, type ChangeEvent } from "react"
+import { useCallback, useMemo, useRef, useState, type ChangeEvent } from "react"
 import Link from "next/link"
 import { ArrowLeft, CheckCircle2, FolderOpen, LoaderCircle, RotateCcw, Sparkles, Upload, WandSparkles } from "lucide-react"
 import UniversalLayerEditor, { prepareVisibleCreatorData } from "@/components/creator-hub/UniversalLayerEditor"
@@ -12,6 +12,8 @@ import TemplatePicker from "@/components/design/TemplatePicker"
 import { getCreatorHubFormat } from "@/components/creator-hub/catalog"
 import { getDefaultDesignTemplateId } from "@/lib/design-templates/registry"
 import { saveCreatorHubProject, updateCreatorHubProject } from "@/components/creator-hub/project-store"
+import { getAvailableAsignaturas, type NivelKey } from "@/lib/mineduc-oa"
+import { getPlannerUnits, getPlannerOAOptions } from "@/lib/planificador-curriculum"
 import type { EducationalFormat } from "@/app/api/creator/educational-document/route"
 
 const SOURCES = [
@@ -42,6 +44,16 @@ export default function EducationalDocumentCreatorPage({ format }: { format: Edu
   const [error, setError] = useState("")
   const [projectId, setProjectId] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
+  const [curriculumEnabled,setCurriculumEnabled]=useState(false)
+  const [nivel,setNivel]=useState<NivelKey>("media")
+  const [curso,setCurso]=useState("1° Medio")
+  const [asignatura,setAsignatura]=useState("")
+  const [unidadId,setUnidadId]=useState("")
+  const [oaIds,setOAIds]=useState<string[]>([])
+  const subjects=useMemo(()=>getAvailableAsignaturas(nivel,curso),[nivel,curso])
+  const curricularState=useMemo(()=>({nivel,curso,asignatura}),[nivel,curso,asignatura])
+  const units=useMemo(()=>getPlannerUnits(curricularState),[curricularState])
+  const oas=useMemo(()=>getPlannerOAOptions(curricularState,unidadId||undefined),[curricularState,unidadId])
   const fileRef = useRef<HTMLInputElement>(null)
 
   const handleFile = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -111,6 +123,7 @@ export default function EducationalDocumentCreatorPage({ format }: { format: Edu
 
   const generate = async () => {
     if (!content.trim()) return
+    if (curriculumEnabled && (!asignatura || !oaIds.length)) {setError("Selecciona la asignatura y al menos un OA para el contexto curricular.");return}
     setLoading(true)
     setError("")
     setSaved(false)
@@ -119,7 +132,7 @@ export default function EducationalDocumentCreatorPage({ format }: { format: Edu
       const response = await fetch("/api/creator/educational-document", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ format, sourceType, content, fileName, designTemplateId }),
+        body: JSON.stringify({ format, sourceType, content, fileName, designTemplateId, curriculum: curriculumEnabled ? {...curricularState,unidadId:unidadId||undefined,selectedOAIds:oaIds} : undefined }),
       })
       const payload = await response.json().catch(() => ({}))
       if (!response.ok || !payload?.output?.data) throw new Error(payload?.error || "No fue posible generar el documento.")
@@ -166,6 +179,13 @@ export default function EducationalDocumentCreatorPage({ format }: { format: Edu
               <p className="mt-1.5 text-xs leading-5 text-muted2">Selecciona una fuente. La primera versión se convertirá en bloques editables.</p>
               <div className="mt-5"><p className="text-[10px] font-black uppercase tracking-wider text-muted2">1. Fuente</p><div className="mt-2 grid grid-cols-2 gap-2">{SOURCES.map((source) => { const active = sourceType === source.id; return <button key={source.id} type="button" onClick={() => { setSourceType(source.id); setContent(""); setFileName(""); setError(""); if (fileRef.current) fileRef.current.value = "" }} className="rounded-2xl border p-2.5 text-left" style={{ background: active ? `${accentColor}0f` : "var(--bg-card-soft)", borderColor: active ? `${accentColor}45` : "var(--border-soft)" }}><span className="text-base">{source.icon}</span><p className="mt-1 text-xs font-bold" style={{ color: active ? accentColor : "var(--text-secondary)" }}>{source.label}</p><p className="mt-0.5 text-[10px] text-muted2">{source.description}</p></button> })}</div></div>
               <div className="mt-4"><p className="text-[10px] font-black uppercase tracking-wider text-muted2">2. Contenido</p>{["topic", "text", "url"].includes(sourceType) ? <textarea value={content} onChange={(event) => setContent(event.target.value)} rows={sourceType === "text" ? 10 : 6} placeholder={sourceType === "url" ? "https://ejemplo.com/fuente" : meta.placeholder} className="mt-2 w-full resize-y rounded-2xl border border-soft bg-card-soft-theme px-3.5 py-3 text-sm text-main outline-none" /> : <button type="button" onClick={() => fileRef.current?.click()} className="mt-2 w-full rounded-2xl border-2 border-dashed border-soft bg-card-soft-theme p-6 text-center"><Upload size={24} className="mx-auto text-muted2" /><span className="mt-2 block text-xs font-bold text-sub">{fileName || `Subir archivo .${sourceType}`}</span><input ref={fileRef} type="file" accept={sourceType === "pdf" ? ".pdf" : ".doc,.docx"} onChange={handleFile} className="hidden" /></button>}</div>
+              <div className="mt-4 rounded-xl border border-soft p-3"><label className="flex gap-2 text-sm font-bold text-main"><input type="checkbox" checked={curriculumEnabled} onChange={e=>setCurriculumEnabled(e.target.checked)}/> Alinear con el currículo MINEDUC</label>{curriculumEnabled && <div className="mt-3 grid gap-2">
+                <label className="text-xs text-sub">Nivel<select className="mt-1 w-full rounded-lg border border-soft bg-card-theme p-2 text-main" value={nivel} onChange={e=>{const n=e.target.value as NivelKey;setNivel(n);setCurso(n==="basica"?"1° Básico":n==="media"?"1° Medio":"NT1");setAsignatura("");setUnidadId("");setOAIds([])}}><option value="basica">Básica</option><option value="media">Media</option><option value="parvularia">Parvularia</option></select></label>
+                <label className="text-xs text-sub">Curso<select className="mt-1 w-full rounded-lg border border-soft bg-card-theme p-2 text-main" value={curso} onChange={e=>{setCurso(e.target.value);setAsignatura("");setUnidadId("");setOAIds([])}}>{(nivel==="parvularia"?["Sala cuna menor","Sala cuna mayor","Medio menor","Medio mayor","NT1","NT2"]:Array.from({length:nivel==="basica"?8:4},(_,i)=>(i+1)+"° "+(nivel==="basica"?"Básico":"Medio"))).map(c=><option key={c}>{c}</option>)}</select></label>
+                <label className="text-xs text-sub">Asignatura o núcleo<select className="mt-1 w-full rounded-lg border border-soft bg-card-theme p-2 text-main" value={asignatura} onChange={e=>{setAsignatura(e.target.value);setUnidadId("");setOAIds([])}}><option value="">Seleccionar</option>{subjects.map(a=><option key={a}>{a}</option>)}</select></label>
+                {nivel!=="parvularia"&&units.length>0&&<label className="text-xs text-sub">Unidad<select className="mt-1 w-full rounded-lg border border-soft bg-card-theme p-2 text-main" value={unidadId} onChange={e=>{setUnidadId(e.target.value);setOAIds([])}}><option value="">Todas las unidades</option>{units.map(u=><option key={u.id} value={u.id}>{u.label}</option>)}</select></label>}
+                <p className="text-xs font-semibold text-sub">OA ({oaIds.length})</p><div className="max-h-48 space-y-2 overflow-y-auto">{oas.map(o=><label key={o.id} className="flex items-start gap-2 rounded-lg border border-soft p-2 text-xs text-main"><input type="checkbox" checked={oaIds.includes(o.id)} onChange={e=>setOAIds(ids=>e.target.checked?[...ids,o.id]:ids.filter(id=>id!==o.id))}/><span><strong>{o.codigoOficial||o.id}</strong> {o.texto}</span></label>)}</div>
+              </div>}</div>
               {error && <div className="mt-4 rounded-xl border border-red-500/20 bg-red-500/5 px-3 py-2 text-xs text-red-500">{error}</div>}
             </section>
             <section className="space-y-5 rounded-3xl border border-soft bg-card-theme p-4 sm:p-5"><TemplatePicker format={format} value={designTemplateId} onChange={changeTemplate} compact /><ColorPalette value={accentColor} onChange={changeColor} /></section>
