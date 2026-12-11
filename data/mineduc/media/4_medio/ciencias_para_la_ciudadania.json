@@ -140,23 +140,41 @@
           "id": "FG-CIBS-3y4-OAC-01",
           "numero_oficial": 1,
           "eje": "Bienestar y salud",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/bienestar-salud/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/bienestar-salud/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CIBS-3y4-OAC-02",
-          "descripcion": "Investigar y comparar diversas medicinas (incluyendo la convencional, la tradicional de nuestros pueblos originarios y la complementaria alternativa), considerando su origen, conocimientos y prácticas para la resolución de problemas de salud cotidianos",
+          "descripcion": "Investigar y comparar diversas medicinas (incluyendo la convencional, la tradicional de nuestros pueblos originarios y la complementaria alternativa), considerando su origen, conocimientos y prácticas para la resolución de problemas de salud cotidianos.",
           "id": "FG-CIBS-3y4-OAC-02",
           "numero_oficial": 2,
           "eje": "Bienestar y salud",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/bienestar-salud/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/bienestar-salud/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CIBS-3y4-OAC-03",
-          "descripcion": "Analizar, a partir de evidencias, situaciones de transmisión de agentes infecciosos a nivel nacional y mundial (como virus de influenza, VIH-sida, hanta, hepatitis B, sarampión, entre otros), y evaluar críticamente posibles medidas de prevención como el uso de vacunas.",
+          "descripcion": "Analizar, a partir de evidencias, situaciones de transmisión de agentes infecciosos a nivel nacional y mundial (como virus de influenza, VIH-sida, hanta, hepatitis B, sarampión, entre otros), y evaluar críticamente posibles medidas de prevención como el uso de vacunas. Seguridad,",
           "id": "FG-CIBS-3y4-OAC-03",
           "numero_oficial": 3,
           "eje": "Bienestar y salud",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/bienestar-salud/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/bienestar-salud/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     },
@@ -171,7 +189,13 @@
           "id": "FG-CISA-3y4-OAC-01",
           "numero_oficial": 1,
           "eje": "Seguridad, prevención y autocuidado",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/seguridad-prevencion-autocuidado/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/seguridad-prevencion-autocuidado/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CISA-3y4-OAC-02",
@@ -179,7 +203,13 @@
           "id": "FG-CISA-3y4-OAC-02",
           "numero_oficial": 2,
           "eje": "Seguridad, prevención y autocuidado",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/seguridad-prevencion-autocuidado/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/seguridad-prevencion-autocuidado/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CISA-3y4-OAC-03",
@@ -187,7 +217,13 @@
           "id": "FG-CISA-3y4-OAC-03",
           "numero_oficial": 3,
           "eje": "Seguridad, prevención y autocuidado",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/seguridad-prevencion-autocuidado/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/seguridad-prevencion-autocuidado/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     },
@@ -202,7 +238,13 @@
           "id": "FG-CIAS-3y4-OAC-01",
           "numero_oficial": 1,
           "eje": "Ambiente y sostenibilidad",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ambiente-sostenibilidad/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ambiente-sostenibilidad/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 54,
+            "pagina_impresa": 52,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CIAS-3y4-OAC-02",
@@ -210,7 +252,13 @@
           "id": "FG-CIAS-3y4-OAC-02",
           "numero_oficial": 2,
           "eje": "Ambiente y sostenibilidad",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ambiente-sostenibilidad/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ambiente-sostenibilidad/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 54,
+            "pagina_impresa": 52,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CIAS-3y4-OAC-03",
@@ -218,7 +266,13 @@
           "id": "FG-CIAS-3y4-OAC-03",
           "numero_oficial": 3,
           "eje": "Ambiente y sostenibilidad",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ambiente-sostenibilidad/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ambiente-sostenibilidad/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 54,
+            "pagina_impresa": 52,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     },
@@ -233,7 +287,13 @@
           "id": "FG-CITS-3y4-OAC-01",
           "numero_oficial": 1,
           "eje": "Tecnología y sociedad",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/tecnologia-sociedad/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/tecnologia-sociedad/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 54,
+            "pagina_impresa": 52,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CITS-3y4-OAC-02",
@@ -241,7 +301,13 @@
           "id": "FG-CITS-3y4-OAC-02",
           "numero_oficial": 2,
           "eje": "Tecnología y sociedad",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/tecnologia-sociedad/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/tecnologia-sociedad/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 54,
+            "pagina_impresa": 52,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "codigo_oficial": "FG-CITS-3y4-OAC-03",
@@ -249,7 +315,13 @@
           "id": "FG-CITS-3y4-OAC-03",
           "numero_oficial": 3,
           "eje": "Tecnología y sociedad",
-          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/tecnologia-sociedad/3-medio-fg"
+          "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/tecnologia-sociedad/3-medio-fg",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 54,
+            "pagina_impresa": 52,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }

@@ -37,7 +37,13 @@
           ],
           "id": "FG-LELI-3M-OAC-01",
           "codigo_oficial": "FG-LELI-3M-OAC-01",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 96,
+            "pagina_impresa": 94,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
@@ -49,7 +55,13 @@
           ],
           "id": "FG-LELI-3M-OAC-02",
           "codigo_oficial": "FG-LELI-3M-OAC-02",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 96,
+            "pagina_impresa": 94,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
@@ -61,11 +73,17 @@
           ],
           "id": "FG-LELI-3M-OAC-03",
           "codigo_oficial": "FG-LELI-3M-OAC-03",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 96,
+            "pagina_impresa": 94,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 4,
-          "descripcion": "Analizar críticamente los géneros discursivos surgidos en diversas comunidades digitales (post, tweet, fotografías y videos, comentarios en foros, memes, etc.), considerando:\n- Influencia del contexto sociocultural.\n- Intereses, motivaciones, características y temas compartidos por los participantes de la comunidad.\n- Posicionamiento de los enunciadores frente a los temas y el rol que asumen ante la audiencia.\n- Modos de razonamiento y calidad de la evidencia para sostener opiniones.\n- Problemas éticos asociados a la participación: difusión de información, formas de acoso, descalificación o discriminación, sus alcances y consecuencias.",
+          "descripcion": "Analizar críticamente los géneros discursivos surgidos en diversas comunidades digitales (post, tweet, fotografías y videos, comentarios en foros, memes, etc.), considerando:\n- Influencia del contexto sociocultural.\n- Intereses, motivaciones, características y temas compartidos por los participantes de la comunidad.\n- Posicionamiento de los enunciadores frente a los temas y el rol que asumen ante la audiencia.\n- Modos de razonamiento y calidad de la evidencia para sostener opiniones.\n- Problemas éticos asociados a la participación: difusión de información, formas de acoso, descalificación o discriminación; sus alcances y consecuencias.",
           "eje": "Comprensión",
           "referencia_lineas": [
             1134,
@@ -73,11 +91,17 @@
           ],
           "id": "FG-LELI-3M-OAC-04",
           "codigo_oficial": "FG-LELI-3M-OAC-04",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 96,
+            "pagina_impresa": 94,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 5,
-          "descripcion": "Evaluar los recursos lingüísticos y no lingüísticos (visuales, sonoros y gestuales) al comprender textos, considerando su incidencia en el posicionamiento frente al tema, en los roles y actitudes asumidos ante la audiencia*, y la forma en que dichos recursos se combinan para construir el sentido del discurso. * Por ejemplo: léxico valorativo, uso de deícticos, uso de verbos, construcciones oracionales, puntuación, etc.",
+          "descripcion": "Evaluar los recursos lingüísticos y no lingüísticos (visuales, sonoros y gestuales) al comprender textos, considerando su incidencia en el posicionamiento frente al tema, en los roles y actitudes asumidos ante la audiencia*, y la forma en que dichos recursos se combinan para construir el sentido del discurso.",
           "eje": "Comprensión",
           "referencia_lineas": [
             1144,
@@ -85,7 +109,16 @@
           ],
           "id": "FG-LELI-3M-OAC-05",
           "codigo_oficial": "FG-LELI-3M-OAC-05",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 97,
+            "pagina_impresa": 95,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          },
+          "notas_referencia_pdf": [
+            "*Por ejemplo: léxico valorativo, uso de deícticos, uso de verbos, construcciones oracionales, puntuación, etc."
+          ]
         }
       ]
     },
@@ -97,7 +130,7 @@
       "oa": [
         {
           "numero_oficial": 6,
-          "descripcion": "Producir textos (orales, escritos o audiovisuales) coherentes y cohesionados, para comunicar sus análisis e interpretaciones de textos, desarrollar posturas sobre temas, explorar creativamente con el lenguaje, entre otros propósitos:\n- Aplicando un proceso de escritura* según sus propósitos, el género discursivo seleccionado, el tema y la audiencia.\n- Adecuando el texto a las convenciones del género y a las características de la audiencia (conocimientos, intereses, convenciones culturales). *El proceso de escritura incluye las etapas de planificación, elaboración, edición y revisión.",
+          "descripcion": "Producir textos (orales, escritos o audiovisuales) coherentes y cohesionados, para comunicar sus análisis e interpretaciones de textos, desarrollar posturas sobre temas, explorar creativamente con el lenguaje, entre otros propósitos:\n- Aplicando un proceso de escritura* según sus propósitos, el género discursivo seleccionado, el tema y la audiencia.\n- Adecuando el texto a las convenciones del género y a las características de la audiencia (conocimientos, intereses, convenciones culturales).",
           "eje": "Producción",
           "referencia_lineas": [
             1149,
@@ -105,11 +138,20 @@
           ],
           "id": "FG-LELI-3M-OAC-06",
           "codigo_oficial": "FG-LELI-3M-OAC-06",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 97,
+            "pagina_impresa": 95,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          },
+          "notas_referencia_pdf": [
+            "*El proceso de escritura incluye las etapas de planificación, elaboración, edición y revisión."
+          ]
         },
         {
           "numero_oficial": 7,
-          "descripcion": "Usar los recursos lingüísticos y no lingüísticos (visuales, sonoros y gestuales) al producir textos, considerando su incidencia en el posicionamiento frente al tema, en los roles y actitudes asumidos ante la audiencia*, y la forma en que dichos recursos se combinan para construir el sentido del discurso. *Por ejemplo: léxico valorativo, uso de deícticos, uso de verbos, construcciones oracionales, puntuación, etc.",
+          "descripcion": "Usar los recursos lingüísticos y no lingüísticos (visuales, sonoros y gestuales) al producir textos, considerando su incidencia en el posicionamiento frente al tema, en los roles y actitudes asumidos ante la audiencia*, y la forma en que dichos recursos se combinan para construir el sentido del discurso.",
           "eje": "Producción",
           "referencia_lineas": [
             1156,
@@ -117,7 +159,16 @@
           ],
           "id": "FG-LELI-3M-OAC-07",
           "codigo_oficial": "FG-LELI-3M-OAC-07",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 97,
+            "pagina_impresa": 95,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          },
+          "notas_referencia_pdf": [
+            "*Por ejemplo: léxico valorativo, uso de deícticos, uso de verbos, construcciones oracionales, puntuación, etc."
+          ]
         },
         {
           "numero_oficial": 8,
@@ -129,7 +180,13 @@
           ],
           "id": "FG-LELI-3M-OAC-08",
           "codigo_oficial": "FG-LELI-3M-OAC-08",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 97,
+            "pagina_impresa": 95,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     },
@@ -149,7 +206,13 @@
           ],
           "id": "FG-LELI-3M-OAC-09",
           "codigo_oficial": "FG-LELI-3M-OAC-09",
-          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078"
+          "source_url": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 98,
+            "pagina_impresa": 96,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }
