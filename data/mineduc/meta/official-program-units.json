@@ -5798,6 +5798,2930 @@
           "estimatedWeeks": 10
         }
       ]
+    },
+    "data/mineduc/basica/7_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34981_programa.pdf",
+      "sourceSha256": "ea1a8cfad2d4e8aa8836ebf6e3ed56f50a2d9123fb0c6091baa4daee07f6a384",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Crecimiento personal",
+          "oaCodes": [
+            "OR07 OA 01",
+            "OR07 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Bienestar y autocuidado",
+          "oaCodes": [
+            "OR07 OA 03",
+            "OR07 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Relaciones interpersonales",
+          "oaCodes": [
+            "OR07 OA 05",
+            "OR07 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Pertenencia y participación democrática",
+          "oaCodes": [
+            "OR07 OA 07",
+            "OR07 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            57
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "Gestión y proyección del aprendizaje",
+          "oaCodes": [
+            "OR07 OA 09",
+            "OR07 OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58
+          ],
+          "estimatedHours": 7
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34982_programa.pdf",
+      "sourceSha256": "6c8f60cfd1bac333d66d2112420ee341340589fcdec4f4fdc29093858cea459f",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Crecimiento personal",
+          "oaCodes": [
+            "OR08 OA 01",
+            "OR08 OA 02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Bienestar y autocuidado",
+          "oaCodes": [
+            "OR08 OA 03",
+            "OR08 OA 04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Relaciones interpersonales",
+          "oaCodes": [
+            "OR08 OA 05",
+            "OR08 OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Pertenencia y participación democrática",
+          "oaCodes": [
+            "OR08 OA 07",
+            "OR08 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            57
+          ],
+          "estimatedHours": 7
+        },
+        {
+          "id": "programa-u5",
+          "number": 5,
+          "name": "Gestión y proyección del aprendizaje",
+          "oaCodes": [
+            "OR08 OA 09",
+            "OR08 OA 10"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58
+          ],
+          "estimatedHours": 6
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/estetica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140064_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "5840bedcfbde0acca5b8c592a7fd9b759e9ae4a2fb2a036fd2223507c3a37f35",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-01",
+            "FI-ESTE-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-03",
+            "FI-ESTE-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "b",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-04",
+            "FI-ESTE-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-07"
+          ],
+          "skillLetters": [
+            "b",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/estetica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140064_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "5840bedcfbde0acca5b8c592a7fd9b759e9ae4a2fb2a036fd2223507c3a37f35",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-01",
+            "FI-ESTE-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-03",
+            "FI-ESTE-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "b",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-04",
+            "FI-ESTE-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FI-ESTE-3y4-OAC-07"
+          ],
+          "skillLetters": [
+            "b",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/filosofia_politica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140115_programa.pdf",
+      "sourceSha256": "b4cb1947462a7e21226271212bb356788198a57e3f11f0db68a8ef18414fbcea",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-01",
+            "FI-FIPO-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-03",
+            "FI-FIPO-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-02",
+            "FI-FIPO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-02",
+            "FI-FIPO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/filosofia_politica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140115_programa.pdf",
+      "sourceSha256": "b4cb1947462a7e21226271212bb356788198a57e3f11f0db68a8ef18414fbcea",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-01",
+            "FI-FIPO-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-03",
+            "FI-FIPO-3y4-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-02",
+            "FI-FIPO-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FI-FIPO-3y4-OAC-02",
+            "FI-FIPO-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/seminario_de_filosofia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140117_programa.pdf",
+      "sourceSha256": "9495ed6dcd19c12d81443cf7c340e2d7ccbcc8bd7fc21e107f017fddc95308a8",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "b"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-03",
+            "FI-SEFI-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "c"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "d"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/seminario_de_filosofia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140117_programa.pdf",
+      "sourceSha256": "9495ed6dcd19c12d81443cf7c340e2d7ccbcc8bd7fc21e107f017fddc95308a8",
+      "sourcePages": [
+        32,
+        33
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-02"
+          ],
+          "skillLetters": [
+            "a"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-01"
+          ],
+          "skillLetters": [
+            "b"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-03",
+            "FI-SEFI-3y4-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "c"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FI-SEFI-3y4-OAC-05"
+          ],
+          "skillLetters": [
+            "d"
+          ],
+          "sourcePages": [
+            32,
+            33
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/filosofia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140127_programa.pdf",
+      "sourceSha256": "eb03515261e5220d6a41a692a844818687b20ab15ef514c393b844f52db89545",
+      "sourcePages": [
+        30,
+        31
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-FILO-3M-OAC-01",
+            "FG-FILO-3M-OAC-06"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-FILO-3M-OAC-02",
+            "FG-FILO-3M-OAC-03"
+          ],
+          "skillLetters": [
+            "b",
+            "d"
+          ],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-FILO-3M-OAC-02",
+            "FG-FILO-3M-OAC-04"
+          ],
+          "skillLetters": [
+            "a",
+            "b"
+          ],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-FILO-3M-OAC-05",
+            "FG-FILO-3M-OAC-06"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            30,
+            31
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/filosofia.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/articles-140125_programa.pdf",
+      "sourceSha256": "e6bc5a8ff122ee09d00968c5bf7947150e2946519a83a84c618e155752778cd0",
+      "sourcePages": [
+        31,
+        32
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-FILO-4M-OAC-01"
+          ],
+          "skillLetters": [
+            "b",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-FILO-4M-OAC-02",
+            "FG-FILO-4M-OAC-04"
+          ],
+          "skillLetters": [
+            "c",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-FILO-4M-OAC-03",
+            "FG-FILO-4M-OAC-04"
+          ],
+          "skillLetters": [
+            "b",
+            "c"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-FILO-4M-OAC-05"
+          ],
+          "skillLetters": [
+            "a",
+            "d"
+          ],
+          "sourcePages": [
+            31,
+            32
+          ],
+          "estimatedWeeks": 11
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/ciencias_del_ejercicio_fisico_y_deportivo.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140163_programa.pdf",
+      "sourceSha256": "55cea3bf2b7499fae37739a1eba9eb33bdf9ed70194dcdad5bdd613556a8a8c5",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-03",
+            "EF-CEFD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/ciencias_del_ejercicio_fisico_y_deportivo.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140163_programa.pdf",
+      "sourceSha256": "55cea3bf2b7499fae37739a1eba9eb33bdf9ed70194dcdad5bdd613556a8a8c5",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-03",
+            "EF-CEFD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF-CEFD-3y4-OAC-01",
+            "EF-CEFD-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/promocion_de_estilos_de_vida_activos_y_saludables.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140159_programa.pdf",
+      "sourceSha256": "78ee5f997460eb0e21c5a610fc8f79af6807050098a9f08d015a81c5de4cd483",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-01",
+            "EF-PVAS-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-03",
+            "EF-PVAS-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-01",
+            "EF-PVAS-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-01",
+            "EF-PVAS-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/promocion_de_estilos_de_vida_activos_y_saludables.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140159_programa.pdf",
+      "sourceSha256": "78ee5f997460eb0e21c5a610fc8f79af6807050098a9f08d015a81c5de4cd483",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-01",
+            "EF-PVAS-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-03",
+            "EF-PVAS-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-01",
+            "EF-PVAS-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF-PVAS-3y4-OAC-01",
+            "EF-PVAS-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/expresion_corporal.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140165_programa.pdf",
+      "sourceSha256": "d8feac37350c1810f1dec94d9604e04c5a4390740cf7fa7413709cd6a05515cc",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-01",
+            "EF-EXCO-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-03",
+            "EF-EXCO-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-02",
+            "EF-EXCO-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-01",
+            "EF-EXCO-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/expresion_corporal.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140165_programa.pdf",
+      "sourceSha256": "d8feac37350c1810f1dec94d9604e04c5a4390740cf7fa7413709cd6a05515cc",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-01",
+            "EF-EXCO-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-03",
+            "EF-EXCO-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-02",
+            "EF-EXCO-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF-EXCO-3y4-OAC-01",
+            "EF-EXCO-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/chile_y_la_region_latinoamericana.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140161_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "89d9e4014fcb7ae16f157b13a3c68c167b02d6b2d2c8090bc8e3d215fa1c36d1",
+      "sourcePages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-01",
+            "FG-CHLA-3y4-OAC-02",
+            "FG-CHLA-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-05",
+            "FG-CHLA-3y4-OAC-06",
+            "FG-CHLA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-01",
+            "FG-CHLA-3y4-OAC-04",
+            "FG-CHLA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-01",
+            "FG-CHLA-3y4-OAC-03",
+            "FG-CHLA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            36
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/chile_y_la_region_latinoamericana.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140161_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "89d9e4014fcb7ae16f157b13a3c68c167b02d6b2d2c8090bc8e3d215fa1c36d1",
+      "sourcePages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-01",
+            "FG-CHLA-3y4-OAC-02",
+            "FG-CHLA-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-05",
+            "FG-CHLA-3y4-OAC-06",
+            "FG-CHLA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-01",
+            "FG-CHLA-3y4-OAC-04",
+            "FG-CHLA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-CHLA-3y4-OAC-01",
+            "FG-CHLA-3y4-OAC-03",
+            "FG-CHLA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            36
+          ],
+          "estimatedWeeks": 10
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/geografia_territorio_y_desafios_socioambientales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140123_programa.pdf",
+      "sourceSha256": "ce4ec01f8898698fd1cd4a9e45c62032a0c6b096d98edb32f060a848179ed2b2",
+      "sourcePages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-01",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-02",
+            "HI-GTYD-3y4-OAC-03",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-03",
+            "HI-GTYD-3y4-OAC-04",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-03",
+            "HI-GTYD-3y4-OAC-05",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            36
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/geografia_territorio_y_desafios_socioambientales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140123_programa.pdf",
+      "sourceSha256": "ce4ec01f8898698fd1cd4a9e45c62032a0c6b096d98edb32f060a848179ed2b2",
+      "sourcePages": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-01",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-02",
+            "HI-GTYD-3y4-OAC-03",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-03",
+            "HI-GTYD-3y4-OAC-04",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI-GTYD-3y4-OAC-03",
+            "HI-GTYD-3y4-OAC-05",
+            "HI-GTYD-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            36
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/educacion_fisica_y_salud_1.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Ed%20Fisica%20y%20Salud%201-%203%C2%B04%C2%B0M.pdf",
+      "sourceSha256": "260b20d84215be9da0d11bb18465415b54cd10f44bf6952c92a1eaaaa0c8ced5",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-01",
+            "FG-EFS1-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-01",
+            "FG-EFS1-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-01",
+            "FG-EFS1-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-04",
+            "FG-EFS1-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/educacion_fisica_y_salud_1.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Ed%20Fisica%20y%20Salud%201-%203%C2%B04%C2%B0M.pdf",
+      "sourceSha256": "260b20d84215be9da0d11bb18465415b54cd10f44bf6952c92a1eaaaa0c8ced5",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-01",
+            "FG-EFS1-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-01",
+            "FG-EFS1-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-01",
+            "FG-EFS1-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-EFS1-3y4-OAC-04",
+            "FG-EFS1-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/educacion_fisica_y_salud_2.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140157_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "7ed991f0ab6fc5bca2616e29e77a1806885d341987ac2f0a94de4889061da1b9",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/educacion_fisica_y_salud_2.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140157_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "7ed991f0ab6fc5bca2616e29e77a1806885d341987ac2f0a94de4889061da1b9",
+      "sourcePages": [
+        28,
+        29
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-02"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-EFS2-3y4-OAC-01",
+            "FG-EFS2-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            28,
+            29
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140144_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "1df966a0adb3ba6d6ae9c814a31e43df486ed7b8c1cb24c6f863b3f38817801a",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-01",
+            "FG-ARTE-3y4-OAC-02",
+            "FG-ARTE-3y4-OAC-04",
+            "FG-ARTE-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-03",
+            "FG-ARTE-3y4-OAC-04",
+            "FG-ARTE-3y4-OAC-05",
+            "FG-ARTE-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-02",
+            "FG-ARTE-3y4-OAC-04",
+            "FG-ARTE-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-06",
+            "FG-ARTE-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 5
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140144_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "1df966a0adb3ba6d6ae9c814a31e43df486ed7b8c1cb24c6f863b3f38817801a",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-01",
+            "FG-ARTE-3y4-OAC-02",
+            "FG-ARTE-3y4-OAC-04",
+            "FG-ARTE-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-03",
+            "FG-ARTE-3y4-OAC-04",
+            "FG-ARTE-3y4-OAC-05",
+            "FG-ARTE-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-02",
+            "FG-ARTE-3y4-OAC-04",
+            "FG-ARTE-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-ARTE-3y4-OAC-06",
+            "FG-ARTE-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 5
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/artes_visuales_audiovisuales_y_multimediales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140148_programa.pdf",
+      "sourceSha256": "44ec23382a547994c905730f585d53e23a64f3cdc58a3ffc5c109133e7f846bd",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-01",
+            "AR-AVAM-3y4-OAC-02",
+            "AR-AVAM-3y4-OAC-04",
+            "AR-AVAM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-02",
+            "AR-AVAM-3y4-OAC-04",
+            "AR-AVAM-3y4-OAC-05",
+            "AR-AVAM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-01",
+            "AR-AVAM-3y4-OAC-02",
+            "AR-AVAM-3y4-OAC-04",
+            "AR-AVAM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-03",
+            "AR-AVAM-3y4-OAC-06",
+            "AR-AVAM-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/artes_visuales_audiovisuales_y_multimediales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140148_programa.pdf",
+      "sourceSha256": "44ec23382a547994c905730f585d53e23a64f3cdc58a3ffc5c109133e7f846bd",
+      "sourcePages": [
+        35,
+        36,
+        37
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-01",
+            "AR-AVAM-3y4-OAC-02",
+            "AR-AVAM-3y4-OAC-04",
+            "AR-AVAM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-02",
+            "AR-AVAM-3y4-OAC-04",
+            "AR-AVAM-3y4-OAC-05",
+            "AR-AVAM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-01",
+            "AR-AVAM-3y4-OAC-02",
+            "AR-AVAM-3y4-OAC-04",
+            "AR-AVAM-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ]
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-AVAM-3y4-OAC-03",
+            "AR-AVAM-3y4-OAC-06",
+            "AR-AVAM-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36,
+            37
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/creacion_y_composicion_musical.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140150_programa.pdf",
+      "sourceSha256": "c1a785721ed3816c08000375a6f1850d3da2b9f14aa6e426f150c18fdb2ff12c",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-04",
+            "AR-CCMU-3y4-OAC-05",
+            "AR-CCMU-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-01",
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-01",
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-03",
+            "AR-CCMU-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/creacion_y_composicion_musical.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140150_programa.pdf",
+      "sourceSha256": "c1a785721ed3816c08000375a6f1850d3da2b9f14aa6e426f150c18fdb2ff12c",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-04",
+            "AR-CCMU-3y4-OAC-05",
+            "AR-CCMU-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-01",
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-01",
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-CCMU-3y4-OAC-02",
+            "AR-CCMU-3y4-OAC-03",
+            "AR-CCMU-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/danza.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140149_programa.pdf",
+      "sourceSha256": "5d866e06dac4805b53cc243ea4d4ac78788e50ecf4cd9632000f1e321ffc19ae",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-01",
+            "FG-DANZ-3y4-OAC-02",
+            "FG-DANZ-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-01",
+            "FG-DANZ-3y4-OAC-02",
+            "FG-DANZ-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-03",
+            "FG-DANZ-3y4-OAC-04",
+            "FG-DANZ-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-05",
+            "FG-DANZ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 7
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/danza.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140149_programa.pdf",
+      "sourceSha256": "5d866e06dac4805b53cc243ea4d4ac78788e50ecf4cd9632000f1e321ffc19ae",
+      "sourcePages": [
+        33,
+        34
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-01",
+            "FG-DANZ-3y4-OAC-02",
+            "FG-DANZ-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-01",
+            "FG-DANZ-3y4-OAC-02",
+            "FG-DANZ-3y4-OAC-03"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-03",
+            "FG-DANZ-3y4-OAC-04",
+            "FG-DANZ-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-DANZ-3y4-OAC-05",
+            "FG-DANZ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            33,
+            34
+          ],
+          "estimatedWeeks": 7
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/diseno_y_arquitectura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140152_programa.pdf",
+      "sourceSha256": "7159249b6615cbc9bb4015e93041aef097b58999847c614d6700ce75b966a920",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-01",
+            "AR-DARQ-3y4-OAC-04",
+            "AR-DARQ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 6
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-01",
+            "AR-DARQ-3y4-OAC-02",
+            "AR-DARQ-3y4-OAC-05",
+            "AR-DARQ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-02",
+            "AR-DARQ-3y4-OAC-05",
+            "AR-DARQ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-03",
+            "AR-DARQ-3y4-OAC-06",
+            "AR-DARQ-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 11
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/diseno_y_arquitectura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140152_programa.pdf",
+      "sourceSha256": "7159249b6615cbc9bb4015e93041aef097b58999847c614d6700ce75b966a920",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-01",
+            "AR-DARQ-3y4-OAC-04",
+            "AR-DARQ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 6
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-01",
+            "AR-DARQ-3y4-OAC-02",
+            "AR-DARQ-3y4-OAC-05",
+            "AR-DARQ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-02",
+            "AR-DARQ-3y4-OAC-05",
+            "AR-DARQ-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 11
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-DARQ-3y4-OAC-03",
+            "AR-DARQ-3y4-OAC-06",
+            "AR-DARQ-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 11
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140151_programa.pdf",
+      "sourceSha256": "038eac29d6f794f4ecf96ea56ff09253149fe958f3dc34ea6903b006153f7ed8",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-01",
+            "FG-MUSI-3y4-OAC-04",
+            "FG-MUSI-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-02",
+            "FG-MUSI-3y4-OAC-03",
+            "FG-MUSI-3y4-OAC-04",
+            "FG-MUSI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-01",
+            "FG-MUSI-3y4-OAC-02",
+            "FG-MUSI-3y4-OAC-03",
+            "FG-MUSI-3y4-OAC-04",
+            "FG-MUSI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-03",
+            "FG-MUSI-3y4-OAC-06",
+            "FG-MUSI-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/musica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140151_programa.pdf",
+      "sourceSha256": "038eac29d6f794f4ecf96ea56ff09253149fe958f3dc34ea6903b006153f7ed8",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año: distribución de OA; habilidades e indicadores no certificados exhaustivamente",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-01",
+            "FG-MUSI-3y4-OAC-04",
+            "FG-MUSI-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-02",
+            "FG-MUSI-3y4-OAC-03",
+            "FG-MUSI-3y4-OAC-04",
+            "FG-MUSI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-01",
+            "FG-MUSI-3y4-OAC-02",
+            "FG-MUSI-3y4-OAC-03",
+            "FG-MUSI-3y4-OAC-04",
+            "FG-MUSI-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-MUSI-3y4-OAC-03",
+            "FG-MUSI-3y4-OAC-06",
+            "FG-MUSI-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
     }
   }
 }
