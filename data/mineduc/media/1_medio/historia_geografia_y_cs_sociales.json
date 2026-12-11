@@ -29,7 +29,13 @@
         3739
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-a",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 204,
+        "pagina_impresa": 202,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "b",
@@ -40,7 +46,13 @@
         3741
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-b",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 204,
+        "pagina_impresa": 202,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "c",
@@ -51,7 +63,13 @@
         3743
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-c",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 204,
+        "pagina_impresa": 202,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "d",
@@ -62,7 +80,13 @@
         3744
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-d",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 204,
+        "pagina_impresa": 202,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "e",
@@ -95,7 +119,13 @@
         3757
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-g",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 204,
+        "pagina_impresa": 202,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "h",
@@ -106,7 +136,13 @@
         3758
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-h",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 204,
+        "pagina_impresa": 202,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "i",
@@ -139,7 +175,13 @@
         3795
       ],
       "id": "1-historia_geografia_y_cs_sociales-OAH-k",
-      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+      "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "referencia_pdf": {
+        "archivo": "articles-37136_bases.pdf",
+        "pagina_pdf": 205,
+        "pagina_impresa": 203,
+        "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+      }
     },
     {
       "numero_oficial": "l",
@@ -174,7 +216,7 @@
       "oa": [
         {
           "numero_oficial": 1,
-          "descripcion": "Explicar las ideas republicanas y liberales y su relación con las transformaciones políticas y económicas de América y Europa durante el siglo XIX, considerando, por ejemplo, el parlamentarismo como modelo de representatividad, el constitucionalismo, el movimiento abolicionista, la libre asociación, el libre mercado, la ampliación de la ciudadanía, entre otros.",
+          "descripcion": "Explicar las ideas republicanas y liberales y su relación con las transformaciones políticas y económicas de América y de Europa durante el siglo XIX, considerando, por ejemplo, el parlamentarismo como modelo de representatividad, el constitucionalismo, el movimiento abolicionista, la libre asociación, el libre mercado, la ampliación de la ciudadanía, entre otros.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3804,
@@ -182,11 +224,17 @@
           ],
           "id": "HI1M-OA-01",
           "codigo_oficial": "HI1M OA 01",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 205,
+            "pagina_impresa": 203,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
-          "descripcion": "Caracterizar la cultura burguesa, su ideal de vida y valores durante el siglo XIX (ej., modelo de familia, roles de género, ética del trabajo, entre otros), y explicar el protagonismo de la burguesía en las principales transformaciones políticas, sociales y económicas del período.",
+          "descripcion": "Caracterizar la cultura burguesa, su ideal de vida y valores durante el siglo XIX (por ejemplo, modelo de familia, roles de género, ética del trabajo, entre otros), y explicar el protagonismo de la burguesía en las principales transformaciones políticas, sociales y económicas del período.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3805,
@@ -194,7 +242,13 @@
           ],
           "id": "HI1M-OA-02",
           "codigo_oficial": "HI1M OA 02",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 205,
+            "pagina_impresa": 203,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 3,
@@ -218,7 +272,13 @@
           ],
           "id": "HI1M-OA-04",
           "codigo_oficial": "HI1M OA 04",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 5,
@@ -230,7 +290,13 @@
           ],
           "id": "HI1M-OA-05",
           "codigo_oficial": "HI1M OA 05",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 6,
@@ -242,11 +308,17 @@
           ],
           "id": "HI1M-OA-06",
           "codigo_oficial": "HI1M OA 06",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 7,
-          "descripcion": "Analizar el impacto de la Primera Guerra Mundial en la sociedad civil, considerando la movilización general, el cambio en la forma y la percepción de la guerra y la entrada masiva de la mujer al mundo laboral y al espacio público, y evaluar sus consecuencias en el orden geopolítico mundial (por ejemplo, en el rediseño del mapa de Europa, en el surgimiento de la URSS, en la creciente influencia de Estados Unidos y en la crisis de la idea de progreso del siglo XIX). El desafío de consolidar el orden republicano y la idea de Nación: Chile en el siglo XIX",
+          "descripcion": "Analizar el impacto de la Primera Guerra Mundial en la sociedad civil, considerando la movilización general, el cambio en la forma y la percepción de la guerra y la entrada masiva de la mujer al mundo laboral y al espacio público, y evaluar sus consecuencias en el orden geopolítico mundial (por ejemplo, en el rediseño del mapa de Europa, en el surgimiento de la URSS, en la creciente influencia de Estados Unidos y en la crisis de la idea de progreso del siglo XIX).",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3812,
@@ -254,7 +326,13 @@
           ],
           "id": "HI1M-OA-07",
           "codigo_oficial": "HI1M OA 07",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 8,
@@ -266,11 +344,17 @@
           ],
           "id": "HI1M-OA-08",
           "codigo_oficial": "HI1M OA 08",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 9,
-          "descripcion": "Caracterizar la consolidación de la República en Chile, considerando la defensa del territorio nacional, el voto censitario, la institucionalización del debate político (por ejemplo, la estructuración del sistema de partidos, la discusión parlamentaria, la prensa política, etc.), y la persistencia de conflictos como la crítica al centralismo y el debate sobre las atribuciones del Ejecutivo y del Legislativo.",
+          "descripcion": "Caracterizar la consolidación de la República en Chile, considerando la defensa del territorio nacional, el voto censitario, la institucionalización del debate político (por ejemplo, la estructuración del sistema de partidos, la discusión parlamentaria, la prensa política, etc.) y la persistencia de conflictos como la crítica al centralismo y el debate sobre las atribuciones del Ejecutivo y del Legislativo.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3816,
@@ -278,7 +362,13 @@
           ],
           "id": "HI1M-OA-09",
           "codigo_oficial": "HI1M OA 09",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 10,
@@ -290,7 +380,13 @@
           ],
           "id": "HI1M-OA-10",
           "codigo_oficial": "HI1M OA 10",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 206,
+            "pagina_impresa": 204,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 11,
@@ -314,11 +410,17 @@
           ],
           "id": "HI1M-OA-12",
           "codigo_oficial": "HI1M OA 12",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 13,
-          "descripcion": "Describir el proceso de ocupación de Valdivia, Llanquihue, Chiloé y el Estrecho de Magallanes, y analizar su importancia estratégica para el Estado, destacando el rol de la inmigración europea y las relaciones con los pueblos originarios que habitaban esos lugares.",
+          "descripcion": "Describir el proceso de ocupación de Valdivia, Llanquihue, Chiloé y el estrecho de Magallanes, y analizar su importancia estratégica para el Estado, destacando el rol de la inmigración europea y las relaciones con los pueblos originarios que habitaban esos lugares.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3822,
@@ -326,7 +428,13 @@
           ],
           "id": "HI1M-OA-13",
           "codigo_oficial": "HI1M OA 13",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 14,
@@ -338,7 +446,13 @@
           ],
           "id": "HI1M-OA-14",
           "codigo_oficial": "HI1M OA 14",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 15,
@@ -362,11 +476,17 @@
           ],
           "id": "HI1M-OA-16",
           "codigo_oficial": "HI1M OA 16",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 17,
-          "descripcion": "Caracterizar las principales transformaciones generadas por las riquezas del salitre, reconociendo el crecimiento del ingreso fiscal, de los distintos sectores productivos, y de las inversiones públicas en infraestructura y en educación.",
+          "descripcion": "Caracterizar las principales transformaciones generadas por las riquezas del salitre, reconociendo el crecimiento del ingreso fiscal de los distintos sectores productivos y de las inversiones públicas en infraestructura y en educación.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3828,
@@ -374,7 +494,13 @@
           ],
           "id": "HI1M-OA-17",
           "codigo_oficial": "HI1M OA 17",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 18,
@@ -390,7 +516,7 @@
         },
         {
           "numero_oficial": 19,
-          "descripcion": "Explicar el problema económico de la escasez y las necesidades ilimitadas con ejemplos de la vida cotidiana, y de las relaciones económicas (por ejemplo, compra y venta de bienes y servicios, pago de remuneraciones y de impuestos, importaciones-exportaciones) que se dan entre los distintos agentes (personas, familias, empresas, Estado y resto del mundo).",
+          "descripcion": "Explicar el problema económico de la escasez y las necesidades ilimitadas con ejemplos de la vida cotidiana, y de las relaciones económicas (por ejemplo, compra y venta de bienes y servicios, pago de remuneraciones y de impuestos, importaciones-exportacione s) que se dan entre los distintos agentes (personas, familias, empresas, Estado y resto del mundo).",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3832,
@@ -398,7 +524,13 @@
           ],
           "id": "HI1M-OA-19",
           "codigo_oficial": "HI1M OA 19",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 20,
@@ -410,11 +542,17 @@
           ],
           "id": "HI1M-OA-20",
           "codigo_oficial": "HI1M OA 20",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 207,
+            "pagina_impresa": 205,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 21,
-          "descripcion": "Caracterizar algunos instrumentos financieros de inversión y ahorro como préstamos, líneas y tarjetas de crédito, libretas de ahorro, cajas vecinas, acciones en la bolsa, previsión, entre otros, y evaluar los riesgos y beneficios que se derivan de su uso.",
+          "descripcion": "Caracterizar algunos instrumentos financieros de inversión y ahorro, como préstamos, líneas y tarjetas de crédito, libretas de ahorro, cajas vecinas, acciones en la bolsa, previsión, entre otros, y evaluar los riesgos y beneficios que se derivan de su uso.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3834,
@@ -422,7 +560,13 @@
           ],
           "id": "HI1M-OA-21",
           "codigo_oficial": "HI1M OA 21",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 206,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 22,
@@ -438,7 +582,7 @@
         },
         {
           "numero_oficial": 23,
-          "descripcion": "Explicar que los problemas de una sociedad generan distintas respuestas políticas, ejemplificando a través de las posturas que surgieron frente a la \"cuestión social\" (por ejemplo, liberalismo, socialismo, anarquismo, comunismo y socialcristianismo) y de otras situaciones conflictivas de la actualidad.",
+          "descripcion": "Explicar que los problemas de una sociedad generan distintas respuestas políticas, ejemplificando mediante las posturas que surgieron frente a la “cuestión social” (por ejemplo, liberalismo, socialismo, anarquismo, comunismo y socialcristianismo) y de otras situaciones conflictivas de la actualidad.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3839,
@@ -446,11 +590,17 @@
           ],
           "id": "HI1M-OA-23",
           "codigo_oficial": "HI1M OA 23",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 206,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 24,
-          "descripcion": "Evaluar a través del uso de fuentes, las relaciones de conflicto y convivencia con los pueblos indígenas (Aymará, Colla, Rapa Nui, Mapuche, Quechua, Atacameño, Kawéskar, Yagán, Diaguita), tanto en el pasado como en el presente, y reflexionar sobre el valor de la diversidad cultural en nuestra sociedad.",
+          "descripcion": "Evaluar, por medio del uso de fuentes, las relaciones de conflicto y convivencia con los pueblos indígenas (aymara, colla, rapa nui, mapuche, quechua, atacameño, kawéskar, yagán, diaguita), tanto en el pasado como en el presente, y reflexionar sobre el valor de la diversidad cultural en nuestra sociedad.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3840,
@@ -458,11 +608,17 @@
           ],
           "id": "HI1M-OA-24",
           "codigo_oficial": "HI1M OA 24",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 206,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 25,
-          "descripcion": "Analizar el impacto del proceso de industrialización en el medio ambiente y su proyección en el presente, y relacionarlo con el debate actual en torno a la necesidad de lograr un desarrollo sostenible.",
+          "descripcion": "Analizar el impacto del proceso de industrialización en el medioambiente y su proyección en el presente, y relacionarlo con el debate actual en torno a la necesidad de lograr un desarrollo sostenible.",
           "eje": "Objetivos de Aprendizaje",
           "referencia_lineas": [
             3841,
@@ -470,7 +626,13 @@
           ],
           "id": "HI1M-OA-25",
           "codigo_oficial": "HI1M OA 25",
-          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374"
+          "source_url": "https://www.bcn.cl/leychile/navegar?i=1060374",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 208,
+            "pagina_impresa": 206,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }
