@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "cotejo_literal_habilidades_actitudes_oat_programas_indicadores_asignaturas_fg_hc_faltantes",
+  "siguiente_bloque": "propuestas_ingles_1_4_programas_unidades_actitudes_habilidades_restantes_revision_docente",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -100,7 +100,8 @@
       "oat_7b_2m": 34,
       "actitudes_asignatura_7b_2m": 56,
       "actitudes_comunes_3m_4m": 20,
-      "estado": "pendiente_cotejo_vigente"
+      "estado": "pendiente_cotejo_vigente",
+      "oat_1b_6b": 32
     },
     "comparacion_pdf_adjuntos": {
       "electivos_hc": 27,
@@ -109,7 +110,14 @@
       "parvularia_combinaciones": 6,
       "oa_oat_parvularia_unicos": 206,
       "oa_oat_parvularia_apariciones": 412,
-      "estado": "avance_parcial_restantes_basica_y_media_1_2"
+      "estado": "cotejo_documental_ampliado_control_ci_pendiente",
+      "archivos_adicionales_cotejados": 102,
+      "archivos_oa_con_referencia_esperados": 190,
+      "oa_oat_apariciones_con_referencia_esperadas": 2280,
+      "habilidades_nuevas": 224,
+      "excepciones": [
+        "Inglés propuesta curricular 1° a 4° básico: no está en los PDF adjuntos; comparar propuesta vigente y edición histórica por separado"
+      ]
     },
     "habilidades_pensamiento": "clasificacion_pedagogica_contextual_pendiente_revision_docente",
     "primer_resultado_ci": {
@@ -122,6 +130,15 @@
       "sin_clasificar": 186,
       "compilacion": "success",
       "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
+    },
+    "ultima_ci_aprobada": {
+      "commit": "7d1c00d2beaadf45f94246134918c6e9503ed9f5",
+      "run": 48830716997,
+      "propuestas": 4663,
+      "adaptaciones": 20,
+      "sin_clasificar": 1,
+      "objetivos": 2336,
+      "nota": "Anterior al tercer bloque; no certifica los cambios nuevos."
     }
   }
 }

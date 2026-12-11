@@ -9,6 +9,7 @@ on:
       - "scripts/*curriculum-assessment.mjs"
       - "lib/mineduc-media.generated.ts"
       - "scripts/audit-media-2026.py"
+      - "scripts/audit-mineduc-pdf-references.mjs"
       - "scripts/test-media-curriculum.mjs"
       - "lib/planificador-curriculum.ts"
       - "app/educador/**"
@@ -27,6 +28,7 @@ on:
       - "scripts/*curriculum-assessment.mjs"
       - "lib/mineduc-media.generated.ts"
       - "scripts/audit-media-2026.py"
+      - "scripts/audit-mineduc-pdf-references.mjs"
       - "scripts/test-media-curriculum.mjs"
       - "lib/planificador-curriculum.ts"
       - "app/educador/**"
@@ -69,6 +71,8 @@ jobs:
           npm run test:curriculum
           npm run test:curriculum:media
           node scripts/audit-mineduc-fg-hc.mjs > curriculum-audit.json
+          node scripts/audit-mineduc-pdf-references.mjs > curriculum-pdf-audit.json
+          node -e 'console.log(JSON.stringify(require("./curriculum-pdf-audit.json").totals))'
           npm run test:curriculum:assessment
           npm run curriculum:assessment:generate
       - name: Compilar plataforma
@@ -84,6 +88,7 @@ jobs:
           path: |
             curriculum-build.log
             curriculum-audit.json
+            curriculum-pdf-audit.json
             data/mineduc/meta/assessment-catalog.generated.json
           if-no-files-found: warn
 

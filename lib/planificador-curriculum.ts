@@ -430,6 +430,7 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
   if (!record || record.kind === "parvularia") return empty
   const raw = record.raw as StandardCurriculumFile
   const course = cursoToKey(state.curso)
+  const primary = ["1B", "2B", "3B", "4B", "5B", "6B"].includes(course)
   const middle = ["7B", "8B", "1M", "2M"].includes(course)
   const senior = ["3M", "4M"].includes(course)
   const slug = record.sourceFile.split("/").pop()?.replace(/\.json$/, "") || ""
@@ -445,7 +446,7 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
   return {
     habilidades: enrich(raw.objetivos_habilidad || []),
     actitudes: enrich(middle && shared.length ? shared : raw.objetivos_actitud || []),
-    oat: enrich(middle ? transversal.oat_7b_2m : []),
+    oat: enrich(primary ? transversal.oat_1b_6b : middle ? transversal.oat_7b_2m : []),
     actitudesComunes: enrich(senior ? transversal.actitudes_comunes_3m_4m : []),
     estado: transversal.estado,
   }
