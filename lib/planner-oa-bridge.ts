@@ -18,7 +18,7 @@ function normalize(value: string) {
 }
 
 function keywords(value: string) {
-  const source = normalize(value).split(/\s+/).filter((token) => token.length >= 4)
+  const source = normalize(value).split(/\s+/).filter((token) => token.length >= 4 && !["para","sobre","como","esta","este","estos","estas","curso","medio","basico","unidad","genera","crear","clase","planificacion","preguntas","rubrica"].includes(token))
   const expanded = new Set(source)
   for (const token of source) {
     if (token.endsWith("es") && token.length > 5) expanded.add(token.slice(0, -2))
@@ -92,8 +92,8 @@ export function resolveToolCurriculum(input: {course?:string;subject?:string;tex
   const explicit = normalize(input.course||"")
   const courseMatches=[...text.matchAll(/\b([1-8])\s*(?:o|er|ro|do|to|mo|vo)?\s*(basico|medio)\b/g)]
   const matches = [...new Set(courseMatches.map(m=>m[1]+" "+m[2]))]
-  if (!explicit && matches.length>1) return missing("Hay más de un curso; indica uno")
-  const courseText = explicit || matches[0] || (text.match(/\b(?:nt1|nt2|prekinder|pre kinder|kinder|sala cuna menor|sala cuna mayor|medio menor|medio mayor)\b/)?.[0]||"")
+  if (matches.length>1) return missing("Hay más de un curso; indica uno")
+  const courseText = matches[0] || explicit || (text.match(/\b(?:nt1|nt2|prekinder|pre kinder|kinder|sala cuna menor|sala cuna mayor|medio menor|medio mayor)\b/)?.[0]||"")
   const grade=courseText.match(/\b([1-8])\s*(?:o|er|ro|do|to|mo|vo)?\s*(basico|medio)\b/)
   const early=/^(?:nt[12]|prekinder|pre kinder|kinder|sala cuna menor|sala cuna mayor|medio menor|medio mayor)$/.test(courseText)
   if ((!grade&&!early)||(grade?.[2]==="medio"&&Number(grade[1])>4)) return missing("Falta el curso específico")
@@ -103,7 +103,7 @@ export function resolveToolCurriculum(input: {course?:string;subject?:string;tex
   const exact=input.subject && subjects.find(s=>normalize(s)===normalize(normalizeAsignatura(input.subject!,nivel)))
   const mentioned=subjects.filter(s=>{const n=normalize(s);return n.length>=4&&(" "+text+" ").includes(" "+n+" ")})
   const longest=mentioned.filter(s=>!mentioned.some(other=>other!==s&&normalize(other).includes(normalize(s))))
-  const asignatura=exact || (longest.length===1?longest[0]:"")
+  const asignatura=longest.length===1?longest[0]:longest.length>1?"":exact||""
   if(!asignatura)return missing("Falta una asignatura inequívoca del catálogo")
   const state={nivel,curso,asignatura}
   const selection=resolveCurricularSelection(state,input.unitId,input.oaIds||[])
