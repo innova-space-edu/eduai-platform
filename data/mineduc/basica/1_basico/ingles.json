@@ -13,7 +13,8 @@
     ],
     "fecha_consulta": "2026-07-17",
     "nota": "Propuesta curricular MINEDUC, no base obligatoria. Texto reconciliado con matriz de progresión 1°–4° del documento de 3° básico adjunto, páginas 206–214. Se conservan incluso erratas de la matriz; las variantes y los indicadores de cada unidad se consultan en su programa específico.",
-    "fecha_cotejo_pdf": "2026-12-11"
+    "fecha_cotejo_pdf": "2026-12-11",
+    "nota_propuesta_unidades": "Cuatro unidades de la propuesta curricular adjunta. Una muestra ministerial por OA y unidad; no equivale a cobertura exhaustiva de indicadores."
   },
   "objetivos_habilidad": [],
   "objetivos_actitud": [
@@ -51,7 +52,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-01-IE-MIN-U1-01",
+              "texto": "Siguen y repiten un chant con apoyo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-01-IE-MIN-U2-01",
+              "texto": "Juegan según el ritmo y la letra de un chant con algún apoyo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-01-IE-MIN-U3-01",
+              "texto": "Juegan al ritmo y la letra de un chant.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 93,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-01-IE-MIN-U4-01",
+              "texto": "Siguen, repiten y cantan un chant.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 120,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-02",
@@ -63,7 +110,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-02-IE-MIN-U1-01",
+              "texto": "Escuchan y siguen instrucciones de la clase.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-02-IE-MIN-U2-01",
+              "texto": "Identifican partes del cuerpo nombradas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-02-IE-MIN-U3-01",
+              "texto": "Identifican animales.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 93,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-02-IE-MIN-U4-01",
+              "texto": "Identifican comida y juguetes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 120,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-03",
@@ -75,7 +168,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-03-IE-MIN-U1-01",
+              "texto": "Identifican los colores.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-03-IE-MIN-U2-01",
+              "texto": "Identifican personas: he/she.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-03-IE-MIN-U3-01",
+              "texto": "Identifican días de la semana.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 93,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-03-IE-MIN-U4-01",
+              "texto": "Escuchan y comprenden información de un texto muy simple.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 120,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-04",
@@ -87,7 +226,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-04-IE-MIN-U1-01",
+              "texto": "Asocian palabra escuchada a imagen u objeto, persona, color, número.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-04-IE-MIN-U2-01",
+              "texto": "Dibujan partes del cuerpo escuchadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 66,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-04-IE-MIN-U3-01",
+              "texto": "Dibujan ropa, animales y lugares.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 94,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-04-IE-MIN-U4-01",
+              "texto": "Asocian imagen de comida, juguetes y elementos de cumpleaños a palabras escuchadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 121,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-05",
@@ -99,7 +284,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-05-IE-MIN-U1-01",
+              "texto": "Dibujan objetos o números escuchados.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-05-IE-MIN-U2-01",
+              "texto": "Dibujan a miembros de la familia.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 66,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-05-IE-MIN-U3-01",
+              "texto": "Dibujan descripción de objetos: big/small.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 94,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-05-IE-MIN-U4-01",
+              "texto": "Realizan acciones de una canción.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 121,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -119,7 +350,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-06-IE-MIN-U1-01",
+              "texto": "Identifican personajes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-06-IE-MIN-U2-01",
+              "texto": "Identifican palabras con imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 66,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-06-IE-MIN-U3-01",
+              "texto": "Siguen rimas muy simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 94,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-06-IE-MIN-U4-01",
+              "texto": "Siguen rimas muy simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 121,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-07",
@@ -131,7 +408,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-07-IE-MIN-U1-01",
+              "texto": "Identifican números hasta el diez.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-07-IE-MIN-U2-01",
+              "texto": "Identifican pronombres he/she.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-07-IE-MIN-U3-01",
+              "texto": "Identifican los días de la semana.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 95,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-07-IE-MIN-U4-01",
+              "texto": "Identifican características de juguetes: red bike, new/old ball.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 122,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-08",
@@ -143,7 +466,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-08-IE-MIN-U1-01",
+              "texto": "Relacionan palabras con imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 40,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-08-IE-MIN-U2-01",
+              "texto": "Relacionan palabras con imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-08-IE-MIN-U3-01",
+              "texto": "Relacionan palabras o frases con imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 95,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-08-IE-MIN-U4-01",
+              "texto": "Relacionan palabras o frases con imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 122,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-09",
@@ -155,7 +524,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-09-IE-MIN-U1-01",
+              "texto": "Dibujan objetos preferidos de la escuela.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 40,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-09-IE-MIN-U2-01",
+              "texto": "Dibujan imágenes relacionadascon cuentos o artículos leídos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-09-IE-MIN-U3-01",
+              "texto": "Copian palabras relacionadas con texto leído.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 95,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-09-IE-MIN-U4-01",
+              "texto": "Dibujan la parte del cuento que más les gustó.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 122,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -175,7 +590,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-10-IE-MIN-U1-01",
+              "texto": "Repiten chants relacionados con juegos de palmas y saltos (handclapping, ropejumping).",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 40,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-10-IE-MIN-U2-01",
+              "texto": "Repiten rimas tradicionales breves y simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-10-IE-MIN-U3-01",
+              "texto": "Repiten rimas tradicionales breves y simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 96,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-10-IE-MIN-U4-01",
+              "texto": "Repiten o recitan rimas tradicionales breves.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 122,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-11",
@@ -187,7 +648,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-11-IE-MIN-U1-01",
+              "texto": "Usan números hasta el diez y colores.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-11-IE-MIN-U2-01",
+              "texto": "Usan expresiones como I don’t know.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 68,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-11-IE-MIN-U3-01",
+              "texto": "Nombran días de la semana.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 96,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-11-IE-MIN-U4-01",
+              "texto": "Hablan sobre juguetes que conocen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 123,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-12",
@@ -199,7 +706,53 @@
             "pagina_pdf": 211,
             "pagina_impresa": 211,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-12-IE-MIN-U1-01",
+              "texto": "Cuentan hasta diez.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-12-IE-MIN-U2-01",
+              "texto": "Expresan posesión: my eyes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 68,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-12-IE-MIN-U3-01",
+              "texto": "Señalan los días de la semana.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 96,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-12-IE-MIN-U4-01",
+              "texto": "Identifican comida,comoa/an... apple/pear/orange, cookies, water, pasta.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 123,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -219,7 +772,53 @@
             "pagina_pdf": 212,
             "pagina_impresa": 212,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-13-IE-MIN-U1-01",
+              "texto": "Copian palabras sobre objetos de la sala de",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 42,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-13-IE-MIN-U2-01",
+              "texto": "Copian palabras sobre miembros de la familia",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 68,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-13-IE-MIN-U3-01",
+              "texto": "Copian palabras sobre clima, ropa y animales.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 97,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-13-IE-MIN-U4-01",
+              "texto": "Escriben algunas palabras con errores.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 124,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN1B-OA-14",
@@ -231,7 +830,53 @@
             "pagina_pdf": 213,
             "pagina_impresa": 213,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN1B-OA-14-IE-MIN-U1-01",
+              "texto": "Copian palabras y frases: a book; it’s a book.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 42,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-14-IE-MIN-U2-01",
+              "texto": "Copian palabras relativas a partes del cuerpo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 69,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-14-IE-MIN-U3-01",
+              "texto": "Copian números.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 97,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN1B-OA-14-IE-MIN-U4-01",
+              "texto": "Copian números.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-18984_programa.pdf",
+              "archivoPdf": "articles-18984_programa.pdf",
+              "sha256": "263ae0ebf05b6c4dd8933e25503baddc8302422c33366a3ef4bf524bf8350c3f",
+              "paginaPdf": 124,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     }

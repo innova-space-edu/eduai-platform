@@ -43,7 +43,7 @@ for (const row of manifest) {
     assert.ok(!oa.texto.trim().endsWith(":"), `${oa.id}: missing subitems`)
     assert.ok(oa.texto.length > 20)
   }
-  assert.deepEqual(getPlannerUnits(state).flatMap((u) => getPlannerOAOptions(state, u.id).map((o) => o.id)).sort(), oas.map((o) => o.id).sort())
+  assert.deepEqual([...new Set(getPlannerUnits(state).flatMap((u) => getPlannerOAOptions(state, u.id).map((o) => o.id)))].sort(), oas.map((o) => o.id).sort())
   const context = buildSelectedOAContext(state, [oas[0].id])
   assert.ok(context.includes(oas[0].texto))
   assert.equal(getCurriculumRecord("media", curso, row.asignatura.toUpperCase())?.sourceFile, `data/mineduc/${row.path}`)
@@ -115,3 +115,33 @@ const supp3 = getPlannerSupplementalObjectives({nivel:"media",curso:"3° Medio",
 assert.equal(supp3.actitudesComunes.length,20)
 assert.equal(supp3.oat.length,0)
 console.log("110 supplementary normative objectives checked against archived source lines")
+
+const {getEnglishStudyProposal}=await import("../lib/planificador-curriculum.ts")
+const englishSamples=json("data/mineduc/meta/english-proposals/indicators.json")
+assert.equal(Object.keys(englishSamples.programs).length,14)
+assert.equal(Object.values(englishSamples.programs).flatMap(p=>p.units).length,56)
+assert.equal(Object.values(englishSamples.programs).flatMap(p=>p.units).flatMap(u=>u.indicators).length,696)
+for(const [k,p] of Object.entries(englishSamples.programs)){
+ for(const u of p.units){
+  assert.equal(u.indicators.length,u.expectedOA)
+  assert.deepEqual(u.indicators.map(x=>x.oa).sort((a,b)=>a-b),Array.from({length:u.expectedOA},(_,i)=>i+1))
+  for(const x of u.indicators)assert.ok(u.sourcePages.includes(x.pagina)&&x.indicador.length>8)
+ }
+}
+for(const k of ["1B","2B","3B","4B","3M","4M"]){
+ const state={nivel:k.endsWith("B")?"basica":"media",curso:k[0]+(k.endsWith("B")?"° Básico":"° Medio"),asignatura:"Inglés"}
+ const units=getPlannerUnits(state);assert.equal(units.length,4)
+ for(const u of units){
+  assert.equal(u.kind,"study_proposal")
+  const oas=getPlannerOAOptions(state,u.id)
+  assert.equal(oas.length,englishSamples.programs[k].units[0].expectedOA)
+  for(const oa of oas)assert.ok(oa.indicadoresDetalle.some(i=>i.origen==="indicador_propuesta_mineduc"&&i.unidadId===u.id))
+ }
+}
+const alternate={nivel:"basica",curso:"7° Básico",asignatura:"Inglés"}
+assert.equal(getEnglishStudyProposal(alternate).canonicalCompatibility,"separada_no_mapear_por_numero")
+assert.equal(getPlannerOAOptions(alternate).length,16)
+assert.ok(getPlannerUnits(alternate).every(u=>u.kind!=="study_proposal"))
+assert.equal(getPlannerSupplementalObjectives({nivel:"basica",curso:"2° Básico",asignatura:"Matemática"}).actitudes.length,6)
+assert.equal(Object.values(sharedObjectives.actitudes_asignatura_1b_6b).flat().length,59)
+console.log("English: 14 proposals, 56 units, 696 traceable assessment samples, 6 compatible courses; primary shared attitudes: 59")

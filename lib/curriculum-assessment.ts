@@ -1,6 +1,6 @@
 // Complementos pedagógicos: no constituyen una clasificación normativa MINEDUC.
 export type BloomLevel = "recordar" | "comprender" | "aplicar" | "analizar" | "evaluar" | "crear"
-export type Indicator = { id: string; texto: string; origen: "catalogo_preexistente_sin_cotejo" | "adaptado_programa_mineduc" | "propuesta_eduai"; fuente?: string; paginaPdf?: number; revision: "pendiente" | "referencia_consultada"; evidencia?: string }
+export type Indicator = { id: string; texto: string; origen: "catalogo_preexistente_sin_cotejo" | "adaptado_programa_mineduc" | "indicador_propuesta_mineduc" | "propuesta_eduai"; fuente?: string; paginaPdf?: number; archivoPdf?: string; sha256?: string; unidadId?: string; revision: "pendiente" | "referencia_consultada"; evidencia?: string }
 export type ThinkingProfile = { taxonomia: "Bloom revisada (2001)"; origen: "clasificacion_pedagogica_eduai"; revision: "pendiente_revision_docente"; ordenInferior: BloomLevel[]; ordenSuperior: BloomLevel[]; principal: BloomLevel | null; acciones: Array<{ verbo: string; nivel: BloomLevel }>; dominio: "cognitivo" | "socioafectivo" | "psicomotor" | "mixto" | "sin_clasificar" }
 type Objective = { id: string; codigo_oficial?: string; descripcion: string; indicadores?: string[]; indicadores_detalle?: Indicator[]; referencia_pdf?: { archivo: string; pagina_pdf: number; pagina_impresa?: number; sha256?: string }; notas_referencia_pdf?: string[] }
 const levels: BloomLevel[] = ["recordar","comprender","aplicar","analizar","evaluar","crear"]
@@ -102,6 +102,6 @@ export function enrichObjective(item:Objective,sourceFile:string){
   const nonProposal=[...details.filter(x=>x.origen!=="propuesta_eduai"),...recorded,...found]
   // Preserve explicitly authored proposals unless a validated replacement is made by a reviewer.
   const indicators=nonProposal.length?[...nonProposal,...details.filter(x=>x.origen==="propuesta_eduai")]:[...details,...proposed(item,sourceFile,thinking)]
-  const unique=indicators.filter((x,i,a)=>a.findIndex(y=>y.texto===x.texto)===i)
+  const unique=indicators.filter((x,i,a)=>a.findIndex(y=>y.texto===x.texto && (y.unidadId || "")===(x.unidadId || ""))===i)
   return {indicadores:unique.map(x=>x.texto),indicadoresDetalle:unique,pensamiento:thinking,referenciaPdf:item.referencia_pdf,notasReferenciaPdf:item.notas_referencia_pdf}
 }

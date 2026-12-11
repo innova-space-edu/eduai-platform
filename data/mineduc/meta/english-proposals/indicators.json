@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "method": "Muestras literales de tablas de evaluación alineadas por filas y columnas, cotejo estructural; no exhaustivo.",
+  "method": "Una muestra literal de indicador de evaluación por OA y unidad, extraída de las tablas adjuntas con cotejo de alineación. No es una transcripción exhaustiva de todos los indicadores. Propuestas 5B–2M y NT1/NT2 independientes; prohibido mapearlas por número a las bases obligatorias.",
   "programs": {
     "NT1": {
       "document": {
@@ -439,6 +439,11 @@
             {
               "oa": 5,
               "indicador": "Pintan el color mencionado.",
+              "pagina": 71
+            },
+            {
+              "oa": 6,
+              "indicador": "Nombran personajes.",
               "pagina": 71
             },
             {
@@ -4368,7 +4373,28 @@
             49
           ],
           "expectedOA": 4,
-          "indicators": []
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican información específica como frases y palabras de un video.",
+              "pagina": 49
+            },
+            {
+              "oa": 2,
+              "indicador": "Clasifican adjetivos",
+              "pagina": 49
+            },
+            {
+              "oa": 3,
+              "indicador": "Establecen conexión con lo escuchado en el video y su personalidad.",
+              "pagina": 49
+            },
+            {
+              "oa": 4,
+              "indicador": "Expresan con claridad una descripción personal de forma escrita.",
+              "pagina": 49
+            }
+          ]
         },
         {
           "number": 3,
@@ -4377,7 +4403,28 @@
             69
           ],
           "expectedOA": 4,
-          "indicators": []
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Identifican información esencial dentro del texto para responder preguntas.",
+              "pagina": 69
+            },
+            {
+              "oa": 2,
+              "indicador": "Expresan sus puntos de vista e ideas.",
+              "pagina": 69
+            },
+            {
+              "oa": 3,
+              "indicador": "Analizan las oraciones para encontrar posibles respuestas al ejercicio.",
+              "pagina": 69
+            },
+            {
+              "oa": 4,
+              "indicador": "Utilizan conectores para dar cohesión y coherencia a sus ideas.",
+              "pagina": 69
+            }
+          ]
         },
         {
           "number": 4,
@@ -4386,7 +4433,28 @@
             83
           ],
           "expectedOA": 4,
-          "indicators": []
+          "indicators": [
+            {
+              "oa": 1,
+              "indicador": "Reconocen las partes de una clase.",
+              "pagina": 83
+            },
+            {
+              "oa": 2,
+              "indicador": "Diseñan una tabla.",
+              "pagina": 83
+            },
+            {
+              "oa": 3,
+              "indicador": "Crean una presentación.",
+              "pagina": 83
+            },
+            {
+              "oa": 4,
+              "indicador": "Explican a través de una presentación el contenido a otros.",
+              "pagina": 83
+            }
+          ]
         }
       ]
     }

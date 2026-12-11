@@ -1,5 +1,6 @@
 import { enrichObjective } from "@/lib/curriculum-assessment"
 import transversal from "@/data/mineduc/meta/transversal-fg-hc.json"
+import englishPrograms from "@/data/mineduc/meta/english-proposals/indicators.json"
 import officialPrograms from "@/data/mineduc/meta/official-program-units.json"
 import {
   cursoToKey,
@@ -133,7 +134,9 @@ export interface PlannerUnit {
   id: string
   label: string
   oaIds: string[]
-  kind?: "official_program" | "axis" | "module"
+  kind?: "official_program" | "study_proposal" | "axis" | "module"
+  sourceDocument?: string
+  sourcePages?: number[]
   sourceUrl?: string
   skillLetters?: string[]
 }
@@ -225,6 +228,12 @@ function getUnidadId(unidad: RawUnidad): string {
   return unidad.id || `u${String(getUnidadNumero(unidad) ?? "").trim()}`
 }
 
+type EnglishProposal = { document: {filename:string;pages:number;sha256:string}; canonicalCompatibility:string; units:Array<{number:number;name:string;sourcePages:number[];expectedOA:number;indicators:Array<{oa:number;indicador:string;pagina:number}>}> }
+export function getEnglishStudyProposal(state: PlannerCurriculumState): EnglishProposal | null {
+  const subject = state.asignatura.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+  if (!/\bingles\b/.test(subject)) return null
+  return (englishPrograms.programs as Record<string,EnglishProposal>)[cursoToKey(state.curso)] || null
+}
 export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
   const record = getCurriculumRecord(state.nivel, state.curso, state.asignatura)
   if (!record) return []
@@ -254,6 +263,18 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
   }
 
   const raw = record.raw as StandardCurriculumFile
+  const english = getEnglishStudyProposal(state)
+  if (english?.canonicalCompatibility === "numeracion_compatible_revisar_texto") {
+    const all = getOAs(state.nivel, state.curso, state.asignatura)
+    const byNumber = new Map(all.map(oa => [Number(oa.codigoOficial?.match(/\d+$/)?.[0]), oa.id]))
+    if (english.units.every(u => u.expectedOA === all.length && u.indicators.every(x=>byNumber.has(x.oa)))) {
+      return english.units.map(u=>({
+        id:"propuesta-ingles-u"+u.number, label:"Unidad "+u.number+" · "+u.name+" (propuesta MINEDUC)",
+        oaIds:u.indicators.map(x=>byNumber.get(x.oa)!), kind:"study_proposal",
+        sourceDocument:english.document.filename, sourcePages:u.sourcePages
+      }))
+    }
+  }
 
   if (record.sharedBaseKey) {
     const sharedOAs = getOAs(state.nivel, state.curso, state.asignatura)
@@ -340,7 +361,11 @@ export function getPlannerOAOptions(state: PlannerCurriculumState, selectedUnitI
   const selected = getPlannerUnits(state).find(unit => unit.id === selectedUnitId)
   if (selected) {
     const ids = new Set(selected.oaIds)
-    return all.filter(oa => ids.has(oa.id))
+    return all.filter(oa => ids.has(oa.id)).map(oa=>{
+      if (selected.kind !== "study_proposal") return oa
+      const indicators = (oa.indicadoresDetalle || []).filter(i=>!i.unidadId || i.unidadId===selectedUnitId)
+      return {...oa, indicadoresDetalle:indicators, indicadores:indicators.map(i=>i.texto)}
+    })
   }
   // Compatibility with previously saved selections by curricular axis.
   return all.filter((oa) => oa.unidadId === selectedUnitId)
@@ -386,6 +411,7 @@ export function buildSelectedOAContext(
 
   return [
     unit ? `AGRUPACIÓN SELECCIONADA: ${unit.label}` : "",
+    unit?.sourceDocument ? `PROPUESTA CURRICULAR MINEDUC: ${unit.sourceDocument}, páginas ${unit.sourcePages?.join(", ")}. No es una unidad normativa obligatoria.` : "",
     unit?.sourceUrl ? `PROGRAMA OFICIAL MINEDUC: ${unit.sourceUrl}` : "",
     unit?.skillLetters?.length ? `HABILIDADES DEL PROGRAMA (códigos de letra): ${unit.skillLetters.join(", ")}` : "",
     unit?.kind === "axis" ? "La unidad oficial del programa no está verificada; no presentar este eje como unidad oficial." : "",
@@ -436,6 +462,8 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
   const slug = record.sourceFile.split("/").pop()?.replace(/\.json$/, "") || ""
   const subject = ["biologia", "fisica", "quimica"].includes(slug) && middle ? "ciencias_naturales" : slug
   const shared = (transversal.actitudes_asignatura_7b_2m as Record<string, unknown[]>)[subject] || []
+  const sharedPrimary = (transversal.actitudes_asignatura_1b_6b as Record<string, unknown[]>)[subject] || []
+  const primaryAttitudes = primary && (subject !== "ingles" || ["5B","6B"].includes(course)) ? sharedPrimary : []
   const enrich = (list: unknown[]) => list.map((value) => {
     if (!value || typeof value !== "object") return value
     const item = value as { id?: string; descripcion?: string; texto?: string; codigo_oficial?: string; indicadores?: string[] }
@@ -445,7 +473,7 @@ export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) 
   })
   return {
     habilidades: enrich(raw.objetivos_habilidad || []),
-    actitudes: enrich(middle && shared.length ? shared : raw.objetivos_actitud || []),
+    actitudes: enrich(middle && shared.length ? shared : primaryAttitudes.length ? primaryAttitudes : raw.objetivos_actitud || []),
     oat: enrich(primary ? transversal.oat_1b_6b : middle ? transversal.oat_7b_2m : []),
     actitudesComunes: enrich(senior ? transversal.actitudes_comunes_3m_4m : []),
     estado: transversal.estado,

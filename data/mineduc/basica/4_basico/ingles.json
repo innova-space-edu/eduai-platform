@@ -13,7 +13,8 @@
     "asignatura": "Inglés (Propuesta)",
     "source_url": "https://www.curriculumnacional.cl/curriculum/1o-6o-basico/ingles-propuesta/4-basico",
     "caracter_documento": "propuesta_curricular",
-    "fecha_cotejo_pdf": "2026-12-11"
+    "fecha_cotejo_pdf": "2026-12-11",
+    "nota_propuesta_unidades": "Cuatro unidades de la propuesta curricular adjunta. Una muestra ministerial por OA y unidad; no equivale a cobertura exhaustiva de indicadores."
   },
   "objetivos_habilidad": [],
   "objetivos_actitud": [],
@@ -34,7 +35,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-01-IE-MIN-U1-01",
+              "texto": "Repiten y dicen poemas muy breves.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 36,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-01-IE-MIN-U2-01",
+              "texto": "Repiten y dicen poemas muy breves.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-01-IE-MIN-U3-01",
+              "texto": "Repiten y dicen poemas breves.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 100,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-01-IE-MIN-U4-01",
+              "texto": "Repiten y dicen poemas breves.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 133,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-02",
@@ -46,7 +93,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-02-IE-MIN-U1-01",
+              "texto": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 36,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-02-IE-MIN-U2-01",
+              "texto": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-02-IE-MIN-U3-01",
+              "texto": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 100,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-02-IE-MIN-U4-01",
+              "texto": "Siguen instrucciones de la clase dadas en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 133,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-03",
@@ -58,7 +151,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-03-IE-MIN-U1-01",
+              "texto": "Identifican secuencia de eventos en una historia o cuento con el apoyo de imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 36,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-03-IE-MIN-U2-01",
+              "texto": "Identifican secuencia de eventos en una historia o un cuento con el apoyo de imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 67,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-03-IE-MIN-U3-01",
+              "texto": "Identifican secuencia de eventos en una historia o un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 101,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-03-IE-MIN-U4-01",
+              "texto": "Identifican secuencia de eventos en una historia o un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 133,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-04",
@@ -70,7 +209,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-04-IE-MIN-U1-01",
+              "texto": "Identifican elementos en una imagen de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-04-IE-MIN-U2-01",
+              "texto": "Identifican elementos en una imagen de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 68,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-04-IE-MIN-U3-01",
+              "texto": "Identifican imágenes o elementos de ella de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 101,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-04-IE-MIN-U4-01",
+              "texto": "Predicen la secuencia de una historia de acuerdo a imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 134,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-05",
@@ -82,7 +267,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-05-IE-MIN-U1-01",
+              "texto": "Dramatizan diálogos escuchados.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-05-IE-MIN-U2-01",
+              "texto": "Dramatizan diálogos escuchados.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 68,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-05-IE-MIN-U3-01",
+              "texto": "Dramatizan diálogos, cuentos o poemas escuchados.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 101,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-05-IE-MIN-U4-01",
+              "texto": "Realizan acciones de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 134,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -102,7 +333,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-06-IE-MIN-U1-01",
+              "texto": "Identifican el orden de los eventos en los textos leídos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-06-IE-MIN-U2-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente o un compañero.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 69,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-06-IE-MIN-U3-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente o un compañero.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 101,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-06-IE-MIN-U4-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente o un compañero.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 134,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-07",
@@ -114,7 +391,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-07-IE-MIN-U1-01",
+              "texto": "Reconocen acciones relacionadas con la salud.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-07-IE-MIN-U2-01",
+              "texto": "Responden preguntas o completan oraciones con información relevante del texto leído.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 69,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-07-IE-MIN-U3-01",
+              "texto": "Identifican expresiones de preferencias.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 102,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-07-IE-MIN-U4-01",
+              "texto": "Reconocen palabras y expresiones referidas a festividades importantes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 135,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-08",
@@ -126,7 +449,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-08-IE-MIN-U1-01",
+              "texto": "Releen un texto para buscar o confirmar información.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-08-IE-MIN-U2-01",
+              "texto": "Confirman predicciones después de leer.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 70,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-08-IE-MIN-U3-01",
+              "texto": "Predicen el orden de eventos en una historia.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 102,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-08-IE-MIN-U4-01",
+              "texto": "Confirman predicciones después de leer.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 135,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-09",
@@ -138,7 +507,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-09-IE-MIN-U1-01",
+              "texto": "Dramatizan diálogos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-09-IE-MIN-U2-01",
+              "texto": "Dramatizan diálogos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 70,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-09-IE-MIN-U3-01",
+              "texto": "Dramatizan diálogos y chants.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 103,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-09-IE-MIN-U4-01",
+              "texto": "Dramatizan diálogos y chants.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 136,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -158,7 +573,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-10-IE-MIN-U1-01",
+              "texto": "Leen y dramatizan diálogos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-10-IE-MIN-U2-01",
+              "texto": "Leen y dramatizan diálogos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 70,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-10-IE-MIN-U3-01",
+              "texto": "Leen en voz alta con cierta fluidez.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 103,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-10-IE-MIN-U4-01",
+              "texto": "Leen en voz alta con cierta fluidez.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 136,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-11",
@@ -170,19 +631,111 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-11-IE-MIN-U1-01",
+              "texto": "Deletrean palabras del vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-11-IE-MIN-U2-01",
+              "texto": "Participan de la clase, respondiendo preguntas simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 70,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-11-IE-MIN-U3-01",
+              "texto": "Utilizan algún apoyo en sus presentaciones, como objetos, imágenes, música u otros.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 103,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-11-IE-MIN-U4-01",
+              "texto": "Utilizan algún apoyo en las presentaciones, como objetos, imágenes, música u otros.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 136,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-12",
           "codigo_oficial": "EN04 OA 12",
-          "descripcion": "Expresarse oralmente (en diálogos o exposiciones preparadas) para:\n- expresar y seguir acciones de la clase e invitar; por ejemplo: Take out your pencil; Stand up; Let’s play football\n- dar consejos y sugerencias y preguntar por la salud; por ejemplo: You should eat fruit; you shouldn’t eat candies; How do you feel? I feel sick\n- indicar direcciones y preguntar y dar información acerca de ubicación de lugares y ocupaciones; por ejemplo: Go straight ahead, turn left; Where is the park? It’s in front of the cinema; What does he do? He is a zookeeper\n- preguntar y dar información acerca de fechas, clima, estaciones del año y celebraciones presentes y pasadas; por ejemplo: When’s your birthday? It’s on 3rd March; What’s the weather like in spring? It’s warm; There was a birthday party",
+          "descripcion": "Expresarse oralmente (en diálogos o exposiciones preparadas) para:\n- expresar y seguir acciones de la clase e invitar; por ejemplo: Take out your pencil; Stand up; Let’s play football\n- dar consejos y sugerencias y preguntar por la salud; por ejemplo: You should eat fruit; you shouldn’t eat candies; How do you feel? I feel sick\n- indicar direcciones y preguntar y dar información acerca de ubicación de lugares y ocupaciones; por ejemplo: Go straight ahead, turn left; Where is the park? It’s in front of the cinema; What does he do? He is a zookeeper\n- preguntar y dar información acerca de fechas, clima, estaciones del año y celebraciones presentes y pasadas; por ejemplo: When’s your birthday? It’s on 3rd March; What’s the weather like in spring? It’s warm; There was a birthday party\n- hacer referencia a rutinas y hábitos; por ejemplo: I always / never / sometimes play football. I drink milk every day. I play football, I don’t play tennis\n- expresar preferencias, posesiones y cantidades en decenas hasta el cien; por ejemplo: Do you like football? Yes, I do; This is my book; This is Pedro’s pencil; There are 30 chairs",
           "eje": "Expresión oral",
           "referencia_pdf": {
-            "archivo": "articles-20546_programa.pdf",
-            "pagina_pdf": 211,
-            "pagina_impresa": 211,
-            "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+            "archivo": "Propuesta curricular Inglés 4° básico.pdf",
+            "pagina_pdf": 39,
+            "pagina_impresa": 39,
+            "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59"
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-12-IE-MIN-U1-01",
+              "texto": "Responden preguntas acerca de su estado de salud.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-12-IE-MIN-U2-01",
+              "texto": "Usan estructuras y vocabulario relacionados con la ciudad, direcciones y ocupaciones en sus diálogos y exposiciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 71,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-12-IE-MIN-U3-01",
+              "texto": "Preguntan y responden acerca del deporte que les gusta o practican.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 104,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-12-IE-MIN-U4-01",
+              "texto": "Hacen preguntas de información relacionadas con celebraciones y fechas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 137,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -202,7 +755,53 @@
             "pagina_pdf": 212,
             "pagina_impresa": 212,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-13-IE-MIN-U1-01",
+              "texto": "Siguen un modelo y completan oraciones al escribir un texto.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 40,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-13-IE-MIN-U2-01",
+              "texto": "Siguen un modelo y completan oraciones al escribir un texto.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 71,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-13-IE-MIN-U3-01",
+              "texto": "Siguen un modelo o completan oraciones al escribir un texto breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 104,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-13-IE-MIN-U4-01",
+              "texto": "Siguen un modelo o completan oraciones al escribir un texto breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 137,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-14",
@@ -214,7 +813,53 @@
             "pagina_pdf": 213,
             "pagina_impresa": 213,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-14-IE-MIN-U1-01",
+              "texto": "Elaboran listas de palabras o frases que incluirán en sus textos, con apoyo del docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 40,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-14-IE-MIN-U2-01",
+              "texto": "Indican acciones para llegar a un lugar en oraciones simples o al completar información.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 72,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-14-IE-MIN-U3-01",
+              "texto": "Responden preguntas acerca de las rutinas y los deportes; por ejemplo: When do you play volleyball? I play volleyball every day.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 105,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-14-IE-MIN-U4-01",
+              "texto": "Escriben fechas de celebraciones y festividades; por ejemplo:Today is 3rd May.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 138,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN4B-OA-15",
@@ -226,7 +871,53 @@
             "pagina_pdf": 214,
             "pagina_impresa": 214,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN4B-OA-15-IE-MIN-U1-01",
+              "texto": "Escriben textos de tres o cuatro oraciones, completando información y siguiendo un modelo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 40,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-15-IE-MIN-U2-01",
+              "texto": "Planifican sus textos, completando organizadores gráficos con palabras o frases.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 72,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-15-IE-MIN-U3-01",
+              "texto": "Elaboran listas de palabras o frases que incluirán en sus textos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 105,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN4B-OA-15-IE-MIN-U4-01",
+              "texto": "Elaboran listas de palabras o frases que incluirán en sus textos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 4° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 4° básico.pdf",
+              "sha256": "14de22c6e398758e843188fe11b68322bd05968c2d4445fd17c8bc348db32c59",
+              "paginaPdf": 138,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     }

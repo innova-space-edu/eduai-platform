@@ -5,9 +5,9 @@
   "asignaturas_verificadas_oficialmente": 190,
   "propuestas_oficiales_verificadas": 4,
   "archivos_pendientes": 0,
-  "oa_contenido_verificados": 2170,
+  "oa_contenido_verificados": 2172,
   "oat_verificados": 166,
-  "objetivos_oficiales_verificados": 2336,
+  "objetivos_oficiales_verificados": 2338,
   "cursos_completos": [],
   "cursos_media_completos": [],
   "cursos_parvularia_completos": [
@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "propuestas_ingles_1_4_programas_unidades_actitudes_habilidades_restantes_revision_docente",
+  "siguiente_bloque": "transcripcion_completa_indicadores_ingles_propuestas_separadas_programas_demas_asignaturas_habilidades_cotejo_otros_ciclos",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -101,7 +101,8 @@
       "actitudes_asignatura_7b_2m": 56,
       "actitudes_comunes_3m_4m": 20,
       "estado": "pendiente_cotejo_vigente",
-      "oat_1b_6b": 32
+      "oat_1b_6b": 32,
+      "actitudes_asignatura_1b_6b": 59
     },
     "comparacion_pdf_adjuntos": {
       "electivos_hc": 27,
@@ -112,12 +113,10 @@
       "oa_oat_parvularia_apariciones": 412,
       "estado": "cotejo_documental_ampliado_control_ci_pendiente",
       "archivos_adicionales_cotejados": 102,
-      "archivos_oa_con_referencia_esperados": 190,
-      "oa_oat_apariciones_con_referencia_esperadas": 2280,
+      "archivos_oa_con_referencia_esperados": 194,
+      "oa_oat_apariciones_con_referencia_esperadas": 2338,
       "habilidades_nuevas": 224,
-      "excepciones": [
-        "Inglés propuesta curricular 1° a 4° básico: no está en los PDF adjuntos; comparar propuesta vigente y edición histórica por separado"
-      ]
+      "excepciones": []
     },
     "habilidades_pensamiento": "clasificacion_pedagogica_contextual_pendiente_revision_docente",
     "primer_resultado_ci": {
@@ -139,6 +138,30 @@
       "sin_clasificar": 1,
       "objetivos": 2336,
       "nota": "Anterior al tercer bloque; no certifica los cambios nuevos."
+    },
+    "ingles_propuestas": {
+      "documentos": 14,
+      "unidades": 56,
+      "indicadores_muestra": 696,
+      "cursos_integrados_sin_cambio_de_ids": [
+        "1B",
+        "2B",
+        "3B",
+        "4B",
+        "3M",
+        "4M"
+      ],
+      "cursos_propuesta_separada": [
+        "NT1",
+        "NT2",
+        "5B",
+        "6B",
+        "7B",
+        "8B",
+        "1M",
+        "2M"
+      ],
+      "estado": "integracion_muestras_pendiente_ci_no_exhaustiva"
     }
   }
 }

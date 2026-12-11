@@ -13,7 +13,8 @@
     ],
     "fecha_consulta": "2026-07-17",
     "nota": "Propuesta curricular MINEDUC, no base obligatoria. Texto reconciliado con matriz de progresión 1°–4° del documento de 3° básico adjunto, páginas 206–214. Se conservan incluso erratas de la matriz; las variantes y los indicadores de cada unidad se consultan en su programa específico.",
-    "fecha_cotejo_pdf": "2026-12-11"
+    "fecha_cotejo_pdf": "2026-12-11",
+    "nota_propuesta_unidades": "Cuatro unidades de la propuesta curricular adjunta. Una muestra ministerial por OA y unidad; no equivale a cobertura exhaustiva de indicadores."
   },
   "objetivos_habilidad": [],
   "objetivos_actitud": [],
@@ -34,7 +35,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-01-IE-MIN-U1-01",
+              "texto": "Juegan al ritmo y letra de un chant.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 36,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-01-IE-MIN-U2-01",
+              "texto": "Juegan al ritmo de letra de un chant.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 63,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-01-IE-MIN-U3-01",
+              "texto": "Juegan al ritmo de letra de un chant.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-01-IE-MIN-U4-01",
+              "texto": "Juegan al ritmo de letra de un chant.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 110,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-02",
@@ -46,7 +93,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-02-IE-MIN-U1-01",
+              "texto": "Identifican habilidades de animales.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 36,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-02-IE-MIN-U2-01",
+              "texto": "Identifican número telefónico.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 63,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-02-IE-MIN-U3-01",
+              "texto": "Identifican números hasta el 20.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-02-IE-MIN-U4-01",
+              "texto": "Identifican números hasta el 20.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 110,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-03",
@@ -58,7 +151,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-03-IE-MIN-U1-01",
+              "texto": "Identifican cómo realizan acciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 36,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-03-IE-MIN-U2-01",
+              "texto": "Identifican palabras simples deletreadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 63,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-03-IE-MIN-U3-01",
+              "texto": "Identifican palabras simples deletreadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-03-IE-MIN-U4-01",
+              "texto": "Identifican cantidad de alimentos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 110,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-04",
@@ -70,7 +209,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-04-IE-MIN-U1-01",
+              "texto": "Reconocen palabras clave.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-04-IE-MIN-U2-01",
+              "texto": "Hacen predicciones a partir de una imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 64,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-04-IE-MIN-U3-01",
+              "texto": "Hacen predicciones a partir de una imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-04-IE-MIN-U4-01",
+              "texto": "Hacen predicciones a partir de una imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 110,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-05",
@@ -82,7 +267,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-05-IE-MIN-U1-01",
+              "texto": "Hacen mímica de acciones escuchadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-05-IE-MIN-U2-01",
+              "texto": "Dibujan partes de una casa.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 64,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-05-IE-MIN-U3-01",
+              "texto": "Dibujan ocupaciones y lugar de trabajo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-05-IE-MIN-U4-01",
+              "texto": "Hacen mímica de sentimientos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 111,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -102,7 +333,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-06-IE-MIN-U1-01",
+              "texto": "Leen parte de rimas y chants.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-06-IE-MIN-U2-01",
+              "texto": "Leen y comprenden cuentos muy simples y breves.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 64,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-06-IE-MIN-U3-01",
+              "texto": "Leen textos informativos y diálogos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-06-IE-MIN-U4-01",
+              "texto": "Leen rimas y chants.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 111,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-07",
@@ -114,7 +391,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-07-IE-MIN-U1-01",
+              "texto": "Identifican números hasta el veinte.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 37,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-07-IE-MIN-U2-01",
+              "texto": "Identifican números hasta el veinte.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 64,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-07-IE-MIN-U3-01",
+              "texto": "Identifican números hasta el 20.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-07-IE-MIN-U4-01",
+              "texto": "Identifican números hasta el 20.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 111,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-08",
@@ -126,7 +449,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-08-IE-MIN-U1-01",
+              "texto": "Relacionan imagen con contenido de texto.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-08-IE-MIN-U2-01",
+              "texto": "Relaciona imagen con contenido de texto.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-08-IE-MIN-U3-01",
+              "texto": "Relacionan imagen con contenido de texto.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-08-IE-MIN-U4-01",
+              "texto": "Leen en forma personal o leen a otros.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 112,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-09",
@@ -138,7 +507,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-09-IE-MIN-U1-01",
+              "texto": "Nombran acciones preferidas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-09-IE-MIN-U2-01",
+              "texto": "Describen su casa o una casa que conocen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-09-IE-MIN-U3-01",
+              "texto": "Dramatizan sobre ocupaciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-09-IE-MIN-U4-01",
+              "texto": "Dramatizan, expresando estados de ánimo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 112,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -158,7 +573,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-10-IE-MIN-U1-01",
+              "texto": "Cantan canciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-10-IE-MIN-U2-01",
+              "texto": "Cantan canciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-10-IE-MIN-U3-01",
+              "texto": "Cantan canciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-10-IE-MIN-U4-01",
+              "texto": "Cantan canciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 113,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-11",
@@ -170,7 +631,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-11-IE-MIN-U1-01",
+              "texto": "Leen en voz alta.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 38,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-11-IE-MIN-U2-01",
+              "texto": "Participan en diálogos con pares y el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 65,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-11-IE-MIN-U3-01",
+              "texto": "Responden preguntas del docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-11-IE-MIN-U4-01",
+              "texto": "Leen en voz alta.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 113,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-12",
@@ -182,7 +689,53 @@
             "pagina_pdf": 211,
             "pagina_impresa": 211,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-12-IE-MIN-U1-01",
+              "texto": "Expresan cantidades hasta el veinte.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-12-IE-MIN-U2-01",
+              "texto": "Describen una pieza o casa.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 66,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-12-IE-MIN-U3-01",
+              "texto": "Expresan cantidades hasta el 20.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 90,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-12-IE-MIN-U4-01",
+              "texto": "Expresan cantidades hasta el 20.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 113,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -202,7 +755,53 @@
             "pagina_pdf": 212,
             "pagina_impresa": 212,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-13-IE-MIN-U1-01",
+              "texto": "Copian palabras de vocabulario.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-13-IE-MIN-U2-01",
+              "texto": "Copian frases de acuerdo a un modelo.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 66,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-13-IE-MIN-U3-01",
+              "texto": "Copian frases.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 90,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-13-IE-MIN-U4-01",
+              "texto": "Completan frases de acuerdo a imagen.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 114,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN2B-OA-14",
@@ -214,7 +813,53 @@
             "pagina_pdf": 213,
             "pagina_impresa": 213,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN2B-OA-14-IE-MIN-U1-01",
+              "texto": "Copian/escriben números del once al veinte.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 39,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-14-IE-MIN-U2-01",
+              "texto": "Completan la descripción de una pieza.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 66,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-14-IE-MIN-U3-01",
+              "texto": "Copian oraciones muy simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 90,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN2B-OA-14-IE-MIN-U4-01",
+              "texto": "Completan oraciones con acciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "Propuesta curricular Inglés 2° básico.pdf",
+              "archivoPdf": "Propuesta curricular Inglés 2° básico.pdf",
+              "sha256": "f844ad4d60ed7b8d38256ed62a60bc5359af244e9f5ab9f00894a6aa598ca3f7",
+              "paginaPdf": 114,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     }

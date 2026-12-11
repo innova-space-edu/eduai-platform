@@ -7,7 +7,7 @@ const index=JSON.parse(readFileSync(resolve(root,"index.json"),"utf8"))
 const rows=[]
 const catalog={}
 const collect=d=>[...(d.unidades??[]),...(d.modulos??[])].flatMap(u=>u.oa??[]).concat((d.ambitos??[]).flatMap(a=>(a.nucleos??[]).flatMap(n=>[...(n.oa_contenido??[]),...(n.oa_transversales??[])])))
-const totals={objectives:0,proposals:0,adapted:0,preexisting:0,unclassified:0,files:0}
+const totals={objectives:0,proposals:0,adapted:0,ministerialProposal:0,preexisting:0,unclassified:0,files:0}
 for(const f of index.niveles.flatMap(l=>l.files)){
  const d=JSON.parse(readFileSync(resolve(root,f.path),"utf8"))
  const oas=collect(d)
@@ -25,7 +25,7 @@ for(const f of index.niveles.flatMap(l=>l.files)){
   if(result.pensamiento.dominio==="sin_clasificar")missing++
   byId[oa.id]=result
   totals.objectives++
-  for(const i of result.indicadoresDetalle){if(i.origen==="propuesta_eduai")totals.proposals++;else if(i.origen==="adaptado_programa_mineduc")totals.adapted++;else totals.preexisting++}
+  for(const i of result.indicadoresDetalle){if(i.origen==="propuesta_eduai")totals.proposals++;else if(i.origen==="adaptado_programa_mineduc")totals.adapted++;else if(i.origen==="indicador_propuesta_mineduc")totals.ministerialProposal++;else totals.preexisting++}
  }
  totals.files++;totals.unclassified+=missing
  catalog[f.path]=byId

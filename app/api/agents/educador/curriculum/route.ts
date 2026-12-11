@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { getAvailableAsignaturas, getCurriculumVerification, type NivelKey } from "@/lib/mineduc-oa"
-import { getPlannerOAOptions, getPlannerSummary, getPlannerUnits, getPlannerSupplementalObjectives } from "@/lib/planificador-curriculum"
+import { getPlannerOAOptions, getPlannerSummary, getPlannerUnits, getPlannerSupplementalObjectives, getEnglishStudyProposal } from "@/lib/planificador-curriculum"
 
 export const runtime = "nodejs"
 
@@ -26,5 +26,6 @@ export async function GET(req: NextRequest) {
     oas: getPlannerOAOptions(state, unidadId),
     summary: getPlannerSummary(state),
     supplemental: getPlannerSupplementalObjectives(state),
+    englishStudyProposal: getEnglishStudyProposal(state),
   })
 }

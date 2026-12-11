@@ -13,7 +13,8 @@
     ],
     "fecha_consulta": "2026-07-17",
     "nota": "Propuesta curricular MINEDUC, no base obligatoria. Texto reconciliado con matriz de progresión 1°–4° del documento de 3° básico adjunto, páginas 206–214. Se conservan incluso erratas de la matriz; las variantes y los indicadores de cada unidad se consultan en su programa específico.",
-    "fecha_cotejo_pdf": "2026-12-11"
+    "fecha_cotejo_pdf": "2026-12-11",
+    "nota_propuesta_unidades": "Cuatro unidades de la propuesta curricular adjunta. Una muestra ministerial por OA y unidad; no equivale a cobertura exhaustiva de indicadores."
   },
   "objetivos_habilidad": [],
   "objetivos_actitud": [],
@@ -34,7 +35,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-01-IE-MIN-U1-01",
+              "texto": "Repiten y dramatizan un diálogo simple y breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-01-IE-MIN-U2-01",
+              "texto": "Repiten y dramatizan un diálogo simple y breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 84,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-01-IE-MIN-U3-01",
+              "texto": "Siguen, repiten y cantan rimas, chants y canciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 127,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-01-IE-MIN-U4-01",
+              "texto": "Repiten y dramatizan un diálogo simple y breve.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 164,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-02",
@@ -46,7 +93,53 @@
             "pagina_pdf": 206,
             "pagina_impresa": 206,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-02-IE-MIN-U1-01",
+              "texto": "Responden a preguntas acerca de información personal.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-02-IE-MIN-U2-01",
+              "texto": "Identifican palabras que nombran animales en los textos escuchados.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 84,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-02-IE-MIN-U3-01",
+              "texto": "Identifican cantidades en números hasta el treinta.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 127,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-02-IE-MIN-U4-01",
+              "texto": "Responden preguntas acerca de la hora.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 164,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-03",
@@ -58,7 +151,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-03-IE-MIN-U1-01",
+              "texto": "Identifican información explícita del texto, como nombres de personajes, lugares u objetos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 41,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-03-IE-MIN-U2-01",
+              "texto": "Identifican información explícita del texto como nombres de personajes, animales o lugares.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 84,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-03-IE-MIN-U3-01",
+              "texto": "Identifican sonido inicial /r/ como en rug, room, radio.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-03-IE-MIN-U4-01",
+              "texto": "Identifican horas en punto y horarios de comidas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 165,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-04",
@@ -70,7 +209,53 @@
             "pagina_pdf": 207,
             "pagina_impresa": 207,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-04-IE-MIN-U1-01",
+              "texto": "Siguen un texto oral como cuento o diálogo con el apoyo de imágenes.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 42,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-04-IE-MIN-U2-01",
+              "texto": "Verifican predicciones con el apoyo del docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 85,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-04-IE-MIN-U3-01",
+              "texto": "Ordenan imágenes de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-04-IE-MIN-U4-01",
+              "texto": "Ordenan imágenes de acuerdo a lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 165,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-05",
@@ -82,7 +267,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-05-IE-MIN-U1-01",
+              "texto": "Describen, por medio de palabras o frases, sus representaciones de lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 42,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-05-IE-MIN-U2-01",
+              "texto": "Describen, por medio de palabras o frases, sus representaciones de lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 85,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-05-IE-MIN-U3-01",
+              "texto": "Describen sus representaciones de lo escuchado con frases u oraciones simples,.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-05-IE-MIN-U4-01",
+              "texto": "Describen, por medio de frases u oraciones simples, sus representaciones de lo escuchado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 165,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -102,7 +333,53 @@
             "pagina_pdf": 208,
             "pagina_impresa": 208,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-06-IE-MIN-U1-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 43,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-06-IE-MIN-U2-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 85,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-06-IE-MIN-U3-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 128,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-06-IE-MIN-U4-01",
+              "texto": "Siguen la lectura leída en voz alta por el docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 166,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-07",
@@ -114,7 +391,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-07-IE-MIN-U1-01",
+              "texto": "Identifican información personal en los textos, como nombre, apellido, mes del cumpleaños.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 43,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-07-IE-MIN-U2-01",
+              "texto": "Reconocen animales de acuerdo a sus descripciones y características.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 86,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-07-IE-MIN-U3-01",
+              "texto": "Reconocen ubicación de objetos de acuerdo a lo leído.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 129,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-07-IE-MIN-U4-01",
+              "texto": "Reconocen preguntas, frases y expresiones acerca de la hora.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 166,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-08",
@@ -126,7 +449,53 @@
             "pagina_pdf": 209,
             "pagina_impresa": 209,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-08-IE-MIN-U1-01",
+              "texto": "Asocian imágenes con información del texto, como personajes, acciones, eventos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 43,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-08-IE-MIN-U2-01",
+              "texto": "Asocian imágenes con información del texto como personajes, acciones, eventos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 86,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-08-IE-MIN-U3-01",
+              "texto": "Verifican sus predicciones con el apoyo del docente.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 129,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-08-IE-MIN-U4-01",
+              "texto": "Asocian imágenes con información del texto, como personajes, acciones, eventos.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 167,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-09",
@@ -138,7 +507,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-09-IE-MIN-U1-01",
+              "texto": "Dramatizan alguna rima o parte de un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 44,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-09-IE-MIN-U2-01",
+              "texto": "Dramatizan alguna rima o parte de un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-09-IE-MIN-U3-01",
+              "texto": "Dramatizan alguna rima, diálogo o parte de un cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 129,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-09-IE-MIN-U4-01",
+              "texto": "Dramatizan alguna rima, diálogo o cuento.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 167,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -158,7 +573,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-10-IE-MIN-U1-01",
+              "texto": "Reproducen y cantan rimas, canciones y chants junto al docente en la clase.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 44,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-10-IE-MIN-U2-01",
+              "texto": "Reproducen diálogos de dos o tres intercambios.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-10-IE-MIN-U3-01",
+              "texto": "Reproducen diálogos de dos o tres intercambios.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 130,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-10-IE-MIN-U4-01",
+              "texto": "Reproducen diálogos de dos o tres intercambios.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 167,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-11",
@@ -170,7 +631,53 @@
             "pagina_pdf": 210,
             "pagina_impresa": 210,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-11-IE-MIN-U1-01",
+              "texto": "Utilizan algún apoyo en sus presentaciones, como objetos, imágenes, música u otros.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 45,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-11-IE-MIN-U2-01",
+              "texto": "Presentan información acerca de un tema de su interés por medio de dos o tres oraciones simples.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 87,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-11-IE-MIN-U3-01",
+              "texto": "Deletrean palabras de vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 130,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-11-IE-MIN-U4-01",
+              "texto": "Deletrean palabras de vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 168,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-12",
@@ -182,7 +689,53 @@
             "pagina_pdf": 211,
             "pagina_impresa": 211,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-12-IE-MIN-U1-01",
+              "texto": "Hacen referencia a números y cantidades en sus interacciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 45,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-12-IE-MIN-U2-01",
+              "texto": "Deletrean palabras de vocabulario de la unidad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-12-IE-MIN-U3-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-12-IE-MIN-U4-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     },
@@ -202,7 +755,53 @@
             "pagina_pdf": 212,
             "pagina_impresa": 212,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-13-IE-MIN-U1-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 45,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-13-IE-MIN-U2-01",
+              "texto": "Completan oraciones con vocabulario dado.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 88,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-13-IE-MIN-U3-01",
+              "texto": "Escriben números del 1 al 30 en oraciones o listas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-13-IE-MIN-U4-01",
+              "texto": "Escriben nombres de alimentos con el apoyo de imágenes; por ejemplo: pizza, banana, hotdog, salad.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-14",
@@ -214,7 +813,53 @@
             "pagina_pdf": 213,
             "pagina_impresa": 213,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-14-IE-MIN-U1-01",
+              "texto": "Escriben cantidades en números del 1 al 30.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 46,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-14-IE-MIN-U2-01",
+              "texto": "Completan oraciones referidas a posesiones; por ejemplo: I have a dog.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-14-IE-MIN-U3-01",
+              "texto": "Completan un texto, identificando y copiando palabras dadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-14-IE-MIN-U4-01",
+              "texto": "Completan un texto, identificando y copiando palabras dadas.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         },
         {
           "id": "EN3B-OA-15",
@@ -226,7 +871,53 @@
             "pagina_pdf": 214,
             "pagina_impresa": 214,
             "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0"
-          }
+          },
+          "indicadores_detalle": [
+            {
+              "id": "EN3B-OA-15-IE-MIN-U1-01",
+              "texto": "Hacen dibujos o completan un esquema",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 46,
+              "unidadId": "propuesta-ingles-u1",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-15-IE-MIN-U2-01",
+              "texto": "Leen los textos que han escrito, propios y de compañeros de la clase.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 89,
+              "unidadId": "propuesta-ingles-u2",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-15-IE-MIN-U3-01",
+              "texto": "Hacen dibujos o completan un esquema sobre el que escribirán una o dos oraciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 131,
+              "unidadId": "propuesta-ingles-u3",
+              "revision": "referencia_consultada"
+            },
+            {
+              "id": "EN3B-OA-15-IE-MIN-U4-01",
+              "texto": "Hacen dibujos o completan un esquema sobre el que escribirán dos o tres oraciones.",
+              "origen": "indicador_propuesta_mineduc",
+              "fuente": "articles-20546_programa.pdf",
+              "archivoPdf": "articles-20546_programa.pdf",
+              "sha256": "030dd644d6b67a302f1c00ff6580afdff690ca4a49f7e73028de0b9694b6a1b0",
+              "paginaPdf": 169,
+              "unidadId": "propuesta-ingles-u4",
+              "revision": "referencia_consultada"
+            }
+          ]
         }
       ]
     }
