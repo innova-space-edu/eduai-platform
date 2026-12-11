@@ -43,3 +43,6 @@ Cotejo visual de los cuatro bloques de Matemática 1° básico, 1° y 2° medio.
 
 ### Recuperación masiva de fuentes de programas
 Se incorpora inventario de fichas oficiales comprobadas (11 de Matemática), descubrimiento por títulos y cursos en el portal alternativo, extracción de páginas de visión anual e indicadores, huella SHA-256 y estados de error. La ejecución de GitHub Actions es de solo lectura y genera un artefacto de revisión: no modifica el catálogo, no marca candidatos como verificados ni ejecuta material de terceros. No se importan correspondencias de propuestas incompatibles con las bases ni programas TP/EPJA. Los títulos, páginas y coincidencias de curso se deben cotejar antes de activar las unidades. No declarar cobertura completa por la mera descarga.
+
+### Segundo lote de programas web
+Matemática 3°, 4°, 5°, 7° y 8° básico: 20 unidades y 119 relaciones OA–unidad, con 116 OA distintos. Se preserva el texto normativo de OA9 de 7° básico, dado que el programa histórico presenta una diferencia. Horas y distribución anual cotejadas; habilidades por unidad e indicadores restantes pendientes. Los cursos 2° y 6° básico requieren completar la revisión de sus páginas.
