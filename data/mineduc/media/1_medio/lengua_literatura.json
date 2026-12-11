@@ -41,11 +41,17 @@
           ],
           "codigo_oficial": "LE1M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-01"
+          "id": "LE1M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 64,
+            "pagina_impresa": 62,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
-          "descripcion": "Reflexionar sobre las diferentes dimensiones de la experiencia humana, propia y ajena, a partir de la lectura de obras literarias y otros textos que forman parte de nuestras herencias culturales, abordando los temas estipulados para el curso y las obras sugeridas para cada uno.",
+          "descripcion": "Reflexionar sobre las diferentes dimensiones de la experiencia humana, propia y ajena, a partir de la lectura de obras literarias y otros textos que forman parte de nuestras herencias culturales, abordando los temas estipulados para el curso y las obras sugeridas para cada uno3.",
           "eje": "LECTURA",
           "referencia_lineas": [
             1131,
@@ -53,7 +59,13 @@
           ],
           "codigo_oficial": "LE1M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-02"
+          "id": "LE1M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 64,
+            "pagina_impresa": 62,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 3,
@@ -65,7 +77,13 @@
           ],
           "codigo_oficial": "LE1M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-03"
+          "id": "LE1M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 64,
+            "pagina_impresa": 62,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -77,7 +95,13 @@
           ],
           "codigo_oficial": "LE1M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-04"
+          "id": "LE1M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 64,
+            "pagina_impresa": 62,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 5,
@@ -89,7 +113,13 @@
           ],
           "codigo_oficial": "LE1M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-05"
+          "id": "LE1M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 65,
+            "pagina_impresa": 63,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 6,
@@ -101,7 +131,13 @@
           ],
           "codigo_oficial": "LE1M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-06"
+          "id": "LE1M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 65,
+            "pagina_impresa": 63,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 7,
@@ -113,7 +149,13 @@
           ],
           "codigo_oficial": "LE1M OA 07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-07"
+          "id": "LE1M-OA-07",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 65,
+            "pagina_impresa": 63,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 8,
@@ -125,7 +167,13 @@
           ],
           "codigo_oficial": "LE1M OA 08",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-08"
+          "id": "LE1M-OA-08",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 65,
+            "pagina_impresa": 63,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 9,
@@ -137,7 +185,13 @@
           ],
           "codigo_oficial": "LE1M OA 09",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-09"
+          "id": "LE1M-OA-09",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 65,
+            "pagina_impresa": 63,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 10,
@@ -149,7 +203,13 @@
           ],
           "codigo_oficial": "LE1M OA 10",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-10"
+          "id": "LE1M-OA-10",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 66,
+            "pagina_impresa": 64,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 11,
@@ -161,7 +221,13 @@
           ],
           "codigo_oficial": "LE1M OA 11",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-11"
+          "id": "LE1M-OA-11",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 66,
+            "pagina_impresa": 64,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -181,7 +247,13 @@
           ],
           "codigo_oficial": "LE1M OA 12",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-12"
+          "id": "LE1M-OA-12",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 66,
+            "pagina_impresa": 64,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 13,
@@ -193,7 +265,13 @@
           ],
           "codigo_oficial": "LE1M OA 13",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-13"
+          "id": "LE1M-OA-13",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 66,
+            "pagina_impresa": 64,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 14,
@@ -205,7 +283,13 @@
           ],
           "codigo_oficial": "LE1M OA 14",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-14"
+          "id": "LE1M-OA-14",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 66,
+            "pagina_impresa": 64,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 15,
@@ -217,11 +301,17 @@
           ],
           "codigo_oficial": "LE1M OA 15",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-15"
+          "id": "LE1M-OA-15",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 67,
+            "pagina_impresa": 65,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 16,
-          "descripcion": "Usar consistentemente el estilo directo y el indirecto en textos escritos y orales:\n- Empleando adecuadamente los tiempos verbales en el estilo indirecto.\n- Reflexionando sobre el contraste en aspectos formales y de significado entre estilo directo e indirecto, especialmente en textos del ámbito académico.",
+          "descripcion": "Usar consistentemente el estilo directo y el indirecto en textos escritos y orales:\n- Empleando adecuadamente los tiempos verbales en estilo indirecto.\n- Reflexionando sobre el contraste en aspectos formales y de significado entre estilo directo e indirecto, especialmente en textos del ámbito académico.",
           "eje": "ESCRITURA",
           "referencia_lineas": [
             1268,
@@ -229,7 +319,13 @@
           ],
           "codigo_oficial": "LE1M OA 16",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-16"
+          "id": "LE1M-OA-16",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 67,
+            "pagina_impresa": 65,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 17,
@@ -241,7 +337,13 @@
           ],
           "codigo_oficial": "LE1M OA 17",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-17"
+          "id": "LE1M-OA-17",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 67,
+            "pagina_impresa": 65,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 18,
@@ -253,7 +355,13 @@
           ],
           "codigo_oficial": "LE1M OA 18",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-18"
+          "id": "LE1M-OA-18",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 67,
+            "pagina_impresa": 65,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -273,7 +381,13 @@
           ],
           "codigo_oficial": "LE1M OA 19",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-19"
+          "id": "LE1M-OA-19",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 67,
+            "pagina_impresa": 65,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 20,
@@ -285,7 +399,13 @@
           ],
           "codigo_oficial": "LE1M OA 20",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-20"
+          "id": "LE1M-OA-20",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 68,
+            "pagina_impresa": 66,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 21,
@@ -297,7 +417,13 @@
           ],
           "codigo_oficial": "LE1M OA 21",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-21"
+          "id": "LE1M-OA-21",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 68,
+            "pagina_impresa": 66,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 22,
@@ -309,7 +435,13 @@
           ],
           "codigo_oficial": "LE1M OA 22",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-22"
+          "id": "LE1M-OA-22",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 68,
+            "pagina_impresa": 66,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 23,
@@ -321,7 +453,13 @@
           ],
           "codigo_oficial": "LE1M OA 23",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-23"
+          "id": "LE1M-OA-23",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 68,
+            "pagina_impresa": 66,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -341,7 +479,13 @@
           ],
           "codigo_oficial": "LE1M OA 24",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/lengua-literatura/1-medio",
-          "id": "LE1M-OA-24"
+          "id": "LE1M-OA-24",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 68,
+            "pagina_impresa": 66,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }
