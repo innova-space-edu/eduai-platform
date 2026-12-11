@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "completar_distribuciones_faltantes_y_extraer_indicadores_habilidades_actitudes_por_unidad",
+  "siguiente_bloque": "completar_distribuciones_faltantes_extraer_indicadores_habilidades_actitudes_por_unidad",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -85,8 +85,8 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 70,
-    "programas_pendientes_en_catalogo": 118,
+    "programas_con_mapeo_oa_de_contenido": 123,
+    "programas_pendientes_en_catalogo": 65,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
@@ -131,9 +131,9 @@
       "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
     },
     "ultima_ci_aprobada": {
-      "commit": "99d334f57ea4b7ab8f1e738ba7090f5bbd16c0bb",
-      "run": 48844062799,
-      "nota": "4 workflows aprobados; previo a nuevos programas"
+      "commit": "373f7322d5b4c0ff8f1acefcc521ddf934da7202",
+      "run": 48862726715,
+      "nota": "Cinco workflows aprobados antes de la ampliación actual"
     },
     "ingles_propuestas": {
       "documentos": 14,
@@ -169,33 +169,36 @@
         "fuentes_directas_comprobadas": 11,
         "workflow": ".github/workflows/mineduc-program-review.yml",
         "criterio": "candidatos_no_publicados_sin_cotejo",
-        "run": 48859468892,
-        "artifact": 16561108308,
-        "sha256": "56e0de267626114f2134d318589994e2f2eac047fc4690265c4ba4218968e4bd",
+        "run": 48862732588,
+        "artifact": 16564665510,
+        "sha256": "cc12d2e80e122cb9a88cb3ddb14176a64a8b38932ea5759d9f8989e9e57dc8d0",
         "catalogueRows": 188,
-        "candidateRows": 178,
-        "downloadedPDFs": 135,
+        "candidateRows": 188,
+        "downloadedPDFs": 142,
         "rowsWithOverviewCandidates": 148,
         "rowsWithIndicatorPageCandidates": 172,
-        "ambiguousOrMissing": 10,
+        "ambiguousOrMissing": 0,
         "counts": {
-          "programas": 70,
-          "unidades": 280,
-          "nuevas_combinaciones": 52,
-          "nuevas_unidades": 208,
-          "oa_vinculados_por_curso": 505,
-          "relaciones": 671
+          "programas": 123,
+          "unidades": 494,
+          "nuevas_combinaciones": 53,
+          "nuevas_unidades": 214,
+          "oa_vinculados_por_curso": 370,
+          "relaciones": 662
         },
         "discrepancias_pendientes": [
-          "Historia 5° y 6° básico: códigos no localizados en páginas de visión global recuperadas",
-          "Orientación 7° y 8° básico: distribución recuperada no cubre OA 9 y 10",
-          "Lengua y Literatura 1° medio: faltan OA 15 y 22 en páginas candidatas"
+          "Historia 5° y 6° básico: cotejar páginas completas",
+          "Lengua y Literatura 1° medio: localizar OA 15 y 22",
+          "Artes y Música básica: recuperar primera página de visión global cuando falta",
+          "Ciencias para la Ciudadanía: estructura modular y PDF pendiente"
         ],
-        "nota": "La coincidencia de códigos no certifica vigencia literal, indicadores, actitudes o completitud de habilidades. Las seis propuestas inglesas se contabilizan separadas."
+        "nota": "Orientación 7° y 8° básico resuelta: cinco unidades y OA 1–10. La coincidencia de códigos no certifica vigencia literal, indicadores, actitudes ni completitud de habilidades.",
+        "rowsWithOverviewReviewEvidence": 160,
+        "rowsWithIndicatorReviewEvidence": 183
       }
     },
     "programas_con_propuesta_ingles_integrada": 6,
-    "cobertura_unidades_incluyendo_propuestas_ingles": 76,
-    "pendientes_unidades_incluyendo_propuestas_ingles": 112
+    "cobertura_unidades_incluyendo_propuestas_ingles": 129,
+    "pendientes_unidades_incluyendo_propuestas_ingles": 59
   }
 }
