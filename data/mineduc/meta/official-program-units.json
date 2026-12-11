@@ -8722,6 +8722,1460 @@
           "estimatedWeeks": 8
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20738_programa.pdf",
+      "sourceSha256": "19146d51d64d6963a4be7efd888192205b1ef17d66c29f294dbe55a221c981c9",
+      "sourcePages": [
+        46,
+        47
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF01 OA 01",
+            "EF01 OA 02",
+            "EF01 OA 06",
+            "EF01 OA 08",
+            "EF01 OA 09",
+            "EF01 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF01 OA 01",
+            "EF01 OA 02",
+            "EF01 OA 06",
+            "EF01 OA 08",
+            "EF01 OA 09",
+            "EF01 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF01 OA 01",
+            "EF01 OA 05",
+            "EF01 OA 06",
+            "EF01 OA 07",
+            "EF01 OA 08",
+            "EF01 OA 09",
+            "EF01 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF01 OA 03",
+            "EF01 OA 04",
+            "EF01 OA 06",
+            "EF01 OA 08",
+            "EF01 OA 09",
+            "EF01 OA 10",
+            "EF01 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 30
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Educ.%20F%C3%ADsica%20y%20Salud%202.pdf",
+      "sourceSha256": "29ea9ef1bedbc489ed407de2d2244e659deb59f1ed1beba59ec7be6078ea7a94",
+      "sourcePages": [
+        46,
+        47
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF02 OA 01",
+            "EF02 OA 02",
+            "EF02 OA 06",
+            "EF02 OA 08",
+            "EF02 OA 09",
+            "EF02 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF02 OA 01",
+            "EF02 OA 02",
+            "EF02 OA 06",
+            "EF02 OA 08",
+            "EF02 OA 09",
+            "EF02 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF02 OA 01",
+            "EF02 OA 05",
+            "EF02 OA 06",
+            "EF02 OA 07",
+            "EF02 OA 08",
+            "EF02 OA 09",
+            "EF02 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF02 OA 03",
+            "EF02 OA 04",
+            "EF02 OA 06",
+            "EF02 OA 08",
+            "EF02 OA 09",
+            "EF02 OA 10",
+            "EF02 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 30
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Educ.%20F%C3%ADsica%20y%20Salud%203.pdf",
+      "sourceSha256": "c681a58ec797b0871214bc5d0750612b02d6eceafdda23b6271a1efb498fd6d5",
+      "sourcePages": [
+        46,
+        47
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF03 OA 01",
+            "EF03 OA 02",
+            "EF03 OA 06",
+            "EF03 OA 08",
+            "EF03 OA 09",
+            "EF03 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF03 OA 01",
+            "EF03 OA 02",
+            "EF03 OA 06",
+            "EF03 OA 08",
+            "EF03 OA 09",
+            "EF03 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF03 OA 03",
+            "EF03 OA 05",
+            "EF03 OA 06",
+            "EF03 OA 07",
+            "EF03 OA 08",
+            "EF03 OA 09",
+            "EF03 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF03 OA 03",
+            "EF03 OA 04",
+            "EF03 OA 06",
+            "EF03 OA 08",
+            "EF03 OA 09",
+            "EF03 OA 10",
+            "EF03 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 30
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20741_programa.pdf",
+      "sourceSha256": "8f1becc9c2f4181e829dc1d5b403f3de6ed47882ea8cfb1d5221b5a02ecec8a7",
+      "sourcePages": [
+        46,
+        47
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF04 OA 01",
+            "EF04 OA 02",
+            "EF04 OA 06",
+            "EF04 OA 08",
+            "EF04 OA 09",
+            "EF04 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 30
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF04 OA 01",
+            "EF04 OA 02",
+            "EF04 OA 06",
+            "EF04 OA 08",
+            "EF04 OA 09",
+            "EF04 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF04 OA 03",
+            "EF04 OA 05",
+            "EF04 OA 06",
+            "EF04 OA 07",
+            "EF04 OA 08",
+            "EF04 OA 09",
+            "EF04 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF04 OA 03",
+            "EF04 OA 04",
+            "EF04 OA 06",
+            "EF04 OA 08",
+            "EF04 OA 09",
+            "EF04 OA 10",
+            "EF04 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 30
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20742_programa.pdf",
+      "sourceSha256": "1db57abcd49cd025b3e0ce371c71ffe981938eac50e8a07b5128297778d31451",
+      "sourcePages": [
+        46,
+        47
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF05 OA 01",
+            "EF05 OA 02",
+            "EF05 OA 06",
+            "EF05 OA 08",
+            "EF05 OA 09",
+            "EF05 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 22
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF05 OA 02",
+            "EF05 OA 03",
+            "EF05 OA 06",
+            "EF05 OA 08",
+            "EF05 OA 09",
+            "EF05 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF05 OA 05",
+            "EF05 OA 06",
+            "EF05 OA 07",
+            "EF05 OA 08",
+            "EF05 OA 09",
+            "EF05 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF05 OA 03",
+            "EF05 OA 04",
+            "EF05 OA 06",
+            "EF05 OA 08",
+            "EF05 OA 09",
+            "EF05 OA 10",
+            "EF05 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 22
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20743_programa.pdf",
+      "sourceSha256": "4613873193d9cdf9da8405cb5245bc334e6bfde8dd920f70ba2852e9cff2dbb7",
+      "sourcePages": [
+        46,
+        47
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF06 OA 01",
+            "EF06 OA 02",
+            "EF06 OA 06",
+            "EF06 OA 08",
+            "EF06 OA 09",
+            "EF06 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF06 OA 02",
+            "EF06 OA 03",
+            "EF06 OA 06",
+            "EF06 OA 08",
+            "EF06 OA 09",
+            "EF06 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF06 OA 05",
+            "EF06 OA 06",
+            "EF06 OA 07",
+            "EF06 OA 08",
+            "EF06 OA 09",
+            "EF06 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF06 OA 03",
+            "EF06 OA 04",
+            "EF06 OA 06",
+            "EF06 OA 08",
+            "EF06 OA 09",
+            "EF06 OA 10",
+            "EF06 OA 11"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            46,
+            47
+          ],
+          "estimatedHours": 20
+        }
+      ]
+    },
+    "data/mineduc/basica/7_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20744_programa.pdf",
+      "sourceSha256": "c7a1dd2cc8dd7a6091dec9cbfd3cc2e3edfb45368e9ef8fc05667d834fffa5d5",
+      "sourcePages": [
+        49,
+        50
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF07 OA 01",
+            "EF07 OA 02",
+            "EF07 OA 03",
+            "EF07 OA 04",
+            "EF07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            50
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF07 OA 01",
+            "EF07 OA 02",
+            "EF07 OA 03",
+            "EF07 OA 04",
+            "EF07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            50
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF07 OA 01",
+            "EF07 OA 02",
+            "EF07 OA 03",
+            "EF07 OA 04",
+            "EF07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            50
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF07 OA 01",
+            "EF07 OA 02",
+            "EF07 OA 03",
+            "EF07 OA 04",
+            "EF07 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            49,
+            50
+          ],
+          "estimatedHours": 20
+        }
+      ]
+    },
+    "data/mineduc/basica/8_basico/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20745_programa.pdf",
+      "sourceSha256": "7d43a7dd8fd2796ab434dca531c9995f54391dd6b9d162044c54291d89f06401",
+      "sourcePages": [
+        51,
+        52
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF08 OA 01",
+            "EF08 OA 02",
+            "EF08 OA 03",
+            "EF08 OA 04",
+            "EF08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF08 OA 01",
+            "EF08 OA 02",
+            "EF08 OA 03",
+            "EF08 OA 04",
+            "EF08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF08 OA 01",
+            "EF08 OA 02",
+            "EF08 OA 03",
+            "EF08 OA 04",
+            "EF08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF08 OA 01",
+            "EF08 OA 02",
+            "EF08 OA 03",
+            "EF08 OA 04",
+            "EF08 OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52
+          ],
+          "estimatedHours": 20
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/interpretacion_musical.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140158_programa.pdf",
+      "sourceSha256": "e7dfa577eb486df5fd0cf0f6485a96399e30804f2cb01ed97422f6ba10be9eab",
+      "sourcePages": [
+        34,
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-01",
+            "AR-IMUS-3y4-OAC-02",
+            "AR-IMUS-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-01",
+            "AR-IMUS-3y4-OAC-04",
+            "AR-IMUS-3y4-OAC-05",
+            "AR-IMUS-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-02",
+            "AR-IMUS-3y4-OAC-04",
+            "AR-IMUS-3y4-OAC-06",
+            "AR-IMUS-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-02",
+            "AR-IMUS-3y4-OAC-03",
+            "AR-IMUS-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 6
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/interpretacion_musical.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140158_programa.pdf",
+      "sourceSha256": "e7dfa577eb486df5fd0cf0f6485a96399e30804f2cb01ed97422f6ba10be9eab",
+      "sourcePages": [
+        34,
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-01",
+            "AR-IMUS-3y4-OAC-02",
+            "AR-IMUS-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-01",
+            "AR-IMUS-3y4-OAC-04",
+            "AR-IMUS-3y4-OAC-05",
+            "AR-IMUS-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-02",
+            "AR-IMUS-3y4-OAC-04",
+            "AR-IMUS-3y4-OAC-06",
+            "AR-IMUS-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-IMUS-3y4-OAC-02",
+            "AR-IMUS-3y4-OAC-03",
+            "AR-IMUS-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35,
+            36
+          ],
+          "estimatedWeeks": 6
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/interpretacion_y_creacion_en_danza.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140155_programa.pdf",
+      "sourceSha256": "fa7b026f4baed33f6ea9233c1df71fcb438b0dfbb7c419aaf5ebff3ec3d5d592",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-01",
+            "AR-ICDA-3y4-OAC-02",
+            "AR-ICDA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-01",
+            "AR-ICDA-3y4-OAC-03",
+            "AR-ICDA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-03",
+            "AR-ICDA-3y4-OAC-05",
+            "AR-ICDA-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-03",
+            "AR-ICDA-3y4-OAC-04",
+            "AR-ICDA-3y4-OAC-07",
+            "AR-ICDA-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 6
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/interpretacion_y_creacion_en_danza.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140155_programa.pdf",
+      "sourceSha256": "fa7b026f4baed33f6ea9233c1df71fcb438b0dfbb7c419aaf5ebff3ec3d5d592",
+      "sourcePages": [
+        34,
+        35
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-01",
+            "AR-ICDA-3y4-OAC-02",
+            "AR-ICDA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-01",
+            "AR-ICDA-3y4-OAC-03",
+            "AR-ICDA-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-03",
+            "AR-ICDA-3y4-OAC-05",
+            "AR-ICDA-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-ICDA-3y4-OAC-03",
+            "AR-ICDA-3y4-OAC-04",
+            "AR-ICDA-3y4-OAC-07",
+            "AR-ICDA-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            34,
+            35
+          ],
+          "estimatedWeeks": 6
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/interpretacion_y_creacion_en_teatro.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140156_programa.pdf",
+      "sourceSha256": "1544d55e98f8834634cc3b8dfc1d6d8d58c5da9d096ae80514383140e97c06c9",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-01",
+            "AR-ICTE-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 6
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-02",
+            "AR-ICTE-3y4-OAC-05",
+            "AR-ICTE-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-03",
+            "AR-ICTE-3y4-OAC-05",
+            "AR-ICTE-3y4-OAC-06",
+            "AR-ICTE-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-04",
+            "AR-ICTE-3y4-OAC-07",
+            "AR-ICTE-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 6
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/interpretacion_y_creacion_en_teatro.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/articles-140156_programa.pdf",
+      "sourceSha256": "1544d55e98f8834634cc3b8dfc1d6d8d58c5da9d096ae80514383140e97c06c9",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-01",
+            "AR-ICTE-3y4-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 6
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-02",
+            "AR-ICTE-3y4-OAC-05",
+            "AR-ICTE-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-03",
+            "AR-ICTE-3y4-OAC-05",
+            "AR-ICTE-3y4-OAC-06",
+            "AR-ICTE-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "AR-ICTE-3y4-OAC-04",
+            "AR-ICTE-3y4-OAC-07",
+            "AR-ICTE-3y4-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 6
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/teatro.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140153_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "d8eb6c2ef9a9f69c25a63811ba99224ef6fe4871904a7a4749ac18775c4b0b81",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-01",
+            "FG-TEAT-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-02",
+            "FG-TEAT-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-03",
+            "FG-TEAT-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-05",
+            "FG-TEAT-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/4_medio/teatro.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140153_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "d8eb6c2ef9a9f69c25a63811ba99224ef6fe4871904a7a4749ac18775c4b0b81",
+      "sourcePages": [
+        35,
+        36
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-01",
+            "FG-TEAT-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-02",
+            "FG-TEAT-3y4-OAC-05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-03",
+            "FG-TEAT-3y4-OAC-04"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 12
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-TEAT-3y4-OAC-05",
+            "FG-TEAT-3y4-OAC-06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            35,
+            36
+          ],
+          "estimatedWeeks": 8
+        }
+      ]
+    },
+    "data/mineduc/media/3_medio/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-140133_programa_feb_2021_final_s_disegno.pdf",
+      "sourceSha256": "929c3548b44d704a23d6b6a1cf17cbc85801c84e5bf6773dea1e93c523cc7b49",
+      "sourcePages": [
+        37,
+        38
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; objetivos comunes conservados en todas las unidades aplicables",
+      "reviewArtifact": {
+        "runId": 48862732588,
+        "artifactId": 16564665510
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "FG-LELI-3M-OAC-02",
+            "FG-LELI-3M-OAC-06",
+            "FG-LELI-3M-OAC-08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            37,
+            38
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "FG-LELI-3M-OAC-01",
+            "FG-LELI-3M-OAC-06",
+            "FG-LELI-3M-OAC-09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            37,
+            38
+          ],
+          "estimatedWeeks": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "FG-LELI-3M-OAC-04",
+            "FG-LELI-3M-OAC-05",
+            "FG-LELI-3M-OAC-09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            37,
+            38
+          ],
+          "estimatedWeeks": 9
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "FG-LELI-3M-OAC-03",
+            "FG-LELI-3M-OAC-05",
+            "FG-LELI-3M-OAC-07"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            37,
+            38
+          ],
+          "estimatedWeeks": 9
+        }
+      ]
     }
   }
 }
