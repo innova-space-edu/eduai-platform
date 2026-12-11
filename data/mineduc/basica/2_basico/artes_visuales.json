@@ -7,7 +7,9 @@
     "source_url": "https://www.curriculumnacional.cl/curriculum/1o-6o-basico/artes-visuales/2-basico",
     "base_curricular": "Bases Curriculares 1° a 6° Básico",
     "estado_verificacion": "verificado_oficial",
-    "alcance_verificacion": ["oa_contenido"],
+    "alcance_verificacion": [
+      "oa_contenido"
+    ],
     "fecha_consulta": "2026-07-17",
     "nota": "Los cinco OA de contenido fueron cotejados con la página oficial vigente y se corrigió el prefijo oficial AR02."
   },
@@ -20,9 +22,42 @@
       "nombre": "Expresar y crear visualmente",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"AR2B-OA-01","codigo_oficial":"AR02 OA 01","descripcion":"Expresar y crear trabajos de arte a partir de la observación del: entorno natural: figura humana y paisajes chilenos; entorno cultural: personas y patrimonio cultural de Chile; entorno artístico: obras de arte local, chileno, latinoamericano y del resto del mundo.","eje":"Expresar y crear visualmente"},
-        {"id":"AR2B-OA-02","codigo_oficial":"AR02 OA 02","descripcion":"Experimentar y aplicar elementos de lenguaje visual (incluidos los del nivel anterior) en sus trabajos de arte: línea (vertical, horizontal, diagonal, espiral y quebrada); color (primarios y secundarios); formas (geométricas).","eje":"Expresar y crear visualmente"},
-        {"id":"AR2B-OA-03","codigo_oficial":"AR02 OA 03","descripcion":"Expresar emociones e ideas en sus trabajos de arte, a partir de la experimentación con: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales; herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, mirete, computador, entre otras); procedimientos de dibujo, pintura, collage, escultura, dibujo digital, entre otros.","eje":"Expresar y crear visualmente"}
+        {
+          "id": "AR2B-OA-01",
+          "codigo_oficial": "AR02 OA 01",
+          "descripcion": "Expresar y crear trabajos de arte a partir de la observación del:\n- entorno natural: figura humana y paisajes chilenos\n- entorno cultural: personas y patrimonio cultural de Chile\n- entorno artístico: obras de arte local, chileno, latinoamericano y del resto del mundo",
+          "eje": "Expresar y crear visualmente",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "AR2B-OA-02",
+          "codigo_oficial": "AR02 OA 02",
+          "descripcion": "Experimentar y aplicar elementos de lenguaje visual (incluidos los del nivel anterior) en sus trabajos de arte:\n- línea (vertical, horizontal, diagonal, espiral y quebrada)\n- color (primarios y secundarios)\n- formas (geométricas)",
+          "eje": "Expresar y crear visualmente",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "AR2B-OA-03",
+          "codigo_oficial": "AR02 OA 03",
+          "descripcion": "Expresar emociones e ideas en sus trabajos de arte, a partir de la experimentación con:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas, textiles e imágenes digitales\n- herramientas para dibujar, pintar, cortar, modelar, unir y tecnológicas (pincel, tijera, mirete, computador, entre otras)\n- procedimientos de dibujo, pintura, collage, escultura, dibujo digital, entre otros",
+          "eje": "Expresar y crear visualmente",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
       ]
     },
     {
@@ -31,8 +66,30 @@
       "nombre": "Apreciar y responder frente al arte",
       "tipo_agrupacion": "eje_curricular",
       "oa": [
-        {"id":"AR2B-OA-04","codigo_oficial":"AR02 OA 04","descripcion":"Comunicar y explicar sus impresiones de lo que sienten y piensan de obras de arte por variados medios. (Observar anualmente al menos 10 obras de arte local o chileno, 10 latinoamericanas y 10 de arte universal).","eje":"Apreciar y responder frente al arte"},
-        {"id":"AR2B-OA-05","codigo_oficial":"AR02 OA 05","descripcion":"Explicar sus preferencias frente al trabajo de arte personal y de sus pares, usando elementos del lenguaje visual.","eje":"Apreciar y responder frente al arte"}
+        {
+          "id": "AR2B-OA-04",
+          "codigo_oficial": "AR02 OA 04",
+          "descripcion": "Comunicar y explicar sus impresiones de lo que sienten y piensan de obras de arte por variados medios. (Observar anualmente al menos 10 obras de arte local o chileno, 10 latinoamericanas y 10 de arte universal).",
+          "eje": "Apreciar y responder frente al arte",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        },
+        {
+          "id": "AR2B-OA-05",
+          "codigo_oficial": "AR02 OA 05",
+          "descripcion": "Explicar sus preferencias frente al trabajo de arte personal y de sus pares, usando elementos del lenguaje visual.",
+          "eje": "Apreciar y responder frente al arte",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 53,
+            "pagina_impresa": 51,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
+        }
       ]
     }
   ]

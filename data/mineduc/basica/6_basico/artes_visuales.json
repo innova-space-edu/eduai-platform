@@ -25,20 +25,38 @@
         {
           "id": "AR6B-OA-01",
           "codigo_oficial": "AR06 OA 01",
-          "descripcion": "Crear trabajos de arte y diseños a partir de sus propias ideas y de la observación del: entorno cultural: el hombre contemporáneo y la ciudad; entorno artístico: el arte contemporáneo; el arte en el espacio público (murales y esculturas).",
-          "eje": "Expresar y crear visualmente"
+          "descripcion": "Crear trabajos de arte y diseños a partir de sus propias ideas y de la observación del:\n- entorno cultural: el hombre contemporáneo y la ciudad\n- entorno artístico: el arte contemporáneo y el arte en el espacio público (murales y esculturas)",
+          "eje": "Expresar y crear visualmente",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 69,
+            "pagina_impresa": 67,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "AR6B-OA-02",
           "codigo_oficial": "AR06 OA 02",
-          "descripcion": "Aplicar y combinar elementos del lenguaje visual (incluidos los de los niveles anteriores)en trabajos de arte y diseños con diferentes propósitos expresivos y creativos:color (gamas y contrastes); volumen (lleno y vacío).",
-          "eje": "Expresar y crear visualmente"
+          "descripcion": "Aplicar y combinar elementos del lenguaje visual (incluidos los de niveles anteriores) en trabajos de arte y diseños con diferentes propósitos expresivos y creativos:\n- color (gamas y contrastes)\n- volumen (lleno y vacío)",
+          "eje": "Expresar y crear visualmente",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 69,
+            "pagina_impresa": 67,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "AR6B-OA-03",
           "codigo_oficial": "AR06 OA 03",
-          "descripcion": "Crear trabajos de arte y diseños a partir de diferentes desafíos y temas del entorno cultural y artístico, demostrando dominio en el uso de: materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas e imágenes digitales; herramientas para dibujar, pintar, cortar unir, modelar y tecnológicas (rodillos de grabado, sierra de calar, mirete, cámara de video y proyector multimedia, entre otros); procedimientos de pintura, grabado, escultura, instalación, técnicas mixtas, arte digital, fotografía, video, murales, entre otros.",
-          "eje": "Expresar y crear visualmente"
+          "descripcion": "Crear trabajos de arte y diseños a partir de diferentes desafíos y temas del entorno cultural y artístico, demostrando dominio en el uso de:\n- materiales de modelado, de reciclaje, naturales, papeles, cartones, pegamentos, lápices, pinturas e imágenes digitales\n- herramientas para dibujar, pintar, cortar, unir, modelar y tecnológicas (rodillos de grabado, sierra de calar, mirete, cámara de video y proyector multimedia, entre otros)\n- procedimientos de pintura, grabado, escultura, instalación, técnicas mixtas, arte digital, fotografía, video, murales, entre otros",
+          "eje": "Expresar y crear visualmente",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 69,
+            "pagina_impresa": 67,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     },
@@ -51,14 +69,26 @@
         {
           "id": "AR6B-OA-04",
           "codigo_oficial": "AR06 OA 04",
-          "descripcion": "Analizar e interpretar obras de arte y objetos en relación con la aplicación del lenguaje visual, contextos, materiales, estilos u otros. (Observar anualmente al menos 50 obras de arte del arte chileno, latinoamericano y universal).",
-          "eje": "Apreciar y responder frente al arte"
+          "descripcion": "Analizar e interpretar obras de arte y objetos en relación con la aplicación del lenguaje visual, contextos, materiales, estilos u otros. (Observar anualmente al menos 50 obras de arte chileno, latinoamericano y universal).",
+          "eje": "Apreciar y responder frente al arte",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 69,
+            "pagina_impresa": 67,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         },
         {
           "id": "AR6B-OA-05",
           "codigo_oficial": "AR06 OA 05",
-          "descripcion": "Evaluar críticamente trabajos de arte y diseños personales y de sus pares, considerando: expresión de emociones y problemáticas sociales; uso de materiales y procedimientos; aplicación de elementos del lenguaje visual; propósitos expresivos.",
-          "eje": "Apreciar y responder frente al arte"
+          "descripcion": "Evaluar críticamente trabajos de arte y diseños personales y de sus pares, considerando:\n- expresión de emociones y problemáticas sociales\n- uso de materiales y procedimientos\n- aplicación de elementos del lenguaje visual\n- propósitos expresivos",
+          "eje": "Apreciar y responder frente al arte",
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 69,
+            "pagina_impresa": 67,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     }
