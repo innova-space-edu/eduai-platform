@@ -41,11 +41,17 @@
           ],
           "codigo_oficial": "IN2M OA 01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-01"
+          "id": "IN2M-OA-01",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 248,
+            "pagina_impresa": 246,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 2,
-          "descripcion": "Identificar palabras, frases y expresiones clave, expresiones idiomáticas, combinaciones frecuentes de palabras (collocations), vocabulario temático, conectores (neither...nor; either...or; though, unless, as son as, as a result, y los del año anterior), los sonidos iniciales /t/ (to), /d/ (do), sonido /o/ (usually), combinaciones iniciales /sp/ (special), /st/ (student) y cualidades de la voz (acentuación en palabras de dos o más sílabas y en palabras compuestas) en textos orales en diversos formatos o al participar en interacciones cotidianas y conversaciones en la clase.",
+          "descripcion": "Identificar palabras, frases y expresiones clave, expresiones idiomáticas, combinaciones frecuentes de palabras (collocations), vocabulario temático, conectores (neither…nor; either…or; though, unless, as soon as, as a result, y los del año anterior), los sonidos iniciales /t/ (to), /d/ (do), sonido / / (usually), combinaciones iniciales /sp/ (special), /st/ (student) y cualidades de la voz (acentuación en palabras de dos o más sílabas y en palabras compuestas) en textos orales en diversos formatos o al participar en interacciones cotidianas y conversaciones en la clase.",
           "eje": "COMUNICACIÓN ORAL",
           "referencia_lineas": [
             4755,
@@ -53,7 +59,13 @@
           ],
           "codigo_oficial": "IN2M OA 02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-02"
+          "id": "IN2M-OA-02",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 248,
+            "pagina_impresa": 246,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 3,
@@ -65,7 +77,13 @@
           ],
           "codigo_oficial": "IN2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-03"
+          "id": "IN2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 248,
+            "pagina_impresa": 246,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
@@ -77,11 +95,17 @@
           ],
           "codigo_oficial": "IN2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-04"
+          "id": "IN2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 248,
+            "pagina_impresa": 246,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 5,
-          "descripcion": "Presentar información en forma oral, usando recursos multimodales que refuercen el mensaje en forma creativa, acerca de temas variados (como experiencias personales, temas de otras asignaturas, otras culturas, problemas globales y textos leídos o escuchados), demostrando:\n- Conocimiento del contenido y coherencia al organizar ideas.\n- Uso apropiado de las funciones del lenguaje y vocabulario del nivel.\n- Uso apropiado de sonidos del idioma, como los sonidos iniciales /t/ (to), /d/ (do), las combinaciones iniciales /sp/ (special), /st/ (student), sonido /S/ (usually), y cualidades de la voz (acentuación en palabras de dos o más sílabas y en palabras compuestas).\n- Tener conciencia de audiencia, contexto y propósito.",
+          "descripcion": "Presentar información en forma oral, usando recursos multimodales que refuercen el mensaje en forma creativa, acerca de temas variados (como experiencias personales, temas de otras asignaturas, otras culturas, problemas globales y textos leídos o escuchados), demostrando:\n- Conocimiento del contenido y coherencia al organizar ideas.\n- Uso apropiado de las funciones del lenguaje y vocabulario del nivel.\n- Uso apropiado de sonidos del idioma, como los sonidos iniciales /t/ (to), /d/ (do), las combinaciones iniciales /sp/ (special), /st/ (student), sonido / / (usually), y cualidades de la voz (acentuación en palabras de dos o más sílabas y en palabras compuestas).\n- Tener conciencia de audiencia, contexto y propósito.",
           "eje": "COMUNICACIÓN ORAL",
           "referencia_lineas": [
             4788,
@@ -89,11 +113,17 @@
           ],
           "codigo_oficial": "IN2M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-05"
+          "id": "IN2M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 249,
+            "pagina_impresa": 247,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 6,
-          "descripcion": "Participar en interacciones y exposiciones, recurriendo a las siguientes estrategias para expresarse con claridad y fluidez:\n- Antes de hablar: practicar presentación, organizar la información clave en diagramas, hacer conexiones o establecer relaciones.\n- Al hablar: parafrasear, usar sinónimos y expresiones de uso frecuente (chunks), usar rellenos temporales (por ejemplo: anyway...; of course; right), activar uso de conectores, autocorregirse con ayuda.\n- Después de hablar: identificar debilidades, establecer metas, registrar errores y corregirlos con ayuda de recursos.",
+          "descripcion": "Participar en interacciones y exposiciones, recurriendo a las siguientes estrategias para expresarse con claridad y fluidez:\n- Antes de hablar: practicar presentación, organizar la información clave en diagramas, hacer conexiones o establecer relaciones.\n- Al hablar: parafrasear, usar sinónimos y expresiones de uso frecuente (chunks), usar rellenos temporales (por ejemplo: anyway…; of course; right), activar uso de conectores, autocorregirse con ayuda.\n- Después de hablar: identificar debilidades, establecer metas, registrar errores y corregirlos con ayuda de recursos.",
           "eje": "COMUNICACIÓN ORAL",
           "referencia_lineas": [
             4797,
@@ -101,11 +131,17 @@
           ],
           "codigo_oficial": "IN2M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-06"
+          "id": "IN2M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 249,
+            "pagina_impresa": 247,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 7,
-          "descripcion": "Reaccionar a textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas en forma espontánea, por ejemplo: I had read/seen/learned/been; we usually/often...\n- Evalúan ideas e información, por ejemplo: this is true/correct/false/wrong because...\n- Expresan sentimientos, interpretaciones o puntos de vista, por ejemplo: I agree/disagree because...; I believe that/in...; if I were you...; I'd rather...\n- Generan preguntas o hipótesis en forma generalmente correcta, por ejemplo: What would they...? What if...?.",
+          "descripcion": "Reaccionar a textos leídos o escuchados por medio de exposiciones orales o en discusiones y conversaciones grupales en las que:\n- Hacen conexiones con otras asignaturas, la lengua materna y su cultura, la vida cotidiana, experiencias personales y otras culturas en forma espontánea; por ejemplo: I had read/seen/learned/been; we usually/often…\n- Evalúan ideas e información; por ejemplo: this is true/correct/false/wrong because…\n- Expresan sentimientos, interpretaciones o puntos de vista; por ejemplo: I agree/disagree because…; I believe that/in…, if I were you…; I’d rather…\n- Generan preguntas o hipótesis en forma generalmente correcta; por ejemplo: What would they…? What if…?",
           "eje": "COMUNICACIÓN ORAL",
           "referencia_lineas": [
             4803,
@@ -113,11 +149,17 @@
           ],
           "codigo_oficial": "IN2M OA 07",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-07"
+          "id": "IN2M-OA-07",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 249,
+            "pagina_impresa": 247,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 8,
-          "descripcion": "Demostrar conocimiento y uso del lenguaje en conversaciones, discusiones y exposiciones por medio de las siguientes funciones:\n- Expresar cantidad, contar y enumerar, por ejemplo: there are a few/few girls; there is little sugar; a large/small number of...\n- Describir frecuencia, tiempo, grado de acciones, por ejemplo: I usually/often call her in the morning; he is rather shy; Susan will be here soon; he has been working during the summer.\n- Expresarse con claridad usando palabras y expresiones de uso común, sinónimos, palabras compuestas, por ejemplo: hardly ever; at all; I'd rather; for ages; I'm pleased; sorry about; look for/after; cheap enough; online.\n- Solicitar información sobre frecuencia de actividades, por ejemplo: How often do you practice sports?\n- Expresar sugerencias, ofrecimientos, hacer solicitudes, por ejemplo: Would you like something to eat?; You ought to talk to him; Shall I bring you a glass of water?\n- Describir acciones que comenzaron en el pasado y que aún continúan o acaban de finalizar, por ejemplo: we have been training for 3 months; she has been working all day.\n- Expresar acuerdo o desacuerdo, por ejemplo: I agree/disagree with...\n- Unir ideas, por ejemplo: neither John nor Susan are in the office; he looks tough, he is shy, though; it is raining today, as a result the air will be cleaner in the city; he told us to go as soon as we could; we wouldn't use gas unless it was cheap.\n- Expresar énfasis en quien realiza la acción, por ejemplo: Did you make it yourself?; he cut himself.\n- Describir acciones que ocurrieron antes que otra acción en el pasado, por ejemplo: He didn't have money because he had lost his wallet.\n- Informar lo que otros dicen, por ejemplo: Mr. Brown said he had finished the report; she told me to go home.\n- Describir situaciones hipotéticas o imaginarias y dar consejos, por ejemplo: if I were you, I would tell her the truth; he would meet more people if he spoke English.",
+          "descripcion": "Demostrar conocimiento y uso del lenguaje en conversaciones, discusiones y exposiciones por medio de las siguientes funciones:\n- Expresar cantidad, contar y enumerar, por ejemplo: there are a few/few girls; there is little sugar; a large/small number of…\n- Describir frecuencia, tiempo, grado de acciones, por ejemplo: I usually /often call her in the morning; he is rather shy; Susan will be here soon; he has been working during the summer.\n- Expresarse con claridad usando palabras y expresiones de uso común, sinónimos, palabras compuestas, por ejemplo: hardly ever; at all; I’d rather…; for ages; I’m pleased; sorry about; look for/after…; cheap enough; online.\n- Solicitar información sobre frecuencia de actividades, por ejemplo: How often do you practice sports?\n- Expresar sugerencias, ofrecimientos, hacer solicitudes, por ejemplo: Would you like something to eat?; You ought to talk to him; Shall I bring you a glass of water?\n- Describir acciones que comenzaron en el pasado y que aún continúan o acaban de finalizar, por ejemplo: we have been training for 3 months; she has been working all day.\n- Expresar acuerdo o desacuerdo, por ejemplo: I agree/disagree with…\n- Unir ideas, por ejemplo: neither John nor Susan are in the office; he looks tough, he is shy, though; it is raining today, as a result the air will be cleaner in the city; he told us to go as soon as we could; we wouldn’t use gas unless it was cheap.\n- Expresar énfasis en quien realiza la acción, por ejemplo: Did you make it yourself?; he cut himself.\n- Describir acciones que ocurrieron antes que otra acción en el pasado, por ejemplo: He didn’t have money because he had lost his wallet.\n- Informar lo que otros dicen, por ejemplo: Mr. Brown said he had finished the report; she told me to go home.\n- Describir situaciones hipotéticas o imaginarias y dar consejos, por ejemplo: if I were you, I would tell her the truth; he would meet more people if he spoke English.",
           "eje": "COMUNICACIÓN ORAL",
           "referencia_lineas": [
             4812,
@@ -125,7 +167,13 @@
           ],
           "codigo_oficial": "IN2M OA 08",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-08"
+          "id": "IN2M-OA-08",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 249,
+            "pagina_impresa": 247,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -145,11 +193,17 @@
           ],
           "codigo_oficial": "IN2M OA 09",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-09"
+          "id": "IN2M-OA-09",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 250,
+            "pagina_impresa": 248,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 10,
-          "descripcion": "Demostrar comprensión de textos no literarios (como descripciones, artículos de revistas, procedimientos, catálogos, avisos publicitarios, emails, diálogos, páginas web, biografías, gráficos, reseñas, noticias, discursos) al identificar:\n- Propósito del texto.\n- Idea principal, información específica y detalles.\n- Relaciones de importancia y problema-solución entre ideas.\n- Palabras y frases clave, expresiones idiomáticas y de uso frecuente y vocabulario temático.\n- Combinaciones frecuentes de palabras (collocations), conectores, (neither... nor; either... or; though, unless, as soon as, as a result, y los del año anterior) y palabras derivadas de otras por medio de los prefijos im-, in-, il-.",
+          "descripcion": "Demostrar comprensión de textos no literarios (como descripciones, artículos de revistas, procedimientos, catálogos, avisos publicitarios, emails, diálogos, páginas web, biografías, gráficos, reseñas, noticias, discursos) al identificar:\n- Propósito del texto.\n- Idea principal, información específica y detalles.\n- Relaciones de importancia y problema-solución entre ideas.\n- Palabras y frases clave, expresiones idiomáticas y de uso frecuente y vocabulario temático.\n- Combinaciones frecuentes de palabras (collocations), conectores, (neither… nor; either…or; though, unless, as soon as, as a result, y los del año anterior) y palabras derivadas de otras por medio de los prefijos im-, in-, il-.",
           "eje": "COMPRENSIÓN DE LECTURA",
           "referencia_lineas": [
             4835,
@@ -157,7 +211,13 @@
           ],
           "codigo_oficial": "IN2M OA 10",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-10"
+          "id": "IN2M-OA-10",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 250,
+            "pagina_impresa": 248,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 11,
@@ -169,7 +229,13 @@
           ],
           "codigo_oficial": "IN2M OA 11",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-11"
+          "id": "IN2M-OA-11",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 250,
+            "pagina_impresa": 248,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 12,
@@ -181,7 +247,13 @@
           ],
           "codigo_oficial": "IN2M OA 12",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-12"
+          "id": "IN2M-OA-12",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 251,
+            "pagina_impresa": 249,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -201,7 +273,13 @@
           ],
           "codigo_oficial": "IN2M OA 13",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-13"
+          "id": "IN2M-OA-13",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 251,
+            "pagina_impresa": 249,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 14,
@@ -213,7 +291,13 @@
           ],
           "codigo_oficial": "IN2M OA 14",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-14"
+          "id": "IN2M-OA-14",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 251,
+            "pagina_impresa": 249,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 15,
@@ -225,11 +309,17 @@
           ],
           "codigo_oficial": "IN2M OA 15",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-15"
+          "id": "IN2M-OA-15",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 251,
+            "pagina_impresa": 249,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 16,
-          "descripcion": "Demostrar conocimiento y uso del lenguaje en sus textos escritos por medio de las siguientes funciones:\n- Expresar cantidades, contar y enumerar, por ejemplo: there are a few/few girls; there is little sugar left.\n- Describir frecuencia, tiempo, grado de acciones, por ejemplo: I usually/often call her in the morning; he is rather shy; Susan will be here soon.\n- Describir personas y situaciones, por ejemplo: he is polite/impolite; it was complete/incomplete/legal/illegal.\n- Expresarse con claridad usando palabras y expresiones de uso común, sinónimos y palabras compuestas, por ejemplo: enough time; sorry about, belong to, look for...; online.\n- Solicitar información sobre frecuencia de actividades, por ejemplo: How often do you practice sports?\n- Describir acciones que comenzaron en el pasado y que aún continúan o acaban de finalizar, por ejemplo: we have been training for 3 months; she has been working all day.\n- Expresar acuerdo o desacuerdo, opinión, posesión, tiempo, por ejemplo: I agree/disagree with...; I was left without ...; he has been working during the summer; I believe that/in...\n- Unir ideas, por ejemplo: neither John nor Susan are in the office; he looks tough, he is shy, though; It is raining today, as a result the air will be cleaner in the city; he told us to go as soon as we could.\n- Expresar énfasis en quien realiza la acción, por ejemplo: he cut himself.\n- Describir acciones que ocurrieron antes de otra acción en el pasado, por ejemplo: He didn't have money because he had lost his wallet.\n- Informar lo que otros dicen, por ejemplo: Mr. Brown said he had finished the report; she told me to go home.\n- Describir situaciones hipotéticas o imaginarias y dar consejos, por ejemplo: if I were you, I would tell her the truth; he would meet more people if he spoke English.",
+          "descripcion": "Demostrar conocimiento y uso del lenguaje en sus textos escritos por medio de las siguientes funciones:\n- Expresar cantidades, contar y enumerar; por ejemplo: there are a few/few girls; there is little sugar left.\n- Describir frecuencia, tiempo, grado de acciones; por ejemplo: I usually /often call her in the morning; he is rather shy; Susan will be here soon.\n- Describir personas y situaciones; por ejemplo: he is polite/impolite; it was complete/incomplete/legal/illegal.\n- Expresarse con claridad usando palabras y expresiones de uso común, sinónimos y palabras compuestas; por ejemplo: enough time; sorry about, belong to, look for…; online.\n- Solicitar información sobre frecuencia de actividades; por ejemplo: How often do you practice sports?\n- Describir acciones que comenzaron en el pasado y que aún continúan o acaban de finalizar; por ejemplo: we have been training for 3 months; she has been working all day.\n- Expresar acuerdo o desacuerdo, opinion, posesión, tiempo; por ejemplo: I agree/disagree with…; I was left without…; he has been working during the summer; I believe that/in…\n- Unir ideas; por ejemplo: neither John nor Susan are in the office; he looks tough, he is shy, though; It is raining today, as a result the air will be cleaner in the city; he told us to go as soon as we could.\n- Expresar énfasis en quien realiza la acción; por ejemplo: he cut himself.\n- Describir acciones que ocurrieron antes de otra acción en el pasado; por ejemplo: He didn’t have money because he had lost his wallet.\n- Informar lo que otros dicen; por ejemplo: Mr. Brown said he had finished the report; she told me to go home.\n- Describir situaciones hipotéticas o imaginarias y dar consejos; por ejemplo: if I were you, I would tell her the truth; he would meet more people if he spoke English.",
           "eje": "EXPRESIÓN ESCRITA",
           "referencia_lineas": [
             4881,
@@ -237,7 +327,13 @@
           ],
           "codigo_oficial": "IN2M OA 16",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2-medio/ingles/2-medio",
-          "id": "IN2M-OA-16"
+          "id": "IN2M-OA-16",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 251,
+            "pagina_impresa": 249,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     }
