@@ -141,6 +141,9 @@ export interface PlannerUnit {
   estimatedWeeks?: number
   sourceUrl?: string
   skillLetters?: string[]
+  moduleId?: string
+  sourceUnitNumber?: number
+  axisName?: string
 }
 
 export interface PlannerOption {
@@ -295,6 +298,9 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
         kind: "official_program",
         sourceUrl: unit.sourceUrl || program.sourceUrl,
         skillLetters: unit.skillLetters,
+        moduleId: unit.moduleId,
+        sourceUnitNumber: unit.sourceUnitNumber,
+        axisName: unit.axisName,
         sourcePages: unit.sourcePages || program.sourcePages,
         estimatedHours: unit.estimatedHours,
         estimatedWeeks: unit.estimatedWeeks,
@@ -368,7 +374,7 @@ export function getPlannerOAOptions(state: PlannerCurriculumState, selectedUnitI
   if (selected) {
     const ids = new Set(selected.oaIds)
     return all.filter(oa => ids.has(oa.id)).map(oa=>{
-      if (selected.kind !== "study_proposal") return oa
+      if (selected.kind !== "study_proposal" && selected.kind !== "official_program") return oa
       const indicators = (oa.indicadoresDetalle || []).filter(i=>!i.unidadId || i.unidadId===selectedUnitId)
       return {...oa, indicadoresDetalle:indicators, indicadores:indicators.map(i=>i.texto)}
     })
@@ -501,4 +507,81 @@ export function getPlannerSummary(state: PlannerCurriculumState) {
     units: units.length,
     oas: oas.length,
   }
+}
+
+
+// Shared deterministic context for every pedagogical consumer; do not duplicate canonical OA.
+export function getCurriculumSnapshot(state: PlannerCurriculumState) {
+  return { identity: getCurriculumIdentity(state), units: getPlannerUnits(state),
+    objectives: getPlannerOAOptions(state), supplemental: getPlannerSupplementalObjectives(state),
+    englishProposal: getEnglishStudyProposal(state) }
+}
+
+export function resolveCurricularSelection(state: PlannerCurriculumState, unitId?: string, identifiers: string[] = []) {
+  const units = getPlannerUnits(state)
+  const all = getPlannerOAOptions(state)
+  const unit = units.find(u => u.id === unitId)
+  const scoped = unitId ? getPlannerOAOptions(state, unitId) : all
+  // Old saved axis/module IDs remain accepted if they really exist in the same subject.
+  const validUnit = !unitId || !!unit || all.some(o => o.unidadId === unitId)
+  const byId = new Map(scoped.flatMap(o => [[o.id,o], ...(o.codigoOficial ? [[o.codigoOficial,o] as [string,OA]] : [])] as [string,OA][]))
+  const picked = identifiers.length ? [...new Map(identifiers.flatMap(id => {
+    const oa = byId.get(id)
+    return oa ? [[oa.id,oa] as const] : []
+  })).values()] : []
+  return { unit, validUnit, all: scoped, picked, invalidIds: identifiers.filter(id => !byId.has(id)) }
+}
+
+export function buildCurriculumSequence(state: PlannerCurriculumState, selectedIds: string[] = []) {
+  const all = getPlannerOAOptions(state)
+  const byId = new Map(all.map(o => [o.id,o]))
+  const ids = new Set(selectedIds)
+  const units = getPlannerUnits(state).filter(u => !ids.size || u.oaIds.some(id=>ids.has(id)))
+  return units.length ? ["SECUENCIA DEL PROGRAMA (orientativa; no convierte unidades en obligaciones normativas):",
+    ...units.map(u => "- "+u.label+": "+u.oaIds.filter(id=>!ids.size||ids.has(id)).map(id=>byId.get(id)?.codigoOficial||id).join(", ")+
+      (u.estimatedHours ? "; "+u.estimatedHours+" horas pedagógicas" : u.estimatedWeeks ? "; "+u.estimatedWeeks+" semanas" : "; duración no documentada")+
+      (u.sourceUrl ? "; fuente "+u.sourceUrl+(u.sourcePages?.length?" pp. "+u.sourcePages.join(","):"") : "")+
+      (u.skillLetters?.length ? "; habilidades "+u.skillLetters.join(", ") : "")),
+    "Los módulos de Ciencias para la Ciudadanía son alternativas; no asignar automáticamente los cuatro a un año."
+  ].join("\n") : ""
+}
+
+export function buildSupplementalCurriculumContext(state: PlannerCurriculumState) {
+  const supplemental = getPlannerSupplementalObjectives(state)
+  const groups = [["Habilidades",supplemental.habilidades],["Actitudes",supplemental.actitudes],["OAT",supplemental.oat],["Actitudes comunes",supplemental.actitudesComunes]] as const
+  const lines = groups.flatMap(([label,items]) => items.length ? [label+":", ...items.map(value => {
+    const x = value as {id?:string;codigo_oficial?:string;texto?:string;descripcion?:string}
+    return "- "+(x.codigo_oficial||x.id||"")+": "+(x.descripcion||x.texto||"")
+  })] : [])
+  return lines.length ? ["OBJETIVOS COMPLEMENTARIOS DEL CATÁLOGO (cotejo y asociación por unidad aún parciales; elegir solo los pertinentes):",...lines].join("\n") : ""
+}
+
+// Suggest a distribution, never overwrite teacher assignments. Relative weighting when exact
+// durations are unavailable or the period is shorter than the program; dates come from school calendar.
+export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[]}>(state: PlannerCurriculumState, weeks:T[], selectedIds:string[], weeklyHours:number, unitId?:string): T[] {
+  if (!weeks.length || !Number.isFinite(weeklyHours) || weeklyHours<=0) return weeks
+  const selected = new Set(selectedIds)
+  let units = getPlannerUnits(state).filter(u=>!unitId||u.id===unitId)
+  units = units.filter(u=>u.oaIds.some(id=>selected.has(id)))
+  if (!units.length) return weeks
+  // CPC: require an explicit teacher selection confined to a single module if suggesting automatically.
+  const modules = new Set(units.map(u=>u.moduleId).filter(Boolean))
+  if (modules.size>1) return weeks
+  const weights = units.map(u=>u.estimatedHours || (u.estimatedWeeks ? u.estimatedWeeks*weeklyHours : weeklyHours))
+  const total = weights.reduce((a,b)=>a+b,0)
+  const capacities = weeks.map(w=>w.dates?.length ? w.dates.length/5*weeklyHours : weeklyHours)
+  const capacity = capacities.reduce((a,b)=>a+b,0)
+  let elapsed=0
+  return weeks.map((week,i)=>{
+    const start=elapsed/capacity*total
+    elapsed+=capacities[i]
+    const end=elapsed/capacity*total
+    if(week.oaIds.length) return week
+    let cursor=0
+    const ids=units.flatMap((unit,j)=>{
+      const from=cursor;cursor+=weights[j]
+      return cursor>start+1e-9 && from<end-1e-9 ? unit.oaIds.filter(id=>selected.has(id)) : []
+    })
+    return {...week,oaIds:[...new Set(ids)]}
+  })
 }
