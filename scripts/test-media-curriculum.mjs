@@ -82,8 +82,9 @@ console.log(`Media: ${manifest.length} course/subject selections; ${objectives} 
 const officialPrograms = json("data/mineduc/meta/official-program-units.json").programs
 for (const [path, program] of Object.entries(officialPrograms)) {
   const row = manifest.find(item => `data/mineduc/${item.path}` === path)
-  assert.ok(row, path)
-  const state = { nivel: "media", curso: `${row.curso}° Medio`, asignatura: row.asignatura }
+  const basicMatch=path.match(/\/basica\/(\d)_basico\/matematica\.json$/)
+  assert.ok(row || basicMatch, path)
+  const state = row ? { nivel: "media", curso: `${row.curso}° Medio`, asignatura: row.asignatura } : {nivel:"basica",curso:`${basicMatch[1]}° Básico`,asignatura:"Matemática"}
   const units = getPlannerUnits(state)
   assert.equal(units.length, 4)
   for (const [i, unit] of units.entries()) {
@@ -93,11 +94,11 @@ for (const [path, program] of Object.entries(officialPrograms)) {
     assert.deepEqual(unit.skillLetters, program.units[i].skillLetters)
   }
   const raw = json(path)
-  assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), getPlannerOAOptions(state).map(o => o.id), "legacy axis selection")
+  assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), raw.unidades[0].oa.map(o => o.id), "legacy axis selection")
 }
-const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "1° Básico", asignatura: "Matemática" })
+const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "2° Básico", asignatura: "Matemática" })
 assert.ok(pendingUnits.every(u => u.kind === "axis" && u.label.startsWith("Eje ·")))
-console.log("Official programs: 8 course selections; 32 unit relationships; legacy axis compatibility")
+console.log(`Official programs: ${Object.keys(officialPrograms).length} course selections; legacy axis compatibility`)
 
 const { getPlannerSupplementalObjectives } = await import("../lib/planificador-curriculum.ts")
 const sharedObjectives = json("data/mineduc/meta/transversal-fg-hc.json")
@@ -145,3 +146,9 @@ assert.ok(getPlannerUnits(alternate).every(u=>u.kind!=="study_proposal"))
 assert.ok(getPlannerSupplementalObjectives({nivel:"basica",curso:"2° Básico",asignatura:"Matemática"}).actitudes.length>=6)
 assert.equal(Object.values(sharedObjectives.actitudes_asignatura_1b_6b).flat().length,59)
 console.log("English: 14 proposals, 56 units, 696 traceable assessment samples, 6 compatible courses; primary shared attitudes: 59")
+
+const math1=getPlannerUnits({nivel:"basica",curso:"1° Básico",asignatura:"Matemática"})
+assert.deepEqual(math1.map(u=>u.estimatedHours),[58,56,58,56])
+assert.equal(math1.filter(u=>u.oaIds.includes(getOA("basica","1° Básico","Matemática",1).id)).length,2)
+assert.equal(new Set(math1.flatMap(u=>u.oaIds)).size,20)
+console.log("Programas Matemática: distribución anual comprobada y relación muchos a muchos")

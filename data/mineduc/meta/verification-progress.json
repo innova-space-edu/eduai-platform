@@ -85,8 +85,8 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 8,
-    "programas_pendientes_en_catalogo": 180,
+    "programas_con_mapeo_oa_de_contenido": 11,
+    "programas_pendientes_en_catalogo": 171,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
@@ -131,13 +131,9 @@
       "nota": "Resultado anterior a la mejora contextual, no atribuible al commit posterior."
     },
     "ultima_ci_aprobada": {
-      "commit": "7d1c00d2beaadf45f94246134918c6e9503ed9f5",
-      "run": 48830716997,
-      "propuestas": 4663,
-      "adaptaciones": 20,
-      "sin_clasificar": 1,
-      "objetivos": 2336,
-      "nota": "Anterior al tercer bloque; no certifica los cambios nuevos."
+      "commit": "99d334f57ea4b7ab8f1e738ba7090f5bbd16c0bb",
+      "run": 48844062799,
+      "nota": "4 workflows aprobados; previo a nuevos programas"
     },
     "ingles_propuestas": {
       "documentos": 14,
@@ -162,6 +158,12 @@
         "2M"
       ],
       "estado": "integracion_muestras_pendiente_ci_no_exhaustiva"
+    },
+    "programas_web": {
+      "indice": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
+      "portal_alternativo": "https://aprendoenlinea.mineduc.gob.cl/",
+      "mapeos_adicionales": 3,
+      "estado": "parcial"
     }
   }
 }

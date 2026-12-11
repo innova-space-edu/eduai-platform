@@ -499,6 +499,259 @@
           ]
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/matematica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18976_programa.pdf",
+      "sourcePages": [
+        46,
+        47,
+        48,
+        49
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "2013, Decreto 2960/2012",
+      "reviewMethod": "cotejo visual de visión global anual",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "sourcePages": [
+            46
+          ],
+          "estimatedHours": 58,
+          "oaCodes": [
+            "MA01 OA 01",
+            "MA01 OA 03",
+            "MA01 OA 04",
+            "MA01 OA 06",
+            "MA01 OA 11",
+            "MA01 OA 16",
+            "MA01 OA 17",
+            "MA01 OA 02"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "sourcePages": [
+            47
+          ],
+          "estimatedHours": 56,
+          "oaCodes": [
+            "MA01 OA 01",
+            "MA01 OA 03",
+            "MA01 OA 04",
+            "MA01 OA 06",
+            "MA01 OA 11",
+            "MA01 OA 14",
+            "MA01 OA 08",
+            "MA01 OA 05"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "sourcePages": [
+            48
+          ],
+          "estimatedHours": 58,
+          "oaCodes": [
+            "MA01 OA 09",
+            "MA01 OA 10",
+            "MA01 OA 12",
+            "MA01 OA 07",
+            "MA01 OA 18",
+            "MA01 OA 19"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "sourcePages": [
+            49
+          ],
+          "estimatedHours": 56,
+          "oaCodes": [
+            "MA01 OA 09",
+            "MA01 OA 07",
+            "MA01 OA 15",
+            "MA01 OA 19",
+            "MA01 OA 20",
+            "MA01 OA 13"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/matematica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34359_programa.pdf",
+      "sourcePages": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "2016, Decreto Exento 1264/2016",
+      "reviewMethod": "cotejo visual de visión global anual",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "sourcePages": [
+            61
+          ],
+          "estimatedHours": 72,
+          "oaCodes": [
+            "MA1M OA 01",
+            "MA1M OA 02",
+            "MA1M OA 03",
+            "MA1M OA 07"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "sourcePages": [
+            62
+          ],
+          "estimatedHours": 54,
+          "oaCodes": [
+            "MA1M OA 04",
+            "MA1M OA 05",
+            "MA1M OA 06"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "sourcePages": [
+            63
+          ],
+          "estimatedHours": 63,
+          "oaCodes": [
+            "MA1M OA 08",
+            "MA1M OA 09",
+            "MA1M OA 10",
+            "MA1M OA 11"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "sourcePages": [
+            64
+          ],
+          "estimatedHours": 77,
+          "oaCodes": [
+            "MA1M OA 12",
+            "MA1M OA 13",
+            "MA1M OA 14",
+            "MA1M OA 15"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/matematica.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2024-12/Matem%C3%A1tica%202M.pdf",
+      "sourcePages": [
+        59,
+        60,
+        61,
+        62
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Programa de Estudio 2° medio, visión global del año",
+      "reviewMethod": "cotejo visual de visión global anual",
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "sourcePages": [
+            59
+          ],
+          "estimatedHours": 54,
+          "oaCodes": [
+            "MA2M OA 01",
+            "MA2M OA 02",
+            "MA2M OA 07"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "sourcePages": [
+            60
+          ],
+          "estimatedHours": 72,
+          "oaCodes": [
+            "MA2M OA 03",
+            "MA2M OA 04",
+            "MA2M OA 05"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "sourcePages": [
+            61
+          ],
+          "estimatedHours": 69,
+          "oaCodes": [
+            "MA2M OA 06",
+            "MA2M OA 08",
+            "MA2M OA 09"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "sourcePages": [
+            62
+          ],
+          "estimatedHours": 71,
+          "oaCodes": [
+            "MA2M OA 10",
+            "MA2M OA 11",
+            "MA2M OA 12"
+          ],
+          "skillLetters": [],
+          "skillMappingStatus": "pendiente"
+        }
+      ]
     }
   }
 }

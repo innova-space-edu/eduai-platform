@@ -137,6 +137,7 @@ export interface PlannerUnit {
   kind?: "official_program" | "study_proposal" | "axis" | "module"
   sourceDocument?: string
   sourcePages?: number[]
+  estimatedHours?: number
   sourceUrl?: string
   skillLetters?: string[]
 }
@@ -300,7 +301,8 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
 
   const program = (officialPrograms.programs as Record<string, {
     sourceUrl: string
-    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[] }>
+    sourcePages?: number[]
+    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; sourcePages?:number[] }>
   }>)[record.sourceFile]
   if (program) {
     const all = getOAs(state.nivel, state.curso, state.asignatura)
@@ -309,11 +311,13 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
     if (program.units.every(unit => unit.oaCodes.length > 0 && unit.oaCodes.every(code => byCode.has(code)))) {
       return program.units.map(unit => ({
         id: unit.id,
-        label: `Unidad ${unit.number} · ${unit.name}`,
+        label: unit.name === `Unidad ${unit.number}` ? unit.name : `Unidad ${unit.number} · ${unit.name}`,
         oaIds: unit.oaCodes.map(code => byCode.get(code)!),
         kind: "official_program",
         sourceUrl: program.sourceUrl,
         skillLetters: unit.skillLetters,
+        sourcePages: unit.sourcePages || program.sourcePages,
+        estimatedHours: unit.estimatedHours,
       }))
     }
   }
@@ -413,6 +417,7 @@ export function buildSelectedOAContext(
     unit ? `AGRUPACIÓN SELECCIONADA: ${unit.label}` : "",
     unit?.sourceDocument ? `PROPUESTA CURRICULAR MINEDUC: ${unit.sourceDocument}, páginas ${unit.sourcePages?.join(", ")}. No es una unidad normativa obligatoria.` : "",
     unit?.sourceUrl ? `PROGRAMA OFICIAL MINEDUC: ${unit.sourceUrl}` : "",
+    unit?.estimatedHours ? `TIEMPO ESTIMADO POR EL PROGRAMA: ${unit.estimatedHours} horas pedagógicas.` : "",
     unit?.skillLetters?.length ? `HABILIDADES DEL PROGRAMA (códigos de letra): ${unit.skillLetters.join(", ")}` : "",
     unit?.kind === "axis" ? "La unidad oficial del programa no está verificada; no presentar este eje como unidad oficial." : "",
     `OA SELECCIONADOS (${picked.length}):`,
