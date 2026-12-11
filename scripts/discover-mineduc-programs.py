@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 ROOT=Path("data/mineduc")
 PORTAL="https://aprendoenlinea.mineduc.gob.cl"
-HOSTS={"aprendoenlinea.mineduc.gob.cl","www.curriculumnacional.cl","curriculumnacional.cl"}
+HOSTS={"aprendoenlinea.mineduc.gob.cl","www.curriculumnacional.cl","curriculumnacional.cl","curriculumnacional.mineduc.cl"}
 MAX_HTML=3*1024*1024
 MAX_PDF=35*1024*1024
 
@@ -137,7 +137,7 @@ def indicator_review(pages):
             hits.add(j)
             if j+1<len(pages) and not re.search(r"\b(?:bibliografia|anexo 1)\b",norm(pages[j+1])):hits.add(j+1)
     return [{"page":j+1,"oaNumbers":sorted({int(x) for x in OA_RE.findall(pages[j])}),"text":pages[j][:32000]} for j in sorted(hits)]
-def extract_pdf(url):
+def extract_pdf(url, full_review=False):
     data,final=fetch(url,MAX_PDF)
     if not data.startswith(b"%PDF-"):raise ValueError("not a PDF")
     digest=hashlib.sha256(data).hexdigest()
@@ -163,7 +163,12 @@ def extract_pdf(url):
         if j<20:continue
         if "indicadores de evaluacion" in nt and OA_RE.search(t):
             indicator_pages.append({"page":j+1,"oaNumbers":sorted({int(x) for x in OA_RE.findall(t)}),"unitMentions":[int(m) for m in UNIT_RE.findall(t)]})
-    return {"pdfUrl":final,"sha256":digest,"bytes":len(data),"pages":len(pages),"overviewCandidates":overview,"overviewReviewPages":overview_review(pages),"indicatorPageCandidates":indicator_pages,"indicatorReviewPages":indicator_review(pages),"status":"candidate_review_required"}
+    result={"pdfUrl":final,"sha256":digest,"bytes":len(data),"pages":len(pages),"overviewCandidates":overview,"overviewReviewPages":overview_review(pages),"indicatorPageCandidates":indicator_pages,"indicatorReviewPages":indicator_review(pages),"status":"candidate_review_required"}
+    # Pending programs: preserve every page (within existing PDF size and extraction limits)
+    # so that split tables, missing continuation pages, and activities can be checked in context.
+    if full_review:
+        result["fullReviewPages"]=[{"page":i+1,"text":t} for i,t in enumerate(pages)]
+    return result
 
 def check():
     p=parse_title("Programa HC: Biología celular y molecular 3° y 4° medio")
@@ -218,8 +223,13 @@ def main():
         except Exception as e:return {"resourceUrl":u,"status":"fetch_error","error":str(e)}
     with cf.ThreadPoolExecutor(max_workers=3) as pool: resources=dict(zip(urls,pool.map(safe_resource,urls)))
     pdfs=sorted({r["pdfUrl"] for r in resources.values() if r.get("pdfUrl")}|{r["currentPdf"] for r in rows if r["currentPdf"] and urlsplit(r["currentPdf"]).path.lower().endswith(".pdf")}|{r["reviewOnlyPdf"] for r in rows if r.get("reviewOnlyPdf")})
+    extra=seeds.get("reviewOnlyAdditionalPdfs",[])
+    pending_sources={r.get("reviewOnlyPdf") or resources.get(r.get("selectedResource"),{}).get("pdfUrl") for r in rows if not r["currentMapping"]}
+    pending_sources.discard(None)
+    pending_sources.update(x["url"] for x in extra)
+    pdfs=sorted(set(pdfs)|{x["url"] for x in extra}, key=lambda u:(u not in pending_sources,u))
     def safe_pdf(u):
-        try:return extract_pdf(u)
+        try:return extract_pdf(u,full_review=u in pending_sources)
         except Exception as e:return {"pdfUrl":u,"status":"fetch_or_extract_error","error":str(e)}
     with cf.ThreadPoolExecutor(max_workers=3) as pool: extracted=dict(zip(pdfs[:max(0,args.max_pdfs)],pool.map(safe_pdf,pdfs[:max(0,args.max_pdfs)])))
     # Write candidates by PDF (content hash filename) and a compact per-course index.
@@ -235,10 +245,12 @@ def main():
         r["indicatorPages"]=[x["page"] for x in p.get("indicatorPageCandidates",[])]
         r["overviewReviewPages"]=[x["page"] for x in p.get("overviewReviewPages",[])]
         r["indicatorReviewPages"]=[x["page"] for x in p.get("indicatorReviewPages",[])]
-    report={"generatedAt":datetime.now(timezone.utc).isoformat(),"status":"candidate_review_required","scope":seeds["scope"],"listings":listings,"resources":resources,"pdfResults":{u:{k:v for k,v in p.items() if k not in ("overviewCandidates","indicatorPageCandidates","overviewReviewPages","indicatorReviewPages")} for u,p in extracted.items()},"rows":rows}
+    report={"generatedAt":datetime.now(timezone.utc).isoformat(),"status":"candidate_review_required","scope":seeds["scope"],"listings":listings,"resources":resources,"pdfResults":{u:{k:v for k,v in p.items() if k not in ("overviewCandidates","indicatorPageCandidates","overviewReviewPages","indicatorReviewPages","fullReviewPages")} for u,p in extracted.items()},"rows":rows}
     counts={"catalogueRows":len(rows),"existingMapped":sum(r["currentMapping"] for r in rows),"listingPagesOK":sum("error" not in l for l in listings),"candidateRows":sum(bool(r["candidates"] or r["currentPdf"] or r.get("reviewOnlyPdf")) for r in rows),"uniqueResourcePages":len(urls),"identifiedPDFs":len(pdfs),"downloadedPDFs":sum(bool(p.get("sha256")) for p in extracted.values()),"rowsWithOverviewCandidates":sum(bool(r["overviewPages"]) for r in rows),"rowsWithIndicatorPageCandidates":sum(bool(r["indicatorPages"]) for r in rows),"ambiguousOrMissing":sum(not r["selectedResource"] and not r["currentPdf"] and not r.get("reviewOnlyPdf") for r in rows)}
     counts["rowsWithOverviewReviewEvidence"]=sum(bool(r["overviewReviewPages"]) for r in rows)
     counts["rowsWithIndicatorReviewEvidence"]=sum(bool(r["indicatorReviewPages"]) for r in rows)
+    counts["fullReviewPDFs"]=sum("fullReviewPages" in p for p in extracted.values())
+    report["reviewOnlyAdditionalPdfs"]=[{**x,"sha256":extracted.get(x["url"],{}).get("sha256"),"status":extracted.get(x["url"],{}).get("status","pending")} for x in extra]
     report["counts"]=counts
     (out/"index.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     print("PROGRAM_REVIEW_COUNTS "+json.dumps(counts))
