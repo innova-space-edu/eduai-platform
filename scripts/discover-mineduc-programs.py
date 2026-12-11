@@ -147,7 +147,7 @@ def check():
     assert p["subject"]=="matematica" and p["courses"]==[1],p
     assert not allowed("https://aprendoenlinea.mineduc.gob.cl.evil.example/test")
     assert not allowed("https://evil.example/")
-    assert links(b'<a href="/recursos/test">Programa de Estudio Matemática</a>',PORTAL)[0][0]==PORTAL+"/recursos/test"
+    assert links('<a href="/recursos/test">Programa de Estudio Matemática</a>'.encode("utf-8"),PORTAL)[0][0]==PORTAL+"/recursos/test"
     print("PASS: scope, titles, source host and URL parsing")
 
 def main():
