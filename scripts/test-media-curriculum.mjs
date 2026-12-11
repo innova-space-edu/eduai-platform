@@ -96,8 +96,8 @@ for (const [path, program] of Object.entries(officialPrograms)) {
   const raw = json(path)
   assert.deepEqual(getPlannerOAOptions(state, raw.unidades[0].id).map(o => o.id), raw.unidades[0].oa.map(o => o.id), "legacy axis selection")
 }
-const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "2° Básico", asignatura: "Matemática" })
-assert.ok(pendingUnits.every(u => u.kind === "axis" && u.label.startsWith("Eje ·")))
+const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "2° Básico", asignatura: "Lenguaje y Comunicación" })
+assert.ok(pendingUnits.length > 0 && pendingUnits.every(u => u.kind === "axis" && u.label.startsWith("Eje ·")))
 console.log(`Official programs: ${Object.keys(officialPrograms).length} course selections; legacy axis compatibility`)
 
 const { getPlannerSupplementalObjectives } = await import("../lib/planificador-curriculum.ts")

@@ -85,8 +85,8 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 16,
-    "programas_pendientes_en_catalogo": 166,
+    "programas_con_mapeo_oa_de_contenido": 18,
+    "programas_pendientes_en_catalogo": 164,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
@@ -162,7 +162,7 @@
     "programas_web": {
       "indice": "https://www.curriculumnacional.cl/inicio/Curriculum/Programas_de_Estudio",
       "portal_alternativo": "https://aprendoenlinea.mineduc.gob.cl/",
-      "mapeos_adicionales": 8,
+      "mapeos_adicionales": 10,
       "estado": "parcial",
       "recuperacion_masiva": {
         "estado": "script_incorporado_ejecucion_pendiente",

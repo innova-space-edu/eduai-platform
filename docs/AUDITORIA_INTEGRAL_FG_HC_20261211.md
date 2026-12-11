@@ -46,3 +46,6 @@ Se incorpora inventario de fichas oficiales comprobadas (11 de Matemática), des
 
 ### Segundo lote de programas web
 Matemática 3°, 4°, 5°, 7° y 8° básico: 20 unidades y 119 relaciones OA–unidad, con 116 OA distintos. Se preserva el texto normativo de OA9 de 7° básico, dado que el programa histórico presenta una diferencia. Horas y distribución anual cotejadas; habilidades por unidad e indicadores restantes pendientes. Los cursos 2° y 6° básico requieren completar la revisión de sus páginas.
+
+### Tercer lote
+Matemática 2° y 6° básico completadas en distribución de OA y horas. 6° básico se contrastó con el texto de las cuatro páginas (capturas de dos páginas no disponibles). Matemática 1° a 8° básico y 1°–2° medio: diez combinaciones nuevas, 40 unidades, 209 OA distintos por curso y 227 relaciones OA–unidad. Habilidades e indicadores de los nuevos programas aún no certificados.
