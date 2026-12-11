@@ -90,7 +90,9 @@ for (const [path, program] of Object.entries(officialPrograms)) {
   assert.equal(getCurriculumRecord(state.nivel,state.curso,state.asignatura)?.sourceFile,path)
   assert.deepEqual([...new Set(program.units.flatMap(u=>u.oaCodes))].sort(),getPlannerOAOptions(state).map(o=>o.codigoOficial).sort(),path)
   const units = getPlannerUnits(state)
-  assert.equal(units.length, 4)
+  assert.equal(units.length, program.units.length, path)
+  assert.ok(program.units.length > 0, path)
+  assert.deepEqual(program.units.map(u=>u.number), Array.from({length:program.units.length},(_,i)=>i+1), path)
   for (const [i, unit] of units.entries()) {
     assert.equal(unit.kind, "official_program")
     assert.equal(unit.sourceUrl, program.sourceUrl)
