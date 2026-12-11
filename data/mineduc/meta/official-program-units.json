@@ -10176,6 +10176,1899 @@
           "estimatedWeeks": 9
         }
       ]
+    },
+    "data/mineduc/basica/1_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Orientaci%C3%B3n%201.pdf",
+      "sourceSha256": "6541d40518995c3fbab13976b5fcd836714a96c67f3ed1daabb5f7663b9fb388",
+      "sourcePages": [
+        40,
+        41
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "OR01 OA 01",
+            "OR01 OA 03",
+            "OR01 OA 04",
+            "OR01 OA 05",
+            "OR01 OA 07",
+            "OR01 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "OR01 OA 02",
+            "OR01 OA 04",
+            "OR01 OA 05",
+            "OR01 OA 06",
+            "OR01 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 9
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-03/articles-20723_programa.pdf",
+      "sourceSha256": "a5c3afb2e6eb4fb82b12a7887948a058a92115a1fdd9099d573fada0bc422751",
+      "sourcePages": [
+        40,
+        41
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "OR02 OA 01",
+            "OR02 OA 03",
+            "OR02 OA 04",
+            "OR02 OA 05",
+            "OR02 OA 07",
+            "OR02 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "OR02 OA 02",
+            "OR02 OA 04",
+            "OR02 OA 05",
+            "OR02 OA 06",
+            "OR02 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 9
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-03/articles-20724_programa.pdf",
+      "sourceSha256": "646289afc0f253700ef1d5117ccc6845e4e66219968868c16205977fcc5bcdc3",
+      "sourcePages": [
+        40,
+        41
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "OR03 OA 01",
+            "OR03 OA 03",
+            "OR03 OA 04",
+            "OR03 OA 05",
+            "OR03 OA 07",
+            "OR03 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "OR03 OA 02",
+            "OR03 OA 04",
+            "OR03 OA 05",
+            "OR03 OA 06",
+            "OR03 OA 07",
+            "OR03 OA 08"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 9
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20725_programa.pdf",
+      "sourceSha256": "f4738a6a8986c94270764166defcc742aced47406c6dba8e09754e20aed3877d",
+      "sourcePages": [
+        40,
+        41
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "OR04 OA 01",
+            "OR04 OA 05",
+            "OR04 OA 06",
+            "OR04 OA 07",
+            "OR04 OA 08",
+            "OR04 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "OR04 OA 02",
+            "OR04 OA 03",
+            "OR04 OA 04",
+            "OR04 OA 05",
+            "OR04 OA 06",
+            "OR04 OA 08",
+            "OR04 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            40,
+            41
+          ],
+          "estimatedHours": 9
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20726_programa.pdf",
+      "sourceSha256": "30c5624db4747301251f79cb64d9b2cb83c8aec2a0baf9955d8797e2a739f87d",
+      "sourcePages": [
+        42,
+        43,
+        44
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "OR05 OA 01",
+            "OR05 OA 06",
+            "OR05 OA 08",
+            "OR05 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            42,
+            44
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "OR05 OA 02",
+            "OR05 OA 06",
+            "OR05 OA 07",
+            "OR05 OA 08",
+            "OR05 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            42,
+            44
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "OR05 OA 03",
+            "OR05 OA 04",
+            "OR05 OA 06",
+            "OR05 OA 08",
+            "OR05 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            43,
+            44
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "OR05 OA 05",
+            "OR05 OA 06",
+            "OR05 OA 08",
+            "OR05 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            43,
+            44
+          ],
+          "estimatedHours": 8
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/orientacion.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-20727_programa.pdf",
+      "sourceSha256": "0d459fb480c6fce3d2c43f97f174fe7bbd7775705daf785ac036c2484d63ce38",
+      "sourcePages": [
+        42,
+        43,
+        44
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "OR06 OA 01",
+            "OR06 OA 06",
+            "OR06 OA 08",
+            "OR06 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            42,
+            44
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "OR06 OA 02",
+            "OR06 OA 06",
+            "OR06 OA 07",
+            "OR06 OA 08",
+            "OR06 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            42,
+            44
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "OR06 OA 03",
+            "OR06 OA 04",
+            "OR06 OA 06",
+            "OR06 OA 08",
+            "OR06 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            43,
+            44
+          ],
+          "estimatedHours": 10
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "OR06 OA 05",
+            "OR06 OA 06",
+            "OR06 OA 08",
+            "OR06 OA 09"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            43,
+            44
+          ],
+          "estimatedHours": 8
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18972_programa.pdf",
+      "sourceSha256": "9efd6c482af042412f0b569156383cce495809fff9278c3342465d024c6b2a5d",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI05 OA 09",
+            "HI05 OA 10",
+            "HI05 OA 11",
+            "HI05 OA 12",
+            "HI05 OA 16",
+            "HI05 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53
+          ],
+          "estimatedHours": 32
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI05 OA 01",
+            "HI05 OA 02",
+            "HI05 OA 03",
+            "HI05 OA 04",
+            "HI05 OA 16"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI05 OA 05",
+            "HI05 OA 06",
+            "HI05 OA 07",
+            "HI05 OA 08",
+            "HI05 OA 20"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI05 OA 13",
+            "HI05 OA 14",
+            "HI05 OA 15",
+            "HI05 OA 16",
+            "HI05 OA 17",
+            "HI05 OA 18",
+            "HI05 OA 19",
+            "HI05 OA 20",
+            "HI05 OA 21",
+            "HI05 OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56,
+            57
+          ],
+          "estimatedHours": 26
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/historia_geografia_y_cs_sociales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/HGCS%206.pdf",
+      "sourceSha256": "c961458f281cc17324a270937ef66578adc06b31c60be559f29260f16ce38358",
+      "sourcePages": [
+        54,
+        55,
+        56,
+        57,
+        58
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "HI06 OA 15",
+            "HI06 OA 16",
+            "HI06 OA 17",
+            "HI06 OA 18",
+            "HI06 OA 19",
+            "HI06 OA 20",
+            "HI06 OA 21",
+            "HI06 OA 22",
+            "HI06 OA 23",
+            "HI06 OA 24",
+            "HI06 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            54,
+            55
+          ],
+          "estimatedHours": 24
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "HI06 OA 01",
+            "HI06 OA 02",
+            "HI06 OA 03",
+            "HI06 OA 04",
+            "HI06 OA 05",
+            "HI06 OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            56
+          ],
+          "estimatedHours": 38
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "HI06 OA 06",
+            "HI06 OA 07",
+            "HI06 OA 08",
+            "HI06 OA 09",
+            "HI06 OA 17",
+            "HI06 OA 21",
+            "HI06 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            57
+          ],
+          "estimatedHours": 28
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "HI06 OA 10",
+            "HI06 OA 11",
+            "HI06 OA 12",
+            "HI06 OA 13",
+            "HI06 OA 14",
+            "HI06 OA 25",
+            "HI06 OA 26"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            58
+          ],
+          "estimatedHours": 24
+        }
+      ]
+    },
+    "data/mineduc/basica/2_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18958_programa.pdf",
+      "sourceSha256": "aee567a08a5529b7717b69528f1cfdd85016aaa408a6e6b5f1888af9a6cfd335",
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE02 OA 01",
+            "LE02 OA 02",
+            "LE02 OA 03",
+            "LE02 OA 04",
+            "LE02 OA 05",
+            "LE02 OA 07",
+            "LE02 OA 08",
+            "LE02 OA 09",
+            "LE02 OA 11",
+            "LE02 OA 12",
+            "LE02 OA 14",
+            "LE02 OA 15",
+            "LE02 OA 16",
+            "LE02 OA 17",
+            "LE02 OA 18",
+            "LE02 OA 21",
+            "LE02 OA 22",
+            "LE02 OA 25",
+            "LE02 OA 26",
+            "LE02 OA 28"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52,
+            53
+          ],
+          "estimatedHours": 76
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE02 OA 02",
+            "LE02 OA 04",
+            "LE02 OA 06",
+            "LE02 OA 07",
+            "LE02 OA 08",
+            "LE02 OA 09",
+            "LE02 OA 10",
+            "LE02 OA 12",
+            "LE02 OA 14",
+            "LE02 OA 15",
+            "LE02 OA 16",
+            "LE02 OA 17",
+            "LE02 OA 18",
+            "LE02 OA 21",
+            "LE02 OA 22",
+            "LE02 OA 23",
+            "LE02 OA 26",
+            "LE02 OA 27",
+            "LE02 OA 28",
+            "LE02 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            54,
+            55
+          ],
+          "estimatedHours": 78
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE02 OA 02",
+            "LE02 OA 03",
+            "LE02 OA 04",
+            "LE02 OA 05",
+            "LE02 OA 06",
+            "LE02 OA 08",
+            "LE02 OA 09",
+            "LE02 OA 12",
+            "LE02 OA 13",
+            "LE02 OA 15",
+            "LE02 OA 16",
+            "LE02 OA 17",
+            "LE02 OA 18",
+            "LE02 OA 19",
+            "LE02 OA 20",
+            "LE02 OA 22",
+            "LE02 OA 25",
+            "LE02 OA 26",
+            "LE02 OA 27",
+            "LE02 OA 28",
+            "LE02 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            56,
+            57
+          ],
+          "estimatedHours": 77
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE02 OA 02",
+            "LE02 OA 04",
+            "LE02 OA 05",
+            "LE02 OA 07",
+            "LE02 OA 08",
+            "LE02 OA 09",
+            "LE02 OA 12",
+            "LE02 OA 13",
+            "LE02 OA 15",
+            "LE02 OA 16",
+            "LE02 OA 17",
+            "LE02 OA 18",
+            "LE02 OA 22",
+            "LE02 OA 23",
+            "LE02 OA 24",
+            "LE02 OA 25",
+            "LE02 OA 26",
+            "LE02 OA 28",
+            "LE02 OA 29"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            58,
+            59
+          ],
+          "estimatedHours": 74
+        }
+      ]
+    },
+    "data/mineduc/basica/3_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Lenguaje%203.pdf",
+      "sourceSha256": "7bd76feaf11853e82f8fa74b6eaf131a05a3bc6b02ceb959077985dbbcafcae5",
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE03 OA 01",
+            "LE03 OA 02",
+            "LE03 OA 03",
+            "LE03 OA 04",
+            "LE03 OA 06",
+            "LE03 OA 07",
+            "LE03 OA 08",
+            "LE03 OA 11",
+            "LE03 OA 12",
+            "LE03 OA 14",
+            "LE03 OA 16",
+            "LE03 OA 17",
+            "LE03 OA 18",
+            "LE03 OA 19",
+            "LE03 OA 20",
+            "LE03 OA 22",
+            "LE03 OA 23",
+            "LE03 OA 26",
+            "LE03 OA 27",
+            "LE03 OA 29"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52,
+            53
+          ],
+          "estimatedHours": 79
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE03 OA 01",
+            "LE03 OA 03",
+            "LE03 OA 05",
+            "LE03 OA 06",
+            "LE03 OA 07",
+            "LE03 OA 08",
+            "LE03 OA 09",
+            "LE03 OA 10",
+            "LE03 OA 12",
+            "LE03 OA 14",
+            "LE03 OA 16",
+            "LE03 OA 17",
+            "LE03 OA 18",
+            "LE03 OA 19",
+            "LE03 OA 22",
+            "LE03 OA 23",
+            "LE03 OA 24",
+            "LE03 OA 27",
+            "LE03 OA 28",
+            "LE03 OA 29"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            54,
+            55
+          ],
+          "estimatedHours": 77
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE03 OA 01",
+            "LE03 OA 02",
+            "LE03 OA 03",
+            "LE03 OA 04",
+            "LE03 OA 05",
+            "LE03 OA 07",
+            "LE03 OA 08",
+            "LE03 OA 12",
+            "LE03 OA 13",
+            "LE03 OA 16",
+            "LE03 OA 17",
+            "LE03 OA 18",
+            "LE03 OA 19",
+            "LE03 OA 21",
+            "LE03 OA 23",
+            "LE03 OA 26",
+            "LE03 OA 27",
+            "LE03 OA 29",
+            "LE03 OA 31"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            56,
+            57
+          ],
+          "estimatedHours": 73
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE03 OA 01",
+            "LE03 OA 03",
+            "LE03 OA 04",
+            "LE03 OA 06",
+            "LE03 OA 07",
+            "LE03 OA 08",
+            "LE03 OA 12",
+            "LE03 OA 15",
+            "LE03 OA 16",
+            "LE03 OA 17",
+            "LE03 OA 18",
+            "LE03 OA 19",
+            "LE03 OA 23",
+            "LE03 OA 24",
+            "LE03 OA 25",
+            "LE03 OA 26",
+            "LE03 OA 27",
+            "LE03 OA 29",
+            "LE03 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            58,
+            59
+          ],
+          "estimatedHours": 76
+        }
+      ]
+    },
+    "data/mineduc/basica/4_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18963_programa.pdf",
+      "sourceSha256": "f43fda4514d83faba51acc0789fcafce739a30897e57daa612a57ab368d05642",
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE04 OA 01",
+            "LE04 OA 02",
+            "LE04 OA 03",
+            "LE04 OA 04",
+            "LE04 OA 06",
+            "LE04 OA 07",
+            "LE04 OA 08",
+            "LE04 OA 10",
+            "LE04 OA 11",
+            "LE04 OA 12",
+            "LE04 OA 15",
+            "LE04 OA 17",
+            "LE04 OA 18",
+            "LE04 OA 21",
+            "LE04 OA 22",
+            "LE04 OA 23",
+            "LE04 OA 25",
+            "LE04 OA 26",
+            "LE04 OA 28"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52,
+            53
+          ],
+          "estimatedHours": 77
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE04 OA 01",
+            "LE04 OA 03",
+            "LE04 OA 04",
+            "LE04 OA 05",
+            "LE04 OA 07",
+            "LE04 OA 08",
+            "LE04 OA 10",
+            "LE04 OA 11",
+            "LE04 OA 14",
+            "LE04 OA 15",
+            "LE04 OA 16",
+            "LE04 OA 17",
+            "LE04 OA 18",
+            "LE04 OA 21",
+            "LE04 OA 22",
+            "LE04 OA 23",
+            "LE04 OA 26",
+            "LE04 OA 27",
+            "LE04 OA 28",
+            "LE04 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            54,
+            55
+          ],
+          "estimatedHours": 74
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE04 OA 01",
+            "LE04 OA 02",
+            "LE04 OA 03",
+            "LE04 OA 04",
+            "LE04 OA 06",
+            "LE04 OA 07",
+            "LE04 OA 08",
+            "LE04 OA 09",
+            "LE04 OA 10",
+            "LE04 OA 11",
+            "LE04 OA 13",
+            "LE04 OA 15",
+            "LE04 OA 16",
+            "LE04 OA 17",
+            "LE04 OA 18",
+            "LE04 OA 22",
+            "LE04 OA 26",
+            "LE04 OA 27",
+            "LE04 OA 28"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            56,
+            57
+          ],
+          "estimatedHours": 79
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE04 OA 01",
+            "LE04 OA 03",
+            "LE04 OA 04",
+            "LE04 OA 06",
+            "LE04 OA 07",
+            "LE04 OA 08",
+            "LE04 OA 10",
+            "LE04 OA 11",
+            "LE04 OA 12",
+            "LE04 OA 15",
+            "LE04 OA 18",
+            "LE04 OA 19",
+            "LE04 OA 20",
+            "LE04 OA 22",
+            "LE04 OA 23",
+            "LE04 OA 24",
+            "LE04 OA 25",
+            "LE04 OA 26",
+            "LE04 OA 28",
+            "LE04 OA 29"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            58,
+            59
+          ],
+          "estimatedHours": 75
+        }
+      ]
+    },
+    "data/mineduc/basica/5_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Lenguaje%205.pdf",
+      "sourceSha256": "1cf3942056a61eefcd44e07ea51037699bd3336ae81eec6a3681b70be61ab40c",
+      "sourcePages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE05 OA 01",
+            "LE05 OA 02",
+            "LE05 OA 03",
+            "LE05 OA 04",
+            "LE05 OA 06",
+            "LE05 OA 07",
+            "LE05 OA 09",
+            "LE05 OA 10",
+            "LE05 OA 11",
+            "LE05 OA 12",
+            "LE05 OA 13",
+            "LE05 OA 15",
+            "LE05 OA 17",
+            "LE05 OA 18",
+            "LE05 OA 19",
+            "LE05 OA 23",
+            "LE05 OA 24",
+            "LE05 OA 27",
+            "LE05 OA 29"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            52,
+            53
+          ],
+          "estimatedHours": 59
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE05 OA 01",
+            "LE05 OA 03",
+            "LE05 OA 04",
+            "LE05 OA 05",
+            "LE05 OA 09",
+            "LE05 OA 10",
+            "LE05 OA 12",
+            "LE05 OA 13",
+            "LE05 OA 14",
+            "LE05 OA 18",
+            "LE05 OA 19",
+            "LE05 OA 20",
+            "LE05 OA 21",
+            "LE05 OA 22",
+            "LE05 OA 23",
+            "LE05 OA 26",
+            "LE05 OA 27",
+            "LE05 OA 29",
+            "LE05 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            54,
+            55
+          ],
+          "estimatedHours": 56
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE05 OA 01",
+            "LE05 OA 03",
+            "LE05 OA 04",
+            "LE05 OA 09",
+            "LE05 OA 10",
+            "LE05 OA 12",
+            "LE05 OA 13",
+            "LE05 OA 16",
+            "LE05 OA 18",
+            "LE05 OA 19",
+            "LE05 OA 22",
+            "LE05 OA 23",
+            "LE05 OA 24",
+            "LE05 OA 25",
+            "LE05 OA 26",
+            "LE05 OA 27",
+            "LE05 OA 29",
+            "LE05 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            56,
+            57
+          ],
+          "estimatedHours": 56
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE05 OA 01",
+            "LE05 OA 02",
+            "LE05 OA 06",
+            "LE05 OA 07",
+            "LE05 OA 08",
+            "LE05 OA 09",
+            "LE05 OA 10",
+            "LE05 OA 12",
+            "LE05 OA 13",
+            "LE05 OA 15",
+            "LE05 OA 17",
+            "LE05 OA 18",
+            "LE05 OA 19",
+            "LE05 OA 23",
+            "LE05 OA 24",
+            "LE05 OA 27",
+            "LE05 OA 28",
+            "LE05 OA 29"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            51,
+            58,
+            59
+          ],
+          "estimatedHours": 57
+        }
+      ]
+    },
+    "data/mineduc/basica/6_basico/lenguaje.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-18965_programa.pdf",
+      "sourceSha256": "a0bd71bc2ff2d9b98f90f4cdeda018ad853be36c4583c0f4a90ce474303f520c",
+      "sourcePages": [
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "LE06 OA 01",
+            "LE06 OA 02",
+            "LE06 OA 03",
+            "LE06 OA 04",
+            "LE06 OA 09",
+            "LE06 OA 10",
+            "LE06 OA 12",
+            "LE06 OA 13",
+            "LE06 OA 14",
+            "LE06 OA 16",
+            "LE06 OA 18",
+            "LE06 OA 19",
+            "LE06 OA 20",
+            "LE06 OA 21",
+            "LE06 OA 22",
+            "LE06 OA 23",
+            "LE06 OA 27",
+            "LE06 OA 28",
+            "LE06 OA 30",
+            "LE06 OA 31"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            54,
+            55
+          ],
+          "estimatedHours": 57
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "LE06 OA 01",
+            "LE06 OA 02",
+            "LE06 OA 03",
+            "LE06 OA 05",
+            "LE06 OA 06",
+            "LE06 OA 08",
+            "LE06 OA 09",
+            "LE06 OA 10",
+            "LE06 OA 12",
+            "LE06 OA 13",
+            "LE06 OA 15",
+            "LE06 OA 17",
+            "LE06 OA 18",
+            "LE06 OA 19",
+            "LE06 OA 20",
+            "LE06 OA 23",
+            "LE06 OA 24",
+            "LE06 OA 28",
+            "LE06 OA 30",
+            "LE06 OA 31"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            56,
+            57
+          ],
+          "estimatedHours": 56
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "LE06 OA 01",
+            "LE06 OA 03",
+            "LE06 OA 04",
+            "LE06 OA 09",
+            "LE06 OA 10",
+            "LE06 OA 12",
+            "LE06 OA 13",
+            "LE06 OA 16",
+            "LE06 OA 18",
+            "LE06 OA 19",
+            "LE06 OA 20",
+            "LE06 OA 22",
+            "LE06 OA 23",
+            "LE06 OA 24",
+            "LE06 OA 25",
+            "LE06 OA 26",
+            "LE06 OA 27",
+            "LE06 OA 28",
+            "LE06 OA 30",
+            "LE06 OA 31"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            58,
+            59
+          ],
+          "estimatedHours": 57
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "LE06 OA 01",
+            "LE06 OA 02",
+            "LE06 OA 06",
+            "LE06 OA 07",
+            "LE06 OA 08",
+            "LE06 OA 09",
+            "LE06 OA 10",
+            "LE06 OA 11",
+            "LE06 OA 12",
+            "LE06 OA 13",
+            "LE06 OA 15",
+            "LE06 OA 17",
+            "LE06 OA 18",
+            "LE06 OA 19",
+            "LE06 OA 20",
+            "LE06 OA 23",
+            "LE06 OA 27",
+            "LE06 OA 28",
+            "LE06 OA 29",
+            "LE06 OA 30"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            53,
+            60,
+            61
+          ],
+          "estimatedHours": 58
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34377_programa.pdf",
+      "sourceSha256": "8e80c15f00ae66e3a4c226541259bddfb15ab16d8bdc102f4e754ae23ac50ffb",
+      "sourcePages": [
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "La libertad como tema literario",
+          "oaCodes": [
+            "LE1M OA 03",
+            "LE1M OA 04",
+            "LE1M OA 07",
+            "LE1M OA 08",
+            "LE1M OA 12",
+            "LE1M OA 21"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68,
+            69,
+            70
+          ],
+          "estimatedHours": 58
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Ciudadanos y opinión",
+          "oaCodes": [
+            "LE1M OA 01",
+            "LE1M OA 09",
+            "LE1M OA 11",
+            "LE1M OA 14",
+            "LE1M OA 17",
+            "LE1M OA 18",
+            "LE1M OA 20"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 58
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Relaciones humanas en el teatro y la literatura",
+          "oaCodes": [
+            "LE1M OA 02",
+            "LE1M OA 05",
+            "LE1M OA 06",
+            "LE1M OA 16",
+            "LE1M OA 23",
+            "LE1M OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            72,
+            73
+          ],
+          "estimatedHours": 40
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Comunicación y sociedad",
+          "oaCodes": [
+            "LE1M OA 10",
+            "LE1M OA 13",
+            "LE1M OA 15",
+            "LE1M OA 19",
+            "LE1M OA 22"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74,
+            75
+          ],
+          "estimatedHours": 40
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/lengua_literatura.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34446_programa.pdf",
+      "sourceSha256": "90bdd471a8d1b8189aadf03137da1fca2f3619850f8136b1a296222558e50f81",
+      "sourcePages": [
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Sobre la ausencia, exilio, migración e identidad",
+          "oaCodes": [
+            "LE2M OA 01",
+            "LE2M OA 02",
+            "LE2M OA 03",
+            "LE2M OA 07",
+            "LE2M OA 08",
+            "LE2M OA 09",
+            "LE2M OA 11",
+            "LE2M OA 12",
+            "LE2M OA 13",
+            "LE2M OA 14",
+            "LE2M OA 15",
+            "LE2M OA 18",
+            "LE2M OA 19",
+            "LE2M OA 20",
+            "LE2M OA 21",
+            "LE2M OA 22",
+            "LE2M OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69,
+            70,
+            75,
+            76,
+            77,
+            78
+          ],
+          "estimatedHours": 58
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Ciudadanía y trabajo",
+          "oaCodes": [
+            "LE2M OA 01",
+            "LE2M OA 02",
+            "LE2M OA 03",
+            "LE2M OA 08",
+            "LE2M OA 09",
+            "LE2M OA 10",
+            "LE2M OA 12",
+            "LE2M OA 13",
+            "LE2M OA 14",
+            "LE2M OA 15",
+            "LE2M OA 16",
+            "LE2M OA 17",
+            "LE2M OA 18",
+            "LE2M OA 19",
+            "LE2M OA 20",
+            "LE2M OA 21",
+            "LE2M OA 22",
+            "LE2M OA 23",
+            "LE2M OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71,
+            72,
+            75,
+            76,
+            77,
+            78
+          ],
+          "estimatedHours": 58
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Lo divino y lo humano",
+          "oaCodes": [
+            "LE2M OA 01",
+            "LE2M OA 02",
+            "LE2M OA 04",
+            "LE2M OA 06",
+            "LE2M OA 08",
+            "LE2M OA 09",
+            "LE2M OA 11",
+            "LE2M OA 12",
+            "LE2M OA 13",
+            "LE2M OA 14",
+            "LE2M OA 15",
+            "LE2M OA 18",
+            "LE2M OA 19",
+            "LE2M OA 21",
+            "LE2M OA 22",
+            "LE2M OA 23",
+            "LE2M OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            73,
+            75,
+            76,
+            77,
+            78
+          ],
+          "estimatedHours": 40
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Poder y ambición",
+          "oaCodes": [
+            "LE2M OA 01",
+            "LE2M OA 02",
+            "LE2M OA 03",
+            "LE2M OA 05",
+            "LE2M OA 06",
+            "LE2M OA 08",
+            "LE2M OA 09",
+            "LE2M OA 11",
+            "LE2M OA 12",
+            "LE2M OA 14",
+            "LE2M OA 15",
+            "LE2M OA 18",
+            "LE2M OA 19",
+            "LE2M OA 20",
+            "LE2M OA 21",
+            "LE2M OA 22",
+            "LE2M OA 23",
+            "LE2M OA 24"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            74,
+            75,
+            76,
+            77,
+            78
+          ],
+          "estimatedHours": 40
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/artes_visuales.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34354_programa.pdf",
+      "sourceSha256": "307baa8576846bfb9b31a9e85dfdb3b300d6a05224a5c77b926623726f78f51c",
+      "sourcePages": [
+        68,
+        69,
+        70,
+        71
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Grabado y libro de artista",
+          "oaCodes": [
+            "AR1M OA 02",
+            "AR1M OA 03",
+            "AR1M OA 04",
+            "AR1M OA 05",
+            "AR1M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            68
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Arquitectura",
+          "oaCodes": [
+            "AR1M OA 01",
+            "AR1M OA 04",
+            "AR1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            69
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Diseño urbano y pintura mural",
+          "oaCodes": [
+            "AR1M OA 01",
+            "AR1M OA 02",
+            "AR1M OA 05",
+            "AR1M OA 06"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            70
+          ],
+          "estimatedHours": 22
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Arte digital",
+          "oaCodes": [
+            "AR1M OA 03",
+            "AR1M OA 04",
+            "AR1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            71
+          ],
+          "estimatedHours": 10
+        }
+      ]
+    },
+    "data/mineduc/media/1_medio/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/adjuntos/recursos/2025-01/Educ.%20F%C3%ADsica%20y%20Salud%201M.pdf",
+      "sourceSha256": "305d47cc47d22d9dedbed064887dbc14e841a16fd7f7a227d349545a17a91901",
+      "sourcePages": [
+        55,
+        56,
+        57
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF1M OA 01",
+            "EF1M OA 02",
+            "EF1M OA 03",
+            "EF1M OA 04",
+            "EF1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF1M OA 01",
+            "EF1M OA 02",
+            "EF1M OA 03",
+            "EF1M OA 04",
+            "EF1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF1M OA 01",
+            "EF1M OA 02",
+            "EF1M OA 03",
+            "EF1M OA 04",
+            "EF1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF1M OA 01",
+            "EF1M OA 02",
+            "EF1M OA 03",
+            "EF1M OA 04",
+            "EF1M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 20
+        }
+      ]
+    },
+    "data/mineduc/media/2_medio/educacion_fisica_y_salud.json": {
+      "sourceUrl": "https://aprendoenlinea.mineduc.gob.cl/sites/default/files/newtenberg/614/articles-34437_programa.pdf",
+      "sourceSha256": "45bcec89b0a95db6a0db067834845bc26b4ab08e50f6f4699a20bf7715a4cfe4",
+      "sourcePages": [
+        55,
+        56,
+        57
+      ],
+      "reviewedAt": "2026-12-11",
+      "edition": "Visión global del año; incluye OA transversales a las unidades cuando el programa los explicita. Cotejo de distribución, no certificación exhaustiva.",
+      "reviewArtifact": {
+        "runId": 48865597385,
+        "artifactId": 16564913296
+      },
+      "units": [
+        {
+          "id": "programa-u1",
+          "number": 1,
+          "name": "Unidad 1",
+          "oaCodes": [
+            "EF2M OA 01",
+            "EF2M OA 02",
+            "EF2M OA 03",
+            "EF2M OA 04",
+            "EF2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u2",
+          "number": 2,
+          "name": "Unidad 2",
+          "oaCodes": [
+            "EF2M OA 01",
+            "EF2M OA 02",
+            "EF2M OA 03",
+            "EF2M OA 04",
+            "EF2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 20
+        },
+        {
+          "id": "programa-u3",
+          "number": 3,
+          "name": "Unidad 3",
+          "oaCodes": [
+            "EF2M OA 01",
+            "EF2M OA 02",
+            "EF2M OA 03",
+            "EF2M OA 04",
+            "EF2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 16
+        },
+        {
+          "id": "programa-u4",
+          "number": 4,
+          "name": "Unidad 4",
+          "oaCodes": [
+            "EF2M OA 01",
+            "EF2M OA 02",
+            "EF2M OA 03",
+            "EF2M OA 04",
+            "EF2M OA 05"
+          ],
+          "skillLetters": [],
+          "sourcePages": [
+            55,
+            56,
+            57
+          ],
+          "estimatedHours": 20
+        }
+      ]
     }
   }
 }
