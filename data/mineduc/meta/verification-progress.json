@@ -43,7 +43,7 @@
       }
     }
   },
-  "siguiente_bloque": "transcripcion_completa_indicadores_ingles_propuestas_separadas_programas_demas_asignaturas_habilidades_cotejo_otros_ciclos",
+  "siguiente_bloque": "completar_distribuciones_faltantes_y_extraer_indicadores_habilidades_actitudes_por_unidad",
   "ultima_validacion": "pendiente",
   "estado_fusion": "rama_en_revision",
   "nota": "Las cantidades históricas de OA indican registros previamente revisados, no certificación de cobertura integral ni cotejo vigente. No usar archivos pendientes=0 como declaración de integridad.",
@@ -85,8 +85,8 @@
     "estado": "incompleto",
     "alcance": "1° básico a 4° medio: formación general y diferenciada HC, sin TP ni diferenciada artística",
     "archivos_inspeccionados": 188,
-    "programas_con_mapeo_oa_de_contenido": 18,
-    "programas_pendientes_en_catalogo": 164,
+    "programas_con_mapeo_oa_de_contenido": 70,
+    "programas_pendientes_en_catalogo": 118,
     "comparacion_literal_vigente": "pendiente",
     "habilidades": "incompleto",
     "actitudes": "incompleto",
@@ -165,11 +165,37 @@
       "mapeos_adicionales": 10,
       "estado": "parcial",
       "recuperacion_masiva": {
-        "estado": "script_incorporado_ejecucion_pendiente",
+        "estado": "artefacto_recuperado_cotejo_parcial",
         "fuentes_directas_comprobadas": 11,
         "workflow": ".github/workflows/mineduc-program-review.yml",
-        "criterio": "candidatos_no_publicados_sin_cotejo"
+        "criterio": "candidatos_no_publicados_sin_cotejo",
+        "run": 48859468892,
+        "artifact": 16561108308,
+        "sha256": "56e0de267626114f2134d318589994e2f2eac047fc4690265c4ba4218968e4bd",
+        "catalogueRows": 188,
+        "candidateRows": 178,
+        "downloadedPDFs": 135,
+        "rowsWithOverviewCandidates": 148,
+        "rowsWithIndicatorPageCandidates": 172,
+        "ambiguousOrMissing": 10,
+        "counts": {
+          "programas": 70,
+          "unidades": 280,
+          "nuevas_combinaciones": 52,
+          "nuevas_unidades": 208,
+          "oa_vinculados_por_curso": 505,
+          "relaciones": 671
+        },
+        "discrepancias_pendientes": [
+          "Historia 5° y 6° básico: códigos no localizados en páginas de visión global recuperadas",
+          "Orientación 7° y 8° básico: distribución recuperada no cubre OA 9 y 10",
+          "Lengua y Literatura 1° medio: faltan OA 15 y 22 en páginas candidatas"
+        ],
+        "nota": "La coincidencia de códigos no certifica vigencia literal, indicadores, actitudes o completitud de habilidades. Las seis propuestas inglesas se contabilizan separadas."
       }
-    }
+    },
+    "programas_con_propuesta_ingles_integrada": 6,
+    "cobertura_unidades_incluyendo_propuestas_ingles": 76,
+    "pendientes_unidades_incluyendo_propuestas_ingles": 112
   }
 }
