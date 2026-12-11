@@ -1,3 +1,4 @@
+import transversal from "@/data/mineduc/meta/transversal-fg-hc.json"
 import officialPrograms from "@/data/mineduc/meta/official-program-units.json"
 import {
   cursoToKey,
@@ -416,6 +417,28 @@ export function buildPlanningHorizonText(
 
 export function hasLocalCurriculum(state: PlannerCurriculumState) {
   return getPlannerOAOptions(state).length > 0
+}
+
+
+// Shared normative objectives are kept separate from content OA and from program-unit mappings.
+export function getPlannerSupplementalObjectives(state: PlannerCurriculumState) {
+  const record = getCurriculumRecord(state.nivel, state.curso, state.asignatura)
+  const empty = { habilidades: [] as unknown[], actitudes: [] as unknown[], oat: [] as unknown[], actitudesComunes: [] as unknown[], estado: "sin_registro" }
+  if (!record || record.kind === "parvularia") return empty
+  const raw = record.raw as StandardCurriculumFile
+  const course = cursoToKey(state.curso)
+  const middle = ["7_basico", "8_basico", "1_medio", "2_medio"].includes(course)
+  const senior = ["3_medio", "4_medio"].includes(course)
+  const slug = record.sourceFile.split("/").pop()?.replace(/\.json$/, "") || ""
+  const subject = ["biologia", "fisica", "quimica"].includes(slug) && middle ? "ciencias_naturales" : slug
+  const shared = (transversal.actitudes_asignatura_7b_2m as Record<string, unknown[]>)[subject] || []
+  return {
+    habilidades: raw.objetivos_habilidad || [],
+    actitudes: middle && shared.length ? shared : raw.objetivos_actitud || [],
+    oat: middle ? transversal.oat_7b_2m : [],
+    actitudesComunes: senior ? transversal.actitudes_comunes_3m_4m : [],
+    estado: transversal.estado,
+  }
 }
 
 export function getPlannerSummary(state: PlannerCurriculumState) {

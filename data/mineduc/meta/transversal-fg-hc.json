@@ -1,0 +1,895 @@
+{
+  "version": 1,
+  "estado": "transcripcion_archivo_normativo_pendiente_cotejo_vigente",
+  "nota": "IDs internos, no códigos oficiales. Texto extraído de copias legales archivadas en el repositorio; solo se normalizan espacios y marcadores de lista. No se asignan a unidades sin evidencia.",
+  "oat_7b_2m": [
+    {
+      "id": "oat-7b-2m-01",
+      "texto": "favorecer el desarrollo físico personal y el autocuidado, en el contexto de la valoración de la vida y el propio cuerpo, mediante hábitos de higiene, prevención de riesgos y hábitos de vida saludable.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 342,
+      "dimension": "Dimensión física"
+    },
+    {
+      "id": "oat-7b-2m-02",
+      "texto": "desarrollar hábitos de vida activa llevando a cabo actividad física adecuada a sus intereses y aptitudes.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 344,
+      "dimension": "Dimensión física"
+    },
+    {
+      "id": "oat-7b-2m-03",
+      "texto": "construir un sentido positivo ante la vida, así como una autoestima y confianza en sí mismo que favorezcan la autoafirmación personal, basándose en el conocimiento de sí y reconociendo tanto potencialidades como ámbitos de superación.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 350,
+      "dimension": "Dimensión afectiva"
+    },
+    {
+      "id": "oat-7b-2m-04",
+      "texto": "comprender y apreciar la importancia que tienen las dimensiones afectiva, espiritual, ética y social para un sano desarrollo sexual.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 352,
+      "dimension": "Dimensión afectiva"
+    },
+    {
+      "id": "oat-7b-2m-05",
+      "texto": "apreciar la importancia social, afectiva y espiritual de la familia para el desarrollo integral de cada uno de sus miembros y de toda la sociedad.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 353,
+      "dimension": "Dimensión afectiva"
+    },
+    {
+      "id": "oat-7b-2m-06",
+      "texto": "desplegar las habilidades de investigación que involucran identificar, procesar y sintetizar información de diversas fuentes; organizar información relevante acerca de un tópico o problema; revisar planteamientos a la luz de nuevas evidencias y perspectivas; y suspender los juicios en ausencia de información suficiente",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 359,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-07",
+      "texto": "analizar, interpretar y organizar información con la finalidad de establecer relaciones y comprender procesos y fenómenos complejos, reconociendo su multidimensionalidad, multicausalidad y carácter sistémico.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 360,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-08",
+      "texto": "adaptarse a los cambios en el conocimiento y manejar la incertidumbre.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 362,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-09",
+      "texto": "exponer ideas, opiniones, convicciones, sentimientos y experiencias de manera coherente y fundamentada, haciendo uso de diversas y variadas formas de expresión.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 364,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-10",
+      "texto": "resolver problemas de manera reflexiva en el ámbito escolar, familiar y social, tanto utilizando modelos y rutinas como aplicando de manera creativa conceptos, criterios, principios y leyes generales.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 365,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-11",
+      "texto": "diseñar, planificar y realizar proyectos.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 367,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-12",
+      "texto": "pensar en forma libre, reflexiva y metódica para evaluar críticamente situaciones en los ámbitos escolar, familiar, social, laboral y en su vida cotidiana; así como para evaluar su propia actividad, favoreciendo el conocimiento, comprensión y organización de la propia experiencia.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 368,
+      "dimension": "Dimensión cognitiva-intelectual"
+    },
+    {
+      "id": "oat-7b-2m-13",
+      "texto": "valorar la vida en sociedad como una dimensión esencial del crecimiento de la persona, así como la participación ciudadana democrática, activa, solidaria, responsable, con conciencia de los respectivos deberes y derechos; desenvolverse en su entorno de acuerdo a estos principios y proyectar su participación plena en la sociedad de carácter democrático.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 379,
+      "dimension": "Dimensión sociocultural y ciudadana"
+    },
+    {
+      "id": "oat-7b-2m-14",
+      "texto": "valorar el compromiso en las relaciones entre las personas y al acordar contratos: en la amistad, en el amor, en el matrimonio, en el trabajo y al emprender proyectos.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 380,
+      "dimension": "Dimensión sociocultural y ciudadana"
+    },
+    {
+      "id": "oat-7b-2m-15",
+      "texto": "participar solidaria y responsablemente en las actividades y proyectos de la familia, del establecimiento y de la comunidad.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 382,
+      "dimension": "Dimensión sociocultural y ciudadana"
+    },
+    {
+      "id": "oat-7b-2m-16",
+      "texto": "conocer y valorar la historia y sus actores, las tradiciones, los símbolos y el patrimonio territorial y cultural de la nación, en el contexto de un mundo crecientemente globalizado e interdependiente, comprendiendo la tensión y la complementariedad que existe entre ambos planos.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 383,
+      "dimension": "Dimensión sociocultural y ciudadana"
+    },
+    {
+      "id": "oat-7b-2m-17",
+      "texto": "reconocer y respetar la igualdad de derechos entre hombres y mujeres y apreciar la importancia de desarrollar relaciones que potencien su participación equitativa en la vida económica familiar, social y cultural.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 385,
+      "dimension": "Dimensión sociocultural y ciudadana"
+    },
+    {
+      "id": "oat-7b-2m-18",
+      "texto": "Conocer el problema ambiental global, y proteger y conservar el entorno natural y sus recursos como contexto de desarrollo humano.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 386,
+      "dimension": "Dimensión sociocultural y ciudadana"
+    },
+    {
+      "id": "oat-7b-2m-19",
+      "texto": "ejercer de modo responsable grados crecientes de libertad y autonomía personal, de acuerdo a los valores de justicia, solidaridad, honestidad, respeto, bien común y generosidad.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 392,
+      "dimension": "Dimensión moral"
+    },
+    {
+      "id": "oat-7b-2m-20",
+      "texto": "conocer, respetar y defender la igualdad de derechos esenciales de todas las personas, sin distinción de sexo, edad, condición física, etnia, religión o situación económica, y actuar en concordancia con el principio ético que reconoce que todos los \"seres humanos nacen libres e iguales en dignidad y derechos y, dotados de razón y conciencia, deben comportarse fraternalmente los unos con los otros\" (Declaración Universal de Derechos Humanos, Artículo 1º).",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 393,
+      "dimension": "Dimensión moral"
+    },
+    {
+      "id": "oat-7b-2m-21",
+      "texto": "valorar el carácter único de cada ser humano y, por lo tanto, la diversidad que se manifiesta entre las personas, y desarrollar la capacidad de empatía con los otros.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 394,
+      "dimension": "Dimensión moral"
+    },
+    {
+      "id": "oat-7b-2m-22",
+      "texto": "reconocer y respetar la diversidad cultural, religiosa y étnica y las ideas y creencias distintas de las propias en los espacios escolares, familiares y comunitarios, interactuando de manera constructiva mediante la cooperación y reconociendo el diálogo como fuente de crecimiento y de superación de las diferencias.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 396,
+      "dimension": "Dimensión moral"
+    },
+    {
+      "id": "oat-7b-2m-23",
+      "texto": "reconocer la finitud humana.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 403,
+      "dimension": "Dimensión espiritual"
+    },
+    {
+      "id": "oat-7b-2m-24",
+      "texto": "reconocer y reflexionar sobre diversas formas de responder las preguntas acerca de la dimensión trascendente y/o religiosa de la vida humana, y del sentido de la existencia.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 404,
+      "dimension": "Dimensión espiritual"
+    },
+    {
+      "id": "oat-7b-2m-25",
+      "texto": "demostrar interés por conocer la realidad y utilizar el conocimiento.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 413,
+      "dimension": "Proactividad y trabajo"
+    },
+    {
+      "id": "oat-7b-2m-26",
+      "texto": "practicar la iniciativa personal, la creatividad y el espíritu emprendedor en los ámbitos personal, escolar y comunitario, aportando con esto al desarrollo de la sociedad.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 415,
+      "dimension": "Proactividad y trabajo"
+    },
+    {
+      "id": "oat-7b-2m-27",
+      "texto": "trabajar en equipo de manera responsable, construyendo relaciones de cooperación basadas en la confianza mutua, y resolviendo adecuadamente los conflictos.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 417,
+      "dimension": "Proactividad y trabajo"
+    },
+    {
+      "id": "oat-7b-2m-28",
+      "texto": "comprender y valorar la perseverancia, el rigor y el cumplimiento, por un lado, y la flexibilidad, la originalidad, la aceptación de consejos y críticas y el asumir riesgos, por el otro, como aspectos fundamentales en el desarrollo y la consumación exitosa de tareas y trabajos.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 418,
+      "dimension": "Proactividad y trabajo"
+    },
+    {
+      "id": "oat-7b-2m-29",
+      "texto": "reconocer la importancia del trabajo -manual e intelectual- como forma de desarrollo personal, familiar, social y de contribución al bien común, valorando sus procesos y resultados según criterios de satisfacción personal, sentido de vida, calidad, productividad, innovación, responsabilidad social e impacto sobre el medio ambiente; y apreciando la dignidad esencial de todo trabajo y el valor eminente de la persona que lo realiza.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 419,
+      "dimension": "Proactividad y trabajo"
+    },
+    {
+      "id": "oat-7b-2m-30",
+      "texto": "Gestionar de manera activa el propio aprendizaje, utilizando sus capacidades de análisis, interpretación y síntesis para monitorear y evaluar su logro.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 420,
+      "dimension": "Proactividad y trabajo"
+    },
+    {
+      "id": "oat-7b-2m-31",
+      "texto": "desarrollar planes de vida y proyectos personales, con discernimiento sobre los propios derechos, necesidades e intereses, así como sobre las responsabilidades con los demás, en especial, en el ámbito de la familia.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 427,
+      "dimension": "Planes y proyectos personales"
+    },
+    {
+      "id": "oat-7b-2m-32",
+      "texto": "buscar, acceder y procesar información de diversas fuentes virtuales y evaluar su calidad y pertinencia",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 436,
+      "dimension": "Tecnologías de información y comunicación"
+    },
+    {
+      "id": "oat-7b-2m-33",
+      "texto": "utilizar TIC que resuelvan las necesidades de información, comunicación, expresión y creación dentro del entorno educativo y social inmediato.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 437,
+      "dimension": "Tecnologías de información y comunicación"
+    },
+    {
+      "id": "oat-7b-2m-34",
+      "texto": "utilizar aplicaciones para presentar, representar, analizar y modelar información y situaciones, comunicar ideas y argumentos, comprender y resolver problemas de manera eficiente y efectiva, aprovechando múltiples medios (texto, imagen, audio y video).",
+      "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+      "archivo_fuente": "data/mineduc/references/legal/12.json",
+      "linea_archivo": 439,
+      "dimension": "Tecnologías de información y comunicación"
+    }
+  ],
+  "actitudes_comunes_3m_4m": [
+    {
+      "id": "act-3m-4m-01",
+      "texto": "Pensar con perseverancia y proactividad para encontrar soluciones innovadoras a los problemas.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 275,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-02",
+      "texto": "Pensar con apertura a distintas perspectivas y contextos, asumiendo riesgos y responsabilidades.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 277,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-03",
+      "texto": "Pensar con conciencia, reconociendo que los errores ofrecen oportunidades para el aprendizaje.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 278,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-04",
+      "texto": "Pensar con flexibilidad para reelaborar las propias ideas, puntos de vista y creencias.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 280,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-05",
+      "texto": "Pensar con autorreflexión y autonomía para gestionar el propio aprendizaje, identificando capacidades, fortalezas y aspectos por mejorar.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 282,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-06",
+      "texto": "Pensar con consciencia de que los aprendizajes se desarrollan a lo largo de la vida y que enriquecen la experiencia.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 284,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-07",
+      "texto": "Pensar con apertura hacia otros para valorar la comunicación como una forma de relacionarse con diversas personas y culturas, compartiendo ideas que favorezcan el desarrollo de la vida en sociedad.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 285,
+      "dimension": "Maneras de pensar"
+    },
+    {
+      "id": "act-3m-4m-08",
+      "texto": "Trabajar colaborativamente en la generación, desarrollo y gestión de proyectos y la resolución de problemas, integrando las diferentes ideas y puntos de vista.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 291,
+      "dimension": "Maneras de trabajar"
+    },
+    {
+      "id": "act-3m-4m-09",
+      "texto": "Trabajar con responsabilidad y liderazgo en la realización de las tareas colaborativas y en función del logro de metas comunes.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 292,
+      "dimension": "Maneras de trabajar"
+    },
+    {
+      "id": "act-3m-4m-10",
+      "texto": "Trabajar con empatía y respeto en el contexto de la diversidad, eliminando toda expresión de prejuicio y discriminación.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 294,
+      "dimension": "Maneras de trabajar"
+    },
+    {
+      "id": "act-3m-4m-11",
+      "texto": "Trabajar con autonomía y proactividad en trabajos colaborativos e individuales para llevar a cabo eficazmente proyectos de diversa índole.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 296,
+      "dimension": "Maneras de trabajar"
+    },
+    {
+      "id": "act-3m-4m-12",
+      "texto": "Aprovechar las herramientas disponibles para aprender y resolver problemas.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 301,
+      "dimension": "Herramientas para trabajar"
+    },
+    {
+      "id": "act-3m-4m-13",
+      "texto": "Interesarse por las posibilidades que ofrece la tecnología para el desarrollo intelectual, personal y social del individuo.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 303,
+      "dimension": "Herramientas para trabajar"
+    },
+    {
+      "id": "act-3m-4m-14",
+      "texto": "Valorar las TIC como una oportunidad para informarse, investigar, socializar, comunicarse y participar como ciudadano.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 305,
+      "dimension": "Herramientas para trabajar"
+    },
+    {
+      "id": "act-3m-4m-15",
+      "texto": "Actuar responsablemente al gestionar el tiempo para llevar a cabo eficazmente los proyectos personales, académicos y laborales.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 307,
+      "dimension": "Herramientas para trabajar"
+    },
+    {
+      "id": "act-3m-4m-16",
+      "texto": "Actuar de acuerdo con los principios de la ética en el uso de la información y de la tecnología, respetando la propiedad intelectual y la privacidad de las personas.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 308,
+      "dimension": "Herramientas para trabajar"
+    },
+    {
+      "id": "act-3m-4m-17",
+      "texto": "Perseverar en torno a metas con miras a la construcción de proyectos de vida y al aporte a la sociedad y al país con autodeterminación, autoconfianza y respeto por uno mismo y por los demás.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 314,
+      "dimension": "Maneras de vivir en el mundo"
+    },
+    {
+      "id": "act-3m-4m-18",
+      "texto": "Participar asumiendo posturas razonadas en distintos ámbitos: cultural, social, político, medioambiental, entre otros.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 315,
+      "dimension": "Maneras de vivir en el mundo"
+    },
+    {
+      "id": "act-3m-4m-19",
+      "texto": "Tomar decisiones democráticas, respetando los derechos humanos, la diversidad y la multiculturalidad.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 317,
+      "dimension": "Maneras de vivir en el mundo"
+    },
+    {
+      "id": "act-3m-4m-20",
+      "texto": "Responsabilidad por las propias acciones y decisiones con consciencia de las implicancias que estas tienen sobre uno mismo y los otros.",
+      "fuente": "https://www.bcn.cl/leychile/navegar?idNorma=1136078",
+      "archivo_fuente": "data/mineduc/references/legal/34.json",
+      "linea_archivo": 319,
+      "dimension": "Maneras de vivir en el mundo"
+    }
+  ],
+  "actitudes_asignatura_7b_2m": {
+    "lengua_literatura": [
+      {
+        "id": "act-7b-2m-lengua_literatura-A",
+        "texto": "Manifestar disposición a formarse un pensamiento propio, reflexivo e informado, mediante una lectura crítica y el diálogo con otros.",
+        "letra": "A",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 648
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-B",
+        "texto": "Manifestar una disposición a reflexionar sobre sí mismo y sobre las cuestiones sociales y éticas que emanan de las lecturas.",
+        "letra": "B",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 650
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-C",
+        "texto": "Interesarse por comprender las experiencias e ideas de los demás, utilizando la lectura y el diálogo para el enriquecimiento personal, y la construcción de buenas relaciones con los demás.",
+        "letra": "C",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 651
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-D",
+        "texto": "Valorar la diversidad de perspectivas, creencias y culturas, presentes en su entorno y el mundo, como manifestación de la libertad, creatividad y dignidad humana.",
+        "letra": "D",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 653
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-E",
+        "texto": "Valorar las posibilidades que da el discurso hablado y escrito para participar de manera proactiva, informada y responsable en la vida de la sociedad democrática.",
+        "letra": "E",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 654
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-F",
+        "texto": "Valorar la evidencia y la búsqueda de conocimientos que apoyen sus aseveraciones.",
+        "letra": "F",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 656
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-G",
+        "texto": "Realizar tareas y trabajos de forma rigurosa y perseverante, entendiendo que los logros se obtienen solo después de un trabajo prolongado.",
+        "letra": "G",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 658
+      },
+      {
+        "id": "act-7b-2m-lengua_literatura-H",
+        "texto": "Trabajar colaborativamente, usando de manera responsable las tecnologías de la comunicación, dando crédito al trabajo de otros y respetando la propiedad y la privacidad de las personas.",
+        "letra": "H",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 659
+      }
+    ],
+    "matematica": [
+      {
+        "id": "act-7b-2m-matematica-A",
+        "texto": "Abordar de manera flexible y creativa la búsqueda de soluciones a problemas de la vida diaria, de la sociedad en general, o propios de otras asignaturas.",
+        "letra": "A",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 1804
+      },
+      {
+        "id": "act-7b-2m-matematica-B",
+        "texto": "Demostrar curiosidad e interés por resolver desafíos matemáticos, con confianza en las propias capacidades, incluso cuando no se consigue un resultado inmediato.",
+        "letra": "B",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 1806
+      },
+      {
+        "id": "act-7b-2m-matematica-C",
+        "texto": "Demostrar interés, esfuerzo, perseverancia y rigor en la resolución de problemas y la búsqueda de nuevas soluciones para problemas reales.",
+        "letra": "C",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 1807
+      },
+      {
+        "id": "act-7b-2m-matematica-D",
+        "texto": "Trabajar en equipo en forma responsable y proactiva, ayudando a los otros, considerando y respetando los aportes de todos, y manifestando disposición a entender sus argumentos en las soluciones de los problemas.",
+        "letra": "D",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 1809
+      },
+      {
+        "id": "act-7b-2m-matematica-E",
+        "texto": "Mostrar una actitud crítica al evaluar las evidencias e informaciones matemáticas y valorar el aporte de los datos cuantitativos en la comprensión de la realidad social.",
+        "letra": "E",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 1810
+      },
+      {
+        "id": "act-7b-2m-matematica-F",
+        "texto": "Usar de manera responsable y efectiva las tecnologías de la comunicación en la obtención de información, dando crédito al trabajo de otros y respetando la propiedad y la privacidad de las personas.",
+        "letra": "F",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 1812
+      }
+    ],
+    "ciencias_naturales": [
+      {
+        "id": "act-7b-2m-ciencias_naturales-A",
+        "texto": "Mostrar curiosidad, creatividad e interés por conocer y comprender los fenómenos del entorno natural y tecnológico, disfrutando del crecimiento intelectual que genera el conocimiento científico y valorando su importancia para el desarrollo de la sociedad.",
+        "letra": "A",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2657
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-B",
+        "texto": "Esforzarse y perseverar en el trabajo personal entendiendo que los logros se obtienen solo después de un trabajo riguroso, y que los datos empíricamente confiables se obtienen si se trabaja con precisión y orden.",
+        "letra": "B",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2658
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-C",
+        "texto": "Trabajar responsablemente en forma proactiva y colaborativa, considerando y respetando los variados aportes del equipo y manifestando disposición a entender los argumentos de otros en las soluciones a problemas científicos.",
+        "letra": "C",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2660
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-D",
+        "texto": "Manifestar una actitud de pensamiento crítico, buscando rigurosidad y replicabilidad de las evidencias para sustentar las respuestas, las soluciones o las hipótesis.",
+        "letra": "D",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2661
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-E",
+        "texto": "Usar de manera responsable y efectiva las tecnologías de la comunicación para favorecer las explicaciones científicas y el procesamiento de evidencias, dando crédito al trabajo de otros y respetando la propiedad y la privacidad de las personas.",
+        "letra": "E",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2663
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-F",
+        "texto": "Demostrar valoración y cuidado por la salud y la integridad de las personas, evitando conductas de riesgo, considerando medidas de seguridad y tomando conciencia de las implicancias éticas de los avances científicos y tecnológicos.",
+        "letra": "F",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2664
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-G",
+        "texto": "Reconocer la importancia del entorno natural y sus recursos, y manifestar conductas de cuidado y uso eficiente de los recursos naturales y energéticos en favor del desarrollo sustentable y la protección del ambiente.",
+        "letra": "G",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2666
+      },
+      {
+        "id": "act-7b-2m-ciencias_naturales-H",
+        "texto": "Demostrar valoración e interés por los aportes de hombres y mujeres al conocimiento científico y reconocer que desde siempre los seres humanos han intentado comprender el mundo.",
+        "letra": "H",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 2667
+      }
+    ],
+    "historia_geografia_y_cs_sociales": [
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-A",
+        "texto": "Respetar y defender la igualdad de derechos esenciales de todas las personas, sin distinción de raza o etnia, nacionalidad, situación socioeconómica, idioma, ideología u opinión política, religión o creencia, sindicación o participación en organizaciones gremiales o la falta de ellas, género, orientación sexual, estado civil, edad, filiación, apariencia personal, enfermedad o discapacidad.",
+        "letra": "A",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3511
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-B",
+        "texto": "Respetar la diversidad cultural, religiosa y étnica, y las ideas y creencias distintas de las propias, considerando la importancia del diálogo para la convivencia y el logro de acuerdos, evitando prejuicios.",
+        "letra": "B",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3512
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-C",
+        "texto": "Pensar en forma autónoma y reflexiva, fundamentar las ideas y posturas propias, y desarrollar una disposición positiva a la crítica y la autocrítica.",
+        "letra": "C",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3514
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-D",
+        "texto": "Demostrar valoración por el aporte de las ciencias sociales a la comprensión de la realidad humana y su complejidad, mediante distintas herramientas metodológicas y perspectivas de análisis.",
+        "letra": "D",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3515
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-E",
+        "texto": "Demostrar valoración por la democracia, reconociendo la importancia de ser ciudadanos activos, solidarios y responsables, conscientes y comprometidos con el ejercicio de sus derechos y deberes.",
+        "letra": "E",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3517
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-F",
+        "texto": "Demostrar valoración por la vida en sociedad, a través del compromiso activo con la convivencia pacífica, el bien común, la igualdad de hombres y mujeres y el respeto a los derechos fundamentales de todas las personas.",
+        "letra": "F",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3518
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-G",
+        "texto": "Demostrar interés por conocer el pasado de la humanidad y el de su propia cultura, y valorar el conocimiento histórico como una forma de comprender el presente y desarrollar lazos de pertenencia con la sociedad en sus múltiples dimensiones (familia, localidad, región, país, humanidad, etc.).",
+        "letra": "G",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3519
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-H",
+        "texto": "Desarrollar actitudes favorables a la protección del medio ambiente, demostrando conciencia de su importancia para la vida en el planeta y una actitud propositiva ante la necesidad de lograr un desarrollo sustentable.",
+        "letra": "H",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3520
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-I",
+        "texto": "Demostrar una actitud propositiva para contribuir al desarrollo de la sociedad, mediante iniciativas que reflejen responsabilidad social y creatividad en la búsqueda de soluciones, perseverancia, empatía y compromiso ético con el bien común.",
+        "letra": "I",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3522
+      },
+      {
+        "id": "act-7b-2m-historia_geografia_y_cs_sociales-J",
+        "texto": "Usar de manera responsable y efectiva las tecnologías de la comunicación para la obtención de información y la elaboración de evidencia, dando crédito al trabajo de otros y respetando la propiedad y la privacidad de las personas",
+        "letra": "J",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 3523
+      }
+    ],
+    "ingles": [
+      {
+        "id": "act-7b-2m-ingles-A",
+        "texto": "Manifestar una actitud positiva frente a sí mismo y sus capacidades para aprender y usar el idioma, valorando a la vez, los logros de los demás.",
+        "letra": "A",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 4280
+      },
+      {
+        "id": "act-7b-2m-ingles-B",
+        "texto": "Desarrollar una conciencia cultural o comprensión intercultural demostrando respeto, interés y tolerancia por otras culturas y la propia y valorando su aporte al conocimiento.",
+        "letra": "B",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 4282
+      },
+      {
+        "id": "act-7b-2m-ingles-C",
+        "texto": "Demostrar interés por el aprendizaje continuo e independiente como parte de un proyecto personal y para contribuir a la sociedad.",
+        "letra": "C",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 4283
+      },
+      {
+        "id": "act-7b-2m-ingles-D",
+        "texto": "Trabajar responsablemente en forma proactiva y colaborativa con una meta en común, y demostrando respeto por los intereses e ideas de los demás.",
+        "letra": "D",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 4285
+      },
+      {
+        "id": "act-7b-2m-ingles-E",
+        "texto": "Usar de manera responsable y efectiva las tecnologías de la comunicación en la obtención de información y la creación de textos dando crédito al trabajo de otros y respetando la propiedad y la privacidad de las personas.",
+        "letra": "E",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 4287
+      }
+    ],
+    "educacion_fisica_y_salud": [
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-A",
+        "texto": "Demostrar respeto por los demás al participar en actividades físicas y/o deportivas; por ejemplo: aplicar el principio de juego limpio, llegar a acuerdos, jugar en forma cooperativa, aceptar el resultado y manejar el triunfo, entre otros.",
+        "letra": "A",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5025
+      },
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-B",
+        "texto": "Promover la participación de todos en las actividades físicas, valorando la diversidad de las personas, sin discriminar por características como altura, peso, color de piel, origen, condición física, discapacidades, etc.",
+        "letra": "B",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5026
+      },
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-C",
+        "texto": "Trabajar en equipo, asumiendo responsablemente roles y tareas, colaborando con otros, y aceptando consejos y críticas.",
+        "letra": "C",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5028
+      },
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-D",
+        "texto": "Demostrar y asumir responsabilidad por su salud, buscando mejorar su condición física y practicando actividades físicas y/o deportivas en forma regular.",
+        "letra": "D",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5030
+      },
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-E",
+        "texto": "Demostrar valoración de la práctica regular de actividades físicas y/o deportivas como medios de crecimiento, bienestar y recreación personal y social.",
+        "letra": "E",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5031
+      },
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-F",
+        "texto": "Demostrar iniciativa en la promoción de la vida activa y los deportes, con sus compañeros y en la comunidad escolar.",
+        "letra": "F",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5033
+      },
+      {
+        "id": "act-7b-2m-educacion_fisica_y_salud-G",
+        "texto": "Cuidar el medio ambiente, la infraestructura y los materiales utilizados durante la práctica de actividad física y/o deportiva.",
+        "letra": "G",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1060374",
+        "archivo_fuente": "data/mineduc/references/legal/12.json",
+        "linea_archivo": 5035
+      }
+    ],
+    "tecnologia": [
+      {
+        "id": "act-7b-2m-tecnologia-1",
+        "texto": "Respetar al otro y al medio ambiente, lo que se expresa en los requerimientos del trabajo colaborativo exigido en la producción de soluciones tecnológicas, en la reflexión y el debate sobre el análisis de productos tecnológicos, la conservación de los recursos y del bien común, entre otros.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 137
+      },
+      {
+        "id": "act-7b-2m-tecnologia-2",
+        "texto": "Valorar las potencialidades propias y del otro, en relación con el desarrollo de capacidades técnicas y tecnológicas, en virtud de su aporte al mejoramiento de la calidad de vida, y en relación con todo lo que su producción requiere.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 138
+      },
+      {
+        "id": "act-7b-2m-tecnologia-3",
+        "texto": "Trabajar colaborativamente, lo que se refleja en el compromiso por la prosecución de los objetivos del equipo, en asumir responsabilidades en el grupo y trabajar de manera eficiente, además de aceptar consejos y críticas escuchando y respetando al otro para llegar a acuerdos, tomar conciencia y superar las dificultades personales y del trabajo, aprender de los errores, y solicitar y prestar ayuda a sus pares para el cumplimiento de las metas del trabajo.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 139
+      },
+      {
+        "id": "act-7b-2m-tecnologia-4",
+        "texto": "Prevenir riesgos y fortalecer el autocuidado, entendidos como la actitud referida a la valoración de la vida, el cuerpo, el bienestar y la salud, así como el desarrollo de prácticas y hábitos para mejorar la propia seguridad y la de los demás y, con ello, prevenir riesgos.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 140
+      }
+    ],
+    "artes_visuales": [
+      {
+        "id": "act-7b-2m-artes_visuales-1",
+        "texto": "Disfrutar y valorar la diversidad en manifestaciones estéticas provenientes de múltiples contextos.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 423
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-2",
+        "texto": "Valorar el patrimonio artístico de su comunidad, aportando a su cuidado.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 425
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-3",
+        "texto": "Demostrar disposición a expresarse visualmente y desarrollar su creatividad, experimentando, imaginando y pensando divergentemente.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 427
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-4",
+        "texto": "Aportar a la sustentabilidad del medioambiente utilizando o reciclando de manera responsable materiales en sus trabajos y proyectos visuales.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 428
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-5",
+        "texto": "Respetar el trabajo visual de otros, valorando la originalidad.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 430
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-6",
+        "texto": "Compartir trabajos y proyectos visuales con su comunidad o en otros círculos.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 432
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-7",
+        "texto": "Buscar, evaluar y usar información disponible en diversos medios y fuentes.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 434
+      },
+      {
+        "id": "act-7b-2m-artes_visuales-8",
+        "texto": "Demostrar disposición a trabajar en equipo, colaborar con otros y aceptar consejos y críticas.",
+        "fuente": "https://www.bcn.cl/leychile/navegar?i=1084868",
+        "archivo_fuente": "data/mineduc/references/legal/arts.json",
+        "linea_archivo": 436
+      }
+    ]
+  }
+}

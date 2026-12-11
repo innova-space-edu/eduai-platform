@@ -95,6 +95,12 @@
     "asignaturas_faltantes": [
       "Religión según programa aprobado",
       "Lengua y Cultura de los Pueblos Originarios Ancestrales / Lengua Indígena según aplicabilidad"
-    ]
+    ],
+    "objetivos_complementarios_archivados": {
+      "oat_7b_2m": 34,
+      "actitudes_asignatura_7b_2m": 56,
+      "actitudes_comunes_3m_4m": 20,
+      "estado": "pendiente_cotejo_vigente"
+    }
   }
 }

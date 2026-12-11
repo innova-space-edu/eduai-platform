@@ -98,3 +98,20 @@ for (const [path, program] of Object.entries(officialPrograms)) {
 const pendingUnits = getPlannerUnits({ nivel: "basica", curso: "1° Básico", asignatura: "Matemática" })
 assert.ok(pendingUnits.every(u => u.kind === "axis" && u.label.startsWith("Eje ·")))
 console.log("Official programs: 8 course selections; 32 unit relationships; legacy axis compatibility")
+
+const { getPlannerSupplementalObjectives } = await import("../lib/planificador-curriculum.ts")
+const sharedObjectives = json("data/mineduc/meta/transversal-fg-hc.json")
+assert.equal(sharedObjectives.oat_7b_2m.length,34)
+assert.equal(sharedObjectives.actitudes_comunes_3m_4m.length,20)
+assert.equal(Object.values(sharedObjectives.actitudes_asignatura_7b_2m).flat().length,56)
+for (const item of [...sharedObjectives.oat_7b_2m,...sharedObjectives.actitudes_comunes_3m_4m,...Object.values(sharedObjectives.actitudes_asignatura_7b_2m).flat()]) {
+  const archived = Object.values(json(item.archivo_fuente))[item.linea_archivo]
+  assert.ok(archived.replace(/\s+/g," ").includes(item.texto), item.id)
+}
+const supp7 = getPlannerSupplementalObjectives({nivel:"basica",curso:"7° Básico",asignatura:"Matemática"})
+assert.equal(supp7.oat.length,34)
+assert.equal(supp7.actitudes.length,6)
+const supp3 = getPlannerSupplementalObjectives({nivel:"media",curso:"3° Medio",asignatura:"Matemática"})
+assert.equal(supp3.actitudesComunes.length,20)
+assert.equal(supp3.oat.length,0)
+console.log("110 supplementary normative objectives checked against archived source lines")
