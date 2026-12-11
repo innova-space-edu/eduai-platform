@@ -42,7 +42,13 @@
           ],
           "codigo_oficial": "CN-CSAL-3y4-OAC-01",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ciencias-salud/3-medio-hc",
-          "id": "CN-CSAL-3y4-OAC-01"
+          "id": "CN-CSAL-3y4-OAC-01",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 193,
+            "pagina_impresa": 191,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 2,
@@ -54,7 +60,13 @@
           ],
           "codigo_oficial": "CN-CSAL-3y4-OAC-02",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ciencias-salud/3-medio-hc",
-          "id": "CN-CSAL-3y4-OAC-02"
+          "id": "CN-CSAL-3y4-OAC-02",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 193,
+            "pagina_impresa": 191,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 3,
@@ -66,7 +78,13 @@
           ],
           "codigo_oficial": "CN-CSAL-3y4-OAC-03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ciencias-salud/3-medio-hc",
-          "id": "CN-CSAL-3y4-OAC-03"
+          "id": "CN-CSAL-3y4-OAC-03",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 193,
+            "pagina_impresa": 191,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 4,
@@ -78,7 +96,13 @@
           ],
           "codigo_oficial": "CN-CSAL-3y4-OAC-04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ciencias-salud/3-medio-hc",
-          "id": "CN-CSAL-3y4-OAC-04"
+          "id": "CN-CSAL-3y4-OAC-04",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 193,
+            "pagina_impresa": 191,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         },
         {
           "numero_oficial": 5,
@@ -90,7 +114,13 @@
           ],
           "codigo_oficial": "CN-CSAL-3y4-OAC-05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/3o-4o-medio/ciencias-salud/3-medio-hc",
-          "id": "CN-CSAL-3y4-OAC-05"
+          "id": "CN-CSAL-3y4-OAC-05",
+          "referencia_pdf": {
+            "archivo": "articles-91414_bases.pdf",
+            "pagina_pdf": 193,
+            "pagina_impresa": 191,
+            "sha256": "88c085fbbbad5833f90ca88bc2daefb3251fe5507903edbe9e4b966614c7aab4"
+          }
         }
       ]
     }

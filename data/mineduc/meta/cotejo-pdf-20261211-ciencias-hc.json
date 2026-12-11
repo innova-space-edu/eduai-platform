@@ -1,0 +1,76 @@
+{
+  "data/mineduc/media/3_medio/biologia_de_los_ecosistemas.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "CN-BECO-3y4-OAC-02",
+        "anterior": "Comprender la relación entre la biodiversidad, el funcionamiento de los sistemas naturales y la provisión de servicios que estos brindan al bienestar de las personas y la sociedad, considerando aspectos de bioenergética, dinámica de poblaciones y flujos de materia y energía como factores explicativos subyacentes.",
+        "nuevo": "Comprender la relación entre la biodiversidad, el funcionamiento de los sistemas naturales y la provisión de servicios que estos brindan al bienestar de las personas y la sociedad, considerando aspectos de bioenergética, dinámica de poblaciones, y flujos de materia y energía como factores explicativos subyacentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/biologia_de_los_ecosistemas.json": {
+    "oa": 5,
+    "correcciones": [
+      {
+        "codigo": "CN-BECO-3y4-OAC-02",
+        "anterior": "Comprender la relación entre la biodiversidad, el funcionamiento de los sistemas naturales y la provisión de servicios que estos brindan al bienestar de las personas y la sociedad, considerando aspectos de bioenergética, dinámica de poblaciones y flujos de materia y energía como factores explicativos subyacentes.",
+        "nuevo": "Comprender la relación entre la biodiversidad, el funcionamiento de los sistemas naturales y la provisión de servicios que estos brindan al bienestar de las personas y la sociedad, considerando aspectos de bioenergética, dinámica de poblaciones, y flujos de materia y energía como factores explicativos subyacentes."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/biologia_celular_y_molecular.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "CN-BCMO-3y4-OAC-01",
+        "anterior": "Investigar el desarrollo del conocimiento de biología celular y molecular a lo largo de la historia y su relación con diversas disciplinas como la química, la física y la matemática, entre otras.",
+        "nuevo": "Investigar el desarrollo del conocimiento de biología celular y molecular a lo largo de la historia y su relación con diversas disciplinas como la Química, la Física y la Matemática, entre otras."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/biologia_celular_y_molecular.json": {
+    "oa": 7,
+    "correcciones": [
+      {
+        "codigo": "CN-BCMO-3y4-OAC-01",
+        "anterior": "Investigar el desarrollo del conocimiento de biología celular y molecular a lo largo de la historia y su relación con diversas disciplinas como la química, la física y la matemática, entre otras.",
+        "nuevo": "Investigar el desarrollo del conocimiento de biología celular y molecular a lo largo de la historia y su relación con diversas disciplinas como la Química, la Física y la Matemática, entre otras."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/ciencias_de_la_salud.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/ciencias_de_la_salud.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/fisica.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/fisica.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/quimica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/quimica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
