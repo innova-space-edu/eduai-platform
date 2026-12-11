@@ -1,0 +1,98 @@
+{
+  "data/mineduc/media/3_medio/promocion_de_estilos_de_vida_activos_y_saludables.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/promocion_de_estilos_de_vida_activos_y_saludables.json": {
+    "oa": 6,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/ciencias_del_ejercicio_fisico_y_deportivo.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "EF-CEFD-3y4-OAC-05",
+        "anterior": "Diseñar y aplicar diferentes sistemas de entrenamiento para mejorar el rendimiento físico y deportivo.",
+        "nuevo": "Diseñar y aplicar diferentes sistemas de entrenamiento para mejorar el rendmiento físico y deportivo."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/ciencias_del_ejercicio_fisico_y_deportivo.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "EF-CEFD-3y4-OAC-05",
+        "anterior": "Diseñar y aplicar diferentes sistemas de entrenamiento para mejorar el rendimiento físico y deportivo.",
+        "nuevo": "Diseñar y aplicar diferentes sistemas de entrenamiento para mejorar el rendmiento físico y deportivo."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/expresion_corporal.json": {
+    "oa": 4,
+    "correcciones": [
+      {
+        "codigo": "EF-EXCO-3y4-OAC-03",
+        "anterior": "Utilizar las leyes del movimiento y las fuerzas externas, como tiempo, espacio, peso, flujo y energía, para crear a través de su corporalidad, diferentes posibilidades de movimiento.",
+        "nuevo": "Utilizar las leyes del movimiento y las fuerzas externas, como tiempo, espacio, peso, flujo y energía, para crear a través de su corporalidad diferentes posibilidades de movimiento."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/expresion_corporal.json": {
+    "oa": 4,
+    "correcciones": [
+      {
+        "codigo": "EF-EXCO-3y4-OAC-03",
+        "anterior": "Utilizar las leyes del movimiento y las fuerzas externas, como tiempo, espacio, peso, flujo y energía, para crear a través de su corporalidad, diferentes posibilidades de movimiento.",
+        "nuevo": "Utilizar las leyes del movimiento y las fuerzas externas, como tiempo, espacio, peso, flujo y energía, para crear a través de su corporalidad diferentes posibilidades de movimiento."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/estetica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/estetica.json": {
+    "oa": 7,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/filosofia_politica.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "FI-FIPO-3y4-OAC-06",
+        "anterior": "Distinguir argumentos válidos o falaces, a fin de comparar razonamientos filosóficos relativos al poder y la política desde diversas corrientes de pensamiento filosófico y posicionarse de modo consistente frente a ellos.",
+        "nuevo": "Distinguir argumentos válidos o falaces, a fin de comparar razonamientos filosóficos relativos al poder y la política desde diversas corrientes de pensamiento filosófico, y posicionarse de modo consistente frente a ellos."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/filosofia_politica.json": {
+    "oa": 6,
+    "correcciones": [
+      {
+        "codigo": "FI-FIPO-3y4-OAC-06",
+        "anterior": "Distinguir argumentos válidos o falaces, a fin de comparar razonamientos filosóficos relativos al poder y la política desde diversas corrientes de pensamiento filosófico y posicionarse de modo consistente frente a ellos.",
+        "nuevo": "Distinguir argumentos válidos o falaces, a fin de comparar razonamientos filosóficos relativos al poder y la política desde diversas corrientes de pensamiento filosófico, y posicionarse de modo consistente frente a ellos."
+      }
+    ],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/3_medio/seminario_de_filosofia.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/media/4_medio/seminario_de_filosofia.json": {
+    "oa": 5,
+    "correcciones": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
