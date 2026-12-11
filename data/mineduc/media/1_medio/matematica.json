@@ -326,7 +326,7 @@
         },
         {
           "numero_oficial": 5,
-          "descripcion": "Graficar relaciones lineales en dos variables de la forma f(x, y) = ax + by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c ; (a, b, c ϵ Q) (decimales hasta la décima).",
+          "descripcion": "Graficar relaciones lineales en dos variables de la forma f (x,y) = ax+by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c; a, b, c ∈ Q (decimales hasta la décima).",
           "eje": "NÚMEROS",
           "referencia_lineas": [
             2214,
@@ -334,7 +334,13 @@
           ],
           "codigo_oficial": "MA1M OA 05",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/1-medio",
-          "id": "MA1M-OA-05"
+          "id": "MA1M-OA-05",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 121,
+            "pagina_impresa": 119,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },

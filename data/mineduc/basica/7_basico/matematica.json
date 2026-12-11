@@ -249,8 +249,14 @@
         {
           "id": "MA7B-OA-07",
           "codigo_oficial": "MA07 OA 07",
-          "descripcion": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz (a, b, c ∈ Z).",
-          "eje": "Álgebra y funciones"
+          "descripcion": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz; a, b, c ∈ Z.",
+          "eje": "Álgebra y funciones",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 110,
+            "pagina_impresa": 108,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "id": "MA7B-OA-08",
@@ -267,8 +273,14 @@
         {
           "id": "MA7B-OA-09",
           "codigo_oficial": "MA07 OA 09",
-          "descripcion": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax = b; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax < b; ax > b; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
-          "eje": "Álgebra y funciones"
+          "descripcion": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax + b = c; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax + b < c; ax + b > c; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
+          "eje": "Álgebra y funciones",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 110,
+            "pagina_impresa": 108,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },
@@ -362,7 +374,13 @@
           "id": "MA7B-OA-16",
           "codigo_oficial": "MA07 OA 16",
           "descripcion": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.",
-          "eje": "Probabilidad y estadística"
+          "eje": "Probabilidad y estadística",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 110,
+            "pagina_impresa": 108,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "id": "MA7B-OA-17",

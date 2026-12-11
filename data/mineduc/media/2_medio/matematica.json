@@ -284,7 +284,7 @@
         },
         {
           "numero_oficial": 3,
-          "descripcion": "Mostrar que comprenden la función cuadrática f(x)= ax^{2} + bx + c (a ≠ 0):\n- Reconociendo la función cuadrática f(x) = ax^{2} en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda.",
+          "descripcion": "Mostrar que comprenden la función cuadrática f(x) = ax² + bx + c: (a≠0)\n- Reconociendo la función cuadrática f(x) = ax² en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda.",
           "eje": "NÚMEROS",
           "referencia_lineas": [
             2343,
@@ -292,11 +292,17 @@
           ],
           "codigo_oficial": "MA2M OA 03",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio",
-          "id": "MA2M-OA-03"
+          "id": "MA2M-OA-03",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 125,
+            "pagina_impresa": 123,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 4,
-          "descripcion": "Resolver, de manera concreta, pictórica y simbólica, o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax^{2} = b\n- (ax + b)^{2}= c\n- ax^{2} + bx = 0\n- ax^{2} + bx = c\n- (a, b, c son números racionales, a ≠ 0)",
+          "descripcion": "Resolver, de manera concreta, pictórica y simbólica o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax² = b\n- (ax + b)² = c\n- ax² + bx = 0\n- ax² + bx = c (a, b, c son números racionales, a ≠ 0).",
           "eje": "NÚMEROS",
           "referencia_lineas": [
             2352,
@@ -304,7 +310,13 @@
           ],
           "codigo_oficial": "MA2M OA 04",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio",
-          "id": "MA2M-OA-04"
+          "id": "MA2M-OA-04",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 126,
+            "pagina_impresa": 124,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "numero_oficial": 5,
@@ -326,7 +338,7 @@
         },
         {
           "numero_oficial": 6,
-          "descripcion": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) - f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
+          "descripcion": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) – f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
           "eje": "NÚMEROS",
           "referencia_lineas": [
             2371,
@@ -334,7 +346,13 @@
           ],
           "codigo_oficial": "MA2M OA 06",
           "source_url": "https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/matematica/2-medio",
-          "id": "MA2M-OA-06"
+          "id": "MA2M-OA-06",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 126,
+            "pagina_impresa": 124,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         }
       ]
     },

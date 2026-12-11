@@ -1,7 +1,7 @@
 {
   "data/mineduc/basica/7_basico/matematica.json": {
     "oa": 19,
-    "oa_cotejados": 16,
+    "oa_cotejados": 19,
     "correcciones": [
       {
         "codigo": "MA07 OA 01",
@@ -12,6 +12,24 @@
         "codigo": "MA07 OA 12",
         "anterior": "Construir objetos geométricos de manera manual y/o con software educativo:\n- Líneas, como las perpendiculares, las paralelas, las bisectrices y alturas en triángulos y cuadriláteros.\n- Puntos, como el punto medio de un segmento, el centro de gravedad, el centro del círculo inscrito y del circunscrito de un triángulo.\n- Triángulos y cuadriláteros congruentes.",
         "nuevo": "Construir objetos geométricos de manera manual y/o con software educativo:\n- Líneas, como las perpendiculares, las paralelas, las bisectrices y alturas en triángulos y cuadriláteros.\n- Puntos, como el punto medio, el centro de gravedad, el centro del círculo inscrito y del circunscrito de un triángulo.\n- Triángulos y cuadriláteros congruentes."
+      },
+      {
+        "codigo": "MA07 OA 07",
+        "anterior": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz (a, b, c ∈ Z).",
+        "nuevo": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz; a, b, c ∈ Z.",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA07 OA 09",
+        "anterior": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax = b; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax < b; ax > b; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
+        "nuevo": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax + b = c; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax + b < c; ax + b > c; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA07 OA 16",
+        "anterior": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.",
+        "nuevo": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.",
+        "metodo": "reconciliacion_formato_y_formulas"
       }
     ],
     "habilidades_incorporadas": [
@@ -29,32 +47,20 @@
       "MA07 OAH l",
       "MA07 OAH m"
     ],
-    "pendientes": [
-      {
-        "codigo": "MA07 OA 07",
-        "anterior": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax + by + cz (a, b, c ∈ Z).",
-        "pdf_extraido": "Reducir expresiones algebraicas, reuniendo términos semejantes para obtener expresiones de la forma ax+ by + cz a, b, c, ∈ Z.",
-        "pagina": 110
-      },
-      {
-        "codigo": "MA07 OA 09",
-        "anterior": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas, que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax = b; x/a = b (a, b y c ∈ N; a ≠ 0).\n- ax < b; ax > b; x/a < b; x/a > b (a, b y c ∈ N; a ≠ 0).",
-        "pdf_extraido": "Modelar y resolver problemas diversos de la vida diaria y de otras asignaturas que involucran ecuaciones e inecuaciones lineales de la forma:\n- ax + b = c; x/a =b\n- ax + b < c; ax + b > c ; x/a < b; x/a > b",
-        "pagina": 110
-      },
-      {
-        "codigo": "MA07 OA 16",
-        "anterior": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo.",
-        "pdf_extraido": "Representar datos obtenidos en una muestra mediante tablas de frecuencias absolutas y relativas, utilizando gráficos apropiados, de manera manual y/o con software educativo. a, b y c ∈ N; a ≠ 0 a, b y c ∈N; a ≠ 0",
-        "pagina": 110
-      }
-    ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/8_basico/matematica.json": {
     "oa": 17,
-    "oa_cotejados": 16,
-    "correcciones": [],
+    "oa_cotejados": 17,
+    "correcciones": [
+      {
+        "codigo": "MA08 OA 08",
+        "anterior": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
+        "nuevo": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x+b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
+        "metodo": "reconciliacion_formato_y_formulas"
+      }
+    ],
     "habilidades_incorporadas": [
       "MA08 OAH a",
       "MA08 OAH b",
@@ -70,19 +76,12 @@
       "MA08 OAH l",
       "MA08 OAH m"
     ],
-    "pendientes": [
-      {
-        "codigo": "MA08 OA 08",
-        "anterior": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
-        "pdf_extraido": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x+b) = c; ax + b = cx + d | (a, b, c, d, e ∈ Q).",
-        "pagina": 116
-      }
-    ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/media/1_medio/matematica.json": {
     "oa": 15,
-    "oa_cotejados": 14,
+    "oa_cotejados": 15,
     "correcciones": [
       {
         "codigo": "MA1M OA 03",
@@ -108,16 +107,16 @@
         "codigo": "MA1M OA 15",
         "anterior": "Mostrar que comprenden el concepto de azar:\n- Experimentando con la tabla de Galton y con paseos aleatorios sencillos de manera manual y/o con software educativo.\n- Realizando análisis estadísticos, empezando por frecuencias relativas.\n- Utilizando probabilidades para describir el comportamiento azaroso.\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
         "nuevo": "Mostrar que comprenden el concepto de azar:\n- Experimentando con la tabla de galton y con paseos aleatorios sencillos de manera manual y/o con software educativo.\n- Realizando análisis estadísticos, empezando por frecuencias relativas.\n- Utilizando probabilidades para describir el comportamiento azaroso.\n- Resolviendo problemas de la vida diaria y de otras asignaturas."
+      },
+      {
+        "codigo": "MA1M OA 05",
+        "anterior": "Graficar relaciones lineales en dos variables de la forma f(x, y) = ax + by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c ; (a, b, c ϵ Q) (decimales hasta la décima).",
+        "nuevo": "Graficar relaciones lineales en dos variables de la forma f (x,y) = ax+by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c; a, b, c ∈ Q (decimales hasta la décima).",
+        "metodo": "reconciliacion_formato_y_formulas"
       }
     ],
     "habilidades_incorporadas": [],
     "pendientes": [
-      {
-        "codigo": "MA1M OA 05",
-        "anterior": "Graficar relaciones lineales en dos variables de la forma f(x, y) = ax + by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c ; (a, b, c ϵ Q) (decimales hasta la décima).",
-        "pdf_extraido": "Graficar relaciones lineales en dos variables de la forma f (x,y) = ax+by; por ejemplo: un haz de rectas paralelas en el plano cartesiano, líneas de nivel en planos inclinados (techo), propagación de olas en el mar y la formación de algunas capas de rocas:\n- Creando tablas de valores con a, b fijo y x, y variable.\n- Representando una ecuación lineal dada por medio de un gráfico, de manera manual y/o con software educativo.\n- Escribiendo la relación entre las variables de un gráfico dado; por ejemplo, variando c en la ecuación ax + by = c; a, b, c ∈ Q (decimales hasta la décima).",
-        "pagina": 121
-      },
       {
         "tipo": "habilidad",
         "letra": "a",
@@ -165,7 +164,7 @@
   },
   "data/mineduc/media/2_medio/matematica.json": {
     "oa": 12,
-    "oa_cotejados": 9,
+    "oa_cotejados": 12,
     "correcciones": [
       {
         "codigo": "MA2M OA 08",
@@ -181,28 +180,28 @@
         "codigo": "MA2M OA 12",
         "anterior": "Mostrar que comprenden el rol de la probabilidad en la sociedad:\n- Revisando informaciones de los medios de comunicación.\n- Identificando suposiciones basadas en probabilidades.\n- Explicando cómo una probabilidad puede sustentar suposiciones opuestas.\n- Explicando decisiones basadas en situaciones subjetivas o en probabilidades.",
         "nuevo": "Mostrar que comprenden el rol de la probabilidad en la sociedad:\n- Revisando informaciones de los medios de comunicación.\n- Identificando suposiciones basadas en probabilidades.\n- Explicando cómo una probabilidad puede sustentar suposiciones opuestas.\n- Explicando decisiones basadas en situaciones subjetivas o en probabilidades ."
-      }
-    ],
-    "habilidades_incorporadas": [],
-    "pendientes": [
+      },
       {
         "codigo": "MA2M OA 03",
         "anterior": "Mostrar que comprenden la función cuadrática f(x)= ax^{2} + bx + c (a ≠ 0):\n- Reconociendo la función cuadrática f(x) = ax^{2} en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda.",
-        "pdf_extraido": "Mostrar que comprenden la función cuadrática f(x) = ax2 + bx + c: (a≠0)\n- Reconociendo la función cuadrática f(x) = ax2 en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda. Ejestemáticos",
-        "pagina": 125
+        "nuevo": "Mostrar que comprenden la función cuadrática f(x) = ax² + bx + c: (a≠0)\n- Reconociendo la función cuadrática f(x) = ax² en situaciones de la vida diaria y otras asignaturas.\n- Representándola en tablas y gráficos de manera manual y/o con software educativo.\n- Determinando puntos especiales de su gráfica.\n- Seleccionándola como modelo de situaciones de cambio cuadrático de otras asignaturas, en particular de la oferta y demanda.",
+        "metodo": "reconciliacion_formato_y_formulas"
       },
       {
         "codigo": "MA2M OA 04",
         "anterior": "Resolver, de manera concreta, pictórica y simbólica, o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax^{2} = b\n- (ax + b)^{2}= c\n- ax^{2} + bx = 0\n- ax^{2} + bx = c\n- (a, b, c son números racionales, a ≠ 0)",
-        "pdf_extraido": "Resolver, de manera concreta, pictórica y simbólica o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax2 = b\n- (ax + b)2 = c\n- ax2 + bx = 0\n- ax2 + bx = c (a, b, c son números racionales, a ≠ 0).",
-        "pagina": 126
+        "nuevo": "Resolver, de manera concreta, pictórica y simbólica o usando herramientas tecnológicas, ecuaciones cuadráticas de la forma:\n- ax² = b\n- (ax + b)² = c\n- ax² + bx = 0\n- ax² + bx = c (a, b, c son números racionales, a ≠ 0).",
+        "metodo": "reconciliacion_formato_y_formulas"
       },
       {
         "codigo": "MA2M OA 06",
         "anterior": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) - f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
-        "pdf_extraido": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) – f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
-        "pagina": 126
-      },
+        "nuevo": "Explicar el cambio porcentual constante en intervalos de tiempo:\n- Por medio de situaciones de la vida real y de otras asignaturas.\n- Identificándolo con el interés compuesto.\n- Representándolo de manera concreta, pictórica y simbólica, de manera manual y/o con software educativo.\n- Expresándolo en forma recursiva f(t+1) – f(t) = a · f(t).\n- Resolviendo problemas de la vida diaria y de otras asignaturas.",
+        "metodo": "reconciliacion_formato_y_formulas"
+      }
+    ],
+    "habilidades_incorporadas": [],
+    "pendientes": [
       {
         "tipo": "habilidad",
         "letra": "a",

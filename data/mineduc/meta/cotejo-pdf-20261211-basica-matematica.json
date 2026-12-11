@@ -69,7 +69,7 @@
   },
   "data/mineduc/basica/3_basico/matematica.json": {
     "oa": 26,
-    "oa_cotejados": 25,
+    "oa_cotejados": 26,
     "correcciones": [
       {
         "codigo": "MA03 OA 01",
@@ -150,6 +150,12 @@
         "codigo": "MA03 OA 25",
         "anterior": "Construir, leer e interpretar pictogramas y gráficos de barra simple con escala, en base a información recolectada o dada.",
         "nuevo": "Construir, leer e interpretar pictogramas y gráficos de barra simple con escala, de acuerdo a información recolectada o dada."
+      },
+      {
+        "codigo": "MA03 OA 11",
+        "anterior": "Demostrar que comprenden las fracciones de uso común:\n- 1/4, 1/3, 1/2, 2/3, 3/4: explicando que una fracción representa la parte de un todo, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo;\n- describiendo situaciones, en las cuales se puede usar fracciones; comparando fracciones de un mismo todo, de igual denominador.",
+        "nuevo": "Demostrar que comprenden las fracciones de uso común: 1/4, 1/3, 1/2, 2/3, 3/4:\n- explicando que una fracción representa la parte de un todo⁸, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo\n- describiendo situaciones en las cuales se puede usar fracciones\n- comparando fracciones de un mismo todo, de igual denominador",
+        "metodo": "reconciliacion_formato_y_formulas"
       }
     ],
     "habilidades_incorporadas": [
@@ -168,19 +174,12 @@
       "MA03 OAH m",
       "MA03 OAH n"
     ],
-    "pendientes": [
-      {
-        "codigo": "MA03 OA 11",
-        "anterior": "Demostrar que comprenden las fracciones de uso común:\n- 1/4, 1/3, 1/2, 2/3, 3/4: explicando que una fracción representa la parte de un todo, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo;\n- describiendo situaciones, en las cuales se puede usar fracciones; comparando fracciones de un mismo todo, de igual denominador.",
-        "pdf_extraido": "Demostrar que comprenden las fracciones de uso común: 1 4 , 1 3 , 1 2 , 2 3 , 3 4 :\n- explicando que una fracción representa la parte de un todo8 , de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo\n- describiendo situaciones en las cuales se puede usar fracciones\n- comparando fracciones de un mismo todo, de igual denominador",
-        "pagina": 238
-      }
-    ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/4_basico/matematica.json": {
     "oa": 27,
-    "oa_cotejados": 23,
+    "oa_cotejados": 27,
     "correcciones": [
       {
         "codigo": "MA04 OA 02",
@@ -231,6 +230,30 @@
         "codigo": "MA04 OA 27",
         "anterior": "Leer e interpretar pictogramas y gráficos de barra simple con escala, y comunicar sus conclusiones.",
         "nuevo": "Leer e interpretar pictogramas y gráficos de barra simple con escala y comunicar sus conclusiones."
+      },
+      {
+        "codigo": "MA04 OA 01",
+        "anterior": "Representar y describir números del 0 al 10 000:\n- contándolos de 10 en 10, de 100 en 100, de 1 000 en 1 000\n- leyéndolos y escribiéndolos\n- representándolos en forma concreta, pictórica y simbólica\n- comparándolos y ordenándolos en la recta numérica o la tabla posicional\n- identificando el valor posicional de los dígitos hasta la decena de mil\n- componiendo y descomponiendo números naturales hasta 10 000 en forma aditiva, de acuerdo a su valor posicional.",
+        "nuevo": "Representar y describir números del 0 al 10 000:\n- contándolos de 10 en 10, de 100 en 100, de 1 000 en 1 000\n- leyéndolos y escribiéndolos\n- representándolos en forma concreta, pictórica y simbólica\n- comparándolos y ordenándolos en la recta numérica o la tabla posicional\n- identificando el valor posicional de los dígitos hasta la decena de mil\n- componiendo y descomponiendo números naturales hasta 10 000 en forma aditiva, de acuerdo a su valor posicional",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA04 OA 03",
+        "anterior": "Demostrar que comprenden la adición y la sustracción de números hasta 1 000:\n- usando estrategias personales para realizar estas operaciones\n- descomponiendo los números involucrados\n- estimando sumas y diferencias\n- resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones\n- aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo.",
+        "nuevo": "Demostrar que comprenden la adición y la sustracción de números hasta 1 000:\n- usando estrategias personales para realizar estas operaciones\n- descomponiendo los números involucrados\n- estimando sumas y diferencias\n- resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones\n- aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA04 OA 08",
+        "anterior": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2:\n- explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica\n- describiendo situaciones en las cuales se puede usar fracciones\n- mostrando que una fracción puede tener representaciones diferentes\n- comparando y ordenando fracciones (por ejemplo: 1/100, 1/8, 1/5, 1/4, 1/2) con material concreto y pictórico.",
+        "nuevo": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2:\n- explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica\n- describiendo situaciones en las cuales se puede usar fracciones\n- mostrando que una fracción puede tener representaciones diferentes\n- comparando y ordenando fracciones (por ejemplo: 1/100, 1/8, 1/5, 1/4, 1/2) con material concreto y pictórico",
+        "metodo": "reconciliacion_formato_y_formulas"
+      },
+      {
+        "codigo": "MA04 OA 23",
+        "anterior": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado:\n- reconociendo que el área de una superficie se mide en unidades cuadradas\n- seleccionando y justificando la elección de la unidad estandarizada (cm² y m²)\n- determinando y registrando el área en cm² y m² en contextos cercanos\n- construyendo diferentes rectángulos para un área dada (cm² y m²) para mostrar que distintos rectángulos pueden tener la misma área\n- usando software geométrico.",
+        "nuevo": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado:\n- reconociendo que el área de una superficie se mide en unidades cuadradas\n- seleccionando y justificando la elección de la unidad estandarizada (cm² y m²)\n- determinando y registrando el área en cm² y m² en contextos cercanos\n- construyendo diferentes rectángulos para un área dada (cm² y m²), para mostrar que distintos rectángulos pueden tener la misma área\n- usando software geométrico",
+        "metodo": "reconciliacion_formato_y_formulas"
       }
     ],
     "habilidades_incorporadas": [
@@ -249,37 +272,12 @@
       "MA04 OAH m",
       "MA04 OAH n"
     ],
-    "pendientes": [
-      {
-        "codigo": "MA04 OA 01",
-        "anterior": "Representar y describir números del 0 al 10 000:\n- contándolos de 10 en 10, de 100 en 100, de 1 000 en 1 000\n- leyéndolos y escribiéndolos\n- representándolos en forma concreta, pictórica y simbólica\n- comparándolos y ordenándolos en la recta numérica o la tabla posicional\n- identificando el valor posicional de los dígitos hasta la decena de mil\n- componiendo y descomponiendo números naturales hasta 10 000 en forma aditiva, de acuerdo a su valor posicional.",
-        "pdf_extraido": "Representar y describir números del 0 al 10 000:\n- contándolos de 10 en 10, de 100 en 100, de 1 000 en 1 000\n- leyéndolos y escribiéndolos\n- representándolos en forma concreta, pictórica y simbólica\n- comparándolos y ordenándolos en la recta numérica o la tabla posicional\n- identificando el valor posicional de los dígitos hasta la decena de mil\n- componiendo y descomponiendo números naturales hasta 10 000 en forma aditiva, de acuerdo a su valor posicional",
-        "pagina": 243
-      },
-      {
-        "codigo": "MA04 OA 03",
-        "anterior": "Demostrar que comprenden la adición y la sustracción de números hasta 1 000:\n- usando estrategias personales para realizar estas operaciones\n- descomponiendo los números involucrados\n- estimando sumas y diferencias\n- resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones\n- aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo.",
-        "pdf_extraido": "Demostrar que comprenden la adición y la sustracción de números hasta 1 000:\n- usando estrategias personales para realizar estas operaciones\n- descomponiendo los números involucrados\n- estimando sumas y diferencias\n- resolviendo problemas rutinarios y no rutinarios que incluyan adiciones y sustracciones\n- aplicando los algoritmos en la adición de hasta cuatro sumandos y en la sustracción de hasta un sustraendo",
-        "pagina": 243
-      },
-      {
-        "codigo": "MA04 OA 08",
-        "anterior": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2:\n- explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica\n- describiendo situaciones en las cuales se puede usar fracciones\n- mostrando que una fracción puede tener representaciones diferentes\n- comparando y ordenando fracciones (por ejemplo: 1/100, 1/8, 1/5, 1/4, 1/2) con material concreto y pictórico.",
-        "pdf_extraido": "Demostrar que comprende las fracciones con denominadores 100, 12, 10, 8, 6, 5, 4, 3, 2:\n- explicando que una fracción representa la parte de un todo o de un grupo de elementos y un lugar en la recta numérica\n- describiendo situaciones en las cuales se puede usar fracciones\n- mostrando que una fracción puede tener representaciones diferentes\n- comparando y ordenando fracciones (por ejemplo: 1 100 , 1 8 , 1 5 , 1 4 , 1 2 ) con material concreto y pictórico",
-        "pagina": 244
-      },
-      {
-        "codigo": "MA04 OA 23",
-        "anterior": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado:\n- reconociendo que el área de una superficie se mide en unidades cuadradas\n- seleccionando y justificando la elección de la unidad estandarizada (cm² y m²)\n- determinando y registrando el área en cm² y m² en contextos cercanos\n- construyendo diferentes rectángulos para un área dada (cm² y m²) para mostrar que distintos rectángulos pueden tener la misma área\n- usando software geométrico.",
-        "pdf_extraido": "Demostrar que comprenden el concepto de área de un rectángulo y de un cuadrado:\n- reconociendo que el área de una superficie se mide en unidades cuadradas\n- seleccionando y justificando la elección de la unidad estandarizada (cm2 y m2)\n- determinando y registrando el área en cm2 y m2 en contextos cercanos\n- construyendo diferentes rectángulos para un área dada (cm2 y m2), para mostrar que distintos rectángulos pueden tener la misma área\n- usando software geométrico",
-        "pagina": 245
-      }
-    ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/5_basico/matematica.json": {
     "oa": 27,
-    "oa_cotejados": 26,
+    "oa_cotejados": 27,
     "correcciones": [
       {
         "codigo": "MA05 OA 01",
@@ -310,6 +308,12 @@
         "codigo": "MA05 OA 24",
         "anterior": "Describir la posibilidad de ocurrencia de un evento en base a un experimento aleatorio, empleando los términos seguro; posible; poco posible; imposible.",
         "nuevo": "Describir la posibilidad de ocurrencia de un evento por sobre la base de un experimento aleatorio, empleando los términos seguro – posible - poco posible - imposible."
+      },
+      {
+        "codigo": "MA05 OA 05",
+        "anterior": "Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda.",
+        "nuevo": "Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda.\n- usando la propiedad distributiva de la multiplicación respecto de la suma\n- aplicando el algoritmo de la multiplicación\n- resolviendo problemas rutinarios",
+        "metodo": "reconciliacion_formato_y_formulas"
       }
     ],
     "habilidades_incorporadas": [
@@ -328,15 +332,8 @@
       "MA05 OAH m",
       "MA05 OAH n"
     ],
-    "pendientes": [
-      {
-        "codigo": "MA05 OA 05",
-        "anterior": "Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda.",
-        "pdf_extraido": "Realizar cálculos que involucren las cuatro operaciones, aplicando las reglas relativas a paréntesis y la prevalencia de la multiplicación y la división por sobre la adición y la sustracción cuando corresponda.\n- usando la propiedad distributiva de la multiplicación respecto de la suma\n- aplicando el algoritmo de la multiplicación\n- resolviendo problemas rutinarios",
-        "pagina": 249
-      }
-    ],
-    "estado": "cotejo_parcial_pdf"
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
   },
   "data/mineduc/basica/6_basico/matematica.json": {
     "oa": 24,

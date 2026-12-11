@@ -261,8 +261,14 @@
         {
           "id": "MA8B-OA-08",
           "codigo_oficial": "MA08 OA 08",
-          "descripcion": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x + b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
-          "eje": "Álgebra y funciones"
+          "descripcion": "Modelar situaciones de la vida diaria y de otras asignaturas, usando ecuaciones lineales de la forma: ax = b; x/a = b, a ≠ 0; ax + b = c; x/a + b = c; ax = b + cx; a(x+b) = c; ax + b = cx + d (a, b, c, d, e ∈ Q).",
+          "eje": "Álgebra y funciones",
+          "referencia_pdf": {
+            "archivo": "articles-37136_bases.pdf",
+            "pagina_pdf": 116,
+            "pagina_impresa": 114,
+            "sha256": "2c3f13f251c7d6f349cb1b73c379592da2bcf1f550cec3380132eb4ea887109f"
+          }
         },
         {
           "id": "MA8B-OA-09",

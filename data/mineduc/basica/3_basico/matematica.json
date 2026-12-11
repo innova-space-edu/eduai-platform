@@ -300,8 +300,17 @@
         {
           "id": "MA3B-OA-11",
           "codigo_oficial": "MA03 OA 11",
-          "descripcion": "Demostrar que comprenden las fracciones de uso común:\n- 1/4, 1/3, 1/2, 2/3, 3/4: explicando que una fracción representa la parte de un todo, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo;\n- describiendo situaciones, en las cuales se puede usar fracciones; comparando fracciones de un mismo todo, de igual denominador.",
-          "eje": "Números y operaciones"
+          "descripcion": "Demostrar que comprenden las fracciones de uso común: 1/4, 1/3, 1/2, 2/3, 3/4:\n- explicando que una fracción representa la parte de un todo⁸, de manera concreta, pictórica, simbólica, de forma manual y/o con software educativo\n- describiendo situaciones en las cuales se puede usar fracciones\n- comparando fracciones de un mismo todo, de igual denominador",
+          "eje": "Números y operaciones",
+          "notas_referencia_pdf": [
+            "8: nota al pie referida al todo; se conserva la marca del documento."
+          ],
+          "referencia_pdf": {
+            "archivo": "articles-22394_bases.pdf",
+            "pagina_pdf": 238,
+            "pagina_impresa": 236,
+            "sha256": "b3593a69a6a8cf27e28c46200c21622254b1a6d12819652e99bf115fb0a2b96f"
+          }
         }
       ]
     },
