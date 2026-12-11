@@ -1,0 +1,352 @@
+{
+  "data/mineduc/basica/1_basico/lenguaje.json": {
+    "oa": 26,
+    "oa_cotejados": 26,
+    "correcciones": [
+      {
+        "codigo": "LE01 OA 04",
+        "anterior": "Leer palabras aisladas y en contexto, aplicando su conocimiento de la correspondencia letra-sonido en diferentes combinaciones: sílaba directa, indirecta o compleja y dígrafos rr-ll-ch-qu.",
+        "nuevo": "Leer palabras aisladas y en contexto, aplicando su conocimiento de la correspondencia letra- sonido en diferentes combinaciones: sílaba directa, indirecta o compleja, y dígrafos rr-ll-ch-qu."
+      },
+      {
+        "codigo": "LE01 OA 05",
+        "anterior": "Leer textos breves en voz alta para adquirir fluidez:\n- Pronunciando cada palabra con precisión, aunque se autocorrijan en algunas ocasiones.\n- Respetando el punto seguido y el punto aparte.\n- Leyendo palabra a palabra.",
+        "nuevo": "Leer textos breves en voz alta para adquirir fluidez:\n- pronunciando cada palabra con precisión, aunque se autocorrijan en algunas ocasiones\n- respetando el punto seguido y el punto aparte\n- leyendo palabra a palabra"
+      },
+      {
+        "codigo": "LE01 OA 06",
+        "anterior": "Comprender textos aplicando estrategias de comprensión lectora; por ejemplo:\n- Relacionar la información del texto con sus experiencias y conocimientos.\n- Visualizar lo que describe el texto.",
+        "nuevo": "Comprender textos, aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- visualizar lo que describe el texto"
+      },
+      {
+        "codigo": "LE01 OA 07",
+        "anterior": "Leer independientemente y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo:\n- Poemas.\n- Historias breves.\n- Textos con una estructura predecible.",
+        "nuevo": "Leer independientemente y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo:\n- poemas\n- historias breves\n- textos con una estructura predecible"
+      },
+      {
+        "codigo": "LE01 OA 08",
+        "anterior": "Demostrar comprensión de narraciones que aborden temas que les sean familiares:\n- Extrayendo información explícita e implícita.\n- Respondiendo preguntas simples, oralmente o por escrito, sobre los textos (qué, quién, dónde, cuándo, por qué).\n- Recreando personajes a través de distintas expresiones artísticas, como títeres, dramatizaciones, dibujos o esculturas.\n- Describiendo con sus palabras las ilustraciones del texto y relacionándolas con la historia.\n- Estableciendo relaciones entre el texto y sus propias experiencias.\n- Emitiendo una opinión sobre un aspecto de la lectura.",
+        "nuevo": "Demostrar comprensión de narraciones que aborden temas que les sean familiares:\n- extrayendo información explícita e implícita\n- respondiendo preguntas simples, oralmente o por escrito, sobre los textos (qué, quién, dónde, cuándo, por qué)\n- recreando personajes por medio de distintas expresiones artísticas, como títeres, dramatizaciones, dibujos o esculturas\n- describiendo con sus palabras las ilustraciones del texto y relacionándolas con la historia\n- estableciendo relaciones entre el texto y sus propias experiencias\n- emitiendo una opinión sobre un aspecto de la lectura"
+      },
+      {
+        "codigo": "LE01 OA 10",
+        "anterior": "Leer independientemente y comprender textos no literarios escritos con oraciones simples (cartas, notas, instrucciones y artículos informativos) para entretenerse y ampliar su conocimiento del mundo:\n- Extrayendo información explícita e implícita.\n- Formulando una opinión sobre algún aspecto de la lectura.",
+        "nuevo": "Leer independientemente y comprender textos no literarios escritos con oraciones simples (cartas, notas, instrucciones y artículos informativos) para entretenerse y ampliar su conocimiento del mundo:\n- extrayendo información explícita e implícita\n- formulando una opinión sobre algún aspecto de la lectura"
+      },
+      {
+        "codigo": "LE01 OA 17",
+        "anterior": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- Cuentos folclóricos y de autor.\n- Poemas.\n- Fábulas.\n- Leyendas.",
+        "nuevo": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- cuentos folclóricos y de autor\n- poemas\n- fábulas\n- leyendas"
+      },
+      {
+        "codigo": "LE01 OA 18",
+        "anterior": "Comprender textos orales (explicaciones, instrucciones, relatos, anécdotas, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- Estableciendo conexiones con sus propias experiencias.\n- Visualizando lo que se describe en el texto.\n- Formulando preguntas para obtener información adicional y aclarar dudas.\n- Respondiendo preguntas abiertas.\n- Formulando una opinión sobre lo escuchado.",
+        "nuevo": "Comprender textos orales (explicaciones, instrucciones, relatos, anécdotas, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias\n- visualizando lo que se describe en el texto\n- formulando preguntas para obtener información adicional y aclarar dudas\n- respondiendo preguntas abiertas\n- formulando una opinión sobre lo escuchado"
+      },
+      {
+        "codigo": "LE01 OA 21",
+        "anterior": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- Expresando sus ideas u opiniones.\n- Demostrando interés ante lo escuchado.\n- Respetando turnos.",
+        "nuevo": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- expresando sus ideas u opiniones\n- demostrando interés ante lo escuchado\n- respetando turnos"
+      },
+      {
+        "codigo": "LE01 OA 22",
+        "anterior": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- Presentarse a sí mismo y a otros.\n- Saludar.\n- Preguntar.\n- Expresar opiniones, sentimientos e ideas.\n- Situaciones que requieren el uso de fórmulas de cortesía como por favor, gracias, perdón, permiso.",
+        "nuevo": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- situaciones que requieren el uso de fórmulas de cortesía, como por favor, gracias, perdón, permiso"
+      },
+      {
+        "codigo": "LE01 OA 23",
+        "anterior": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- Presentando información o narrando un evento relacionado con el tema.\n- Incorporando frases descriptivas que ilustren lo dicho.\n- Utilizando un vocabulario variado.\n- Pronunciando adecuadamente y usando un volumen audible.\n- Manteniendo una postura adecuada.",
+        "nuevo": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- presentando información o narrando un evento relacionado con el tema\n- incorporando frases descriptivas que ilustren lo dicho\n- utilizando un vocabulario variado\n- pronunciando adecuadamente y usando un volumen audible\n- manteniendo una postura adecuada"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/2_basico/lenguaje.json": {
+    "oa": 30,
+    "oa_cotejados": 30,
+    "correcciones": [
+      {
+        "codigo": "LE02 OA 01",
+        "anterior": "Leer textos significativos que incluyan palabras con hiatos y diptongos, con grupos consonánticos y con combinación ce-ci, que-qui, ge-gi, gue-gui, güe-güi.",
+        "nuevo": "Leer textos significativos que incluyan palabras con hiatos y diptongos, con grupos consonánticos y con combinación ce-ci, que-qui, ge-gi, gue-gui, güegüi."
+      },
+      {
+        "codigo": "LE02 OA 02",
+        "anterior": "Leer en voz alta para adquirir fluidez: pronunciando cada palabra con precisión, respetando el punto seguido y el punto aparte, y sin detenerse en cada palabra.",
+        "nuevo": "Leer en voz alta para adquirir fluidez:\n- pronunciando cada palabra con precisión, aunque se autocorrijan en contadas ocasiones\n- respetando el punto seguido y el punto aparte\n- sin detenerse en cada palabra"
+      },
+      {
+        "codigo": "LE02 OA 03",
+        "anterior": "Comprender textos aplicando estrategias de comprensión lectora; por ejemplo: relacionar la información del texto con sus experiencias y conocimientos, visualizar lo que describe el texto, y hacer preguntas mientras se lee.",
+        "nuevo": "Comprender textos, aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- visualizar lo que describe el texto\n- hacer preguntas mientras se lee"
+      },
+      {
+        "codigo": "LE02 OA 04",
+        "anterior": "Leer independientemente y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo: poemas, cuentos folclóricos y de autor, fábulas, leyendas y otros.",
+        "nuevo": "Leer independientemente y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo:\n- poemas\n- cuentos folclóricos y de autor\n- fábulas\n- leyendas\n- otros"
+      },
+      {
+        "codigo": "LE02 OA 05",
+        "anterior": "Demostrar comprensión de las narraciones leídas:\n- extrayendo información explícita e implícita;\n- reconstruyendo la secuencia de las acciones en la historia;\n- identificando y describiendo las características físicas y sentimientos de los distintos personajes;\n- recreando, a través de distintas expresiones (dibujos, modelos tridimensionales u otras), el ambiente en el que ocurre la acción;\n- estableciendo relaciones entre el texto y sus propias experiencias;\n- emitiendo una opinión sobre un aspecto de la lectura.",
+        "nuevo": "Demostrar comprensión de las narraciones leídas:\n- extrayendo información explícita e implícita\n- reconstruyendo la secuencia de las acciones en la historia\n- identificando y describiendo las características físicas y los sentimientos de los distintos personajes\n- recreando, por medio de distintas expresiones (dibujos, modelos tridimensionales u otras), el ambiente en el que ocurre la acción\n- estableciendo relaciones entre el texto y sus propias experiencias\n- emitiendo una opinión sobre un aspecto de la lectura"
+      },
+      {
+        "codigo": "LE02 OA 07",
+        "anterior": "Leer independientemente y comprender textos no literarios (cartas, notas, instrucciones y artículos informativos) para entretenerse y ampliar su conocimiento del mundo:\n- extrayendo información explícita e implícita;\n- comprendiendo la información que aportan las ilustraciones y los símbolos a un texto;\n- formulando una opinión sobre algún aspecto de la lectura.",
+        "nuevo": "Leer independientemente y comprender textos no literarios (cartas, notas, instrucciones y artículos informativos) para entretenerse y ampliar su conocimiento del mundo:\n- extrayendo información explícita e implícita\n- comprendiendo la información que aportan las ilustraciones y los símbolos a un texto\n- formulando una opinión sobre algún aspecto de la lectura"
+      },
+      {
+        "codigo": "LE02 OA 16",
+        "anterior": "Planificar la escritura, generando ideas a partir de la observación de imágenes y de conversaciones con sus pares o el docente sobre experiencias personales y otros temas.",
+        "nuevo": "Planificar la escritura, generando ideas a partir de:\n- observación de imágenes\n- conversaciones con sus pares o el docente sobre experiencias personales y otros temas"
+      },
+      {
+        "codigo": "LE02 OA 17",
+        "anterior": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- organizan las ideas en oraciones que comienzan con mayúscula y terminan con punto;\n- utilizan un vocabulario variado;\n- mejoran la redacción del texto a partir de sugerencias de los pares y el docente;\n- corrigen la concordancia de género y número, la ortografía y la presentación.",
+        "nuevo": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- organizan las ideas en oraciones que comienzan con mayúscula y terminan con punto\n- utilizan un vocabulario variado\n- mejoran la redacción del texto a partir de sugerencias de los pares y el docente\n- corrigen la concordancia de género y número, la ortografía y la presentación"
+      },
+      {
+        "codigo": "LE02 OA 20",
+        "anterior": "Identificar el género y número de las palabras para asegurar la concordancia en sus escritos.",
+        "nuevo": "Identificar el género y el número de las palabras para asegurar la concordancia en sus escritos."
+      },
+      {
+        "codigo": "LE02 OA 21",
+        "anterior": "Escribir correctamente para facilitar la comprensión por parte del lector, usando de manera apropiada:\n- combinaciones ce-ci, que-qui, ge-gi, gue-gui, güe-güi;\n- r-rr-nr;\n- mayúsculas al iniciar una oración y al escribir sustantivos propios;\n- punto al finalizar una oración;\n- signos de interrogación y exclamación al inicio y final de preguntas y exclamaciones.",
+        "nuevo": "Escribir correctamente para facilitar la comprensión por parte del lector, usando de manera apropiada:\n- combinaciones ce-ci, que-qui, ge-gi, gue-gui, güe-güi\n- r-rr-nr\n- mayúsculas al iniciar una oración y al escribir sustantivos propios\n- punto al finalizar una oración\n- signos de interrogación y exclamación al inicio y al final de preguntas y exclamaciones"
+      },
+      {
+        "codigo": "LE02 OA 22",
+        "anterior": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como cuentos folclóricos y de autor, poemas, fábulas y leyendas.",
+        "nuevo": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- cuentos folclóricos y de autor\n- poemas\n- fábulas\n- leyendas"
+      },
+      {
+        "codigo": "LE02 OA 23",
+        "anterior": "Comprender textos orales (explicaciones, instrucciones, relatos, anécdotas, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias;\n- identificando el propósito;\n- formulando preguntas para obtener información adicional y aclarar dudas;\n- respondiendo preguntas sobre información explícita e implícita;\n- formulando una opinión sobre lo escuchado.",
+        "nuevo": "Comprender textos orales (explicaciones, instrucciones, relatos, anécdotas, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias\n- identificando el propósito\n- formulando preguntas para obtener información adicional y aclarar dudas\n- respondiendo preguntas sobre información explícita e implícita\n- formulando una opinión sobre lo escuchado"
+      },
+      {
+        "codigo": "LE02 OA 25",
+        "anterior": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- manteniendo el foco de la conversación;\n- expresando sus ideas u opiniones;\n- formulando preguntas para aclarar dudas;\n- demostrando interés ante lo escuchado;\n- mostrando empatía frente a situaciones expresadas por otros;\n- respetando turnos.",
+        "nuevo": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- manteniendo el foco de la conversación\n- expresando sus ideas u opiniones\n- formulando preguntas para aclarar dudas\n- demostrando interés ante lo escuchado\n- mostrando empatía frente a situaciones expresadas por otros\n- respetando turnos"
+      },
+      {
+        "codigo": "LE02 OA 26",
+        "anterior": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros;\n- saludar;\n- preguntar;\n- expresar opiniones, sentimientos e ideas;\n- situaciones que requieren el uso de fórmulas de cortesía como por favor, gracias, perdón, permiso.",
+        "nuevo": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- situaciones que requieren el uso de fórmulas de cortesía, como por favor, gracias, perdón, permiso"
+      },
+      {
+        "codigo": "LE02 OA 27",
+        "anterior": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- presentando información o narrando un evento relacionado con el tema;\n- incorporando frases descriptivas que ilustren lo dicho;\n- utilizando un vocabulario variado;\n- pronunciando adecuadamente y usando un volumen audible;\n- manteniendo una postura adecuada.",
+        "nuevo": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- presentando información o narrando un evento relacionado con el tema\n- incorporando frases descriptivas que ilustren lo dicho\n- utilizando un vocabulario variado\n- pronunciando adecuadamente y usando un volumen audible\n- manteniendo una postura adecuada"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/3_basico/lenguaje.json": {
+    "oa": 31,
+    "oa_cotejados": 31,
+    "correcciones": [
+      {
+        "codigo": "LE03 OA 01",
+        "anterior": "Leer en voz alta de manera fluida variados textos apropiados a su edad:\n- pronunciando cada palabra con precisión\n- respetando la coma, el punto y los signos de exclamación e interrogación\n- leyendo con velocidad adecuada para el nivel.",
+        "nuevo": "Leer en voz alta de manera fluida variados textos apropiados a su edad:\n- pronunciando cada palabra con precisión\n- respetando la coma, el punto y los signos de exclamación e interrogación\n- leyendo con velocidad adecuada para el nivel"
+      },
+      {
+        "codigo": "LE03 OA 02",
+        "anterior": "Comprender textos aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- visualizar lo que describe el texto\n- recapitular\n- formular preguntas sobre lo leído y responderlas\n- subrayar información relevante en un texto.",
+        "nuevo": "Comprender textos, aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- visualizar lo que describe el texto\n- recapitular\n- formular preguntas sobre lo leído y responderlas\n- subrayar información relevante en un texto"
+      },
+      {
+        "codigo": "LE03 OA 03",
+        "anterior": "Leer y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo: poemas (Unidad 2 y 3), cuentos folclóricos y de autor (Unidad 1, 3 y 4), fábulas (Unidad 2), leyendas (Unidad 1), mitos, novelas (Unidad 4), historietas (Unidad 1), otros.",
+        "nuevo": "Leer y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo:\n- poemas\n- cuentos folclóricos y de autor\n- fábulas\n- leyendas\n- mitos\n- novelas\n- historietas\n- otros"
+      },
+      {
+        "codigo": "LE03 OA 04",
+        "anterior": "Profundizar su comprensión de las narraciones leídas:\n- extrayendo información explícita e implícita\n- reconstruyendo la secuencia de las acciones en la historia; describiendo a los personajes\n- describiendo el ambiente en que ocurre la acción\n- expresando opiniones fundamentadas sobre hechos y situaciones del texto\n- emitiendo una opinión sobre los personajes.",
+        "nuevo": "Profundizar su comprensión de las narraciones leídas:\n- extrayendo información explícita e implícita\n- reconstruyendo la secuencia de las acciones en la historia\n- describiendo a los personajes\n- describiendo el ambiente en que ocurre la acción\n- expresando opiniones fundamentadas sobre hechos y situaciones del texto\n- emitiendo una opinión sobre los personajes"
+      },
+      {
+        "codigo": "LE03 OA 06",
+        "anterior": "Leer independientemente y comprender textos no literarios (cartas, biografías, relatos históricos, instrucciones, libros y artículos informativos, noticias, etc.) para ampliar su conocimiento del mundo y formarse una opinión:\n- extrayendo información explícita e implícita\n- utilizando los organizadores de textos expositivos (títulos, subtítulos, índice y glosario) para encontrar información específica\n- comprendiendo la información que aportan las ilustraciones, símbolos y pictogramas a un texto\n- formulando una opinión sobre algún aspecto de la lectura\n- fundamentando su opinión con información del texto o sus conocimientos previos.",
+        "nuevo": "Leer independientemente y comprender textos no literarios (cartas, biografías, relatos históricos, instrucciones, libros y artículos informativos, noticias, etc.) para ampliar su conocimiento del mundo y formarse una opinión:\n- extrayendo información explícita e implícita\n- utilizando los organizadores de textos expositivos (títulos, subtítulos, índice y glosario) para encontrar información específica\n- comprendiendo la información que aportan las ilustraciones, los símbolos y los pictogramas a un texto\n- formulando una opinión sobre algún aspecto de la lectura\n- fundamentando su opinión con información del texto o sus conocimientos previos"
+      },
+      {
+        "codigo": "LE03 OA 13",
+        "anterior": "Escribir creativamente narraciones (experiencias personales, relatos de hechos, cuentos, etc.) que incluyan:\n- una secuencia lógica de eventos\n- inicio, desarrollo y desenlace\n- conectores adecuados.",
+        "nuevo": "Escribir creativamente narraciones (experiencias personales, relatos de hechos, cuentos, etc.) que incluyan:\n- una secuencia lógica de eventos\n- inicio, desarrollo y desenlace\n- conectores adecuados"
+      },
+      {
+        "codigo": "LE03 OA 14",
+        "anterior": "Escribir artículos informativos para comunicar información sobre un tema:\n- organizando las ideas en párrafos\n- desarrollando las ideas mediante información que explica el tema.",
+        "nuevo": "Escribir artículos informativos para comunicar información sobre un tema:\n- organizando las ideas en párrafos\n- desarrollando las ideas mediante información que explica el tema"
+      },
+      {
+        "codigo": "LE03 OA 15",
+        "anterior": "Escribir cartas, instrucciones, afiches, reportes de una experiencia, entre otros, para lograr diferentes propósitos:\n- usando un formato adecuado\n- transmitiendo el mensaje con claridad.",
+        "nuevo": "Escribir cartas, instrucciones, afiches, reportes de una experiencia, entre otros, para lograr diferentes propósitos:\n- usando un formato adecuado\n- transmitiendo el mensaje con claridad"
+      },
+      {
+        "codigo": "LE03 OA 17",
+        "anterior": "Planificar la escritura:\n- estableciendo propósito y destinatario\n- generando ideas a partir de conversaciones, investigaciones, lluvia de ideas u otra estrategia.",
+        "nuevo": "Planificar la escritura:\n- estableciendo propósito y destinatario\n- generando ideas a partir de conversaciones, investigaciones, lluvia de ideas u otra estrategia"
+      },
+      {
+        "codigo": "LE03 OA 18",
+        "anterior": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- organizan las ideas en párrafos separados con punto aparte\n- utilizan conectores apropiados\n- utilizan un vocabulario variado\n- mejoran la redacción del texto a partir de sugerencias de los pares y el docente\n- corrigen la ortografía y la presentación.",
+        "nuevo": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- organizan las ideas en párrafos separados con punto aparte\n- utilizan conectores apropiados\n- utilizan un vocabulario variado\n- mejoran la redacción del texto a partir de sugerencias de los pares y el docente\n- corrigen la ortografía y la presentación"
+      },
+      {
+        "codigo": "LE03 OA 22",
+        "anterior": "Escribir correctamente para facilitar la comprensión por parte del lector, aplicando lo aprendido en años anteriores y usando de manera apropiada:\n- mayúsculas al iniciar una oración y al escribir sustantivos propios\n- punto al finalizar una oración y punto aparte al finalizar un párrafo\n- plurales de palabras terminadas en z\n- palabras con ge-gi, je-ji\n- palabras terminadas en cito-cita\n- coma en enumeración.",
+        "nuevo": "Escribir correctamente para facilitar la comprensión por parte del lector, aplicando lo aprendido en años anteriores y usando de manera apropiada:\n- mayúsculas al iniciar una oración y al escribir sustantivos propios\n- punto al finalizar una oración y punto aparte al finalizar un párrafo\n- plurales de palabras terminadas en z\n- palabras con ge-gi, je-ji\n- palabras terminadas en cito-cita\n- coma en enumeración"
+      },
+      {
+        "codigo": "LE03 OA 23",
+        "anterior": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- cuentos folclóricos y de autor\n- poemas\n- fábulas\n- mitos y leyendas.",
+        "nuevo": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- cuentos folclóricos y de autor\n- poemas\n- fábulas\n- mitos y leyendas"
+      },
+      {
+        "codigo": "LE03 OA 24",
+        "anterior": "Comprender textos orales (explicaciones, instrucciones, noticias, documentales, películas, relatos, anécdotas, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias\n- identificando el propósito\n- formulando preguntas para obtener información adicional, aclarar dudas y profundizar la comprensión\n- estableciendo relaciones entre distintos textos\n- respondiendo preguntas sobre información explícita e implícita\n- formulando una opinión sobre lo escuchado.",
+        "nuevo": "Comprender textos orales (explicaciones, instrucciones, noticias, documentales, películas, relatos, anécdotas, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias\n- identificando el propósito\n- formulando preguntas para obtener información adicional, aclarar dudas y profundizar la comprensión\n- estableciendo relaciones entre distintos textos\n- respondiendo preguntas sobre información explícita e implícita\n- formulando una opinión sobre lo escuchado"
+      },
+      {
+        "codigo": "LE03 OA 26",
+        "anterior": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- manteniendo el foco de la conversación\n- expresando sus ideas u opiniones\n- formulando preguntas para aclarar dudas\n- demostrando interés ante lo escuchado\n- mostrando empatía frente a situaciones expresadas por otros\n- respetando turnos.",
+        "nuevo": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- manteniendo el foco de la conversación\n- expresando sus ideas u opiniones\n- formulando preguntas para aclarar dudas\n- demostrando interés ante lo escuchado\n- mostrando empatía frente a situaciones expresadas por otros\n- respetando turnos"
+      },
+      {
+        "codigo": "LE03 OA 27",
+        "anterior": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- situaciones que requieren el uso de fórmulas de cortesía como por favor, gracias, perdón, permiso.",
+        "nuevo": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- situaciones que requieren el uso de fórmulas de cortesía, como por favor, gracias, perdón, permiso"
+      },
+      {
+        "codigo": "LE03 OA 28",
+        "anterior": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- organizando las ideas en introducción y desarrollo\n- incorporando descripciones y ejemplos que ilustren las ideas\n- utilizando un vocabulario variado\n- reemplazando los pronombres por construcciones sintácticas que expliciten o describan al referente\n- usando gestos y posturas acordes a la situación\n- usando material de apoyo (power point, papelógrafo, objetos, etc.) si es pertinente.",
+        "nuevo": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- organizando las ideas en introducción y desarrollo\n- incorporando descripciones y ejemplos que ilustren las ideas\n- utilizando un vocabulario variado\n- reemplazando los pronombres por construcciones sintácticas que expliciten o describan al referente\n- usando gestos y posturas acordes a la situación\n- usando material de apoyo (power point, papelógrafo, objetos, etc.) si es pertinente"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/4_basico/lenguaje.json": {
+    "oa": 30,
+    "oa_cotejados": 30,
+    "correcciones": [
+      {
+        "codigo": "LE04 OA 01",
+        "anterior": "Leer en voz alta de manera fluida variados textos apropiados a su edad:\n- pronunciando las palabras con precisión\n- respetando los signos de puntuación\n- leyendo con entonación adecuada\n- leyendo con velocidad adecuada para el nivel.",
+        "nuevo": "Leer en voz alta de manera fluida variados textos apropiados a su edad:\n- pronunciando las palabras con precisión\n- respetando los signos de puntuación\n- leyendo con entonación adecuada\n- leyendo con velocidad adecuada para el nivel"
+      },
+      {
+        "codigo": "LE04 OA 02",
+        "anterior": "Comprender textos aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- visualizar lo que describe el texto\n- recapitular\n- formular preguntas sobre lo leído y responderlas\n- subrayar información relevante en un texto.",
+        "nuevo": "Comprender textos, aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- visualizar lo que describe el texto\n- recapitular\n- formular preguntas sobre lo leído y responderlas\n- subrayar información relevante en un texto"
+      },
+      {
+        "codigo": "LE04 OA 03",
+        "anterior": "Leer y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo:\n- poemas\n- cuentos folclóricos y de autor\n- fábulas\n- leyendas\n- mitos\n- novelas\n- historietas\n- otros.",
+        "nuevo": "Leer y familiarizarse con un amplio repertorio de literatura para aumentar su conocimiento del mundo y desarrollar su imaginación; por ejemplo:\n- poemas\n- cuentos folclóricos y de autor\n- fábulas\n- leyendas\n- mitos\n- novelas\n- historietas\n- otros"
+      },
+      {
+        "codigo": "LE04 OA 04",
+        "anterior": "Profundizar su comprensión de las narraciones leídas:\n- extrayendo información explícita e implícita\n- determinando las consecuencias de hechos o acciones\n- describiendo y comparando a los personajes\n- describiendo los diferentes ambientes que aparecen en un texto\n- reconociendo el problema y la solución en una narración\n- expresando opiniones fundamentadas sobre actitudes y acciones de los personajes\n- comparando diferentes textos escritos por un mismo autor.",
+        "nuevo": "Profundizar su comprensión de las narraciones leídas:\n- extrayendo información explícita e implícita\n- determinando las consecuencias de hechos o acciones\n- describiendo y comparando a los personajes\n- describiendo los diferentes ambientes que aparecen en un texto\n- reconociendo el problema y la solución en una narración\n- expresando opiniones fundamentadas sobre actitudes y acciones de los personajes\n- comparando diferentes textos escritos por un mismo autor"
+      },
+      {
+        "codigo": "LE04 OA 06",
+        "anterior": "Leer independientemente y comprender textos no literarios (cartas, biografías, relatos históricos, instrucciones, libros y artículos informativos, noticias, etc.) para ampliar su conocimiento del mundo y formarse una opinión:\n- extrayendo información explícita e implícita\n- utilizando los organizadores de textos expositivos (títulos, subtítulos, índice y glosario) para encontrar información específica\n- comprendiendo la información entregada por textos discontinuos, como imágenes, gráficos, tablas, mapas o diagramas\n- interpretando expresiones en lenguaje figurado\n- comparando información\n- respondiendo preguntas como ¿por qué sucede?, ¿cuál es la consecuencia de?, ¿qué sucedería si?\n- formulando una opinión sobre algún aspecto de la lectura\n- fundamentando su opinión con información del texto o sus conocimientos previos.",
+        "nuevo": "Leer independientemente y comprender textos no literarios (cartas, biografías, relatos históricos, instrucciones, libros y artículos informativos, noticias, etc.) para ampliar su conocimiento del mundo y formarse una opinión:\n- extrayendo información explícita e implícita\n- utilizando los organizadores de textos expositivos (títulos, subtítulos, índice y glosario) para encontrar información específica\n- comprendiendo la información entregada por textos discontinuos, como imágenes, gráficos, tablas, mapas o diagramas\n- interpretando expresiones en lenguaje figurado\n- comparando información\n- respondiendo preguntas como ¿por qué sucede?, ¿cuál es la consecuencia de?, ¿qué sucedería si...?\n- formulando una opinión sobre algún aspecto de la lectura\n- fundamentando su opinión con información del texto o sus conocimientos previos"
+      },
+      {
+        "codigo": "LE04 OA 10",
+        "anterior": "Aplicar estrategias para determinar el significado de palabras nuevas:\n- claves del texto (para determinar qué acepción es pertinente según el contexto)\n- raíces y afijos\n- preguntar a otro\n- diccionarios, enciclopedias e internet.",
+        "nuevo": "Aplicar estrategias para determinar el significado de palabras nuevas:\n- claves del texto (para determinar qué acepción es pertinente según el contexto)\n- raíces y afijos\n- preguntar a otro\n- diccionarios, enciclopedias e internet"
+      },
+      {
+        "codigo": "LE04 OA 12",
+        "anterior": "Escribir creativamente narraciones (experiencias personales, relatos de hechos, cuentos, etc.) que incluyan:\n- una secuencia lógica de eventos\n- inicio, desarrollo y desenlace\n- conectores adecuados\n- descripciones\n- un lenguaje expresivo para desarrollar la acción.",
+        "nuevo": "Escribir creativamente narraciones (experiencias personales, relatos de hechos, cuentos, etc.) que incluyan:\n- una secuencia lógica de eventos\n- inicio, desarrollo y desenlace\n- conectores adecuados\n- descripciones\n- un lenguaje expresivo para desarrollar la acción"
+      },
+      {
+        "codigo": "LE04 OA 13",
+        "anterior": "Escribir artículos informativos para comunicar información sobre un tema:\n- presentando el tema en una oración\n- desarrollando una idea central por párrafo\n- utilizando sus propias palabras.",
+        "nuevo": "Escribir artículos informativos para comunicar información sobre un tema:\n- presentando el tema en una oración\n- desarrollando una idea central por párrafo\n- utilizando sus propias palabras"
+      },
+      {
+        "codigo": "LE04 OA 14",
+        "anterior": "Escribir cartas, instrucciones, afiches, reportes de una experiencia o noticias, entre otros, para lograr diferentes propósitos:\n- usando un formato adecuado\n- transmitiendo el mensaje con claridad.",
+        "nuevo": "Escribir cartas, instrucciones, afiches, reportes de una experiencia o noticias, entre otros, para lograr diferentes propósitos:\n- usando un formato adecuado\n- transmitiendo el mensaje con claridad"
+      },
+      {
+        "codigo": "LE04 OA 16",
+        "anterior": "Planificar la escritura:\n- estableciendo propósito y destinatario\n- generando ideas a partir de conversaciones, investigaciones, lluvia de ideas u otra estrategia.",
+        "nuevo": "Planificar la escritura:\n- estableciendo propósito y destinatario\n- generando ideas a partir de conversaciones, investigaciones, lluvia de ideas u otra estrategia"
+      },
+      {
+        "codigo": "LE04 OA 17",
+        "anterior": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- organizan las ideas en párrafos separados con punto aparte\n- utilizan conectores apropiados\n- emplean un vocabulario preciso y variado\n- adecuan el registro al propósito del texto y al destinatario\n- mejoran la redacción del texto a partir de sugerencias de los pares y el docente\n- corrigen la ortografía y la presentación.",
+        "nuevo": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- organizan las ideas en párrafos separados con punto aparte\n- utilizan conectores apropiados\n- emplean un vocabulario preciso y variado\n- adecuan el registro al propósito del texto y al destinatario\n- mejoran la redacción del texto a partir de sugerencias de los pares y el docente\n- corrigen la ortografía y la presentación"
+      },
+      {
+        "codigo": "LE04 OA 21",
+        "anterior": "Escribir correctamente para facilitar la comprensión por parte del lector, aplicando todas las reglas de ortografía literal y puntual aprendidas en años anteriores, además de:\n- palabras con b-v\n- palabras con h de uso frecuente\n- escritura de ay, hay, ahí\n- acentuación de palabras agudas, graves, esdrújulas y sobreesdrújulas.",
+        "nuevo": "Escribir correctamente para facilitar la comprensión por parte del lector, aplicando todas las reglas de ortografía literal y puntual aprendidas en años anteriores, además de:\n- palabras con b-v\n- palabras con h de uso frecuente\n- escritura de ay, hay, ahí\n- acentuación de palabras agudas, graves, esdrújulas y sobreesdrújulas"
+      },
+      {
+        "codigo": "LE04 OA 22",
+        "anterior": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- cuentos folclóricos y de autor\n- poemas\n- mitos y leyendas\n- capítulos de novelas.",
+        "nuevo": "Comprender y disfrutar versiones completas de obras de la literatura, narradas o leídas por un adulto, como:\n- cuentos folclóricos y de autor\n- poemas\n- mitos y leyendas\n- capítulos de novelas"
+      },
+      {
+        "codigo": "LE04 OA 23",
+        "anterior": "Comprender textos orales (explicaciones, instrucciones, noticias, documentales, películas, testimonios, relatos, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias\n- identificando el propósito\n- formulando preguntas para obtener información adicional, aclarar dudas y profundizar la comprensión\n- estableciendo relaciones entre distintos textos\n- respondiendo preguntas sobre información explícita e implícita\n- formulando una opinión sobre lo escuchado.",
+        "nuevo": "Comprender textos orales (explicaciones, instrucciones, noticias, documentales, películas, testimonios, relatos, etc.) para obtener información y desarrollar su curiosidad por el mundo:\n- estableciendo conexiones con sus propias experiencias\n- identificando el propósito\n- formulando preguntas para obtener información adicional, aclarar dudas y profundizar la comprensión\n- estableciendo relaciones entre distintos textos\n- respondiendo preguntas sobre información explícita e implícita\n- formulando una opinión sobre lo escuchado"
+      },
+      {
+        "codigo": "LE04 OA 25",
+        "anterior": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- manteniendo el foco de la conversación\n- expresando sus ideas u opiniones y fundamentándolas\n- formulando preguntas para aclarar dudas y verificar la comprensión\n- demostrando interés ante lo escuchado\n- mostrando empatía frente a situaciones expresadas por otros\n- respetando turnos.",
+        "nuevo": "Participar activamente en conversaciones grupales sobre textos leídos o escuchados en clases o temas de su interés:\n- manteniendo el foco de la conversación\n- expresando sus ideas u opiniones y fundamentándolas\n- formulando preguntas para aclarar dudas y verificar la comprensión\n- demostrando interés ante lo escuchado\n- mostrando empatía frente a situaciones expresadas por otros\n- respetando turnos"
+      },
+      {
+        "codigo": "LE04 OA 26",
+        "anterior": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- situaciones que requieren el uso de fórmulas de cortesía como por favor, gracias, perdón, permiso.",
+        "nuevo": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- situaciones que requieren el uso de fórmulas de cortesía, como por favor, gracias, perdón, permiso"
+      },
+      {
+        "codigo": "LE04 OA 27",
+        "anterior": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- organizando las ideas en introducción, desarrollo y cierre\n- incorporando descripciones y ejemplos que ilustren las ideas\n- utilizando un vocabulario variado\n- reemplazando los pronombres y algunos adverbios por construcciones sintácticas que expliciten o describan al referente\n- usando gestos y posturas acordes a la situación\n- usando material de apoyo (power point, papelógrafo, objetos, etc.) si es pertinente.",
+        "nuevo": "Expresarse de manera coherente y articulada sobre temas de su interés:\n- organizando las ideas en introducción, desarrollo y cierre\n- incorporando descripciones y ejemplos que ilustren las ideas\n- utilizando un vocabulario variado\n- reemplazando los pronombres y algunos adverbios por construcciones sintácticas que expliciten o describan al referente\n- usando gestos y posturas acordes a la situación\n- usando material de apoyo (power point, papelógrafo, objetos, etc.) si es pertinente"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  },
+  "data/mineduc/basica/5_basico/lenguaje.json": {
+    "oa": 30,
+    "oa_cotejados": 30,
+    "correcciones": [
+      {
+        "codigo": "LE05 OA 02",
+        "anterior": "Comprender textos aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- formular preguntas sobre lo leído y responderlas\n- identificar las ideas más importantes de acuerdo con el propósito del lector\n- organizar la información en esquemas o mapas conceptuales",
+        "nuevo": "Comprender textos, aplicando estrategias de comprensión lectora; por ejemplo:\n- relacionar la información del texto con sus experiencias y conocimientos\n- releer lo que no fue comprendido\n- formular preguntas sobre lo leído y responderlas\n- identificar las ideas más importantes de acuerdo con el propósito del lector\n- organizar la información en esquemas o mapas conceptuales"
+      },
+      {
+        "codigo": "LE05 OA 18",
+        "anterior": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- desarrollan las ideas agregando información\n- emplean un vocabulario preciso y variado, y un registro adecuado\n- releen a medida que escriben\n- aseguran la coherencia y agregan conectores\n- editan, en forma independiente, aspectos de ortografía y presentación\n- utilizan las herramientas del procesador de textos para buscar sinónimos, corregir ortografía y gramática, y dar formato (cuando escriben en computador)",
+        "nuevo": "Escribir, revisar y editar sus textos para satisfacer un propósito y transmitir sus ideas con claridad. Durante este proceso:\n- desarrollan las ideas, agregando información\n- emplean un vocabulario preciso y variado, y un registro adecuado\n- releen a medida que escriben\n- aseguran la coherencia y agregan conectores\n- editan, en forma independiente, aspectos de ortografía y presentación\n- utilizan las herramientas del procesador de textos para buscar sinónimos, corregir ortografía y gramática, y dar formato (cuando escriben en computador)"
+      },
+      {
+        "codigo": "LE05 OA 27",
+        "anterior": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- otras situaciones que requieran el uso de fórmulas de cortesía como por favor, gracias, perdón, permiso",
+        "nuevo": "Interactuar de acuerdo con las convenciones sociales en diferentes situaciones:\n- presentarse a sí mismo y a otros\n- saludar\n- preguntar\n- expresar opiniones, sentimientos e ideas\n- otras situaciones que requieran el uso de fórmulas de cortesía, como por favor, gracias, perdón, permiso"
+      }
+    ],
+    "pendientes": [],
+    "estado": "cotejo_textual_pdf"
+  }
+}
