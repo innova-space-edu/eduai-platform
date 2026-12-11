@@ -33,62 +33,134 @@
             {
               "id": "OAT-01-IA-NM",
               "codigo_oficial": "OAT 01 IA NM",
-              "descripcion": "Representar verbal y corporalmente diferentes emociones y sentimientos, en sus juegos."
+              "descripcion": "Representar verbal y corporalmente diferentes emociones y sentimientos, en sus juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-02-IA-NM",
               "codigo_oficial": "OAT 02 IA NM",
-              "descripcion": "Manifestar disposición y confianza al separarse de los adultos significativos."
+              "descripcion": "Manifestar disposición y confianza al separarse de los adultos significativos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-03-IA-NM",
               "codigo_oficial": "OAT 03 IA NM",
-              "descripcion": "Reconocer en sí mismo, en otras personas y en personajes de cuentos, emociones tales como: tristeza, miedo, alegría, pena y rabia."
+              "descripcion": "Reconocer en sí mismo, en otras personas y en personajes de cuentos, emociones tales como: tristeza, miedo, alegría, pena y rabia.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-04-IA-NM",
               "codigo_oficial": "OAT 04 IA NM",
-              "descripcion": "Manifestar disposición para regular sus emociones y sentimientos, en función de las necesidades propias, de los demás y de algunos acuerdos para el funcionamiento grupal."
+              "descripcion": "Manifestar disposición para regular sus emociones y sentimientos, en función de las necesidades propias, de los demás y de algunos acuerdos para el funcionamiento grupal.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-05-IA-NM",
               "codigo_oficial": "OAT 05 IA NM",
-              "descripcion": "Manifestar sus preferencias cuando participa o cuando solicita participar, en diversas situaciones cotidianas y juegos."
+              "descripcion": "Manifestar sus preferencias cuando participa o cuando solicita participar, en diversas situaciones cotidianas y juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-06-IA-NM",
               "codigo_oficial": "OAT 06 IA NM",
-              "descripcion": "Actuar con progresiva independencia, ampliando su repertorio de acciones, acorde a sus necesidades e intereses."
+              "descripcion": "Actuar con progresiva independencia, ampliando su repertorio de acciones, acorde a sus necesidades e intereses.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-07-IA-NM",
               "codigo_oficial": "OAT 07 IA NM",
-              "descripcion": "Comunicar algunos rasgos de su identidad, como su nombre, sus características corporales, género y otros."
+              "descripcion": "Comunicar algunos rasgos de su identidad, como su nombre, sus características corporales, género y otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-08-IA-NM",
               "codigo_oficial": "OAT 08 IA NM",
-              "descripcion": "Apreciar sus características identitarias, fortalezas y habilidades."
+              "descripcion": "Apreciar sus características identitarias, fortalezas y habilidades.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-09-IA-NM",
               "codigo_oficial": "OAT 09 IA NM",
-              "descripcion": "Manifestar progresiva independencia en sus prácticas de alimentación, vigilia y sueño, vestimenta, higiene corporal, bucal y evacuación."
+              "descripcion": "Manifestar progresiva independencia en sus prácticas de alimentación, vigilia y sueño, vestimenta, higiene corporal, bucal y evacuación.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-10-IA-NM",
               "codigo_oficial": "OAT 10 IA NM",
-              "descripcion": "Manifestar satisfacción y confianza por su autovalía, comunicando algunos desafíos alcanzados, tales como: saltar, hacer torres, sacar cáscara de huevos, entre otros."
+              "descripcion": "Manifestar satisfacción y confianza por su autovalía, comunicando algunos desafíos alcanzados, tales como: saltar, hacer torres, sacar cáscara de huevos, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-11-IA-NM",
               "codigo_oficial": "OAT 11 IA NM",
-              "descripcion": "Identificar alimentos que se consumen en algunas celebraciones propias de su familia y comunidad."
+              "descripcion": "Identificar alimentos que se consumen en algunas celebraciones propias de su familia y comunidad.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-12-IA-NM",
               "codigo_oficial": "OAT 12 IA NM",
-              "descripcion": "Representar sus pensamientos y experiencias, atribuyendo significados a objetos o elementos de su entorno, usando la imaginación en situaciones de juego."
+              "descripcion": "Representar sus pensamientos y experiencias, atribuyendo significados a objetos o elementos de su entorno, usando la imaginación en situaciones de juego.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 53,
+                "pagina_impresa": 51,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ],
           "oa_contenido": []
@@ -100,52 +172,112 @@
             {
               "id": "OAT-01-CC-NM",
               "codigo_oficial": "OAT 01 CC NM",
-              "descripcion": "Participar en actividades y juegos grupales con sus pares, conversando, intercambiando pertenencias, cooperando."
+              "descripcion": "Participar en actividades y juegos grupales con sus pares, conversando, intercambiando pertenencias, cooperando.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-02-CC-NM",
               "codigo_oficial": "OAT 02 CC NM",
-              "descripcion": "Disfrutar de instancias de interacción social con diversas personas de la comunidad."
+              "descripcion": "Disfrutar de instancias de interacción social con diversas personas de la comunidad.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-03-CC-NM",
               "codigo_oficial": "OAT 03 CC NM",
-              "descripcion": "Colaborar en situaciones cotidianas y de juego, proponiendo acciones simples frente a necesidades que presentan sus pares."
+              "descripcion": "Colaborar en situaciones cotidianas y de juego, proponiendo acciones simples frente a necesidades que presentan sus pares.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-04-CC-NM",
               "codigo_oficial": "OAT 04 CC NM",
-              "descripcion": "Colaborar en actividades, conmemoraciones o celebraciones culturales de su familia y comunidad."
+              "descripcion": "Colaborar en actividades, conmemoraciones o celebraciones culturales de su familia y comunidad.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-05-CC-NM",
               "codigo_oficial": "OAT 05 CC NM",
-              "descripcion": "Iniciarse en la resolución pacífica de conflictos, dialogando respecto de la situación, escuchando, opinando y proponiendo acciones para resolver."
+              "descripcion": "Iniciarse en la resolución pacífica de conflictos, dialogando respecto de la situación, escuchando, opinando y proponiendo acciones para resolver.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-06-CC-NM",
               "codigo_oficial": "OAT 06 CC NM",
-              "descripcion": "Manifestar disposición para practicar acuerdos de convivencia básica que regulan situaciones cotidianas y juegos."
+              "descripcion": "Manifestar disposición para practicar acuerdos de convivencia básica que regulan situaciones cotidianas y juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-07-CC-NM",
               "codigo_oficial": "OAT 07 CC NM",
-              "descripcion": "Identificar objetos, comportamientos y situaciones de riesgo que pueden atentar contra su seguridad, bienestar y el de los demás."
+              "descripcion": "Identificar objetos, comportamientos y situaciones de riesgo que pueden atentar contra su seguridad, bienestar y el de los demás.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-08-CC-NM",
               "codigo_oficial": "OAT 08 CC NM",
-              "descripcion": "Reconocer acciones correctas e incorrectas para la convivencia armónica del grupo, que se presentan en diferentes situaciones cotidianas y juegos."
+              "descripcion": "Reconocer acciones correctas e incorrectas para la convivencia armónica del grupo, que se presentan en diferentes situaciones cotidianas y juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-09-CC-NM",
               "codigo_oficial": "OAT 09 CC NM",
-              "descripcion": "Manifestar interés por algunos de sus derechos, tales como: ser escuchados, tener un nombre, jugar, entre otros."
+              "descripcion": "Manifestar interés por algunos de sus derechos, tales como: ser escuchados, tener un nombre, jugar, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-10-CC-NM",
               "codigo_oficial": "OAT 10 CC NM",
-              "descripcion": "Manifestar interés para interactuar con niños y niñas, reconociendo la diversidad de sus características y formas de vida (costumbres, fisonomía, lingüística, entre otras)."
+              "descripcion": "Manifestar interés para interactuar con niños y niñas, reconociendo la diversidad de sus características y formas de vida (costumbres, fisonomía, lingüística, entre otras).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 59,
+                "pagina_impresa": 57,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ],
           "oa_contenido": []
@@ -157,42 +289,90 @@
             {
               "id": "OAT-01-CM-NM",
               "codigo_oficial": "OAT 01 CM NM",
-              "descripcion": "Reconocer situaciones en que se siente cómodo corporalmente, manifestando al adulto su bienestar y su interés por mantener estas condiciones."
+              "descripcion": "Reconocer situaciones en que se siente cómodo corporalmente, manifestando al adulto su bienestar y su interés por mantener estas condiciones.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-02-CM-NM",
               "codigo_oficial": "OAT 02 CM NM",
-              "descripcion": "Reconocer las principales partes, características físicas de su cuerpo y sus funciones en situaciones cotidianas y de juego."
+              "descripcion": "Reconocer las principales partes, características físicas de su cuerpo y sus funciones en situaciones cotidianas y de juego.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-03-CM-NM",
               "codigo_oficial": "OAT 03 CM NM",
-              "descripcion": "Experimentar diversas posibilidades de acción con su cuerpo, en situaciones cotidianas y de juego, identificando progresivamente el vocabulario asociado."
+              "descripcion": "Experimentar diversas posibilidades de acción con su cuerpo, en situaciones cotidianas y de juego, identificando progresivamente el vocabulario asociado.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-04-CM-NM",
               "codigo_oficial": "OAT 04 CM NM",
-              "descripcion": "Reconocer el bienestar que le produce el movimiento libre en situaciones cotidianas y lúdicas, manifestando su interés por desarrollarlo en forma frecuente."
+              "descripcion": "Reconocer el bienestar que le produce el movimiento libre en situaciones cotidianas y lúdicas, manifestando su interés por desarrollarlo en forma frecuente.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-05-CM-NM",
               "codigo_oficial": "OAT 05 CM NM",
-              "descripcion": "Perfeccionar su coordinación visomotriz fina, a través del uso de diversos objetos, juguetes y utensilios."
+              "descripcion": "Perfeccionar su coordinación visomotriz fina, a través del uso de diversos objetos, juguetes y utensilios.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-06-CM-NM",
               "codigo_oficial": "OAT 06 CM NM",
-              "descripcion": "Adquirir control y equilibrio en movimientos, posturas y desplazamientos que realiza en diferentes direcciones y en variadas situaciones cotidianas y juegos, con y sin implementos."
+              "descripcion": "Adquirir control y equilibrio en movimientos, posturas y desplazamientos que realiza en diferentes direcciones y en variadas situaciones cotidianas y juegos, con y sin implementos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-07-CM-NM",
               "codigo_oficial": "OAT 07 CM NM",
-              "descripcion": "Resolver desafíos prácticos en situaciones cotidianas y juegos, incorporando mayor precisión y coordinación en la realización de posturas, movimientos y desplazamientos, tales como: esquivar obstáculos o mantener equilibrio al subir escalas."
+              "descripcion": "Resolver desafíos prácticos en situaciones cotidianas y juegos, incorporando mayor precisión y coordinación en la realización de posturas, movimientos y desplazamientos, tales como: esquivar obstáculos o mantener equilibrio al subir escalas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OAT-08-CM-NM",
               "codigo_oficial": "OAT 08 CM NM",
-              "descripcion": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás, arriba/ abajo, adentro/afuera, antes/después, rápido/lento, en situaciones cotidianas y lúdicas"
+              "descripcion": "Utilizar categorías de ubicación espacial y temporal, tales como: adelante/atrás, arriba/ abajo, adentro/afuera, antes/ después, rápido/lento, en situaciones cotidianas y lúdicas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 65,
+                "pagina_impresa": 63,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ],
           "oa_contenido": []
@@ -210,42 +390,90 @@
             {
               "id": "OA-01-LV-NM",
               "codigo_oficial": "OA 01 LV NM",
-              "descripcion": "Expresarse oralmente, empleando estructuras oracionales simples y respetando patrones gramaticales básicos, en distintas situaciones cotidianas y juegos."
+              "descripcion": "Expresarse oralmente, empleando estructuras oracionales simples y respetando patrones gramaticales básicos, en distintas situaciones cotidianas y juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-LV-NM",
               "codigo_oficial": "OA 02 LV NM",
-              "descripcion": "Comprender mensajes simples como instrucciones explícitas, explicaciones y preguntas relativas a objetos, personas, acciones, tiempo y lugar, identificando la intencionalidad comunicativa de diversos interlocutores."
+              "descripcion": "Comprender mensajes simples como instrucciones explícitas, explicaciones y preguntas relativas a objetos, personas, acciones, tiempo y lugar, identificando la intencionalidad comunicativa de diversos interlocutores.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-LV-NM",
               "codigo_oficial": "OA 03 LV NM",
-              "descripcion": "Identificar algunos atributos de los sonidos de diferentes fuentes sonoras como intensidad (fuerte/suave), velocidad (rápido/lento)."
+              "descripcion": "Identificar algunos atributos de los sonidos de diferentes fuentes sonoras como intensidad (fuerte/suave), velocidad (rápido/lento).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-LV-NM",
               "codigo_oficial": "OA 04 LV NM",
-              "descripcion": "Incorporar progresivamente nuevas palabras, al comunicar oralmente temas variados de su interés e información básica, en distintas situaciones cotidianas."
+              "descripcion": "Incorporar progresivamente nuevas palabras, al comunicar oralmente temas variados de su interés e información básica, en distintas situaciones cotidianas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-LV-NM",
               "codigo_oficial": "OA 05 LV NM",
-              "descripcion": "Manifestar interés por descubrir el contenido de textos de diferentes formatos, a través de la manipulación, la exploración, la escucha atenta y la formulación de preguntas."
+              "descripcion": "Manifestar interés por descubrir el contenido de textos de diferentes formatos, a través de la manipulación, la exploración, la escucha atenta y la formulación de preguntas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-LV-NM",
               "codigo_oficial": "OA 06 LV NM",
-              "descripcion": "Comprender a partir de la escucha atenta, contenidos explícitos de textos literarios y no literarios, reconociendo ideas centrales, señalando preferencias, realizando sencillas descripciones, preguntando sobre el contenido."
+              "descripcion": "Comprender a partir de la escucha atenta, contenidos explícitos de textos literarios y no literarios, reconociendo ideas centrales, señalando preferencias, realizando sencillas descripciones, preguntando sobre el contenido.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-LV-NM",
               "codigo_oficial": "OA 07 LV NM",
-              "descripcion": "Reconocer progresivamente el significado de diversas imágenes, logos, símbolos de su entorno cotidiano, en diversos soportes (incluye uso de TICs)."
+              "descripcion": "Reconocer progresivamente el significado de diversas imágenes, logos, símbolos de su entorno cotidiano, en diversos soportes (incluye uso de TICs).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-LV-NM",
               "codigo_oficial": "OA 08 LV NM",
-              "descripcion": "Producir sus propios signos gráficos en situaciones lúdicas."
+              "descripcion": "Producir sus propios signos gráficos en situaciones lúdicas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 73,
+                "pagina_impresa": 71,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         },
@@ -257,37 +485,79 @@
             {
               "id": "OA-01-LA-NM",
               "codigo_oficial": "OA 01 LA NM",
-              "descripcion": "Manifestar interés por diversas producciones artísticas (arquitectura, modelado, piezas musicales, pintura, dibujos, títeres, obras de teatro, danzas, entre otras), describiendo algunas características."
+              "descripcion": "Manifestar interés por diversas producciones artísticas (arquitectura, modelado, piezas musicales, pintura, dibujos, títeres, obras de teatro, danzas, entre otras), describiendo algunas características.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-LA-NM",
               "codigo_oficial": "OA 02 LA NM",
-              "descripcion": "Expresar sus preferencias, sensaciones y emociones relacionadas con diferentes recursos expresivos que se encuentran en sencillas obras visuales (colorido, formas), musicales (fuente, intensidad del sonido) o escénicas (desplazamiento, vestimenta, carácter expresivo)."
+              "descripcion": "Expresar sus preferencias, sensaciones y emociones relacionadas con diferentes recursos expresivos que se encuentran en sencillas obras visuales (colorido, formas), musicales (fuente, intensidad del sonido) o escénicas (desplazamiento, vestimenta, carácter expresivo).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-LA-NM",
               "codigo_oficial": "OA 03 LA NM",
-              "descripcion": "Interpretar canciones y juegos musicales, experimentando con diversos recursos tales como, la voz, el cuerpo, instrumentos musicales y objetos."
+              "descripcion": "Interpretar canciones y juegos musicales, experimentando con diversos recursos tales como, la voz, el cuerpo, instrumentos musicales y objetos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-LA-NM",
               "codigo_oficial": "OA 04 LA NM",
-              "descripcion": "Expresar corporalmente sensaciones y emociones experimentando con mímica, juegos teatrales, rondas, bailes y danzas."
+              "descripcion": "Expresar corporalmente sensaciones y emociones experimentando con mímica, juegos teatrales, rondas, bailes y danzas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-LA-NM",
               "codigo_oficial": "OA 05 LA NM",
-              "descripcion": "Expresar emociones, ideas y experiencias por medio de la plástica experimentando con recursos pictóricos, gráficos y de modelado."
+              "descripcion": "Expresar emociones, ideas y experiencias por medio de la plástica experimentando con recursos pictóricos, gráficos y de modelado.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-LA-NM",
               "codigo_oficial": "OA 06 LA NM",
-              "descripcion": "Experimentar diversas posibilidades de expresión, combinando lenguajes artísticos en sus producciones."
+              "descripcion": "Experimentar diversas posibilidades de expresión, combinando lenguajes artísticos en sus producciones.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-LA-NM",
               "codigo_oficial": "OA 07 LA NM",
-              "descripcion": "Representar a través del dibujo, diversos elementos de su entorno, incorporando figuras cerradas, trazos intencionados y primeros esbozos de la figura humana."
+              "descripcion": "Representar a través del dibujo, diversos elementos de su entorno, incorporando figuras cerradas, trazos intencionados y primeros esbozos de la figura humana.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 79,
+                "pagina_impresa": 77,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         }
@@ -304,47 +574,101 @@
             {
               "id": "OA-01-EEN-NM",
               "codigo_oficial": "OA 01 EEN NM",
-              "descripcion": "Manifestar interés y asombro por diversos elementos, situaciones y fenómenos del entorno natural, explorando, observando, preguntando, describiendo, agrupando, entre otros."
+              "descripcion": "Manifestar interés y asombro por diversos elementos, situaciones y fenómenos del entorno natural, explorando, observando, preguntando, describiendo, agrupando, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-EEN-NM",
               "codigo_oficial": "OA 02 EEN NM",
-              "descripcion": "Comunicar verbalmente características de elementos y paisajes de su entorno natural, tales como cuerpos celestes, cerros, desierto, flora; y de fenómenos como marejadas, sismos, tormentas, sequías."
+              "descripcion": "Comunicar verbalmente características de elementos y paisajes de su entorno natural, tales como cuerpos celestes, cerros, desierto, flora; y de fenómenos como marejadas, sismos, tormentas, sequías.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-EEN-NM",
               "codigo_oficial": "OA 03 EEN NM",
-              "descripcion": "Descubrir que el sol es fuente de luz y calor para el planeta, a través de experiencias directas o TICs."
+              "descripcion": "Descubrir que el sol es fuente de luz y calor para el planeta, a través de experiencias directas o TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-EEN-NM",
               "codigo_oficial": "OA 04 EEN NM",
-              "descripcion": "Comunicar algunas propiedades básicas de los elementos naturales que explora, tales como: colores, texturas, tamaños, temperaturas entre otras."
+              "descripcion": "Comunicar algunas propiedades básicas de los elementos naturales que explora, tales como: colores, texturas, tamaños, temperaturas entre otras.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-EEN-NM",
               "codigo_oficial": "OA 05 EEN NM",
-              "descripcion": "Distinguir una variedad progresivamente más amplia de animales y plantas, respecto a sus características (tamaño, color, textura y morfología), sus necesidades básicas y los lugares que habitan, al observarlos en forma directa, en libros ilustrados o en TICs."
+              "descripcion": "Distinguir una variedad progresivamente más amplia de animales y plantas, respecto a sus características (tamaño, color, textura y morfología), sus necesidades básicas y los lugares que habitan, al observarlos en forma directa, en libros ilustrados o en TICs.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-EEN-NM",
               "codigo_oficial": "OA 06 EEN NM",
-              "descripcion": "Colaborar en situaciones cotidianas, en acciones que contribuyen al desarrollo de ambientes sostenibles, tales como cerrar las llaves de agua, apagar aparatos eléctricos, entre otras."
+              "descripcion": "Colaborar en situaciones cotidianas, en acciones que contribuyen al desarrollo de ambientes sostenibles, tales como cerrar las llaves de agua, apagar aparatos eléctricos, entre otras.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-EEN-NM",
               "codigo_oficial": "OA 07 EEN NM",
-              "descripcion": "Emplear instrumentos y herramientas de observación y recolección (lupas, frascos, recipientes, botellas, cucharas, embudos, pinzas, entre otros) en la exploración del entorno natural."
+              "descripcion": "Emplear instrumentos y herramientas de observación y recolección (lupas, frascos, recipientes, botellas, cucharas, embudos, pinzas, entre otros) en la exploración del entorno natural.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-EEN-NM",
               "codigo_oficial": "OA 08 EEN NM",
-              "descripcion": "Experimentar mezclas y disoluciones con materiales cotidianos tales como: burbujas de jabón, agua salada, gelatina, describiendo los cambios observados."
+              "descripcion": "Experimentar mezclas y disoluciones con materiales cotidianos tales como: burbujas de jabón, agua salada, gelatina, describiendo los cambios observados.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-09-EEN-NM",
               "codigo_oficial": "OA 09 EEN NM",
-              "descripcion": "Reconocer que el aire y el agua son elementos vitales para las personas, los animales y las plantas, y que estos elementos pueden encontrarse con o sin contaminación."
+              "descripcion": "Reconocer que el aire y el agua son elementos vitales para las personas, los animales y las plantas, y que estos elementos pueden encontrarse con o sin contaminación.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 87,
+                "pagina_impresa": 85,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         },
@@ -356,37 +680,79 @@
             {
               "id": "OA-01-CES-NM",
               "codigo_oficial": "OA 01 CES NM",
-              "descripcion": "Describir actividades habituales de su comunidad, como ir de compras, jugar en la plaza, viajar en bus, entre otras, señalando su participación en ellas."
+              "descripcion": "Describir actividades habituales de su comunidad, como ir de compras, jugar en la plaza, viajar en bus, entre otras, señalando su participación en ellas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-CES-NM",
               "codigo_oficial": "OA 02 CES NM",
-              "descripcion": "Describir características de las formas de vida de su comunidad (viviendas, paisajes, costumbres), a través de canciones, juegos, relatos y fotos familiares, entre otras."
+              "descripcion": "Describir características de las formas de vida de su comunidad (viviendas, paisajes, costumbres), a través de canciones, juegos, relatos y fotos familiares, entre otras.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-CES-NM",
               "codigo_oficial": "OA 03 CES NM",
-              "descripcion": "Seleccionar utensilios domésticos y objetos tecnológicos que les permiten resolver problemas en contextos sociales auténticos."
+              "descripcion": "Seleccionar utensilios domésticos y objetos tecnológicos que les permiten resolver problemas en contextos sociales auténticos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-CES-NM",
               "codigo_oficial": "OA 04 CES NM",
-              "descripcion": "Reconocer sucesos significativos de su historia personal y familiar, en diversas situaciones, tales como: conversaciones familiares, relatos de un agente comunitario, visitas a lugares, observación de fotografías, entre otros."
+              "descripcion": "Reconocer sucesos significativos de su historia personal y familiar, en diversas situaciones, tales como: conversaciones familiares, relatos de un agente comunitario, visitas a lugares, observación de fotografías, entre otros.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-CES-NM",
               "codigo_oficial": "OA 05 CES NM",
-              "descripcion": "Identificar instituciones significativas de su entorno, describiendo actividades y rutinas representativas que en ellas se realizan."
+              "descripcion": "Identificar instituciones significativas de su entorno, describiendo actividades y rutinas representativas que en ellas se realizan.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-CES-NM",
               "codigo_oficial": "OA 06 CES NM",
-              "descripcion": "Identificar algunas normas de protección y seguridad de su entorno cotidiano referidas a alimentación, tránsito y sismos, y otras pertinentes a su contexto geográfico."
+              "descripcion": "Identificar algunas normas de protección y seguridad de su entorno cotidiano referidas a alimentación, tránsito y sismos, y otras pertinentes a su contexto geográfico.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-CES-NM",
               "codigo_oficial": "OA 07 CES NM",
-              "descripcion": "Distinguir en paisajes de su localidad, elementos naturales (bosque, cerros, ríos), y culturales (caminos, edificios, puentes)."
+              "descripcion": "Distinguir en paisajes de su localidad, elementos naturales (bosque, cerros, ríos), y culturales (caminos, edificios, puentes).",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 94,
+                "pagina_impresa": 92,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         },
@@ -398,52 +764,112 @@
             {
               "id": "OA-01-PM-NM",
               "codigo_oficial": "OA 01 PM NM",
-              "descripcion": "Reproducir patrones sonoros, visuales, gestuales, corporales u otros, de dos o tres elementos."
+              "descripcion": "Reproducir patrones sonoros, visuales, gestuales, corporales u otros, de dos o tres elementos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-02-PM-NM",
               "codigo_oficial": "OA 02 PM NM",
-              "descripcion": "Experimentar con diversos objetos, estableciendo relaciones al clasificar por dos atributos a la vez (forma, color, entre otros) y seriar por altura o longitud."
+              "descripcion": "Experimentar con diversos objetos, estableciendo relaciones al clasificar por dos atributos a la vez (forma, color, entre otros) y seriar por altura o longitud.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-03-PM-NM",
               "codigo_oficial": "OA 03 PM NM",
-              "descripcion": "Describir la posición de objetos y personas, respecto de un punto u objeto de referencia, empleando conceptos de ubicación y distancia tales como: dentro/fuera; encima/debajo; cerca /lejos."
+              "descripcion": "Describir la posición de objetos y personas, respecto de un punto u objeto de referencia, empleando conceptos de ubicación y distancia tales como: dentro/fuera; encima/debajo; cerca /lejos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-04-PM-NM",
               "codigo_oficial": "OA 04 PM NM",
-              "descripcion": "Orientarse temporalmente en situaciones cotidianas, mediante la utilización progresiva de algunas nociones y relaciones de secuencias, tales como: antes/después, día/noche, hoy/mañana."
+              "descripcion": "Orientarse temporalmente en situaciones cotidianas, mediante la utilización progresiva de algunas nociones y relaciones de secuencias, tales como: antes/ después, día/noche, hoy/mañana.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-05-PM-NM",
               "codigo_oficial": "OA 05 PM NM",
-              "descripcion": "Emplear cuantificadores, tales como: más/menos, mucho/poco, todo/ninguno, al comparar cantidades de objetos en situaciones cotidianas."
+              "descripcion": "Emplear cuantificadores, tales como: más/menos, mucho/poco, todo/ninguno, al comparar cantidades de objetos en situaciones cotidianas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-06-PM-NM",
               "codigo_oficial": "OA 06 PM NM",
-              "descripcion": "Emplear progresivamente los números, para contar, identificar, cuantificar y comparar cantidades, hasta el 10 e indicar orden o posición de algunos elementos en situaciones cotidianas o juegos."
+              "descripcion": "Emplear progresivamente los números, para contar, identificar, cuantificar y comparar cantidades, hasta el 10 e indicar orden o posición de algunos elementos en situaciones cotidianas o juegos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-07-PM-NM",
               "codigo_oficial": "OA 07 PM NM",
-              "descripcion": "Representar progresivamente, números y cantidades en forma concreta y pictórica hasta el 10."
+              "descripcion": "Representar progresivamente, números y cantidades en forma concreta y pictórica hasta el 10.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-08-PM-NM",
               "codigo_oficial": "OA 08 PM NM",
-              "descripcion": "Resolver progresivamente problemas simples, de manera concreta y pictórica, agregando o quitando hasta 5 elementos."
+              "descripcion": "Resolver progresivamente problemas simples, de manera concreta y pictórica, agregando o quitando hasta 5 elementos.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-09-PM-NM",
               "codigo_oficial": "OA 09 PM NM",
-              "descripcion": "Descubrir atributos de figuras 3D, mediante la exploración de objetos presentes en su entorno."
+              "descripcion": "Descubrir atributos de figuras 3D, mediante la exploración de objetos presentes en su entorno.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             },
             {
               "id": "OA-10-PM-NM",
               "codigo_oficial": "OA 10 PM NM",
-              "descripcion": "Identificar algunas acciones que se llevaron a cabo para resolver problemas."
+              "descripcion": "Identificar algunas acciones que se llevaron a cabo para resolver problemas.",
+              "referencia_pdf": {
+                "archivo": "articles-69957_bases.pdf",
+                "pagina_pdf": 100,
+                "pagina_impresa": 98,
+                "sha256": "2e02f65c22c987e833a7b656cfbd3fc9e6a947306d7d23c2a1733e01c693a7ad"
+              }
             }
           ]
         }
