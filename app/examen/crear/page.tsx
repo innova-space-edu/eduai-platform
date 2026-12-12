@@ -769,6 +769,7 @@ export default function CrearExamenPage() {
     if (questions.length === 0) return "Debes agregar al menos una pregunta.";
     for (let i = 0; i < questions.length; i++) {
       const q = questions[i];
+      if (q.oaCodes?.some(code=>!selectedOAIds.includes(code))) return `La pregunta ${i+1} está vinculada a un OA de otra selección. Restaura su OA o reemplaza la pregunta.`;
       if (!q.question.trim()) return `La pregunta ${i + 1} no tiene enunciado.`;
       const quality = enrichQuestionAnswerKey(q);
       if (quality.qualityStatus === "review") {
@@ -1362,7 +1363,7 @@ Usa el mismo esquema de calidad que antes.`;
                     onChange={(event) => {
                       setSubject(event.target.value);
                       setSelectedOAIds([]);
-    setCurriculumUnitId("");
+                      setCurriculumUnitId("");
                       setOaQuery("");
                     }}
                     className="w-full rounded-2xl bg-card-soft-theme border border-soft px-4 py-3 text-sm text-main disabled:opacity-60"
