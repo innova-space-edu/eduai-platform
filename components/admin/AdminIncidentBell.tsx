@@ -36,7 +36,8 @@ function elapsed(since: string, now: number) {
 export default function AdminIncidentBell({ placement = "floating" }: { placement?: "floating" | "inline" } = {}) {
   const pathname = usePathname();
   const inline = placement === "inline";
-  const hidden = pathname === "/admin" ? !inline : inline;
+  const legalWorkspace = ["/consentimiento","/admin/autorizaciones-familiares","/admin/actas-privacidad","/admin/actas-familiares","/admin/registros"].includes(pathname || "");
+  const hidden = legalWorkspace || (pathname === "/admin" ? !inline : inline);
   const inPublicExam = pathname?.startsWith("/examen/p/") === true;
   const [admin, setAdmin] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
