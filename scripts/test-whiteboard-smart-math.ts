@@ -1041,3 +1041,22 @@ for(const p of [.5,.99,1,1.34,1.58,2]){
 }
 assert.equal(demonstrationDuration(mei,1),56000)
 console.log("[meiosis] 2002 marker views, both exchanged tips retained through both divisions")
+
+{
+ const m=scienceTemplates.find(([kind])=>kind==="digestion")![2]
+ const target=demonstrationTarget(m)!
+ let prev=-1
+ for(let i=0;i<=600;i++){
+  const frame=biologyPlaybackFrame(m,target,100*i,60000,1)
+  assert(frame.a+frame.b>prev)
+  prev=frame.a+frame.b
+ }
+ assert.equal(prev,4)
+ for(const p of biologyPoints(m)){
+  const zoom={...m,digestiveFocus:p.id}
+  const marker=biologyPoints(zoom).find(q=>q.id===p.id)!
+  assert.equal(marker.x,166)
+  assert.equal(marker.y,181)
+  assert(render(zoom,"digest-"+p.id).includes('data-digest-zoom="back"'))
+ }
+}

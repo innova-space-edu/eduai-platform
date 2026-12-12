@@ -51,6 +51,16 @@ const digestive:Entry[]=[
 ["small","Intestino delgado","Realiza gran parte de la digestión y absorción.","Las vellosidades aumentan la superficie de absorción.",244,258],
 ["colon","Intestino grueso","Absorbe agua y electrolitos.","La microbiota participa en la fermentación de residuos.",302,276],
 ["rectum","Recto","Almacena temporalmente las heces.","La defecación elimina los residuos.",235,315]]
+// Coordinates in the atlas illustration, normalized to 460 × 690.
+export const digestiveAtlas=make([...digestive,["ascending","Colon ascendente","Conduce los residuos hacia arriba.","El contenido entra por el ciego y pasa al colon transverso.",0,0]]).map((p,i)=>{
+ const [x,y,zoom,side,row]=[[222,67,3,-1,78],[232,137,1.85,1,117],[196,212,2.6,-1,163],[195,239,4,-1,195],[264,224,3,1,173],[241,254,3.4,1,204],[231,310,2.65,-1,261],[277,307,2,1,248],[230,374,3,1,294],[183,300,2.6,-1,228]][i]
+ return {...p,x,y,zoom,side,row}
+})
+export function digestiveView(id?:string){
+ const focus=digestiveAtlas.find(p=>p.id===id)
+ const scale=focus?.zoom??.7
+ return {focus,scale,left:166-(focus?.x??230)*scale,top:181-(focus?.y??199)*scale}
+}
 const cell:Entry[]=[
 ["nucleus","Núcleo","Contiene el ADN y regula funciones celulares.","La envoltura nuclear tiene poros selectivos.",148,162],
 ["membrane","Membrana plasmática","Controla el intercambio con el exterior.","Es una bicapa lipídica con proteínas.",55,182],
@@ -73,6 +83,10 @@ const data:Record<string,Entry[]>={
 }
 const guide=(points:BioPoint[])=>points.map((point,i)=>({...point,guide:true,x:28+i*24,y:55}))
 export function biologyPoints(m:MathModel):BioPoint[]{
+ if(m.type==="digestion"&&m.bioStyle!=="schematic"){
+  const {focus,left,top,scale}=digestiveView(m.digestiveFocus)
+  return digestiveAtlas.filter(p=>!focus||(Math.abs(p.x-focus.x)*scale<143&&Math.abs(p.y-focus.y)*scale<106)).map(p=>({...p,x:left+p.x*scale,y:top+p.y*scale,printed:true}))
+ }
  if(m.type==="dna"&&m.bioStyle!=="schematic")return nucleicPoints(m)
  if(isDivision(m))return divisionPoints(m)
  if(m.type==="skeleton"){

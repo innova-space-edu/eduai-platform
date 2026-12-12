@@ -8,7 +8,7 @@ export function demonstrationTarget(m:MathModel):DemoTarget|null{
 const continuous=(m:MathModel)=>(m.type==="mitosis"||m.type==="meiosis"||m.type==="digestion")&&m.bioStyle!=="schematic"
 export function demonstrationFrame(m:MathModel,target:DemoTarget,progress:number):MathModel{
  const p=Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))
- if(m.bioStyle!=="schematic"&&(m.type==="mitosis"||m.type==="meiosis")){
+ if(continuous(m)){
   const progress=target.from+(target.to-target.from)*p
   return {...m,a:Math.floor(progress),b:progress-Math.floor(progress)}
  }
@@ -33,8 +33,15 @@ export function demonstrationPercent(base:MathModel,frame:MathModel){
 // Extended playback repeats real visual cycles, with a hard wall-clock limit.
 export const extendedBiologyKinds=new Set(["heart","lung","neuron","digestion","heart-space"])
 export function biologyPlaybackDuration(seconds:number){return Math.min(60,Math.max(5,Number.isFinite(seconds)?seconds:15))*1000}
+export const digestiveBeats=[0,.44,1.53,2.4,3.44,3.61,3.94,4]
 export function biologyPlaybackFrame(m:MathModel,target:DemoTarget,elapsedMs:number,totalMs:number,speed:number){
- const duration=Math.min(60000,Math.max(1,totalMs)),elapsed=Math.max(0,Math.min(duration,elapsedMs)),rate=speed===.5||speed===2?speed:1
+ const duration=Math.min(m.type==="digestion"?120000:60000,Math.max(1,totalMs)),elapsed=Math.max(0,Math.min(duration,elapsedMs)),rate=speed===.5||speed===2?speed:1
+ if(m.type==="digestion"&&m.bioStyle!=="schematic"){
+  const p=elapsed/duration
+  // Leave time for water absorption and elimination at the end of the path.
+  const beats=digestiveBeats,step=Math.min(6,Math.floor(p*7))
+  return demonstrationFrame(m,target,(beats[step]+(beats[step+1]-beats[step])*(p*7-step))/4)
+ }
  const period=m.type==="heart"?60000/m.a*2:m.type==="lung"?60000/m.b:m.type==="heart-space"?1600:m.type==="neuron"?4500:12000
  const progress=elapsed===duration?1:((elapsed*rate)%period)/period
  return demonstrationFrame(m,target,progress)
