@@ -106,16 +106,24 @@ async function buildAnalyticsReport(
     ? new Date(Date.now() - period.days * 24 * 60 * 60 * 1000).toISOString()
     : null
 
-  let eventQuery = admin
-    .from("eduai_usage_events")
-    .select("module_key,module_name,module_category,agent_key,agent_name,event_type,user_id,success,latency_ms,input_tokens,output_tokens,estimated_cost,path,error_code,created_at")
-    .order("created_at", { ascending: false })
-    .limit(10_000)
-
-  if (since) eventQuery = eventQuery.gte("created_at", since)
-
-  const { data: rawEvents, error: eventsError } = await eventQuery
-  const events = (eventsError ? [] : rawEvents || []) as UsageEvent[]
+  // PostgREST limits each response; paginate instead of silently reporting 1,000.
+  const batchSize = 1000
+  const maxEvents = 10_000
+  const queryEvents = (offset: number, count = false) => {
+    let query = admin.from("eduai_usage_events")
+      .select("module_key,module_name,module_category,agent_key,agent_name,event_type,user_id,success,latency_ms,input_tokens,output_tokens,estimated_cost,path,error_code,created_at", count ? { count: "exact" } : undefined)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .range(offset, offset + batchSize - 1)
+    if (since) query = query.gte("created_at", since)
+    return query
+  }
+  const first = await queryEvents(0, true)
+  const total = first.count ?? first.data?.length ?? 0
+  const offsets = Array.from({ length: Math.max(0, Math.ceil(Math.min(total, maxEvents) / batchSize) - 1) }, (_, i) => (i + 1) * batchSize)
+  const pages = first.error ? [] : await Promise.all(offsets.map(offset => queryEvents(offset)))
+  const eventsError = first.error || pages.find(page => page.error)?.error
+  const events = (eventsError ? [] : [first, ...pages].flatMap(page => page.data || [])) as UsageEvent[]
   const trackingEnabled = !eventsError
 
   const sourceDefinitions = new Map<string, { table: string; label: string; dateColumn?: string }>()
@@ -360,7 +368,7 @@ async function buildAnalyticsReport(
     coverage: {
       trackingEnabled,
       trackingError: eventsError?.message || null,
-      eventLimitReached: events.length >= 10_000,
+      eventLimitReached: !eventsError && total > events.length,
       availableSources: sourceResults.filter(source => source.available).length,
       totalSources: sourceResults.length,
       missingSources: sourceResults
@@ -386,7 +394,7 @@ export async function GET(request: NextRequest) {
       const page = Math.max(1, Math.min(100000, parseInt(searchParams.get("page") || "1") || 1))
       const limit = 30
       const from = (page - 1) * limit
-      const search = (searchParams.get("search") || "").replace(/[(),.%*\\"]/g, " ").trim().slice(0, 100)
+      const search = (searchParams.get("search") || "").replace(/[(),%*\\"]/g, " ").trim().slice(0, 100)
 
       let query = admin
         .from("profiles")
@@ -456,7 +464,7 @@ export async function GET(request: NextRequest) {
       if (status) query = query.eq("status", status)
       const category = searchParams.get("category") || ""
       if (["problema","cuenta","contenido","sugerencia","otro"].includes(category)) query = query.eq("category", category)
-      const search = (searchParams.get("search") || "").replace(/[(),.%*\\"]/g, " ").trim().slice(0, 100)
+      const search = (searchParams.get("search") || "").replace(/[(),%*\\"]/g, " ").trim().slice(0, 100)
       if (search) query = query.or(`subject.ilike.%${search}%,description.ilike.%${search}%,user_name.ilike.%${search}%`)
       const { data, count, error: reportError } = await query
       if (reportError) throw new Error(reportError.message)
