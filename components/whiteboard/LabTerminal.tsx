@@ -489,6 +489,7 @@ function Room({
       "aria-label": vessel ? "Montaje" : name,
       "aria-disabled": locked,
       style: {
+        ...(vessel ? travel : {}),
         cursor: locked ? "default" : "grab",
         touchAction: "none",
         outlineOffset: "3px",
@@ -841,7 +842,6 @@ function Room({
           />
         )}
         <g
-          style={travel}
           data-vessel=""
           className={s.issue === "glass" ? "fall" : ""}
           opacity={clean >= 3 && !s.issue ? 0 : 1}
