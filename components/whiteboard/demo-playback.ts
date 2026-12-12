@@ -9,6 +9,8 @@ export function demonstrationFrame(m:MathModel,target:DemoTarget,progress:number
  const p=Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))
  const value=p===0?target.from:p===1?target.to:Math.round((target.from+(target.to-target.from)*p)*100)/100
  const next=continuous(m)?{...m,a:Math.floor(value),b:value-Math.floor(value)}:{...m,[target.key]:value}
+ // Preview frames are ephemeral. Keep sub-step motion between slider ticks.
+ if(m.bioStyle!=="schematic"&&["cell-space","osmosis","photosynthesis","respiration"].includes(m.type))return {...next,[target.key]:target.from+(target.to-target.from)*p}
  const values=normalizeScience(m.type,next)
  return values?{...next,...values}:next
 }

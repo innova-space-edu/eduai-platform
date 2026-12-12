@@ -60,10 +60,10 @@ const cell:Entry[]=[
 ["golgi","Aparato de Golgi","Modifica y clasifica proteínas y lípidos.","Genera vesículas dirigidas a diferentes destinos.",244,228]]
 const data:Record<string,Entry[]>={
  heart,lung,neuron,digestion:digestive,cell,
- photosynthesis:[["light","Luz","Proporciona energía para las reacciones luminosas.","La clorofila absorbe fotones.",87,91],["thylakoid","Tilacoides","Aquí se realizan reacciones dependientes de la luz.","Se forman ATP y NADPH y se libera O₂ a partir del agua.",245,139],["calvin","Ciclo de Calvin","Fija CO₂ utilizando ATP y NADPH.","Produce moléculas precursoras de carbohidratos.",340,173]],
- respiration:[["glycolysis","Glucólisis","Convierte glucosa en piruvato en el citosol.","Genera una cantidad neta de ATP y NADH.",89,169],["krebs","Ciclo de Krebs","Oxida derivados del piruvato y libera CO₂.","Produce transportadores de electrones reducidos.",276,158],["chain","Cadena respiratoria","Genera un gradiente de protones que impulsa la síntesis de ATP.","El oxígeno actúa como aceptor final de electrones.",364,162]],
+ photosynthesis:[["light","Luz","Proporciona energía para las reacciones luminosas.","La clorofila absorbe fotones.",76,123],["thylakoid","Tilacoides","Aquí se realizan reacciones dependientes de la luz.","Se forman ATP y NADPH y se libera O₂ a partir del agua.",122,155],["calvin","Ciclo de Calvin","Fija CO₂ utilizando ATP y NADPH.","Produce moléculas precursoras de carbohidratos.",265,179]],
+ respiration:[["glycolysis","Glucólisis","Convierte glucosa en piruvato en el citosol.","Genera una cantidad neta de ATP y NADH.",68,159],["krebs","Ciclo de Krebs","Oxida derivados del piruvato y libera CO₂.","Produce transportadores de electrones reducidos.",157,184],["chain","Cadena respiratoria","Genera un gradiente de protones que impulsa la síntesis de ATP.","El oxígeno actúa como aceptor final de electrones.",248,143]],
  dna:[["backbone","Esqueleto azúcar-fosfato","Conecta los nucleótidos de cada hebra.","Las hebras son antiparalelas.",190,125],["bases","Bases complementarias","A se aparea con T, y G con C.","Los puentes de hidrógeno estabilizan el apareamiento.",244,185],["helix","Doble hélice","Almacena información hereditaria.","La apertura ilustrada no representa por sí sola la replicación.",300,263]],
- osmosis:[["interior","Medio interno","La concentración de solutos influye en el potencial de agua.","El agua puede entrar o salir según el gradiente.",170,165],["bilayer","Membrana selectiva","Permite el paso de agua con diferente permeabilidad para solutos.","Las acuaporinas facilitan el movimiento del agua.",280,190],["exterior","Medio externo","La diferencia de potencial de agua determina el flujo neto.","En equilibrio persiste movimiento molecular.",390,165]],
+ osmosis:[["interior","Medio interno","La concentración de solutos influye en el potencial de agua.","El agua puede entrar o salir según el gradiente.",85,158],["bilayer","Membrana selectiva","Permite el paso de agua con diferente permeabilidad para solutos.","Las acuaporinas facilitan el movimiento del agua.",202,147],["exterior","Medio externo","La diferencia de potencial de agua determina el flujo neto.","En equilibrio persiste movimiento molecular.",329,158]],
  mitosis:[["chromosomes","Cromosomas","El ADN duplicado se condensa y distribuye.","Cada cromosoma duplicado tiene dos cromátidas hermanas.",280,162],["spindle","Huso mitótico","Organiza el movimiento cromosómico.","Sus microtúbulos conectan cromosomas y polos.",152,181],["division","Citocinesis","Divide el citoplasma en células hijas.","En animales interviene un anillo contráctil.",280,275]],
  meiosis:[["homologs","Cromosomas homólogos","Se separan durante la primera división.","La recombinación puede ocurrir en profase I.",205,153],["sisters","Cromátidas hermanas","Se separan durante meiosis II.","No hay otra fase S entre ambas divisiones.",355,181],["haploid","Células haploides","Contienen un juego cromosómico.","El modelo representa dos pares homólogos.",280,290]],
  punnett:[["gametes","Gametos","Cada progenitor aporta un alelo al descendiente.","El cuadro combina probabilidades de gametos.",115,104],["cross","Genotipos","Las casillas representan combinaciones posibles.","El fenotipo depende del patrón de dominancia supuesto.",166,185],["observed","Frecuencias","Compara los conteos con probabilidades esperadas.","La variación aleatoria no implica por sí misma un error.",416,198]],
@@ -85,6 +85,14 @@ export function biologyPoints(m:MathModel):BioPoint[]{
  }
  const entries=data[m.type];if(!entries)return []
  let result=make(entries)
+ if(m.type==="cell-space"&&m.bioStyle!=="schematic"){
+  const ids=["nucleus","mitochondrion","er","golgi","ribosome","membrane","cytoplasm",...(m.a===1?["chloroplast","vacuole","wall"]:[])]
+  const extra=cellPartsFor(m)
+  return ids.map((id,i)=>{
+   const part=result.find(p=>p.id===id)??extra.find(p=>p.id===id)!
+   return {id,title:part.title,description:part.description,detail:part.detail,x:385,y:79+i*23}
+  })
+ }
  if(m.bioStyle==="schematic"||m.type==="cell-space"||m.type==="heart-space"||m.type==="dna"||m.type==="mitosis"||m.type==="meiosis")return guide(result)
  if(m.type==="cell"){
   if(imageCell(m)){const points=cellPartsFor(m).map(({id,title,description,detail,x,y,printed})=>({id,title,description,detail,x,y,printed}));return m.c===1?guide(points.map(p=>({...p,printed:false}))):points}

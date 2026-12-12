@@ -1,7 +1,8 @@
+import { OsmosisScene } from "./OsmosisScene"
 import React from "react"
 import { SceneText } from "./model-visuals"
 import { cellPartName,mitosisDescriptions } from "./science-quality"
-import { mitosisStages,osmoticDirection } from "./science-models"
+import { mitosisStages } from "./science-models"
 import type { MathModel } from "./smart-math"
 
 export const atlasKinds=new Set<string>(["cell","osmosis","mitosis","meiosis","dna"])
@@ -70,14 +71,6 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  </g>)}
  {!meiosis?<g><path d="M90 311 H470" stroke="#94a3b8" strokeWidth="2"/>{["Interfase","Profase","Metafase","Anafase","Telofase"].map((s,i)=><g key={s}>{label(s,90+i*95,299,10,stage===i?"#326b57":ink,90,stage===i?700:400)}<circle cx={90+i*95} cy="311" r={stage===i?6:3} fill={stage===i?"#16a34a":"#94a3b8"}/></g>)}</g>:label(count+" "+(count===1?"célula diploide":"células haploides"),280,292,13,ink,500)}
  {footer(meiosis?"Ejemplo 2n = 4 · no representa todas las fases ni recombinación":"Tres cromosomas ilustrativos · etapas sin escala temporal")}</g>}
- const osmosis=()=>{const sign=Math.sign(b-a),shift=sign*c*26
- return <g>{title("Ósmosis · "+osmoticDirection(a,b))}
- <rect x="65" y="74" width="430" height="226" rx="18" fill="#f8fcfc" stroke="#789b9e" strokeWidth="2"/>
- <path d={`M66 ${114+shift} Q172 ${109+shift} 278 ${114+shift} V298 H66Z M282 ${114-shift} Q388 ${109-shift} 494 ${114-shift} V298 H282Z`} fill={paint("water")} opacity=".8"/>
- {Array.from({length:20},(_,i)=><g key={i}><path d={`M270 ${81+i*11} l9 3 M290 ${81+i*11} l-9 3`} stroke="#806f9f" strokeWidth="2"/><circle cx="268" cy={81+i*11} r="5" fill={paint("chromosome")}/><circle cx="292" cy={81+i*11} r="5" fill={paint("chromosome")}/></g>)}
- {[a,b].map((n,k)=>Array.from({length:n},(_,j)=><g key={k+"-"+j}><circle cx={100+k*215+j%4*40} cy={164+Math.floor(j/4)*43} r="8" fill={paint("chromosome")} stroke="#6d4e9d"/><circle cx={98+k*215+j%4*40} cy={162+Math.floor(j/4)*43} r="2" fill="#fff" opacity=".55"/></g>))}
- {Array.from({length:22},(_,i)=>{const t=(i/22+c*.68)%1,x=sign===0?86+(i*59)%389:280+sign*(t-.5)*370,y=182+(i*19)%98;return <g key={i}><circle cx={x} cy={y} r="3.8" fill="#167fa8" opacity=".8"/><circle cx={x-2.8} cy={y-3} r="1.8" fill="#f4feff"/><circle cx={x+2.8} cy={y-3} r="1.8" fill="#f4feff"/></g>})}
- {sign===0?<g><path d="M237 141 H321 l-10 -6 m10 6 -10 6 M321 157 H237 l10 -6 m-10 6 10 6" fill="none" stroke="#075985" strokeWidth="2.5"/></g>:<g transform={`translate(280 147) scale(${sign} 1)`}><path d="M-49 0 H49 l-12 -8 m12 8 -12 8" fill="none" stroke="#075985" strokeWidth="3" strokeLinecap="round"/></g>}
- {label("Interior · "+a,170,98,13,ink,180)}{label("Exterior · "+b,390,98,13,ink,180)}{label("Soluto retenido",173,315,12,"#6d4e9d",160)}{label("Agua permeable",390,315,12,"#075985",160)}{footer("Bicapa esquemática y niveles ilustrativos · no calcula equilibrio osmótico")}</g>}
+ const osmosis=()=><OsmosisScene model={m} uid={uid}/>
  return <g data-biology-atlas={m.type}>{defs}{m.type==="cell"?cell():m.type==="dna"?dna():m.type==="mitosis"||m.type==="meiosis"?division():osmosis()}</g>
 }

@@ -17,7 +17,7 @@ import { cardiacCycle, respiratoryCycle } from "../components/whiteboard/cardior
 import { neuralState } from "../components/whiteboard/NeuralSignalingScene"
 import { inheritanceSummary,simulateInheritance,normalizeInheritanceLab,inheritanceCSV } from "../components/whiteboard/inheritance-lab"
 import { divisionProgress, divisionFrame } from "../components/whiteboard/CellDivisionScene"
-import { organelles, projectedEllipsoid } from "../components/whiteboard/SpatialCellAtlas"
+import { organelles, projectedEllipsoid, wallContour } from "../components/whiteboard/SpatialCellAtlas"
 import { PanelSection, PanelAction, PlaybackControls } from "../components/whiteboard/PanelControls"
 import { sciencePanelGroups } from "../components/whiteboard/panel-catalog"
 import { EditableGraphArt } from "../components/whiteboard/GraphWorkspace"
@@ -275,9 +275,13 @@ assert.equal(motionScale(2,1),70)
 assert.equal(reactionScale(4,3),4)
 assert.equal(reactionScale(10,1),10)
 close(refractionArc(90,50,"incident").x,230)
-// The embedded WebP data is binary, not SVG geometry. Exclude only the two
+import {chloroplastImage,mitochondrionImage} from "../components/whiteboard/metabolism-assets"
+import {osmoticFrame} from "../components/whiteboard/OsmosisScene"
+import {photosynthesisState} from "../components/whiteboard/MetabolismScene"
+import {orbitCell} from "../components/whiteboard/smart-math"
+// The embedded WebP data is binary, not SVG geometry. Exclude only the
 // known, separately SHA-256-verified assets from text-based geometry checks.
-const geometryMarkup=(markup:string)=>Object.values(anatomyRenderAssets).reduce((s,asset)=>s.split(asset).join("[anatomy-webp]"),markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]"))
+const geometryMarkup=(markup:string)=>[chloroplastImage,mitochondrionImage,...Object.values(anatomyRenderAssets)].reduce((s,asset)=>s.split(asset).join("[anatomy-webp]"),markup.split(animalCellImage).join("[animal-webp]").split(plantCellImage).join("[plant-webp]"))
 assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><path d="MNaN 0"/>').includes("NaN"),true)
 assert.equal(geometryMarkup('<image href="'+plantCellImage+'"/><path d="M0 Infinity"/>').includes("Infinity"),true)
 assert.equal(geometryMarkup('<image href="'+animalCellImage+'"/><image href="'+plantCellImage+'"/>').match(/NaN|Infinity/),null)
@@ -844,3 +848,37 @@ for(const kind of ["mitosis","meiosis"]){
  }
 }
 console.log("[division-visual] 17 named phase states, dynamic anchors, bounded zoom and preserved progress")
+
+for(const [image,sha] of [[chloroplastImage,"791ff0e79701f818c76b8d11602fefdbc89bbb8f47979b31d52abced475d14d4"],[mitochondrionImage,"3221815747d3f8c6489554af17fb29afe0f793dbcd33570e6ca34c16a6fcd516"]] as const){
+ assert.equal(hashCellAsset("sha256").update(Buffer.from(image.split(",")[1],"base64")).digest("hex"),sha)
+}
+for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(const t of [0,.25,.5,.75,1]){
+ const volumes=osmoticFrame(a,b,t)
+ assert(Math.abs(volumes.inside+volumes.outside-2)<1e-10)
+ assert.equal(Math.sign(a/volumes.inside-b/volumes.outside),Math.sign(a-b))
+ if(t>0)assert.equal(Math.sign(volumes.inside-1),Math.sign(a-b))
+}
+for(let yaw=-180;yaw<=180;yaw+=15)for(let pitch=-75;pitch<=75;pitch+=15){
+ const wall=wallContour(yaw,pitch)
+ const scale=Math.min(86,...wall.map(([,y])=>125/Math.max(.01,Math.abs(y))))
+ assert(wall.every(([x,y])=>Math.abs(x*scale)<163&&Math.abs(y*scale)<126))
+}
+const biologyTemplate=(kind:string)=>scienceTemplates.find(([k])=>k===kind)![2]
+for(const key of ["a","b","c"]){
+ const m={...biologyTemplate("photosynthesis"),[key]:0}
+ assert.equal(photosynthesisState(m.a,m.b,m.c,1).rate,0)
+ assert(render(m,"dark").includes('data-active="false"'))
+}
+for(const key of ["a","b"])assert(render({...biologyTemplate("respiration"),[key]:0},"no-reactant").includes('data-active="false"'))
+for(const a of [0,1]){
+ const model={...spatialCell,a,b:175,c:0}
+ const rotated=orbitCell(model,20,-200,560,350)
+ assert.equal(rotated.b,-165);assert.equal(rotated.c,75)
+ assert.deepEqual(rotated,orbitCell(model,40,-400,1120,700))
+ assert.deepEqual(normalizeMath(rotated),rotated)
+ const html=render(model,"drag")
+ assert(html.includes("data-cell-orbit")&&!html.includes("Girar modelo"))
+ for(const point of biologyPoints(model))assert(html.includes(point.title))
+ for(const c of [0,1])assert(render({...animalTemplate,a,c},"zoom").includes("data-cell-zoom"))
+}
+console.log("[cell-lab] embedded organelles, 605 osmotic states, limiting inputs, scaled orbit, sidebar and zoom")

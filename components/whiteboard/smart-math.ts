@@ -119,6 +119,14 @@ export function vectorLayout(m:MathModel,w:number,h:number){
  const r=vectorResult(m),range=Math.max(4,Math.abs(m.a),Math.abs(m.b),Math.abs(r.x),Math.abs(r.y))+1
  return {ox:w/2,oy:36+(h-65)/2,scale:Math.min(w-40,h-65)/(2*range)}
 }
+// Measure from pointer-down in scene units to avoid jumps on scaled boards.
+export function orbitCell(m:MathModel,dx:number,dy:number,width:number,height:number){
+ const scale=Math.min(width/560,height/350)
+ if(m.type!=="cell-space"||scale<=0)return m
+ const yaw=m.b+dx/scale
+ const b=((yaw+180)%360+360)%360-180
+ return normalizeMath({...m,b,c:m.c-dy/scale*.7})??m
+}
 export function mathHandles(m:MathModel,w:number,h:number):MathHandle[]{
  if(scienceDefinition(m.type))return scienceHandles(m,w,h)
  if(m.points&&constructionKinds.includes(m.type as ConstructionKind)){return m.points.slice(0,m.type==="ruler"||m.type==="compass"?2:3).map((p,i)=>({...constructionToCanvas(p,w,h),key:"construction-"+i,label:"Punto "+String.fromCharCode(65+i)}))}
