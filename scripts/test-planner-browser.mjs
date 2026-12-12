@@ -19,7 +19,7 @@ const stubs={
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
  "@/lib/supabase/client":'export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:"fixture-user"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})}}}',
  "@/components/ai/TrainingFeedback":'export default function Feedback(){return null}',
- "@/lib/clean-class-planning-pdf":'export async function exportCleanClassPlanningPdf(){}',
+ "@/lib/clean-class-planning-pdf":'export async function exportCleanClassPlanningPdf(){};export async function exportCleanResourcePdf(){}',
  "@/lib/school-planning-pdf":'export async function exportSchoolPlanningPdf(){}',
  "@/lib/parvularia-planning-pdf":'export async function exportParvulariaPlanningPdf(){}',
  "@/components/educador/SchoolPlanningPreview":'export default function Preview(){return null}',
