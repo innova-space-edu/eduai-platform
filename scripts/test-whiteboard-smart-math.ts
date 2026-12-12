@@ -1055,8 +1055,11 @@ console.log("[meiosis] 2002 marker views, both exchanged tips retained through b
  for(const p of biologyPoints(m)){
   const zoom={...m,digestiveFocus:p.id}
   const marker=biologyPoints(zoom).find(q=>q.id===p.id)!
-  assert.equal(marker.x,166)
-  assert.equal(marker.y,181)
+  assert.deepEqual(marker,p)
+  assert.deepEqual(biologyPoints(zoom),biologyPoints(m))
+  const detail=render(zoom,"digest-"+p.id)
+  assert(detail.includes('data-organ="'+p.id+'"')&&detail.includes('data-digest-flow="meal"'))
+  assert(detail.includes('data-digest-section="'+p.id+'"'))
   assert(render(zoom,"digest-"+p.id).includes('data-digest-zoom="back"'))
  }
 }

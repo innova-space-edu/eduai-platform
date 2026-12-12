@@ -34,13 +34,17 @@ export function demonstrationPercent(base:MathModel,frame:MathModel){
 export const extendedBiologyKinds=new Set(["heart","lung","neuron","digestion","heart-space"])
 export function biologyPlaybackDuration(seconds:number){return Math.min(60,Math.max(5,Number.isFinite(seconds)?seconds:15))*1000}
 export const digestiveBeats=[0,.44,1.53,2.4,3.44,3.61,3.94,4]
+// Give the long intestinal path more screen time than the short exit.
+const digestiveTimes=[0,.14,.29,.48,.72,.79,.93,1]
+export function digestiveProgress(p:number){
+ const step=p>=1?6:digestiveTimes.findIndex(end=>end>p)-1
+ const fraction=(p-digestiveTimes[step])/(digestiveTimes[step+1]-digestiveTimes[step])
+ return digestiveBeats[step]+fraction*(digestiveBeats[step+1]-digestiveBeats[step])
+}
 export function biologyPlaybackFrame(m:MathModel,target:DemoTarget,elapsedMs:number,totalMs:number,speed:number){
  const duration=Math.min(m.type==="digestion"?120000:60000,Math.max(1,totalMs)),elapsed=Math.max(0,Math.min(duration,elapsedMs)),rate=speed===.5||speed===2?speed:1
  if(m.type==="digestion"&&m.bioStyle!=="schematic"){
-  const p=elapsed/duration
-  // Leave time for water absorption and elimination at the end of the path.
-  const beats=digestiveBeats,step=Math.min(6,Math.floor(p*7))
-  return demonstrationFrame(m,target,(beats[step]+(beats[step+1]-beats[step])*(p*7-step))/4)
+  return demonstrationFrame(m,target,digestiveProgress(elapsed/duration)/4)
  }
  const period=m.type==="heart"?60000/m.a*2:m.type==="lung"?60000/m.b:m.type==="heart-space"?1600:m.type==="neuron"?4500:12000
  const progress=elapsed===duration?1:((elapsed*rate)%period)/period
