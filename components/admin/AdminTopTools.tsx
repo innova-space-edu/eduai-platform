@@ -41,7 +41,7 @@ type NavigationReport = {
   agentRows: AgentRow[]
 }
 
-export default function AdminTopTools() {
+export default function AdminTopTools({ initialReport }: { initialReport?: NavigationReport | null }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [section, setSection] = useState<"modules" | "agents">("modules")
@@ -80,7 +80,7 @@ export default function AdminTopTools() {
   if (!visible) return null
 
   async function loadNavigation() {
-    if (loading || report) return
+    if (loading || report || initialReport) return
     setLoading(true)
     setError("")
     try {
@@ -100,7 +100,8 @@ export default function AdminTopTools() {
 
   function openNavigator() {
     setOpen(true)
-    void loadNavigation()
+    if (initialReport) setReport(initialReport)
+    else void loadNavigation()
   }
 
   function agentHref(agent: AgentRow) {
@@ -108,49 +109,49 @@ export default function AdminTopTools() {
     return module?.href || "/agentes"
   }
 
-  const buttonClass = "inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border px-2.5 text-[11px] font-semibold shadow-sm transition hover:-translate-y-0.5"
+  const buttonClass = "inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-violet-50 hover:text-violet-700"
 
   return (
     <>
-      <div className="fixed right-[205px] top-[11px] z-[70] hidden items-center gap-1.5 lg:flex print:hidden">
+      <div className="flex flex-wrap items-center gap-2 print:hidden">
         <button
           type="button"
           onClick={openNavigator}
-          className={`${buttonClass} border-violet-500/25 bg-app/95 text-violet-600 hover:border-violet-500/50`}
+          className={buttonClass}
           title="Abrir módulos y agentes"
         >
           <Layers3 size={14} />
-          <span className="hidden xl:inline">Módulos/agentes</span>
+          <span >Módulos/agentes</span>
         </button>
 
         <Link
           href="/admin/reporte/anonimo"
-          className={`${buttonClass} border-emerald-500/25 bg-app/95 text-emerald-600 hover:border-emerald-500/50`}
+          className={buttonClass}
           title="Reporte anónimo PDF/Excel"
         >
           <span className="relative">
             <FileSpreadsheet size={14} />
             <ShieldCheck size={8} className="absolute -bottom-1 -right-1" />
           </span>
-          <span className="hidden xl:inline">Reporte anónimo</span>
+          <span >Reporte anónimo</span>
         </Link>
 
         <Link
           href="/admin/model-lab"
-          className={`${buttonClass} border-cyan-500/25 bg-slate-950 text-cyan-100 hover:border-cyan-400/50`}
+          className={buttonClass}
           title="AI Model Lab"
         >
-          <Cpu size={14} className="text-cyan-300" />
-          <span className="hidden xl:inline">AI Model Lab</span>
+          <Cpu size={14} className="text-violet-600" />
+          <span >AI Model Lab</span>
         </Link>
 
         <Link
           href="/soporte"
-          className={`${buttonClass} border-blue-500/25 bg-app/95 text-blue-600 hover:border-blue-500/50`}
+          className={buttonClass}
           title="Crear o revisar reportes de soporte"
         >
           <MessageSquareWarning size={14} />
-          <span className="hidden xl:inline">Reporte</span>
+          <span>Crear reporte</span>
         </Link>
       </div>
 
