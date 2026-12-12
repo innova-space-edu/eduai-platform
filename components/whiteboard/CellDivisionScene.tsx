@@ -2,6 +2,8 @@ import React from "react"
 import type { MathModel } from "./smart-math"
 import { SceneText } from "./model-visuals"
 import {
+  mitoticPosition,
+  unwind,
   divisionProgress,
   divisionFrame,
   divisionPhases,
@@ -143,6 +145,94 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       ))}
     </g>
   )
+  const cytoplasm = () => (
+    <g>
+      {Array.from({ length: detail ? 112 : 76 }, (_, i) => {
+        const a = i * 2.39996 + 0.018 * Math.sin(p * 5 + i),
+          r = 0.61 + (0.32 * ((i * 37) % 97)) / 97
+        return (
+          <circle
+            key={i}
+            cx={132 * r * Math.cos(a)}
+            cy={95 * r * Math.sin(a)}
+            r={0.55 + (i % 4) * 0.35}
+            fill={i % 3 ? "#147882" : "#ffffff"}
+            opacity=".32"
+          />
+        )
+      })}
+      {[-1, 1].flatMap((k) =>
+        [-1, 1].map((j) => {
+          const shift = smooth((p - 1) / 1.8)
+          return (
+            <g
+              key={k + "," + j}
+              transform={`translate(${k * (76 - 22 * shift)} ${j * (54 + 15 * shift + 2 * Math.sin(p * 4 + k * j))}) rotate(${-k * j * 31})`}
+            >
+              <path d="M-14 0C-14-10 12-10 14-1S6 4 0 5S-13 9-14 0" fill={paint("mito")} stroke="#ad5626" />
+              <path
+                d="M-11 1Q-8 -8 -6 0T-2 -1T2 -1T6 -1T11 0"
+                stroke="#fff3c8"
+                strokeWidth="1.6"
+                fill="none"
+              />
+            </g>
+          )
+        }),
+      )}
+      {[-1, 1].map((k) => (
+        <g
+          key={k}
+          transform={`translate(${k * 93} ${k * 26}) rotate(-57)`}
+          opacity={0.89 * (1 - smooth((p - 1) / 0.65))}
+        >
+          {[0, 1, 2, 3, 4].map((j) => (
+            <path
+              key={j}
+              d={`M-15 ${j * 4} q10 -8 19 -4 t12 -1`}
+              stroke="#23809a"
+              strokeWidth="2.6"
+              fill="none"
+              strokeLinecap="round"
+            />
+          ))}
+        </g>
+      ))}
+    </g>
+  )
+  // Each chromosome uncoils around its own moving centromere.
+  const fiber = (x: number, y: number, i: number, amount: number, daughter: boolean) => {
+    const color = i % 2 ? "#185990" : "#6d2497",
+      size = daughter ? 0.56 : 0.88
+    const strand = Array.from({ length: 61 }, (_, j) => {
+      const a = (j * Math.PI) / 15,
+        r = Math.sin(a / 4)
+      const dx = r * (21 * Math.sin(a * 2) + 8 * Math.sin(a * 5 + i))
+      const dy = r * (11 * Math.sin(a * 3 + i) + 7 * Math.cos(a * 1.5 + p * 2 + i))
+      return (j ? "L" : "M") + dx.toFixed(1) + " " + dy.toFixed(1)
+    }).join("")
+    return (
+      <g
+        transform={`translate(${x} ${y}) scale(${size * (0.2 + 0.8 * amount)})`}
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={amount}
+      >
+        <path d={strand} stroke={color} strokeWidth="2.4" />
+        <path d={strand} stroke="#f4e9ff" strokeWidth=".8" opacity=".7" transform="translate(0 -.55)" />
+        {!daughter && (
+          <path
+            d={strand}
+            stroke={color}
+            strokeWidth="1.4"
+            opacity={f.replication * 0.76}
+            transform="translate(1 3)"
+          />
+        )}
+      </g>
+    )
+  }
   const shell = (rx: number, ry: number, split: number, axis: number, key: string) => {
     const d = cleavageContour(rx, ry, split, axis)
     return (
@@ -176,7 +266,29 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
         strokeWidth="1.6"
       />
       <ellipse cx={x} cy={y} rx={rx - 3} ry={ry - 3} fill="none" stroke="#f6dfff" strokeWidth="1.4" />
-      <ellipse cx={x + rx * 0.28} cy={y - ry * 0.24} rx={rx * 0.18} ry={ry * 0.18} fill={paint("purple")} />
+      {!mei &&
+        Array.from({ length: 28 }, (_, i) => {
+          const a = (i * Math.PI) / 14
+          return (
+            <circle
+              key={i}
+              cx={x + (rx - 1.5) * Math.cos(a)}
+              cy={y + (ry - 1.5) * Math.sin(a)}
+              r=".96"
+              fill="#653687"
+              stroke="white"
+              strokeWidth=".4"
+            />
+          )
+        })}
+      <ellipse
+        opacity={mei ? 1 : 1 - f.condensation + unwind(f)}
+        cx={x + rx * (mei ? 0.28 : 0.05)}
+        cy={y - ry * (mei ? 0.24 : 0.12)}
+        rx={rx * 0.18}
+        ry={ry * 0.18}
+        fill={paint("purple")}
+      />
     </g>
   )
   const chromatid = (
@@ -234,7 +346,7 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       scale = second ? lerp(0.72, 0.79, turn) : 1
     const n = second ? 2 : 4,
       dup = (mei && !second) || sep === 0,
-      cond = second ? 1 : f.condensation,
+      cond = second ? 1 : mei ? f.condensation : f.condensation * (1 - unwind(f)),
       sp = f.spindle
     const pos = Array.from({ length: n }, (_, i) => {
       const pair = Math.floor(i / 2),
@@ -252,7 +364,23 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
         y: lerp(initialY, alignedY, f.alignment),
       }
     })
-    const targets = pos.flatMap((q) => {
+    const targets = pos.flatMap<{
+      x: number
+      y: number
+      k: number
+      duplicated: boolean
+      color: string
+      len: number
+      tip?: string
+    }>((q) => {
+      if (!mei)
+        return (sep === 0 ? [0] : [-1, 1]).map((k) => ({
+          ...q,
+          ...mitoticPosition(f, q.i, k),
+          k,
+          duplicated: k === 0,
+          tip: undefined,
+        }))
       const i = q.i,
         homolog = i % 2,
         tip =
@@ -294,9 +422,12 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
                 <path d={cleavageContour(rx, ry, split, second ? 17 : 18)} />
               </clipPath>
             </defs>
-            <g clipPath={"url(#" + uid + "-division-clip-" + group + ")"} opacity={1 - split}>
+            <g
+              clipPath={"url(#" + uid + "-division-clip-" + group + ")"}
+              opacity={mei ? 1 - split : 1 - smooth((split - 0.42) / 0.5)}
+            >
               <g transform={second ? "rotate(-90)" : undefined}>
-                {organelles(second ? ry : rx, second ? rx : ry, group)}
+                {mei ? organelles(second ? ry : rx, second ? rx : ry, group) : cytoplasm()}
               </g>
             </g>
             {second ? (
@@ -315,7 +446,11 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
               data-division-daughter={i}
             >
               {shell(second ? 45 : 70, second ? 60 : 84, 0, 0, "daughter")}
-              {organelles(second ? 45 : 70, second ? 60 : 84, i + group)}
+              {mei ? (
+                organelles(second ? 45 : 70, second ? 60 : 84, i + group)
+              ) : (
+                <g transform="scale(.53 .88)">{cytoplasm()}</g>
+              )}
               {nucleus(0, 0, second ? 29 : 42, second ? 37 : 47, 1, "daughter-nucleus")}
             </g>
           ))}
@@ -325,13 +460,20 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
             nucleus(
               k * axis,
               0,
-              second ? 29 : 40,
+              second ? 29 : mei ? 40 : 42,
               second ? 37 : 47,
               f.reform * (1 - smooth((split - 0.62) / 0.38)),
               "reform" + k,
             ),
           )}
-        {cond < 1 && (
+        {!mei && cond < 1 && (
+          <g data-division-chromatin="true">
+            {targets.map((q, i) => (
+              <g key={i}>{fiber(q.x, q.y, sep ? Math.floor(i / 2) : i, 1 - cond, sep > 0)}</g>
+            ))}
+          </g>
+        )}
+        {mei && cond < 1 && (
           <g opacity={1 - cond} data-division-chromatin="true">
             {Array.from({ length: 24 }, (_, i) => {
               const a = i * 2.39996,
@@ -382,7 +524,7 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
                       key={i}
                       d={`M${k * (rx - 13)} 0 Q${lerp(k * (rx - 13), q.x, 0.55)} ${q.y * 0.8} ${q.x} ${q.y}`}
                       stroke="#b67917"
-                      strokeWidth="1.9"
+                      strokeWidth={mei ? 1.9 : 1.55}
                       fill="none"
                     />
                   ))}
@@ -404,8 +546,8 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
             {chromatid(
               q.x,
               q.y,
-              q.len * scale * (1 - 0.28 * f.reform),
-              q.duplicated ? -1 : q.k || 1,
+              q.len * scale * (1 - 0.28 * (mei ? f.reform : sep)),
+              q.duplicated ? -1 : mei ? q.k || 1 : q.k * (1 - 2 * smooth(sep / 0.28)),
               q.color,
               q.duplicated ? undefined : q.tip,
               second ? -90 * (1 - turn) : 0,
@@ -416,7 +558,7 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
               chromatid(
                 q.x,
                 q.y,
-                q.len * scale * (1 - 0.28 * f.reform),
+                q.len * scale * (1 - 0.28 * (mei ? f.reform : sep)),
                 1,
                 q.color,
                 q.tip,
@@ -484,10 +626,25 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
         stroke="#bfded8"
       />
       <rect x="364" y="49" width="178" height="31" rx="6" fill="#dbf4ec" />
-      {label(focus ? focus.title : "¿Qué está ocurriendo?", 453, 68, 12, "#185d50", 170, 700)}
+      {label(
+        focus ? focus.title : "¿Qué está ocurriendo?",
+        focus ? 442 : 453,
+        68,
+        12,
+        "#185d50",
+        focus ? 147 : 170,
+        700,
+      )}
       {wrap(info, 28).map((s, i) => (
         <g key={i}>{label(s, 453, 97 + i * 13, 11, "#243b42", 176)}</g>
       ))}
+      {!mei && (
+        <g>
+          {label("Etapa " + (f.stage + 1) + " de 7", 453, 141, 9, "#276860", 150, 600)}
+          <rect x="376" y="148" width="154" height="3" rx="1.5" fill="#d8eee9" />
+          <rect x="376" y="148" width={154 * f.t} height="3" rx="1.5" fill="#198574" />
+        </g>
+      )}
       <path d="M369 160H537" stroke="#dbe7e5" />
       {label("DATO CLAVE", 453, 174, 9, "#21756b", 170, 700)}
       {wrap(extra, 30).map((s, i) => (

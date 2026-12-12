@@ -957,3 +957,23 @@ for(const key of ["a","b","c","none"])for(const stage of [0,1,2]){
  assert.equal(normalizeMath(m)?.calvinDetail,undefined)
 }
 console.log("[calvin] 301 timeline positions, 12 phase/resource states, balance and transient zoom")
+
+import {mitoticPosition} from "../components/whiteboard/division-timeline"
+for(let step=0;step<=400;step++){
+ const progress=step/100, frame=divisionFrame("mitosis",progress)
+ const left=mitoticPosition(frame,1,-1)
+ for(const c of [0,1]){
+  const model={...mit,a:Math.floor(progress),b:progress%1,c}
+  const anchors=divisionPoints(model)
+  const marker=anchors.find(q=>q.id==="division-chromosomes")!
+  const [x,y,w,h]=divisionCamera(model), scale=Math.min(336/w,239/h)
+  assert(Math.abs(marker.x-(180+(168+left.x-x-w/2)*scale))<1e-6)
+  assert(Math.abs(marker.y-(162.5+(119+left.y-y-h/2)*scale))<1e-6)
+  for(const a of anchors)for(const b of anchors)if(a!==b)assert(Math.hypot(a.x-b.x,a.y-b.y)>=19)
+ }
+ if(progress>=2.25)for(let i=0;i<4;i++){
+  const l=mitoticPosition(frame,i,-1),r=mitoticPosition(frame,i,1)
+  assert(l.x===-r.x&&l.y===r.y)
+ }
+}
+console.log("[mitosis] 802 views with aligned markers and mirrored segregation")
