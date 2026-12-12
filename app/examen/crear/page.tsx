@@ -11,7 +11,7 @@ import CourseAssignmentPicker from "@/components/exam/CourseAssignmentPicker";
 import { cleanCourses } from "@/lib/exam/course-assignment.mjs";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { getAvailableAsignaturas, getCurriculumVerification, getParvulariaNucleoItems, type NivelKey, type OA } from "@/lib/mineduc-oa";
+import { getOAs, getAvailableAsignaturas, getCurriculumVerification, getParvulariaNucleoItems, type NivelKey, type OA } from "@/lib/mineduc-oa";
 import {
   THEME_VARS,
   THEME_LABELS,
@@ -819,8 +819,6 @@ export default function CrearExamenPage() {
         if (q.type === "multiple_choice")
           return {
             type: q.type,
-            oaCodes: q.oaCodes || [],
-            pedagogicalMode: q.pedagogicalMode,
             question: q.question,
             imageUrl: q.imageUrl || "",
             options: q.options,
@@ -834,8 +832,6 @@ export default function CrearExamenPage() {
         if (q.type === "mixed_choice_development")
           return {
             type: q.type,
-            oaCodes: q.oaCodes || [],
-            pedagogicalMode: q.pedagogicalMode,
             question: q.question,
             imageUrl: q.imageUrl || "",
             options: q.options,
@@ -858,8 +854,6 @@ export default function CrearExamenPage() {
         if (q.type === "true_false")
           return {
             type: q.type,
-            oaCodes: q.oaCodes || [],
-            pedagogicalMode: q.pedagogicalMode,
             question: q.question,
             imageUrl: q.imageUrl || "",
             correctAnswer: q.correctAnswer,
@@ -872,8 +866,6 @@ export default function CrearExamenPage() {
           };
         return {
           type: q.type,
-            oaCodes: q.oaCodes || [],
-            pedagogicalMode: q.pedagogicalMode,
           question: q.question,
           imageUrl: q.imageUrl || "",
           modelAnswer: (q as DevelopmentQuestion).modelAnswer || "",
