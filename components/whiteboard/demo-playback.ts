@@ -2,20 +2,25 @@ import type { MathModel } from "./smart-math"
 import { scienceDefinition, normalizeScience } from "./science-models"
 export type DemoTarget={key:"a"|"b"|"c"|"d";from:number;to:number}
 export function demonstrationTarget(m:MathModel):DemoTarget|null{
+ if(m.type==="punnett"&&m.bioStyle!=="schematic")return {key:"d",from:0,to:1}
  return m.type==="secant"?{key:"b",from:2,to:.05}:m.type==="integral"?{key:"d",from:0,to:m.d}:m.type==="transform"?{key:"a",from:1,to:m.a}:m.type==="oblique"?{key:"b",from:-1,to:1}:m.type==="pythagoras"?{key:"c",from:0,to:1}:scienceDefinition(m.type)?.animation||null
 }
 const continuous=(m:MathModel)=>(m.type==="mitosis"||m.type==="meiosis"||m.type==="digestion")&&m.bioStyle!=="schematic"
 export function demonstrationFrame(m:MathModel,target:DemoTarget,progress:number):MathModel{
  const p=Math.max(0,Math.min(1,Number.isFinite(progress)?progress:0))
+ if(m.bioStyle!=="schematic"&&(m.type==="mitosis"||m.type==="meiosis")){
+  const progress=target.from+(target.to-target.from)*p
+  return {...m,a:Math.floor(progress),b:progress-Math.floor(progress)}
+ }
  const value=p===0?target.from:p===1?target.to:Math.round((target.from+(target.to-target.from)*p)*100)/100
  const next=continuous(m)?{...m,a:Math.floor(value),b:value-Math.floor(value)}:{...m,[target.key]:value}
  // Preview frames are ephemeral. Keep sub-step motion between slider ticks.
- if(m.bioStyle!=="schematic"&&["cell-space","osmosis","photosynthesis","respiration"].includes(m.type))return {...next,[target.key]:target.from+(target.to-target.from)*p}
+ if(m.bioStyle!=="schematic"&&["punnett","dna","cell-space","osmosis","photosynthesis","respiration"].includes(m.type))return {...next,[target.key]:target.from+(target.to-target.from)*p}
  const values=normalizeScience(m.type,next)
  return values?{...next,...values}:next
 }
 export function demonstrationDuration(m:MathModel,speed:number){
- const base=continuous(m)?(m.type==="meiosis"?48000:m.type==="mitosis"?30000:14000):m.type==="heart"?Math.max(1600,60000/m.a*3):m.type==="lung"?Math.max(2000,60000/m.b):scienceDefinition(m.type)?8000:2400
+ const base=m.type==="punnett"?12000:continuous(m)?(m.type==="meiosis"?48000:m.type==="mitosis"?30000:14000):m.type==="heart"?Math.max(1600,60000/m.a*3):m.type==="lung"?Math.max(2000,60000/m.b):scienceDefinition(m.type)?8000:2400
  return Math.min(60000,base/(speed===.5||speed===1||speed===2?speed:1))
 }
 export function demonstrationPercent(base:MathModel,frame:MathModel){

@@ -456,8 +456,9 @@ export default function WhiteboardMathStudio() {
     const target=demonstrationTarget(model)
     if(!target)return
     if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){setMathDemo({id:objectId,model:demonstrationFrame(model,target,1)});demoProgress.current=1;setDemoPlaying(false);return}
+    const fluid=["photosynthesis","mitosis","meiosis","punnett","dna"].includes(model.type)
     const extended=extendedBiologyKinds.has(model.type),duration=extended?biologyPlaybackDuration(bioDuration):demonstrationDuration(model,demoSpeed),offset=resume&&demoProgress.current<1?demoProgress.current:0,start=performance.now()-offset*duration;let last=0;setDemoPlaying(true)
-    const tick=(now:number)=>{const t=Math.max(0,Math.min(1,(now-start)/duration));demoProgress.current=t;if(now-last>=(extended?25:45)||t===1){last=now;setMathDemo({id:objectId,model:extended?biologyPlaybackFrame(model,target,t*duration,duration,demoSpeed):demonstrationFrame(model,target,t),percent:Math.round(t*100)})}if(t<1)demoFrame.current=requestAnimationFrame(tick);else {demoFrame.current=null;setDemoPlaying(false)}}
+    const tick=(now:number)=>{const t=Math.max(0,Math.min(1,(now-start)/duration));demoProgress.current=t;if(now-last>=(fluid?24:extended?25:45)||t===1){last=now;setMathDemo({id:objectId,model:extended?biologyPlaybackFrame(model,target,t*duration,duration,demoSpeed):demonstrationFrame(model,target,t),percent:Math.round(t*100)})}if(t<1)demoFrame.current=requestAnimationFrame(tick);else {demoFrame.current=null;setDemoPlaying(false)}}
     demoFrame.current=requestAnimationFrame(tick)
   }
   useEffect(()=>{setFoldPreview(null);return()=>{if(animationFrame.current!==null){cancelAnimationFrame(animationFrame.current);animationFrame.current=null}}},[page.id])
@@ -754,9 +755,15 @@ export default function WhiteboardMathStudio() {
       if(interaction.mode==="math-handle"||interaction.mode==="vertex"){
         const original=interaction.item,pos=absolutePosition(original),local={x:p.x-pos.x,y:p.y-pos.y}
         if(original.kind==="math"&&interaction.mode==="math-handle"){
-          noHistory(current=>({...current,blocks:current.blocks.map(b=>b.id===original.id&&b.kind==="math"?{...b,model:interaction.handle==="cell-orbit"
-            ? orbitCell(original.model,p.x-interaction.start.x,p.y-interaction.start.y,b.width,b.height)
-            : dragMathHandle(b.model,interaction.handle||"",local,b.width,b.height)}:b)}))
+          const dx=p.x-interaction.start.x,dy=p.y-interaction.start.y
+          const start=original.model
+          const orbit=interaction.handle!=="biology-orbit"?null:
+            start.type==="dna"
+              ? normalizeMath({...start,b:((start.b+dx/Math.min(original.width/560,original.height/350))%360+360)%360})
+              : orbitCell(start,dx,dy,original.width,original.height)
+          noHistory(current=>({...current,blocks:current.blocks.map(b=>b.id===original.id&&b.kind==="math"
+            ? {...b,model:orbit??dragMathHandle(b.model,interaction.handle||"",local,b.width,b.height)}
+            : b)}))
         }else if(original.kind==="shape"&&original.sketchPoints&&interaction.mode==="vertex"){
           const angle=-original.rotationZ*Math.PI/180,cx=original.width/2,cy=original.height/2,dx=local.x-cx,dy=local.y-cy
           const x=Math.max(0,Math.min(1,(cx+dx*Math.cos(angle)-dy*Math.sin(angle))/original.width)),y=Math.max(0,Math.min(1,(cy+dx*Math.sin(angle)+dy*Math.cos(angle))/original.height))
@@ -965,9 +972,9 @@ export default function WhiteboardMathStudio() {
       toggleCellZoom(item)
       return
     }
-    const divisionTarget=e.target instanceof Element?e.target.closest("[data-division-jump],[data-division-action]"):null;if(divisionTarget&&item.kind==="math"&&isDivision(item.model)&&selected?.id===item.id){e.stopPropagation();const jump=divisionTarget.getAttribute("data-division-jump");divisionAction(item,jump!==null?"jump":divisionTarget.getAttribute("data-division-action")||"",jump!==null?Number(jump):undefined);return}}const action=e.target instanceof Element?e.target.closest("[data-skeletal-action]")?.getAttribute("data-skeletal-action"):null;if(action&&item.kind==="math"&&skeletalImageMode(item.model)&&selected?.id===item.id&&!classMode&&tool==="select"&&e.button===0){e.stopPropagation();skeletalAction(item,action);return}const target=e.target instanceof Element?e.target.closest("[data-cell-part]"):null,part=target?.getAttribute("data-cell-part");if(part&&item.kind==="math"&&imageCell(item.model)&&selected?.id===item.id&&!classMode&&tool==="select"&&e.button===0){e.stopPropagation();chooseCellPart(item,part);return}if(item.kind==="math"&&item.model.type==="cell-space"&&e.target instanceof Element&&e.target.closest("[data-cell-orbit]")&&tool==="select"&&!classMode){
+    const divisionTarget=e.target instanceof Element?e.target.closest("[data-division-jump],[data-division-action]"):null;if(divisionTarget&&item.kind==="math"&&isDivision(item.model)&&selected?.id===item.id){e.stopPropagation();const jump=divisionTarget.getAttribute("data-division-jump");divisionAction(item,jump!==null?"jump":divisionTarget.getAttribute("data-division-action")||"",jump!==null?Number(jump):undefined);return}}const action=e.target instanceof Element?e.target.closest("[data-skeletal-action]")?.getAttribute("data-skeletal-action"):null;if(action&&item.kind==="math"&&skeletalImageMode(item.model)&&selected?.id===item.id&&!classMode&&tool==="select"&&e.button===0){e.stopPropagation();skeletalAction(item,action);return}const target=e.target instanceof Element?e.target.closest("[data-cell-part]"):null,part=target?.getAttribute("data-cell-part");if(part&&item.kind==="math"&&imageCell(item.model)&&selected?.id===item.id&&!classMode&&tool==="select"&&e.button===0){e.stopPropagation();chooseCellPart(item,part);return}if(item.kind==="math"&&(item.model.type==="cell-space"||item.model.type==="dna")&&e.target instanceof Element&&e.target.closest("[data-cell-orbit],[data-dna-orbit]")&&tool==="select"&&!classMode){
       if(mathDemo?.id===item.id)stopMathDemo()
-      beginItem(e,{...item,model:currentMath!},"math-handle","cell-orbit")
+      beginItem(e,{...item,model:currentMath!},"math-handle","biology-orbit")
       return
     }
     beginItem(e,item,"drag")}} className={interactive?"cursor-move":""}><title>Doble toque, doble clic o Intro para editar propiedades</title><rect width={item.width} height={item.height} fill="transparent"/>{visual}{children.length>0&&<g clipPath={`url(#${clipId})`}>{children.map((child)=>renderItem(child,item))}</g>}</g></g>

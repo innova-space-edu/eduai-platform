@@ -40,12 +40,16 @@ export function divisionFrame(type:string,progress:number){
  return {p,stage,phase,t,second,replication,condensation,alignment:align,separation,split,nuclear,reform,recombined:mei?smooth((p-.25)/.10):0,spindle:(1-nuclear)*(1-reform)}
 }
 export const divisionFrameBox={x:12,y:43,w:336,h:239}
-export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));return m.c!==1?[0,0,336,239] as const:f.second||f.split>.45?[4,8,168,224] as const:[53,35,230,164] as const}
+export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));const t=f.second?1:smooth(f.split)
+ return m.c!==1?[0,0,336,239] as const:[lerp(53,4,t),lerp(35,8,t),lerp(230,168,t),lerp(164,224,t)] as const}
 export function divisionPoints(m:DivisionModel){
  const f=divisionFrame(m.type,divisionProgress(m)),[vx,vy,vw,vh]=divisionCamera(m),box=divisionFrameBox,s=Math.min(box.w/vw,box.h/vh)
  const to=(id:string,title:string,description:string,detail:string,x:number,y:number)=>({id,title,description,detail,x:box.x+(box.w-vw*s)/2+(x-vx)*s,y:box.y+(box.h-vh*s)/2+(y-vy)*s})
- const cx=f.second?88:168,cy=f.second?119:119,dx=f.second?0:80*f.separation,dy=f.second?46*f.separation:0
- const membraneX=f.second?88:f.split>.5?168-80*f.split:168,membraneY=f.second?119-56*f.split-(f.split>.7?43:83):119-(f.split>.5?84:95)
+ const cx=f.second?88:168,cy=f.second?119:119,dx=f.second?0:80*f.separation,dy=f.second?56*f.separation:0
+ // Match the top of the left lobe to the pole of the next vertical division.
+ const t=f.split,blend=smooth((t-.62)/.38)
+ const membraneX=f.second?88:168-lerp((132+18*t)*(.7071-.17*t),80,blend)
+ const membraneY=119-(f.second?84+17*t:lerp(95*(1-.10*t)*(.7071+.293*t),84,blend))
  const points=[to("division-membrane","Membrana plasmática","Delimita la célula y participa en la división del citoplasma.","El surco de segmentación aparece durante la citocinesis.",membraneX,membraneY)]
  if(f.nuclear>.25||f.reform>.25)points.push(to("division-nucleus","Envoltura nuclear","Se desorganiza al comenzar la división y se restablece en telofase.","Delimita el núcleo que contiene el material genético.",cx-dx,cy-dy-23))
  points.push(to("division-chromosomes",f.condensation<.5?"Cromatina":m.type==="meiosis"&&!f.second?"Cromosomas homólogos":"Cromosomas y cromátidas",f.phase.description,f.phase.detail,cx-dx,cy-dy+4))
