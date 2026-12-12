@@ -11,6 +11,7 @@ import {
   Bot,
   BookOpen,
   Check,
+  SquareCheck,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -91,6 +92,13 @@ const CREATE_ACTIONS = [
     hint: "Preguntas, pauta, niveles de logro y retroalimentación",
   },
   {
+    label: "Corregir y revisar",
+    accent: "#6366b5",
+    icon: SquareCheck,
+    prompt: "Quiero revisar y corregir un trabajo. Entrega retroalimentación constructiva, identifica errores y propone mejoras. Material y criterios: ",
+    hint: "Revisa trabajos, entrega retroalimentación y sugerencias",
+  },
+  {
     label: "Crear rúbrica",
     accent: "#b45309",
     icon: FileQuestion,
@@ -129,7 +137,7 @@ function ClawQuickActions({ onAction }: { onAction: (prompt: string) => void }) 
     if (!el) return
     const observer = new ResizeObserver(([entry]) => {
       const width = entry.contentRect.width
-      setVisible(width >= 810 ? 3 : width >= 520 ? 2 : 1)
+      setVisible(width >= 1120 ? 4 : width >= 810 ? 3 : width >= 520 ? 2 : 1)
     })
     observer.observe(el)
     return () => observer.disconnect()
@@ -205,7 +213,7 @@ function ClawQuickActions({ onAction }: { onAction: (prompt: string) => void }) 
                 return (
                   <button key={action.label} type="button" onClick={() => { if (Date.now() - lastSwipe.current > 350) onAction(action.prompt) }}
                     className="claw-refresh-action group flex min-w-0 items-center gap-2.5 rounded-2xl border border-soft bg-card-theme px-2.5 py-2 text-left transition focus-visible:outline-2 focus-visible:outline-violet-500"
-                    style={{ borderColor: action.accent + "24", backgroundImage: "radial-gradient(ellipse at 100% 120%, " + action.accent + "38, transparent 66%), linear-gradient(145deg, #ffffffc9, " + action.accent + "26)" }}>
+                    style={{ borderColor: action.accent + "24", "--claw-action-accent": action.accent } as React.CSSProperties}>
                     <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl" style={{ background: action.accent + "18", color: action.accent }}><Icon size={18} /></div>
                     <div className="min-w-0"><p className="text-xs font-bold leading-tight text-main lg:text-sm">{action.label}</p><p className="mt-0.5 text-[10px] leading-snug text-muted2 lg:text-[11px]">{action.hint}</p></div><span className="claw-action-arrow" aria-hidden="true"><ArrowRight size={16}/></span>
                   </button>
@@ -773,7 +781,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
 
   return (
     <section className="claw-refresh flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-soft bg-card-theme shadow-sm animate-fade-in lg:rounded-[1.75rem] min-[2048px]:rounded-[2.25rem]">
-      <div className="claw-refresh-header flex shrink-0 items-start justify-between gap-2 border-b border-soft px-3 py-3 lg:gap-4 lg:px-5 lg:py-4 min-[2048px]:px-8 min-[2048px]:py-5">
+      <div data-claw-welcome={messages.length === 0 ? "true" : "false"} className="claw-refresh-header flex shrink-0 items-start justify-between gap-2 border-b border-soft px-3 py-3 lg:gap-4 lg:px-5 lg:py-4 min-[2048px]:px-8 min-[2048px]:py-5">
         <div className="flex min-w-0 items-start gap-2 lg:gap-3 min-[2048px]:gap-4">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-lg shadow-blue-500/20 lg:h-10 lg:w-10 lg:rounded-2xl min-[2048px]:h-12 min-[2048px]:w-12">
             <Bot size={18} className="min-[2048px]:h-6 min-[2048px]:w-6" />
@@ -785,7 +793,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
             </p>
           </div>
         </div>
-        {messages.length === 0 && <img src="/claw/mascot-original.svg" alt="" aria-hidden="true" className="claw-hero-bird" />}
+        {messages.length === 0 && <img src="/claw/robot-hero.svg" alt="" aria-hidden="true" width={240} height={114} className="claw-hero-robot" />}
         <span className="hidden rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700 lg:inline-flex min-[2048px]:px-4 min-[2048px]:py-1.5 min-[2048px]:text-xs">
           <span aria-hidden="true" className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500" /> Activo
         </span>
@@ -807,7 +815,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
                   <Link key={item.href} href={item.href} prefetch={false} className="claw-refresh-shortcut inline-flex items-center gap-1.5 rounded-full border border-soft bg-card-theme px-3 py-1.5 text-xs font-medium text-sub focus-visible:outline-2 focus-visible:outline-violet-500"><item.icon size={14} />{item.label}<ArrowRight size={12} /></Link>
                 ))}
               </div>
-              <div className="claw-welcome-art" aria-hidden="true"><img src="/claw/workspace-original.svg" alt="" className="claw-art-original"/></div>
+              <div className="claw-welcome-art" aria-hidden="true"><img src="/claw/robot-workspace.svg" alt="" width={384} height={135} className="claw-art-robot"/></div>
             </div>
           )}
 

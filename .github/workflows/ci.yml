@@ -76,6 +76,18 @@ jobs:
       - name: Whiteboard integrity
         run: npm run test:whiteboard
 
+      - name: Claw robot dashboard browser regression
+        run: node scripts/test-claw-robot-browser.mjs
+
+      - name: Claw robot dashboard evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claw-robot-dashboard-browser
+          path: ${{ runner.temp }}/claw-robot-browser
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Whiteboard browser component regression
         run: node scripts/test-whiteboard-browser.mjs
 
