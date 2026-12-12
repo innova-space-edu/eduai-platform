@@ -163,3 +163,26 @@ export function validateSchoolPlanningWeeks(
   }
   return { valid: true, error: "", expected }
 }
+
+
+// Short chronograms reuse the institutional four-column template, while retaining
+// the short-horizon calendar/session editor. Dates are already validated upstream.
+export function isShortSchoolChronogram(horizon: TiempoPlanificacion) {
+  return horizon==="semanal"||horizon==="quincenal"
+}
+export function buildShortSchoolChronogram(dates:string[],oaIds:string[],unitId?:string):SchoolPlanningWeek[]{
+  const groups=new Map<string,SchoolPlanningWeek>()
+  for(const date of [...new Set(dates)].sort()){
+    const d=calendarDate(date)
+    if(!d)continue
+    const month=SCHOOL_YEAR_MONTHS[d.getUTCMonth()-2]
+    if(!month)continue
+    const first=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1))
+    const week=1+Math.floor((d.getUTCDate()-1+(first.getUTCDay()+6)%7)/7)
+    const key=month+"-"+week
+    const row=groups.get(key)||{key,month,week,dates:[],oaIds:[...new Set(oaIds)],...(unitId?{unitIds:[unitId]}:{})}
+    row.dates!.push(date)
+    groups.set(key,row)
+  }
+  return [...groups.values()]
+}

@@ -1,3 +1,4 @@
+import { PLANNING_CREDIT } from "@/lib/clean-class-planning"
 import jsPDF from "jspdf"
 import { expectedSchoolWeekLabel, normalizeSchoolWeekLabel } from "@/lib/school-planning-template"
 
@@ -346,6 +347,9 @@ export async function exportSchoolPlanningPdf(meta: SchoolPlanningPdfMeta, conte
     .replace(/^-+|-+$/g, "")
     .toLowerCase()
 
+  if(y+9>bottom){doc.addPage("a4","landscape");y=7}
+  doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(90,100,115)
+  doc.text(PLANNING_CREDIT,pageWidth/2,y+6,{align:"center"})
   if (download) doc.save(`planificacion-${safe}.pdf`)
   return doc
 }

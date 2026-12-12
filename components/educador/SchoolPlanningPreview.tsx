@@ -1,4 +1,5 @@
 "use client"
+import { PLANNING_CREDIT } from "@/lib/clean-class-planning"
 
 import {
   buildSchoolPlanningRenderRows,
@@ -82,6 +83,7 @@ export default function SchoolPlanningPreview({ meta, content }: Props) {
         </table>
 
         <p className="mt-2 whitespace-pre-line text-[10px] italic leading-snug text-slate-800">{base}</p>
+        <p className="mt-4 text-center text-[10px] text-slate-600">{PLANNING_CREDIT}</p>
       </div>
     </div>
   )

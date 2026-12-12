@@ -6,17 +6,16 @@ import { useParams, useRouter } from "next/navigation"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { createClient } from "@/lib/supabase/client"
+import { buildSavedInstitutionalMeta } from "@/lib/saved-school-planning-meta"
+import { isCleanClassPlanning, exportCleanClassPlanningPdf } from "@/lib/clean-class-planning-pdf"
 import { exportPlanningPdf } from "@/lib/planning-pdf"
-import { exportSchoolPlanningPdf, type SchoolPlanningPdfMeta } from "@/lib/school-planning-pdf"
+import { exportSchoolPlanningPdf } from "@/lib/school-planning-pdf"
 import SchoolPlanningPreview from "@/components/educador/SchoolPlanningPreview"
 import SchoolPlanningEditor from "@/components/educador/SchoolPlanningEditor"
 import ParvulariaPlanningPreview from "@/components/educador/ParvulariaPlanningPreview"
 import ParvulariaPlanningEditor from "@/components/educador/ParvulariaPlanningEditor"
 import { exportParvulariaPlanningPdf } from "@/lib/parvularia-planning-pdf"
 import { isParvulariaPlanningContent, parseParvulariaPlanningDocument } from "@/lib/parvularia-planning"
-import { getPlannerOAOptions } from "@/lib/planificador-curriculum"
-import { getSchoolPlanningPeriodLabel, type SchoolPlanningWeek } from "@/lib/school-planning-template"
-import type { NivelKey } from "@/lib/mineduc-oa"
 
 type SavedPlanning = {
   id: string
@@ -100,43 +99,6 @@ function getParvulariaPeriod(item: SavedPlanning) {
   }
 }
 
-function buildSavedInstitutionalMeta(item: SavedPlanning): SchoolPlanningPdfMeta | null {
-  const saved = item.planning_json || {}
-  const horizon = String(saved.tiempoPlanificacion || item.tiempo_planificacion || "")
-  const nivel = String(saved.nivel || item.nivel || "")
-  const institutional = (nivel === "basica" || nivel === "media") && ["mensual", "semestral", "anual"].includes(horizon)
-  const weeklyOAPlan = Array.isArray(saved.weeklyOAPlan) ? saved.weeklyOAPlan as unknown as SchoolPlanningWeek[] : []
-  if (!institutional || !weeklyOAPlan.length) return null
-
-  const course = String(saved.curso || item.curso || "")
-  const subject = String(saved.asignatura || item.asignatura || "")
-  const month = String(saved.mes || item.mes || "marzo")
-  const periodoId = String(saved.periodoId || month)
-  const year = Number(saved.anioPlanificacion || new Date(item.created_at).getFullYear() || new Date().getFullYear())
-  const allOA = getPlannerOAOptions({ nivel: nivel as NivelKey, curso: course, asignatura: subject })
-  const byId = new Map(allOA.map((oa) => [oa.id, oa]))
-  const periodLabel = getSchoolPlanningPeriodLabel(horizon as "mensual" | "semestral" | "anual", periodoId, month)
-
-  return {
-    year,
-    periodLabel,
-    professor: String(saved.profesor || ""),
-    subject,
-    hours: String(saved.horasSemanales || ""),
-    course,
-    establishment: String(saved.establecimiento || "Colegio Providencia"),
-    city: String(saved.ciudad || "ANTOFAGASTA"),
-    baseCurricular: `Base curricular utilizada: ${subject} ${course}, Currículum Nacional MINEDUC. Planificación organizada para ${periodLabel.toLowerCase()} con los OA seleccionados.`,
-    schedule: weeklyOAPlan.map((week) => ({ month: week.month, week: week.week, dates: week.dates })),
-    oaByWeek: weeklyOAPlan.map((week) => ({
-      oas: week.oaIds.flatMap((id) => {
-        const oa = byId.get(id)
-        return oa ? [{ code: oa.codigoOficial || oa.id, text: oa.texto }] : []
-      }),
-    })),
-    preferContentRows: true,
-  }
-}
 
 export default function SavedPlanningDetailPage() {
   const router = useRouter()
@@ -280,6 +242,8 @@ export default function SavedPlanningDetailPage() {
         await exportParvulariaPlanningPdf(item.content)
       } else if (institutionalMeta) {
         await exportSchoolPlanningPdf(institutionalMeta, item.content)
+      } else if (item.nivel !== "parvularia" && isCleanClassPlanning(item.content)) {
+        await exportCleanClassPlanningPdf(item.content)
       } else {
         await exportPlanningPdf(
           {
