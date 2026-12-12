@@ -1,3 +1,4 @@
+import { isCleanResourceDocument } from "@/lib/educador-resource-templates"
 import jsPDF from "jspdf"
 import { PLANNING_CREDIT } from "@/lib/clean-class-planning"
 
@@ -5,10 +6,11 @@ export function isCleanClassPlanning(content:string) {
   return /^# Planificación docente\s*$/m.test(content) && /^## Indicadores de evaluación o progreso\s*$/m.test(content) && /^## Adaptación NEE\s*$/m.test(content)
 }
 const strip=(s:string)=>s.replace(/\*\*/g,"").replace(/[‹›｜＼]/g,c=>(({ "‹":"<","›":">","｜":"|","＼":"\\" } as Record<string,string>)[c]||c)).trim()
-export async function exportCleanClassPlanningPdf(content:string,download=true){
-  if(!isCleanClassPlanning(content))throw Error("El documento no corresponde a la plantilla diaria.")
-  const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"})
-  const x=16,w=178,bottom=279,lh=4.5
+async function exportCleanDocument(content:string,download:boolean,resource:boolean){
+  if(resource?!isCleanResourceDocument(content):!isCleanClassPlanning(content))throw Error("El documento no corresponde a la plantilla seleccionada.")
+  const landscape=resource&&content.split("\n").some(l=>l.startsWith("|")&&l.split("|").length>=7)
+  const doc=new jsPDF({orientation:landscape?"landscape":"portrait",unit:"mm",format:"a4"})
+  const x=16,w=doc.internal.pageSize.getWidth()-32,bottom=doc.internal.pageSize.getHeight()-18,lh=4.5
   let y=17
   const next=()=>{doc.addPage();y=17}
   const room=(h:number)=>{if(y+h>bottom)next()}
@@ -17,7 +19,7 @@ export async function exportCleanClassPlanningPdf(content:string,download=true){
   const paragraph=(s:string,bold=false,size=10)=>{for(const line of wrap(s,w,bold,size)){room(lh);font(bold,size);doc.text(line,x,y+3.5);y+=lh}y+=2}
   function drawTable(rows:string[][]){
     const head=rows[0],n=head.length
-    const ratios=head[0]==="Etapa"?[.20,.12,.68]:head[0]==="OA"?[.23,.77]:n===3?[.34,.24,.42]:[.56,.44]
+    const ratios=n>=5?[.11,.19,...Array(n-2).fill(.70/(n-2))]:resource?Array(n).fill(1/n):head[0]==="Etapa"?[.20,.12,.68]:head[0]==="OA"?[.23,.77]:n===3?[.34,.24,.42]:[.56,.44]
     const widths=ratios.map(v=>v*w)
     const cells=(row:string[],bold:boolean)=>widths.map((width,i)=>wrap(row[i]||"",width-5,bold,9.5))
     const hdr=cells(head,true)
@@ -60,6 +62,9 @@ export async function exportCleanClassPlanningPdf(content:string,download=true){
     }else paragraph(s.replace(/^- /,"• "))
   }
   room(10);y+=3;font(false,9);doc.setTextColor(90,100,115);doc.text(PLANNING_CREDIT,x+w/2,y+4,{align:"center"})
-  if(download)doc.save("planificacion-docente.pdf")
+  if(download)doc.save(resource?"documento-pedagogico.pdf":"planificacion-docente.pdf")
   return doc
 }
+
+export function exportCleanClassPlanningPdf(content:string,download=true){return exportCleanDocument(content,download,false)}
+export function exportCleanResourcePdf(content:string,download=true){return exportCleanDocument(content,download,true)}
