@@ -26,11 +26,11 @@ export async function GET() {
     const admin = await authorizedAdmin()
     if (!admin) return privateResponse({ error: "Solo administración institucional autorizada." }, 403)
     const db = createFamilyAdminClient()
-    const { data, error } = await db.from("family_authorization_requests")
+    const recent = db.from("family_authorization_requests")
       .select("id,student_user_id,institution_name,guardian_email,status,issued_at,expires_at,submitted_at,guardian_full_name,guardian_relationship,student_name_declared,decisions,verified_method,reviewed_at")
       .eq("platform", PLATFORM).order("issued_at", { ascending: false }).limit(100)
-    if (error) return privateResponse({ error: "No se pudo consultar el registro." }, 503)
-
+    // Start the list and statistics together, with identical authorization.
+    const recentPromise = Promise.resolve(recent)
     // Count all signed forms, not merely the 100 most recent displayed rows.
     const countRows: FamilyDecisionRow[] = []
     let complete = false
@@ -43,6 +43,8 @@ export async function GET() {
       countRows.push(...batch)
       if (batch.length < 1000) { complete = true; break }
     }
+    const { data, error } = await recentPromise
+    if (error) return privateResponse({ error: "No se pudo consultar el registro." }, 503)
     const statistics = summarizeFamilyResponses(countRows, familyPurposes(PLATFORM))
     return privateResponse({ requests: data ?? [], statistics, statisticsComplete: complete })
   } catch {
