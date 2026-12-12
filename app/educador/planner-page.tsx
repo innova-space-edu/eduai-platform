@@ -253,6 +253,7 @@ export default function PlannerPage() {
   const selectedUnit = units.find((item) => item.id === config.unidadId)
   const selectedOA = (isParvularia ? allParvulariaOAOptions : oaOptions).filter((item) => config.selectedOAIds.includes(item.id))
   const dateStart = isParvularia ? config.fechaInicioParvularia : config.fechaInicioPlanificacion
+  const effectiveMonth = !institutionalMacro && /^\d{4}-\d{2}-\d{2}$/.test(dateStart) ? new Date(dateStart+"T12:00:00Z").toLocaleDateString("es-CL",{month:"long",timeZone:"UTC"}) : config.mes
   const dateEnd = config.tiempoPlanificacion==="diaria" ? dateStart : isParvularia ? config.fechaFinParvularia : config.fechaFinPlanificacion
   const availableDates = useMemo(()=>planningDates(dateStart,dateEnd,config.tiempoPlanificacion,{region:config.regionCalendario,commune:config.ciudad,jec:config.jecCalendario,school:isParvularia?undefined:true}),[dateStart,dateEnd,config.tiempoPlanificacion,config.regionCalendario,config.ciudad,config.jecCalendario,isParvularia])
   const sessionDates=useMemo(()=>!isParvularia&&!institutionalMacro?buildLessonSchedule(availableDates,config.sesiones,config.sessionDates):[],[availableDates,config.sesiones,config.sessionDates,isParvularia,institutionalMacro])
@@ -548,18 +549,13 @@ export default function PlannerPage() {
       ].join("\n")
     }
     if (institutionalMacro) {
-      const distribution = config.weeklyOAPlan.map((week) => {
-        const oaText = week.oaIds.map((id) => oaOptions.find((oa) => oa.id === id)).filter(Boolean).map((oa) => oa!.codigoOficial || oa!.id).join(", ")
-        return `${schoolPlanningMonthLabel(week.month)} · semana ${week.week} (${week.dates?.join(", ") || "sin fechas"}): ${oaText}`
-      }).join("\n")
       return [
         `Genera el cronograma institucional ${periodLabel} para ${config.curso}, ${config.asignatura}.`,
         `Año: ${config.anioPlanificacion}. Profesor/a: ${config.profesor}. Horas: ${config.horasSemanales}.`,
         `Tipo de planificación: ${mode.label}. Respeta este enfoque en la progresión semanal sin alterar las cuatro columnas del formato institucional.`,
         "Usa exactamente la distribución semanal indicada. Para cada semana incluye todos los OA asignados, indicadores de evaluación observables y objetivos/actividades de clase coherentes con esos OA.",
         "No uses inicio-desarrollo-cierre ni minutos. La salida debe ser la tabla institucional de cuatro columnas requerida para exportar el PDF del colegio.",
-        "DISTRIBUCIÓN SEMANAL DE OA:",
-        distribution,
+        "La distribución semanal de OA y fechas se proporciona en el contexto curricular del servidor.",
         config.contexto.trim() ? `Contexto del docente: ${config.contexto.trim()}` : "",
       ].filter(Boolean).join("\n")
     }
@@ -630,7 +626,7 @@ export default function PlannerPage() {
           message: text,
           history: refinementMode ? messages.slice(-8) : [],
           forceNewGeneration: !reuseEnabled,
-          config: {...config, sessionDates, plannerContractVersion: 3},
+          config: {...config, mes: effectiveMonth, sessionDates, plannerContractVersion: 3},
           outputIntent: "planificacion",
           generationRunId: generationRunId || undefined,
         }),
@@ -696,8 +692,8 @@ export default function PlannerPage() {
     if (!userId || !content.trim()) return null
     return {
       user_id: userId, title: title(), course: config.curso, subject: config.asignatura, unit: config.unidadId || "", planning_text: content,
-      planning_json: { ...config, _eduaiReuse: latest?.learning || null, webSources: latest?.webSources || [], plan_mode: planMode, title: title(), content, created_at: new Date().toISOString(), folder_organization: folderOrganization() },
-      nivel: config.nivel, curso: config.curso, asignatura: config.asignatura, contexto: config.contexto, mes: config.mes,
+      planning_json: { ...config, mes: effectiveMonth, sessionDates, plannerContractVersion: 3, _eduaiReuse: latest?.learning || null, webSources: latest?.webSources || [], plan_mode: planMode, title: title(), content, created_at: new Date().toISOString(), folder_organization: folderOrganization() },
+      nivel: config.nivel, curso: config.curso, asignatura: config.asignatura, contexto: config.contexto, mes: effectiveMonth,
       unidad_id: config.unidadId, selected_oa_ids: config.selectedOAIds, selected_oat_ids: config.selectedOATIds,
       tiempo_planificacion: config.tiempoPlanificacion, sesiones: config.sesiones, duracion_minutos: config.duracionMinutos, content,
     }
