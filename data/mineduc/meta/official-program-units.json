@@ -12985,6 +12985,8 @@
           "skillLetters": [],
           "sourcePages": [
             8,
+            87,
+            88,
             99,
             100,
             101,
@@ -12994,7 +12996,9 @@
             105,
             106,
             107
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Profesiones y cualidades personales; cantidades, hábitos pasados, confirmación de información, conector so that."
         },
         {
           "id": "programa-u2",
@@ -13021,6 +13025,8 @@
           "skillLetters": [],
           "sourcePages": [
             8,
+            87,
+            88,
             135,
             136,
             137,
@@ -13031,7 +13037,9 @@
             142,
             143,
             144
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Aprendizaje permanente; predicciones y posibilidades, frecuencia, present perfect y duración de actividades; conectores both y later."
         },
         {
           "id": "programa-u3",
@@ -13058,6 +13066,8 @@
           "skillLetters": [],
           "sourcePages": [
             8,
+            87,
+            89,
             171,
             172,
             173,
@@ -13068,7 +13078,9 @@
             178,
             179,
             180
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Arte y descripción de objetos; experiencias pasadas vinculadas al presente, procesos en voz pasiva, conector and last."
         },
         {
           "id": "programa-u4",
@@ -13095,6 +13107,8 @@
           "skillLetters": [],
           "sourcePages": [
             8,
+            87,
+            89,
             209,
             210,
             211,
@@ -13106,7 +13120,9 @@
             217,
             218,
             219
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Tradiciones y festividades; cantidades, lugares, frecuencia, cláusulas relativas y conector although."
         }
       ]
     },
