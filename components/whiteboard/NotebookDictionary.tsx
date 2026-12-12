@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react"
-import { BookOpen, Search, X } from "lucide-react"
+import { BookOpen, Search, X, ExternalLink } from "lucide-react"
 import { biologyPoints } from "./biology-hotspots"
 import { findConcepts, type Concept } from "./notebook-glossary"
 import type { MathModel } from "./smart-math"
@@ -15,6 +15,7 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
     [context, query],
   )
   const current = results.find((t) => t.title === picked) ?? results[0]
+  const lookup = (picked || query.trim() || current?.title || "").trim()
   const open = () => {
     const kind = model?.type ?? ""
     const points = model
@@ -99,6 +100,19 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
               <p>No encontramos ese término. Prueba con una parte de la palabra.</p>
             )}
           </div>
+          {lookup && (
+            <a
+              href={"https://es.wiktionary.org/w/index.php?" + new URLSearchParams({search:lookup})}
+              target="_blank"
+              rel="noopener noreferrer"
+              referrerPolicy="no-referrer"
+              className="inline-flex min-w-0 shrink-0 items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline"
+              title="Abrir la búsqueda en otra pestaña"
+            >
+              <ExternalLink size={14} className="shrink-0"/>
+              <span className="truncate">Buscar «{lookup}» en Wikcionario</span>
+            </a>
+          )}
           {context && (
             <div key={query} className="max-h-[32dvh] min-h-24 overflow-y-auto overscroll-contain">
               {([true, false] as const).map((local) => {
