@@ -152,6 +152,9 @@ jobs:
       - name: Planner tests
         run: npm run test:planner
 
+      - name: Planning document and PDF layout regression
+        run: npm run test:planning-export
+
       - name: Planner browser synchronization regression
         run: node scripts/test-planner-browser.mjs
 
