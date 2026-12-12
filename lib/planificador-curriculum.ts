@@ -532,11 +532,11 @@ export function resolveCurricularSelection(state: PlannerCurriculumState, unitId
   return { unit, validUnit, all: scoped, picked, invalidIds: identifiers.filter(id => !byId.has(id)) }
 }
 
-export function buildCurriculumSequence(state: PlannerCurriculumState, selectedIds: string[] = []) {
+export function buildCurriculumSequence(state: PlannerCurriculumState, selectedIds: string[] = [], unitId?: string) {
   const all = getPlannerOAOptions(state)
   const byId = new Map(all.map(o => [o.id,o]))
   const ids = new Set(selectedIds)
-  const units = getPlannerUnits(state).filter(u => !ids.size || u.oaIds.some(id=>ids.has(id)))
+  const units = getPlannerUnits(state).filter(u => (!unitId || u.id===unitId) && (!ids.size || u.oaIds.some(id=>ids.has(id))))
   return units.length ? ["SECUENCIA DEL PROGRAMA (orientativa; no convierte unidades en obligaciones normativas):",
     ...units.map(u => "- "+u.label+": "+u.oaIds.filter(id=>!ids.size||ids.has(id)).map(id=>byId.get(id)?.codigoOficial||id).join(", ")+
       (u.estimatedHours ? "; "+u.estimatedHours+" horas pedagógicas" : u.estimatedWeeks ? "; "+u.estimatedWeeks+" semanas" : "; duración no documentada")+
