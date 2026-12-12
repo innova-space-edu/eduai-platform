@@ -1,5 +1,12 @@
 export type Concept = { title: string; description: string; detail?: string; aliases?: string; models: string[] }
 const entries: [string, string, string, string?, string?][] = [
+  ["dna","ARN","Ácido ribonucleico. Contiene ribosa y suele presentarse como una sola hebra.","El ARN puede plegarse y formar regiones apareadas.","ácido ribonucleico"],
+  ["dna","Nucleótido","Unidad compuesta por una base nitrogenada, un azúcar y uno o más fosfatos."],
+  ["dna","Antiparalelas","Hebras orientadas en sentidos opuestos, una de 5′ a 3′ y la otra de 3′ a 5′."],
+  ["dna","Uracilo","Base nitrogenada del ARN que puede formar un par con adenina."],
+  ["dna","Timina","Base nitrogenada del ADN que forma un par con adenina."],
+  ["dna","Ribosa","Azúcar de cinco carbonos presente en el ARN."],
+  ["dna","Desoxirribosa","Azúcar de cinco carbonos presente en el ADN."],
   [
     "mitosis meiosis",
     "Huso mitótico",
