@@ -85,6 +85,7 @@ function getParvulariaDocument(item: SavedPlanning) {
 }
 
 function getPlanningStats(item: SavedPlanning) {
+  if(item.nivel!=="parvularia"&&isResourceIntent(item.planning_json?.outputIntent))return [{label:"Nivel",value:item.nivel||"—",tone:"neutral"},{label:"OA",value:String(item.selected_oa_ids?.length||0),tone:"neutral"},{label:"Duración",value:`${item.duracion_minutos||45} min`,tone:"neutral"}]
   const parv = getParvulariaDocument(item)
   if (item.nivel === "parvularia") {
     return [
@@ -133,7 +134,8 @@ function compactTitle(item: SavedPlanning) {
   const course = item.curso || item.course || "Curso"
   const subject = item.asignatura || item.subject || "Asignatura"
   const date = new Date(item.created_at).toLocaleDateString("es-CL")
-  return `Planificación ${course} · ${subject} · ${date}`
+  const intent=item.planning_json?.outputIntent
+  return isResourceIntent(intent)?`${RESOURCE_TEMPLATES[intent].label} · ${course} · ${subject}`:item.title?.trim()||`Planificación ${course} · ${subject} · ${date}`
 }
 
 
@@ -183,9 +185,11 @@ function getPlanningReferenceDate(item: SavedPlanning) {
       ? saved.folder_organization as Record<string, unknown>
       : null
 
+  if(item.nivel!=="parvularia"&&isResourceIntent(saved.outputIntent))return safePlanningDate(item.created_at)||new Date()
   const candidates = [
     typeof organization?.date === "string" ? organization.date : "",
-    typeof saved.fechaInicioParvularia === "string" ? saved.fechaInicioParvularia : "",
+    item.nivel!=="parvularia"&&typeof saved.fechaInicioPlanificacion==="string"?saved.fechaInicioPlanificacion:"",
+    item.nivel==="parvularia"&&typeof saved.fechaInicioParvularia === "string" ? saved.fechaInicioParvularia : "",
     typeof saved.fechaPlanificacion === "string" ? saved.fechaPlanificacion : "",
     typeof saved.fecha === "string" ? saved.fecha : "",
     item.created_at,
@@ -401,6 +405,7 @@ export default function SavedPlanningsPage() {
   const [error, setError] = useState("")
   const [query, setQuery] = useState("")
   const [documentType,setDocumentType]=useState("")
+  const [visibleCount,setVisibleCount]=useState(12)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [exportingId, setExportingId] = useState<string | null>(null)
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(() => new Set())
@@ -610,7 +615,7 @@ export default function SavedPlanningsPage() {
 
   function renderMainContent() {
     if (selectedNode.type === "home") {
-      const latest = filtered
+      const latest = filtered.slice(0,visibleCount)
       return (
         <div className="space-y-6">
           <section className="rounded-xl border border-slate-200 bg-white p-5">
@@ -628,7 +633,7 @@ export default function SavedPlanningsPage() {
                   <h3 className="mt-1 text-xl font-black text-slate-950">{documentType ? "Documentos del tipo seleccionado" : "Documentos recientes"}</h3>
                 </div>
               </div>
-              <div className="grid gap-3">{latest.map(renderPlanningCard)}</div>
+              <div className="grid gap-3">{latest.map(renderPlanningCard)}</div>{visibleCount<filtered.length&&<button type="button" onClick={()=>setVisibleCount(n=>n+12)} className="mt-3 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700">Mostrar más documentos</button>}
             </section>
           ) : <p className="text-sm text-slate-500">No hay documentos de este tipo en la búsqueda actual.</p>}
         </div>
@@ -636,8 +641,8 @@ export default function SavedPlanningsPage() {
     }
 
     // The left timeline remains navigable; each period displays its documents directly.
-    const items=selectedNode.type==="year"?selectedNode.year.months.flatMap(m=>m.dates.flatMap(d=>d.areas.flatMap(a=>a.items))):selectedNode.type==="month"?selectedNode.month.dates.flatMap(d=>d.areas.flatMap(a=>a.items)):selectedNode.type==="date"?selectedNode.date.areas.flatMap(a=>a.items):selectedNode.area.items
-    return <div className="grid gap-3">{items.map(renderPlanningCard)}</div>
+    const periodItems=selectedNode.type==="year"?selectedNode.year.months.flatMap(m=>m.dates.flatMap(d=>d.areas.flatMap(a=>a.items))):selectedNode.type==="month"?selectedNode.month.dates.flatMap(d=>d.areas.flatMap(a=>a.items)):selectedNode.type==="date"?selectedNode.date.areas.flatMap(a=>a.items):selectedNode.area.items
+    return <div className="grid gap-3">{periodItems.map(renderPlanningCard)}</div>
   }
 
   function selectedBreadcrumbs() {
@@ -690,6 +695,7 @@ export default function SavedPlanningsPage() {
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value)
+                  setVisibleCount(12)
                   setSelectedKey("home")
                 }}
                 placeholder="Buscar documentos..."
@@ -697,7 +703,7 @@ export default function SavedPlanningsPage() {
               />
             </div>
 
-            <label className="mt-3 block text-xs font-semibold text-slate-700">Tipo de documento<select aria-label="Filtrar por tipo de documento" value={documentType} onChange={e=>{setDocumentType(e.target.value);setSelectedKey("home")}} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-normal text-slate-900"><option value="">Todos</option><option value="planificacion">Planificaciones</option>{Object.entries(RESOURCE_TEMPLATES).map(([id,t])=><option key={id} value={id}>{t.label}</option>)}</select></label>
+            <label className="mt-3 block text-xs font-semibold text-slate-700">Tipo de documento<select aria-label="Filtrar por tipo de documento" value={documentType} onChange={e=>{setDocumentType(e.target.value);setVisibleCount(12);setSelectedKey("home")}} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-normal text-slate-900"><option value="">Todos</option><option value="planificacion">Planificaciones</option>{Object.entries(RESOURCE_TEMPLATES).map(([id,t])=><option key={id} value={id}>{t.label}</option>)}</select></label>
             <div className="mt-4 flex items-center justify-between px-1 text-[11px] font-bold text-slate-400">
               <span>{pluralizePlan(filtered.length)}</span>
               <span>{folderTree.length} años</span>
