@@ -46,6 +46,11 @@ export function biologyPlaybackFrame(m:MathModel,target:DemoTarget,elapsedMs:num
  if(m.type==="digestion"&&m.bioStyle!=="schematic"){
   return demonstrationFrame(m,target,digestiveProgress(elapsed/duration)/4)
  }
+ if(m.type==="heart"&&m.bioStyle!=="schematic"&&elapsed<duration){
+  const opening=Math.min(3600,duration*.42)
+  const u=Math.max(0,Math.min(1,(elapsed/opening-.45)/.55))
+  return {...m,c:(elapsed*rate*m.a/120000)%1,heartReveal:u*u*(3-2*u)}
+ }
  const period=m.type==="heart"?60000/m.a*2:m.type==="lung"?60000/m.b:m.type==="heart-space"?1600:m.type==="neuron"?4500:12000
  const progress=elapsed===duration?1:((elapsed*rate)%period)/period
  return demonstrationFrame(m,target,progress)

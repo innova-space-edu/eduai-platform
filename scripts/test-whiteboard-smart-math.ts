@@ -1063,3 +1063,27 @@ console.log("[meiosis] 2002 marker views, both exchanged tips retained through b
   assert(render(zoom,"digest-"+p.id).includes('data-digest-zoom="back"'))
  }
 }
+
+{
+ const base=scienceTemplates.find(([kind])=>kind==="heart")![2]
+ const frameAt=(ms:number)=>biologyPlaybackFrame(base,demonstrationTarget(base)!,ms,15000,1)
+ assert.equal(frameAt(0).heartReveal,0)
+ assert.equal(frameAt(4200).heartReveal,1)
+ const mid=frameAt(2500).heartReveal!
+ assert(mid>0&&mid<1)
+ const ids=new Set([0,4200].flatMap(time=>biologyPoints(frameAt(time)).map(p=>p.id)))
+ assert.equal(ids.size,14)
+ for(const id of ids){
+  const model={...base,heartFocus:id}
+  assert(biologyPoints(model).some(p=>p.id===id))
+  assert(render(model,"focus-"+id).includes('data-heart-zoom="'+id+'"'))
+ }
+ const states=["normal","plaque","weak","arrest"] as const
+ for(const heartCase of states){
+  const html=render({...base,c:.72,heartCase},"heart-"+heartCase)
+  assert.equal(html.includes('data-blood='),heartCase!=="arrest")
+  assert.equal(html.includes('data-blood="coronary"'),heartCase==="plaque")
+  if(heartCase==="arrest")assert(html.includes('data-heart-beat="0.000"')&&!html.includes('data-open="true"'))
+ }
+}
+console.log("[heart] vertical reveal, 14 landmarks and four circulatory states")

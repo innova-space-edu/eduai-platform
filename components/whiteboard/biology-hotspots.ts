@@ -1,3 +1,4 @@
+import {cardiacCycle} from "./cardiorespiratory"
 import {nucleicPoints} from "./nucleic-acids"
 import { isDivision,divisionPoints } from "./division-timeline"
 import { skeletalImageMode,skeletalPoints } from "./skeletal-image-atlas"
@@ -21,6 +22,24 @@ const heart:Entry[]=[
 ["aorta","Aorta","Distribuye sangre oxigenada a la circulación sistémica.","Sus ramas principales abastecen cabeza, brazos y resto del cuerpo.",235,69],
 ["artery","Tronco pulmonar","Transporta sangre del ventrículo derecho a los pulmones.","Las arterias pulmonares transportan sangre pobre en oxígeno.",172,96],
 ["veins","Venas pulmonares","Devuelven sangre oxigenada al corazón.","Normalmente son cuatro venas que desembocan en la aurícula izquierda.",303,126]]
+const coronary:Entry=["coronary","Arterias coronarias","Llevan oxígeno al músculo cardíaco.","Una placa en la pared puede reducir el flujo al miocardio.",202,197]
+export function cardiacReveal(m:MathModel){
+ if(m.heartFocus)return m.heartFocus==="coronary"?0:1
+ return m.heartView==="inner"?1:m.heartView==="outer"?0:m.heartReveal??(m.c>0?1:0)
+}
+export function heartLandmarks(m:MathModel){
+ const cut=cardiacReveal(m)
+ const points=make([...heart,coronary])
+ const beat=m.heartCase==="arrest"?0:cardiacCycle(m.c,m.a,m.b).contraction*(m.heartCase==="weak"?.4:1)
+ return points.map(p=>{
+  const outer:Record<string,number[]>={aorta:[210,64],artery:[230,98],cava:[126,83],veins:[300,118],ad:[132,145],ai:[268,139],vd:[147,214],vi:[247,232]}
+  const inner:Record<string,number[]>={tricuspid:[142,187],mitral:[253,174],aorta:[215,64],septum:[209,241],artery:[158,94],veins:[302,116],cava:[130,100]}
+  const [u,v]=inner[p.id]??[p.x,p.y]
+  const [x,y]=outer[p.id]??[u,v]
+  const moving=p.id==="vi"||p.id==="vd"
+  return {...p,x:x+(u-x)*cut+(p.id==="coronary"?4*beat:0),y:y+(v-y)*cut-(moving?9*beat:0)}
+ })
+}
 const lung:Entry[]=[
 ["trachea","Tráquea","Conduce aire hacia los bronquios.","Los anillos cartilaginosos ayudan a mantener abierta la vía aérea.",185,91],
 ["bronchi","Bronquios principales","Distribuyen aire hacia cada pulmón.","Se subdividen en bronquios lobares y bronquiolos.",205,135],
@@ -86,6 +105,10 @@ const data:Record<string,Entry[]>={
 }
 const guide=(points:BioPoint[])=>points.map((point,i)=>({...point,guide:true,x:28+i*24,y:55}))
 export function biologyPoints(m:MathModel):BioPoint[]{
+ if(m.type==="heart"&&m.bioStyle!=="schematic"){
+  const cut=cardiacReveal(m)
+  return heartLandmarks(m).filter(p=>cut>.55?p.id!=="coronary":!["mitral","tricuspid","pulmonary","aortic","septum"].includes(p.id))
+ }
  if(m.type==="digestion"&&m.bioStyle!=="schematic"){
   const {left,top,scale}=digestiveView
   return digestiveAtlas.map(p=>({...p,x:left+p.x*scale,y:top+p.y*scale,printed:true}))

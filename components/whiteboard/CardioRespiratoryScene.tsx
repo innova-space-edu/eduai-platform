@@ -1,13 +1,14 @@
+import { CardiacAtlas } from "./CardiacAtlas"
 import React from "react"
 import type { MathModel } from "./smart-math"
 import { SceneText } from "./model-visuals"
-import { cardiacCycle,respiratoryCycle } from "./cardiorespiratory"
+import { respiratoryCycle } from "./cardiorespiratory"
 const label=(text:string,x:number,y:number,size=11,color="#334155",available=150,weight=400)=><SceneText {...{text,x,y,size,color,available,weight}}/>
 const fmt=(v:number)=>Number(v.toFixed(2)).toString()
 const red="#ba263b",blue="#235aa2",ink="#334155"
 const mix=(a:number,b:number,t:number)=>a+(b-a)*t
 export function CardioRespiratoryScene({model:m,uid}:{model:MathModel;uid:string}){
- const heart=m.type==="heart",h=cardiacCycle(m.c,m.a,m.b),r=respiratoryCycle(m.c,m.b,m.a),detail=m.bioStyle!=="realistic"
+ const heart=m.type==="heart",r=respiratoryCycle(m.c,m.b,m.a),detail=m.bioStyle!=="realistic"
  const paint=(n:string)=>"url(#"+uid+"-cr-"+n+")"
  const defs=<defs>{[["muscle","#f4ac92","#a64148","#651a31"],["red","#ed9691","#bf3043","#76152f"],["blue","#9ec9ed","#326cae","#173d77"],["lung","#ffc4bd","#c05c77","#7e3153"],["airway","#fff5df","#e1bda1","#a17c6b"],["alveolus","#ffcfb8","#d0808e","#8e4168"]].map(([n,a,b,c])=><radialGradient key={n} id={uid+"-cr-"+n} cx="30%" cy="22%" r="85%"><stop stopColor={a}/><stop offset="55%" stopColor={b}/><stop offset="100%" stopColor={c}/></radialGradient>)}</defs>
  const box=(x:number,y:number,w:number,height:number)=><rect {...{x,y,width:w,height}} rx="8" fill="#fff" stroke="#d4e3dd"/>
@@ -17,42 +18,6 @@ export function CardioRespiratoryScene({model:m,uid}:{model:MathModel;uid:string
  const len=points.length-1,d=points.map(([x,y],i)=>(i?"L":"M")+x+" "+y).join(" "),last=points[len],prev=points[len-1],ang=Math.atan2(last[1]-prev[1],last[0]-prev[0])
  return <g key={key} opacity={active?1:.28}><path d={d} stroke={color} strokeWidth="3.1" strokeDasharray="5 3" fill="none" strokeLinejoin="round"/><path d={`M${last[0]} ${last[1]} l${-9*Math.cos(ang-.45)} ${-9*Math.sin(ang-.45)} M${last[0]} ${last[1]} l${-9*Math.cos(ang+.45)} ${-9*Math.sin(ang+.45)}`} stroke={color} strokeWidth="2" fill="none"/>{active&&[0,.34,.67].map((o,i)=>{const v=((progress+o)%1)*len,j=Math.min(len-1,Math.floor(v)),t=v-j;return <circle key={i} cx={mix(points[j][0],points[j+1][0],t)} cy={mix(points[j][1],points[j+1][1],t)} r="4.1" fill={color} stroke="#fff" strokeWidth="1"/>})}</g>
  }
- const valve=(x:number,y:number,open:boolean,key:string)=><g key={key} data-valve={key} data-open={String(open)}><path d={open?`M${x-13} ${y-6} q3 11 5 19 M${x+13} ${y-6} q-3 11 -5 19`:`M${x-14} ${y-5} Q${x-5} ${y+7} ${x} ${y+2} Q${x+5} ${y+7} ${x+14} ${y-5}`} stroke="#fff6d7" strokeWidth="5" fill="none" strokeLinecap="round"/></g>
- const cardiac=()=>{
- const k=1-.23*h.contraction,ap=h.p>=.35&&h.p<.45?1-.09*Math.sin((h.p-.35)/.1*Math.PI):1
- return <g>{title("Corazón · ciclo cardíaco y circulación")}
- <g data-heart-beat={h.contraction.toFixed(3)} transform={`translate(200 182) scale(${1-.035*h.contraction} ${1-.065*h.contraction})`}>
- <path d="M35 -64 V-105 Q35 -128 9 -128 Q-15 -128 -15 -105 M30 -119 L51 -133 M9 -127 L11 -143 M-9 -123 L-21 -139" stroke={paint("red")} strokeWidth="17" fill="none" strokeLinecap="round"/>
- <path d="M-72 -24 V-103 M-70 8 L-88 80" stroke={paint("blue")} strokeWidth="18" fill="none" strokeLinecap="round"/>
- <path d="M-20 20 Q-8 -58 -27 -85 Q-43 -102 -90 -90 M-28 -85 Q10 -95 54 -83" stroke={paint("blue")} strokeWidth="14" fill="none" strokeLinecap="round"/>
- <path d="M75 -57 L108 -72 M79 -35 L111 -35" stroke={paint("red")} strokeWidth="11" strokeLinecap="round"/>
- <path d="M-7 -60 C-28 -101 -89 -82 -104 -35 C-127 31 -52 102 31 124 C74 94 117 28 112 -28 C109 -76 60 -91 19 -70Z" fill={paint("muscle")} stroke="#803747" strokeWidth="2.5"/>
- {detail&&Array.from({length:16},(_,i)=><path key={i} d={`M${-94+i*12} -22 Q${-83+i*10} 55 ${22+i*1.4} 115`} stroke="#f1ac99" opacity=".30" strokeWidth="1.4" fill="none"/>)}
- <g transform={`translate(-62 -31) scale(${ap})`}><path d="M-21 -25 C-43 -14 -34 22 -3 30 Q24 24 27 -3 Q23 -30 -21 -25Z" fill={paint("blue")} stroke="#e6ad9c" strokeWidth="2.5"/>{label("AD",0,3,11,"#fff",35,700)}</g>
- <g transform={`translate(58 -36) scale(${ap})`}><path d="M-31 -15 Q-6 -42 26 -25 Q43 -10 32 11 Q15 30 -15 20 Q-39 12 -31 -15Z" fill={paint("red")} stroke="#f1bca3" strokeWidth="2.5"/>{label("AI",0,2,11,"#fff",35,700)}</g>
- <g transform={`translate(-39 37) scale(${k})`}><path d="M-39 -20 C-31 23 8 48 57 63 Q21 28 19 -25 Q-9 -42 -39 -20Z" fill={paint("blue")} stroke="#eeb29e" strokeWidth="4"/>{label("VD",0,10,11,"#fff",35,700)}</g>
- <g transform={`translate(53 37) scale(${k})`}><path d="M-25 -28 Q3 -46 27 -25 C44 6 15 51 -18 67 Q-31 39 -25 -28Z" fill={paint("red")} stroke="#d48373" strokeWidth="12"/>{label("VI",0,10,11,"#fff",35,700)}</g>
- <path d="M-5 -28 Q-3 45 31 112" stroke="#e29c82" strokeWidth="13" fill="none" strokeLinecap="round"/>
- {detail&&<g data-heart-internal="chordae"><g stroke="#f7d5b8" fill="none" strokeWidth="1.5" strokeLinecap="round">{[-1,1].map(k=> <g key={k}>{[0,1,2,3].map(i=><path key={i} d={k<0?`M${-70+i*7} 12 Q-55 30 -43 53`:`M${40+i*7} 0 Q54 28 57 53`}/>)}</g>)}</g><path d="M-52 63 Q-55 43 -43 44 Q-33 46 -28 69 M44 67 Q45 42 56 43 Q66 49 65 66" fill="#d48b78" stroke="#f3bf9e" strokeWidth="1.7"/>{[0,1,2,3,4].map(i=><g key={i} opacity=".8"><path d={`M${-67+i*6} ${36+i*5} q12 6 18 15`} stroke="#91b4d7" strokeWidth="2.2" fill="none"/><path d={`M${76-i*4} ${24+i*9} q-11 12 -17 14`} stroke="#ed8d86" strokeWidth="2.3" fill="none"/></g>)}</g>}
- {valve(-58,5,h.avOpen,"tricuspide")}{valve(53,-8,h.avOpen,"mitral")}{valve(-22,-24,h.semilunarOpen,"pulmonar")}{valve(22,-45,h.semilunarOpen,"aortica")}
- {flow([[-72,-93],[-65,-38],[-58,-9],[-48,32]],"#dceeff",h.avOpen,h.p*3,"fill-r")}
- {flow([[103,-66],[65,-37],[54,-12],[53,34]],"#fff1d6",h.avOpen,h.p*3,"fill-l")}
- {flow([[-40,46],[-22,14],[-22,-25],[-30,-84],[-83,-90]],"#dceeff",h.semilunarOpen,h.p*4,"out-r")}
- {flow([[53,47],[27,1],[22,-45],[35,-89],[35,-120]],"#fff1d6",h.semilunarOpen,h.p*4,"out-l")}
- </g>
- {label("Vena cava",91,70,10,"#173d77",100,700)}{label("Aorta",272,62,10,"#76152f",83,700)}{label("Arteria pulmonar",92,103,9,"#173d77",110,700)}{label("Venas pulmonares",304,107,9,"#76152f",102,700)}
- {box(353,79,193,78)}{label(h.stage,449,95,12,"#285f51",184,700)}{label("AV: "+(h.avOpen?"abiertas":"cerradas"),449,115,11,ink,184)}{label("Semilunares: "+(h.semilunarOpen?"abiertas":"cerradas"),449,135,11,ink,184)}
- {box(353,166,193,126)}{label("Circuitos sanguíneos",449,181,11,"#285f51",185,700)}
- <rect x="411" y="191" width="76" height="22" rx="6" fill="#eef5fa" stroke="#91afc9"/>{label("Pulmones",449,205,10)}
- <rect x="411" y="259" width="76" height="22" rx="6" fill="#f9efed" stroke="#d5a19e"/>{label("Tejidos",449,273,10)}
- <circle cx="419" cy="236" r="11" fill={blue}/><circle cx="479" cy="236" r="11" fill={red}/>{label("D",419,240,9,"#fff",20,700)}{label("I",479,240,9,"#fff",20,700)}
- {flow([[411,229],[386,229],[386,202],[408,202]],blue,true,h.p,"to-lung")}
- {flow([[489,202],[513,202],[513,229],[490,229]],red,true,h.p,"from-lung")}
- {flow([[489,244],[516,244],[516,270],[490,270]],red,true,h.p,"to-body")}
- {flow([[408,270],[383,270],[383,244],[408,244]],blue,true,h.p,"from-body")}
- {label("Gasto: "+fmt(h.output)+" L/min · ciclo: "+fmt(h.seconds)+" s",449,313,11,ink,200,700)}
- {footer("Corte didáctico · latido visual ralentizado; sin presión medida")}
- </g>}
  const lungs=()=>{
  const volume=r.volume,scale=1+.15*volume,branch=(x:number,y:number,dx:number,dy:number,depth:number,key:string):React.ReactNode=>{const ex=x+dx,ey=y+dy;return <g key={key}><path d={`M${x} ${y} Q${x+dx*.75} ${y+dy*.3} ${ex} ${ey}`} stroke={depth>1?"#f1bd91":"#ffe2ad"} strokeWidth={depth*1.8+1} fill="none" strokeLinecap="round"/>{depth>0&&[-1,1].map(k=>branch(ex,ey,dx*.57+k*dy*.27,dy*.57-k*dx*.27,depth-1,key+k))}</g>}
  const airway=r.direction===1?[[185,66],[185,115],[147,152],[110,191]]:[[110,191],[147,152],[185,115],[185,66]]
@@ -81,5 +46,5 @@ export function CardioRespiratoryScene({model:m,uid}:{model:MathModel;uid:string
  {label(r.stage,451,280,12,"#285f51",181,700)}
  {label("Ventilación: "+fmt(r.minute)+" L/min",451,310,11,ink,188,700)}{label("ΔV: "+fmt(r.displaced)+" mL",451,323,10,ink,188)}
  {footer("Volumen relativo y difusión cualitativa · no estima saturación ni capacidad pulmonar")}</g>}
- return <g data-biology-atlas={m.type} data-cardiorespiratory={m.type}>{defs}{heart?cardiac():lungs()}</g>
+ return <g data-biology-atlas={m.type} data-cardiorespiratory={m.type}>{defs}{heart?<CardiacAtlas m={m} uid={uid}/>:lungs()}</g>
 }
