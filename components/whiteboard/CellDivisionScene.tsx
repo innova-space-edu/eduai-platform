@@ -2,6 +2,7 @@ import React from "react"
 import type { MathModel } from "./smart-math"
 import { SceneText } from "./model-visuals"
 import {
+  meioticPosition,
   mitoticPosition,
   unwind,
   divisionProgress,
@@ -98,53 +99,6 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       ))}
     </defs>
   )
-  const organelles = (rx: number, ry: number, offset: number) => (
-    <g opacity=".82">
-      {Array.from({ length: detail ? 88 : 52 }, (_, i) => {
-        const theta = i * 2.39996 + 0.035 * Math.sin(p * 8 + i),
-          r = 0.66 + (0.27 * (i % 4)) / 3
-        return (
-          <circle
-            key={i}
-            cx={rx * r * Math.cos(theta)}
-            cy={ry * r * Math.sin(theta)}
-            r={0.9 + (i % 3) * 0.5}
-            fill={i % 3 ? "#327d87" : "#f4ffff"}
-            opacity=".43"
-          />
-        )
-      })}
-      {Array.from({ length: 5 }, (_, i) => {
-        const a = i * 1.256 + offset + 0.04 * Math.sin(p * 4 + i)
-        return (
-          <g
-            key={i}
-            transform={`translate(${rx * 0.78 * Math.cos(a)} ${ry * 0.72 * Math.sin(a)}) rotate(${(a * 180) / Math.PI}) scale(${Math.min(rx, ry) / 92})`}
-          >
-            <ellipse rx="12" ry="6" fill={paint("mito")} stroke="#9e6b4a" strokeWidth=".7" />
-            <path d="M-8 0q3-7 5 0t5 0t5 0" fill="none" stroke="#fff3d5" strokeWidth="1.5" />
-          </g>
-        )
-      })}
-      {[0, 1].map((i) => (
-        <g
-          key={i}
-          transform={`translate(${rx * (i ? -0.5 : 0.48)} ${ry * (i ? 0.47 : -0.48)}) rotate(${i ? -30 : 30})`}
-        >
-          {Array.from({ length: 4 }, (_, j) => (
-            <path
-              key={j}
-              d={`M${-13 + j * 2} ${j * 3}q14-7 25 0`}
-              fill="none"
-              stroke="#5e9da9"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-            />
-          ))}
-        </g>
-      ))}
-    </g>
-  )
   const cytoplasm = () => (
     <g>
       {Array.from({ length: detail ? 112 : 76 }, (_, i) => {
@@ -163,7 +117,7 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       })}
       {[-1, 1].flatMap((k) =>
         [-1, 1].map((j) => {
-          const shift = smooth((p - 1) / 1.8)
+          const shift = mei ? smooth((p - 0.35) / 0.24) : smooth((p - 1) / 1.8)
           return (
             <g
               key={k + "," + j}
@@ -184,7 +138,7 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
         <g
           key={k}
           transform={`translate(${k * 93} ${k * 26}) rotate(-57)`}
-          opacity={0.89 * (1 - smooth((p - 1) / 0.65))}
+          opacity={0.89 * (1 - (mei ? smooth((p - 0.21) / 0.17) : smooth((p - 1) / 0.65)))}
         >
           {[0, 1, 2, 3, 4].map((j) => (
             <path
@@ -266,23 +220,22 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
         strokeWidth="1.6"
       />
       <ellipse cx={x} cy={y} rx={rx - 3} ry={ry - 3} fill="none" stroke="#f6dfff" strokeWidth="1.4" />
-      {!mei &&
-        Array.from({ length: 28 }, (_, i) => {
-          const a = (i * Math.PI) / 14
-          return (
-            <circle
-              key={i}
-              cx={x + (rx - 1.5) * Math.cos(a)}
-              cy={y + (ry - 1.5) * Math.sin(a)}
-              r=".96"
-              fill="#653687"
-              stroke="white"
-              strokeWidth=".4"
-            />
-          )
-        })}
+      {Array.from({ length: 28 }, (_, i) => {
+        const a = (i * Math.PI) / 14
+        return (
+          <circle
+            key={i}
+            cx={x + (rx - 1.5) * Math.cos(a)}
+            cy={y + (ry - 1.5) * Math.sin(a)}
+            r=".96"
+            fill="#653687"
+            stroke="white"
+            strokeWidth=".4"
+          />
+        )
+      })}
       <ellipse
-        opacity={mei ? 1 : 1 - f.condensation + unwind(f)}
+        opacity={mei ? 1 - f.condensation : 1 - f.condensation + unwind(f)}
         cx={x + rx * (mei ? 0.28 : 0.05)}
         cy={y - ry * (mei ? 0.24 : 0.12)}
         rx={rx * 0.18}
@@ -328,6 +281,8 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       {tip && (
         <path
           d={`M${side * len * 0.2} ${len * 0.55}L${side * len * 0.27} ${len}`}
+          data-exchanged="true"
+          opacity={f.recombined}
           stroke={paint(tip)}
           strokeWidth="6.6"
           strokeLinecap="round"
@@ -338,32 +293,23 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
   )
   // Each row is one chromosome; sisters share a centromere until their segregation.
   const cell = (cx: number, cy: number, rx: number, ry: number, second: boolean, group: number) => {
+    const daughterContents = () => (
+      <g transform={second ? "scale(.34 .63)" : "scale(.53 .88)"}>{cytoplasm()}</g>
+    )
     const split = f.split,
+      detached = mei ? smooth((split - 0.89) / 0.11) : smooth((split - 0.62) / 0.38),
       sep = f.separation,
       axis = second ? 56 : 80,
       rotate = second ? 90 : 0,
       turn = smooth((p - 1) / 0.18),
       scale = second ? lerp(0.72, 0.79, turn) : 1
-    const n = second ? 2 : 4,
-      dup = (mei && !second) || sep === 0,
-      cond = second ? 1 : mei ? f.condensation : f.condensation * (1 - unwind(f)),
+    const cond = mei ? f.condensation : f.condensation * (1 - unwind(f)),
       sp = f.spindle
-    const pos = Array.from({ length: n }, (_, i) => {
-      const pair = Math.floor(i / 2),
-        homolog = i % 2,
-        initialX = second ? 0 : (i - (n - 1) / 2) * 23,
-        initialY = second ? (i ? -11 : 11) : i % 2 ? 13 : -13,
-        paired = mei && !second,
-        alignedX = paired ? (homolog ? 12 : -12) : 0,
-        alignedY = paired ? (pair ? 27 : -27) : (i - (n - 1) / 2) * (second ? -38 : 36)
-      return {
-        i,
-        color: chromColors[second ? group : homolog],
-        len: (second ? i : pair) ? 10 : 14,
-        x: lerp(initialX, alignedX, f.alignment),
-        y: lerp(initialY, alignedY, f.alignment),
-      }
-    })
+    const pos = Array.from({ length: second ? 2 : 4 }, (_, i) => ({
+      i,
+      color: chromColors[second ? group : i % 2],
+      len: (second ? i : Math.floor(i / 2)) ? 10 : 14,
+    }))
     const targets = pos.flatMap<{
       x: number
       y: number
@@ -381,41 +327,22 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
           duplicated: k === 0,
           tip: undefined,
         }))
-      const i = q.i,
-        homolog = i % 2,
-        tip =
-          mei && f.recombined > 0.8 && (second ? i === 0 : i < 2)
-            ? chromColors[second ? 1 - group : 1 - homolog]
-            : undefined
-      if (mei && !second) {
-        const k = homolog ? 1 : -1
-        return [
-          {
-            x: lerp(q.x, k * axis + (i < 2 ? -11 : 11) * f.reform, sep),
-            y: lerp(q.y, 0, f.reform),
-            len: q.len,
-            color: q.color,
-            tip,
-            duplicated: true,
-            k,
-          },
-        ]
-      }
-      if (sep === 0) return [{ ...q, tip, duplicated: dup, k: 0 }]
-      return [-1, 1].map((k) => ({
-        x: lerp(q.x, k * axis + (i - (n - 1) / 2) * (second ? 15 : 14) * f.reform, sep),
-        y: lerp(q.y, i % 2 ? -12 : 12, f.reform),
-        len: q.len,
-        color: q.color,
-        tip: k === 1 ? tip : undefined,
-        duplicated: false,
+      const homolog = second ? group : q.i % 2
+      const swapped = homolog === 0 ? 1 : -1
+      const exchanged = f.recombined > 0 && (second ? q.i === 0 : q.i < 2)
+      const sides = second ? (sep === 0 ? [0] : [-1, 1]) : [homolog ? 1 : -1]
+      return sides.map((k) => ({
+        ...q,
+        ...meioticPosition(f, q.i, k),
         k,
+        duplicated: !second || sep === 0,
+        tip: exchanged && (!second || !sep || k === swapped) ? chromColors[1 - homolog] : undefined,
       }))
     })
     return (
       <g key={group} transform={`translate(${cx} ${cy}) rotate(${rotate})`} data-division-cell={group}>
         {split < 1 && (
-          <g opacity={1 - smooth((split - 0.62) / 0.38)}>
+          <g opacity={1 - detached}>
             {shell(rx, ry, split, second ? 17 : 18, "mother")}
             <defs>
               <clipPath id={uid + "-division-clip-" + group}>
@@ -427,9 +354,18 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
               opacity={mei ? 1 - split : 1 - smooth((split - 0.42) / 0.5)}
             >
               <g transform={second ? "rotate(-90)" : undefined}>
-                {mei ? organelles(second ? ry : rx, second ? rx : ry, group) : cytoplasm()}
+                {second ? <g transform="scale(.53 .88)">{cytoplasm()}</g> : cytoplasm()}
               </g>
             </g>
+            {mei && split > 0 && (
+              <g clipPath={"url(#" + uid + "-division-clip-" + group + ")"} opacity={split}>
+                {[-1, 1].map((k) => (
+                  <g key={k} transform={`translate(${k * axis} 0)`}>
+                    {daughterContents()}
+                  </g>
+                ))}
+              </g>
+            )}
             {second ? (
               <g transform="rotate(-90)">{nucleus(0, 0, 42, 47, f.nuclear, "original")}</g>
             ) : (
@@ -437,67 +373,24 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
             )}
           </g>
         )}
-        {split > 0 &&
+        {detached > 0 &&
           [-1, 1].map((k, i) => (
-            <g
-              key={k}
-              transform={`translate(${k * axis} 0)`}
-              opacity={smooth((split - 0.62) / 0.38)}
-              data-division-daughter={i}
-            >
+            <g key={k} transform={`translate(${k * axis} 0)`} opacity={detached} data-division-daughter={i}>
               {shell(second ? 45 : 70, second ? 60 : 84, 0, 0, "daughter")}
-              {mei ? (
-                organelles(second ? 45 : 70, second ? 60 : 84, i + group)
-              ) : (
-                <g transform="scale(.53 .88)">{cytoplasm()}</g>
-              )}
+              {daughterContents()}
               {nucleus(0, 0, second ? 29 : 42, second ? 37 : 47, 1, "daughter-nucleus")}
             </g>
           ))}
         {f.reform > 0 &&
           split < 1 &&
           [-1, 1].map((k) =>
-            nucleus(
-              k * axis,
-              0,
-              second ? 29 : mei ? 40 : 42,
-              second ? 37 : 47,
-              f.reform * (1 - smooth((split - 0.62) / 0.38)),
-              "reform" + k,
-            ),
+            nucleus(k * axis, 0, second ? 29 : 42, second ? 37 : 47, f.reform * (1 - detached), "reform" + k),
           )}
-        {!mei && cond < 1 && (
+        {cond < 1 && (
           <g data-division-chromatin="true">
             {targets.map((q, i) => (
               <g key={i}>{fiber(q.x, q.y, sep ? Math.floor(i / 2) : i, 1 - cond, sep > 0)}</g>
             ))}
-          </g>
-        )}
-        {mei && cond < 1 && (
-          <g opacity={1 - cond} data-division-chromatin="true">
-            {Array.from({ length: 24 }, (_, i) => {
-              const a = i * 2.39996,
-                r = Math.sqrt((i + 0.5) / 24),
-                x = rx * 0.43 * r * Math.cos(a),
-                y = ry * 0.48 * r * Math.sin(a)
-              return (
-                <g key={i}>
-                  <path
-                    d={`M${x - 6} ${y}q7-11 15 0t-8 9`}
-                    stroke={paint(i % 2 ? "blue" : "purple")}
-                    strokeWidth="2.6"
-                    fill="none"
-                  />
-                  <path
-                    d={`M${x - 5} ${y + 3}q7-11 15 0t-8 9`}
-                    stroke={paint(i % 2 ? "blue" : "purple")}
-                    strokeWidth="1.5"
-                    fill="none"
-                    opacity={f.replication}
-                  />
-                </g>
-              )
-            })}
           </g>
         )}
         {sp > 0.01 && (
@@ -524,7 +417,10 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
                       key={i}
                       d={`M${k * (rx - 13)} 0 Q${lerp(k * (rx - 13), q.x, 0.55)} ${q.y * 0.8} ${q.x} ${q.y}`}
                       stroke="#b67917"
-                      strokeWidth={mei ? 1.9 : 1.55}
+                      strokeWidth="1.55"
+                      pathLength={1}
+                      strokeDasharray={mei ? "1 1" : undefined}
+                      strokeDashoffset={mei ? f.nuclear : 0}
                       fill="none"
                     />
                   ))}
@@ -547,9 +443,9 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
               q.x,
               q.y,
               q.len * scale * (1 - 0.28 * (mei ? f.reform : sep)),
-              q.duplicated ? -1 : mei ? q.k || 1 : q.k * (1 - 2 * smooth(sep / 0.28)),
+              q.duplicated ? -1 : q.k * (1 - 2 * smooth(sep / 0.28)),
               q.color,
-              q.duplicated ? undefined : q.tip,
+              !q.duplicated || (second ? group === 1 : q.k === 1) ? q.tip : undefined,
               second ? -90 * (1 - turn) : 0,
               "a",
               cond,
@@ -561,22 +457,22 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
                 q.len * scale * (1 - 0.28 * (mei ? f.reform : sep)),
                 1,
                 q.color,
-                q.tip,
+                (second ? group === 0 : q.k === -1) ? q.tip : undefined,
                 second ? -90 * (1 - turn) : 0,
                 "b",
                 cond,
               )}
           </g>
         ))}
-        {mei && !second && p >= 0.25 && p < 0.42 && (
-          <g opacity={f.recombined}>
+        {mei && !second && p >= 0.29 && p < 0.4 && (
+          <g data-crossing="true" opacity={smooth((p - 0.29) / 0.03) * (1 - smooth((p - 0.36) / 0.04))}>
             <path
-              d="M-13 -18Q0 -4 13 -18M13 -18Q0 -4 -13 -18"
+              d="M-11 -16 Q0 -13 11 -11 M11 -16 Q0 -13 -11 -11"
+              stroke="#ffe081"
+              strokeWidth="3"
               fill="none"
-              stroke="#fbbf24"
-              strokeWidth="1.5"
-              strokeDasharray="3 2"
             />
+            <circle cy="-13" r={5 + 3 * f.recombined} stroke="#ae6106" strokeWidth="1" fill="none" />
           </g>
         )}
       </g>
@@ -638,13 +534,11 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       {wrap(info, 28).map((s, i) => (
         <g key={i}>{label(s, 453, 97 + i * 13, 11, "#243b42", 176)}</g>
       ))}
-      {!mei && (
-        <g>
-          {label("Etapa " + (f.stage + 1) + " de 7", 453, 141, 9, "#276860", 150, 600)}
-          <rect x="376" y="148" width="154" height="3" rx="1.5" fill="#d8eee9" />
-          <rect x="376" y="148" width={154 * f.t} height="3" rx="1.5" fill="#198574" />
-        </g>
-      )}
+      <g>
+        {label("Etapa " + (f.stage + 1) + " de " + phases.length, 453, 142, 9, "#276860", 150, 600)}
+        <rect x="376" y="148" width="154" height="3" rx="1.5" fill="#d8eee9" />
+        <rect x="376" y="148" width={154 * f.t} height="3" rx="1.5" fill="#198574" />
+      </g>
       <path d="M369 160H537" stroke="#dbe7e5" />
       {label("DATO CLAVE", 453, 174, 9, "#21756b", 170, 700)}
       {wrap(extra, 30).map((s, i) => (
@@ -704,7 +598,13 @@ export function CellDivisionScene({ model: m, uid }: { model: MathModel; uid: st
       <circle cx={90 + (380 * p) / (mei ? 2 : 4)} cy="311" r="5.5" fill="#16875b" stroke="#fff" />
       {label(
         mei
-          ? "Modelo de dos pares homólogos · recombinación ilustrativa · sin escala temporal"
+          ? f.p === 2
+            ? "Resultado · 4 células haploides con 2 cromosomas cada una"
+            : f.second
+              ? "Meiosis II · Se separan las cromátidas hermanas"
+              : f.p < 0.16
+                ? "Antes de la meiosis · El ADN se copia una sola vez"
+                : "Meiosis I · Se separan los cromosomas homólogos"
           : "Modelo de dos pares cromosómicos · 2n = 4 · sin escala temporal",
         280,
         338,
