@@ -17,8 +17,9 @@ export async function GET(req: NextRequest) {
   const unidadId = params.get("unidadId") || undefined
   const state = { nivel, curso, asignatura }
 
+  if (!["parvularia","basica","media"].includes(nivel)) return NextResponse.json({error:"Nivel curricular inválido."},{status:400})
   const selection = resolveCurricularSelection(state,unidadId)
-  if (!["parvularia","basica","media"].includes(nivel) || !selection.validUnit) return NextResponse.json({error:"Nivel o unidad curricular inválidos."},{status:400})
+  if (!selection.validUnit) return NextResponse.json({error:"Nivel o unidad curricular inválidos."},{status:400})
   return NextResponse.json({
     ok: true,
     identity: getCurriculumIdentity(state),
