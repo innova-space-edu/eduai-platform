@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Cloud, Download, FileText, Folder, FolderOpen, Pencil, Plus, Search, Trash2 } from "lucide-react"
+import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Download, FileText, Folder, FolderOpen, Pencil, Plus, Search, Trash2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { buildSavedInstitutionalMeta } from "@/lib/saved-school-planning-meta"
 import { exportSchoolPlanningPdf } from "@/lib/school-planning-pdf"
@@ -389,7 +389,7 @@ function findBrowserNode(tree: PlanningYearFolder[], selectedKey: string): Brows
 }
 
 function pluralizePlan(count: number) {
-  return count === 1 ? "1 planificación" : count + " planificaciones"
+  return count === 1 ? "1 documento" : count + " documentos"
 }
 
 export default function SavedPlanningsPage() {
@@ -447,14 +447,8 @@ export default function SavedPlanningsPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return items
-
-    return items.filter((item) =>
-      [item.title, item.curso, item.asignatura, item.nivel, item.contexto, item.content, item.mes]
-        .filter(Boolean)
-        .some((value) => String(value).toLowerCase().includes(q))
-    )
-  }, [items, query])
+    return items.filter(item=>{const type=item.planning_json?.outputIntent;return (!documentType||(documentType==="planificacion"?!isResourceIntent(type):type===documentType))&&(!q||[item.title,item.curso,item.asignatura,item.nivel,item.contexto,item.content,item.mes].filter(Boolean).some(value=>String(value).toLowerCase().includes(q)))})
+  }, [items, query,documentType])
 
   const folderTree = useMemo(() => buildPlanningTree(filtered), [filtered])
   const selectedNode = useMemo(() => findBrowserNode(folderTree, selectedKey), [folderTree, selectedKey])
@@ -541,11 +535,12 @@ export default function SavedPlanningsPage() {
     return (
       <article
         key={item.id}
-        className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg"
+        className="group overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:border-teal-300"
       >
-        <div className="grid gap-0 xl:grid-cols-[minmax(0,1fr)_220px]">
-          <div className="p-5 md:p-6">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="grid gap-0 xl:grid-cols-[minmax(0,1fr)_180px]">
+          <div className="p-3 md:p-4">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              {isResourceIntent(item.planning_json?.outputIntent)&&<span className="rounded-md bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-800">{RESOURCE_TEMPLATES[item.planning_json!.outputIntent as keyof typeof RESOURCE_TEMPLATES].label}</span>}
               {stats.map((stat) => (
                 <span
                   key={stat.label}
@@ -571,11 +566,11 @@ export default function SavedPlanningsPage() {
               </div>
             </div>
 
-            <p className="mt-4 line-clamp-3 text-sm font-medium leading-6 text-slate-600">
+            <p className="mt-2 line-clamp-2 text-sm leading-5 text-slate-600">
               {planningPreview(item)}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-400">
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500">
               <span>Creada {formatDate(item.created_at)}</span>
               <span>Editada {formatDate(item.updated_at)}</span>
             </div>
@@ -585,7 +580,7 @@ export default function SavedPlanningsPage() {
             <div className="grid h-full content-center gap-2">
               <Link
                 href={"/educador/planificaciones/" + item.id + (getParvulariaDocument(item) ? "?edit=1" : "")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800"
               >
                 <Pencil className="h-4 w-4" />
                 Abrir y editar
@@ -645,7 +640,7 @@ export default function SavedPlanningsPage() {
 
   function renderMainContent() {
     if (selectedNode.type === "home") {
-      const latest = filtered.filter(item=>{const type=item.planning_json?.outputIntent;return !documentType||(documentType==="planificacion"?!isResourceIntent(type):type===documentType)})
+      const latest = filtered
       return (
         <div className="space-y-6">
           <section className="rounded-xl border border-slate-200 bg-white p-5">
@@ -947,12 +942,12 @@ export default function SavedPlanningsPage() {
               <div className="rounded-xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-bold text-rose-800">
                 No se pudieron cargar las planificaciones. {error}
               </div>
-            ) : filtered.length === 0 ? (
+            ) : filtered.length === 0 && !documentType ? (
               <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                 <Folder className="mx-auto h-12 w-12 text-slate-300" />
-                <h2 className="mt-4 text-2xl font-black text-slate-950">No hay planificaciones en esta vista</h2>
+                <h2 className="mt-4 text-2xl font-black text-slate-950">No hay documentos en esta vista</h2>
                 <p className="mx-auto mt-2 max-w-lg text-sm font-medium leading-6 text-slate-500">
-                  Cambia la búsqueda o crea una nueva planificación desde el agente.
+                  Cambia la búsqueda o crea un documento desde el agente.
                 </p>
                 <Link
                   href="/educador"
