@@ -103,10 +103,10 @@ div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-transcript[data-cla
   flex:1 1 0%; min-height:0; container-type:size;
 }
 div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-transcript[data-claw-empty="true"] > div {
-  display:flex; flex-direction:column; min-height:100%; margin-block:0;
+  display:flex; flex-direction:column; height:100%; min-height:0; margin-block:0;
 }
 div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-start {
-  background:transparent; border:0; box-shadow:none; flex:1 1 auto; min-width:0;
+  background:transparent; border:0; box-shadow:none; flex:1 1 0%; min-width:0; min-height:min-content;
   display:flex; flex-direction:column; padding:8px;
 }
 div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-start > section,
@@ -250,6 +250,8 @@ html:not(.dark) div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-com
 }
 @container (max-height:260px) {
   html:not(.dark) div:has(> style[data-eduai-dashboard-refresh]) .claw-welcome-art {display:none;}
+  div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-transcript[data-claw-empty="true"] > div {height:auto;min-height:100%;}
+  div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-start {flex:0 0 auto;}
 }
 @media(min-width:1024px) and (max-height:570px) {
   html:not(.dark) div:has(> style[data-eduai-dashboard-refresh]) .claw-welcome-art {display:none;}
