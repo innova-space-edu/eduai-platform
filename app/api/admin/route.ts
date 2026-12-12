@@ -399,7 +399,23 @@ export async function GET(request: NextRequest) {
       const { data: profiles, count, error: err } = await query
       if (err) throw err
 
-      return NextResponse.json({ users: profiles || [], total: count || 0, page, limit })
+      const rows = profiles || []
+      const ids = rows.map(row => row.id)
+      const [access, admins] = await Promise.all([
+        ids.length ? admin.from("eduai_user_access").select("user_id,account_type").in("user_id", ids) : Promise.resolve({ data: [], error: null }),
+        rows.length ? admin.from("admin_emails").select("email").in("email", rows.map(row => row.email)) : Promise.resolve({ data: [], error: null }),
+      ])
+      const accessMap = new Map((access.data || []).map(row => [row.user_id, row.account_type]))
+      const adminSet = new Set((admins.data || []).map(row => row.email))
+      const enriched = await Promise.all(rows.map(async row => {
+        const { data, error: authError } = await admin.auth.admin.getUserById(row.id)
+        const account = authError ? null : data.user
+        const bannedUntil = account?.banned_until
+        return { ...row, role: adminSet.has(row.email) ? "admin" : accessMap.get(row.id) || null,
+          lastSignIn: account?.last_sign_in_at || null,
+          suspended: account ? Boolean(bannedUntil && Date.parse(bannedUntil) > Date.now()) : null }
+      }))
+      return NextResponse.json({ users: enriched, total: count || 0, page, limit })
     }
 
     // ── Detalle de un usuario ─────────────────────────────────────────────
