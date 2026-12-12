@@ -87,6 +87,7 @@ function patchCreatorPage() {
       individualAdaptations,
       curriculumNivel,
       curriculumCurso,
+      curriculumUnitId,
       rosterCourse,
       selectedOAIds,
       aiRequireOA,
@@ -151,6 +152,7 @@ function patchCreatorPage() {
           if (typeof draft.individualAdaptations === "string") setIndividualAdaptations(draft.individualAdaptations);
           if (["parvularia", "basica", "media"].includes(draft.curriculumNivel)) setCurriculumNivel(draft.curriculumNivel);
           if (typeof draft.curriculumCurso === "string") setCurriculumCurso(draft.curriculumCurso);
+          if (typeof draft.curriculumUnitId === "string") setCurriculumUnitId(draft.curriculumUnitId);
           if (typeof draft.rosterCourse === "string") setRosterCourse(draft.rosterCourse);
           if (Array.isArray(draft.selectedOAIds)) setSelectedOAIds(draft.selectedOAIds.map(String));
           if (typeof draft.aiRequireOA === "boolean") setAiRequireOA(draft.aiRequireOA);
@@ -184,7 +186,7 @@ function patchCreatorPage() {
     developmentNotebookEnabled, developmentNotebookMode, securityMode, subject,
     examTheme, examFont, customColorsEnabled, examCustomColors, pieMode,
     dyslexiaMode, adhdMode, lowVisionMode, individualAdaptations, curriculumNivel,
-    curriculumCurso, rosterCourse, selectedOAIds, aiRequireOA, questions,
+    curriculumCurso, curriculumUnitId, rosterCourse, selectedOAIds, aiRequireOA, questions,
   ]);
 
   useEffect(() => {
@@ -208,7 +210,7 @@ function patchCreatorPage() {
     developmentNotebookEnabled, developmentNotebookMode, securityMode, subject,
     examTheme, examFont, customColorsEnabled, examCustomColors, pieMode,
     dyslexiaMode, adhdMode, lowVisionMode, individualAdaptations, curriculumNivel,
-    curriculumCurso, rosterCourse, selectedOAIds, aiRequireOA, questions,
+    curriculumCurso, curriculumUnitId, rosterCourse, selectedOAIds, aiRequireOA, questions,
   ]);
 
   const applyDocumentImport = (result: ExamDocumentImportResult, _mode: "replace" | "append") => {
