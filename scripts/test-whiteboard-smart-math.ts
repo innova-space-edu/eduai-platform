@@ -160,7 +160,7 @@ for(const key of ["ruler","compass","protractor","triangle"]){const m=get(key);a
 assert.deepEqual(canvasToConstruction(constructionToCanvas({x:2,y:-1},560,350),560,350),{x:2,y:-1})
 console.log("[whiteboard-construction] instruments, angle, triangle, Pythagoras and touch controls OK")
 
-assert.equal(scienceDefinitions.length,45)
+assert.equal(scienceDefinitions.length,46)
 assert.equal(advancedDefinitions.length,27)
 for(const [kind,,model] of scienceTemplates){
  assert.deepEqual(normalizeMath(model),model,kind)
@@ -184,7 +184,7 @@ for(const kind of ["molecule","motion","mitosis"]){
  assert(handle,kind)
  assert.deepEqual(dragMathHandle(model,handle.key,handle,640,350),model,kind)
 }
-console.log("[whiteboard-science] 45 models, physics, stoichiometry, biology and touch controls OK")
+console.log("[whiteboard-science] 46 models, physics, stoichiometry, biology and touch controls OK")
 
 const gesture:ObjectGesture={pageId:"page1",itemId:"a",pointerType:"touch",pointerId:1,x:100,y:100,time:100,moved:false,multi:false}
 const released={x:104,y:105,time:180}
@@ -257,7 +257,7 @@ for(const def of advancedDefinitions){
 }
 console.log("[whiteboard-advanced-science] 27 new models, calculations, guided activities and persisted reports OK")
 
-assert.equal(moleculeNames.length,8)
+assert.equal(moleculeNames.length,20)
 for(let i=0;i<moleculeNames.length;i++){
  const mol=moleculeModel(i)
  assert(mol.atoms.length>=2)
@@ -298,7 +298,7 @@ for(const [kind,,base] of scienceTemplates){
 }
 const sample=scienceTemplates.find(([k])=>k==="molecule")![2]
 assert.notEqual(render(sample,"a"),render(sample,"b"))
-console.log("[whiteboard-visual-quality] "+renderCount+" rendered science variants, 8 molecules, shared axes and unique gradients OK")
+console.log("[whiteboard-visual-quality] "+renderCount+" rendered science variants, 20 molecules, shared axes and unique gradients OK")
 
 assert.equal(spatialDefinitions.length,4)
 const vector3:[number,number,number]=[1,2,3]
@@ -453,7 +453,7 @@ assert(openPanel.includes('open=""')&&openPanel.includes("value=\"5\""))
 assert(!closedPanel.includes('open=""')&&closedPanel.includes("value=\"8\""))
 const actionPanel=renderToStaticMarkup(createElement(PanelAction,{label:"Tipo",options:[{value:"vector",label:"Vector"}],actionLabel:"Insertar",onAction:()=>{throw Error("No action on render")}}))
 assert(actionPanel.includes("<select")&&actionPanel.includes("disabled")&&actionPanel.includes("Vector"))
-console.log("[whiteboard-compact-panels] 45 scientific models organized, disclosure defaults and inert action selection OK")
+console.log("[whiteboard-compact-panels] 46 scientific models organized, disclosure defaults and inert action selection OK")
 
 for(const kind of ["circuit","parallel"]){
  const m=scienceTemplates.find(([k])=>k===kind)![2]
@@ -647,7 +647,7 @@ for(let a=0;a<5;a++)for(const c of [0,1])for(const d of [0,1]){
 assert(!render({...anatomicalBase,bioStyle:"schematic"},"legacy-skeleton").includes("data-human-anatomy"))
 console.log("[human-anatomy] 31 independent layer combinations and 20 region/zoom/transparency render cases")
 
-assert.equal(scienceTemplates.length,45)
+assert.equal(scienceTemplates.length,46)
 assert.equal(mathTemplates.length,24)
 let demoCases=0
 for(const [, ,model] of [...scienceTemplates,...mathTemplates]){
@@ -1113,3 +1113,18 @@ console.log("[heart] vertical reveal, 14 landmarks and four circulatory states")
  }
 }
 console.log("[pulmonary-spatial] bidirectional ventilation, gas exchange and 36 spatial views")
+
+import {chemAction,orbitChem,mixture as benchMixture,presets} from "../components/whiteboard/chemistry"
+for(let i=0;i<moleculeNames.length;i++){
+ const {atoms,bonds}=moleculeModel(i)
+ atoms.forEach(({e},k)=>assert.equal(bonds.reduce((v,[a,b,n])=>v+(a===k||b===k?n:0),0),({C:4,N:3,O:2,H:1,Cl:1} as Record<string,number>)[e],moleculeNames[i]))
+ assert(!/NaN|Infinity/.test(render({...sample,a:i},"mol"+i)))
+}
+assert.deepEqual([3,4,5].map(k=>crystalSites(k,0).length),[9,14,18])
+assert.deepEqual(orbitChem(sample,360,360,560,350),sample)
+assert(benchMixture(presets[0]).gas===1&&benchMixture([0,2,9]).sand===false)
+assert(!benchMixture([2,4,5]).supported)
+const benchModel=scienceTemplates.find(([k])=>k==="lab-bench")![2]
+assert.deepEqual(normalizeMath({...benchModel,bench:[0,-1,2,"3",9]})?.bench,[0,2,9])
+assert.deepEqual(chemAction(chemAction(benchModel,"r1"),"filter").bench,[0,2,9])
+assert.equal(chemAction({...benchModel,c:400},"pour").bench,undefined)

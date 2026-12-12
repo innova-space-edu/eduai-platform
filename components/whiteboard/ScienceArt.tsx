@@ -19,10 +19,11 @@ import { MetabolismScene, metabolismKinds } from "./MetabolismScene"
 import { BiologyAtlas, atlasKinds } from "./BiologyAtlas"
 import { BiologyAnatomy, anatomyKinds } from "./BiologyAnatomy"
 import { CurrentFlow, ScienceBackdrop } from "./SciencePresentation"
-import { motionScale,reactionScale,refractionArc,moleculeModel,projectMolecule,cellPartName,mitosisDescriptions } from "./science-quality"
+import { motionScale,refractionArc,cellPartName,mitosisDescriptions } from "./science-quality"
 import { AdvancedScienceScene } from "./AdvancedScienceScene"
 import { advancedKinds } from "./advanced-science"
-import { motion,force,wave,refraction,circuit,elements,shells,reaction,osmoticDirection,mitosisStages,scienceDefinition,scienceTrack } from "./science-models"
+import { ChemistryScene } from "./ChemistryScene"
+import { motion,force,wave,refraction,circuit,osmoticDirection,mitosisStages,scienceDefinition,scienceTrack } from "./science-models"
 import type { MathModel } from "./smart-math"
 
 const f=(n:number)=>Number(n.toFixed(2)).toString()
@@ -87,33 +88,6 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  <CurrentFlow path="M90 105 H470 V265 H90 V205" current={q.i} length={1100}/>{q.i>0&&<g>{arrow(260,105,315,105,colors.blue)}{arrow(470,175,470,225,colors.blue)}{arrow(350,265,260,265,colors.blue)}</g>}{label("R total = "+f(b+c)+" Ω · V = "+f(q.v1)+" + "+f(q.v2)+" V",280,315,14)}{label("Corriente convencional · velocidad visual cualitativa",280,337,11)}
  </g>
  }
- if(m.type==="atom"){
- const rings=shells(a,c)
- return <g>{title(`${elements[a]} · Z = ${a} · A = ${a+b} · carga = ${c}`)}
- {rings.map((count,i)=><g key={i}><circle cx={190} cy={185} r={48+37*i} fill="none" stroke="#cbd5e1" strokeWidth="1.6"/>{Array.from({length:count},(_,j)=>{const t=2*Math.PI*j/count+i*.5;return <circle key={j} cx={190+(48+37*i)*Math.cos(t)} cy={185+(48+37*i)*Math.sin(t)} r={7} fill={paint("blue")} stroke="#1d4ed8"/>})}</g>)}
- <circle cx={190} cy={185} r={35} fill={paint("nucleus")} stroke="#9333ea" strokeWidth="2"/>{Array.from({length:a+b},(_,i)=>{const radius=30*Math.sqrt(i/Math.max(1,a+b));return <circle key={i} cx={190+Math.cos(i*2.4)*radius} cy={185+Math.sin(i*2.4)*radius} r={Math.min(7,34/Math.sqrt(Math.max(1,a+b)))} fill={i<a?paint("red"):paint("carbon")} opacity=".85"/>})}{label("Núcleo",190,189,11,"white")}
- <rect x={345} y={85} width={185} height={210} rx={12} fill="#f8fafc" stroke="#e2e8f0"/>
- {[[a+" protones",colors.red],[b+" neutrones","#64748b"],[(a-c)+" electrones",colors.blue],["Capas: "+rings.join(" · "),colors.purple]].map(([name,col],i)=><g key={i}><circle cx={360} cy={114+i*43} r={5} fill={String(col)}/>{label(String(name),439,119+i*43,14)}</g>)}
- {label("Modelo de Bohr simplificado · tamaños y distancias no a escala",280,337,11)}
- </g>
- }
- if(m.type==="molecule"){
- const mol=moleculeModel(a),points=projectMolecule(mol,b,c,d===1)
- return <g>{title(mol.formula+" · "+mol.geometry)}
- {d!==1&&mol.bonds.map(([i,j,n],idx)=>{const p=points[i],q=points[j],dx=q.x-p.x,dy=q.y-p.y,length=Math.max(1,Math.hypot(dx,dy));return <g key={idx}>{Array.from({length:n},(_,k)=>{const o=(k-(n-1)/2)*8;return line(p.x-dy/length*o,p.y+dx/length*o,q.x-dy/length*o,q.y+dx/length*o,"#64748b",n===1?9:5)})}</g>})}
- {[...points].sort((p,q)=>p.z-q.z).map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r={p.r} fill={paint(p.e==="H"?"hydrogen":p.e==="O"?"red":p.e==="N"?"blue":"carbon")} stroke="#64748b" strokeWidth=".8"/>{label(p.e,p.x,p.y+4,13,p.e==="H"?"#334155":"white")}</g>)}
- <rect x={415} y={70} width={120} height={100} rx={9} fill="#f8fafc" stroke="#cbd5e1"/>{line(425,120,525,120,"#94a3b8",1)}{line(475,80,475,160,"#94a3b8",1)}{label("Rotación 3D",475,63,12)}<circle cx={475+b/180*50} cy={120-c/90*40} r={5} fill={colors.green}/>
- {["C","H","O","N"].filter(e=>mol.atoms.some(p=>p.e===e)).map((e,i)=><g key={e}><circle cx={420} cy={200+i*25} r={7} fill={paint(e==="H"?"hydrogen":e==="O"?"red":e==="N"?"blue":"carbon")}/>{label(e,449,204+i*25,12)}</g>)}{label((d?"Espacio lleno":"Bolas y enlaces")+" · geometría esquemática, no coordenadas experimentales",280,337,11)}
- </g>
- }
- if(m.type==="reaction"){
- const q=reaction(a,b,c),max=reactionScale(a,b)
- return <g>{title("2 H₂ + O₂ → 2 H₂O")}{label("Limitante: "+q.limiting,135,55,13,colors.purple)}
- <rect x={55} y={100} width={455} height={190} rx={8} fill="#f8fafc"/>{Array.from({length:5},(_,i)=><g key={i}>{line(55,290-i*45,510,290-i*45,"#e2e8f0",1)}{label(f(max*i/4),36,294-i*45,9)}</g>)}
- {[["H₂",q.h,"blue",a],["O₂",q.o,"red",b],["H₂O",q.water,"green",0]].map(([name,value,color,initial],i)=>{const v=Number(value);return <g key={i}><rect x={100+i*140} y={290-Number(initial)/max*180} width={80} height={Number(initial)/max*180} rx={5} fill="none" stroke="#94a3b8" strokeDasharray="4 3"/><rect x={100+i*140} y={290-v/max*180} width={80} height={v/max*180} rx={5} fill={paint(String(color))}/>{label(f(v)+" mol",140+i*140,282-v/max*180,14)}{label(String(name),140+i*140,312,14)}</g>})}
- {line(55,290,510,290)}{label("Escala fija · contorno = cantidad inicial · balance ideal",280,337,11)}
- </g>
- }
  if(m.type==="cell"){
  const plant=a===1,descriptions=["Material genético","Intercambio selectivo","Producción de ATP",plant?"Fotosíntesis":"Síntesis de proteínas",plant?"Turgencia y reserva":"Medio de reacciones","Síntesis y transporte","Modifica y empaqueta"]
  const focus=(i:number)=>b===i?"#f59e0b":"#64748b",edge=(i:number)=>b===i?4:1.6
@@ -156,5 +130,5 @@ export function ScienceArt({model:m,width:w,height:h,id}:{model:MathModel;width:
  }
  return title("Modelo no disponible")
  }
- return <g><ModelFrame width={w} height={h}/><svg width={w} height={h} viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-label={def?.label||"Simulación científica"}><defs>{[["blue","#bfdbfe","#2563eb","#1e40af"],["red","#fecaca","#ef4444","#991b1b"],["green","#bbf7d0","#22c55e","#166534"],["purple","#ddd6fe","#8b5cf6","#5b21b6"],["amber","#fef3c7","#f59e0b","#b45309"],["hydrogen","#ffffff","#e2e8f0","#94a3b8"],["carbon","#94a3b8","#475569","#0f172a"],["nucleus","#f5f3ff","#c4b5fd","#7c3aed"],["cyto","#ffffff","#e0f2fe","#bcd4e8"],["water","#eff6ff","#bfdbfe","#93c5fd"]].map(([name,light,mid,dark])=><radialGradient key={name} id={uid+"-"+name} cx="34%" cy="26%" r="85%"><stop offset="0%" stopColor={light}/><stop offset="55%" stopColor={mid}/><stop offset="100%" stopColor={dark}/></radialGradient>)}</defs><ScienceBackdrop subject={def?.subject}/>{skeletalImageMode(m)?<SkeletalImageScene model={m}/>:m.type==="skeleton"&&m.bioStyle!=="schematic"?<HumanAnatomyScene model={m} uid={uid}/>: (m.type==="heart"||m.type==="lung")&&m.bioStyle!=="schematic"?<CardioRespiratoryScene model={m} uid={uid}/>:m.type==="neuron"&&m.bioStyle!=="schematic"?<NeuralSignalingScene model={m} uid={uid}/>:m.type==="punnett"&&m.bioStyle!=="schematic"?<InheritanceScene model={m} uid={uid}/>:m.bioStyle!=="schematic"&&(m.type==="mitosis"||m.type==="meiosis")?<CellDivisionScene model={m} uid={uid}/>:m.bioStyle!=="schematic"&&m.type==="cell-space"?<SpatialCellAtlas model={m} uid={uid}/>:imageCell(m)?<CellImageScene model={m}/>:m.type==="cell"&&m.c===1?<CellDetail model={m} uid={uid}/>:m.bioStyle!=="schematic"&&metabolismKinds.has(m.type)?<MetabolismScene model={m} uid={uid}/>:m.bioStyle!=="schematic"&&atlasKinds.has(m.type)?<BiologyAtlas model={m} uid={uid}/>:m.bioStyle!=="schematic"&&anatomyKinds.has(m.type)?<BiologyAnatomy model={m} uid={uid}/>:measurementKinds.has(m.type)?<LabMeasurementScene model={m}/>:spatialKinds.has(m.type)?<><SpatialScienceScene model={m}/><SpatialRotationControl model={m}/></>:advancedKinds.has(m.type)?<AdvancedScienceScene model={m}/>:body()}{track&&!(m.type==="meiosis"&&m.bioStyle!=="schematic")&&<g><rect x={track.x-10} y={track.y-14} width={track.length+20} height={28} rx={7} fill="white" opacity=".9"/>{line(track.x,track.y,track.x+track.length,track.y,"#94a3b8",2)}<circle cx={track.x+track.length*track.value/track.max} cy={track.y} r={5} fill={colors.green}/>{label(track.label,track.x+track.length/2,track.y-8,10)}</g>}</svg></g>
+ return <g><ModelFrame width={w} height={h}/><svg width={w} height={h} viewBox="0 0 560 350" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-label={def?.label||"Simulación científica"}><defs>{[["blue","#bfdbfe","#2563eb","#1e40af"],["red","#fecaca","#ef4444","#991b1b"],["green","#bbf7d0","#22c55e","#166534"],["purple","#ddd6fe","#8b5cf6","#5b21b6"],["amber","#fef3c7","#f59e0b","#b45309"],["hydrogen","#ffffff","#e2e8f0","#94a3b8"],["carbon","#94a3b8","#475569","#0f172a"],["nucleus","#f5f3ff","#c4b5fd","#7c3aed"],["cyto","#ffffff","#e0f2fe","#bcd4e8"],["water","#eff6ff","#bfdbfe","#93c5fd"]].map(([name,light,mid,dark])=><radialGradient key={name} id={uid+"-"+name} cx="34%" cy="26%" r="85%"><stop offset="0%" stopColor={light}/><stop offset="55%" stopColor={mid}/><stop offset="100%" stopColor={dark}/></radialGradient>)}</defs><ScienceBackdrop subject={def?.subject}/>{skeletalImageMode(m)?<SkeletalImageScene model={m}/>:m.type==="skeleton"&&m.bioStyle!=="schematic"?<HumanAnatomyScene model={m} uid={uid}/>: (m.type==="heart"||m.type==="lung")&&m.bioStyle!=="schematic"?<CardioRespiratoryScene model={m} uid={uid}/>:m.type==="neuron"&&m.bioStyle!=="schematic"?<NeuralSignalingScene model={m} uid={uid}/>:m.type==="punnett"&&m.bioStyle!=="schematic"?<InheritanceScene model={m} uid={uid}/>:m.bioStyle!=="schematic"&&(m.type==="mitosis"||m.type==="meiosis")?<CellDivisionScene model={m} uid={uid}/>:m.bioStyle!=="schematic"&&m.type==="cell-space"?<SpatialCellAtlas model={m} uid={uid}/>:imageCell(m)?<CellImageScene model={m}/>:m.type==="cell"&&m.c===1?<CellDetail model={m} uid={uid}/>:m.bioStyle!=="schematic"&&metabolismKinds.has(m.type)?<MetabolismScene model={m} uid={uid}/>:m.bioStyle!=="schematic"&&atlasKinds.has(m.type)?<BiologyAtlas model={m} uid={uid}/>:m.bioStyle!=="schematic"&&anatomyKinds.has(m.type)?<BiologyAnatomy model={m} uid={uid}/>:def?.subject==="Química"?<ChemistryScene m={m}/>:measurementKinds.has(m.type)?<LabMeasurementScene model={m}/>:spatialKinds.has(m.type)?<><SpatialScienceScene model={m}/><SpatialRotationControl model={m}/></>:advancedKinds.has(m.type)?<AdvancedScienceScene model={m}/>:body()}{track&&!(m.type==="meiosis"&&m.bioStyle!=="schematic")&&<g><rect x={track.x-10} y={track.y-14} width={track.length+20} height={28} rx={7} fill="white" opacity=".9"/>{line(track.x,track.y,track.x+track.length,track.y,"#94a3b8",2)}<circle cx={track.x+track.length*track.value/track.max} cy={track.y} r={5} fill={colors.green}/>{label(track.label,track.x+track.length/2,track.y-8,10)}</g>}</svg></g>
 }

@@ -6,7 +6,7 @@ const p=(key:Key,label:string,min:number,max:number,step:number,initial:number):
 export const spatialDefinitions:Definition[]=[
  {kind:"cell-space",subject:"Biología",label:"Célula espacial · organelos y envoltura",parameters:[p("a","Tipo de célula",0,1,1,0),p("b","Giro horizontal (°)",-180,180,5,25),p("c","Giro vertical (°)",-75,75,5,15),p("d","Separación de organelos",0,1,.05,0)],animation:{key:"b",from:-180,to:180}},
  {kind:"heart-space",subject:"Biología",label:"Corazón espacial · cuatro cavidades",parameters:[p("a","Vista: cavidades próximas / separadas",0,1,1,0),p("b","Giro horizontal (°)",-180,180,5,25),p("c","Giro vertical (°)",-75,75,5,10),p("d","Fase del latido (visual)",0,1,.025,0)],animation:{key:"d",from:0,to:1}},
- {kind:"crystal-space",subject:"Química",label:"Red cristalina · celda y coordinación",parameters:[p("a","Estructura",0,2,1,1),p("b","Giro horizontal (°)",-180,180,5,30),p("c","Giro vertical (°)",-75,75,5,20),p("d","Separación visual de la red",0,1,.05,0)],animation:{key:"b",from:-180,to:180}},
+ {kind:"crystal-space",subject:"Química",label:"Red cristalina · celda y coordinación",parameters:[p("a","Estructura",0,5,1,1),p("b","Giro horizontal (°)",-180,180,1,30),p("c","Giro vertical (°)",-180,180,1,20),p("d","Separación visual de la red",0,1,.05,0)],animation:{key:"b",from:-180,to:180}},
  {kind:"lab-transfer",subject:"Química",label:"Mesa virtual · pipeta y transferencia",parameters:[p("a","Volumen en vaso fuente (mL)",0,100,5,100),p("b","Volumen en vaso receptor (mL)",0,100,5,0),p("c","Posición de la pipeta",100,480,5,120),p("d","Posición del receptor",290,480,5,390)]}
 ]
 export const spatialKinds=new Set<string>(spatialDefinitions.map(d=>d.kind))
@@ -57,9 +57,16 @@ export function heartBodies(explode:boolean,phase:number):Body[]{
 export function crystalSites(kind:number,spread:number){
  const scale=1+.25*spread
  const corners=Array.from({length:8},(_,i)=>({p:[(i&1?1:-1)*.82*scale,(i&2?1:-1)*.82*scale,(i&4?1:-1)*.82*scale] as Vec3,element:kind===2?"Cl":"A"}))
+ if(kind>=3){
+ const element=["Fe","Cu","C"][kind-3],sites=corners.map(q=>({...q,element}))
+ if(kind===3)return [...sites,{p:[0,0,0] as Vec3,element}]
+ for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){const p:Vec3=[0,0,0];p[axis]=sign*.82*scale;sites.push({p,element})}
+ if(kind===5)for(const x of [-1,1])for(const y of [-1,1])sites.push({p:[x*.41*scale,y*.41*scale,-x*y*.41*scale],element})
+ return sites
+ }
  if(kind===0)return corners
  if(kind===2)return [...corners,{p:[0,0,0] as Vec3,element:"Cs"}]
- return Array.from({length:27},(_,i)=>{const x=i%3-1,y=Math.floor(i/3)%3-1,z=Math.floor(i/9)-1;return {p:[x*.82*scale,y*.82*scale,z*.82*scale] as Vec3,element:(x+y+z)%2===0?"Cl":"Na"}})
+ return Array.from({length:27},(_,i)=>{const x=i%3-1,y=Math.floor(i/3)%3-1,z=Math.floor(i/9)-1;return {p:[x*.82*scale,y*.82*scale,z*.82*scale] as Vec3,element:(x+y+z)%2===0?"Na":"Cl"}})
 }
 export function normalizeTransfer(a:number,b:number){
  const source=Math.max(0,Math.min(100,Math.round((Number.isFinite(a)?a:100)/5)*5)),receiver=Math.max(0,Math.min(100-source,Math.max(90-source,Math.round((Number.isFinite(b)?b:0)/5)*5)))

@@ -16,11 +16,12 @@ export function demonstrationFrame(m:MathModel,target:DemoTarget,progress:number
  const next=continuous(m)?{...m,a:Math.floor(value),b:value-Math.floor(value)}:{...m,[target.key]:value}
  // Preview frames are ephemeral. Keep sub-step motion between slider ticks.
  if(m.bioStyle!=="schematic"&&["punnett","dna","cell-space","osmosis","photosynthesis","respiration"].includes(m.type))return {...next,[target.key]:target.from+(target.to-target.from)*p}
+ if(scienceDefinition(m.type)?.subject==="Química")return {...next,[target.key]:target.from+(target.to-target.from)*p}
  const values=normalizeScience(m.type,next)
  return values?{...next,...values}:next
 }
 export function demonstrationDuration(m:MathModel,speed:number){
- const base=m.type==="photosynthesis"?25000:m.type==="punnett"?12000:continuous(m)?(m.type==="meiosis"?56000:m.type==="mitosis"?30000:14000):m.type==="heart"?Math.max(1600,60000/m.a*3):m.type==="lung"?Math.max(2000,60000/m.b):scienceDefinition(m.type)?8000:2400
+ const base=scienceDefinition(m.type)?.subject==="Química"?(m.type==="kinetics"?20000:m.type==="lab-bench"?3700:m.type==="atom"?3200:m.type==="bonding"?5500:m.type==="neutralization"?18000:12000):m.type==="photosynthesis"?25000:m.type==="punnett"?12000:continuous(m)?(m.type==="meiosis"?56000:m.type==="mitosis"?30000:14000):m.type==="heart"?Math.max(1600,60000/m.a*3):m.type==="lung"?Math.max(2000,60000/m.b):scienceDefinition(m.type)?8000:2400
  return Math.min(60000,base/(speed===.5||speed===1||speed===2?speed:1))
 }
 export function demonstrationPercent(base:MathModel,frame:MathModel){
