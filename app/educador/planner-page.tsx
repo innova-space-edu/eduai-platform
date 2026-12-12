@@ -12,9 +12,9 @@ import { exportSchoolPlanningPdf, type SchoolPlanningPdfMeta } from "@/lib/schoo
 import SchoolPlanningPreview from "@/components/educador/SchoolPlanningPreview"
 import ParvulariaPlanningPreview from "@/components/educador/ParvulariaPlanningPreview"
 import { exportParvulariaPlanningPdf } from "@/lib/parvularia-planning-pdf"
-import { CHILE_REGIONS, chileToday, schoolCalendarYear, instructionalDates, schoolCalendarStatus, type ChileRegion } from "@/lib/chile-school-calendar"
+import { CHILE_REGIONS, chileToday, schoolCalendarYear, schoolCalendarStatus, type ChileRegion } from "@/lib/chile-school-calendar"
 import { buildParvulariaDateLabel } from "@/lib/parvularia-planning"
-import { plannerEndDate, plannerHorizonChange, planningDates, selectPlannerScope } from "@/lib/planner-selection"
+import { plannerEndDate, plannerHorizonChange, planningDates, selectPlannerScope, buildLessonSchedule, generationProgress } from "@/lib/planner-selection"
 import {
   buildPlanningHorizonText,
   getPlannerOAOptions,
@@ -125,6 +125,7 @@ interface Config {
   fechaFinPlanificacion: string
   anioPlanificacion: number
   weeklyOAPlan: SchoolPlanningWeek[]
+  sessionDates: string[]
   parvulariaJourneyNucleos: string[]
   parvulariaJourneyOAIds: string[][]
   parvulariaJourneyOATIds: string[][]
@@ -167,7 +168,7 @@ export default function PlannerPage() {
     nivel: "parvularia", curso: COURSES.parvularia[0], asignatura: initialSubject("parvularia", COURSES.parvularia[0]),
     contexto: "", mes: month, unidadId: "", selectedOAIds: [], selectedOATIds: [], tiempoPlanificacion: "diaria",
     sesiones: 1, duracionMinutos: 30, profesor: "", horasSemanales: "", establecimiento: "Colegio Providencia", ciudad: "ANTOFAGASTA",
-    periodoId: SCHOOL_YEAR_MONTHS.includes(month as (typeof SCHOOL_YEAR_MONTHS)[number]) ? month : "marzo", anioPlanificacion: schoolCalendarYear(), weeklyOAPlan: [], regionCalendario: "antofagasta", jecCalendario: true, fechaInicioPlanificacion: today, fechaFinPlanificacion: today,
+    periodoId: SCHOOL_YEAR_MONTHS.includes(month as (typeof SCHOOL_YEAR_MONTHS)[number]) ? month : "marzo", anioPlanificacion: schoolCalendarYear(), weeklyOAPlan: [], sessionDates: [], regionCalendario: "antofagasta", jecCalendario: true, fechaInicioPlanificacion: today, fechaFinPlanificacion: today,
     parvulariaJourneyNucleos: [
       initialSubject("parvularia", COURSES.parvularia[0]),
       initialSubject("parvularia", COURSES.parvularia[0]),
@@ -254,6 +255,7 @@ export default function PlannerPage() {
   const dateStart = isParvularia ? config.fechaInicioParvularia : config.fechaInicioPlanificacion
   const dateEnd = config.tiempoPlanificacion==="diaria" ? dateStart : isParvularia ? config.fechaFinParvularia : config.fechaFinPlanificacion
   const availableDates = useMemo(()=>planningDates(dateStart,dateEnd,config.tiempoPlanificacion,{region:config.regionCalendario,commune:config.ciudad,jec:config.jecCalendario,school:isParvularia?undefined:true}),[dateStart,dateEnd,config.tiempoPlanificacion,config.regionCalendario,config.ciudad,config.jecCalendario,isParvularia])
+  const sessionDates=useMemo(()=>!isParvularia&&!institutionalMacro?buildLessonSchedule(availableDates,config.sesiones,config.sessionDates):[],[availableDates,config.sesiones,config.sessionDates,isParvularia,institutionalMacro])
   const normalizeSearch=(v:string)=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
   const filteredOA=oaOptions.filter(o=>(!onlySelectedOA||config.selectedOAIds.includes(o.id))&&normalizeSearch(`${o.codigoOficial||o.id} ${o.texto}`).includes(normalizeSearch(oaQuery.trim())))
   const periodLabel = getSchoolPlanningPeriodLabel(config.tiempoPlanificacion, config.periodoId, config.mes)
@@ -377,7 +379,7 @@ export default function PlannerPage() {
     })
   }
   function changeUnit(id:string) {
-    setConfig(p=>{const scope=selectPlannerScope(p,p.tiempoPlanificacion,id,p.selectedOAIds);const allowed=new Set(scope.selectedOAIds);return {...p,...scope,weeklyOAPlan:p.weeklyOAPlan.map(w=>({...w,oaIds:w.oaIds.filter(x=>allowed.has(x))}))}})
+    setConfig(p=>{const scope=selectPlannerScope(p,p.tiempoPlanificacion,id,p.selectedOAIds);const allowed=new Set(scope.selectedOAIds);return {...p,...scope,weeklyOAPlan:p.weeklyOAPlan.map(w=>({...w,unitIds:scope.unidadId?[scope.unidadId]:w.unitIds,oaIds:w.oaIds.filter(x=>allowed.has(x))}))}})
     setStatus("")
   }
   function toggleOA(id: string) {
@@ -499,16 +501,20 @@ export default function PlannerPage() {
     setConfig(p=>({...p,weeklyOAPlan:next}))
     setStatus("Propuesta de distribución aplicada a semanas vacías. Revisa y ajusta antes de generar.")
   }
+  function changeWeekUnit(weekKey:string,unitId:string) {
+    setConfig(p=>({...p,weeklyOAPlan:p.weeklyOAPlan.map(w=>w.key!==weekKey?w:{...w,unitIds:unitId?[unitId]:[],oaIds:w.oaIds.filter(id=>!unitId||getPlannerOAOptions(p,unitId).some(o=>o.id===id))})}))
+  }
   function toggleWeekOA(weekKey: string, oaId: string) {
     setConfig((previous) => ({
       ...previous,
       weeklyOAPlan: previous.weeklyOAPlan.map((week) => week.key !== weekKey ? week : {
         ...week,
-        oaIds: week.oaIds.includes(oaId) ? week.oaIds.filter((item) => item !== oaId) : [...week.oaIds, oaId],
+        oaIds: week.oaIds.includes(oaId) ? week.oaIds.filter((item) => item !== oaId) : previous.selectedOAIds.includes(oaId)&&(!week.unitIds?.length||week.unitIds.some(unit=>getPlannerOAOptions(previous,unit).some(o=>o.id===oaId))) ? [...week.oaIds, oaId] : week.oaIds,
       }),
     }))
   }
   function goTo(target: number) {
+    if(generationLock.current)return
     setStatus("")
     if (target >= 2 && (!config.curso || !config.asignatura)) return setStatus("Completa el nivel, curso y asignatura.")
     if (target >= 3 && selectedOA.length === 0) return setStatus("Selecciona al menos un Objetivo de Aprendizaje.")
@@ -523,8 +529,8 @@ export default function PlannerPage() {
     if (target >= 2 && institutionalMacro && !config.weeklyOAPlan.length) return setStatus("El período no contiene semanas lectivas. Revisa el año, mes y calendario regional.")
     if (target >= 4 && institutionalMacro) {
       if (!config.weeklyOAPlan.length) return setStatus("El período seleccionado no contiene semanas lectivas.")
-      const incomplete = config.weeklyOAPlan.filter((week) => week.oaIds.length === 0)
-      if (incomplete.length) return setStatus(`Asigna al menos un OA a cada semana. Faltan ${incomplete.length} semana(s).`)
+      const incomplete = config.weeklyOAPlan.filter((week) => week.oaIds.length === 0 || (!config.unidadId&&units.length>0&&!week.unitIds?.length))
+      if (incomplete.length) return setStatus(`Asigna una unidad y al menos un OA a cada semana. Faltan ${incomplete.length} semana(s).`)
     }
     if (target >= 4 && isParvularia && (config.parvulariaJourneyNucleos.some((nucleo) => !nucleo) || config.parvulariaJourneyOAIds.some((ids) => ids.length === 0))) {
       return setStatus("Selecciona un núcleo y al menos un OA para cada una de las tres jornadas parvularias.")
@@ -559,7 +565,7 @@ export default function PlannerPage() {
     }
     return [
       `Genera una planificación de tipo “${mode.label}” para ${config.curso}, ${config.asignatura}.`,
-      `Debe usar los OA seleccionados y organizar ${config.sesiones} sesión(es) de ${config.duracionMinutos} minutos en las fechas lectivas: ${availableDates.join(", ")}.`,
+      `Debe usar los OA seleccionados y organizar ${config.sesiones} sesión(es) de ${config.duracionMinutos} minutos.`,
       config.contexto.trim() ? `Contexto del docente: ${config.contexto.trim()}` : "Propón un contexto pertinente y aplicable al aula chilena.",
       config.parvulariaHeterogenea ? `Sala heterogénea: ${config.curso} con ${config.parvulariaSegundoCurso}. Motivo: ${config.parvulariaMotivoFusion || "organización pedagógica"}.` : "",
       "Incluye propósito u objetivo, inicio, desarrollo, cierre, evaluación, evidencias, recursos, mediación y adecuaciones.",
@@ -567,6 +573,7 @@ export default function PlannerPage() {
   }
   async function send(text: string, refinementMode = false) {
     if (!text.trim() || generationLock.current) return
+    if(!refinementMode&&(selectedOA.length===0||(!institutionalMacro&&!availableDates.length)||(institutionalMacro&&(!config.weeklyOAPlan.length||config.weeklyOAPlan.some(w=>!w.oaIds.length||(!config.unidadId&&units.length>0&&!w.unitIds?.length)))))){setStatus("Completa las fechas, unidades y OA antes de generar.");return}
     generationLock.current=true
     setLoading(true)
     setStatus("")
@@ -593,7 +600,7 @@ export default function PlannerPage() {
           const phaseIndex=Number(run.phase_index||0)
           if(previous&&phaseIndex<previous.phaseIndex)return previous
           return {
-          status: run.status,
+          status: run.status==="completed"||run.status==="fallback"?"running":run.status,
           phaseIndex: Number(run.phase_index || 0),
           totalPhases: Number(run.total_phases || 6),
           label: String(run.phase_label || "Procesando"),
@@ -623,7 +630,8 @@ export default function PlannerPage() {
           message: text,
           history: refinementMode ? messages.slice(-8) : [],
           forceNewGeneration: !reuseEnabled,
-          config,
+          config: {...config, sessionDates, plannerContractVersion: 3},
+          outputIntent: "planificacion",
           generationRunId: generationRunId || undefined,
         }),
       })
@@ -634,6 +642,7 @@ export default function PlannerPage() {
       const data = await response.json().catch(() => null)
       if (!response.ok) throw new Error(typeof data?.error === "string" ? data.error : "No fue posible generar la planificación.")
 
+      if(typeof data?.text!=="string"||!data.text.trim())throw new Error("El servidor no devolvió una planificación completa.")
       finished=true
       setGenerationPhase({status:data?.aiFallback?"fallback":"completed",phaseIndex:6,totalPhases:6,label:data?.aiFallback?"Planificación de respaldo lista":"Planificación lista",detail:"Documento recibido y disponible para revisión."})
       if (data?.aiFallback) {
@@ -762,7 +771,7 @@ export default function PlannerPage() {
     if (!latest?.content) return
     navigator.clipboard.writeText(latest.content).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800) })
   }
-  function editPlanning() { setMessages([]); setSavedPlanningId(""); setRefinement(""); setStatus("Puedes modificar los datos y generar una nueva versión."); setStep(1); window.scrollTo({ top: 0, behavior: "smooth" }) }
+  function editPlanning() { if(generationLock.current)return; setGenerationPhase(null); setMessages([]); setSavedPlanningId(""); setRefinement(""); setStatus("Puedes modificar los datos y generar una nueva versión."); setStep(1); window.scrollTo({ top: 0, behavior: "smooth" }) }
 
   const stepOne = (
     <div className="space-y-7">
@@ -967,7 +976,7 @@ export default function PlannerPage() {
 
   const result = latest && <div className="space-y-4"><div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald-700 bg-emerald-50 p-4"><div><p className="text-xs font-black uppercase text-emerald-800">Planificación generada</p><p className="mt-1 font-black">{isParvularia ? `Educación Parvularia · ${config.curso}` : `${mode.label} · ${config.curso}`}</p></div><div className="flex flex-wrap gap-2"><button onClick={editPlanning} className="rounded-xl border-2 border-slate-700 bg-white px-3 py-2 text-xs font-black">← Editar datos</button>{isParvularia && <button onClick={saveAndEdit} disabled={saving} className="rounded-xl border-2 border-sky-700 bg-sky-700 px-3 py-2 text-xs font-black text-white disabled:opacity-50">{saving ? "Abriendo editor…" : "✏️ Editar planificación"}</button>}{!isParvularia && <button onClick={copy} className="rounded-xl border-2 border-blue-700 bg-white px-3 py-2 text-xs font-black text-blue-800">{copied ? "✓ Copiado" : "📋 Copiar"}</button>}<button onClick={save} disabled={saving} className="rounded-xl border-2 border-emerald-700 bg-white px-3 py-2 text-xs font-black text-emerald-800">{saving ? "Guardando…" : "💾 Guardar"}</button><button onClick={exportPdf} disabled={exporting} className="rounded-xl border-2 border-amber-700 bg-white px-3 py-2 text-xs font-black text-amber-800">{exporting ? "Exportando…" : "📄 Exportar PDF"}</button></div></div><article className="rounded-3xl border-2 border-slate-300 bg-white p-5 md:p-8">{isParvularia ? <ParvulariaPlanningPreview content={latest.content} /> : institutionalMacro ? <SchoolPlanningPreview meta={institutionalMeta()} content={latest.content} /> : <div className="prose prose-slate max-w-none text-sm prose-table:text-xs prose-th:p-3 prose-td:border prose-td:border-slate-300 prose-td:p-3 prose-h2:text-emerald-800 prose-h3:text-indigo-800 prose-th:bg-slate-100"><ReactMarkdown remarkPlugins={[remarkGfm]}>{latest.content}</ReactMarkdown></div>}{Boolean(latest.webSources?.length) && <div className="mt-5 border-t pt-4"><p className="text-sm font-bold">Fuentes web de inspiración</p><ul className="mt-2 space-y-1 text-xs">{latest.webSources?.filter((source) => source.uri.startsWith("https://")).map((source) => <li key={source.uri}><a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{source.title}</a></li>)}</ul></div>}{latest.provider && <p className="mt-6 border-t pt-3 text-xs text-slate-500">Generado mediante {latest.provider}</p>}<TrainingFeedback answer={latest.content} prompt={messages.slice(0,messages.indexOf(latest)).reverse().find(m=>m.role==="user")?.content} module="educador" /></article><div className="rounded-2xl border-2 border-indigo-300 bg-indigo-50 p-5"><p className="font-black text-indigo-950">Ajustar planificación con IA</p><div className="mt-3 flex flex-col gap-3 md:flex-row"><textarea value={refinement} onChange={(e) => setRefinement(e.target.value)} placeholder={isParvularia ? "Ej.: cambia solo los recursos de la jornada 2, o mejora la experiencia de la jornada 1." : "Ej.: reduce la clase a 45 minutos y agrega una actividad experimental."} className={`${inputClass} min-h-[90px] flex-1 font-normal`} /><button onClick={() => send(refinement, true)} disabled={!refinement.trim() || loading} className="rounded-xl bg-indigo-700 px-5 py-3 font-black text-white disabled:bg-slate-400 md:self-end">Aplicar ajuste</button></div></div></div>
 
-  const stepFour = <div className="space-y-6"><div><p className="text-xs font-black uppercase tracking-[.18em] text-emerald-700">Paso 4</p><h2 className="mt-1 text-2xl font-black">Revisar y generar</h2></div>{!resultReady && <><div className="grid gap-4 rounded-3xl border-2 border-slate-300 bg-slate-50 p-6 md:grid-cols-2"><div><p className="text-xs font-black uppercase text-slate-500">Planificación</p><p className="mt-1 text-lg font-black">{isParvularia ? "🌸 Educación Parvularia" : institutionalMacro ? "🏫 Cronograma institucional" : `${mode.icon} ${mode.label}`}</p><p className="mt-2 text-sm text-slate-700">{isParvularia ? `${config.tiempoPlanificacion} · ${buildParvulariaDateLabel(config.fechaInicioParvularia, config.fechaFinParvularia || config.fechaInicioParvularia)}` : institutionalMacro ? `${periodLabel} · ${config.weeklyOAPlan.length} semanas` : buildPlanningHorizonText(config.tiempoPlanificacion, config.sesiones, config.duracionMinutos)}</p>{institutionalMacro && <p className="mt-2 text-xs text-slate-600">{config.profesor} · {config.horasSemanales}</p>}{isParvularia && <p className="mt-2 text-xs text-slate-600">{config.educadoraParvularia} · {config.asistentesParvularia} · 3 jornadas diarias</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">{isParvularia ? "Curso y núcleos" : "Curso y asignatura"}</p><p className="mt-1 font-black">{config.curso}</p>{isParvularia ? <div className="mt-1 space-y-1 text-sm text-slate-700">{config.parvulariaJourneyNucleos.map((nucleo, index) => <p key={index}>J{index + 1}: {nucleo || "Sin núcleo"}</p>)}</div> : <p className="mt-1 text-sm text-slate-700">{config.asignatura}</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">Currículum</p><p className="mt-1 text-sm font-bold">{institutionalMacro ? "Distribución OA por semana" : selectedUnit?.label || "Sin unidad específica"}</p><p className="mt-2 text-sm text-slate-700">OA: {selectedOA.map((item) => item.codigoOficial || item.id).join(", ")}</p>{institutionalMacro && <p className="mt-2 text-xs text-slate-600">{config.weeklyOAPlan.filter((week) => week.oaIds.length > 0).length}/{config.weeklyOAPlan.length} semanas completas</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">Idea central</p><p className="mt-1 text-sm text-slate-700">{config.contexto.trim() || "La IA propondrá un contexto pertinente."}</p></div></div><button onClick={() => send(generationPrompt())} disabled={loading || config.selectedOAIds.length === 0 || (isParvularia && (config.parvulariaJourneyNucleos.some((nucleo) => !nucleo) || config.parvulariaJourneyOAIds.some((ids) => ids.length === 0))) || (institutionalMacro && config.weeklyOAPlan.some((week) => week.oaIds.length === 0))} className="w-full rounded-2xl bg-emerald-700 px-6 py-4 font-black text-white shadow-lg hover:bg-emerald-800 disabled:bg-slate-400">{loading ? "Generando planificación…" : "✨ Generar planificación"}</button></>}{generationPhase&&<div className="rounded-2xl border border-emerald-200 bg-white p-5" aria-live="polite"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="font-bold text-slate-900">{generationPhase.label}</p><p className="text-xs text-slate-600">{generationPhase.detail}</p></div><span className="text-xl font-black text-emerald-800">{generationPhase.status==="completed"||generationPhase.status==="fallback"?100:Math.min(95,Math.max(5,Math.round((generationPhase.phaseIndex-1)/6*100)+5))}%</span></div><progress aria-label="Avance de generación" max={100} value={generationPhase.status==="completed"||generationPhase.status==="fallback"?100:Math.min(95,Math.max(5,Math.round((generationPhase.phaseIndex-1)/6*100)+5))} className="mt-3 h-3 w-full accent-emerald-600"/><p className="mt-2 text-xs text-slate-600">Tiempo transcurrido: {Math.floor(elapsedSeconds/60)} min {elapsedSeconds%60} s · avance por etapas, no tiempo estimado restante.</p>{loading&&isParvularia&&<div className="mt-3 grid gap-1 sm:grid-cols-2">{PARVULARIA_GENERATION_PHASES.map((phase,index)=><p key={phase} className="text-xs text-slate-600">{index+1<generationPhase.phaseIndex?"✓":"○"} {phase}</p>)}</div>}</div>}{resultReady && result}</div>
+  const stepFour = <div className="space-y-6"><div><p className="text-xs font-black uppercase tracking-[.18em] text-emerald-700">Paso 4</p><h2 className="mt-1 text-2xl font-black">Revisar y generar</h2></div>{!resultReady && <><div className="grid gap-4 rounded-3xl border-2 border-slate-300 bg-slate-50 p-6 md:grid-cols-2"><div><p className="text-xs font-black uppercase text-slate-500">Planificación</p><p className="mt-1 text-lg font-black">{isParvularia ? "🌸 Educación Parvularia" : institutionalMacro ? "🏫 Cronograma institucional" : `${mode.icon} ${mode.label}`}</p><p className="mt-2 text-sm text-slate-700">{isParvularia ? `${config.tiempoPlanificacion} · ${buildParvulariaDateLabel(config.fechaInicioParvularia, config.fechaFinParvularia || config.fechaInicioParvularia)}` : institutionalMacro ? `${periodLabel} · ${config.weeklyOAPlan.length} semanas` : buildPlanningHorizonText(config.tiempoPlanificacion, config.sesiones, config.duracionMinutos)}</p>{institutionalMacro && <p className="mt-2 text-xs text-slate-600">{config.profesor} · {config.horasSemanales}</p>}{isParvularia && <p className="mt-2 text-xs text-slate-600">{config.educadoraParvularia} · {config.asistentesParvularia} · 3 jornadas diarias</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">{isParvularia ? "Curso y núcleos" : "Curso y asignatura"}</p><p className="mt-1 font-black">{config.curso}</p>{isParvularia ? <div className="mt-1 space-y-1 text-sm text-slate-700">{config.parvulariaJourneyNucleos.map((nucleo, index) => <p key={index}>J{index + 1}: {nucleo || "Sin núcleo"}</p>)}</div> : <p className="mt-1 text-sm text-slate-700">{config.asignatura}</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">Currículum</p><p className="mt-1 text-sm font-bold">{institutionalMacro ? "Distribución OA por semana" : selectedUnit?.label || "Sin unidad específica"}</p><p className="mt-2 text-sm text-slate-700">OA: {selectedOA.map((item) => item.codigoOficial || item.id).join(", ")}</p>{institutionalMacro && <p className="mt-2 text-xs text-slate-600">{config.weeklyOAPlan.filter((week) => week.oaIds.length > 0).length}/{config.weeklyOAPlan.length} semanas completas</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">Idea central</p><p className="mt-1 text-sm text-slate-700">{config.contexto.trim() || "La IA propondrá un contexto pertinente."}</p></div></div><button onClick={() => send(generationPrompt())} disabled={loading || config.selectedOAIds.length === 0 || (isParvularia && (config.parvulariaJourneyNucleos.some((nucleo) => !nucleo) || config.parvulariaJourneyOAIds.some((ids) => ids.length === 0))) || (institutionalMacro && config.weeklyOAPlan.some((week) => week.oaIds.length === 0))} className="w-full rounded-2xl bg-emerald-700 px-6 py-4 font-black text-white shadow-lg hover:bg-emerald-800 disabled:bg-slate-400">{loading ? "Generando planificación…" : "✨ Generar planificación"}</button></>}{generationPhase&&<div className="rounded-2xl border border-emerald-200 bg-white p-5" aria-live="polite"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="font-bold text-slate-900">{generationPhase.label}</p><p className="text-xs text-slate-600">{generationPhase.detail}</p></div><span className="text-xl font-black text-emerald-800">{generationProgress(generationPhase.phaseIndex,generationPhase.status,!loading)}%</span></div><progress aria-label="Avance de generación" max={100} value={generationProgress(generationPhase.phaseIndex,generationPhase.status,!loading)} className="mt-3 h-3 w-full accent-emerald-600"/><p className="mt-2 text-xs text-slate-600">Tiempo transcurrido: {Math.floor(elapsedSeconds/60)} min {elapsedSeconds%60} s · avance por etapas, no tiempo estimado restante.</p>{loading&&isParvularia&&<div className="mt-3 grid gap-1 sm:grid-cols-2">{PARVULARIA_GENERATION_PHASES.map((phase,index)=><p key={phase} className="text-xs text-slate-600">{index+1<generationPhase.phaseIndex?"✓":"○"} {phase}</p>)}</div>}</div>}{resultReady && result}</div>
 
   const content = step === 1 ? stepOne : step === 2 ? stepTwo : step === 3 ? stepThree : stepFour
 
