@@ -1,3 +1,4 @@
+import { CalvinScene } from "./CalvinScene"
 import React from "react"
 import { plantImage } from "./plant-asset"
 import { leafImage } from "./leaf-asset"
@@ -57,6 +58,7 @@ export function PhotosynthesisScene({
   rate: number
   limiting: string
 }) {
+  if (m.calvinDetail) return <CalvinScene model={m} uid={uid} rate={rate} />
   const p = m.d,
     stage = Math.min(4, Math.floor(p * 5)),
     sun = m.a / 100,
@@ -73,10 +75,7 @@ export function PhotosynthesisScene({
           ? "Actividad máxima del modelo"
           : "Limita " + limiting + " · actividad " + rate + " %"
   const guidance = !sun
-    ? [
-        "Falta luz",
-        "Sin luz no se producen ATP y NADPH por la vía fotosintética. Sube la luz para reanudarla.",
-      ]
+    ? ["Falta luz", "Sin luz no se producen ATP y NADPH por la vía fotosintética. Sube la luz para reanudarla."]
     : !water
       ? ["Falta agua", "Sin agua no hay liberación de O₂ en los tilacoides. Aumenta el agua disponible."]
       : !m.b
@@ -346,7 +345,24 @@ export function PhotosynthesisScene({
       {text("Ciclo de", 455, 187, 10, ink, 45)}
       {text("Calvin", 455, 198, 11, ink, 43, 700)}
       {tag("Azúcares", 489, 265, 79, green)}
-      {text("Estroma", 378, 265, 11, green, 108)}
+      <circle
+        data-calvin-action="open"
+        cx="455"
+        cy="189"
+        r="25"
+        fill="transparent"
+        style={{ cursor: "zoom-in" }}
+      />
+      <g
+        data-calvin-action="open"
+        role="button"
+        tabIndex={0}
+        aria-label="Ampliar ciclo de Calvin"
+        style={{ cursor: "pointer" }}
+      >
+        <rect x="261" y="254" width="176" height="24" rx="10" fill={green} />
+        {text("＋ Ampliar ciclo de Calvin", 349, 270, 11, "white", 168, 700)}
+      </g>
       <rect x="11" y="292" width="538" height="49" rx="10" fill="#e4f5ef" stroke="#c4e2d8" />
       {text((rate ? stage + 1 + " / 5   ·   " : "") + guidance[0], 280, 310, 13, green, 514, 700)}
       {text(guidance[1], 280, 329, 11, ink, 515, 500)}

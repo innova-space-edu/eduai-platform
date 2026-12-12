@@ -938,3 +938,22 @@ const positions=molecularMotion(.2)
 assert(positions.length>10)
 assert(molecularMotion(.21).every((value,i)=>value!==positions[i]))
 console.log("[photosynthesis] three scales, six moving particle types, 40 phase and resource combinations")
+
+import {calvinFrame} from "../components/whiteboard/CalvinScene"
+assert(leafMarkup.includes('data-calvin-action="open"'))
+for(let i=0;i<=300;i++){
+ const f=calvinFrame(i/300)
+ assert.equal(f.stage,Math.min(2,Math.floor(i/100)))
+ assert(f.phase>=0&&f.phase<=1)
+}
+for(const key of ["a","b","c","none"])for(const stage of [0,1,2]){
+ const d=(stage+.5)/3
+ const m={...plantBase,...(key==="none"?{}:{[key]:0}),calvinDetail:true,d}
+ const html=render(m,"calvin")
+ assert(html.includes('data-calvin-stage="'+stage+'"'))
+ assert.equal(html.includes('data-carbon-motion="true"'),key==="none")
+ assert(html.includes("9 ATP")&&html.includes("6 NADPH")&&html.includes("1 G3P neto"))
+ assert(!/NaN|Infinity/.test(html))
+ assert.equal(normalizeMath(m)?.calvinDetail,undefined)
+}
+console.log("[calvin] 301 timeline positions, 12 phase/resource states, balance and transient zoom")
