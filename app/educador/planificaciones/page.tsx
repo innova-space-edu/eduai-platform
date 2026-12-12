@@ -5,6 +5,9 @@ import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Cloud, Download, FileText, Folder, FolderOpen, Pencil, Plus, Search, Trash2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { buildSavedInstitutionalMeta } from "@/lib/saved-school-planning-meta"
+import { exportSchoolPlanningPdf } from "@/lib/school-planning-pdf"
+import { isCleanClassPlanning, exportCleanClassPlanningPdf } from "@/lib/clean-class-planning-pdf"
 import { exportPlanningPdf } from "@/lib/planning-pdf"
 import { exportParvulariaPlanningPdf } from "@/lib/parvularia-planning-pdf"
 import { parseParvulariaPlanningDocument } from "@/lib/parvularia-planning"
@@ -505,6 +508,9 @@ export default function SavedPlanningsPage() {
         await exportParvulariaPlanningPdf(item.content)
         return
       }
+      const institutionalMeta=buildSavedInstitutionalMeta(item)
+      if(institutionalMeta){await exportSchoolPlanningPdf(institutionalMeta,item.content||"");return}
+      if(item.nivel!=="parvularia"&&isCleanClassPlanning(item.content||"")){await exportCleanClassPlanningPdf(item.content||"");return}
       await exportPlanningPdf(
         {
           title: compactTitle(item),
