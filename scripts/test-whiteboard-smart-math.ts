@@ -1020,3 +1020,24 @@ for(const d of [0,1,2]){
  assert(!focused.includes("data-acid-table"))
 }
 console.log("[dna-compare] three reversible comparisons and highlighted bases")
+
+import {meioticPosition} from "../components/whiteboard/division-timeline"
+for(let tick=0;tick<=1000;tick++){
+ const p=tick/500, frame=divisionFrame("meiosis",p)
+ for(const c of [0,1]){
+  const points=divisionPoints({...mei,a:Math.floor(p),b:p%1,c})
+  assert(points.some(q=>q.id==="division-chromosomes"))
+  for(const a of points)for(const b of points)if(a!==b)assert(Math.hypot(a.x-b.x,a.y-b.y)>=19)
+  if(frame.split===0||frame.split===1)assert(!points.some(q=>q.id==="division-cytokinesis"))
+ }
+ if(frame.second)for(const i of [0,1]){
+  const low=meioticPosition(frame,i,-1),high=meioticPosition(frame,i,1)
+  assert(Math.abs(high.x-low.x-112*frame.separation)<1e-6&&low.y===high.y)
+ }
+}
+for(const p of [.5,.99,1,1.34,1.58,2]){
+ const svg=render({...mei,a:Math.floor(p),b:p%1},"meiosis-trace")
+ assert.equal((svg.match(/data-exchanged="true"/g)||[]).length,2)
+}
+assert.equal(demonstrationDuration(mei,1),56000)
+console.log("[meiosis] 2002 marker views, both exchanged tips retained through both divisions")

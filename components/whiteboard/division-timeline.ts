@@ -16,14 +16,14 @@ export const mitosisPhases=[
 ] as const
 export const meiosisPhases=[
  phase("Interfase premeiótica","Interfase",0,.16,.05,"Se replica el ADN antes de comenzar la meiosis.","La replicación ocurre una sola vez antes de las dos divisiones.","2n = 4 · ADN 2C → 4C"),
- phase("Profase I","Profase I",.16,.42,.29,"Los homólogos se aparean; se forman bivalentes.","Se ilustra un entrecruzamiento entre cromátidas no hermanas del primer par.","2n = 4 · ADN 4C"),
+ phase("Profase I","Profase I",.16,.42,.335,"Los homólogos se aparean e intercambian segmentos.","Observa cómo dos cromátidas no hermanas intercambian sus extremos.","2n = 4 · ADN 4C"),
  phase("Metafase I","Meta I",.42,.60,.50,"Los pares de homólogos se orientan en el ecuador.","La orientación de cada par puede variar. Se muestra una posibilidad.","2n = 4 · ADN 4C"),
  phase("Anafase I","Ana I",.60,.79,.69,"Los cromosomas homólogos migran a polos opuestos.","Las cromátidas hermanas permanecen unidas.","2 cromosomas duplicados por polo"),
- phase("Telofase I y citocinesis","Telo I",.79,1,.91,"Se forman dos células con un juego cromosómico.","Cada cromosoma conserva sus dos cromátidas.","2 células · n = 2 · ADN 2C"),
+ phase("Telofase I y citocinesis","Telo I",.79,1,.936,"Se forman dos células con un juego cromosómico.","Cada cromosoma conserva sus dos cromátidas.","2 células · n = 2 · ADN 2C"),
  phase("Profase II","Profase II",1,1.24,1.12,"En las dos células se organizan nuevos husos.","No se replica el ADN entre meiosis I y II.","2 células · n = 2 · ADN 2C"),
  phase("Metafase II","Meta II",1.24,1.44,1.34,"Los cromosomas se alinean individualmente.","Cada cromátida hermana se orienta hacia un polo opuesto.","2 células · n = 2 · ADN 2C"),
  phase("Anafase II","Ana II",1.44,1.70,1.58,"Las cromátidas hermanas se separan en ambas células.","Cada futuro núcleo recibe dos cromosomas no duplicados.","2 cromosomas por polo"),
- phase("Telofase II y citocinesis","Telo II",1.70,2,1.87,"Se forman cuatro núcleos y se divide el citoplasma.","Los productos son haploides; la recombinación favorece la diversidad.","4 células · n = 2"),
+ phase("Telofase II y citocinesis","Telo II",1.70,2,1.916,"Se forman cuatro núcleos y se divide el citoplasma.","Los productos son haploides; la recombinación favorece la diversidad.","4 células · n = 2"),
  phase("Meiosis completada","Resultado",2,2,2,"Se obtienen cuatro productos celulares haploides.","Este modelo representa una división simétrica, no todas las formas de gametogénesis.","4 células · n = 2 · ADN 1C")
 ] as const
 export const isDivision=(m:{type:string;bioStyle?:string})=>(m.type==="mitosis"||m.type==="meiosis")&&m.bioStyle!=="schematic"
@@ -31,20 +31,20 @@ export const divisionPhases=(type:string):readonly Phase[]=>type==="meiosis"?mei
 export function divisionProgress(m:Pick<DivisionModel,"type"|"a"|"b">){return Math.max(0,Math.min(m.type==="meiosis"?2:4,m.a+clamp(m.b)))}
 export function divisionFrame(type:string,progress:number){
  const mei=type==="meiosis",p=Math.max(0,Math.min(mei?2:4,progress)),phases=divisionPhases(type),stage=phases.reduce((i,s,j)=>p>=s.start?j:i,0),phase=phases[stage],t=phase.end===phase.start?1:clamp((p-phase.start)/(phase.end-phase.start))
- const second=mei&&p>=1,replication=smooth(p/(mei?.16:.7)),condensation=smooth((p-(mei?.16:.7))/(mei?.16:.45))
- const align=second?smooth((p-1.10)/.14):mei?smooth((p-.30)/.12):smooth((p-1.10)/.75)
+ const second=mei&&p>=1,replication=smooth(p/(mei?.16:.7)),condensation=smooth((p-(mei?.16:.7))/(mei?.11:.45))
+ const align=second?smooth((p-1.10)/.14):mei?smooth((p-.21)/.09):smooth((p-1.10)/.75)
  const separation=second?smooth((p-1.44)/.26):mei?smooth((p-.60)/.19):smooth((p-2.25)/.8)
  const split=second?smooth((p-1.76)/.24):mei?smooth((p-.86)/.14):smooth((p-3.55)/.45)
- const nuclear=second?1-smooth((p-1)/.18):1-smooth((p-(mei?.26:1.1))/(mei?.16:.75))
+ const nuclear=second?1-smooth((p-1)/.18):1-smooth((p-(mei?.35:1.1))/(mei?.07:.75))
  const reform=second?smooth((p-1.70)/.14):mei?smooth((p-.79)/.12):smooth((p-3.05)/.5)
- return {p,stage,phase,t,second,replication,condensation,alignment:align,separation,split,nuclear,reform,recombined:mei?smooth((p-.25)/.10):0,spindle:(1-nuclear)*(1-reform)}
+ return {p,stage,phase,t,second,replication,condensation,alignment:align,separation,split,nuclear,reform,recombined:mei?smooth((p-.30)/.06):0,spindle:(1-nuclear)*(1-reform)}
 }
 export const divisionFrameBox={x:12,y:43,w:336,h:239}
 export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));if(m.type==="mitosis"&&m.c===1){
  const pan=smooth((f.p-2.25)/1.15)
  return [lerp(40,2,pan),lerp(26,13,pan),lerp(256,172,pan),lerp(186,212,pan)] as const
  }
- const t=f.second?1:smooth(f.split)
+ const t=smooth((f.p-.60)/.40)
  return m.c!==1?[0,0,336,239] as const:[lerp(53,4,t),lerp(35,8,t),lerp(230,168,t),lerp(164,224,t)] as const}
 
 // Local cell coordinates shared by the artwork and the touch targets.
@@ -62,6 +62,19 @@ export function mitoticEnvelope(f:Frame){
  y:119-lerp(95*(1-.10*t)*(.7071+.293*t),84,blend),blend}
 }
 export const unwind=(f:Frame)=>smooth((f.p-3.18)/.46)
+// Local coordinates. Meiosis II rotates the cell axes by 90 degrees.
+export function meioticPosition(f:Frame,i:number,side:number){
+ if(!f.second){
+   const pair=i<2?-1:1, k=i%2?1:-1
+   const radius=lerp(24,14,f.alignment)
+   const gather=smooth((f.p-.745)/.145)
+   return {x:k*lerp(radius,80,f.separation)+pair*14*gather,
+    y:pair*lerp(lerp(19,27,f.alignment),0,gather)}
+ }
+ const row=i===0?1:-1
+ return {x:side*56*f.separation-row*6*f.reform,
+  y:row*lerp(lerp(14,21,smooth((f.p-1)/.14)),13,f.reform)}
+}
 export function divisionPoints(m:DivisionModel){
  const f=divisionFrame(m.type,divisionProgress(m)),[vx,vy,vw,vh]=divisionCamera(m),box=divisionFrameBox,s=Math.min(box.w/vw,box.h/vh)
  const to=(id:string,title:string,description:string,detail:string,x:number,y:number)=>({id,title,description,detail,x:box.x+(box.w-vw*s)/2+(x-vx)*s,y:box.y+(box.h-vh*s)/2+(y-vy)*s})
@@ -76,15 +89,22 @@ export function divisionPoints(m:DivisionModel){
  if(f.split>.01&&edge.blend<.55)points.push(to("division-cytokinesis","Surco de división","La membrana se hunde por acción del anillo contráctil.","El surco se cierra y separa las dos células hijas.",168,119-95*(1-.98*f.split)))
  return points.filter(p=>p.x>box.x+8&&p.x<box.x+box.w-8&&p.y>=73&&p.y<box.y+box.h-8)
  }
- const cx=f.second?88:168,cy=f.second?119:119,dx=f.second?0:80*f.separation,dy=f.second?56*f.separation:0
- // Match the top of the left lobe to the pole of the next vertical division.
- const t=f.split,blend=smooth((t-.62)/.38)
- const membraneX=f.second?88:168-lerp((132+18*t)*(.7071-.17*t),80,blend)
- const membraneY=119-(f.second?84+17*t:lerp(95*(1-.10*t)*(.7071+.293*t),84,blend))
- const points=[to("division-membrane","Membrana plasmática","Delimita la célula y participa en la división del citoplasma.","El surco de segmentación aparece durante la citocinesis.",membraneX,membraneY)]
- if(f.nuclear>.25||f.reform>.25)points.push(to("division-nucleus","Envoltura nuclear","Se desorganiza al comenzar la división y se restablece en telofase.","Delimita el núcleo que contiene el material genético.",cx-dx,cy-dy-23))
- points.push(to("division-chromosomes",f.condensation<.5?"Cromatina":m.type==="meiosis"&&!f.second?"Cromosomas homólogos":"Cromosomas y cromátidas",f.phase.description,f.phase.detail,cx-dx,cy-dy+4))
- if(f.spindle>.15)points.push(to("division-spindle","Huso de división","Los microtúbulos organizan la segregación cromosómica.","Los polos y cinetocoros coordinan el movimiento.",cx-(f.second?0:93),cy-(f.second?61:0)))
- if(f.reform>.2&&f.split<.96)points.push(to("division-cytokinesis","Citocinesis","El citoplasma se separa mediante un surco de división.","No es una nueva replicación del ADN.",f.second?88:168,119))
- return points.filter(p=>p.x>box.x+8&&p.x<box.x+box.w-8&&p.y>box.y+8&&p.y<box.y+box.h-8)
+ const t=f.split,blend=smooth((t-.89)/.11),second=f.second
+ const spot=meioticPosition(f,0,-1)
+ const x=second?88-spot.y:168+spot.x,y=119+(second?spot.x:spot.y)
+ const points=[to("division-chromosomes",f.condensation<.5?"Cromatina":second?(f.separation>0?"Cromosomas hijos":"Cromátidas hermanas"):"Cromosomas homólogos",f.phase.description,f.phase.detail,x,y)]
+
+ // The left boundary follows the outermost point of the upper lobe.
+ const mx=second?88-lerp(70*(1-.1*t)*(.7071+.293*t),60,blend):168-lerp((132+18*t)*(.7071-.17*t),80,blend)
+ const my=second?119-lerp((84+17*t)*(.7071-.17*t),56,blend):119-lerp(95*(1-.10*t)*(.7071+.293*t),84,blend)
+ points.push(to("division-membrane","Membrana plasmática","Delimita el citoplasma de la célula.","El surco estrecha la membrana al final de cada división.",mx,my))
+ if(f.nuclear>.3||f.reform>.3){
+  const daughter=f.reform>.3
+  points.push(to("division-nucleus","Envoltura nuclear","Rodea el material genético dentro del núcleo.","Se reorganiza al finalizar cada división en este modelo.",second?88+(daughter?37:42):daughter?88:168,second?(daughter?63:119):119-(daughter?47:55.1)))
+ }
+ if(f.spindle>.2)points.push(to("division-spindle","Huso de división","Sus fibras conectan los polos con los cromosomas.",second?"Separa las cromátidas hermanas.":"Separa los homólogos sin dividir las cromátidas hermanas.",second?88:49,second?190:119))
+ if(t>.03&&blend<.45)points.push(to("division-cytokinesis","Surco de división","La membrana se estrecha y divide el citoplasma.","No se vuelve a copiar el ADN entre meiosis I y II.",second?88+70*(1-.98*t):168,second?119:119-95*(1-.98*t)))
+ if(!second&&f.p>=.30&&f.p<.40)points.push(to("division-crossing","Entrecruzamiento","Dos cromátidas no hermanas intercambian segmentos.","Los extremos de distinto color permiten seguir el intercambio.",168,106))
+ if(second&&f.split>.995)points.push(to("division-product","Célula haploide","Cada célula recibe un cromosoma de cada par original.","En el ejemplo hay dos cromosomas por célula, cada uno con una cromátida.",88,175))
+ return points.filter(p=>p.x>box.x+8&&p.x<box.x+box.w-8&&p.y>=73&&p.y<box.y+box.h-8)
 }
