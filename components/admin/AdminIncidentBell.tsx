@@ -123,7 +123,8 @@ export default function AdminIncidentBell({ placement = "floating" }: { placemen
 
   const total = snapshot ? snapshot.counts.open + snapshot.counts.acknowledged + snapshot.counts.pendingTasks : 0;
   const sorted = useMemo(() => snapshot?.incidents || [], [snapshot]);
-  if (!admin || inPublicExam || hidden) return null;
+  if (!admin || inPublicExam) return null;
+  if (hidden) return null;
   return (
     <div className={inline ? "relative z-[95] shrink-0 print:hidden" : "fixed right-4 top-[76px] z-[95] print:hidden"}>
       <button type="button" onClick={() => setOpen((value) => !value)}
