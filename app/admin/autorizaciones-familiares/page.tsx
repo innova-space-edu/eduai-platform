@@ -1,6 +1,6 @@
 "use client"
 import { useCallback, useEffect, useState } from "react"
-import Link from "next/link"
+import LegalAdminHeader from "@/components/admin/LegalAdminHeader"
 import { familyPurposes } from "@/lib/family-consent/config"
 
 type FamilyRequest = {
@@ -93,15 +93,21 @@ export default function FamilyConsentAdminPage() {
   const [link, setLink] = useState("")
   const [status, setStatus] = useState("")
   const [loading, setLoading] = useState(false)
+  const [reading, setReading] = useState(true)
+  const [visibleCount, setVisibleCount] = useState(15)
+  const [readError, setReadError] = useState("")
 
   const reload = useCallback(async () => {
-    const res = await fetch("/api/family-consent/admin", { cache: "no-store" })
-    const json = await res.json().catch(() => ({}))
-    if (!res.ok) { setStatus(json.error || "Acceso restringido"); return }
-    setRows(json.requests || [])
-    setStatistics(json.statistics || null)
-    setStatisticsComplete(json.statisticsComplete !== false)
-    setStatus("")
+    setReading(true); setReadError("")
+    try {
+      const res = await fetch("/api/family-consent/admin", { cache: "no-store" })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok) throw Error(json.error || "Acceso restringido")
+      setRows(json.requests || [])
+      setStatistics(json.statistics || null)
+      setStatisticsComplete(json.statisticsComplete !== false)
+    } catch (error) { setReadError(error instanceof Error ? error.message : "Error de red") }
+    finally { setReading(false) }
   }, [])
   useEffect(() => { void reload() }, [reload])
 
@@ -137,24 +143,19 @@ export default function FamilyConsentAdminPage() {
     : ""
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <div><a href="/admin" className="text-sm text-blue-700 underline">← Volver al panel administrador</a></div>
-        <Link href="/admin/actas-familiares" className="inline-flex rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800">Ver archivo de actas aprobadas →</Link>
-        <Link href="/admin/registros" className="inline-flex rounded-xl border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-800">Descargar registros completos · Excel o PDF</Link>
-        <header className="rounded-2xl bg-slate-900 p-6 text-white">
-          <p className="text-xs uppercase tracking-widest text-cyan-300">Administración · Autorizaciones familiares</p>
-          <h1 className="mt-1 text-2xl font-bold">Invitaciones, decisiones y verificación legal</h1>
-          <p className="mt-2 text-sm text-slate-300">Cada invitación corresponde a un estudiante y una plataforma. No habilita funciones hasta la revisión institucional. El enlace puede enviarse por correo o WhatsApp autorizado.</p>
-        </header>
-        <section aria-label="Resumen de autorizaciones" className="space-y-4 rounded-2xl border bg-white p-5">
+    <main className="min-h-screen bg-slate-50 px-4 py-4 text-slate-900">
+      <div className="mx-auto max-w-6xl space-y-3">
+        <LegalAdminHeader current="family" title="Autorizaciones familiares" description="Invitaciones, respuestas y verificación institucional por estudiante."/>
+        {readError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{readError}</p>}
+        {status && <p role="status" className="rounded-lg border bg-white p-3 text-sm">{status}</p>}
+        <section aria-label="Resumen de autorizaciones" className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
           <div>
-            <h2 className="text-lg font-bold">Respuestas recibidas y decisiones de acceso</h2>
+            <h2 className="text-base font-semibold">Respuestas recibidas y decisiones de acceso</h2>
             <p className="text-xs text-slate-500 mt-1">Conteos de formularios, no de personas únicas. Una invitación sin firma no cuenta como respuesta «No». Las revocaciones conservan la respuesta histórica.</p>
           </div>
           {statistics ? (
             <>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+              <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-6">
                 {[
                   {label:"Sí al ingreso",value:statistics.totals.accessYes,color:"text-emerald-700"},
                   {label:"No al ingreso",value:statistics.totals.accessNo,color:"text-red-700"},
@@ -163,8 +164,8 @@ export default function FamilyConsentAdminPage() {
                   {label:"Sin respuesta",value:statistics.totals.awaitingResponse,color:"text-slate-700"},
                   {label:"Formularios recibidos",value:statistics.totals.answered,color:"text-indigo-700"},
                 ].map(metric => (
-                  <div key={metric.label} className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-                    <p className={`text-2xl font-bold ${metric.color}`}>{metric.value}</p>
+                  <div key={metric.label} className="rounded-lg border border-slate-200 bg-white p-2.5">
+                    <p className={`text-xl font-semibold ${metric.color}`}>{metric.value}</p>
                     <p className="mt-1 text-xs text-slate-600">{metric.label}</p>
                   </div>
                 ))}
@@ -186,11 +187,11 @@ export default function FamilyConsentAdminPage() {
               </details>
               {!statisticsComplete && <p className="text-xs text-amber-700">El resumen es parcial: hay más de 20.000 solicitudes. Contacta soporte para obtener un informe exhaustivo.</p>}
             </>
-          ) : <p className="text-sm text-slate-600">Cargando respuestas autorizadas…</p>}
+          ) : <p className="text-sm text-slate-600">{reading?"Cargando respuestas autorizadas…":"Resumen no disponible."}</p>}
         </section>
 
-        <section className="rounded-2xl border bg-white p-5 space-y-4">
-          <h2 className="font-semibold">Nueva invitación</h2>
+        <details className="rounded-xl border border-slate-200 bg-white p-4 space-y-3" open={link?true:undefined}>
+          <summary className="cursor-pointer font-semibold">Nueva invitación</summary>
           <form onSubmit={e => { e.preventDefault(); void action({ action: "issue", studentEmail, guardianEmail, institutionName }) }} className="grid gap-3 sm:grid-cols-2">
             <label className="text-sm">Correo de la cuenta estudiante<input type="email" required value={studentEmail} onChange={e=>setStudentEmail(e.target.value)} className="mt-1 w-full rounded-lg border p-3" /></label>
             <label className="text-sm">Correo del adulto responsable<input type="email" required value={guardianEmail} onChange={e=>setGuardianEmail(e.target.value)} className="mt-1 w-full rounded-lg border p-3" /></label>
@@ -208,16 +209,16 @@ export default function FamilyConsentAdminPage() {
               <p className="text-xs text-slate-600">Se prepara el mensaje en la aplicación correspondiente, sin envío automático. Comprueba el destinatario antes de compartir. El correo o WhatsApp no acredita quién firma.</p>
             </div>
           )}
-        </section>
+        </details>
 
-        <section className="space-y-3 rounded-2xl border bg-white p-5">
-          <h2 className="font-semibold">Validación institucional</h2>
+        <details className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+          <summary className="cursor-pointer text-sm font-semibold">Requisitos de validación institucional</summary>
           <p className="text-sm text-slate-700">La firma simple registrada por la familia es solo una solicitud pendiente. Para aprobar, verifica por un canal independiente la identidad del firmante, su representación o cuidado personal y la vinculación con el estudiante. No subas documentos de identidad ni evidencias sensibles a esta página; usa una referencia al archivo privado institucional.</p>
           <p className="text-sm text-slate-700">Las verificaciones se documentan <strong>por cada solicitud</strong> en su ficha, nunca como una casilla global para todos los estudiantes. Una respuesta «No» al ingreso no puede ser sobreescrita.</p>
-        </section>
+        </details>
 
-        <section className="space-y-3 rounded-2xl border bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Solicitudes recientes (últimas 100)</h2><button type="button" onClick={() => void reload()} className="rounded-lg border px-3 py-2 text-xs">Actualizar</button></div>
+        <section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="font-semibold">Solicitudes recientes (últimas 100)</h2><button type="button" disabled={reading||loading} onClick={() => void reload()} className="rounded-lg border px-3 py-2 text-xs">Actualizar</button></div>
           <div className="grid gap-2 sm:grid-cols-3">
             <label className="text-xs font-medium">Buscar estudiante o apoderado
               <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Nombre, correo o institución" className="mt-1 w-full rounded-lg border p-2 text-sm" />
@@ -236,9 +237,9 @@ export default function FamilyConsentAdminPage() {
             </label>
           </div>
           <div className="space-y-3">
-            {visibleRows.length === 0 ? <p className="text-sm text-slate-500">No hay solicitudes que coincidan con los filtros.</p> : visibleRows.map(row => (
-              <article key={row.id} className="space-y-2 rounded-xl border p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2"><strong className="text-sm">{row.student_name_declared || "Estudiante asociado"}</strong><span className="rounded-full bg-slate-100 px-3 py-1 text-xs">{row.status}</span></div>
+            {reading && !rows.length ? <p role="status" className="text-sm text-slate-500">Cargando solicitudes…</p> : visibleRows.length === 0 ? <p className="text-sm text-slate-500">No hay solicitudes que coincidan con los filtros.</p> : visibleRows.slice(0,visibleCount).map(row => (
+              <details key={row.id} className="space-y-2 rounded-lg border border-slate-200 p-3">
+                <summary className="cursor-pointer text-sm"><strong>{row.student_name_declared || "Estudiante asociado"}</strong><span className="ml-2 text-xs text-slate-600">{({invited:"Invitado",submitted:"Por revisar",approved:"Aprobado",rejected:"Rechazado",revoked:"Revocado"} as Record<string,string>)[row.status]||row.status} · {!row.submitted_at?"Sin respuesta":row.decisions?.platform_access===true?"Ingreso: Sí":row.decisions?.platform_access===false?"Ingreso: No":"No declarado"}</span></summary>
                 <p className="text-xs text-slate-600">Institución: {row.institution_name} · Contacto: {row.guardian_email}</p>
                 <p className="text-xs text-slate-600">Firmante: {row.guardian_full_name || "Pendiente"} · Relación: {row.guardian_relationship || "Pendiente"}</p>
                 <p className="text-sm font-semibold">{!row.submitted_at ? "Pendiente de respuesta" : row.decisions?.platform_access === true ? "Ingreso: Sí, autorizado por familia (falta aprobación institucional)" : row.decisions?.platform_access === false ? "Ingreso: No, acceso denegado por familia" : "Ingreso: no declarado"}</p>
@@ -252,11 +253,12 @@ export default function FamilyConsentAdminPage() {
                   ))}</dl>
                 </details>}
                 <ReviewControls row={row} busy={loading} onAction={action} />
-              </article>
+              </details>
             ))}
           </div>
+          <p className="text-xs text-slate-600">{Math.min(visibleCount,visibleRows.length)} de {visibleRows.length} solicitudes filtradas</p>
+          {visibleCount<visibleRows.length&&<button type="button" className="rounded-lg border px-3 py-2 text-sm" onClick={()=>setVisibleCount(n=>n+15)}>Ver más solicitudes</button>}
         </section>
-        {status && <p role="status" className="rounded-xl border bg-white p-4 text-sm">{status}</p>}
       </div>
     </main>
   )
