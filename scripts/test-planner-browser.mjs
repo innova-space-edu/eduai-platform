@@ -128,7 +128,7 @@ try{
  assert.equal(await page.$('[aria-label="Horizonte"]'),null)
  await page.goto(base+"/archive",{waitUntil:"networkidle0"})
  await page.waitForFunction(()=>document.body.textContent.includes("Archivo pedagógico"))
- assert.equal(await page.$eval("main article",els=>els.length),2)
+ await page.waitForFunction(()=>document.querySelectorAll("main article").length===2)
  assert.equal(await page.evaluate(()=>document.body.textContent.includes("Planificaciones organizadas como una nube")),false)
  await page.select('[aria-label="Filtrar por tipo de documento"]',"rubrica")
  await page.waitForFunction(()=>document.querySelectorAll("main article").length===1)
