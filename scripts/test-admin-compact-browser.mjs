@@ -32,6 +32,7 @@ const server=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost")
  if(url.pathname==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].text)}
  if(url.pathname==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css)}
+ if(url.pathname==="/api/admin/edu-claw/overview"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({checkedAt:"2026-12-12T12:00:00Z",monitor:"fixture",incidents:[],tasks:[],providers:[],counts:{open:0,acknowledged:0,high:0,pendingTasks:0},limitations:[],completeSystemAudit:false}))}
  if(url.pathname==="/api/admin"){
   res.setHeader("Content-Type","application/json")
   if(req.method==="POST"){let raw="";for await(const part of req)raw+=part;const data=JSON.parse(raw);posts.push(data);report={...report,status:data.status||data.newStatus||report.status,admin_reply:data.reply||report.admin_reply};return res.end(JSON.stringify({success:true}))}
@@ -65,6 +66,11 @@ try{
   await page.waitForFunction(()=>document.querySelector("main").textContent.includes("100"))
   assert.equal(await page.$$eval('a[href="/admin/reporte"]',e=>e.length),1)
   assert.equal(await page.$$eval('a[href="/admin/registros"]',e=>e.length),1)
+  await page.waitForSelector('button[aria-label="Notificaciones administrativas"]')
+  assert.equal(await page.$eval('button[aria-label="Notificaciones administrativas"]',e=>e.length),1)
+  await page.click('button[aria-label="Notificaciones administrativas"]')
+  await page.waitForSelector('[aria-label="Centro de notificaciones Edu Claw"]')
+  await page.keyboard.press("Escape")
   await noOverflow()
   await page.screenshot({path:join(folder,"summary-"+width+".png")})
   await click("Agentes")
