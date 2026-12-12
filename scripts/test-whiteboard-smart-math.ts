@@ -977,3 +977,14 @@ for(let step=0;step<=400;step++){
  }
 }
 console.log("[mitosis] 802 views with aligned markers and mirrored segregation")
+
+import {findConcepts,glossary} from "../components/whiteboard/notebook-glossary"
+for(const [kind] of [...scienceTemplates,...mathTemplates]){
+ assert(findConcepts(kind,"")[0].models.includes(kind),kind)
+}
+assert.equal(new Set(glossary.map(t=>t.title)).size,glossary.length)
+for(const [query,title] of [["huso","Huso mitótico"],["CINETOCOROS","Cinetocoro"],["microtubulos","Microtúbulo"],[" CO2 ","Dióxido de carbono"],["osmosis","Ósmosis"]]){
+ assert.equal(findConcepts("mitosis",query)[0].title,title)
+}
+assert.equal(findConcepts("","zzzzz").length,0)
+console.log("[dictionary] contextual results, accents, plurals, chemical notation and empty results")
