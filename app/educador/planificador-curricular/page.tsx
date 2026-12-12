@@ -233,13 +233,13 @@ export default function PlanificadorCurricularPage() {
       if (exists) {
         return { ...prev, selectedOAIds: prev.selectedOAIds.filter((item) => item !== id) }
       }
-      if (prev.selectedOAIds.length >= 12) return prev
+      if (!(prev.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(prev.tiempoPlanificacion)) && prev.selectedOAIds.length >= 12) return prev
       return { ...prev, selectedOAIds: [...prev.selectedOAIds, id] }
     })
   }
 
   function selectAllVisibleOA() {
-    const ids = oaOptions.slice(0, 12).map((oa) => oa.id)
+    const ids = (config.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(config.tiempoPlanificacion) ? oaOptions : oaOptions.slice(0,12)).map((oa) => oa.id)
     setConfig((prev) => ({ ...prev, selectedOAIds: ids }))
   }
 
@@ -512,7 +512,7 @@ export default function PlanificadorCurricularPage() {
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">OA seleccionables</h3>
-                <p className="text-xs text-slate-500">Puedes elegir varios OA reales. Máximo 12 para evitar respuestas demasiado extensas.</p>
+                <p className="text-xs text-slate-500">{config.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(config.tiempoPlanificacion) ? "Puedes elegir OA de varias unidades para todo el período." : "Puedes elegir varios OA reales. Máximo 12 por planificación corta."}</p>
               </div>
               <div className="flex gap-2">
                 <button onClick={selectAllVisibleOA} className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100">Seleccionar visibles</button>
