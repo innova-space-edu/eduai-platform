@@ -636,7 +636,7 @@ export default function PlannerPage() {
           message: text,
           history: refinementMode ? messages.slice(-8) : [],
           forceNewGeneration: !reuseEnabled,
-          config: {...config, mes: effectiveMonth, sessionDates, plannerContractVersion: 3},
+          config: {...config, ...(shortChronogram?{weeklyOAPlan:outputWeeks,anioPlanificacion:Number(dateStart.slice(0,4)),horasSemanales:config.sesiones+" sesiones de "+config.duracionMinutos+" min"}:{}), mes: effectiveMonth, sessionDates, plannerContractVersion: 3},
           outputIntent: "planificacion",
           generationRunId: generationRunId || undefined,
         }),
