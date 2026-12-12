@@ -1,5 +1,6 @@
 import { compatiblePartialDocument, localJourneyBlueprint, mentionedJourneyIndices, partialParvulariaScope, mergeParvulariaFields, PARVULARIA_CONTENT_FIELDS, type ParvulariaContentField } from "@/lib/planning-efficiency"
 import { searchMissingParvulariaIdeas } from "@/lib/parvularia-web"
+import { planningDates } from "@/lib/planner-selection"
 import { planningIdentity } from "@/lib/ai/planning-identity"
 import { reusePlanning, rememberPlanning, planningReferences } from "@/lib/ai/planning-library"
 import { NextRequest, NextResponse } from "next/server"
@@ -206,17 +207,14 @@ function buildWeeklyOAContext(params: {
   curso: string
   asignatura: string
   weeklyOAPlan: WeeklyOAConfig[]
+  unidadId?:string
 }) {
-  const allOA = getPlannerOAOptions({ nivel: params.nivel, curso: params.curso, asignatura: params.asignatura })
-  const byId = new Map(allOA.map((oa) => [oa.id, oa]))
-  return params.weeklyOAPlan.map((week) => {
-    const assigned = week.oaIds.map((id) => byId.get(id)).filter((oa): oa is NonNullable<typeof oa> => Boolean(oa))
-    const oaText = assigned.map((oa) => {
-      const indicators = oa.indicadoresDetalle?.length ? ` Indicadores disponibles: ${oa.indicadoresDetalle.map(i=>i.texto+" ("+i.origen+")").join(" / ")}` : ""
-      return `${oa.codigoOficial || oa.id}: ${oa.texto}${indicators}`
-    }).join(" || ")
-    return `- ${schoolPlanningMonthLabel(week.month)} · semana ${week.week}${week.dates ? ` · fechas lectivas: ${week.dates.join(", ")}` : ""}: ${oaText || "SIN OA"}`
-  }).join("\n")
+  const allOA = getPlannerOAOptions({ nivel: params.nivel, curso: params.curso, asignatura: params.asignatura },params.unidadId||undefined)
+  const used=new Set(params.weeklyOAPlan.flatMap(w=>w.oaIds))
+  const dictionary=allOA.filter(o=>used.has(o.id)).map(oa=>`${oa.codigoOficial||oa.id}: ${oa.texto}${oa.indicadoresDetalle?.length?" · Indicadores disponibles: "+oa.indicadoresDetalle.map(i=>i.texto+" ("+i.origen+")").join(" / "):""}`).join("\n")
+  const codes=new Map(allOA.map(o=>[o.id,o.codigoOficial||o.id]))
+  return ["DICCIONARIO OA (texto e indicadores una sola vez):",dictionary,"DISTRIBUCIÓN SEMANAL:",...params.weeklyOAPlan.map(week=>`- ${schoolPlanningMonthLabel(week.month)} · semana ${week.week}${week.dates?.length?" · "+week.dates.join(", "):""}: ${week.oaIds.map(id=>codes.get(id)||id).join(", ")}`)].join("\n")
+
 }
 
 function inspectInstitutionalTable(text: string, expectedWeeks: WeeklyOAConfig[]) {
@@ -1238,6 +1236,7 @@ export async function POST(req: NextRequest) {
   }) => {
     if (!generationRunId) return
     const status = params.status || "running"
+    try {
     const { error } = await supabase
       .from("parvularia_generation_runs")
       .upsert({
@@ -1254,6 +1253,7 @@ export async function POST(req: NextRequest) {
         completed_at: status === "running" ? null : new Date().toISOString(),
       }, { onConflict: "id" })
     if (error) console.warn("[Educador AI · progreso]", error.message)
+    } catch { console.warn("[Educador AI · progreso] Registro temporalmente no disponible") }
   }
 
 
@@ -1484,7 +1484,7 @@ REGLAS:
   const fechaFinParvularia = typeof cfg.fechaFinParvularia === "string" ? cfg.fechaFinParvularia.trim() : ""
   const startDate = isStructuredParvularia ? fechaInicioParvularia : cfg.fechaInicioPlanificacion || chileToday()
   const endDate = tiempoPlanificacion === "diaria" ? startDate : isStructuredParvularia ? fechaFinParvularia : cfg.fechaFinPlanificacion || startDate
-  const allowedDates = !isInstitutionalMacro ? instructionalDates(startDate, endDate, calendarOptions) : []
+  const allowedDates = !isInstitutionalMacro ? planningDates(startDate, endDate, tiempoPlanificacion, calendarOptions) : []
   if (mode === "planificar" && !isInstitutionalMacro && (isStructuredParvularia || datedCalendar) && !allowedDates.length) return NextResponse.json({error:"El período no contiene días lectivos válidos. Elige otras fechas."},{status:400})
   const parvulariaFechas = buildParvulariaDateLabel(allowedDates[0] || fechaInicioParvularia, allowedDates.at(-1) || fechaFinParvularia || fechaInicioParvularia)
   const parvulariaPeriodGuide = isStructuredParvularia && tiempoPlanificacion !== "anual"
@@ -1568,7 +1568,7 @@ REGLAS:
       return NextResponse.json({ error: scheduleValidation.error || "La distribución semanal no corresponde al período solicitado." }, { status: 400 })
     }
 
-    const availableOA = getPlannerOAOptions({ nivel, curso, asignatura })
+    const availableOA = getPlannerOAOptions({ nivel, curso, asignatura },unidadId||undefined)
     const validOAIds = new Set(availableOA.map((oa) => oa.id))
     if (datedCalendar) weeklyOAPlan = weeklyOAPlan.map((week, index) => ({...week, dates: scheduleValidation.expected[index]?.dates}))
     if (!weeklyOAPlan.length) return NextResponse.json({error:"El período no tiene semanas lectivas."},{status:400})
@@ -1583,20 +1583,21 @@ REGLAS:
   const requestedPlanningProfile: PlanningProfileId = isPlanningProfileId(cfg.planningProfile) ? cfg.planningProfile : "auto"
   const planningProfile = inferPlanningProfile(`${contexto}\n${message}`, nivel, requestedPlanningProfile)
   if (nivel !== "parvularia") {
-    const selection = resolveCurricularSelection({ nivel, curso, asignatura }, isInstitutionalMacro ? undefined : unidadId, selectedOAIds)
+    const selection = resolveCurricularSelection({ nivel, curso, asignatura }, unidadId||undefined, selectedOAIds)
     if (!selection.validUnit || selection.invalidIds.length) return NextResponse.json({error:"La unidad o los OA no corresponden a la selección curricular vigente."},{status:400})
   }
   const oaConnection = resolveOAConnection({
     state: { nivel, curso, asignatura },
-    unidadId: isInstitutionalMacro ? "" : unidadId,
+    unidadId,
     selectedOAIds,
     userText: `${contexto}\n${message}`,
   })
   if (!selectedOAIds.length && oaConnection.resolvedOAIds.length) selectedOAIds = oaConnection.resolvedOAIds
   const connectedOAContext = buildConnectedOAContext(oaConnection)
 
+  if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"curriculum",phaseIndex:2,phaseLabel:"Currículo y fechas validados",detail:"Recuperando OA, unidades y documentos compatibles."})
   const promptContext = buildPromptContext({
-    nivel, curso, asignatura, contexto, mes, unidadId: isInstitutionalMacro ? "" : unidadId,
+    nivel, curso, asignatura, contexto, mes, unidadId,
     selectedOAIds, selectedOATIds, tiempoPlanificacion,
     sesiones, duracionMinutos, userMessage: message,
     parvulariaHeterogenea, parvulariaSegundoCurso, parvulariaMotivoFusion,
@@ -1616,7 +1617,7 @@ REGLAS:
   })
   const reusableDocument = await reusePlanning({ supabase, userId: user.id, identity: documentIdentity, forceNew: forceNewGeneration || isStructuredParvularia })
   if (reusableDocument) {
-    if (isStructuredParvularia) await updateParvulariaPhase({ phaseKey: "completed", phaseIndex: 6, phaseLabel: "Documento recuperado", detail: "Se reutilizó una versión compatible de tu biblioteca, sin llamar a la IA.", status: "completed" })
+    await updateParvulariaPhase({ phaseKey: "completed", phaseIndex: 6, phaseLabel: "Documento recuperado", detail: "Se reutilizó una versión compatible de tu biblioteca, sin llamar a la IA.", status: "completed" })
     return NextResponse.json({ ...reusableDocument, generationRunId: generationRunId || undefined })
   }
   const privateDocumentReferences = await planningReferences({ supabase, level: nivel, course: curso, subject: asignatura,
@@ -1631,7 +1632,7 @@ REGLAS:
     ? buildParvulariaSessionBlocks(sesiones, duracionMinutos, parvulariaHeterogenea)
     : buildSessionBlocks(sesiones, duracionMinutos)
   const claseObjectives = isBasicaMedia ? buildClaseObjectives(sesiones) : ""
-  const weeklyOAContext = isInstitutionalMacro ? buildWeeklyOAContext({ nivel, curso, asignatura, weeklyOAPlan }) : ""
+  const weeklyOAContext = isInstitutionalMacro ? buildWeeklyOAContext({ nivel, curso, asignatura, weeklyOAPlan, unidadId }) : ""
 
   const systemPrompt = `Eres APl, el Agente Planificador Curricular de EduAI, especializado en el curriculum oficial chileno del MINEDUC.
 
@@ -2177,7 +2178,7 @@ ${planningProfile.directive}
 Integra este enfoque dentro de la progresión semanal, especialmente en "OBJETIVO DE LA CLASE", sin crear secciones adicionales fuera de la tabla institucional.
 
 DISTRIBUCIÓN SEMANAL OBLIGATORIA DE OA:
-${weeklyOAContext}\n${buildCurriculumSequence({ nivel, curso, asignatura }, selectedOAIds)}\n${buildSupplementalCurriculumContext({ nivel, curso, asignatura })}
+${weeklyOAContext}\n${buildCurriculumSequence({ nivel, curso, asignatura }, selectedOAIds, unidadId||undefined)}\n${buildSupplementalCurriculumContext({ nivel, curso, asignatura })}
 
 REGLAS CURRICULARES:
 1. Usa exclusivamente los OA de la distribución semanal. No inventes códigos ni cambies el texto oficial.
@@ -2280,6 +2281,7 @@ REGLAS DE LAS CELDAS:
           }
         : basePlanningStrategy
 
+    if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"draft",phaseIndex:3,phaseLabel:"Generando planificación",detail:"Construyendo sesiones o cronograma a partir de los OA y las fechas seleccionadas."})
     if (isStructuredParvularia) {
       await updateParvulariaPhase({
         phaseKey: "draft",
@@ -2798,9 +2800,11 @@ REGLAS DE LAS CELDAS:
       throw new Error("No se logró suficiente diversidad entre experiencias; vuelve a generar para obtener nuevas alternativas.")
     }
 
+    if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"validation",phaseIndex:4,phaseLabel:"Validando planificación",detail:"Comprobando estructura, calendario y distribución curricular."})
     if (isInstitutionalMacro) {
       let tableCheck = inspectInstitutionalTable(result.text, weeklyOAPlan)
       if (!tableCheck.valid) {
+        await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Corrigiendo estructura",detail:"Ajustando la tabla a las semanas y objetivos exigidos."})
         const institutionalRepairAI = await runAIText({
           messages: recordPlanningPrompt([
             ...aiMessages,
@@ -2836,6 +2840,7 @@ REGLAS DE LAS CELDAS:
 
     let qualityAudit = outputIntent === "planificacion" && !isInstitutionalMacro && !isStructuredParvularia ? auditPlanningOutput(result.text, planningProfile) : null
     if (qualityAudit && !qualityAudit.passed) {
+      await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Corrigiendo detalles",detail:"Mejorando la estructura pedagógica detectada por la revisión."})
       const repairedAI = await runAIText({
         messages: recordPlanningPrompt([
           ...aiMessages,
@@ -2936,7 +2941,7 @@ REGLAS DE LAS CELDAS:
       outputIntent,
       institutionalPlanning: isInstitutionalMacro,
       parvulariaInstitutionalPlanning: isStructuredParvularia,
-      generationRunId: isStructuredParvularia ? generationRunId : undefined,
+      generationRunId: generationRunId||undefined,
       periodLabel,
       weeklyOAPlan: isInstitutionalMacro ? weeklyOAPlan : undefined,
       parvulariaJourneyNucleos: isStructuredParvularia ? parvulariaJourneyNucleos : undefined,
@@ -2961,8 +2966,10 @@ REGLAS DE LAS CELDAS:
       generationAvoided: Boolean(result.reused),
       _design: designSummary,
     }
+    if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"finalize",phaseIndex:6,phaseLabel:"Finalizando documento",detail:"Registrando la versión validada para reutilización."})
     const learning = await rememberPlanning({ supabase, userId: user.id, identity: documentIdentity,
       response: documentResponse, referenceCount: privateDocumentReferences.count })
+    await updateParvulariaPhase({phaseKey:"completed",phaseIndex:6,phaseLabel:"Planificación lista",detail:"Documento disponible para revisar y exportar.",status:"completed"})
     return NextResponse.json({ ...documentResponse, learning })
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : "No fue posible generar la planificacion"
@@ -2975,6 +2982,7 @@ REGLAS DE LAS CELDAS:
       return NextResponse.json({ error: errorMessage, code: "PARVULARIA_PARTIAL_RETRY", retryable: true }, { status: 422 })
     }
     if (isInstitutionalMacro) {
+      await updateParvulariaPhase({phaseKey:"failed",phaseIndex:6,phaseLabel:"No se completó la generación",detail:"El cronograma no superó la validación.",status:"failed"})
       console.error("[Educador AI]", errorMessage)
       const gatewayUnavailable =
         errorMessage.includes("EduAI AI Gateway: todos los proveedores fallaron") ||
@@ -3260,6 +3268,7 @@ REGLAS DE LAS CELDAS:
       })
     }
 
+    await updateParvulariaPhase({phaseKey:"fallback",phaseIndex:6,phaseLabel:"Preparando respaldo local",detail:"No se completó la generación principal.",status:"fallback"})
     const fallbackText = buildLocalEducadorFallback({
       intent: outputIntent,
       curso,
