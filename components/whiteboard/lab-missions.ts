@@ -156,8 +156,54 @@ export const missions: Mission[] = [
     quiz: ["¿Qué muestra es ácida?", "La del bicarbonato", "La del vinagre"],
     answer: 1,
   },
+  {
+    name: "Alerta térmica · simulacro",
+    goal: "¿Cómo reconocer una liberación de energía y evitar un accidente? Todo el material de esta misión es ficticio.",
+    steps: [
+      gear,
+      [
+        "Etiquetas",
+        "Inspecciona las etiquetas de seguridad.",
+        "El frasco X está excluido. No uses materiales sin autorización.",
+      ],
+      [
+        "Sensor",
+        "Coloca el sensor de temperatura.",
+        "La lectura de referencia es de 20 °C.",
+      ],
+      [
+        "Muestra A",
+        "Traslada A al vaso de ensayo.",
+        "La muestra A es azul. El sensor indica 20 °C.",
+      ],
+      [
+        "Muestra B",
+        "Usa B en el ensayo virtual.",
+        "Se observa un cambio de color y un aumento de 8 °C.",
+      ],
+      [
+        "Detener",
+        "Detén la simulación y compara.",
+        "La temperatura final es de 28 °C. La reacción simulada libera energía al entorno.",
+      ],
+    ],
+    result:
+      "A + B → C + energía. Modelo ficticio de reacción exotérmica. Las letras y las lecturas no representan una receta real.",
+    application:
+      "El control térmico ayuda a detectar desviaciones en procesos industriales.",
+    quiz: [
+      "Si hay una alarma, ¿qué corresponde hacer?",
+      "Continuar para terminar",
+      "Detener la práctica y alertar",
+    ],
+    answer: 1,
+  },
 ];
 export const incidents = {
+  fire: [
+    "Explosión e incendio simulados",
+    "Se utilizó un frasco excluido. El fuego alcanza la manga de la tutora. Alerta al docente y activa el protocolo de emergencia. Si tu ropa se incendia, no corras. Detente, tírate al suelo y rueda.",
+  ],
   eyes: [
     "Salpicadura sin protección",
     "No manipules las muestras sin gafas. Una salpicadura puede lesionar los ojos.",
@@ -174,6 +220,7 @@ export const incidents = {
 export type Attempt = {
   step: number;
   tries: number;
+  alerted?: boolean;
   issue?: keyof typeof incidents;
   note?: string;
   done?: boolean;
@@ -181,6 +228,8 @@ export type Attempt = {
 };
 export const initial: Attempt = { step: 0, tries: 1 };
 export function act(m: Mission, s: Attempt, key: string): Attempt {
+  if (s.issue === "fire" && !s.alerted)
+    return key === "alerta" ? { ...s, alerted: true } : s;
   if (key === "restart") return { step: 0, tries: s.tries + 1 };
   if (s.issue || s.done) return s;
   const step = m.steps[s.step];
@@ -194,11 +243,12 @@ export function act(m: Mission, s: Attempt, key: string): Attempt {
   }
   if (key === "glass" || key === "spill") return { ...s, issue: key };
   if (s.step === 0 && key !== "Gafas") return { ...s, issue: "eyes" };
+  if (m === missions[5] && key === "Frasco X") return { ...s, issue: "fire" };
   if (step[0] !== key) return { ...s, note: "Revisa el orden. " + step[1] };
   return { ...s, step: s.step + 1, note: undefined };
 }
 
-export type LabEvent = { id: number; key: string; at: number };
+export type LabEvent = { id: number; key: string; at: number; text?: string };
 export function readEvents(raw: unknown): LabEvent[] {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -214,6 +264,8 @@ export function readEvents(raw: unknown): LabEvent[] {
         e.at > 0 &&
         e.at < 8640000000000000 &&
         [
+          ...(e.id === 5 ? ["Frasco X", "alerta"] : []),
+          ...(typeof e.text === "string" && e.text.trim() ? ["nota"] : []),
           "0",
           "1",
           "restart",
@@ -222,37 +274,52 @@ export function readEvents(raw: unknown): LabEvent[] {
           ...missions[e.id].steps.map((a) => a[0]),
         ].includes(e.key),
     )
-    .map(({ id, key, at }) => ({ id, key, at }));
+    .map(({ id, key, at, text }) => ({
+      id,
+      key,
+      at,
+      ...(key === "nota" ? { text: text.trim().slice(0, 700) } : {}),
+    }));
 }
 export function journal(events: LabEvent[]) {
   const records = missions.map(() => initial);
-  const rows = events.map(({ id, key, at }) => {
+  const rows = events.map(({ id, key, at, text }) => {
     const before = records[id],
       m = missions[id],
-      s = act(m, before, key);
+      s = key === "nota" ? before : act(m, before, key);
     records[id] = s;
     const step = m.steps[before.step];
     const detail =
-      key === "restart"
-        ? "Reinicio de la práctica"
-        : s.issue
-          ? incidents[s.issue].join(". ")
-          : s.done
-            ? "Conclusión correcta · " +
-              m.quiz[m.answer + 1] +
-              ". " +
-              m.application
-            : s.wrong
-              ? "Respuesta a revisar · " + m.quiz[Number(key) + 1]
-              : s.note
-                ? "Fuera de orden · " + key + ". " + s.note
-                : step
-                  ? key +
-                    " · " +
-                    step[2] +
-                    (s.step === m.steps.length ? " " + m.result : "")
-                  : "";
-    return { id, at, attempt: s.tries, detail, alert: !!s.issue };
+      key === "alerta" && s.alerted
+        ? "Se dio la alerta y se suspendió el ensayo. La tutora siguió el protocolo de emergencia."
+        : key === "nota"
+          ? "Mi registro · " + text
+          : key === "restart"
+            ? "Reinicio de la práctica"
+            : s.issue
+              ? incidents[s.issue].join(". ")
+              : s.done
+                ? "Conclusión correcta · " +
+                  m.quiz[m.answer + 1] +
+                  ". " +
+                  m.application
+                : s.wrong
+                  ? "Respuesta a revisar · " + m.quiz[Number(key) + 1]
+                  : s.note
+                    ? "Fuera de orden · " + key + ". " + s.note
+                    : step
+                      ? key +
+                        " · " +
+                        step[2] +
+                        (s.step === m.steps.length ? " " + m.result : "")
+                      : "";
+    return {
+      id,
+      at,
+      attempt: s.tries,
+      detail,
+      alert: key !== "nota" && !!s.issue,
+    };
   });
   return { records, rows: rows.reverse() };
 }
