@@ -51,6 +51,11 @@ export function biologyPlaybackFrame(m:MathModel,target:DemoTarget,elapsedMs:num
   const u=Math.max(0,Math.min(1,(elapsed/opening-.45)/.55))
   return {...m,c:(elapsed*rate*m.a/120000)%1,heartReveal:u*u*(3-2*u)}
  }
+ if((m.type==="lung"||m.type==="heart-space")&&m.bioStyle!=="schematic"&&elapsed<duration){
+  if(m.type==="heart-space")return {...m,d:(elapsed*rate/1600)%1}
+  const t=Math.max(0,Math.min(1,elapsed/Math.min(1600,duration*.25)-.65))
+  return {...m,c:(elapsed*rate*m.b/60000)%1,lungReveal:t*t*(3-2*t)}
+ }
  const period=m.type==="heart"?60000/m.a*2:m.type==="lung"?60000/m.b:m.type==="heart-space"?1600:m.type==="neuron"?4500:12000
  const progress=elapsed===duration?1:((elapsed*rate)%period)/period
  return demonstrationFrame(m,target,progress)
