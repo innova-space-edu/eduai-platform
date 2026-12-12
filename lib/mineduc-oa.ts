@@ -292,6 +292,8 @@ const ASIGNATURA_SYNONYMS: Record<NivelKey, Record<string, string>> = {
     historia_geografia_y_ciencias_sociales: "Historia, Geografía y Cs. Sociales",
     tecnologia: "Tecnología",
     ingles: "Inglés",
+    ingles_propuesta: "Inglés",
+    ingles_propuesta_curricular: "Inglés",
   },
   media: {
     lengua_y_literatura: "Lengua y Literatura",
