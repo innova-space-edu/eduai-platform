@@ -9,6 +9,7 @@ export interface SchoolPlanningWeek {
   week: number
   oaIds: string[]
   dates?: string[]
+  unitIds?: string[]
 }
 
 export const SCHOOL_YEAR_MONTHS = [
@@ -71,6 +72,7 @@ export function getSchoolPlanningPeriodLabel(
   }
   if (horizon === "anual") return "PLANIFICACIÓN ANUAL"
   if (horizon === "semanal") return "PLANIFICACIÓN SEMANAL"
+  if (horizon === "quincenal") return "PLANIFICACIÓN QUINCENAL"
   return "PLANIFICACIÓN DIARIA"
 }
 
@@ -104,7 +106,7 @@ export function buildSchoolWeekPlan(
         const week = 1+Math.floor((Number(day.slice(-2))-1+mondayOffset)/7)
         groups.set(week,[...(groups.get(week)||[]),day])
       }
-      return [...groups].map(([week, dates])=>{const key=`${month}-${week}`;return {key,month,week,dates,oaIds:previousByKey.get(key)?.oaIds||[]}})
+      return [...groups].map(([week, dates])=>{const key=`${month}-${week}`;const old=previousByKey.get(key);const same=old?.dates?.join(",")===dates.join(",");return {key,month,week,dates,oaIds:same?old!.oaIds:[],...(same&&old?.unitIds?.length?{unitIds:old.unitIds}:{})}})
     })
   }
   return months.flatMap((month) =>
@@ -115,6 +117,7 @@ export function buildSchoolWeekPlan(
         month,
         week,
         oaIds: previousByKey.get(key)?.oaIds || [],
+        ...(previousByKey.get(key)?.unitIds?.length?{unitIds:previousByKey.get(key)!.unitIds}:{}),
       }
     })
   )
