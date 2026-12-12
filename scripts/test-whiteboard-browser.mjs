@@ -58,7 +58,7 @@ try{
  await page.waitForSelector("main[data-kind]")
  assert.equal(await page.$$eval("[data-guide-tool]",els=>els.length),9);await page.type('input[aria-label="Buscar herramientas"]',"ecuaciones");await page.waitForFunction(()=>document.querySelectorAll("[data-guide-tool]").length>=1&&document.querySelectorAll("[data-guide-tool]").length<9);await page.click('[data-guide-tool="formula"]');await page.waitForFunction(()=>document.querySelector("[data-test-menu]").dataset.opened==="formula");await page.click("[data-test-guide]");await page.waitForSelector("dialog[open]");await page.screenshot({path:join(directory,"welcome-desktop.png")});for(let i=1;i<6;i++){await page.click("[data-guide-next]");await page.waitForFunction(n=>document.querySelector("dialog").dataset.guideStep===String(n),{},i)}await page.click("[data-guide-next]");await page.waitForFunction(()=>!document.querySelector("dialog"));await page.click("[data-test-guide]");await page.waitForSelector("dialog[open]");await page.click('[aria-label^="Ir al paso 5:"]');await page.waitForFunction(()=>document.querySelectorAll('[data-guide-preview="cell"]').length===2);await page.click("[data-guide-explore]");await page.waitForFunction(()=>!document.querySelector("dialog")&&document.querySelector("[data-test-menu]").dataset.opened==="Biología");await page.$eval("[data-test-menu]",e=>e.style.display="none");
  const kinds=await page.$$eval('select[aria-label="Modelo"] option',els=>els.map(e=>e.value))
- assert.equal(kinds.length,69)
+ assert.equal(kinds.length,70)
  const select=async kind=>{await page.select('select[aria-label="Modelo"]',kind);await page.waitForFunction(k=>document.querySelector("main")?.dataset.kind===k,{},kind)}
  const verify=async kind=>{
   const metrics=await page.$eval("svg[data-fixture-canvas]",svg=>{
@@ -136,7 +136,7 @@ try{
  await page.screenshot({path:join(directory,"heart-touch.png")})
  assert.deepEqual(errors,[])
  writeFileSync(join(directory,"result.json"),JSON.stringify({desktopModels:kinds.length,mobileModels:12,mouseControls:"pass",emulatedTouch:"pass",scope:"isolated production components, fixture CSS; not full authenticated studio",errors,warnings},null,2))
- console.log("[whiteboard-browser] 69 desktop models, 12 mobile biology models, mouse and emulated touch controls, biological information points and welcome guide OK")
+ console.log("[whiteboard-browser] 70 desktop models, 12 mobile biology models, mouse and emulated touch controls, biological information points and welcome guide OK")
 }finally{await browser.close()}
 
 

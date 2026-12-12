@@ -1,6 +1,6 @@
 import { SceneText } from "./model-visuals"
 import React from "react"
-import { mixResult,densityResult,densityMaterials,sampleGeometry,heatResult } from "./lab-measurements"
+import { densityResult,densityMaterials,sampleGeometry,heatResult } from "./lab-measurements"
 import type { MathModel } from "./smart-math"
 const label=(s:string,x:number,y:number,size=13,color="#334155")=><SceneText text={s} x={x} y={y} size={size} color={color} available={Math.max(65,Math.min(520,2*Math.min(x,560-x)-8))} weight={y<=27?700:400}/>
 const f=(n:number)=>Number(n.toFixed(3)).toString()
@@ -18,13 +18,6 @@ export function LabMeasurementScene({model:m}:{model:MathModel}){
  {thermometer(85,b)}{thermometer(475,d)}{thermometer(280,q.equilibrium)}
  <path d="M145 183 h58 l-10 -7 m10 7 l-10 7 M415 183 h-58 l10 -7 m-10 7 l10 7" stroke="#64748b" strokeWidth="2" fill="none"/>
  {label("T final = "+f(q.equilibrium)+" °C",280,307,15,"#1e40af")}{label("Q fría = "+f(q.qCold/1000)+" kJ · Q caliente = "+f(q.qHot/1000)+" kJ",280,328,12)}{label("ΣQ = 0 · c = 4,184 J/(g·°C) · ρ ≈ 1 g/mL",280,344,10)}</g>
- }
- if(m.type==="lab-mix"){
- const q=mixResult(a,b)
- return <g>{label("Preparación de una dilución",280,25,18)}{label("Patrón 1 mol/L · agua sin soluto · volúmenes aditivos",280,49,12)}
- <Vessel x={85} y={120} v={q.stockLeft} capacity={100} name="Solución patrón" color="#2563eb"/><Vessel x={475} y={120} v={q.waterLeft} capacity={100} name="Agua" color="#bae6fd"/><Vessel x={280} y={120} v={q.volume} capacity={200} name="Mezcla" color={`rgb(${Math.round(190-125*(q.concentration??0))},${Math.round(225-100*(q.concentration??0))},250)`}/>
- <g transform={`translate(${c} 0)`}><rect x="-17" y="73" width="34" height="20" rx="5" fill="#475569"/><path d="M-8 93 V104 L0 117 L8 104 V93Z" fill="#bae6fd" stroke="#64748b"/><circle cx="0" cy="66" r="5" fill="#16a34a"/>{label(d+" mL",28,87,10)}</g>
- {label(q.concentration===null?"Sin mezcla":`C = ${f(q.concentration)} mol/L · n = ${f(q.moles)} mol`,280,311,14,"#1e40af")}{label("200 mL totales entre los tres vasos · dosificador ideal",280,337,11)}</g>
  }
  const q=densityResult(a,b,c,d),{size,y}=sampleGeometry(a,b,c,d)
  return <g>{label("Masa y densidad · desplazamiento de agua",280,25,18)}{label("Muestra sólida ideal · inmersión completa",280,48,12)}

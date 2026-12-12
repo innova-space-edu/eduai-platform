@@ -1,7 +1,7 @@
 import { SpatialHeart } from "./SpatialHeart"
 import { SceneText } from "./model-visuals"
 import React from "react"
-import { cellBodies,heartBodies,ellipsoidMesh,project3,crystalSites,transferState } from "./spatial-science"
+import { cellBodies,heartBodies,ellipsoidMesh,project3 } from "./spatial-science"
 import type { MathModel } from "./smart-math"
 const ink="#334155",blue="#2563eb",green="#16a34a"
 const label=(text:string,x:number,y:number,size=13,color=ink)=><SceneText text={text} x={x} y={y} size={size} color={color} available={Math.max(65,Math.min(520,2*Math.min(x,560-x)-8))} weight={y<=27?700:400}/>
@@ -9,20 +9,6 @@ const line=(x1:number,y1:number,x2:number,y2:number,color=ink,width=2)=><line {.
 function shade(hex:string,light:number){const n=parseInt(hex.slice(1),16);return "#"+[n>>16&255,n>>8&255,n&255].map(c=>Math.round(c*light).toString(16).padStart(2,"0")).join("")}
 export function SpatialScienceScene({model:m}:{model:MathModel}){
  const {a,b,c,d}=m
- if(m.type==="lab-transfer"){
-  const state=transferState(a,b)
-  const beaker=(x:number,v:number,name:string)=><g><ellipse cx={x} cy={275} rx={58} ry={11} fill="#cbd5e1" opacity=".4"/><path d={`M${x-51} 159 L${x-43} 263 Q${x} 281 ${x+43} 263 L${x+51} 159`} fill="#e0f2fe" fillOpacity=".3" stroke="#64748b" strokeWidth="2"/>{v>0&&<g><path d={`M${x-43} ${263-v*.94} H${x+43} V263 Q${x} 278 ${x-43} 263Z`} fill="#60a5fa" fillOpacity=".63"/><ellipse cx={x} cy={263-v*.94} rx={43} ry={5} fill="#93c5fd" stroke="#2563eb"/></g>}<ellipse cx={x} cy={159} rx={51} ry={9} fill="none" stroke="#94a3b8" strokeWidth="2"/>{[0,25,50,75,100].map(q=><g key={q}>{line(x+29,263-q*.94,x+42,263-q*.94,"#64748b",1)}{label(String(q),x+22,266-q*.94,9)}</g>)}{label(name,x,300,13)}{label(v+" mL",x,318,15,blue)}</g>
-  return <g>{label("Mesa virtual · transferencia volumétrica",280,25,18)}{label("Total conservado: 100 mL",280,47,13,green)}{beaker(120,state.source,"Vaso fuente")}{beaker(d,state.receiver,"Vaso receptor")}
-  <g transform={`translate(${c} 0)`}><rect x={-12} y={64} width={24} height={25} rx={8} fill="#475569"/><rect x={-7} y={88} width={14} height={56} rx={3} fill="#e0f2fe" stroke="#64748b"/>{state.pipette>0&&<rect x={-5} y={142-state.pipette*5} width={10} height={state.pipette*5} rx={2} fill="#2563eb" opacity=".8"/>}<path d="M-7 144 L0 165 L7 144Z" fill="#bae6fd" stroke="#64748b"/>{label(state.pipette+" mL",25,112,11,blue)}<circle cx={0} cy={57} r={5} fill={green}/></g>
-  <circle cx={d} cy={139} r={5} fill={green}/>{label("Arrastra los puntos verdes · aspira y dispensa desde el panel",280,340,11)}</g>
- }
- if(m.type==="crystal-space"){
-  const sites=crystalSites(a,d),points=sites.map(s=>({...project3(s.p,b,c),element:s.element,p:s.p})),corners=crystalSites(0,d).map(s=>project3(s.p,b,c))
-  return <g>{label(["Red cúbica simple","Red tipo NaCl · coordinación 6","Red tipo CsCl · coordinación 8"][a],280,25,17)}
-  {corners.flatMap((p,i)=>[1,2,4].filter(bit=>(i&bit)===0).map(bit=><g key={i+":"+bit}>{line(p.x,p.y,corners[i|bit].x,corners[i|bit].y,"#94a3b8",1.5)}</g>))}
-  {[...points].sort((p,q)=>p.z-q.z).map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r={p.element==="Na"?9:15} fill={p.element==="Cl"?"#22c55e":p.element==="Na"?"#6366f1":p.element==="Cs"?"#f59e0b":"#60a5fa"} stroke="#475569"/><circle cx={p.x-4} cy={p.y-4} r={3.5} fill="white" opacity=".55"/>{label(p.element,p.x,p.y+3,8,"#fff")}</g>)}
-  {label(a===1?"Na⁺ / Cl⁻":a===2?"Cs⁺ / Cl⁻":"Átomos equivalentes",460,195,12)}{label("Geometría idealizada · no tamaños iónicos reales",280,338,11)}</g>
- }
  if(m.type==="heart-space"&&m.bioStyle!=="schematic")return <SpatialHeart m={m}/>
  const cell=m.type==="cell-space",plant=cell&&a===1,bodies=cell?cellBodies(plant,d):heartBodies(a===1,d),faces=bodies.flatMap(body=>ellipsoidMesh(body,b,c,m.bioStyle==="schematic"?8:m.bioStyle==="realistic"?12:14,m.bioStyle==="schematic"?12:m.bioStyle==="realistic"?18:22)).sort((p,q)=>p.depth-q.depth)
  // Show the cell envelope as a wireframe, leaving organelles visible from every direction.

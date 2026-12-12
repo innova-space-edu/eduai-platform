@@ -1,7 +1,7 @@
 import { SceneText, PlotGrid } from "./model-visuals"
 import React from "react"
 import { CurrentFlow } from "./SciencePresentation"
-import { projectile,pendulum,spring,friction,lens,parallel,field,orbit,magnetic,dilution,kinetics,punnett,neutralization,massBalance,respiration } from "./advanced-science"
+import { projectile,pendulum,spring,friction,lens,parallel,field,orbit,magnetic,punnett,respiration } from "./advanced-science"
 import type { MathModel } from "./smart-math"
 const f=(v:number)=>Number(v.toPrecision(4)).toString()
 const blue="#2563eb",green="#16a34a",red="#dc2626",orange="#d97706",purple="#7c3aed"
@@ -58,21 +58,6 @@ export function AdvancedScienceScene({model:m}:{model:MathModel}){
  if(m.type==="magnetism"){
   return <g>{title("Campo magnético de un hilo rectilíneo ideal")}{[32,62,92,122].map(r=><circle key={r} cx={280} cy={185} r={r} fill="none" stroke={a===0?"#cbd5e1":blue} strokeDasharray="6 3"/>)}<circle cx={280} cy={185} r={18} fill="#e2e8f0" stroke="#334155"/>{label(a>0?"⊙":a<0?"⊗":"0",280,191,24)}{a!==0&&arrow(280,93,280+(a>0?40:-40),93,blue)}{line(280,185,280+b*5,185,"#64748b",1)}{label("r = "+b+" cm",280+b*2.5,174,11)}{label("I = "+f(a)+" A",120,85,13)}<circle cx={280+b*5} cy={185} r={6} fill={green}/>{footer("B = "+f(Math.abs(magnetic(a,b))*1e6)+" μT · sentido según regla de la mano derecha")}</g>
  }
- if(m.type==="ph"){
-  const colors=["#b91c1c","#ef4444","#f97316","#f59e0b","#eab308","#84cc16","#65a30d","#16a34a","#0d9488","#0891b2","#2563eb","#4338ca","#6d28d9","#7e22ce","#581c87"]
-  return <g>{title("Escala de pH · solución acuosa ideal a 25 °C")}{label("Ácido",100,92,12,"#b91c1c")}{label("Neutro",280,92,12,"#166534")}{label("Básico",460,92,12,"#4338ca")}{colors.map((color,i)=><g key={i}><rect x={40+i*32} y={105} width={32} height={35} fill={color}/>{label(String(i),56+i*32,157,11)}</g>)}<path d={`M${56+a*32} 98 l-7 -13 h14Z`} fill="#0f172a"/><path d="M215 182 V280 Q215 295 230 295 H330 Q345 295 345 280 V182" fill="none" stroke="#64748b" strokeWidth={3}/><rect x={219} y={210} width={122} height={81} rx={5} fill={colors[Math.round(a)]} opacity=".7"/>{footer("pH "+f(a)+" · [H₃O⁺] ≈ "+(10**(-a)).toExponential(2)+" mol/L · "+(a<7?"ácido":a>7?"básico":"neutro"))}</g>
- }
- if(m.type==="dilution"){
-  const s=dilution(a,b,c)
-  return <g>{title("Dilución: conservación de cantidad de soluto")}{[b,s.volume].map((vol,i)=><g key={i}><path d={`M${125+i*235} 90 v200 h90 V90`} fill="none" stroke="#64748b" strokeWidth={3}/><rect x={128+i*235} y={287-vol*.6} width={84} height={vol*.6} fill="#60a5fa" opacity={i?.25+.65*s.concentration/a:.9}/>{label(vol+" mL",170+i*235,310)}{Array.from({length:12},(_,j)=><circle key={j} cx={140+i*235+j%4*19} cy={284-(Math.floor(j/4)+.5)*vol*.18} r={3} fill={blue}/>)}</g>)}{arrow(235,180,345,180,green)}{label("+ "+c+" mL agua",290,165)}{label("C inicial: "+f(a)+" mol/L",170,76,12)}{label("C final: "+f(s.concentration)+" mol/L",405,76,12)}{footer("n = "+f(s.moles)+" mol · concentración final = "+f(s.concentration)+" mol/L")}</g>
- }
- if(m.type==="kinetics"){
-  const current=kinetics(a,b,c)
-  return <g>{title("Cinética de primer orden: [A] = [A]₀ e⁻ᵏᵗ")}<PlotGrid x={50} y={95} width={470} height={195} xMax={20} yMax={a} xLabel="Tiempo (s)" yLabel="[A] (mol/L)"/>{path(t=>[50+470*t,290-195*kinetics(a,b,20*t)/a])}{line(50+470*c/20,95,50+470*c/20,290,"#94a3b8",1)}<circle cx={50+470*c/20} cy={290-195*current/a} r={7} fill={green}/>{footer("[A] = "+f(current)+" mol/L · t½ = "+f(Math.LN2/b)+" s")}</g>
- }
- if(m.type==="bonding"){
-  return <g>{title(["Enlace iónico · transferencia idealizada","Enlace covalente · par compartido","Enlace metálico · electrones deslocalizados"][a])}{a===2?<g>{Array.from({length:12},(_,i)=><g key={i}><circle cx={135+i%4*95} cy={120+Math.floor(i/4)*65} r={23} fill="#bfdbfe" stroke={blue}/>{label("+",135+i%4*95,125+Math.floor(i/4)*65,18)}</g>)}{Array.from({length:16},(_,i)=><circle key={i} cx={100+((i*53+b*80)%360)} cy={95+(i*37)%170} r={4} fill={purple}/>)}</g>:<g><circle cx={195} cy={183} r={68} fill="#bfdbfe" fillOpacity=".6" stroke={blue}/><circle cx={365} cy={183} r={68} fill="#fecaca" fillOpacity=".6" stroke={red}/>{label(a===0?(b>.95?"Na⁺":"Na"):"H",195,188,22)}{label(a===0?(b>.95?"Cl⁻":"Cl"):"H",365,188,22)}{a===0?<circle cx={245+b*70} cy={183} r={7} fill={purple}/>:<g><circle cx={245+b*30} cy={175} r={6} fill={purple}/><circle cx={315-b*30} cy={191} r={6} fill={purple}/></g>}</g>}{label(a===0?"Transferencia de un electrón":a===1?"Electrones compartidos":"Red de iones y electrones móviles",280,307,12)}{footer("Representación conceptual; no muestra orbitales ni escalas reales")}</g>
- }
  if(m.type==="heart"){
   const beat=1-.08*Math.cos(2*Math.PI*c)
   return <g>{title("Corazón · circulación y ciclo cardíaco")}<g transform={`translate(280 185) scale(${beat})`}><path d="M35 -78 V-117 Q35 -135 65 -135 H92" stroke="#ef4444" strokeWidth="20" strokeLinecap="round" fill="none"/><path d="M-48 -72 V-116" stroke="#60a5fa" strokeWidth="18" strokeLinecap="round"/><path d="M-24 -10 V-85 Q-24 -104 -54 -104 H-95" stroke="#60a5fa" strokeWidth="14" fill="none" strokeLinecap="round"/><path d="M0 115 C-100 42 -145 -30 -95 -83 C-60 -115 -10 -100 0 -65 C30 -110 85 -115 105 -60 C145 15 75 77 0 115Z" fill="#fee2e2" stroke="#991b1b" strokeWidth="5"/><path d="M-94 -69 Q-126 0 -51 67 M94 -58 Q121 4 44 78" fill="none" stroke="#fca5a5" strokeWidth="9" opacity=".8"/><path d="M-6 -66 V82 M-85 -16 H-6 M8 -16 H87" stroke="#991b1b" strokeWidth="3"/><ellipse cx={-48} cy={-46} rx={36} ry={28} fill="#93c5fd"/><ellipse cx={-48} cy={30} rx={36} ry={45} fill="#60a5fa"/><ellipse cx={49} cy={-46} rx={36} ry={28} fill="#fca5a5"/><ellipse cx={49} cy={30} rx={36} ry={45} fill="#f87171"/>{label("AD",-48,-42)}{label("VD",-48,34)}{label("AI",49,-42)}{label("VI",49,34)}{arrow(-48,-25,-48,8,blue)}{arrow(49,-25,49,8,red)}</g>{label("Vena cava / AD",97,96,12,blue)}{label("AD: aurícula derecha",90,130,10,blue)}{label("VD: ventrículo derecho",90,145,10,blue)}{label("AI: aurícula izquierda",470,130,10,red)}{label("VI: ventrículo izquierdo",470,145,10,red)}{label("Aorta / VI",464,96,12,red)}{label("AD → VD → pulmones",105,291,11,blue)}{label("Pulmones → AI → VI",450,291,11,red)}{footer("Gasto cardíaco = "+f(a*b/1000)+" L/min · esquema frontal simplificado")}</g>
@@ -104,15 +89,11 @@ export function AdvancedScienceScene({model:m}:{model:MathModel}){
   const pts=[[280,91],[280,142],[325,192],[280,260],[280,305]],names=["Boca","Esófago","Estómago","Intestino delgado","Intestino grueso / salida"]
   return <g>{title("Recorrido del alimento · "+names[a])}<ellipse cx={280} cy={91} rx={33} ry={13} fill="#fecaca" stroke={red}/><path d="M280 105 V160 Q360 145 355 200 Q350 235 280 230 V250" stroke="#be123c" strokeWidth="20" fill="none" strokeLinecap="round"/><path d="M220 235 H340 V300 H220Z" stroke="#d97706" strokeWidth="12" fill="none" strokeLinejoin="round"/><path d="M245 250 h70 l-70 13 h70 l-70 13 h70" fill="none" stroke="#fbbf24" strokeWidth={8}/><circle cx={pts[a][0]} cy={pts[a][1]} r={9} fill={green} stroke="white" strokeWidth="2"/>{names.map((name,i)=><g key={i}><rect x={28} y={82+i*44} width={145} height={30} rx={6} fill={a===i?"#dcfce7":"white"} stroke={a===i?"#16a34a":"#e2e8f0"}/>{label(name,100,101+i*44,11)}</g>)}{footer("Esquema anatómico no a escala · etapas, no tiempos reales")}</g>
  }
- if(m.type==="neutralization"){
- const result=neutralization(a,b,c,d),color=result.ph<6?"#fb7185":result.ph>8?"#60a5fa":"#86efac"
- return <g>{title("Laboratorio virtual · ácido fuerte + base fuerte")}{line(155,80,155,275,"#64748b",5)}{line(100,275,210,275,"#64748b",5)}<rect x={215} y={73} width={24} height={115} rx={5} fill="#e0f2fe" stroke={blue}/><rect x={218} y={76+d*.9} width={18} height={Math.max(0,109-d*.9)} fill="#93c5fd"/>{line(227,188,227,202,blue,2)}<circle cx={227} cy={209+d%3*5} r={3} fill={blue}/><path d="M185 220 L195 295 Q227 309 259 295 L269 220" fill="none" stroke="#64748b" strokeWidth={3}/><path d="M190 243 H264 L255 293 Q227 302 199 293Z" fill={color} opacity=".75"/>{label("pH = "+f(result.ph),402,130,22)}{label("Equivalencia: "+f(result.equivalence)+" mL",402,156)}{label("Base agregada: "+d+" mL",402,180)}{label("Titulación ideal",402,222,12)}{footer("Modelo ideal a 25 °C, sin actividad iónica; color ilustrativo")}</g>
- }
- if(m.type==="mass-balance"||m.type==="respiration"){
- const mass=m.type==="mass-balance",v=mass?massBalance(a,b,c):respiration(a,b,c)
- const amounts=mass&&"carbon" in v?[["C",v.carbon],["O₂",v.oxygen],["CO₂",v.co2]]:"glucose" in v?[["C₆H₁₂O₆",v.glucose],["O₂",v.oxygen],["CO₂",v.co2],["H₂O",v.water]]:[]
+ if(m.type==="respiration"){
+ const v=respiration(a,b,c)
+ const amounts=[["C₆H₁₂O₆",v.glucose],["O₂",v.oxygen],["CO₂",v.co2],["H₂O",v.water]]
  const max=Math.max(1,a,b,...amounts.map(q=>Number(q[1]))),bw=420/amounts.length
- return <g>{title(mass?"C + O₂ → CO₂":"C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O")}{line(70,290,490,290)}{amounts.map(([name,value],i)=>{const height=170*Number(value)/max;return <g key={i}><rect x={70+i*bw+12} y={290-height} width={bw-24} height={height} fill={[orange,blue,green,purple][i]} rx={4}/>{label(f(Number(value))+" mol",70+(i+.5)*bw,281-height)}{label(String(name),70+(i+.5)*bw,312)}</g>})}{footer(mass&&"initial" in v?"Masa inicial "+f(v.initial)+" g · masa final "+f(v.final)+" g (masas molares redondeadas)":"Balance global idealizado; no representa las etapas bioquímicas")}</g>
+ return <g>{title("C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O")}{line(70,290,490,290)}{amounts.map(([name,value],i)=>{const height=170*Number(value)/max;return <g key={i}><rect x={70+i*bw+12} y={290-height} width={bw-24} height={height} fill={[orange,blue,green,purple][i]} rx={4}/>{label(f(Number(value))+" mol",70+(i+.5)*bw,281-height)}{label(String(name),70+(i+.5)*bw,312)}</g>})}{footer("Balance global idealizado; no representa las etapas bioquímicas")}</g>
  }
  if(m.type==="skeleton"){
  const color=(region:number)=>a===region?orange:"#94a3b8"
