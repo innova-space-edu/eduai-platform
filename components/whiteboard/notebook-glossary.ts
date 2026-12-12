@@ -320,17 +320,7 @@ export function findConcepts(
     const title = normalize(t.title),
       names = title + " " + normalize(t.aliases || "")
     const plural = title.endsWith("r") ? title + "es" : title + "s"
-    const rank = !q
-      ? 0
-      : title === q || plural === q
-        ? 0
-        : title.startsWith(q)
-          ? 1
-          : names.includes(q)
-            ? 2
-            : normalize(t.description + " " + (t.detail || "")).includes(q)
-              ? 3
-              : 4
+    const rank = !q ? 0 : title === q || plural === q ? 0 : title.startsWith(q) ? 1 : names.includes(q) ? 2 : 4
     return rank * 2 + Number(!t.models.includes(kind))
   }
   return terms

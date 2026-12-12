@@ -15,7 +15,7 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
     [context, query],
   )
   const current = results.find((t) => t.title === picked) ?? results[0]
-  const lookup = (picked || query.trim() || current?.title || "").trim()
+  const external = useRef<HTMLAnchorElement>(null)
   const open = () => {
     const kind = model?.type ?? ""
     const points = model
@@ -79,6 +79,13 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
               aria-label="Buscar término"
               placeholder="Buscar término"
               className="min-w-0 flex-1 bg-transparent py-2 text-base outline-none"
+              enterKeyHint="search"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing && !current && query.trim()) {
+                  e.preventDefault()
+                  external.current?.click()
+                }
+              }}
               maxLength={80}
               value={query}
               onChange={(e) => {
@@ -97,23 +104,24 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
                 )}
               </>
             ) : (
-              <p>No encontramos ese término. Prueba con una parte de la palabra.</p>
+              <div className="grid gap-1">
+                <p>No encontramos ese término en el cuaderno.</p>
+                <a
+                  ref={external}
+                  href={"https://es.wiktionary.org/w/index.php?" + new URLSearchParams({ search: query.trim() })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  className="inline-flex min-w-0 shrink-0 items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline"
+                  title="Abrir la búsqueda en otra pestaña"
+                >
+                  <ExternalLink size={14} className="shrink-0" />
+                  <span className="truncate">Buscar «{query.trim()}» en Wikcionario</span>
+                </a>
+              </div>
             )}
           </div>
-          {lookup && (
-            <a
-              href={"https://es.wiktionary.org/w/index.php?" + new URLSearchParams({search:lookup})}
-              target="_blank"
-              rel="noopener noreferrer"
-              referrerPolicy="no-referrer"
-              className="inline-flex min-w-0 shrink-0 items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:underline"
-              title="Abrir la búsqueda en otra pestaña"
-            >
-              <ExternalLink size={14} className="shrink-0"/>
-              <span className="truncate">Buscar «{lookup}» en Wikcionario</span>
-            </a>
-          )}
-          {context && (
+          {context && results.length > 0 && (
             <div key={query} className="max-h-[32dvh] min-h-24 overflow-y-auto overscroll-contain">
               {([true, false] as const).map((local) => {
                 const list = results.filter((t) => t.models.includes(context.kind) === local)
