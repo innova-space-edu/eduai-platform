@@ -9,7 +9,7 @@ alter table public.eduai_public_traffic_daily enable row level security;
 revoke all on public.eduai_public_traffic_daily from public, anon, authenticated;
 grant select, insert, update on public.eduai_public_traffic_daily to service_role;
 create or replace function public.record_eduai_public_view()
-returns boolean language sql security invoker set search_path = '' as $
+returns boolean language sql security invoker set search_path = '' as $$
   -- Aggregate ceiling also works when the optional Redis limiter is not configured.
   with recorded as (
     insert into public.eduai_public_traffic_daily(day, views, minute_bucket, minute_views)
@@ -24,7 +24,7 @@ returns boolean language sql security invoker set search_path = '' as $
            or public.eduai_public_traffic_daily.minute_views < 200)
     returning true
   ) select exists(select 1 from recorded);
-$;
+$$;
 revoke all on function public.record_eduai_public_view() from public, anon, authenticated;
 grant execute on function public.record_eduai_public_view() to service_role;
 create or replace function public.eduai_admin_traffic_snapshot()
