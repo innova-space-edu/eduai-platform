@@ -270,7 +270,7 @@ assert.equal(monthly.periodoId,"mayo");assert.equal(monthly.anioPlanificacion,20
 assert.equal(monthly.unidadId,base.unidadId)
 assert.equal(plannerHorizonChange(base,"semanal").fechaFinPlanificacion,"2027-05-09")
 assert.equal(plannerHorizonChange(base,"quincenal").fechaFinPlanificacion,"2027-05-17")
-for(const region of CHILE_REGIONS){
+for(const [region] of CHILE_REGIONS){
  const dates=planningDates("2027-05-03","2027-05-09","semanal",{region,school:true})
  assert.ok(dates.length>0&&dates.length<=5,String(region))
  const sessions=buildLessonSchedule(dates,7)
