@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert"
 import { unzipSync, strFromU8 } from "fflate"
-import { exportCleanClassPlanningPdf } from "../lib/clean-class-planning-pdf"
+import { RESOURCE_TEMPLATES, normalizeResourceOptions, parseResourceDraft, renderResourceDocument, isCleanResourceDocument, resourcePrompt, type ResourceIntent } from "../lib/educador-resource-templates"
+import { exportCleanClassPlanningPdf, exportCleanResourcePdf } from "../lib/clean-class-planning-pdf"
 import { parseClassDraft, renderClassPlanning, PLANNING_CREDIT, classDraftPrompt } from "../lib/clean-class-planning"
 import { buildShortSchoolChronogram, isShortSchoolChronogram, isSchoolPlanningMacro, getSchoolPlanningPeriodLabel } from "../lib/school-planning-template"
 import { exportPlanningPdf } from "../lib/planning-pdf"
@@ -42,6 +43,31 @@ async function main() {
     assert(getSchoolPlanningPeriodLabel(horizon,"mayo").length>0)
   }
   console.log("[planning-export] daily strict schema and credit; six horizon routing and short chronogram dates OK")
+  const resourceMeta={...meta,contexto:"Elaborar un collage digital"}
+  const resourceOptions=normalizeResourceOptions({criteria:4,levels:4})
+  for(const intent of Object.keys(RESOURCE_TEMPLATES) as ResourceIntent[]){
+    const schema=intent==="rubrica"?[{columns:["OA","Criterio","Logrado","Adecuado","En proceso","Inicial"],min:4}]:RESOURCE_TEMPLATES[intent].sections
+    const fixture={objetivo:"Evaluar el trabajo realizado.",nee:"Usar apoyo visual y retroalimentación breve.",tables:schema.map(section=>Array.from({length:section.min},(_,i)=>section.columns.map((c,j)=>c==="OA"?"ar1":"Texto observable "+(i+1)+"."+j)))}
+    const parsed=parseResourceDraft(JSON.stringify(fixture),intent,resourceOptions,oas)
+    const output=renderResourceDocument(intent,resourceOptions,resourceMeta,oas,parsed)
+    assert(isCleanResourceDocument(output),intent)
+    assert(output.endsWith(PLANNING_CREDIT)&&output.includes("AR1M OA 03")&&output.includes("Docente de prueba"),intent)
+    assert.throws(()=>parseResourceDraft(JSON.stringify({...fixture,extra:"no"}),intent,resourceOptions,oas))
+    assert.throws(()=>parseResourceDraft(JSON.stringify({...fixture,tables:[]}),intent,resourceOptions,oas))
+    assert(resourcePrompt(intent,resourceOptions,resourceMeta,oas,"Arte").includes("JSON"))
+    const pdf=await exportCleanResourcePdf(output,false)
+    assert(pdf.output().includes(PLANNING_CREDIT),intent+" missing credit")
+    if(intent==="rubrica"){
+      assert(output.includes("Puntaje máximo: 16 puntos"))
+      assert(pdf.internal.pageSize.getWidth()>pdf.internal.pageSize.getHeight())
+      const broken=structuredClone(fixture);broken.tables[0][0][0]="fake"
+      assert.throws(()=>parseResourceDraft(JSON.stringify(broken),intent,resourceOptions,oas))
+      const repeated=structuredClone(fixture);repeated.tables[0][0][3]=repeated.tables[0][0][2]
+      assert.throws(()=>parseResourceDraft(JSON.stringify(repeated),intent,resourceOptions,oas))
+    }
+  }
+  assert.deepEqual(normalizeResourceOptions({criteria:999,levels:8}),{criteria:10,levels:4})
+  console.log("[planning-export] 16 clean resource templates, canonical OA, exact credit, rubric landscape and score verified")
   const huge = "Actividad con materiales concretos y observaciones. ".repeat(180)
   const generic = "| HUNO | HDOS | HTRES | HCUATRO | HCINCO | HSEIS | HSIETE |\n|---|---|---|---|---|---|---|\n| " + huge + " FINGENERICO | DOS | TRES | CUATRO | CINCO | SEIS | FINSEPTIMA |"
   checkPdf(await exportPlanningPdf({ title: "Prueba de siete columnas" }, generic, false), "general", ["FINGENERICO", "FINSEPTIMA", "HSIETE"])

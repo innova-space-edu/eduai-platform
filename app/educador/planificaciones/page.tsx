@@ -3,11 +3,12 @@
 import Link from "next/link"
 import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
-import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Cloud, Download, FileText, Folder, FolderOpen, Pencil, Plus, Search, Trash2 } from "lucide-react"
+import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Download, FileText, Folder, FolderOpen, Pencil, Plus, Search, Trash2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { buildSavedInstitutionalMeta } from "@/lib/saved-school-planning-meta"
 import { exportSchoolPlanningPdf } from "@/lib/school-planning-pdf"
-import { isCleanClassPlanning, exportCleanClassPlanningPdf } from "@/lib/clean-class-planning-pdf"
+import { isCleanResourceDocument, RESOURCE_TEMPLATES, isResourceIntent } from "@/lib/educador-resource-templates"
+import { isCleanClassPlanning, exportCleanClassPlanningPdf, exportCleanResourcePdf } from "@/lib/clean-class-planning-pdf"
 import { exportPlanningPdf } from "@/lib/planning-pdf"
 import { exportParvulariaPlanningPdf } from "@/lib/parvularia-planning-pdf"
 import { parseParvulariaPlanningDocument } from "@/lib/parvularia-planning"
@@ -84,6 +85,7 @@ function getParvulariaDocument(item: SavedPlanning) {
 }
 
 function getPlanningStats(item: SavedPlanning) {
+  if(item.nivel!=="parvularia"&&isResourceIntent(item.planning_json?.outputIntent))return [{label:"Nivel",value:item.nivel||"—",tone:"neutral"},{label:"OA",value:String(item.selected_oa_ids?.length||0),tone:"neutral"},{label:"Duración",value:`${item.duracion_minutos||45} min`,tone:"neutral"}]
   const parv = getParvulariaDocument(item)
   if (item.nivel === "parvularia") {
     return [
@@ -132,7 +134,8 @@ function compactTitle(item: SavedPlanning) {
   const course = item.curso || item.course || "Curso"
   const subject = item.asignatura || item.subject || "Asignatura"
   const date = new Date(item.created_at).toLocaleDateString("es-CL")
-  return `Planificación ${course} · ${subject} · ${date}`
+  const intent=item.planning_json?.outputIntent
+  return isResourceIntent(intent)?`${RESOURCE_TEMPLATES[intent].label} · ${course} · ${subject}`:item.title?.trim()||`Planificación ${course} · ${subject} · ${date}`
 }
 
 
@@ -182,9 +185,11 @@ function getPlanningReferenceDate(item: SavedPlanning) {
       ? saved.folder_organization as Record<string, unknown>
       : null
 
+  if(item.nivel!=="parvularia"&&isResourceIntent(saved.outputIntent))return safePlanningDate(item.created_at)||new Date()
   const candidates = [
     typeof organization?.date === "string" ? organization.date : "",
-    typeof saved.fechaInicioParvularia === "string" ? saved.fechaInicioParvularia : "",
+    item.nivel!=="parvularia"&&typeof saved.fechaInicioPlanificacion==="string"?saved.fechaInicioPlanificacion:"",
+    item.nivel==="parvularia"&&typeof saved.fechaInicioParvularia === "string" ? saved.fechaInicioParvularia : "",
     typeof saved.fechaPlanificacion === "string" ? saved.fechaPlanificacion : "",
     typeof saved.fecha === "string" ? saved.fecha : "",
     item.created_at,
@@ -388,7 +393,7 @@ function findBrowserNode(tree: PlanningYearFolder[], selectedKey: string): Brows
 }
 
 function pluralizePlan(count: number) {
-  return count === 1 ? "1 planificación" : count + " planificaciones"
+  return count === 1 ? "1 documento" : count + " documentos"
 }
 
 export default function SavedPlanningsPage() {
@@ -399,6 +404,8 @@ export default function SavedPlanningsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [query, setQuery] = useState("")
+  const [documentType,setDocumentType]=useState("")
+  const [visibleCount,setVisibleCount]=useState(12)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [exportingId, setExportingId] = useState<string | null>(null)
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(() => new Set())
@@ -445,14 +452,8 @@ export default function SavedPlanningsPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    if (!q) return items
-
-    return items.filter((item) =>
-      [item.title, item.curso, item.asignatura, item.nivel, item.contexto, item.content, item.mes]
-        .filter(Boolean)
-        .some((value) => String(value).toLowerCase().includes(q))
-    )
-  }, [items, query])
+    return items.filter(item=>{const type=item.planning_json?.outputIntent;return (!documentType||(documentType==="planificacion"?!isResourceIntent(type):type===documentType))&&(!q||[item.title,item.curso,item.asignatura,item.nivel,item.contexto,item.content,item.mes].filter(Boolean).some(value=>String(value).toLowerCase().includes(q)))})
+  }, [items, query,documentType])
 
   const folderTree = useMemo(() => buildPlanningTree(filtered), [filtered])
   const selectedNode = useMemo(() => findBrowserNode(folderTree, selectedKey), [folderTree, selectedKey])
@@ -508,6 +509,7 @@ export default function SavedPlanningsPage() {
         await exportParvulariaPlanningPdf(item.content)
         return
       }
+      if(item.nivel!=="parvularia"&&isCleanResourceDocument(item.content||"")){await exportCleanResourcePdf(item.content||"");return}
       const institutionalMeta=buildSavedInstitutionalMeta(item)
       if(institutionalMeta){await exportSchoolPlanningPdf(institutionalMeta,item.content||"");return}
       if(item.nivel!=="parvularia"&&isCleanClassPlanning(item.content||"")){await exportCleanClassPlanningPdf(item.content||"");return}
@@ -538,11 +540,12 @@ export default function SavedPlanningsPage() {
     return (
       <article
         key={item.id}
-        className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg"
+        className="group overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:border-teal-300"
       >
-        <div className="grid gap-0 xl:grid-cols-[minmax(0,1fr)_220px]">
-          <div className="p-5 md:p-6">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
+        <div className="grid gap-0 xl:grid-cols-[minmax(0,1fr)_180px]">
+          <div className="p-3 md:p-4">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              {isResourceIntent(item.planning_json?.outputIntent)&&<span className="rounded-md bg-teal-50 px-2 py-1 text-xs font-semibold text-teal-800">{RESOURCE_TEMPLATES[item.planning_json!.outputIntent as keyof typeof RESOURCE_TEMPLATES].label}</span>}
               {stats.map((stat) => (
                 <span
                   key={stat.label}
@@ -555,7 +558,7 @@ export default function SavedPlanningsPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+              <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
                 <FileText className="h-6 w-6" />
               </div>
               <div className="min-w-0">
@@ -568,11 +571,11 @@ export default function SavedPlanningsPage() {
               </div>
             </div>
 
-            <p className="mt-4 line-clamp-3 text-sm font-medium leading-6 text-slate-600">
+            <p className="mt-2 line-clamp-2 text-sm leading-5 text-slate-600">
               {planningPreview(item)}
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-400">
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-500">
               <span>Creada {formatDate(item.created_at)}</span>
               <span>Editada {formatDate(item.updated_at)}</span>
             </div>
@@ -582,7 +585,7 @@ export default function SavedPlanningsPage() {
             <div className="grid h-full content-center gap-2">
               <Link
                 href={"/educador/planificaciones/" + item.id + (getParvulariaDocument(item) ? "?edit=1" : "")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800"
               >
                 <Pencil className="h-4 w-4" />
                 Abrir y editar
@@ -610,150 +613,36 @@ export default function SavedPlanningsPage() {
     )
   }
 
-  function renderFolderCard(
-    key: string,
-    label: string,
-    eyebrow: string,
-    count: number,
-    icon: "folder" | "calendar" | "book"
-  ) {
-    const Icon = icon === "calendar" ? CalendarDays : icon === "book" ? BookOpen : Folder
-    return (
-      <button
-        key={key}
-        type="button"
-        onClick={() => setSelectedKey(key)}
-        className="group flex min-h-32 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
-      >
-        <div className="flex items-start justify-between gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
-            <Icon className="h-5 w-5" />
-          </span>
-          <ChevronRight className="h-5 w-5 text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500" />
-        </div>
-        <div className="mt-5">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{eyebrow}</p>
-          <p className="mt-1 truncate text-base font-black text-slate-900">{label}</p>
-          <p className="mt-1 text-xs font-semibold text-slate-500">{pluralizePlan(count)}</p>
-        </div>
-      </button>
-    )
-  }
-
   function renderMainContent() {
     if (selectedNode.type === "home") {
-      const latest = filtered.slice(0, 4)
+      const latest = filtered.slice(0,visibleCount)
       return (
         <div className="space-y-6">
-          <section className="overflow-hidden rounded-[32px] border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/50 to-violet-50 shadow-sm">
-            <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
-              <div className="p-7 md:p-10">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-indigo-200">
-                  <Cloud className="h-7 w-7" />
-                </div>
-                <p className="mt-7 text-xs font-black uppercase tracking-[0.24em] text-indigo-600">Tu archivo docente</p>
-                <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
-                  Planificaciones organizadas como una nube
-                </h2>
-                <p className="mt-4 max-w-2xl text-sm font-medium leading-7 text-slate-600 md:text-base">
-                  Cada planificación queda ordenada automáticamente por año, mes, fecha y asignatura o ámbito. Usa el panel izquierdo para navegar por la estructura sin perder la vista del documento.
-                </p>
-                <Link
-                  href="/educador"
-                  className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-indigo-700"
-                >
-                  <Plus className="h-4 w-4" />
-                  Crear planificación
-                </Link>
-              </div>
-              <div className="border-t border-indigo-100 bg-white/60 p-6 lg:border-l lg:border-t-0">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-indigo-600">Colección actual</p>
-                <div className="mt-5 grid gap-3">
-                  <div className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-                    <p className="text-3xl font-black text-slate-950">{filtered.length}</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">planificaciones guardadas</p>
-                  </div>
-                  <div className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-                    <p className="text-3xl font-black text-slate-950">{folderTree.length}</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">años con contenido</p>
-                  </div>
-                  <div className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-                    <p className="text-3xl font-black text-slate-950">
-                      {folderTree.reduce((total, year) => total + year.months.length, 0)}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">meses organizados</p>
-                  </div>
-                </div>
-              </div>
+          <section className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div><h2 className="text-xl font-semibold text-slate-900">Archivo pedagógico</h2><p className="mt-1 text-sm text-slate-600">Planificaciones y materiales por período, curso y asignatura.</p></div>
+              <Link href="/educador" className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"><Plus className="h-4 w-4"/> Crear documento</Link>
             </div>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-3 text-sm text-slate-600"><span><strong className="text-slate-900">{filtered.length}</strong> documentos</span><span>{folderTree.length} años</span><span>{folderTree.reduce((n,y)=>n+y.months.length,0)} meses</span></div>
           </section>
-
           {latest.length > 0 ? (
             <section>
               <div className="mb-4 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">Acceso rápido</p>
-                  <h3 className="mt-1 text-xl font-black text-slate-950">Planificaciones recientes</h3>
+                  <h3 className="mt-1 text-xl font-black text-slate-950">{documentType ? "Documentos del tipo seleccionado" : "Documentos recientes"}</h3>
                 </div>
               </div>
-              <div className="grid gap-4">{latest.map(renderPlanningCard)}</div>
+              <div className="grid gap-3">{latest.map(renderPlanningCard)}</div>{visibleCount<filtered.length&&<button type="button" onClick={()=>setVisibleCount(n=>n+12)} className="mt-3 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm text-slate-700">Mostrar más documentos</button>}
             </section>
-          ) : null}
+          ) : <p className="text-sm text-slate-500">No hay documentos de este tipo en la búsqueda actual.</p>}
         </div>
       )
     }
 
-    if (selectedNode.type === "year") {
-      return (
-        <div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {selectedNode.year.months.map((month) =>
-              renderFolderCard(
-                monthNodeKey(selectedNode.year, month),
-                month.label,
-                "Mes",
-                countFolderItems(month),
-                "folder"
-              )
-            )}
-          </div>
-        </div>
-      )
-    }
-
-    if (selectedNode.type === "month") {
-      return (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {selectedNode.month.dates.map((date) =>
-            renderFolderCard(
-              dateNodeKey(selectedNode.year, selectedNode.month, date),
-              date.label,
-              "Fecha",
-              countFolderItems(date),
-              "calendar"
-            )
-          )}
-        </div>
-      )
-    }
-
-    if (selectedNode.type === "date") {
-      return (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {selectedNode.date.areas.map((area) =>
-            renderFolderCard(
-              areaNodeKey(selectedNode.year, selectedNode.month, selectedNode.date, area),
-              area.label,
-              area.kind,
-              area.items.length,
-              "book"
-            )
-          )}
-        </div>
-      )
-    }
-
-    return <div className="grid gap-4">{selectedNode.area.items.map(renderPlanningCard)}</div>
+    // The left timeline remains navigable; each period displays its documents directly.
+    const periodItems=selectedNode.type==="year"?selectedNode.year.months.flatMap(m=>m.dates.flatMap(d=>d.areas.flatMap(a=>a.items))):selectedNode.type==="month"?selectedNode.month.dates.flatMap(d=>d.areas.flatMap(a=>a.items)):selectedNode.type==="date"?selectedNode.date.areas.flatMap(a=>a.items):selectedNode.area.items
+    return <div className="grid gap-3">{periodItems.map(renderPlanningCard)}</div>
   }
 
   function selectedBreadcrumbs() {
@@ -777,27 +666,27 @@ export default function SavedPlanningsPage() {
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-indigo-100">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white ">
               <FolderOpen className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-black tracking-tight text-slate-950 md:text-xl">Planificaciones EduAI</h1>
+              <h1 className="truncate text-lg font-black tracking-tight text-slate-950 md:text-xl">Archivo docente EduAI</h1>
               <p className="hidden text-xs font-medium text-slate-500 sm:block">Año · mes · fecha · asignatura o ámbito</p>
             </div>
           </div>
 
           <Link
             href="/educador"
-            className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-indigo-700"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-black text-white transition hover:bg-teal-800"
           >
             <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">Nueva planificación</span>
+            <span className="hidden sm:inline">Nuevo documento</span>
             <span className="sm:hidden">Nueva</span>
           </Link>
         </div>
       </header>
 
-      <div className="grid lg:h-[calc(100vh-74px)] lg:grid-cols-[310px_minmax(0,1fr)]">
+      <div className="grid lg:h-[calc(100vh-74px)] lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="border-b border-slate-200 bg-white lg:overflow-y-auto lg:border-b-0 lg:border-r">
           <div className="p-4">
             <div className="relative">
@@ -806,13 +695,15 @@ export default function SavedPlanningsPage() {
                 value={query}
                 onChange={(e) => {
                   setQuery(e.target.value)
+                  setVisibleCount(12)
                   setSelectedKey("home")
                 }}
-                placeholder="Buscar planificaciones..."
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                placeholder="Buscar documentos..."
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-100"
               />
             </div>
 
+            <label className="mt-3 block text-xs font-semibold text-slate-700">Tipo de documento<select aria-label="Filtrar por tipo de documento" value={documentType} onChange={e=>{setDocumentType(e.target.value);setVisibleCount(12);setSelectedKey("home")}} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-normal text-slate-900"><option value="">Todos</option><option value="planificacion">Planificaciones</option>{Object.entries(RESOURCE_TEMPLATES).map(([id,t])=><option key={id} value={id}>{t.label}</option>)}</select></label>
             <div className="mt-4 flex items-center justify-between px-1 text-[11px] font-bold text-slate-400">
               <span>{pluralizePlan(filtered.length)}</span>
               <span>{folderTree.length} años</span>
@@ -824,14 +715,14 @@ export default function SavedPlanningsPage() {
               type="button"
               onClick={() => setSelectedKey("home")}
               className={
-                "mb-2 flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-bold transition " +
+                "mb-2 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-bold transition " +
                 (selectedNode.type === "home"
-                  ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100"
+                  ? "bg-teal-50 text-teal-800 ring-1 ring-indigo-100"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900")
               }
             >
-              <Cloud className="h-4 w-4" />
-              <span>Inicio</span>
+              <BookOpen className="h-4 w-4" />
+              <span>Todos los documentos</span>
               <ChevronRight className="ml-auto h-4 w-4" />
             </button>
 
@@ -854,7 +745,7 @@ export default function SavedPlanningsPage() {
                       onClick={() => setSelectedKey(yKey)}
                       className={
                         "flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-2 text-left text-sm font-bold transition " +
-                        (selectedKey === yKey ? "bg-indigo-50 text-indigo-700" : "text-slate-700 hover:bg-slate-50")
+                        (selectedKey === yKey ? "bg-teal-50 text-teal-800" : "text-slate-700 hover:bg-slate-50")
                       }
                     >
                       {yOpen ? <FolderOpen className="h-4 w-4 shrink-0" /> : <Folder className="h-4 w-4 shrink-0" />}
@@ -885,7 +776,7 @@ export default function SavedPlanningsPage() {
                                 onClick={() => setSelectedKey(mKey)}
                                 className={
                                   "flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2 py-1.5 text-left text-[13px] font-bold transition " +
-                                  (selectedKey === mKey ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-50")
+                                  (selectedKey === mKey ? "bg-teal-50 text-teal-800" : "text-slate-600 hover:bg-slate-50")
                                 }
                               >
                                 <Folder className="h-3.5 w-3.5 shrink-0" />
@@ -913,7 +804,7 @@ export default function SavedPlanningsPage() {
                                           onClick={() => setSelectedKey(dKey)}
                                           className={
                                             "flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2 py-1.5 text-left text-xs font-bold transition " +
-                                            (selectedKey === dKey ? "bg-violet-50 text-violet-700" : "text-slate-600 hover:bg-slate-50")
+                                            (selectedKey === dKey ? "bg-teal-50 text-teal-800" : "text-slate-600 hover:bg-slate-50")
                                           }
                                         >
                                           <CalendarDays className="h-3.5 w-3.5 shrink-0" />
@@ -964,30 +855,30 @@ export default function SavedPlanningsPage() {
             {loading ? (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
-                  <div key={index} className="h-36 animate-pulse rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                    <div className="h-10 w-10 rounded-2xl bg-slate-100" />
+                  <div key={index} className="h-36 animate-pulse rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div className="h-10 w-10 rounded-lg bg-slate-100" />
                     <div className="mt-6 h-4 w-2/3 rounded bg-slate-100" />
                     <div className="mt-2 h-3 w-1/3 rounded bg-slate-100" />
                   </div>
                 ))}
               </div>
             ) : error ? (
-              <div className="rounded-3xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-bold text-rose-800">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-bold text-rose-800">
                 No se pudieron cargar las planificaciones. {error}
               </div>
-            ) : filtered.length === 0 ? (
-              <div className="rounded-[32px] border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
+            ) : filtered.length === 0 && !documentType ? (
+              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                 <Folder className="mx-auto h-12 w-12 text-slate-300" />
-                <h2 className="mt-4 text-2xl font-black text-slate-950">No hay planificaciones en esta vista</h2>
+                <h2 className="mt-4 text-2xl font-black text-slate-950">No hay documentos en esta vista</h2>
                 <p className="mx-auto mt-2 max-w-lg text-sm font-medium leading-6 text-slate-500">
-                  Cambia la búsqueda o crea una nueva planificación desde el agente.
+                  Cambia la búsqueda o crea un documento desde el agente.
                 </p>
                 <Link
                   href="/educador"
-                  className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-black text-white"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-3 text-sm font-black text-white"
                 >
                   <Plus className="h-4 w-4" />
-                  Crear planificación
+                  Crear documento
                 </Link>
               </div>
             ) : (
@@ -1003,14 +894,14 @@ export default function SavedPlanningsPage() {
                       ))}
                     </div>
                     <h2 className="mt-2 truncate text-2xl font-black tracking-tight text-slate-950 md:text-3xl">
-                      {selectedNode.type === "home" ? "Mis planificaciones" : selectedNode.label}
+                      {selectedNode.type === "home" ? "Mis documentos" : selectedNode.label}
                     </h2>
                     <p className="mt-1 text-sm font-medium text-slate-500">
                       {selectedNode.type === "home"
-                        ? "Navega por las carpetas del panel izquierdo."
+                        ? "Consulta tus documentos por fecha o tipo."
                         : selectedNode.type === "area"
                           ? pluralizePlan(selectedNode.area.items.length)
-                          : "Selecciona una carpeta para seguir profundizando."}
+                          : "Documentos del período seleccionado."}
                     </p>
                   </div>
                 </div>

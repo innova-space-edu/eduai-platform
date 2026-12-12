@@ -1,3 +1,4 @@
+import { RESOURCE_REVISION, isResourceIntent, normalizeResourceOptions, parseResourceDraft, renderResourceDocument, resourcePrompt, type ResourceIntent } from "@/lib/educador-resource-templates"
 import { CLASS_PLANNING_REVISION, PLANNING_CREDIT, classDraftPrompt, parseClassDraft, renderClassPlanning } from "@/lib/clean-class-planning"
 import { buildShortSchoolChronogram, isShortSchoolChronogram } from "@/lib/school-planning-template"
 import { compatiblePartialDocument, localJourneyBlueprint, mentionedJourneyIndices, partialParvulariaScope, mergeParvulariaFields, PARVULARIA_CONTENT_FIELDS, type ParvulariaContentField } from "@/lib/planning-efficiency"
@@ -945,6 +946,7 @@ function isChatHistoryItem(msg: unknown): msg is ChatHistoryItem {
 
 
 type EducadorOutputIntent =
+  | ResourceIntent
   | "planificacion"
   | "rubrica"
   | "indicadores"
@@ -1298,7 +1300,9 @@ export async function POST(req: NextRequest) {
   const wantsEfemeride = messageLC.includes("efeméride") || messageLC.includes("fecha") || messageLC.includes("mes")
   const wantsSecuencia = messageLC.includes("secuencia") || messageLC.includes("distribuye") || messageLC.includes("semana")
 
-  const outputIntent = body.outputIntent === "planificacion" ? "planificacion" : getOutputIntent({
+  const explicitResource = nivel !== "parvularia" && isResourceIntent(body.outputIntent) ? body.outputIntent : null
+  const inferredSpecial = nivel !== "parvularia" && body.outputIntent === undefined ? (/\bferia\s+cient[ií]fica\b/i.test(message)? "feria":/\bproyecto\s+(?:abp|steam)\b/i.test(message)?"proyecto":/\bsalida\s+pedag[oó]gica\b/i.test(message)?"salida":/\bcampa[ñn]a\s+escolar\b/i.test(message)?"campana":/\btaller\s+pr[aá]ctico\b/i.test(message)?"taller":/\bevento\s+escolar\b/i.test(message)?"evento":null) : null
+  const outputIntent: EducadorOutputIntent = explicitResource || inferredSpecial || (body.outputIntent === "planificacion" ? "planificacion" : getOutputIntent({
     wantsRubrica,
     wantsIndicadores,
     wantsTarea,
@@ -1309,7 +1313,9 @@ export async function POST(req: NextRequest) {
     wantsActividad,
     wantsEfemeride,
     wantsSecuencia,
-  })
+  }))
+  const cleanResourceIntent = nivel !== "parvularia" && isResourceIntent(outputIntent) ? outputIntent : null
+  const resourceOptions=normalizeResourceOptions(body.resourceOptions)
   const designFormat = educadorDesignFormat(outputIntent)
   const designDirective = buildDesignPromptDirective(designTemplateId, designFormat)
   const designSummary = getDesignTemplateSummary(designTemplateId, designFormat)
@@ -1471,7 +1477,7 @@ REGLAS:
   const sesiones = clampNumber(cfg.sesiones, 1, 1, 120)
   const duracionMinutos = clampNumber(cfg.duracionMinutos, nivel === "parvularia" ? 30 : 90, 15, 300)
   const isBasicaMedia = nivel === "basica" || nivel === "media"
-  const isInstitutionalMacro = isBasicaMedia && (tiempoPlanificacion === "mensual" || tiempoPlanificacion === "semestral" || tiempoPlanificacion === "anual")
+  const isInstitutionalMacro = !cleanResourceIntent && isBasicaMedia && (tiempoPlanificacion === "mensual" || tiempoPlanificacion === "semestral" || tiempoPlanificacion === "anual")
   const profesor = typeof cfg.profesor === "string" ? cfg.profesor.trim() : ""
   const horasSemanales = typeof cfg.horasSemanales === "string" ? cfg.horasSemanales.trim() : ""
   const establecimiento = typeof cfg.establecimiento === "string" && cfg.establecimiento.trim() ? cfg.establecimiento.trim() : "Colegio Providencia"
@@ -1491,10 +1497,10 @@ REGLAS:
   const startDate = isStructuredParvularia ? fechaInicioParvularia : cfg.fechaInicioPlanificacion || chileToday()
   const endDate = tiempoPlanificacion === "diaria" ? startDate : isStructuredParvularia ? fechaFinParvularia : cfg.fechaFinPlanificacion || startDate
   const allowedDates = !isInstitutionalMacro ? planningDates(startDate, endDate, tiempoPlanificacion, calendarOptions) : []
-  const scopedSessionDates = isBasicaMedia&&!isInstitutionalMacro&&cfg.plannerContractVersion===3 ? cfg.sessionDates : undefined
-  if(isBasicaMedia&&!isInstitutionalMacro&&cfg.plannerContractVersion===3&&!validateLessonSchedule(allowedDates,sesiones,scopedSessionDates))return NextResponse.json({error:"Las sesiones deben corresponder a fechas lectivas del período y estar en orden cronológico."},{status:400})
+  const scopedSessionDates = !cleanResourceIntent&&isBasicaMedia&&!isInstitutionalMacro&&cfg.plannerContractVersion===3 ? cfg.sessionDates : undefined
+  if(!cleanResourceIntent&&isBasicaMedia&&!isInstitutionalMacro&&cfg.plannerContractVersion===3&&!validateLessonSchedule(allowedDates,sesiones,scopedSessionDates))return NextResponse.json({error:"Las sesiones deben corresponder a fechas lectivas del período y estar en orden cronológico."},{status:400})
   const scheduleContext=scopedSessionDates?.length ? "CALENDARIO DE SESIONES OBLIGATORIO: "+scopedSessionDates.map((d,i)=>"Sesión "+(i+1)+" · "+d).join("; ")+". Escribe la fecha ISO correspondiente en el encabezado de cada sesión. No agregues sesiones." : ""
-  if (mode === "planificar" && !isInstitutionalMacro && (isStructuredParvularia || datedCalendar) && !allowedDates.length) return NextResponse.json({error:"El período no contiene días lectivos válidos. Elige otras fechas."},{status:400})
+  if (!cleanResourceIntent && mode === "planificar" && !isInstitutionalMacro && (isStructuredParvularia || datedCalendar) && !allowedDates.length) return NextResponse.json({error:"El período no contiene días lectivos válidos. Elige otras fechas."},{status:400})
   const parvulariaFechas = buildParvulariaDateLabel(allowedDates[0] || fechaInicioParvularia, allowedDates.at(-1) || fechaFinParvularia || fechaInicioParvularia)
   const parvulariaPeriodGuide = isStructuredParvularia && tiempoPlanificacion !== "anual"
     ? buildParvulariaPeriodGuide(
@@ -1611,7 +1617,7 @@ REGLAS:
   if (!selectedOAIds.length && oaConnection.resolvedOAIds.length) selectedOAIds = oaConnection.resolvedOAIds
   const connectedOAContext = buildConnectedOAContext(oaConnection)
 
-  if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"curriculum",phaseIndex:2,phaseLabel:"Currículo y fechas validados",detail:"Recuperando OA, unidades y documentos compatibles."})
+  if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"curriculum",phaseIndex:2,phaseLabel:cleanResourceIntent?"Currículo y selección validados":"Currículo y fechas validados",detail:"Recuperando OA, unidades y documentos compatibles."})
   const promptContext = buildPromptContext({
     nivel, curso, asignatura, contexto, mes, unidadId,
     selectedOAIds, selectedOATIds, tiempoPlanificacion,
@@ -1630,10 +1636,17 @@ REGLAS:
     weeklyOAPlan=buildShortSchoolChronogram(scopedSessionDates||allowedDates,oaConnection.resolvedOAIds,unidadId)
     if(!weeklyOAPlan.length)return NextResponse.json({error:"El período no contiene sesiones lectivas válidas."},{status:400})
   }
+  const resourceMeta={profesor,curso,asignatura,unidad:classUnit?.label,duracion:duracionMinutos,contexto:contexto||message}
+  if(cleanResourceIntent){
+    if(explicitResource&&(!profesor||!oaConnection.manuallySelected))return NextResponse.json({error:"Completa docente y selecciona los OA del documento."},{status:400})
+    if(!classOAs.length)return NextResponse.json({error:"Selecciona al menos un OA curricular válido para generar el documento."},{status:400})
+    if(cleanResourceIntent==="rubrica"&&classOAs.length>resourceOptions.criteria)return NextResponse.json({error:"El número de criterios debe ser igual o mayor al número de OA seleccionados."},{status:400})
+    if(classOAs.length>30)return NextResponse.json({error:"Selecciona hasta 30 OA pertinentes para un documento."},{status:400})
+  }
   const documentIdentity = planningIdentity({
     module: `educador-${outputIntent}`,
     config: cfg as unknown as Record<string, unknown>,
-    resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: cleanClass||institutionalOutput ? null : designTemplateId || null, ...(cleanClass||institutionalOutput?{documentFormat:cleanClass?CLASS_PLANNING_REVISION:"institutional-credit-v1",profesor}:{}), calendarVersion: CALENDAR_VERSION, allowedDates, scopedSessionDates, weeklyOAPlan, region },
+    resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: cleanResourceIntent||cleanClass||institutionalOutput ? null : designTemplateId || null, ...(cleanResourceIntent?{documentFormat:RESOURCE_REVISION,resourceOptions,profesor}:{}), ...(cleanClass||institutionalOutput?{documentFormat:cleanClass?CLASS_PLANNING_REVISION:"institutional-credit-v1",profesor}:{}), calendarVersion: CALENDAR_VERSION, allowedDates, scopedSessionDates, weeklyOAPlan, region },
     message, history: history.filter(isChatHistoryItem),
     curriculum: [
       getCurriculumSnapshot({ nivel, curso, asignatura }),
@@ -2261,7 +2274,7 @@ REGLAS DE LAS CELDAS:
       })
       : systemPrompt
 
-  const activeSystemPrompt = cleanClass ? classDraftPrompt(classMeta,classOAs,contexto,planningProfile.directive,buildSelectedOAContext({nivel,curso,asignatura},oaConnection.resolvedOAIds,unidadId||undefined)) : isStructuredParvularia || institutionalOutput
+  const activeSystemPrompt = cleanResourceIntent ? resourcePrompt(cleanResourceIntent,resourceOptions,resourceMeta,classOAs,buildSelectedOAContext({nivel,curso,asignatura},oaConnection.resolvedOAIds,unidadId||undefined)) : cleanClass ? classDraftPrompt(classMeta,classOAs,contexto,planningProfile.directive,buildSelectedOAContext({nivel,curso,asignatura},oaConnection.resolvedOAIds,unidadId||undefined)) : isStructuredParvularia || institutionalOutput
     ? activeSystemPromptBase
     : useCompactResourcePrompt
       ? `${activeSystemPromptBase}${buildPlanningProfilePrompt(planningProfile)}\n${connectedOAContext}${designDirective}`
@@ -2303,6 +2316,8 @@ REGLAS DE LAS CELDAS:
         }
       : cleanClass
         ? {...basePlanningStrategy,maxTokens:Math.min(12000,2200+sesiones*1700+classOAs.length*150)}
+      : cleanResourceIntent
+        ? {...basePlanningStrategy,maxTokens:Math.min(12000,4500+classOAs.length*180+(cleanResourceIntent==="rubrica"?resourceOptions.criteria*350:0))}
       : useCompactResourcePrompt
         ? {
             maxTokens: outputIntent === "rubrica" ? 4200 : 3400,
@@ -2558,7 +2573,7 @@ REGLAS DE LAS CELDAS:
     const generateWholePlanning = async () => {
       const initialAI = await runAIText({
         messages: recordPlanningPrompt(aiMessages),
-        capability: isStructuredParvularia || isInstitutionalMacro || (!useCompactResourcePrompt && (sesiones > 1 || selectedOAIds.length > 1)) ? "long_context" : "text",
+        capability: cleanResourceIntent || isStructuredParvularia || isInstitutionalMacro || (!useCompactResourcePrompt && (sesiones > 1 || selectedOAIds.length > 1)) ? "long_context" : "text",
         maxOutputTokens: strategy.maxTokens,
         context: {
           userId: user.id,
@@ -2868,6 +2883,17 @@ REGLAS DE LAS CELDAS:
       }
     }
 
+    if(cleanResourceIntent){
+      let draft
+      try{draft=parseResourceDraft(result.text,cleanResourceIntent,resourceOptions,classOAs)}catch(error){
+        await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Corrigiendo documento",detail:"Verificando tablas, criterios y OA."})
+        const fixed=await runAIText({messages:recordPlanningPrompt([...aiMessages,{role:"assistant" as const,content:result.text},{role:"user" as const,content:"Devuelve el JSON completo corregido. Error: "+(error instanceof Error?error.message:"estructura inválida")}]),capability:"long_context",maxOutputTokens:strategy.maxTokens,context:{userId:user.id,module:"educador-resource-repair",reusePolicy:forceNewGeneration?"never":"exact_private",visibility:"private"},supabase})
+        if(!fixed.reused)planningFreshResults+=1
+        draft=parseResourceDraft(fixed.data,cleanResourceIntent,resourceOptions,classOAs)
+        result={text:fixed.data,provider:fixed.provider,model:fixed.model,reused:fixed.reused}
+      }
+      result={...result,text:renderResourceDocument(cleanResourceIntent,resourceOptions,resourceMeta,classOAs,draft)}
+    }
     if(cleanClass){
       let draft
       try {draft=parseClassDraft(result.text,classMeta,classOAs)}
@@ -3012,7 +3038,7 @@ REGLAS DE LAS CELDAS:
       compactPrompt: useCompactResourcePrompt,
       reused: Boolean(result.reused),
       generationAvoided: Boolean(result.reused),
-      _design: cleanClass||institutionalOutput ? undefined : designSummary,
+      _design: cleanResourceIntent||cleanClass||institutionalOutput ? undefined : designSummary,
     }
     if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"finalize",phaseIndex:6,phaseLabel:"Finalizando documento",detail:"Registrando la versión validada para reutilización."})
     const learning = await rememberPlanning({ supabase, userId: user.id, identity: documentIdentity,
@@ -3029,7 +3055,7 @@ REGLAS DE LAS CELDAS:
       await updateParvulariaPhase({ phaseKey: "failed", phaseIndex: 6, phaseLabel: "Ajuste no aplicado", detail: errorMessage, status: "failed" })
       return NextResponse.json({ error: errorMessage, code: "PARVULARIA_PARTIAL_RETRY", retryable: true }, { status: 422 })
     }
-    if (institutionalOutput || cleanClass) {
+    if (institutionalOutput || cleanClass || cleanResourceIntent) {
       await updateParvulariaPhase({phaseKey:"failed",phaseIndex:6,phaseLabel:"No se completó la generación",detail:"El cronograma no superó la validación.",status:"failed"})
       console.error("[Educador AI]", errorMessage)
       const gatewayUnavailable =
