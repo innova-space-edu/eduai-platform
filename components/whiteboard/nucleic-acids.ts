@@ -14,6 +14,11 @@ export function dnaPoint(i: number, strand: number, count: number, degrees: numb
 }
 export function strandPoint(m: MathModel, i: number, k: number) {
   const p = dnaPoint(i, k, m.a, m.b, !m.d ? m.c : 0)
+  // Keep the free bases readable in a spread-out single strand.
+  if (m.d) {
+    const t = (2 * Math.PI * i) / (m.a - 1) + (m.b * Math.PI) / 180
+    return { ...p, x: 113 + 42 * Math.cos(t), z: Math.sin(t) }
+  }
   return { ...p, x: p.x - 12 }
 }
 export function nucleicPoints(m: MathModel) {
@@ -29,7 +34,7 @@ export function nucleicPoints(m: MathModel) {
   })
   const anchor = strandPoint(m, (m.a - 1) * 0.24, 0)
   const second = strandPoint(m, (m.a - 1) * 0.76, 1)
-  return [
+  const points = [
     point(
       "backbone",
       "Esqueleto azúcar-fosfato",
@@ -123,4 +128,5 @@ export function nucleicPoints(m: MathModel) {
       301,
     ),
   ]
+  return m.acidCompare ? points.filter((p) => p.id === "backbone" || p.id === "helix") : points
 }

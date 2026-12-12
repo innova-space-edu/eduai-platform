@@ -1007,3 +1007,16 @@ for(const d of [0,1,2])for(const a of [4,10,16])for(const c of [0,.5,1]){
  }
 }
 console.log("[nucleic-acids] 27 strand configurations, 1971 marker positions")
+
+for(const d of [0,1,2]){
+ const frame={...dnaModel,d,acidCompare:true}
+ const comparison=render(frame,"compare-"+d)
+ assert(comparison.includes('data-acid-table="true"'))
+ for(const label of ["Desoxirribosa","Ribosa","Timina","Uracilo","Forma habitual","Función en la célula"])assert(comparison.includes(label),label)
+ assert.deepEqual(biologyPoints(frame).map(p=>p.id),d?["backbone"]:["backbone","helix"])
+ assert(!normalizeMath(frame)?.acidCompare)
+ const focused=render({...frame,acidCompare:false,acidFocus:"base-2"},"focus-"+d)
+ assert(focused.includes("#ffbe38"))
+ assert(!focused.includes("data-acid-table"))
+}
+console.log("[dna-compare] three reversible comparisons and highlighted bases")
