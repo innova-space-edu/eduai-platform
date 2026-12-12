@@ -152,5 +152,17 @@ jobs:
       - name: Planner tests
         run: npm run test:planner
 
+      - name: Planner browser synchronization regression
+        run: node scripts/test-planner-browser.mjs
+
+      - name: Planner browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: planner-browser-evidence
+          path: ${{ runner.temp }}/planner-browser
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Build
         run: npm run build

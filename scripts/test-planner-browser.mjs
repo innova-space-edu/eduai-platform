@@ -1,0 +1,104 @@
+// Browser regression using real planner and curriculum; mock only auth and generation transport.
+import assert from "node:assert/strict"
+import { createRequire } from "node:module"
+import { readFileSync, mkdirSync, existsSync } from "node:fs"
+import { join, resolve } from "node:path"
+import { tmpdir } from "node:os"
+import { createServer } from "node:http"
+import puppeteer from "puppeteer-core"
+import chromium from "@sparticuz/chromium"
+import tailwind from "@tailwindcss/postcss"
+const require=createRequire(import.meta.url)
+const {build}=createRequire(require.resolve("tsx"))("esbuild")
+const postcss=createRequire(require.resolve("@tailwindcss/postcss"))("postcss")
+
+const folder=join(process.env.RUNNER_TEMP||tmpdir(),"planner-browser")
+mkdirSync(folder,{recursive:true})
+const stubs={
+ "next/navigation":'const router={push(){},replace(){}};export const useRouter=()=>router;',
+ "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
+ "@/lib/supabase/client":'export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:"fixture-user"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})}}}',
+ "@/components/ai/TrainingFeedback":'export default function Feedback(){return null}',
+ "@/lib/planning-pdf":'export async function exportPlanningPdf(){}',
+ "@/lib/school-planning-pdf":'export async function exportSchoolPlanningPdf(){}',
+ "@/lib/parvularia-planning-pdf":'export async function exportParvulariaPlanningPdf(){}',
+ "@/components/educador/SchoolPlanningPreview":'export default function Preview(){return null}',
+ "@/components/educador/ParvulariaPlanningPreview":'export default function Preview(){return null}'
+}
+const source='import React from "react";import {createRoot} from "react-dom/client";import Planner from "./app/educador/planner-page";createRoot(document.getElementById("root")).render(<Planner/>);'
+const bundle=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"planner-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},plugins:[{name:"mock-infrastructure-only",setup(b){
+ b.onResolve({filter:/.*/},a=>Object.hasOwn(stubs,a.path)?{path:a.path,namespace:"fixture"}:undefined)
+ b.onLoad({filter:/.*/,namespace:"fixture"},a=>({contents:stubs[a.path],loader:"tsx",resolveDir:process.cwd()}))
+}}]})
+const css=(await postcss([tailwind({base:process.cwd(),optimize:false})]).process(readFileSync("app/globals.css","utf8"),{from:resolve("app/globals.css")})).css
+const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
+
+let sent=[]
+const server=createServer(async(req,res)=>{
+ const path=req.url?.split("?")[0]
+ if(path==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].text)}
+ if(path==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css)}
+ if(path==="/api/agents/educador"){
+   res.setHeader("Content-Type","application/json")
+   if(req.method==="POST"){let raw="";for await(const part of req)raw+=part;sent.push(JSON.parse(raw));await new Promise(r=>setTimeout(r,4300));return res.end(JSON.stringify({text:"# Planificación de prueba\nSesión 1 · 2027-05-03",provider:"fixture"}))}
+   return res.end(JSON.stringify({run:{status:"running",phase_index:3,total_phases:6,phase_label:"Generando planificación",detail:"Prueba de progreso"}}))
+ }
+ res.setHeader("Content-Type","text/html");res.end(html)
+})
+await new Promise(r=>server.listen(0,"127.0.0.1",r))
+const base="http://127.0.0.1:"+server.address().port
+const installed=[process.env.CHROME_BIN,"/usr/bin/google-chrome","/usr/bin/chromium","/usr/bin/chromium-browser"].find(p=>p&&existsSync(p))
+let browser
+try{
+ browser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true})
+ const page=await browser.newPage()
+ const errors=[]
+ page.on("pageerror",e=>errors.push(String(e)))
+ await page.emulateMediaFeatures([{name:"prefers-reduced-motion",value:"reduce"}])
+
+ const clickText=async(text)=>{await page.waitForFunction(t=>[...document.querySelectorAll("button")].some(b=>b.textContent.includes(t)&&!b.disabled),{},text);await page.evaluate(t=>[...document.querySelectorAll("button")].find(b=>b.textContent.includes(t)&&!b.disabled).click(),text)}
+ const setInput=async(selector,value)=>{await page.$eval(selector,(el,v)=>{Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value").set.call(el,v);el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}))},value)}
+ for(const width of [1440,390]){
+  await page.setViewport({width,height:900})
+  await page.goto(base,{waitUntil:"networkidle0"})
+  await clickText("Educación Media")
+  await page.select('[aria-label="Asignatura o núcleo"]',"Inglés")
+  await setInput('[aria-label="Fecha de inicio"]',"2027-05-03")
+  for(const [horizon,end] of [["semanal","2027-05-09"],["quincenal","2027-05-17"]]){
+   await page.select('[aria-label="Horizonte"]',horizon)
+   await page.waitForFunction(d=>document.querySelector('[aria-label="Fecha de término"]')?.value===d,{},end)
+  }
+  await clickText("Continuar")
+  await page.waitForSelector("[data-planner-unit]")
+  assert.equal(await page.$$eval("[data-planner-unit]",e=>e.length),4)
+  assert.equal(await page.$$eval("[data-planner-oa]",e=>e.length),16)
+  await page.click("[data-planner-oa]")
+  const id=await page.$eval('[data-planner-oa][aria-pressed="true"]',e=>e.dataset.plannerOa)
+  await clickText("The arts")
+  assert.equal(await page.$eval('[data-planner-oa][aria-pressed="true"]',e=>e.dataset.plannerOa),id)
+  await page.type('[aria-label="Buscar objetivos"]',"IN1M OA 02")
+  await page.waitForFunction(()=>document.querySelectorAll("[data-planner-oa]").length===1)
+  await clickText("Marcar visibles")
+  await page.screenshot({path:join(folder,"oa-"+width+".png")})
+  await clickText("Continuar")
+  await page.waitForSelector('[aria-label="Fecha sesión 1"]')
+  assert.ok(await page.$$eval('[aria-label^="Fecha sesión"]',e=>e.every(s=>[...s.options].every(o=>!["2027-05-08","2027-05-09","2027-05-15","2027-05-16"].includes(o.value)))))
+  await clickText("Continuar")
+  await clickText("Generar planificación")
+  await page.waitForSelector('progress[aria-label="Avance de generación"]')
+  assert.ok(await page.$eval("progress",e=>e.value<100))
+  await page.waitForFunction(()=>document.querySelector("progress")?.value>5)
+  await page.waitForFunction(()=>document.querySelector("progress")?.value===100)
+  assert.ok(sent.at(-1).config.unidadId)
+  assert.equal(sent.at(-1).config.tiempoPlanificacion,"quincenal")
+  assert.equal(sent.at(-1).config.selectedOAIds.length,2)
+  assert.ok(sent.at(-1).config.sessionDates.length===sent.at(-1).config.sesiones)
+  assert.equal(sent.at(-1).config.plannerContractVersion,3)
+  await page.screenshot({path:join(folder,"progress-"+width+".png")})
+ }
+ assert.deepEqual(errors,[])
+ console.log("PASS planner browser: unit/OA switching, weekly/fortnight dates, search, real progress UI and completion at desktop/mobile")
+}finally{
+ if(browser)await browser.close()
+ await new Promise(r=>server.close(r))
+}

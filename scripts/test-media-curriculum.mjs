@@ -195,6 +195,8 @@ console.log("Programas Matemática: distribución anual comprobada y relación m
 
 
 // Cross-tool selection contract across the entire catalogue (including compatible English proposals).
+const {selectPlannerScope,plannerHorizonChange,planningDates,plannerEndDate,buildLessonSchedule,validateLessonSchedule,generationProgress}=await import("../lib/planner-selection.ts")
+const {CHILE_REGIONS}=await import("../lib/chile-school-calendar.ts")
 const catalogue=json("data/mineduc/index.json").niveles.filter(n=>["basica","media"].includes(n.id)).flatMap(n=>n.files.map(row=>({nivel:n.id,row})))
 assert.equal(catalogue.length,188)
 for(const {nivel,row} of catalogue){
@@ -209,6 +211,11 @@ for(const {nivel,row} of catalogue){
     const selected=resolveCurricularSelection(state,unit.id)
     assert.ok(selected.validUnit,row.path)
     assert.deepEqual(selected.all.map(o=>o.id).sort(),[...unit.oaIds].sort(),row.path)
+    for(const horizon of ["diaria","semanal","quincenal","mensual","semestral","anual"]){
+      const scope=selectPlannerScope(state,horizon,unit.id,[...snapshot.objectives.map(o=>o.id),"FAKE-OA"])
+      assert.equal(scope.unidadId,unit.id)
+      assert.deepEqual(scope.selectedOAIds.sort(),[...unit.oaIds].sort(),row.path+" "+horizon)
+    }
     const code=selected.all[0].codigoOficial || selected.all[0].id
     assert.equal(resolveCurricularSelection(state,unit.id,[code]).picked[0].id,selected.all[0].id)
     assert.equal(resolveCurricularSelection(state,unit.id,["FAKE-OA"]).invalidIds.length,1)
@@ -242,3 +249,38 @@ assert.equal(resolveToolCurriculum({text:"Química 1° medio unidad 1 OA 20"}).o
 assert.equal(resolveToolCurriculum({text:"Ciencias para la Ciudadanía 3° medio unidad 1"}).ok,false)
 assert.equal(resolveToolCurriculum({text:"Química 1° medio y 2° medio"}).ok,false)
 console.log("PASS cross-tool curriculum: 188 selections, code/ID resolution, weekly distribution, modular safeguards and ChatClaw scope")
+
+const english1={nivel:"media",curso:"1° Medio",asignatura:"Inglés"}
+const englishUnits=getPlannerUnits(english1)
+assert.deepEqual(englishUnits.map(u=>u.label),["Unidad 1 · Jobs","Unidad 2 · Education and lifelong learning","Unidad 3 · The arts","Unidad 4 · Traditions and festivities"])
+assert.ok(englishUnits.every(u=>u.thematicFocus&&u.oaIds.length===16))
+assert.ok(buildCurriculumSequence(english1,englishUnits[2].oaIds,englishUnits[2].id).includes("The arts"))
+assert.ok(!buildCurriculumSequence(english1,englishUnits[2].oaIds,englishUnits[2].id).includes("Jobs"))
+for(const course of ["Sala Cuna Menor (0 a 1 año)","Sala Cuna Mayor (1 a 2 años)","Medio Menor (2 a 3 años)","Medio Mayor (3 a 4 años)","NT1 - Pre Kinder (4-5 años)","NT2 - Kinder (5-6 años)"]){
+ const subjects=getAvailableAsignaturas("parvularia",course)
+ assert.equal(subjects.length,8,course)
+ for(const asignatura of subjects){
+  const state={nivel:"parvularia",curso:course,asignatura}
+  assert.deepEqual(getPlannerUnits(state).flatMap(u=>u.oaIds).sort(),getPlannerOAOptions(state).map(o=>o.id).sort(),course+" "+asignatura)
+ }
+}
+const base={...english1,tiempoPlanificacion:"diaria",unidadId:englishUnits[0].id,selectedOAIds:englishUnits[0].oaIds,periodoId:"diaria",mes:"marzo",fechaInicioPlanificacion:"2027-05-03",fechaFinPlanificacion:"2027-05-03",fechaInicioParvularia:"2027-05-03",fechaFinParvularia:"2027-05-03",sesiones:1,anioPlanificacion:2026,weeklyOAPlan:[],sessionDates:[]}
+const monthly=plannerHorizonChange(base,"mensual")
+assert.equal(monthly.periodoId,"mayo");assert.equal(monthly.anioPlanificacion,2027)
+assert.equal(monthly.unidadId,base.unidadId)
+assert.equal(plannerHorizonChange(base,"semanal").fechaFinPlanificacion,"2027-05-09")
+assert.equal(plannerHorizonChange(base,"quincenal").fechaFinPlanificacion,"2027-05-17")
+for(const [region] of CHILE_REGIONS){
+ const dates=planningDates("2027-05-03","2027-05-09","semanal",{region,school:true})
+ assert.ok(dates.length>0&&dates.length<=5,String(region))
+ const sessions=buildLessonSchedule(dates,7)
+ assert.ok(validateLessonSchedule(dates,7,sessions))
+ assert.equal(validateLessonSchedule(dates,7,Array(7).fill("2027-05-08")),false)
+}
+assert.deepEqual(planningDates("2027-05-08","2027-05-08","diaria",{school:true}),[])
+assert.deepEqual(planningDates("2027-05-03","2027-05-17","semanal",{school:true}),[])
+assert.equal(generationProgress(6,"running",false)<100,true)
+assert.equal(generationProgress(6,"completed",false)<100,true)
+assert.equal(generationProgress(6,"completed",true),100)
+assert.equal(generationProgress(6,"failed",true)<100,true)
+console.log("PASS planner: all 188 course/subject scopes across six horizons; 48 early-years nuclei; calendar/session/progress contracts")

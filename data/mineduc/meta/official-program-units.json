@@ -12118,7 +12118,7 @@
         187
       ],
       "reviewedAt": "2026-12-11",
-      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo Títulos cotejados con índice PDF p.9. Duración de 28 horas pedagógicas por unidad, p.56.",
       "reviewArtifact": {
         "runId": 48865597385,
         "artifactId": 16564913296
@@ -12127,7 +12127,7 @@
         {
           "id": "programa-u1",
           "number": 1,
-          "name": "Unidad 1",
+          "name": "My world",
           "oaCodes": [
             "IN05 OA 01",
             "IN05 OA 02",
@@ -12148,6 +12148,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             60,
             61,
             62,
@@ -12158,12 +12160,13 @@
             67,
             68,
             69
-          ]
+          ],
+          "estimatedHours": 28
         },
         {
           "id": "programa-u2",
           "number": 2,
-          "name": "Unidad 2",
+          "name": "The place where I live",
           "oaCodes": [
             "IN05 OA 01",
             "IN05 OA 02",
@@ -12184,6 +12187,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             100,
             101,
             102,
@@ -12195,12 +12200,13 @@
             108,
             109,
             110
-          ]
+          ],
+          "estimatedHours": 28
         },
         {
           "id": "programa-u3",
           "number": 3,
-          "name": "Unidad 3",
+          "name": "What we eat",
           "oaCodes": [
             "IN05 OA 01",
             "IN05 OA 02",
@@ -12221,6 +12227,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             140,
             141,
             142,
@@ -12232,12 +12240,13 @@
             148,
             149,
             150
-          ]
+          ],
+          "estimatedHours": 28
         },
         {
           "id": "programa-u4",
           "number": 4,
-          "name": "Unidad 4",
+          "name": "What's the weather like?",
           "oaCodes": [
             "IN05 OA 01",
             "IN05 OA 02",
@@ -12258,6 +12267,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             178,
             179,
             180,
@@ -12268,7 +12279,8 @@
             185,
             186,
             187
-          ]
+          ],
+          "estimatedHours": 28
         }
       ]
     },
@@ -12325,7 +12337,7 @@
         195
       ],
       "reviewedAt": "2026-12-11",
-      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo Títulos cotejados con índice PDF p.9. Duración de 28 horas pedagógicas por unidad, p.56.",
       "reviewArtifact": {
         "runId": 48865597385,
         "artifactId": 16564913296
@@ -12334,7 +12346,7 @@
         {
           "id": "programa-u1",
           "number": 1,
-          "name": "Unidad 1",
+          "name": "Food and health",
           "oaCodes": [
             "IN06 OA 01",
             "IN06 OA 02",
@@ -12355,6 +12367,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             60,
             61,
             62,
@@ -12366,12 +12380,13 @@
             68,
             69,
             70
-          ]
+          ],
+          "estimatedHours": 28
         },
         {
           "id": "programa-u2",
           "number": 2,
-          "name": "Unidad 2",
+          "name": "Around town",
           "oaCodes": [
             "IN06 OA 01",
             "IN06 OA 02",
@@ -12392,6 +12407,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             102,
             103,
             104,
@@ -12404,12 +12421,13 @@
             111,
             112,
             113
-          ]
+          ],
+          "estimatedHours": 28
         },
         {
           "id": "programa-u3",
           "number": 3,
-          "name": "Unidad 3",
+          "name": "The natural world",
           "oaCodes": [
             "IN06 OA 01",
             "IN06 OA 02",
@@ -12430,6 +12448,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             146,
             147,
             148,
@@ -12442,12 +12462,13 @@
             155,
             156,
             157
-          ]
+          ],
+          "estimatedHours": 28
         },
         {
           "id": "programa-u4",
           "number": 4,
-          "name": "Unidad 4",
+          "name": "Let's travel",
           "oaCodes": [
             "IN06 OA 01",
             "IN06 OA 02",
@@ -12468,6 +12489,8 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            9,
+            56,
             184,
             185,
             186,
@@ -12480,7 +12503,8 @@
             193,
             194,
             195
-          ]
+          ],
+          "estimatedHours": 28
         }
       ]
     },
@@ -12728,7 +12752,7 @@
         209
       ],
       "reviewedAt": "2026-12-11",
-      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo Títulos cotejados con índice PDF p.7.",
       "reviewArtifact": {
         "runId": 48865597385,
         "artifactId": 16564913296
@@ -12758,6 +12782,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            7,
             92,
             93,
             94,
@@ -12794,6 +12819,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            7,
             128,
             129,
             130,
@@ -12809,7 +12835,7 @@
         {
           "id": "programa-u3",
           "number": 3,
-          "name": "Unidad 3",
+          "name": "Going places",
           "oaCodes": [
             "IN08 OA 01",
             "IN08 OA 02",
@@ -12830,6 +12856,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            7,
             167,
             168,
             169,
@@ -12844,7 +12871,7 @@
         {
           "id": "programa-u4",
           "number": 4,
-          "name": "Unidad 4",
+          "name": "Future matters",
           "oaCodes": [
             "IN08 OA 01",
             "IN08 OA 02",
@@ -12865,6 +12892,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            7,
             199,
             200,
             201,
@@ -12926,7 +12954,7 @@
         219
       ],
       "reviewedAt": "2026-12-11",
-      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo Títulos cotejados con índice PDF p.8; visión global p.87 confirma OA recurrentes y progresión de funciones lingüísticas.",
       "reviewArtifact": {
         "runId": 48865597385,
         "artifactId": 16564913296
@@ -12935,7 +12963,7 @@
         {
           "id": "programa-u1",
           "number": 1,
-          "name": "Unidad 1",
+          "name": "Jobs",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -12956,6 +12984,9 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
+            87,
+            88,
             99,
             100,
             101,
@@ -12965,12 +12996,14 @@
             105,
             106,
             107
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Profesiones y cualidades personales; cantidades, hábitos pasados, confirmación de información, conector so that."
         },
         {
           "id": "programa-u2",
           "number": 2,
-          "name": "Unidad 2",
+          "name": "Education and lifelong learning",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -12991,6 +13024,9 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
+            87,
+            88,
             135,
             136,
             137,
@@ -13001,12 +13037,14 @@
             142,
             143,
             144
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Aprendizaje permanente; predicciones y posibilidades, frecuencia, present perfect y duración de actividades; conectores both y later."
         },
         {
           "id": "programa-u3",
           "number": 3,
-          "name": "Unidad 3",
+          "name": "The arts",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -13027,6 +13065,9 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
+            87,
+            89,
             171,
             172,
             173,
@@ -13037,12 +13078,14 @@
             178,
             179,
             180
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Arte y descripción de objetos; experiencias pasadas vinculadas al presente, procesos en voz pasiva, conector and last."
         },
         {
           "id": "programa-u4",
           "number": 4,
-          "name": "Unidad 4",
+          "name": "Traditions and festivities",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -13063,6 +13106,9 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
+            87,
+            89,
             209,
             210,
             211,
@@ -13074,7 +13120,9 @@
             217,
             218,
             219
-          ]
+          ],
+          "estimatedHours": 38,
+          "thematicFocus": "Tradiciones y festividades; cantidades, lugares, frecuencia, cláusulas relativas y conector although."
         }
       ]
     },
@@ -13123,7 +13171,7 @@
         219
       ],
       "reviewedAt": "2026-12-11",
-      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo Títulos cotejados con índice PDF p.8.",
       "reviewArtifact": {
         "runId": 48865597385,
         "artifactId": 16564913296
@@ -13132,7 +13180,7 @@
         {
           "id": "programa-u1",
           "number": 1,
-          "name": "Unidad 1",
+          "name": "Globalization and communication",
           "oaCodes": [
             "IN2M OA 01",
             "IN2M OA 02",
@@ -13153,6 +13201,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             98,
             99,
             100,
@@ -13167,7 +13216,7 @@
         {
           "id": "programa-u2",
           "number": 2,
-          "name": "Unidad 2",
+          "name": "Technology and its effects",
           "oaCodes": [
             "IN2M OA 01",
             "IN2M OA 02",
@@ -13188,6 +13237,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             132,
             133,
             134,
@@ -13202,7 +13252,7 @@
         {
           "id": "programa-u3",
           "number": 3,
-          "name": "Unidad 3",
+          "name": "Outstanding persons",
           "oaCodes": [
             "IN2M OA 01",
             "IN2M OA 02",
@@ -13223,6 +13273,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             174,
             175,
             176,
@@ -13238,7 +13289,7 @@
         {
           "id": "programa-u4",
           "number": 4,
-          "name": "Unidad 4",
+          "name": "Sustainable development",
           "oaCodes": [
             "IN2M OA 01",
             "IN2M OA 02",
@@ -13259,6 +13310,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             209,
             210,
             211,

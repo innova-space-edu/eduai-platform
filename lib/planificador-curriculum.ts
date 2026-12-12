@@ -144,6 +144,7 @@ export interface PlannerUnit {
   moduleId?: string
   sourceUnitNumber?: number
   axisName?: string
+  thematicFocus?: string
 }
 
 export interface PlannerOption {
@@ -251,7 +252,7 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
       for (const nucleo of ambito.nucleos || []) {
         if (normalizeAsignatura(nucleo.nombre, "parvularia") !== nucleoNormalizado) continue
 
-        const oaIds = (nucleo.oa_contenido || []).map((item) => item.id)
+        const oaIds = getParvulariaIntegratedItems(state.curso).filter(item=>normalizeAsignatura(item.nucleo||"", "parvularia")===nucleoNormalizado).map(item=>item.id)
         const courseKey = cursoToKey(state.curso)
 
         return [
@@ -284,7 +285,7 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
   const program = (officialPrograms.programs as Record<string, {
     sourceUrl: string
     sourcePages?: number[]
-    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[]; sourceUnitNumber?:number; axisName?:string; sourceUrl?:string; moduleId?:string }>
+    units: Array<{ id: string; number: number; name: string; oaCodes: string[]; skillLetters: string[]; estimatedHours?:number; estimatedWeeks?:number; sourcePages?:number[]; sourceUnitNumber?:number; axisName?:string; sourceUrl?:string; moduleId?:string; thematicFocus?:string }>
   }>)[record.sourceFile]
   if (program) {
     const all = getOAs(state.nivel, state.curso, state.asignatura)
@@ -301,6 +302,7 @@ export function getPlannerUnits(state: PlannerCurriculumState): PlannerUnit[] {
         moduleId: unit.moduleId,
         sourceUnitNumber: unit.sourceUnitNumber,
         axisName: unit.axisName,
+        thematicFocus: unit.thematicFocus,
         sourcePages: unit.sourcePages || program.sourcePages,
         estimatedHours: unit.estimatedHours,
         estimatedWeeks: unit.estimatedWeeks,
@@ -425,6 +427,7 @@ export function buildSelectedOAContext(
     unit ? `AGRUPACIÓN SELECCIONADA: ${unit.label}` : "",
     unit?.sourceDocument ? `PROPUESTA CURRICULAR MINEDUC: ${unit.sourceDocument}, páginas ${unit.sourcePages?.join(", ")}. No es una unidad normativa obligatoria.` : "",
     unit?.sourceUrl ? `PROGRAMA OFICIAL MINEDUC (propuesta de planificación, no unidad normativa obligatoria): ${unit.sourceUrl}${unit.sourcePages?.length ? `; páginas ${unit.sourcePages.join(", ")}` : ""}` : "",
+    unit?.thematicFocus ? `ENFOQUE TEMÁTICO DEL PROGRAMA (síntesis): ${unit.thematicFocus}` : "",
     unit?.estimatedHours ? `TIEMPO ESTIMADO POR EL PROGRAMA: ${unit.estimatedHours} horas pedagógicas.` : "",
     unit?.estimatedWeeks ? `TIEMPO ESTIMADO POR EL PROGRAMA: ${unit.estimatedWeeks} semanas.` : "",
     unit?.skillLetters?.length ? `HABILIDADES DEL PROGRAMA (códigos de letra): ${unit.skillLetters.join(", ")}` : "",
@@ -532,16 +535,16 @@ export function resolveCurricularSelection(state: PlannerCurriculumState, unitId
   return { unit, validUnit, all: scoped, picked, invalidIds: identifiers.filter(id => !byId.has(id)) }
 }
 
-export function buildCurriculumSequence(state: PlannerCurriculumState, selectedIds: string[] = []) {
+export function buildCurriculumSequence(state: PlannerCurriculumState, selectedIds: string[] = [], unitId?: string) {
   const all = getPlannerOAOptions(state)
   const byId = new Map(all.map(o => [o.id,o]))
   const ids = new Set(selectedIds)
-  const units = getPlannerUnits(state).filter(u => !ids.size || u.oaIds.some(id=>ids.has(id)))
+  const units = getPlannerUnits(state).filter(u => (!unitId || u.id===unitId) && (!ids.size || u.oaIds.some(id=>ids.has(id))))
   return units.length ? ["SECUENCIA DEL PROGRAMA (orientativa; no convierte unidades en obligaciones normativas):",
     ...units.map(u => "- "+u.label+": "+u.oaIds.filter(id=>!ids.size||ids.has(id)).map(id=>byId.get(id)?.codigoOficial||id).join(", ")+
       (u.estimatedHours ? "; "+u.estimatedHours+" horas pedagógicas" : u.estimatedWeeks ? "; "+u.estimatedWeeks+" semanas" : "; duración no documentada")+
       (u.sourceUrl ? "; fuente "+u.sourceUrl+(u.sourcePages?.length?" pp. "+u.sourcePages.join(","):"") : "")+
-      (u.skillLetters?.length ? "; habilidades "+u.skillLetters.join(", ") : "")),
+      (u.skillLetters?.length ? "; habilidades "+u.skillLetters.join(", ") : "")+(u.thematicFocus?"; enfoque "+u.thematicFocus:"")),
     "Los módulos de Ciencias para la Ciudadanía son alternativas; no asignar automáticamente los cuatro a un año."
   ].join("\n") : ""
 }
@@ -558,7 +561,7 @@ export function buildSupplementalCurriculumContext(state: PlannerCurriculumState
 
 // Suggest a distribution, never overwrite teacher assignments. Relative weighting when exact
 // durations are unavailable or the period is shorter than the program; dates come from school calendar.
-export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[]}>(state: PlannerCurriculumState, weeks:T[], selectedIds:string[], weeklyHours:number, unitId?:string): T[] {
+export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[];unitIds?:string[]}>(state: PlannerCurriculumState, weeks:T[], selectedIds:string[], weeklyHours:number, unitId?:string): T[] {
   if (!weeks.length || !Number.isFinite(weeklyHours) || weeklyHours<=0) return weeks
   const selected = new Set(selectedIds)
   let units = getPlannerUnits(state).filter(u=>!unitId||u.id===unitId)
@@ -578,10 +581,11 @@ export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[]
     const end=elapsed/capacity*total
     if(week.oaIds.length) return week
     let cursor=0
-    const ids=units.flatMap((unit,j)=>{
+    const assigned=units.filter((unit,j)=>{
       const from=cursor;cursor+=weights[j]
-      return cursor>start+1e-9 && from<end-1e-9 ? unit.oaIds.filter(id=>selected.has(id)) : []
+      return cursor>start+1e-9 && from<end-1e-9
     })
-    return {...week,oaIds:[...new Set(ids)]}
+    const ids=assigned.flatMap(unit=>unit.oaIds.filter(id=>selected.has(id)))
+    return {...week,oaIds:[...new Set(ids)],unitIds:assigned.map(u=>u.id)}
   })
 }
