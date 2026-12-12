@@ -1,17 +1,30 @@
 -- Anonymous landing-page counts only; no IP, cookie, account or fingerprint stored.
 create table if not exists public.eduai_public_traffic_daily (
   day date primary key,
-  views bigint not null default 0 check (views >= 0 and views <= 1000000)
+  views bigint not null default 0 check (views >= 0 and views <= 1000000),
+  minute_bucket timestamptz not null default date_trunc('minute',now()),
+  minute_views integer not null default 0 check (minute_views between 0 and 200)
 );
 alter table public.eduai_public_traffic_daily enable row level security;
 revoke all on public.eduai_public_traffic_daily from public, anon, authenticated;
 grant select, insert, update on public.eduai_public_traffic_daily to service_role;
 create or replace function public.record_eduai_public_view()
-returns void language sql security invoker set search_path = '' as $$
-  insert into public.eduai_public_traffic_daily(day, views)
-  values ((now() at time zone 'America/Santiago')::date, 1)
-  on conflict(day) do update set views = least(public.eduai_public_traffic_daily.views + 1, 1000000);
-$$;
+returns boolean language sql security invoker set search_path = '' as $
+  -- Aggregate ceiling also works when the optional Redis limiter is not configured.
+  with recorded as (
+    insert into public.eduai_public_traffic_daily(day, views, minute_bucket, minute_views)
+    values ((now() at time zone 'America/Santiago')::date, 1, date_trunc('minute',now()),1)
+    on conflict(day) do update set
+      views = public.eduai_public_traffic_daily.views + 1,
+      minute_bucket = excluded.minute_bucket,
+      minute_views = case when public.eduai_public_traffic_daily.minute_bucket = excluded.minute_bucket
+                          then public.eduai_public_traffic_daily.minute_views + 1 else 1 end
+    where public.eduai_public_traffic_daily.views < 1000000
+      and (public.eduai_public_traffic_daily.minute_bucket <> excluded.minute_bucket
+           or public.eduai_public_traffic_daily.minute_views < 200)
+    returning true
+  ) select exists(select 1 from recorded);
+$;
 revoke all on function public.record_eduai_public_view() from public, anon, authenticated;
 grant execute on function public.record_eduai_public_view() to service_role;
 create or replace function public.eduai_admin_traffic_snapshot()
