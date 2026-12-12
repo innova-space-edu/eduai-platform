@@ -12926,7 +12926,7 @@
         219
       ],
       "reviewedAt": "2026-12-11",
-      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo",
+      "edition": "Tablas de objetivos e indicadores de las unidades del programa regular MINEDUC; tiempos e indicadores completos pendientes de cotejo Títulos cotejados con índice PDF p.8; visión global p.87 confirma OA recurrentes y progresión de funciones lingüísticas.",
       "reviewArtifact": {
         "runId": 48865597385,
         "artifactId": 16564913296
@@ -12935,7 +12935,7 @@
         {
           "id": "programa-u1",
           "number": 1,
-          "name": "Unidad 1",
+          "name": "Jobs",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -12956,6 +12956,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             99,
             100,
             101,
@@ -12970,7 +12971,7 @@
         {
           "id": "programa-u2",
           "number": 2,
-          "name": "Unidad 2",
+          "name": "Education and lifelong learning",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -12991,6 +12992,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             135,
             136,
             137,
@@ -13006,7 +13008,7 @@
         {
           "id": "programa-u3",
           "number": 3,
-          "name": "Unidad 3",
+          "name": "The arts",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -13027,6 +13029,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             171,
             172,
             173,
@@ -13042,7 +13045,7 @@
         {
           "id": "programa-u4",
           "number": 4,
-          "name": "Unidad 4",
+          "name": "Traditions and festivities",
           "oaCodes": [
             "IN1M OA 01",
             "IN1M OA 02",
@@ -13063,6 +13066,7 @@
           ],
           "skillLetters": [],
           "sourcePages": [
+            8,
             209,
             210,
             211,
