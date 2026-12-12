@@ -1,3 +1,4 @@
+import {DnaScene} from "./DnaScene"
 import { OsmosisScene } from "./OsmosisScene"
 import React from "react"
 import { SceneText } from "./model-visuals"
@@ -13,6 +14,7 @@ const footer=(s:string)=>label(s,280,338,11,"#475569",520)
 const oval=(i:number,n:number,rx:number,ry:number)=>{const t=i*2.399963229728653,r=Math.sqrt((i+.5)/n);return [Math.cos(t)*rx*r,Math.sin(t)*ry*r]}
 const radial=[["cyto","#f9fdf9","#c9e4da","#6eafa4"],["plant","#f4fae0","#c7e5a0","#6da16d"],["nucleus","#fff4fc","#b99bd6","#60428a"],["nucleolus","#e7c7f3","#9254b2","#4b275c"],["mito","#fff0b8","#edaa68","#a14337"],["chloroplast","#e9f7ae","#6eb75c","#245f42"],["vacuole","#f1fcff","#b4e0e5","#68aeb7"],["golgi","#fff2ca","#e6b078","#ad674e"],["vesicle","#fff1d7","#dda97f","#9d644c"],["lung","#ffe9e7","#d5949e","#97455d"],["muscle","#f9c6b3","#b75357","#753040"],["artery","#ffe3cf","#e46767","#8b253a"],["vein","#dceaff","#709bce","#315989"],["nerve","#fff2d3","#d3a975","#976340"],["myelin","#fffaf1","#e9e2d2","#aa9f87"],["bone","#fffdf3","#e6d8bd","#998465"],["chromosome","#f6d1f8","#a87bc9","#623e86"],["water","#f6fdff","#9bdaeb","#388eb7"],["baseA","#b7f0cf","#3ab67d","#12734c"],["baseT","#ffe3b1","#df9a44","#98571d"],["baseG","#b9defb","#5196cd","#255982"],["baseC","#efd4fa","#b26cca","#774695"]]
 export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
+ if(m.type==="dna")return <DnaScene model={m} uid={uid}/>
  const {a,b,c}=m
  const paint=(n:string)=>"url(#"+uid+"-bio-"+n+")"
  const detailed=m.bioStyle!=="realistic"
@@ -46,17 +48,6 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  </g><path d={shape} fill="none" stroke={outline(1)} strokeWidth={active(1)+1.5}/>
  {descriptions.map((s,i)=><g key={i}><rect x="385" y={61+34*i} width="166" height="32" rx="6" fill={b===i?"#fff0cb":"#ffffff"} stroke={b===i?"#c47b13":"#d4e3dd"}/>{label(cellPartName(plant,i),468,74+i*34,11,"#17342f",152,b===i?700:500)}{label(s,468,86+i*34,9,ink,152)}</g>)}
  {footer("Ilustración científica original · estructuras no a escala; colores didácticos")}</g>}
- const dna=()=>{
- const colors=["baseA","baseT","baseG","baseC"],letters=["A","T","G","C"],bondColors=["#31936a","#d18a3a","#4e83b3","#9a60b0"]
- const pos=(t:number,k:number)=>{const theta=t*2*Math.PI/10.5*(1-c)+b*Math.PI/180*(1-c)+(k===0?0:Math.PI);return {x:244+Math.cos(theta)*65*(1-c)+(k===0?1:-1)*c*90,y:78+t*226/(a-1),z:Math.sin(theta)*(1-c)}}
- const pieces:{z:number;key:string;node:React.ReactNode}[]=[]
- for(let k=0;k<2;k++)for(let i=0;i<(a-1)*6;i++){const p=pos(i/6,k),q=pos((i+1)/6,k),z=(p.z+q.z)/2;pieces.push({z,key:"s"+k+"-"+i,node:<g><path d={`M${p.x} ${p.y} L${q.x} ${q.y}`} stroke={k?"#966d51":"#426a82"} strokeWidth={9+z*2} strokeLinecap="round"/><path d={`M${p.x-1} ${p.y-1} L${q.x-1} ${q.y-1}`} stroke={k?"#e6bd94":"#b4dae5"} strokeWidth="3" strokeLinecap="round" opacity=".8"/></g>})}
- for(let i=0;i<a;i++){const p=pos(i,0),q=pos(i,1),idx=i%4,j=idx^1,mid=(p.x+q.x)/2,gap=Math.min(Math.abs(p.x-q.x)*.39,3+c*45)
- const end1=mid+(p.x<q.x?-gap:gap),end2=mid+(p.x<q.x?gap:-gap)
- pieces.push({z:(p.z+q.z)/2,key:"pair"+i,node:<g>{[p,q].map((v,k)=><path key={k} d={`M${v.x} ${v.y} H${k?end2:end1}`} stroke={bondColors[k?j:idx]} strokeWidth="7" strokeLinecap="round"/>)}{c<.15&&Math.abs(p.x-q.x)>8&&Array.from({length:idx<2?2:3},(_,n)=><path key={n} d={`M${Math.min(end1,end2)} ${p.y-2+n*2} H${Math.max(end1,end2)}`} stroke="#725b80" strokeWidth="1.2" strokeDasharray="1.5 1.5"/> )}</g>})
- for(const [k,v] of [p,q].entries())pieces.push({z:v.z+.03,key:"atom"+i+"-"+k,node:<g><circle cx={v.x} cy={v.y} r={5.8+v.z} fill={paint(colors[k?j:idx])} stroke="#fff" strokeWidth=".6"/>{detailed&&label(letters[k?j:idx],v.x,v.y+3,7,"#fff",12,700)}</g>})
- }
- return <g>{title("ADN · estructura molecular ilustrada")}<ellipse cx="244" cy="311" rx="115" ry="7" fill="#385b65" opacity=".12"/>{pieces.sort((p,q)=>p.z-q.z).map(p=><g key={p.key}>{p.node}</g>)}{[["A","T"],["G","C"]].map(([x,y],i)=><g key={x}><rect x="408" y={126+i*45} width="123" height="36" rx="8" fill="#fff" stroke="#d4e3dd"/>{label(x+" — "+y,469,142+i*45,14,ink,110,700)}{label((i?3:2)+" puentes de H",469,155+i*45,10,ink,110)}</g>)}{label("Azúcar–fosfato",465,235,11,ink,125)}{label(c>0?"Separación ilustrativa":"≈10,5 pares/vuelta",465,253,10,ink,125)}{footer("Modelo B-ADN simplificado · secuencia de ejemplo; separación no simula replicación")}</g>}
  const chromosome=(x:number,y:number,rot:number,single=false,color="chromosome",size=1)=><g transform={`translate(${x} ${y}) rotate(${rot}) scale(${size})`}><path d={single?"M-7 -17 Q5 0 -7 17":"M-9 -18 Q-3 -9 0 0 T9 18 M9 -18 Q3 -9 0 0 T-9 18"} fill="none" stroke={paint(color)} strokeWidth="8" strokeLinecap="round"/><circle r="3" fill="#f6d4a9" stroke="#93665b" strokeWidth=".5"/></g>
  const division=()=>{
  const meiosis=m.type==="meiosis",stage=a,count=meiosis?2**stage:stage===4?2:1
@@ -72,5 +63,5 @@ export function BiologyAtlas({model:m,uid}:{model:MathModel;uid:string}){
  {!meiosis?<g><path d="M90 311 H470" stroke="#94a3b8" strokeWidth="2"/>{["Interfase","Profase","Metafase","Anafase","Telofase"].map((s,i)=><g key={s}>{label(s,90+i*95,299,10,stage===i?"#326b57":ink,90,stage===i?700:400)}<circle cx={90+i*95} cy="311" r={stage===i?6:3} fill={stage===i?"#16a34a":"#94a3b8"}/></g>)}</g>:label(count+" "+(count===1?"célula diploide":"células haploides"),280,292,13,ink,500)}
  {footer(meiosis?"Ejemplo 2n = 4 · no representa todas las fases ni recombinación":"Tres cromosomas ilustrativos · etapas sin escala temporal")}</g>}
  const osmosis=()=><OsmosisScene model={m} uid={uid}/>
- return <g data-biology-atlas={m.type}>{defs}{m.type==="cell"?cell():m.type==="dna"?dna():m.type==="mitosis"||m.type==="meiosis"?division():osmosis()}</g>
+ return <g data-biology-atlas={m.type}>{defs}{m.type==="cell"?cell():m.type==="mitosis"||m.type==="meiosis"?division():osmosis()}</g>
 }

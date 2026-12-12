@@ -1,3 +1,4 @@
+import { leafImage } from "./leaf-asset"
 import { chloroplastImage, mitochondrionImage } from "./metabolism-assets"
 import React from "react"
 import type { MathModel } from "./smart-math"
@@ -55,7 +56,7 @@ export function MetabolismScene({ model: m }: { model: MathModel; uid: string })
     ? [
         ["Tilacoides", "La luz impulsa la ruptura", "del agua y se libera O₂."],
         ["Energía química", "Se forman ATP y NADPH", "para el ciclo de Calvin."],
-        ["Estroma", "El ciclo fija CO₂ y produce", "G3P para formar azúcares."],
+        ["Ciclo de Calvin", "En el estroma se", "fija CO₂ y se forma G3P."],
       ]
     : [
         ["Glucólisis · citosol", "La glucosa se divide en", "dos piruvatos."],
@@ -84,6 +85,7 @@ export function MetabolismScene({ model: m }: { model: MathModel; uid: string })
                 cx={lerp(x, X, t)}
                 cy={lerp(y, Y, t)}
                 r={4.1}
+                opacity={Math.min(1, t * 12, (1 - t) * 12)}
                 fill={color}
                 stroke="white"
                 strokeWidth={1.4}
@@ -108,37 +110,62 @@ export function MetabolismScene({ model: m }: { model: MathModel; uid: string })
         : "Balance aeróbico · " + Math.round(p * 100) + " %"
   return (
     <g data-biology-atlas={m.type} data-metabolism-process={m.type} data-active={active}>
-      {title(photo ? "Fotosíntesis en el cloroplasto" : "Respiración celular aeróbica")}
+      {title(photo ? "Fotosíntesis · de la hoja al cloroplasto" : "Respiración celular aeróbica")}
       {label(status, 171, 53, 13, active ? teal : "#a23c17", 312, 700)}
       <rect x="11" y="69" width="356" height="212" rx="14" fill="white" stroke="#cde2de" />
-      <image
-        href={photo ? chloroplastImage : mitochondrionImage}
-        x={photo ? 58 : 93}
-        y={photo ? 104 : 111}
-        width={photo ? 268 : 230}
-        height={photo ? 134 : 115}
-      />
       {photo ? (
-        <g>
-          {[-10, 0, 10].map((i) => (
-            <g key={i}>{flow(54 + i, 101, 104 + i, 145, "#eea209", m.a > 0, m.a / 100)}</g>
+        <g data-leaf="true">
+          <image href={leafImage} x="31" y="94" width="320" height="160" />
+          <circle cx="47" cy="97" r="13" fill="#ffbd24" opacity={0.12 + (0.88 * m.a) / 100} />
+          {Array.from({ length: 12 }, (_, i) => (
+            <path
+              key={i}
+              d="M0 -17V-21"
+              transform={`translate(47 97) rotate(${30 * i})`}
+              stroke="#f6a916"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              opacity={m.a / 100}
+            />
           ))}
-          {flow(50, 220, 112, 183, blue, light, m.c / 100)}
-          {flow(141, 139, 161, 103, teal, light, Math.min(m.a, m.c) / 100)}
-          {flow(179, 170, 233, 170, gold, active, ps.rate / 100)}
-          {flow(304, 102, 266, 141, plum, active, ps.rate / 100)}
-          {flow(264, 194, 304, 245, teal, active, ps.rate / 100)}
-          {tag("☀ Luz", 48, 89, gold)}
-          {tag("H₂O", 47, 237, blue)}
-          {tag("O₂", 165, 89, teal)}
-          {tag("CO₂", 310, 89, plum)}
-          {tag("ATP + NADPH", 186, 199, gold, 92)}
-          {tag("Calvin", 264, 160, teal)}
-          {tag("Azúcares", 310, 259, teal, 85)}
-          {label("El oxígeno procede del agua", 136, 264, 12, blue, 240, 700)}
+          {[-10, 0, 10].map((i) => (
+            <g key={i}>{flow(65 + i, 115, 117 + i, 151, "#e8a112", m.a > 0, m.a / 100)}</g>
+          ))}
+          {flow(38, 175, 147, 174, blue, m.c > 0, m.c / 100)}
+          {flow(237, 126, 285, 99, teal, light, Math.min(m.a, m.c) / 100)}
+          {flow(310, 239, 237, 202, plum, active, ps.rate / 100)}
+          {flow(157, 200, 83, 237, teal, active, ps.rate / 100)}
+          {tag("Luz", 94, 89, gold, 46)}
+          {tag("H₂O", 49, 199, blue, 48)}
+          {tag("O₂", 308, 89, teal)}
+          {tag("CO₂", 315, 253, plum)}
+          {tag("Azúcares", 73, 253, teal, 85)}
+          <circle cx="202" cy="144" r="17" fill="#fff" fillOpacity=".16" stroke="white" strokeWidth="2.3" />
+          <path d="M219 144 L340 144 L375 120" stroke="white" strokeWidth="4" fill="none" />
+          <path
+            d="M219 144 L340 144 L375 120"
+            stroke="#176552"
+            strokeWidth="1.5"
+            fill="none"
+            strokeDasharray="4 3"
+          />
+          <rect x="375" y="69" width="174" height="212" rx="12" fill="white" stroke="#cde2de" />
+          {label("Cloroplasto", 462, 87, 13, teal, 152, 700)}
+          <image href={chloroplastImage} x="383" y="95" width="158" height="79" />
+          {flow(438, 135, 491, 135, gold, active, ps.rate / 100)}
+          {label("ATP + NADPH", 462, 188, 11, gold, 145, 700)}
+          <rect x="381" y="197" width="162" height="78" rx="9" fill="#e9f7ef" />
+          {label(steps[stage][0], 462, 215, 12, teal, 150, 700)}
+          {label(steps[stage][1], 462, 233, 11, "#243f43", 151)}
+          {label(steps[stage][2], 462, 248, 11, "#243f43", 151)}
+          {[0, 1, 2].map((i) => (
+            <circle key={i} cx={450 + i * 12} cy="264" r={3} fill={stage === i ? teal : "#aecdc3"} />
+          ))}
+          {label("El O₂ viene del agua", 199, 269, 11, blue, 154, 700)}
         </g>
       ) : (
         <g>
+          <image href={mitochondrionImage} x="93" y="111" width="230" height="115" />
           {flow(54, 123, 54, 193, plum, active)}
           {flow(85, 206, 145, 173, plum, active)}
           {flow(169, 151, 173, 104, gold, active)}
@@ -156,26 +183,27 @@ export function MetabolismScene({ model: m }: { model: MathModel; uid: string })
           {label("Citosol", 54, 250, 12, plum, 78, 700)}
         </g>
       )}
-      {steps.map(([head, a, b], i) => {
-        const y = 69 + i * 72,
-          focus = active && stage === i
-        return (
-          <g key={head}>
-            <rect
-              x={375}
-              y={y}
-              width={174}
-              height={67}
-              rx={10}
-              fill={focus ? "#dcf7ec" : "#fff"}
-              stroke={focus ? "#38a687" : "#d4e4df"}
-            />
-            {label(i + 1 + "  " + head, 462, y + 18, 12, teal, 164, 700)}
-            {label(a, 462, y + 37, 11, "#354858", 162)}
-            {label(b, 462, y + 52, 11, "#354858", 162)}
-          </g>
-        )
-      })}
+      {!photo &&
+        steps.map(([head, a, b], i) => {
+          const y = 69 + i * 72,
+            focus = active && stage === i
+          return (
+            <g key={head}>
+              <rect
+                x={375}
+                y={y}
+                width={174}
+                height={67}
+                rx={10}
+                fill={focus ? "#dcf7ec" : "#fff"}
+                stroke={focus ? "#38a687" : "#d4e4df"}
+              />
+              {label(i + 1 + "  " + head, 462, y + 18, 12, teal, 164, 700)}
+              {label(a, 462, y + 37, 11, "#354858", 162)}
+              {label(b, 462, y + 52, 11, "#354858", 162)}
+            </g>
+          )
+        })}
       {photo ? (
         <g>
           {[

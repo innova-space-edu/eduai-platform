@@ -882,3 +882,37 @@ for(const a of [0,1]){
  for(const c of [0,1])assert(render({...animalTemplate,a,c},"zoom").includes("data-cell-zoom"))
 }
 console.log("[cell-lab] embedded organelles, 605 osmotic states, limiting inputs, scaled orbit, sidebar and zoom")
+
+import {leafImage} from "../components/whiteboard/leaf-asset"
+import {dnaPoint} from "../components/whiteboard/DnaScene"
+import {cleavageContour} from "../components/whiteboard/CellDivisionScene"
+assert.equal(hashCellAsset("sha256").update(Buffer.from(leafImage.split(",")[1],"base64")).digest("hex"),"8a3d550ad409c84e9c78f23465b703b8173b897dfd485ac1ad9d6719a4e773fa")
+const leafMarkup=render(biologyTemplate("photosynthesis"),"leaf")
+assert(leafMarkup.includes(leafImage)&&leafMarkup.includes(chloroplastImage))
+for(const kind of ["mitosis","meiosis","dna","punnett"]){
+ const base=biologyTemplate(kind),target=demonstrationTarget(base)!
+ const values=new Set<number>()
+ for(let i=0;i<=200;i++){
+  const frame=demonstrationFrame(base,target,i/200)
+  values.add(kind==="mitosis"||kind==="meiosis"?divisionProgress(frame):frame[target.key])
+  if(kind==="punnett")assert.deepEqual([frame.a,frame.b],[base.a,base.b])
+ }
+ assert.equal(values.size,201)
+}
+for(let i=0;i<=100;i++){
+ const path=cleavageContour(132,95,i/100,18)
+ const coords=path.match(/-?\d+(?:\.\d+)?/g)!.map(Number)
+ assert.equal(coords.length,50)
+ for(let k=0;k<24;k++)assert(Math.abs(coords[k]+coords[k+24])<.001)
+}
+for(const open of [0,.25,.5,.75,1])for(let angle=0;angle<=360;angle+=5)for(let i=0;i<16;i++){
+ const a=dnaPoint(i,0,16,angle,open),b=dnaPoint(i,1,16,angle,open)
+ assert(Math.abs(a.x+b.x-370)<1e-8&&a.y===b.y&&a.z===-b.z)
+ if(angle===360)assert(Math.abs(a.x-dnaPoint(i,0,16,0,open).x)<1e-8)
+}
+for(let a=0;a<=2;a++)for(let b=0;b<=2;b++)for(let i=0;i<4;i++){
+ const base={...cross,a,b},frame=demonstrationFrame(base,demonstrationTarget(base)!,(i+.5)/4)
+ assert(render(frame,"pair").includes('data-gamete-pair="'+i+'"'))
+ assert.deepEqual(frame.inheritanceLab,base.inheritanceLab)
+}
+console.log("[biology-motion] leaf + chloroplast, mirrored cleavage, periodic DNA, 36 gamete paths, continuous playback")
