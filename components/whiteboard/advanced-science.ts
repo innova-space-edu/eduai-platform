@@ -63,7 +63,7 @@ export function normalizeLabNotes(value:unknown):LabNotes|undefined{
 }
 
 export function neutralization(acid:number,va:number,base:number,vb:number){
- const excess=(acid*va-base*vb)/(va+vb)
+ const excess=vb===acid*va/base?0:(acid*va-base*vb)/(va+vb)
  const hydrogen=(excess>=0?excess+Math.hypot(excess,2e-7):4e-14/(Math.hypot(excess,2e-7)-excess))/2
  return {ph:-Math.log10(hydrogen),equivalence:acid*va/base}
 }

@@ -1128,3 +1128,16 @@ const benchModel=scienceTemplates.find(([k])=>k==="lab-bench")![2]
 assert.deepEqual(normalizeMath({...benchModel,bench:[0,-1,2,"3",9]})?.bench,[0,2,9])
 assert.deepEqual(chemAction(chemAction(benchModel,"r1"),"filter").bench,[0,2,9])
 assert.equal(chemAction({...benchModel,c:400},"pour").bench,undefined)
+
+const titrationModel=scienceTemplates.find(([k])=>k==="neutralization")![2]
+for(const base of [.03,.07,.09,.01]){
+ const m={...titrationModel,a:.1,b:25,c:base}
+ const volume=neutralization(m.a,m.b,m.c,0).equivalence
+ const saved=normalizeMath(chemAction(m,"d"+volume))!
+ const restored=normalizeMath(JSON.parse(JSON.stringify(saved)))!
+ assert.equal(restored.d,Math.min(volume,100))
+ const {ph}=neutralization(m.a,m.b,m.c,restored.d)
+ if(volume<=100)assert.equal(ph,7)
+ else assert(ph<7)
+}
+assert.equal(normalizeMath({...titrationModel,c:.03,d:83.333})!.d,83.33)

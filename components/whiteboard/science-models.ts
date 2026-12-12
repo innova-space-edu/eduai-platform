@@ -33,6 +33,11 @@ export function normalizeScience(kind:string,input:Partial<Record<Key,number>>&{
  const def=scienceDefinition(kind);if(!def)return null
  const out={a:0,b:0,c:0,d:0}
  for(const p of def.parameters){const v=input[p.key];const n=typeof v==="number"&&Number.isFinite(v)?v:p.initial;out[p.key]=Number((Math.max(p.min,Math.min(p.max,Math.round((n-p.min)/p.step)*p.step+p.min))).toFixed(6))}
+ // Preserve the exact equivalence point across save/load without changing manual slider steps.
+ if(kind==="neutralization"){
+  const equivalence=out.a*out.b/out.c
+  if(input.d===equivalence&&equivalence<=100)out.d=equivalence
+ }
  if(kind==="skeleton"&&out.b===32&&input.bioStyle==="schematic")out.b=1
  if(kind==="cell")out.b=Math.min(imageCellMax({...out,bioStyle:input.bioStyle}),out.b)
  if(kind==="lab-transfer")Object.assign(out,normalizeTransfer(out.a,out.b))
