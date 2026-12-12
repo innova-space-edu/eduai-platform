@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client"
 import PrivacyConsentPanel, { EMPTY_OPTIONAL_PRIVACY_CHOICES, PRIVACY_TERMS_VERSION,
   type OptionalPrivacyChoices } from "@/components/legal/PrivacyConsentPanel"
 import LegalFooter from "@/components/legal/LegalFooter"
+import LegalAdminHeader from "@/components/admin/LegalAdminHeader"
 
 export default function FirstConsentPage() {
   const router = useRouter()
@@ -18,23 +19,23 @@ export default function FirstConsentPage() {
   const [optionalChoices,setOptionalChoices] = useState<OptionalPrivacyChoices>({...EMPTY_OPTIONAL_PRIVACY_CHOICES})
   const [minor,setMinor] = useState(true)
   const [adminReturn,setAdminReturn] = useState(false)
+  const [acceptedAt,setAcceptedAt] = useState<string|null>(null)
   const [alreadyAccepted,setAlreadyAccepted] = useState(false)
   const [statusReady,setStatusReady] = useState(false)
 
   useEffect(()=>{
     let active=true
     const check = async () => {
-      const supabase=createClient()
-      const { data:{ user }, error: authError }=await supabase.auth.getUser()
-      if (!user || authError) {router.replace("/login");return}
       try{
         const res=await fetch("/api/privacy/self",{cache:"no-store"})
+        if(res.status===401){if(active)router.replace("/login");return}
         const status=await res.json()
         if(!active)return
         if(!res.ok)throw Error(status.error||"No fue posible verificar el consentimiento anterior.")
         const isAdmin=status.isAdmin===true
         const isMinor=status.minorRestricted===true
         setMinor(isMinor)
+        setAcceptedAt(status.acceptedAt||null)
         setAdminReturn(isAdmin&&(isMinor||new URLSearchParams(window.location.search).get("return")==="admin"))
         setOptionalChoices({...EMPTY_OPTIONAL_PRIVACY_CHOICES,...status.choices})
         setStatusReady(true)
@@ -80,14 +81,14 @@ export default function FirstConsentPage() {
   }
 
   return <main className="min-h-screen bg-app px-4 py-8 text-main">
-    <div className="mx-auto max-w-xl space-y-5">
-      <h1 className="text-2xl font-bold">Condiciones y preferencias de privacidad</h1>
+    <div className={"mx-auto space-y-4 "+(adminReturn?"max-w-4xl":"max-w-xl")}>
+      {adminReturn?<LegalAdminHeader current="self" title="Mis condiciones y privacidad" description="Estado de aceptación y preferencias de tu propia cuenta administrativa."/>:<h1 className="text-2xl font-bold">Condiciones y preferencias de privacidad</h1>}
       <p className="text-sm text-sub">
         Este formulario se solicita una sola vez por versión vigente. Tus preferencias opcionales
         se guardarán en tu cuenta y podrás modificarlas después desde Configuración del perfil.
         Una nueva sesión no cambia tus decisiones ni la fecha de aceptación.
       </p>
-      {loading?<p>Cargando preferencias…</p>:alreadyAccepted?<div className="space-y-3 rounded-xl border border-emerald-300 p-4"><p className="font-semibold text-emerald-700">Tu cuenta tiene las condiciones vigentes registradas.</p><Link href="/admin" className="block text-sm text-blue-600 underline">Volver a Administración</Link><Link href="/profile/settings" className="block text-sm text-blue-600 underline">Consultar preferencias e historial</Link></div>:<form onSubmit={saveConsent} className="space-y-4">
+      {loading?<p>Cargando preferencias…</p>:alreadyAccepted?<section className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-900"><p className="font-semibold text-emerald-700">Condiciones vigentes registradas</p><dl className="divide-y divide-slate-100 text-sm">{[["Versión",PRIVACY_TERMS_VERSION],["Fecha de aceptación",acceptedAt?new Date(acceptedAt).toLocaleString("es-CL",{timeZone:"America/Santiago"}):"No consta"],["Generación con IA",optionalChoices.ai_generation?"Sí":"No"],["Documentos",optionalChoices.ai_documents?"Sí":"No"],["Voz",optionalChoices.ai_voice?"Sí":"No"],["Analítica opcional",optionalChoices.optional_analytics?"Sí":"No"]].map(([label,value])=><div key={label} className="flex justify-between gap-3 py-2"><dt>{label}</dt><dd className="font-medium">{value}</dd></div>)}</dl><Link href="/profile/settings" className="inline-flex rounded-lg bg-violet-700 px-3 py-2 text-sm font-medium text-white">Consultar preferencias e historial</Link></section>:<form onSubmit={saveConsent} className="space-y-4">
         <PrivacyConsentPanel
           acceptedTerms={acceptedTerms} onAcceptedTerms={setAcceptedTerms}
           acknowledgedDataWarning={acknowledgedDataWarning}

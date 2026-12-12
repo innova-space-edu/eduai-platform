@@ -17,7 +17,7 @@ const stubs={
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
  "@/lib/supabase/client":'export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:"fixture",email:"admin@example.test"}}})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{email:"admin@example.test"},error:null})})})})}}'
 }
-const source='import React from "react";import {createRoot} from "react-dom/client";import Admin from "./app/admin/page";createRoot(document.getElementById("root")).render(<Admin/>);'
+const source="import React from \"react\";import {createRoot} from \"react-dom/client\";import Admin from \"./app/admin/page\";import Family from \"./app/admin/autorizaciones-familiares/page\";import Privacy from \"./app/admin/actas-privacidad/page\";import Acts from \"./app/admin/actas-familiares/page\";import Exports from \"./app/admin/registros/page\";import Consent from \"./app/consentimiento/page\";const pages={\"/admin/autorizaciones-familiares\":Family,\"/admin/actas-privacidad\":Privacy,\"/admin/actas-familiares\":Acts,\"/admin/registros\":Exports,\"/consentimiento\":Consent};const Page=pages[location.pathname]||Admin;createRoot(document.getElementById(\"root\")).render(<Page/>);"
 const bundle=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"admin-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},plugins:[{name:"mock-admin-transport",setup(b){b.onResolve({filter:/.*/},a=>Object.hasOwn(stubs,a.path)?{path:a.path,namespace:"fixture"}:undefined);b.onLoad({filter:/.*/,namespace:"fixture"},a=>({contents:stubs[a.path],loader:"tsx",resolveDir:process.cwd()}))}}]})
 const css=(await postcss([tailwind({base:process.cwd(),optimize:false})]).process(readFileSync("app/globals.css","utf8"),{from:resolve("app/globals.css")})).css
 const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
@@ -28,16 +28,21 @@ const user={id:"user-test",name:"Cuenta de prueba",email:"fixture@example.test",
 let report={id:"ticket-test",subject:"Reporte de prueba",description:"Solicitud de prueba",category:"problema",status:"abierto",user_name:"Usuario de prueba",user_email:"fixture@example.test",created_at:"2026-12-11T12:00:00Z",admin_reply:null}
 const posts=[]
 let analyticsCalls=0
+let releaseAnalytics=null, holdAnalytics=false, markAnalyticsStarted=null
 const server=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost")
  if(url.pathname==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].text)}
  if(url.pathname==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css)}
  if(url.pathname==="/api/admin/edu-claw/overview"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({checkedAt:"2026-12-12T12:00:00Z",monitor:"fixture",incidents:[],tasks:[],providers:[],counts:{open:0,acknowledged:0,high:0,pendingTasks:0},limitations:[],completeSystemAudit:false}))}
+ if(url.pathname==="/api/privacy/self"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({accepted:true,isAdmin:true,minorRestricted:false,acceptedAt:"2026-12-01T12:00:00Z",choices:{ai_generation:true,ai_documents:false,ai_voice:false,optional_analytics:false}}))}
+ if(url.pathname==="/api/family-consent/admin"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({requests:[{id:"family-1",student_name_declared:"Estudiante prueba",guardian_full_name:"Adulto prueba",guardian_email:"fixture@example.test",guardian_relationship:"Tutor",institution_name:"Institución prueba",status:"submitted",submitted_at:"2026-12-01T12:00:00Z",decisions:{platform_access:true}}],statistics:{totals:{accessYes:1,accessNo:0,pendingReview:1,approved:0,awaitingResponse:0,answered:1},byPurpose:[{key:"platform_access",title:"Ingreso",yes:1,no:0}]},statisticsComplete:true}))}
+ if(url.pathname==="/api/admin/actas-privacidad"){res.setHeader("Content-Type","application/json");const before=url.searchParams.get("before");return res.end(JSON.stringify({acts:[{folio:before?"ACTA-PRIV-1":"ACTA-PRIV-2",accountId:"fixture",name:"Titular prueba",email:"fixture@example.test",version:"v1",date:"2026-12-01T12:00:00Z",origin:"signup_declarations",choices:{ai_generation:true}}],next:before?null:"2"}))}
+ if(url.pathname==="/api/admin/actas-familiares"){res.setHeader("Content-Type","application/json");const n=Number(url.searchParams.get("page"));return res.end(JSON.stringify({acts:[{request_id:"req-"+n,folio:"ACTA-FAM-"+n,student_name:"Estudiante prueba",guardian_name:"Adulto prueba",guardian_relationship:"Tutor",institution_name:"Institución prueba",reviewer_name:"Administrador prueba",approved_at:"2026-12-01T12:00:00Z",archived_at:"2026-12-01T12:00:00Z",identity_verified_at:"2026-12-01T12:00:00Z",legal_capacity_verified_at:"2026-12-01T12:00:00Z",verified_method:"manual_institution",evidence_reference:"REF-TEST",document_version:"v1",authorization_status:"approved",revoked_at:null,decisions:{platform_access:true}}],hasMore:n===1}))}
  if(url.pathname==="/api/admin"){
   res.setHeader("Content-Type","application/json")
   if(req.method==="POST"){let raw="";for await(const part of req)raw+=part;const data=JSON.parse(raw);posts.push(data);report={...report,status:data.status||data.newStatus||report.status,admin_reply:data.reply||report.admin_reply};return res.end(JSON.stringify({success:true}))}
   const action=url.searchParams.get("action")
-  if(action==="analytics"){analyticsCalls++;return res.end(JSON.stringify(analytics))}
+  if(action==="analytics"){analyticsCalls++;if(holdAnalytics)await new Promise(resolve=>{releaseAnalytics=resolve;markAnalyticsStarted?.()});return res.end(JSON.stringify(analytics))}
   if(action==="stats")return res.end(JSON.stringify(stats))
   if(action==="traffic")return res.end(JSON.stringify(traffic))
   if(action==="users"){const items=url.searchParams.get("search")==="nadie"?[]:[user];return res.end(JSON.stringify({users:items,total:items.length}))}
@@ -60,7 +65,16 @@ try{
  const noOverflow=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"page overflow")
  for(const width of [1440,390]){
   await page.setViewport({width,height:900})
-  await page.goto(base,{waitUntil:"networkidle0"})
+  holdAnalytics=true
+  const analyticsStarted=new Promise(resolve=>{markAnalyticsStarted=resolve})
+  await page.goto(base,{waitUntil:"domcontentloaded"})
+  await text("Consultando actividad…")
+  await page.waitForFunction(()=>document.querySelector("main")?.textContent.includes("100"))
+  await analyticsStarted
+  assert.ok(releaseAnalytics,"analytics must still be pending when traffic renders")
+  holdAnalytics=false
+  releaseAnalytics();releaseAnalytics=null;markAnalyticsStarted=null
+  await text("Planificador MINEDUC")
   await text("EduAI — Innova Space Education")
   await text("Vistas web · 7 días")
   await page.waitForFunction(()=>document.querySelector("main").textContent.includes("100"))
@@ -108,7 +122,23 @@ try{
   await page.waitForFunction(()=>document.querySelector('[aria-label="Cambiar estado"]')?.value==="cerrado")
   assert.equal(posts.at(-1).action,"update_report_status")
   report={...report,status:"abierto",admin_reply:null}
+  // Actual legal components with mock records, no production changes.
+  for(const [path,title] of [["/consentimiento?return=admin","Condiciones vigentes registradas"],["/admin/autorizaciones-familiares","Estudiante prueba"],["/admin/actas-privacidad","ACTA-PRIV-2"],["/admin/actas-familiares","ACTA-FAM-1"],["/admin/registros","Excel completo"]]){
+    await page.goto(base+path,{waitUntil:"networkidle0"})
+    await text(title)
+    await page.waitForSelector('nav[aria-label="Privacidad y autorizaciones"] [aria-current="page"]')
+    assert.equal(await page.evaluate(()=>document.querySelectorAll('nav[aria-label="Privacidad y autorizaciones"] [aria-current="page"]').length),1)
+    await noOverflow()
+    if(path.includes("autorizaciones-familiares")){
+      await page.evaluate(()=>[...document.querySelectorAll("summary")].find(e=>e.textContent.includes("Estudiante prueba")).click())
+      await page.waitForFunction(()=>[...document.querySelectorAll("button")].some(b=>b.textContent.includes("Aprobar y habilitar acceso")&&b.disabled))
+    }
+    if(path.includes("actas-privacidad")){await click("Cargar actas anteriores");await text("ACTA-PRIV-1")}
+    if(path.includes("actas-familiares")){await click("Cargar más actas");await text("ACTA-FAM-2")}
+    await noOverflow()
+    await page.screenshot({path:join(folder,"legal-"+path.split("/").at(-1).split("?")[0]+"-"+width+".png")})
+  }
  }
  assert.deepEqual(errors,[])
  console.log("PASS compact admin: real component, one navigation, live metrics, users search, support filter/reply/status, desktop/mobile overflow")
-}finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}
+}finally{if(releaseAnalytics)releaseAnalytics();if(browser)await browser.close();await new Promise(r=>server.close(r))}
