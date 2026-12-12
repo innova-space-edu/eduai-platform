@@ -1,4 +1,5 @@
-import {cardiacCycle} from "./cardiorespiratory"
+import {cardiacGeometry} from "./cardiac-geometry"
+import {cardiacCycle,respiratoryCycle} from "./cardiorespiratory"
 import {nucleicPoints} from "./nucleic-acids"
 import { isDivision,divisionPoints } from "./division-timeline"
 import { skeletalImageMode,skeletalPoints } from "./skeletal-image-atlas"
@@ -50,6 +51,12 @@ const lung:Entry[]=[
 ["capillary","Capilar pulmonar","Recibe oxígeno y libera dióxido de carbono.","El gradiente de presión parcial dirige la difusión.",454,221],
 ["oxygen","Oxígeno (O₂)","Difunde desde el alvéolo hacia la sangre.","Se transporta principalmente unido a hemoglobina.",475,179],
 ["carbon","Dióxido de carbono (CO₂)","Difunde de la sangre hacia el alvéolo.","Luego se elimina por la espiración.",420,180]]
+export const lungMacro=(m:MathModel)=>m.lungFocus?["alveolus","capillary","oxygen","carbon"].includes(m.lungFocus):m.lungView==="sacs"
+export function lungPoints(m:MathModel){
+ const v=respiratoryCycle(m.c,m.b,m.a).volume
+ const positions=[[166,89],[195,132],[93,198+v*7],[260,179],[166,258+v*27],[442,146],[473,222],[410,186],[478,186]]
+ return make(lung).map((p,i)=>({...p,x:positions[i][0],y:positions[i][1]}))
+}
 const neuron:Entry[]=[
 ["dendrites","Dendritas","Reciben señales de otras células.","Integran señales excitadoras e inhibidoras con el soma.",49,125],
 ["soma","Soma","Contiene organelos y mantiene el metabolismo neuronal.","Integra entradas sinápticas.",72,164],
@@ -105,6 +112,7 @@ const data:Record<string,Entry[]>={
 }
 const guide=(points:BioPoint[])=>points.map((point,i)=>({...point,guide:true,x:28+i*24,y:55}))
 export function biologyPoints(m:MathModel):BioPoint[]{
+ if(m.type==="lung"&&m.bioStyle!=="schematic")return lungMacro(m)?lungPoints(m).slice(5):lungPoints(m)
  if(m.type==="heart"&&m.bioStyle!=="schematic"){
   const cut=cardiacReveal(m)
   return heartLandmarks(m).filter(p=>cut>.55?p.id!=="coronary":!["mitral","tricuspid","pulmonary","aortic","septum"].includes(p.id))
@@ -127,6 +135,10 @@ export function biologyPoints(m:MathModel):BioPoint[]{
  }
  const entries=data[m.type];if(!entries)return []
  let result=make(entries)
+ if(m.type==="heart-space"&&m.bioStyle!=="schematic"){
+  const {centers,project}=cardiacGeometry(m)
+  return result.filter(p=>centers[p.id]).map(p=>({...p,...project(centers[p.id])}))
+ }
  if(m.type==="cell-space"&&m.bioStyle!=="schematic"){
   const ids=["nucleus","mitochondrion","er","golgi","ribosome","membrane","cytoplasm",...(m.a===1?["chloroplast","vacuole","wall"]:[])]
   const extra=cellPartsFor(m)

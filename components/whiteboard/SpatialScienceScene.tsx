@@ -1,3 +1,4 @@
+import { SpatialHeart } from "./SpatialHeart"
 import { SceneText } from "./model-visuals"
 import React from "react"
 import { cellBodies,heartBodies,ellipsoidMesh,project3,crystalSites,transferState } from "./spatial-science"
@@ -22,6 +23,7 @@ export function SpatialScienceScene({model:m}:{model:MathModel}){
   {[...points].sort((p,q)=>p.z-q.z).map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r={p.element==="Na"?9:15} fill={p.element==="Cl"?"#22c55e":p.element==="Na"?"#6366f1":p.element==="Cs"?"#f59e0b":"#60a5fa"} stroke="#475569"/><circle cx={p.x-4} cy={p.y-4} r={3.5} fill="white" opacity=".55"/>{label(p.element,p.x,p.y+3,8,"#fff")}</g>)}
   {label(a===1?"Na⁺ / Cl⁻":a===2?"Cs⁺ / Cl⁻":"Átomos equivalentes",460,195,12)}{label("Geometría idealizada · no tamaños iónicos reales",280,338,11)}</g>
  }
+ if(m.type==="heart-space"&&m.bioStyle!=="schematic")return <SpatialHeart m={m}/>
  const cell=m.type==="cell-space",plant=cell&&a===1,bodies=cell?cellBodies(plant,d):heartBodies(a===1,d),faces=bodies.flatMap(body=>ellipsoidMesh(body,b,c,m.bioStyle==="schematic"?8:m.bioStyle==="realistic"?12:14,m.bioStyle==="schematic"?12:m.bioStyle==="realistic"?18:22)).sort((p,q)=>p.depth-q.depth)
  // Show the cell envelope as a wireframe, leaving organelles visible from every direction.
  const wire=Array.from({length:3},(_,axis)=>Array.from({length:49},(_,i)=>{const t=2*Math.PI*i/48,p:[number,number,number]=axis===0?[0,1.28*Math.cos(t),1.08*Math.sin(t)]:axis===1?[1.48*Math.cos(t),0,1.08*Math.sin(t)]:[1.48*Math.cos(t),1.28*Math.sin(t),0];const q=project3(p,b,c);return (i?"L":"M")+q.x+" "+q.y}).join(" "))

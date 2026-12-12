@@ -1087,3 +1087,29 @@ console.log("[meiosis] 2002 marker views, both exchanged tips retained through b
  }
 }
 console.log("[heart] vertical reveal, 14 landmarks and four circulatory states")
+
+{
+ const lungs=scienceTemplates.find(([k])=>k==="lung")![2]
+ const target=demonstrationTarget(lungs)!
+ for(const c of [.25,.75]){
+  const html=render({...lungs,c,lungView:"tree"},"bronchi-"+c)
+  assert(html.includes('data-air-direction="'+(c<.5?"in":"out")+'"'))
+  assert(html.includes('data-gas="oxygen-to-blood"')&&html.includes('data-gas="carbon-to-air"'))
+  assert(render({...lungs,c,lungView:"sacs"},"alveoli").includes('data-alveolar-exchange="true"'))
+ }
+ assert.equal(biologyPlaybackFrame(lungs,target,0,15000,1).lungReveal,0)
+ assert.equal(biologyPlaybackFrame(lungs,target,3500,15000,1).lungReveal,1)
+ assert.equal(biologyPoints(lungs).length,9)
+ assert.equal(biologyPoints({...lungs,lungView:"sacs"}).length,4)
+ const heart=scienceTemplates.find(([k])=>k==="heart-space")![2]
+ for(const a of [0,1])for(const b of [-180,-90,0,25,90,180])for(const c of [-75,0,75]){
+  const model={...heart,a,b,c,d:.7}
+  const points=biologyPoints(model)
+  assert.equal(points.length,8)
+  assert(points.every(p=>p.x>0&&p.x<395&&p.y>30&&p.y<295))
+  const html=render(model,"heart-rotation")
+  assert.equal((html.match(/data-spatial-chamber=/g)||[]).length,4)
+  assert(!/NaN|Infinity/.test(geometryMarkup(html)))
+ }
+}
+console.log("[pulmonary-spatial] bidirectional ventilation, gas exchange and 36 spatial views")
