@@ -7,7 +7,7 @@ import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
-import { exportPlanningPdf } from "@/lib/planning-pdf"
+import { exportCleanClassPlanningPdf } from "@/lib/clean-class-planning-pdf"
 import { exportSchoolPlanningPdf, type SchoolPlanningPdfMeta } from "@/lib/school-planning-pdf"
 import SchoolPlanningPreview from "@/components/educador/SchoolPlanningPreview"
 import ParvulariaPlanningPreview from "@/components/educador/ParvulariaPlanningPreview"
@@ -29,6 +29,8 @@ import {
   buildSchoolWeekPlan,
   getSchoolPlanningPeriodLabel,
   isSchoolPlanningMacro,
+  isShortSchoolChronogram,
+  buildShortSchoolChronogram,
   schoolPlanningMonthLabel,
   type SchoolPlanningWeek,
 } from "@/lib/school-planning-template"
@@ -219,6 +221,8 @@ export default function PlannerPage() {
   const isBasicaMedia = config.nivel === "basica" || config.nivel === "media"
   const isParvularia = config.nivel === "parvularia"
   const institutionalMacro = isBasicaMedia && isSchoolPlanningMacro(config.tiempoPlanificacion)
+  const shortChronogram = isBasicaMedia && isShortSchoolChronogram(config.tiempoPlanificacion)
+  const institutionalOutput = institutionalMacro || shortChronogram
   const units = useMemo(() => getPlannerUnits(curricularState), [curricularState])
   const oaOptions = useMemo(() => getPlannerOAOptions(curricularState, config.unidadId || undefined), [curricularState, config.unidadId, institutionalMacro])
   const parvulariaNucleos = useMemo(
@@ -257,6 +261,7 @@ export default function PlannerPage() {
   const dateEnd = config.tiempoPlanificacion==="diaria" ? dateStart : isParvularia ? config.fechaFinParvularia : config.fechaFinPlanificacion
   const availableDates = useMemo(()=>planningDates(dateStart,dateEnd,config.tiempoPlanificacion,{region:config.regionCalendario,commune:config.ciudad,jec:config.jecCalendario,school:isParvularia?undefined:true}),[dateStart,dateEnd,config.tiempoPlanificacion,config.regionCalendario,config.ciudad,config.jecCalendario,isParvularia])
   const sessionDates=useMemo(()=>!isParvularia&&!institutionalMacro?buildLessonSchedule(availableDates,config.sesiones,config.sessionDates):[],[availableDates,config.sesiones,config.sessionDates,isParvularia,institutionalMacro])
+  const outputWeeks = useMemo(()=>shortChronogram?buildShortSchoolChronogram(sessionDates,config.selectedOAIds,config.unidadId):config.weeklyOAPlan,[shortChronogram,sessionDates,config.selectedOAIds,config.unidadId,config.weeklyOAPlan])
   const normalizeSearch=(v:string)=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
   const filteredOA=oaOptions.filter(o=>(!onlySelectedOA||config.selectedOAIds.includes(o.id))&&normalizeSearch(`${o.codigoOficial||o.id} ${o.texto}`).includes(normalizeSearch(oaQuery.trim())))
   const periodLabel = getSchoolPlanningPeriodLabel(config.tiempoPlanificacion, config.periodoId, config.mes)
@@ -523,6 +528,7 @@ export default function PlannerPage() {
     setStatus("")
     if (target >= 2 && (!config.curso || !config.asignatura)) return setStatus("Completa el nivel, curso y asignatura.")
     if (target >= 3 && selectedOA.length === 0) return setStatus("Selecciona al menos un Objetivo de Aprendizaje.")
+    if (target >= 2 && isBasicaMedia && !config.profesor.trim()) return setStatus("Completa el nombre del docente.")
     if (target >= 2 && institutionalMacro && (!config.profesor.trim() || !config.horasSemanales.trim())) return setStatus("Completa profesor/a y horas semanales para el formato institucional.")
     if (target >= 2 && isParvularia && (!config.educadoraParvularia.trim() || !config.asistentesParvularia.trim() || !config.fechaInicioParvularia)) return setStatus("Completa educadora de párvulos, asistentes y fecha de inicio.")
     if (target >= 2 && isParvularia && config.tiempoPlanificacion !== "diaria" && !config.fechaFinParvularia) return setStatus("Completa la fecha de término del período.")
@@ -552,10 +558,10 @@ export default function PlannerPage() {
         "Prioriza el contexto de la educadora y el juego; no distribuyas por horas ni minutos.",
       ].join("\n")
     }
-    if (institutionalMacro) {
+    if (institutionalOutput) {
       return [
         `Genera el cronograma institucional ${periodLabel} para ${config.curso}, ${config.asignatura}.`,
-        `Año: ${config.anioPlanificacion}. Profesor/a: ${config.profesor}. Horas: ${config.horasSemanales}.`,
+        `Año: ${shortChronogram?dateStart.slice(0,4):config.anioPlanificacion}. Profesor/a: ${config.profesor}. Horas: ${shortChronogram?config.sesiones+" sesiones de "+config.duracionMinutos+" min":config.horasSemanales}.`,
         `Tipo de planificación: ${mode.label}. Respeta este enfoque en la progresión semanal sin alterar las cuatro columnas del formato institucional.`,
         "Usa exactamente la distribución semanal indicada. Para cada semana incluye todos los OA asignados, indicadores de evaluación observables y objetivos/actividades de clase coherentes con esos OA.",
         "No uses inicio-desarrollo-cierre ni minutos. La salida debe ser la tabla institucional de cuatro columnas requerida para exportar el PDF del colegio.",
@@ -568,7 +574,7 @@ export default function PlannerPage() {
       `Debe usar los OA seleccionados y organizar ${config.sesiones} sesión(es) de ${config.duracionMinutos} minutos.`,
       config.contexto.trim() ? `Contexto del docente: ${config.contexto.trim()}` : "Propón un contexto pertinente y aplicable al aula chilena.",
       config.parvulariaHeterogenea ? `Sala heterogénea: ${config.curso} con ${config.parvulariaSegundoCurso}. Motivo: ${config.parvulariaMotivoFusion || "organización pedagógica"}.` : "",
-      "Incluye propósito u objetivo, inicio, desarrollo, cierre, evaluación, evidencias, recursos, mediación y adecuaciones.",
+      "Usa únicamente el esquema JSON de planificación diaria: indicadores, objetivo de clase, introducción, desarrollo, finalización, ticket y adaptación NEE. El servidor añade los datos y OA oficiales.",
     ].filter(Boolean).join("\n")
   }
   async function send(text: string, refinementMode = false) {
@@ -696,7 +702,7 @@ export default function PlannerPage() {
     if (!userId || !content.trim()) return null
     return {
       user_id: userId, title: title(), course: config.curso, subject: config.asignatura, unit: config.unidadId || "", planning_text: content,
-      planning_json: { ...config, mes: effectiveMonth, sessionDates, plannerContractVersion: 3, _eduaiReuse: latest?.learning || null, webSources: latest?.webSources || [], plan_mode: planMode, title: title(), content, created_at: new Date().toISOString(), folder_organization: folderOrganization() },
+      planning_json: { ...config, ...(shortChronogram?{weeklyOAPlan:outputWeeks,anioPlanificacion:Number(dateStart.slice(0,4)),horasSemanales:config.sesiones+" sesiones de "+config.duracionMinutos+" min"}:{}), mes: effectiveMonth, sessionDates, plannerContractVersion: 3, _eduaiReuse: latest?.learning || null, webSources: latest?.webSources || [], plan_mode: planMode, title: title(), content, created_at: new Date().toISOString(), folder_organization: folderOrganization() },
       nivel: config.nivel, curso: config.curso, asignatura: config.asignatura, contexto: config.contexto, mes: effectiveMonth,
       unidad_id: config.unidadId, selected_oa_ids: config.selectedOAIds, selected_oat_ids: config.selectedOATIds,
       tiempo_planificacion: config.tiempoPlanificacion, sesiones: config.sesiones, duracion_minutos: config.duracionMinutos, content,
@@ -733,17 +739,17 @@ export default function PlannerPage() {
   async function saveAndEdit() { await persistPlanning(true) }
   function institutionalMeta(): SchoolPlanningPdfMeta {
     return {
-      year: config.anioPlanificacion,
+      year: shortChronogram?Number(dateStart.slice(0,4)):config.anioPlanificacion,
       periodLabel,
       professor: config.profesor,
       subject: config.asignatura,
-      hours: config.horasSemanales,
+      hours: shortChronogram?config.sesiones+" sesiones de "+config.duracionMinutos+" min":config.horasSemanales,
       course: config.curso,
       establishment: config.establecimiento,
       city: config.ciudad,
       baseCurricular: `Base curricular utilizada: ${config.asignatura} ${config.curso}, Currículum Nacional MINEDUC. Planificación organizada para ${periodLabel.toLowerCase()} con los OA seleccionados.`,
-      schedule: config.weeklyOAPlan.map((week) => ({ month: week.month, week: week.week, dates: week.dates })),
-      oaByWeek: config.weeklyOAPlan.map((week) => ({
+      schedule: outputWeeks.map((week) => ({ month: week.month, week: week.week, dates: week.dates })),
+      oaByWeek: outputWeeks.map((week) => ({
         oas: week.oaIds
           .map((id) => oaOptions.find((oa) => oa.id === id))
           .filter(Boolean)
@@ -758,10 +764,10 @@ export default function PlannerPage() {
     try {
       if (isParvularia) {
         await exportParvulariaPlanningPdf(latest.content)
-      } else if (institutionalMacro) {
+      } else if (institutionalOutput) {
         await exportSchoolPlanningPdf(institutionalMeta(), latest.content)
       } else {
-        await exportPlanningPdf({ title: title(), subtitle: "Planificación generada por EduAI", curso: config.curso, asignatura: config.asignatura, nivel: config.nivel, mes: effectiveMonth, horizonte: config.tiempoPlanificacion, sesiones: config.sesiones, duracionMinutos: config.duracionMinutos, fechaCreacion: new Date().toLocaleString("es-CL"), contexto: config.contexto, designTemplateId: config.nivel === "parvularia" ? "eduai-canva-classroom" : "presenton-pro-slides" }, latest.content)
+        await exportCleanClassPlanningPdf(latest.content)
       }
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "No fue posible exportar el PDF.")
@@ -807,6 +813,7 @@ export default function PlannerPage() {
           {config.tiempoPlanificacion !== "diaria" ? <div><Label required>Fecha de término (automática)</Label><input type="date" min={config.fechaInicioParvularia || undefined} value={config.fechaFinParvularia} onChange={(e) => setConfig((p) => ({ ...p, fechaFinParvularia: e.target.value }))} className={inputClass} /><p className="mt-1 text-xs text-slate-600">Puedes corregirla manualmente si el calendario institucional lo requiere.</p></div> : <div><Label>Período</Label><div className="rounded-xl border-2 border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-700">Jornada del día seleccionado · sin horas pedagógicas</div></div>}
         </div>
       </div>}
+      {isBasicaMedia&&!institutionalMacro&&<div><Label required>Profesor/a</Label><input aria-label="Profesor o profesora" value={config.profesor} onChange={e=>setConfig(p=>({...p,profesor:e.target.value}))} placeholder="Nombre del docente" className={inputClass}/>{shortChronogram&&<p className="mt-2 text-xs text-slate-600">El documento utiliza el cronograma institucional de cuatro columnas con las fechas seleccionadas.</p>}</div>}
       {institutionalMacro && <div className="rounded-2xl border-2 border-violet-300 bg-violet-50 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-black text-violet-950">Formato institucional Básica–Media</p><p className="mt-1 text-sm text-violet-900">El PDF se generará en A4 horizontal con el cronograma del Colegio Providencia: semana/fecha, OA, indicadores de evaluación y objetivo de la clase.</p></div><span className="rounded-full bg-white px-3 py-1 text-xs font-black text-violet-800 ring-1 ring-violet-300">{periodLabel}</span></div>
         <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -976,7 +983,7 @@ export default function PlannerPage() {
     </div>
   )
 
-  const result = latest && <div className="space-y-4"><div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald-700 bg-emerald-50 p-4"><div><p className="text-xs font-black uppercase text-emerald-800">Planificación generada</p><p className="mt-1 font-black">{isParvularia ? `Educación Parvularia · ${config.curso}` : `${mode.label} · ${config.curso}`}</p></div><div className="flex flex-wrap gap-2"><button onClick={editPlanning} className="rounded-xl border-2 border-slate-700 bg-white px-3 py-2 text-xs font-black">← Editar datos</button>{isParvularia && <button onClick={saveAndEdit} disabled={saving} className="rounded-xl border-2 border-sky-700 bg-sky-700 px-3 py-2 text-xs font-black text-white disabled:opacity-50">{saving ? "Abriendo editor…" : "✏️ Editar planificación"}</button>}{!isParvularia && <button onClick={copy} className="rounded-xl border-2 border-blue-700 bg-white px-3 py-2 text-xs font-black text-blue-800">{copied ? "✓ Copiado" : "📋 Copiar"}</button>}<button onClick={save} disabled={saving} className="rounded-xl border-2 border-emerald-700 bg-white px-3 py-2 text-xs font-black text-emerald-800">{saving ? "Guardando…" : "💾 Guardar"}</button><button onClick={exportPdf} disabled={exporting} className="rounded-xl border-2 border-amber-700 bg-white px-3 py-2 text-xs font-black text-amber-800">{exporting ? "Exportando…" : "📄 Exportar PDF"}</button></div></div><article className="rounded-3xl border-2 border-slate-300 bg-white p-5 md:p-8">{isParvularia ? <ParvulariaPlanningPreview content={latest.content} /> : institutionalMacro ? <SchoolPlanningPreview meta={institutionalMeta()} content={latest.content} /> : <div className="prose prose-slate max-w-none text-sm prose-table:text-xs prose-th:p-3 prose-td:border prose-td:border-slate-300 prose-td:p-3 prose-h2:text-emerald-800 prose-h3:text-indigo-800 prose-th:bg-slate-100"><ReactMarkdown remarkPlugins={[remarkGfm]}>{latest.content}</ReactMarkdown></div>}{Boolean(latest.webSources?.length) && <div className="mt-5 border-t pt-4"><p className="text-sm font-bold">Fuentes web de inspiración</p><ul className="mt-2 space-y-1 text-xs">{latest.webSources?.filter((source) => source.uri.startsWith("https://")).map((source) => <li key={source.uri}><a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{source.title}</a></li>)}</ul></div>}{latest.provider && <p className="mt-6 border-t pt-3 text-xs text-slate-500">Generado mediante {latest.provider}</p>}<TrainingFeedback answer={latest.content} prompt={messages.slice(0,messages.indexOf(latest)).reverse().find(m=>m.role==="user")?.content} module="educador" /></article><div className="rounded-2xl border-2 border-indigo-300 bg-indigo-50 p-5"><p className="font-black text-indigo-950">Ajustar planificación con IA</p><div className="mt-3 flex flex-col gap-3 md:flex-row"><textarea value={refinement} onChange={(e) => setRefinement(e.target.value)} placeholder={isParvularia ? "Ej.: cambia solo los recursos de la jornada 2, o mejora la experiencia de la jornada 1." : "Ej.: reduce la clase a 45 minutos y agrega una actividad experimental."} className={`${inputClass} min-h-[90px] flex-1 font-normal`} /><button onClick={() => send(refinement, true)} disabled={!refinement.trim() || loading} className="rounded-xl bg-indigo-700 px-5 py-3 font-black text-white disabled:bg-slate-400 md:self-end">Aplicar ajuste</button></div></div></div>
+  const result = latest && <div className="space-y-4"><div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-emerald-700 bg-emerald-50 p-4"><div><p className="text-xs font-black uppercase text-emerald-800">Planificación generada</p><p className="mt-1 font-black">{isParvularia ? `Educación Parvularia · ${config.curso}` : `${mode.label} · ${config.curso}`}</p></div><div className="flex flex-wrap gap-2"><button onClick={editPlanning} className="rounded-xl border-2 border-slate-700 bg-white px-3 py-2 text-xs font-black">← Editar datos</button>{isParvularia && <button onClick={saveAndEdit} disabled={saving} className="rounded-xl border-2 border-sky-700 bg-sky-700 px-3 py-2 text-xs font-black text-white disabled:opacity-50">{saving ? "Abriendo editor…" : "✏️ Editar planificación"}</button>}{!isParvularia && <button onClick={copy} className="rounded-xl border-2 border-blue-700 bg-white px-3 py-2 text-xs font-black text-blue-800">{copied ? "✓ Copiado" : "📋 Copiar"}</button>}<button onClick={save} disabled={saving} className="rounded-xl border-2 border-emerald-700 bg-white px-3 py-2 text-xs font-black text-emerald-800">{saving ? "Guardando…" : "💾 Guardar"}</button><button onClick={exportPdf} disabled={exporting} className="rounded-xl border-2 border-amber-700 bg-white px-3 py-2 text-xs font-black text-amber-800">{exporting ? "Exportando…" : "📄 Exportar PDF"}</button></div></div><article className="rounded-3xl border-2 border-slate-300 bg-white p-5 md:p-8">{isParvularia ? <ParvulariaPlanningPreview content={latest.content} /> : institutionalOutput ? <SchoolPlanningPreview meta={institutionalMeta()} content={latest.content} /> : <div className="prose prose-slate max-w-none text-sm prose-h1:text-2xl prose-h2:text-base prose-h3:text-sm prose-headings:text-slate-900 prose-table:text-sm prose-table:border-collapse prose-th:border prose-th:border-slate-300 prose-th:bg-slate-100 prose-th:p-2 prose-td:border prose-td:border-slate-300 prose-td:p-2 prose-td:align-top break-words overflow-x-auto"><ReactMarkdown remarkPlugins={[remarkGfm]}>{latest.content}</ReactMarkdown></div>}{isParvularia && Boolean(latest.webSources?.length) && <div className="mt-5 border-t pt-4"><p className="text-sm font-bold">Fuentes web de inspiración</p><ul className="mt-2 space-y-1 text-xs">{latest.webSources?.filter((source) => source.uri.startsWith("https://")).map((source) => <li key={source.uri}><a href={source.uri} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline">{source.title}</a></li>)}</ul></div>}{isParvularia && latest.provider && <p className="mt-6 border-t pt-3 text-xs text-slate-500">Generado mediante {latest.provider}</p>}<TrainingFeedback answer={latest.content} prompt={messages.slice(0,messages.indexOf(latest)).reverse().find(m=>m.role==="user")?.content} module="educador" /></article><div className="rounded-2xl border-2 border-indigo-300 bg-indigo-50 p-5"><p className="font-black text-indigo-950">Ajustar planificación con IA</p><div className="mt-3 flex flex-col gap-3 md:flex-row"><textarea value={refinement} onChange={(e) => setRefinement(e.target.value)} placeholder={isParvularia ? "Ej.: cambia solo los recursos de la jornada 2, o mejora la experiencia de la jornada 1." : "Ej.: reduce la clase a 45 minutos y agrega una actividad experimental."} className={`${inputClass} min-h-[90px] flex-1 font-normal`} /><button onClick={() => send(refinement, true)} disabled={!refinement.trim() || loading} className="rounded-xl bg-indigo-700 px-5 py-3 font-black text-white disabled:bg-slate-400 md:self-end">Aplicar ajuste</button></div></div></div>
 
   const stepFour = <div className="space-y-6"><div><p className="text-xs font-black uppercase tracking-[.18em] text-emerald-700">Paso 4</p><h2 className="mt-1 text-2xl font-black">Revisar y generar</h2></div>{!resultReady && <><div className="grid gap-4 rounded-3xl border-2 border-slate-300 bg-slate-50 p-6 md:grid-cols-2"><div><p className="text-xs font-black uppercase text-slate-500">Planificación</p><p className="mt-1 text-lg font-black">{isParvularia ? "🌸 Educación Parvularia" : institutionalMacro ? "🏫 Cronograma institucional" : `${mode.icon} ${mode.label}`}</p><p className="mt-2 text-sm text-slate-700">{isParvularia ? `${config.tiempoPlanificacion} · ${buildParvulariaDateLabel(config.fechaInicioParvularia, config.fechaFinParvularia || config.fechaInicioParvularia)}` : institutionalMacro ? `${periodLabel} · ${config.weeklyOAPlan.length} semanas` : buildPlanningHorizonText(config.tiempoPlanificacion, config.sesiones, config.duracionMinutos)}</p>{institutionalMacro && <p className="mt-2 text-xs text-slate-600">{config.profesor} · {config.horasSemanales}</p>}{isParvularia && <p className="mt-2 text-xs text-slate-600">{config.educadoraParvularia} · {config.asistentesParvularia} · 3 jornadas diarias</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">{isParvularia ? "Curso y núcleos" : "Curso y asignatura"}</p><p className="mt-1 font-black">{config.curso}</p>{isParvularia ? <div className="mt-1 space-y-1 text-sm text-slate-700">{config.parvulariaJourneyNucleos.map((nucleo, index) => <p key={index}>J{index + 1}: {nucleo || "Sin núcleo"}</p>)}</div> : <p className="mt-1 text-sm text-slate-700">{config.asignatura}</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">Currículum</p><p className="mt-1 text-sm font-bold">{institutionalMacro ? selectedUnit?.label || "Varias unidades · OA por semana" : selectedUnit?.label || "Sin unidad específica"}</p><p className="mt-2 text-sm text-slate-700">OA: {selectedOA.map((item) => item.codigoOficial || item.id).join(", ")}</p>{institutionalMacro && <p className="mt-2 text-xs text-slate-600">{config.weeklyOAPlan.filter((week) => week.oaIds.length > 0).length}/{config.weeklyOAPlan.length} semanas completas</p>}</div><div><p className="text-xs font-black uppercase text-slate-500">Idea central</p><p className="mt-1 text-sm text-slate-700">{config.contexto.trim() || "La IA propondrá un contexto pertinente."}</p></div></div><button onClick={() => send(generationPrompt())} disabled={loading || config.selectedOAIds.length === 0 || (isParvularia && (config.parvulariaJourneyNucleos.some((nucleo) => !nucleo) || config.parvulariaJourneyOAIds.some((ids) => ids.length === 0))) || (institutionalMacro && config.weeklyOAPlan.some((week) => week.oaIds.length === 0))} className="w-full rounded-2xl bg-emerald-700 px-6 py-4 font-black text-white shadow-lg hover:bg-emerald-800 disabled:bg-slate-400">{loading ? "Generando planificación…" : "✨ Generar planificación"}</button></>}{generationPhase&&<div className="rounded-2xl border border-emerald-200 bg-white p-5" aria-live="polite"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="font-bold text-slate-900">{generationPhase.label}</p><p className="text-xs text-slate-600">{generationPhase.detail}</p></div><span className="text-xl font-black text-emerald-800">{generationProgress(generationPhase.phaseIndex,generationPhase.status,!loading)}%</span></div><progress aria-label="Avance de generación" max={100} value={generationProgress(generationPhase.phaseIndex,generationPhase.status,!loading)} className="mt-3 h-3 w-full accent-emerald-600"/><p className="mt-2 text-xs text-slate-600">Tiempo transcurrido: {Math.floor(elapsedSeconds/60)} min {elapsedSeconds%60} s · avance por etapas, no tiempo estimado restante.</p>{loading&&isParvularia&&<div className="mt-3 grid gap-1 sm:grid-cols-2">{PARVULARIA_GENERATION_PHASES.map((phase,index)=><p key={phase} className="text-xs text-slate-600">{index+1<generationPhase.phaseIndex?"✓":"○"} {phase}</p>)}</div>}</div>}{resultReady && result}</div>
 
