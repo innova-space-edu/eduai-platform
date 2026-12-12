@@ -608,36 +608,6 @@ export default function SavedPlanningsPage() {
     )
   }
 
-  function renderFolderCard(
-    key: string,
-    label: string,
-    eyebrow: string,
-    count: number,
-    icon: "folder" | "calendar" | "book"
-  ) {
-    const Icon = icon === "calendar" ? CalendarDays : icon === "book" ? BookOpen : Folder
-    return (
-      <button
-        key={key}
-        type="button"
-        onClick={() => setSelectedKey(key)}
-        className="group flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
-      >
-        <div className="flex items-start justify-between gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-            <Icon className="h-5 w-5" />
-          </span>
-          <ChevronRight className="h-5 w-5 text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500" />
-        </div>
-        <div className="mt-5">
-          <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-400">{eyebrow}</p>
-          <p className="mt-1 truncate text-base font-black text-slate-900">{label}</p>
-          <p className="mt-1 text-xs font-semibold text-slate-500">{pluralizePlan(count)}</p>
-        </div>
-      </button>
-    )
-  }
-
   function renderMainContent() {
     if (selectedNode.type === "home") {
       const latest = filtered
@@ -650,11 +620,6 @@ export default function SavedPlanningsPage() {
             </div>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-3 text-sm text-slate-600"><span><strong className="text-slate-900">{filtered.length}</strong> documentos</span><span>{folderTree.length} años</span><span>{folderTree.reduce((n,y)=>n+y.months.length,0)} meses</span></div>
           </section>
-          <section aria-label="Documentos por tipo" className="rounded-xl border border-slate-200 bg-white p-4">
-            <h3 className="mb-3 text-sm font-semibold text-slate-800">Tipos de documentos</h3>
-            <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>setDocumentType("")} aria-pressed={!documentType} className={"rounded-md border px-3 py-1.5 text-xs "+(!documentType?"border-teal-600 bg-teal-50 text-teal-900":"border-slate-200")}>Todos</button><button type="button" onClick={()=>setDocumentType("planificacion")} aria-pressed={documentType==="planificacion"} className={"rounded-md border px-3 py-1.5 text-xs "+(documentType==="planificacion"?"border-teal-600 bg-teal-50 text-teal-900":"border-slate-200")}>Planificaciones</button>{Object.entries(RESOURCE_TEMPLATES).map(([id,t])=><button key={id} type="button" onClick={()=>setDocumentType(id)} aria-pressed={documentType===id} className={"rounded-md border px-3 py-1.5 text-xs "+(documentType===id?"border-teal-600 bg-teal-50 text-teal-900":"border-slate-200")}>{t.label}</button>)}</div>
-          </section>
-
           {latest.length > 0 ? (
             <section>
               <div className="mb-4 flex items-center justify-between gap-4">
@@ -663,64 +628,16 @@ export default function SavedPlanningsPage() {
                   <h3 className="mt-1 text-xl font-black text-slate-950">{documentType ? "Documentos del tipo seleccionado" : "Documentos recientes"}</h3>
                 </div>
               </div>
-              <div className="grid gap-4">{latest.map(renderPlanningCard)}</div>
+              <div className="grid gap-3">{latest.map(renderPlanningCard)}</div>
             </section>
           ) : <p className="text-sm text-slate-500">No hay documentos de este tipo en la búsqueda actual.</p>}
         </div>
       )
     }
 
-    if (selectedNode.type === "year") {
-      return (
-        <div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {selectedNode.year.months.map((month) =>
-              renderFolderCard(
-                monthNodeKey(selectedNode.year, month),
-                month.label,
-                "Mes",
-                countFolderItems(month),
-                "folder"
-              )
-            )}
-          </div>
-        </div>
-      )
-    }
-
-    if (selectedNode.type === "month") {
-      return (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {selectedNode.month.dates.map((date) =>
-            renderFolderCard(
-              dateNodeKey(selectedNode.year, selectedNode.month, date),
-              date.label,
-              "Fecha",
-              countFolderItems(date),
-              "calendar"
-            )
-          )}
-        </div>
-      )
-    }
-
-    if (selectedNode.type === "date") {
-      return (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {selectedNode.date.areas.map((area) =>
-            renderFolderCard(
-              areaNodeKey(selectedNode.year, selectedNode.month, selectedNode.date, area),
-              area.label,
-              area.kind,
-              area.items.length,
-              "book"
-            )
-          )}
-        </div>
-      )
-    }
-
-    return <div className="grid gap-4">{selectedNode.area.items.map(renderPlanningCard)}</div>
+    // The left timeline remains navigable; each period displays its documents directly.
+    const items=selectedNode.type==="year"?selectedNode.year.months.flatMap(m=>m.dates.flatMap(d=>d.areas.flatMap(a=>a.items))):selectedNode.type==="month"?selectedNode.month.dates.flatMap(d=>d.areas.flatMap(a=>a.items)):selectedNode.type==="date"?selectedNode.date.areas.flatMap(a=>a.items):selectedNode.area.items
+    return <div className="grid gap-3">{items.map(renderPlanningCard)}</div>
   }
 
   function selectedBreadcrumbs() {
@@ -764,7 +681,7 @@ export default function SavedPlanningsPage() {
         </div>
       </header>
 
-      <div className="grid lg:h-[calc(100vh-74px)] lg:grid-cols-[310px_minmax(0,1fr)]">
+      <div className="grid lg:h-[calc(100vh-74px)] lg:grid-cols-[260px_minmax(0,1fr)]">
         <aside className="border-b border-slate-200 bg-white lg:overflow-y-auto lg:border-b-0 lg:border-r">
           <div className="p-4">
             <div className="relative">
@@ -780,6 +697,7 @@ export default function SavedPlanningsPage() {
               />
             </div>
 
+            <label className="mt-3 block text-xs font-semibold text-slate-700">Tipo de documento<select aria-label="Filtrar por tipo de documento" value={documentType} onChange={e=>{setDocumentType(e.target.value);setSelectedKey("home")}} className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-2 text-sm font-normal text-slate-900"><option value="">Todos</option><option value="planificacion">Planificaciones</option>{Object.entries(RESOURCE_TEMPLATES).map(([id,t])=><option key={id} value={id}>{t.label}</option>)}</select></label>
             <div className="mt-4 flex items-center justify-between px-1 text-[11px] font-bold text-slate-400">
               <span>{pluralizePlan(filtered.length)}</span>
               <span>{folderTree.length} años</span>
@@ -798,7 +716,7 @@ export default function SavedPlanningsPage() {
               }
             >
               <BookOpen className="h-4 w-4" />
-              <span>Inicio</span>
+              <span>Todos los documentos</span>
               <ChevronRight className="ml-auto h-4 w-4" />
             </button>
 
@@ -977,7 +895,7 @@ export default function SavedPlanningsPage() {
                         ? "Consulta tus documentos por fecha o tipo."
                         : selectedNode.type === "area"
                           ? pluralizePlan(selectedNode.area.items.length)
-                          : "Selecciona una carpeta para seguir profundizando."}
+                          : "Documentos del período seleccionado."}
                     </p>
                   </div>
                 </div>
