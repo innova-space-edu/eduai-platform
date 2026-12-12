@@ -102,10 +102,9 @@ export default function EduAIUsageTracker() {
   const pathname = usePathname()
 
   useEffect(() => {
-    if (!pathname || SKIP_PREFIXES.some(prefix => pathname.includes(prefix))) return
-
-    const module = resolveAnalyticsModule(pathname)
-    if (!module) return
+    if (!pathname) return
+    const publicEntry = SKIP_PREFIXES.includes(pathname)
+    if (!publicEntry && !resolveAnalyticsModule(pathname)) return
 
     const storageKey = `eduai-analytics:${pathname}`
     const now = Date.now()
@@ -115,7 +114,8 @@ export default function EduAIUsageTracker() {
       if (lastTracked && now - lastTracked < TRACK_DEDUP_MS) return
       sessionStorage.setItem(storageKey, String(now))
     } catch {
-      // sessionStorage puede no estar disponible en navegación privada estricta.
+      // Avoid repeated anonymous calls if session storage is unavailable.
+      if (publicEntry) return
     }
 
     trackEduAIEvent({

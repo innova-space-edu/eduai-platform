@@ -263,6 +263,13 @@ export async function proxy(request: NextRequest) {
     )
   }
 
+  if (pathname === "/api/analytics/track" && request.method === "POST" && !user) {
+    // Reuse existing short-lived abuse limiter, never store IP in the traffic table.
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
+    const { allowed } = await checkRateLimit("public-traffic:" + ip, 30, 60)
+    if (!allowed) return NextResponse.json({ tracked: false }, { status: 429 })
+  }
+
   if (isAgentAPI || isSuperagentAPI || isCreatorAPI || isWhiteboardAPI) {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     const identifier = user ? `user:${user.id}:${pathname}` : `ip:${ip}:${pathname}`

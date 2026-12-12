@@ -167,5 +167,17 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Compact admin browser regression
+        run: node scripts/test-admin-compact-browser.mjs
+
+      - name: Compact admin browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-compact-browser
+          path: ${{ runner.temp }}/admin-compact-browser
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Build
         run: npm run build
