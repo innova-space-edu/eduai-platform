@@ -18,7 +18,8 @@ const organs = [
 ]
 // Each stop is also a beat in the teaching timeline.
 const route = [
-  [0, 215, 66],
+  [0, 188, 64],
+  [0.13, 215, 66],
   [0.28, 225, 67],
   [0.42, 237, 72],
   [0.54, 233, 87],
@@ -61,7 +62,7 @@ const route = [
   [3.91, 259, 346],
   [3.94, 232, 346],
   [3.97, 229, 371],
-  [4, 230, 390],
+  [4, 230, 399],
 ]
 function position(t: number) {
   const i = route.findIndex((p) => p[0] >= t)
@@ -71,340 +72,465 @@ function position(t: number) {
     f = (t - a) / (b - a)
   return [x + (u - x) * f, y + (v - y) * f]
 }
-const captions: Record<string, string[]> = {
+// Anatomical coordinates are shared by the overview and the live magnifier.
+const notes: Record<string, string[]> = {
   mouth: [
-    "Los dientes trituran la comida.",
-    "La saliva ayuda a formar el bolo.",
+    "Masticación",
+    "Los dientes trituran el alimento.",
+    "La saliva lo humedece y la lengua",
+    "forma el bolo para tragarlo.",
   ],
-  esophagus: ["Una onda muscular empuja", "el bolo hacia el estómago."],
+  esophagus: [
+    "Peristaltismo",
+    "La pared se contrae detrás del bolo",
+    "y se relaja delante de él. Esta onda",
+    "lo empuja hasta el estómago.",
+  ],
   stomach: [
-    "El jugo gástrico y los movimientos",
-    "de la pared forman el quimo.",
+    "Mezcla gástrica",
+    "El estómago amasa el bolo con ácido",
+    "y enzimas. La mezcla, llamada quimo,",
+    "sale poco a poco hacia el duodeno.",
+  ],
+  liver: [
+    "Producción de bilis",
+    "El hígado produce bilis. En el intestino",
+    "esta dispersa las grasas en gotas",
+    "que las enzimas pueden atacar.",
+  ],
+  gallbladder: [
+    "Liberación de bilis",
+    "La vesícula concentra y guarda bilis.",
+    "Al contraerse, la envía por un conducto",
+    "hacia el duodeno.",
+  ],
+  pancreas: [
+    "Secreción pancreática",
+    "El páncreas envía al duodeno enzimas",
+    "que digieren alimentos y bicarbonato",
+    "que neutraliza la acidez del quimo.",
   ],
   small: [
-    "Las vellosidades absorben nutrientes",
+    "Absorción de nutrientes",
+    "La digestión continúa en el intestino.",
+    "Las vellosidades captan nutrientes",
     "que pasan a la sangre o a la linfa.",
   ],
   ascending: [
-    "Los residuos suben desde el ciego.",
-    "El colon recupera agua y sales.",
+    "Transporte y absorción",
+    "Los residuos entran por el ciego.",
+    "Las contracciones los hacen subir",
+    "mientras se absorben agua y sales.",
   ],
-  colon: ["El agua pasa a la sangre.", "Los residuos se vuelven más sólidos."],
+  colon: [
+    "Recuperación de agua",
+    "El colon absorbe agua y sales.",
+    "Al perder agua, los residuos se vuelven",
+    "más sólidos y avanzan hacia el recto.",
+  ],
   rectum: [
-    "El recto almacena las heces hasta",
-    "su expulsión a través del ano.",
+    "Almacenamiento y salida",
+    "El recto se distiende al recibir heces.",
+    "Durante la defecación, los esfínteres",
+    "se relajan y permiten su salida.",
   ],
-  liver: [
-    "El hígado produce bilis, que ayuda",
-    "a dispersar las grasas en gotas.",
-  ],
-  gallbladder: [
-    "Almacena la bilis y la libera",
-    "cuando el quimo llega al duodeno.",
-  ],
-  pancreas: ["Envía enzimas y bicarbonato", "al duodeno por un conducto."],
 }
-function Process({ id, t }: { id: string; t: number }) {
-  const f = t % 1,
-    wave = Math.sin(f * 2 * Math.PI),
-    particles = Array.from({ length: 8 }, (_, i) => i)
-  const wall = "#b45252",
-    pink = "#ffb099"
-  if (id === "mouth")
-    return (
-      <g>
-        {[1, -1].map((s) => (
-          <g
-            key={s}
-            transform={`translate(0 ${s * (24 + 7 * wave)}) scale(1 ${s})`}
-          >
-            {particles.map((i) => (
-              <rect
-                key={i}
-                x={-72 + i * 18}
-                y="-12"
-                width="17"
-                height="22"
-                rx="5"
-                fill="white"
-                stroke="#ae8270"
-              />
-            ))}
-            <rect x="-78" y="1" width="156" height="12" rx="6" fill={wall} />
-          </g>
-        ))}
-        {particles.map((i) => (
-          <circle
-            key={i}
-            cx={(i - 3.5) * (12 - 4 * wave)}
-            cy={Math.sin(i * 4) * 4}
-            r={(i % 3) + 3}
-            fill={i % 3 ? gold : "#309cd4"}
-          />
-        ))}
-      </g>
-    )
-  if (id === "stomach")
-    return (
-      <g>
-        <path
-          d={`M-26 -41 V-19 C-5 -23 4 -48 40 -35 C87 -16 56 ${45 + wave * 6} 6 34 Q-43 20 -63 36 L-70 21 Q-28 6 -42 -18 V-41`}
-          fill={pink}
-          stroke={wall}
-          strokeWidth="5"
-        />
-        {particles.map((i) => (
-          <circle
-            key={i}
-            cx={10 + Math.cos(t * 6 + i * 2.4) * (16 + 3 * i)}
-            cy={5 + Math.sin(t * 6 + i * 2.4) * 17}
-            r={3 + (i % 4)}
-            fill={i % 2 ? "#fff1af" : "#a24736"}
-          />
-        ))}
-      </g>
-    )
-  if (id === "small")
-    return (
-      <g>
-        {[-2, -1, 0, 1, 2].map((i) => (
-          <g key={i} transform={`translate(${i * 32} 0)`}>
-            <path
-              d="M-16 34 Q-11 32 -11 -6 C-11 -38 11 -38 11 -6 Q11 32 16 34"
-              fill={pink}
-              stroke={wall}
-              strokeWidth="2"
-            />
-            <path
-              d="M-4 34 V-6 Q0 -22 4 -6 V34"
-              stroke="#a7384d"
-              strokeWidth="3"
-              fill="none"
-            />
-            <circle
-              cy={-39 + 72 * ((t + i * 0.37 + 1) % 1)}
-              r="4"
-              fill={gold}
-              stroke="#915910"
-            />
-          </g>
-        ))}
-      </g>
-    )
-  if (["liver", "gallbladder", "pancreas"].includes(id)) {
-    const bile = id !== "pancreas",
-      color = bile ? "#578239" : "#c57814"
-    return (
-      <g>
-        <path
-          d="M-85 -30 Q-36 -57 -11 -25 L-25 -12 L-84 2Z"
-          fill={bile ? "#a24d42" : "#efb248"}
-        />
-        {bile && (
-          <ellipse cx="-42" cy="-9" rx={9 + 2 * wave} ry="15" fill={color} />
-        )}
-        <path
-          d="M60 -34 C21 -34 21 32 66 32"
-          stroke={wall}
-          strokeWidth="24"
-          fill="none"
-        />
-        <path
-          d="M60 -34 C21 -34 21 32 66 32"
-          stroke={pink}
-          strokeWidth="17"
-          fill="none"
-        />
-        <path d="M-42 -16 V0 H33" stroke={color} strokeWidth="7" fill="none" />
-        {[0, 0.33, 0.66].map((i) => (
-          <circle
-            key={i}
-            cx={-41 + 74 * ((t + i) % 1)}
-            r="2.5"
-            fill="#fff7c7"
-          />
-        ))}
-        <text y="28" x="-39" fontSize="11" fill={color}>
-          {bile ? "Bilis" : "Jugo pancreático"}
-        </text>
-      </g>
-    )
-  }
-  const water = id === "colon" || id === "ascending"
+const segments = Array.from({ length: 9 }, (_, i) => i)
+function Meal({ t, large = false }: { t: number; large?: boolean }) {
+  const [x, y] = position(t),
+    r = large ? 3.5 : 6.5
   return (
-    <g transform={water ? "rotate(-90)" : "rotate(0)"}>
-      {[-1, 1].map((s) => (
-        <g key={s} transform={`scale(${s} 1)`}>
-          <path
-            d={`M26 -42 Q26 ${f * 68 - 54} 10 ${f * 68 - 42} T26 ${f * 68 - 15} V42`}
-            fill="none"
-            stroke={wall}
-            strokeWidth="9"
+    <g data-digest-flow="meal">
+      <circle cx={x} cy={y} r={r + 2} fill="#fff" opacity=".45" />
+      {segments.map((i) => {
+        const [u, v] = position(
+          Math.max(0, t - i * (t < 0.44 ? 0.003 : t < 2.4 ? 0.008 : 0.002)),
+        )
+        const spread =
+          t < 0.13 ? 1 : t < 0.44 ? 1.8 : t > 1.56 && t < 3.45 ? 1.6 : 0.6
+        return (
+          <circle
+            key={i}
+            cx={u + Math.sin(i * 4) * spread}
+            cy={v + Math.cos(i * 4) * spread}
+            r={r * (i === 0 ? 0.86 : 0.48 - i * 0.026)}
+            fill={t > 3.8 ? "#b86526" : i % 2 ? "#fff29a" : gold}
+            stroke={i === 0 ? "#82400b" : "#ffe593"}
+            strokeWidth={large ? 0.45 : 0.9}
           />
-          {water &&
-            [0, 1, 2].map((i) => (
-              <circle
-                key={i}
-                cx={34 + 43 * ((f + i / 3) % 1)}
-                cy={i * 26 - 26}
-                r="4"
-                fill="#2799c1"
-              />
-            ))}
-        </g>
-      ))}
-      <ellipse
-        cy={f * 63 - 31}
-        rx="12"
-        ry="14"
-        fill={id === "esophagus" ? gold : "#98613c"}
-      />
+        )
+      })}
     </g>
   )
 }
+function Ducts({ id, f }: { id: string; f: number }) {
+  const pancreas = id === "pancreas",
+    liver = id === "liver"
+  const path = pancreas
+    ? [
+        [264, 250],
+        [251, 254],
+        [232, 256],
+        [220, 257],
+        [211, 257],
+      ]
+    : liver
+      ? [
+          [188, 211],
+          [204, 222],
+          [218, 227],
+          [217, 244],
+          [211, 257],
+        ]
+      : [
+          [192, 241],
+          [202, 234],
+          [217, 231],
+          [217, 244],
+          [211, 257],
+        ]
+  const color = pancreas ? "#0874bc" : "#388411"
+  return (
+    <g data-digest-flow={pancreas ? "enzymes" : "bile"}>
+      <polyline
+        points={path.join(" ")}
+        fill="none"
+        stroke="white"
+        strokeWidth="3.3"
+      />
+      <polyline
+        points={path.join(" ")}
+        fill="none"
+        stroke={color}
+        strokeWidth="2.2"
+      />
+      {segments.slice(0, 4).map((i) => {
+        const a = ((i / 4 + f) % 1) * 4,
+          j = Math.floor(a),
+          [x, y] = path[j],
+          [u, v] = path[j + 1]
+        return (
+          <circle
+            key={i}
+            cx={x + (u - x) * (a - j)}
+            cy={y + (v - y) * (a - j)}
+            r="1.65"
+            fill={pancreas ? "#95faff" : "#daff48"}
+            stroke={color}
+            strokeWidth=".5"
+          />
+        )
+      })}
+    </g>
+  )
+}
+function Action({ id, t, f }: { id: string; t: number; f: number }) {
+  const [x, y] = position(t),
+    wave = Math.cos(4 * Math.PI * f)
+  if (!organs.includes(id)) return <Ducts id={id} f={f} />
+  return (
+    <g>
+      {id === "mouth" &&
+        [-1, 1].map((s) => (
+          <path
+            key={s}
+            d={`M216 ${67 + s * (4 + wave)} q12 ${s * 3} 23 0`}
+            stroke="#fff9df"
+            fill="none"
+            strokeWidth="1.3"
+          />
+        ))}
+      {id === "esophagus" && (
+        <g transform={`translate(${x} ${y - 8})`}>
+          {[-1, 1].map((s) => (
+            <path
+              key={s}
+              d={`M${s * 7} -6 Q${-s * 2} 0 ${s * 7} 6`}
+              stroke="#fff4c2"
+              strokeWidth="2"
+              fill="none"
+            />
+          ))}
+        </g>
+      )}
+      {id === "stomach" &&
+        segments.map((i) => (
+          <circle
+            key={i}
+            cx={261 + Math.cos(i + f * 9) * (6 + i)}
+            cy={223 + Math.sin(i + f * 9) * 13}
+            r="1.65"
+            fill="#ffe590"
+            stroke="#b05b15"
+            strokeWidth=".45"
+          />
+        ))}
+      {id === "small" && f < 0.28 && (
+        <>
+          <Ducts id="gallbladder" f={f * 4} />
+          <Ducts id="pancreas" f={f * 4} />
+        </>
+      )}
+      {["small", "ascending", "colon"].includes(id) &&
+        segments.map((i) => {
+          const a = (f * 3 + i / 9) % 1,
+            angle = i * 2.4
+          return (
+            <circle
+              key={i}
+              cx={x + Math.cos(angle) * (5 + a * 12)}
+              cy={y + Math.sin(angle) * (5 + a * 12)}
+              r="2"
+              opacity={1 - a * a}
+              stroke="white"
+              strokeWidth=".65"
+              fill={id === "small" ? "#66ef93" : "#23cafa"}
+            />
+          )
+        })}
+      {id === "rectum" && (
+        <ellipse
+          cx="230"
+          cy="386"
+          rx={3 + f * 3}
+          ry="2"
+          stroke="white"
+          fill="none"
+        />
+      )}
+      <Meal t={t} large />
+    </g>
+  )
+}
+// Closed outlines in the same anatomical space as the atlas. Even-odd fill
+// keeps the organ clear while fading nearby tissue, including the colon lumen.
+const outline: Record<string, string> = {
+  mouth: "M207 58 Q227 38 251 57 L248 79 Q232 91 211 79Z",
+  esophagus:
+    "M226 82 C231 132 216 183 246 213 L254 206 C231 183 242 117 239 82Z",
+  stomach:
+    "M239 202 Q250 210 260 198 C295 195 289 249 253 250 L215 244 Q208 238 218 232 Q254 232 239 202Z",
+  liver:
+    "M178 256 C163 189 196 184 235 190 Q274 189 272 200 Q259 195 250 204 L244 203 Q245 225 209 230 Q190 232 178 256Z",
+  gallbladder: "M189 249 Q183 235 199 230 L212 231 Q203 250 189 249Z",
+  pancreas:
+    "M214 255 Q220 244 237 248 Q256 249 275 241 Q267 258 239 260 Q217 269 214 255Z",
+  small:
+    "M204 244 Q213 233 223 235 L223 243 Q208 265 234 260 L245 270 L244 278 Q266 268 266 298 L266 326 Q259 346 228 340 Q198 352 192 315 L192 279 Q212 284 226 281 L225 275 Q199 275 204 244Z",
+  ascending:
+    "M198 335 Q173 361 174 309 L176 273 Q178 249 200 262 L194 281 Q190 312 198 335Z",
+  colon:
+    "M176 339 Q172 316 177 270 Q181 249 205 262 Q232 278 258 255 Q282 238 282 279 L285 323 Q280 367 236 355 L222 357 Q220 336 243 337 Q268 342 266 311 L263 276 Q232 299 195 279 Q191 314 200 332 Q192 348 176 339Z",
+  rectum:
+    "M220 350 Q220 338 247 337 L247 355 Q238 354 234 389 Q230 398 226 389Z",
+}
 export function DigestiveScene({ m }: { m: MathModel }) {
   const t = Math.min(4, Math.max(0, m.a + m.b)),
-    index = t === 4 ? 6 : beats.findIndex((end) => end > t) - 1,
-    phase = (t - beats[index]) / (beats[index + 1] - beats[index])
-  const { focus, left, top, scale } = digestiveView(m.digestiveFocus)
-  const active = focus ?? digestiveAtlas.find((p) => p.id === organs[index])!
-  const button = (
-    id: string,
-    name: string,
+    index = t >= 4 ? 6 : beats.findIndex((end) => end > t) - 1
+  const progress = (t - beats[index]) / (beats[index + 1] - beats[index])
+  const focus = digestiveAtlas.find((p) => p.id === m.digestiveFocus)
+  const current = digestiveAtlas.find((p) => p.id === organs[index])!,
+    active = focus ?? current
+  const { id, cx, cy, height } = active,
+    step = organs.indexOf(id)
+  // A pinned organ replays its own function while the complete journey remains visible.
+  const phase = focus ? (progress + 0.5) % 1 : progress
+  const localTime =
+    step < 0 ? t : beats[step] + phase * (beats[step + 1] - beats[step])
+  const [action, ...lines] = notes[id],
+    { left, top, scale } = digestiveView
+  const h = focus ? 145 : 121,
+    z = h / height
+  const x = left + active.x * scale,
+    y = top + active.y * scale
+  const control = (
+    key: string,
+    label: string,
     x: number,
     y: number,
-    width: number,
-    selected = false,
+    w: number,
+    on = false,
   ) => (
     <g
-      key={id}
-      data-digest-zoom={id}
+      data-digest-zoom={key}
       role="button"
       tabIndex={0}
-      aria-label={id === "back" ? name : "Ampliar " + name}
+      aria-label={label}
       pointerEvents="all"
       style={{ cursor: "pointer" }}
     >
       <rect
-        x={x - width / 2}
+        x={x - w / 2}
         y={y - 10}
-        width={width}
+        width={w}
         height="20"
         rx="6"
-        fill={selected ? teal : "#fff"}
-        stroke={selected ? teal : "#c1dcd9"}
+        fill={on ? teal : "white"}
+        stroke={on ? teal : "#c3dad9"}
       />
       <text
         x={x}
-        y={y + 3.4}
-        fontSize="10"
+        y={y + 3.2}
+        fontSize="9.5"
         fontWeight="600"
-        fill={selected ? "white" : ink}
+        fill={on ? "white" : ink}
       >
-        {name}
+        {label}
       </text>
     </g>
   )
   return (
     <g
       data-digestive-detail="true"
-      data-organ={active.id}
+      data-organ={id}
       textAnchor="middle"
       fill={ink}
     >
       <text x="280" y="25" fontSize="17" fontWeight="700">
-        Sistema digestivo · {focus ? active.title : "Recorrido del alimento"}
+        Sistema digestivo · Recorrido del alimento
       </text>
       <svg
-        x="10"
+        x="9"
         y="41"
-        width="312"
-        height="277"
-        viewBox="10 41 312 277"
+        width="258"
+        height="282"
+        viewBox="9 41 258 282"
         overflow="hidden"
       >
-        <rect x="10" y="41" width="312" height="277" fill="white" />
+        <rect x="9" y="41" width="258" height="282" fill="white" />
         <g transform={`translate(${left} ${top}) scale(${scale})`}>
           <image href={digestiveImage} width="460" height="690" />
-          {!focus &&
-            [4, 3, 2, 1, 0].map((i) => {
-              const [x, y] = position(Math.max(0, t - i * 0.007))
-              return (
-                <circle
-                  key={i}
-                  cx={x}
-                  cy={y}
-                  r={8 - i * 1.2}
-                  fill={gold}
-                  stroke={i ? "none" : "#803810"}
-                  strokeWidth="2"
-                  opacity={1 - i * 0.18}
-                />
-              )
-            })}
+          <path
+            d={
+              "M" +
+              route
+                .filter((p) => p[0] <= t)
+                .map((p) => p.slice(1).join(" "))
+                .join(" L") +
+              " L" +
+              position(t).join(" ")
+            }
+            stroke="#fff2ab"
+            strokeDasharray="3 4"
+            strokeWidth="1.7"
+            fill="none"
+          />
+          {t >= 2.4 && t < 2.65 && (
+            <>
+              <Ducts id="gallbladder" f={progress * 4} />
+              <Ducts id="pancreas" f={progress * 4} />
+            </>
+          )}
+          <Meal t={t} />
         </g>
       </svg>
-      {!focus &&
-        digestiveAtlas.map((p) => {
-          const x = p.side < 0 ? 55 : 277,
-            name =
-              p.id === "ascending"
-                ? "Ascendente"
-                : p.id === "small"
-                  ? "I. delgado"
-                  : p.id === "colon"
-                    ? "I. grueso"
-                    : p.title
-          return (
-            <g key={p.id}>
-              <path
-                d={`M${x} ${p.row} L${left + p.x * scale} ${top + p.y * scale}`}
-                stroke={ink}
-                strokeWidth=".85"
-                opacity=".75"
-              />
-              {button(p.id, name, x, p.row, 86, p.id === active.id)}
-            </g>
-          )
-        })}
-      <rect
-        x="332"
-        y="72"
-        width="216"
-        height="246"
-        rx="13"
-        fill="white"
-        stroke="#bddcd5"
+      {digestiveAtlas.map((p) => {
+        const u = p.side < 0 ? 49 : 227,
+          v = p.row
+        const label =
+          p.id === "ascending"
+            ? "C. ascendente"
+            : p.id === "small"
+              ? "I. delgado"
+              : p.id === "colon"
+                ? "I. grueso"
+                : p.title
+        return (
+          <g key={p.id}>
+            <path
+              d={`M${u} ${v} L${left + p.x * scale} ${top + p.y * scale}`}
+              stroke={p.id === id ? teal : ink}
+              strokeWidth=".8"
+            />
+            {control(p.id, label, u, v, 77, p.id === id)}
+          </g>
+        )
+      })}
+      <circle
+        cx={x}
+        cy={y}
+        r="6"
+        fill="none"
+        stroke="white"
+        strokeWidth="1.1"
       />
-      <g transform="translate(440 0)">
-        <text y="94" fontSize="10" fill={teal} fontWeight="700">
-          {focus ? "FUNCIÓN DEL ÓRGANO" : `RECORRIDO   ·   ${index + 1} / 7`}
-        </text>
-        <text y="116" fontSize="16" fontWeight="700">
-          {active.title}
-        </text>
-        <rect x="-96" y="126" rx="10" width="192" height="97" fill="#eff8f6" />
-        <g transform="translate(0 175)">
-          <Process id={active.id} t={Math.min(0.9999, phase)} />
+      <rect
+        x="274"
+        y="71"
+        width="277"
+        height="252"
+        rx="10"
+        fill="white"
+        stroke="#b5d5d0"
+      />
+      <text
+        x="412"
+        y="88"
+        fontSize={active.title.length + action.length > 31 ? 10.9 : 12.2}
+        fontWeight="700"
+        fill={teal}
+      >
+        {active.title} · {action}
+      </text>
+      <svg
+        data-digest-section={id}
+        x="280"
+        y="94"
+        width="265"
+        height={h}
+        viewBox={`0 0 265 ${h}`}
+        preserveAspectRatio="none"
+        overflow="hidden"
+      >
+        <g
+          transform={`translate(${132.5 - cx * z} ${h / 2 - cy * z}) scale(${z})`}
+        >
+          <image href={digestiveImage} width="460" height="690" />
+          <path
+            d={"M0 0H460V690H0Z " + outline[id]}
+            fill="#f3faf9"
+            fillOpacity=".80"
+            fillRule="evenodd"
+          />
+          <path
+            d={outline[id]}
+            stroke="#166663"
+            strokeOpacity=".8"
+            strokeWidth={1 / z}
+            fill="none"
+          />
+          <Action id={id} f={phase} t={localTime} />
         </g>
-        {captions[active.id].map((line, i) => (
-          <text key={i} y={245 + i * 15} fontSize="10.6">
-            {line}
-          </text>
-        ))}
-        {button(
-          focus ? "back" : active.id,
-          focus ? "← Volver al recorrido" : "＋ Ampliar órgano",
-          0,
-          292,
-          153,
-          true,
-        )}
-      </g>
-      <text x="280" y="338" fontSize="10.5">
+      </svg>
+      {lines.map((line, i) => (
+        <text key={line} x="412" y={108 + h + 13 * i} fontSize="10.8">
+          {line}
+        </text>
+      ))}
+      {!focus && (
+        <text x="412" y="276" fontSize="10" fill={teal} fontWeight="600">
+          {step === 3
+            ? "Ver también hígado, vesícula y páncreas"
+            : step === 4 || step === 5
+              ? "Azul · agua absorbida"
+              : "Dorado · contenido del tubo digestivo"}
+        </text>
+      )}
+      {control(
+        focus ? "back" : id,
+        focus ? "← Seguir el recorrido" : "Ampliar y fijar órgano",
+        412,
+        303,
+        155,
+        true,
+      )}
+      <text x="280" y="339" fontSize="10.5" fontWeight="600">
+        {index + 1}/7 · {current.title} ·{" "}
         {focus
-          ? "Reproduce para observar la función · Esquema sin escala real"
-          : "Toca un nombre o un punto para ampliar · Tiempo ilustrativo"}
+          ? step < 0
+            ? "El alimento no entra en este órgano"
+            : "Detalle fijado · ciclo ilustrativo"
+          : "Selecciona un órgano para observar su función"}
       </text>
     </g>
   )
