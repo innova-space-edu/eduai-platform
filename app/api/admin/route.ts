@@ -485,14 +485,15 @@ export async function GET(request: NextRequest) {
 
     // ── Estadísticas globales rápidas ─────────────────────────────────────
     if (action === "stats") {
-      const { count: totalUsers } = await admin.from("profiles").select("*", { count: "exact", head: true })
-      const { count: totalSessions } = await admin.from("study_sessions").select("*", { count: "exact", head: true })
-      const { count: openReports } = await admin.from("admin_reports").select("*", { count: "exact", head: true }).in("status", ["abierto", "en_revision"])
-      const { count: totalExams } = await admin.from("teacher_exams").select("*", { count: "exact", head: true })
       const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
-      const { count: activeToday } = await admin.from("study_sessions").select("*", { count: "exact", head: true }).gte("created_at", since)
-
-      return NextResponse.json({ totalUsers, totalSessions, openReports, totalExams, activeToday })
+      const [users, sessions, reports, exams, active] = await Promise.all([
+        admin.from("profiles").select("*", { count: "exact", head: true }),
+        admin.from("study_sessions").select("*", { count: "exact", head: true }),
+        admin.from("admin_reports").select("*", { count: "exact", head: true }).in("status", ["abierto", "en_revision"]),
+        admin.from("teacher_exams").select("*", { count: "exact", head: true }),
+        admin.from("study_sessions").select("*", { count: "exact", head: true }).gte("created_at", since),
+      ])
+      return NextResponse.json({ totalUsers: users.count, totalSessions: sessions.count, openReports: reports.count, totalExams: exams.count, activeToday: active.count }, { headers: { "Cache-Control": "private, no-store" } })
     }
 
     return NextResponse.json({ error: "Acción inválida" }, { status: 400 })
