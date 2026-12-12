@@ -7,7 +7,8 @@ import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { createClient } from "@/lib/supabase/client"
 import { buildSavedInstitutionalMeta } from "@/lib/saved-school-planning-meta"
-import { isCleanClassPlanning, exportCleanClassPlanningPdf } from "@/lib/clean-class-planning-pdf"
+import { isCleanResourceDocument } from "@/lib/educador-resource-templates"
+import { isCleanClassPlanning, exportCleanClassPlanningPdf, exportCleanResourcePdf } from "@/lib/clean-class-planning-pdf"
 import { exportPlanningPdf } from "@/lib/planning-pdf"
 import { exportSchoolPlanningPdf } from "@/lib/school-planning-pdf"
 import SchoolPlanningPreview from "@/components/educador/SchoolPlanningPreview"
@@ -242,6 +243,8 @@ export default function SavedPlanningDetailPage() {
         await exportParvulariaPlanningPdf(item.content)
       } else if (institutionalMeta) {
         await exportSchoolPlanningPdf(institutionalMeta, item.content)
+      } else if (item.nivel !== "parvularia" && isCleanResourceDocument(item.content)) {
+        await exportCleanResourcePdf(item.content)
       } else if (item.nivel !== "parvularia" && isCleanClassPlanning(item.content)) {
         await exportCleanClassPlanningPdf(item.content)
       } else {
