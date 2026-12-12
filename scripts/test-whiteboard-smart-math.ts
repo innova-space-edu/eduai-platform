@@ -1154,3 +1154,11 @@ for(const [id,mission] of chemistryMissions.entries()){
  assert.equal(chemistryJournal(saved.slice(0,2)).records[id].step,0)
 }
 assert.deepEqual(parseLabEvents([null,{id:500,key:"glass",at:1}]),[])
+
+const emergency=["Gafas","Frasco X","restart","alerta","nota","restart"].map((key,i)=>({id:5,key,at:i+1,text:"Prueba de registro"}))
+const incidentLog=parseLabEvents(emergency)
+assert.equal(chemistryJournal(incidentLog.slice(0,3)).records[5].issue,"fire")
+assert.equal(chemistryJournal(incidentLog.slice(0,4)).records[5].alerted,true)
+assert.equal(chemistryJournal(incidentLog).records[5].tries,2)
+assert(chemistryJournal(incidentLog).rows.some(row=>row.detail.includes("Prueba de registro")))
+assert.equal(parseLabEvents([{id:5,key:"nota",text:"",at:1}]).length,0)
