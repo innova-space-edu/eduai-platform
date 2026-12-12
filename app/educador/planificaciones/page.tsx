@@ -7,7 +7,8 @@ import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Cloud, Do
 import { createClient } from "@/lib/supabase/client"
 import { buildSavedInstitutionalMeta } from "@/lib/saved-school-planning-meta"
 import { exportSchoolPlanningPdf } from "@/lib/school-planning-pdf"
-import { isCleanClassPlanning, exportCleanClassPlanningPdf } from "@/lib/clean-class-planning-pdf"
+import { isCleanResourceDocument, RESOURCE_TEMPLATES, isResourceIntent } from "@/lib/educador-resource-templates"
+import { isCleanClassPlanning, exportCleanClassPlanningPdf, exportCleanResourcePdf } from "@/lib/clean-class-planning-pdf"
 import { exportPlanningPdf } from "@/lib/planning-pdf"
 import { exportParvulariaPlanningPdf } from "@/lib/parvularia-planning-pdf"
 import { parseParvulariaPlanningDocument } from "@/lib/parvularia-planning"
@@ -399,6 +400,7 @@ export default function SavedPlanningsPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [query, setQuery] = useState("")
+  const [documentType,setDocumentType]=useState("")
   const [deletingId, setDeletingId] = useState<string | null>(null)
   const [exportingId, setExportingId] = useState<string | null>(null)
   const [expandedFolders, setExpandedFolders] = useState<Set<string>>(() => new Set())
@@ -508,6 +510,7 @@ export default function SavedPlanningsPage() {
         await exportParvulariaPlanningPdf(item.content)
         return
       }
+      if(item.nivel!=="parvularia"&&isCleanResourceDocument(item.content||"")){await exportCleanResourcePdf(item.content||"");return}
       const institutionalMeta=buildSavedInstitutionalMeta(item)
       if(institutionalMeta){await exportSchoolPlanningPdf(institutionalMeta,item.content||"");return}
       if(item.nivel!=="parvularia"&&isCleanClassPlanning(item.content||"")){await exportCleanClassPlanningPdf(item.content||"");return}
@@ -538,7 +541,7 @@ export default function SavedPlanningsPage() {
     return (
       <article
         key={item.id}
-        className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg"
+        className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg"
       >
         <div className="grid gap-0 xl:grid-cols-[minmax(0,1fr)_220px]">
           <div className="p-5 md:p-6">
@@ -555,7 +558,7 @@ export default function SavedPlanningsPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+              <div className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
                 <FileText className="h-6 w-6" />
               </div>
               <div className="min-w-0">
@@ -582,7 +585,7 @@ export default function SavedPlanningsPage() {
             <div className="grid h-full content-center gap-2">
               <Link
                 href={"/educador/planificaciones/" + item.id + (getParvulariaDocument(item) ? "?edit=1" : "")}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-indigo-700"
               >
                 <Pencil className="h-4 w-4" />
                 Abrir y editar
@@ -623,10 +626,10 @@ export default function SavedPlanningsPage() {
         key={key}
         type="button"
         onClick={() => setSelectedKey(key)}
-        className="group flex min-h-32 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
+        className="group flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
       >
         <div className="flex items-start justify-between gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+          <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
             <Icon className="h-5 w-5" />
           </span>
           <ChevronRight className="h-5 w-5 text-slate-300 transition group-hover:translate-x-1 group-hover:text-indigo-500" />
@@ -642,50 +645,19 @@ export default function SavedPlanningsPage() {
 
   function renderMainContent() {
     if (selectedNode.type === "home") {
-      const latest = filtered.slice(0, 4)
+      const latest = filtered.filter(item=>{const type=item.planning_json?.outputIntent;return !documentType||(documentType==="planificacion"?!isResourceIntent(type):type===documentType)})
       return (
         <div className="space-y-6">
-          <section className="overflow-hidden rounded-[32px] border border-indigo-100 bg-gradient-to-br from-white via-indigo-50/50 to-violet-50 shadow-sm">
-            <div className="grid lg:grid-cols-[1.35fr_0.65fr]">
-              <div className="p-7 md:p-10">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-lg shadow-indigo-200">
-                  <Cloud className="h-7 w-7" />
-                </div>
-                <p className="mt-7 text-xs font-black uppercase tracking-[0.24em] text-indigo-600">Tu archivo docente</p>
-                <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950 md:text-4xl">
-                  Planificaciones organizadas como una nube
-                </h2>
-                <p className="mt-4 max-w-2xl text-sm font-medium leading-7 text-slate-600 md:text-base">
-                  Cada planificación queda ordenada automáticamente por año, mes, fecha y asignatura o ámbito. Usa el panel izquierdo para navegar por la estructura sin perder la vista del documento.
-                </p>
-                <Link
-                  href="/educador"
-                  className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-black text-white shadow-sm transition hover:bg-indigo-700"
-                >
-                  <Plus className="h-4 w-4" />
-                  Crear planificación
-                </Link>
-              </div>
-              <div className="border-t border-indigo-100 bg-white/60 p-6 lg:border-l lg:border-t-0">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-indigo-600">Colección actual</p>
-                <div className="mt-5 grid gap-3">
-                  <div className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-                    <p className="text-3xl font-black text-slate-950">{filtered.length}</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">planificaciones guardadas</p>
-                  </div>
-                  <div className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-                    <p className="text-3xl font-black text-slate-950">{folderTree.length}</p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">años con contenido</p>
-                  </div>
-                  <div className="rounded-2xl border border-white bg-white p-5 shadow-sm">
-                    <p className="text-3xl font-black text-slate-950">
-                      {folderTree.reduce((total, year) => total + year.months.length, 0)}
-                    </p>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">meses organizados</p>
-                  </div>
-                </div>
-              </div>
+          <section className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div><h2 className="text-xl font-semibold text-slate-900">Archivo pedagógico</h2><p className="mt-1 text-sm text-slate-600">Planificaciones y materiales por período, curso y asignatura.</p></div>
+              <Link href="/educador" className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"><Plus className="h-4 w-4"/> Crear documento</Link>
             </div>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-3 text-sm text-slate-600"><span><strong className="text-slate-900">{filtered.length}</strong> documentos</span><span>{folderTree.length} años</span><span>{folderTree.reduce((n,y)=>n+y.months.length,0)} meses</span></div>
+          </section>
+          <section aria-label="Documentos por tipo" className="rounded-xl border border-slate-200 bg-white p-4">
+            <h3 className="mb-3 text-sm font-semibold text-slate-800">Tipos de documentos</h3>
+            <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>setDocumentType("")} aria-pressed={!documentType} className={"rounded-md border px-3 py-1.5 text-xs "+(!documentType?"border-teal-600 bg-teal-50 text-teal-900":"border-slate-200")}>Todos</button><button type="button" onClick={()=>setDocumentType("planificacion")} aria-pressed={documentType==="planificacion"} className={"rounded-md border px-3 py-1.5 text-xs "+(documentType==="planificacion"?"border-teal-600 bg-teal-50 text-teal-900":"border-slate-200")}>Planificaciones</button>{Object.entries(RESOURCE_TEMPLATES).map(([id,t])=><button key={id} type="button" onClick={()=>setDocumentType(id)} aria-pressed={documentType===id} className={"rounded-md border px-3 py-1.5 text-xs "+(documentType===id?"border-teal-600 bg-teal-50 text-teal-900":"border-slate-200")}>{t.label}</button>)}</div>
           </section>
 
           {latest.length > 0 ? (
@@ -693,12 +665,12 @@ export default function SavedPlanningsPage() {
               <div className="mb-4 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">Acceso rápido</p>
-                  <h3 className="mt-1 text-xl font-black text-slate-950">Planificaciones recientes</h3>
+                  <h3 className="mt-1 text-xl font-black text-slate-950">{documentType ? "Documentos del tipo seleccionado" : "Documentos recientes"}</h3>
                 </div>
               </div>
               <div className="grid gap-4">{latest.map(renderPlanningCard)}</div>
             </section>
-          ) : null}
+          ) : <p className="text-sm text-slate-500">No hay documentos de este tipo en la búsqueda actual.</p>}
         </div>
       )
     }
@@ -777,21 +749,21 @@ export default function SavedPlanningsPage() {
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white shadow-md shadow-indigo-100">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white ">
               <FolderOpen className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-black tracking-tight text-slate-950 md:text-xl">Planificaciones EduAI</h1>
+              <h1 className="truncate text-lg font-black tracking-tight text-slate-950 md:text-xl">Archivo docente EduAI</h1>
               <p className="hidden text-xs font-medium text-slate-500 sm:block">Año · mes · fecha · asignatura o ámbito</p>
             </div>
           </div>
 
           <Link
             href="/educador"
-            className="inline-flex shrink-0 items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-black text-white shadow-sm transition hover:bg-indigo-700"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-black text-white transition hover:bg-teal-800"
           >
             <Plus className="h-4 w-4" />
-            <span className="hidden sm:inline">Nueva planificación</span>
+            <span className="hidden sm:inline">Nuevo documento</span>
             <span className="sm:hidden">Nueva</span>
           </Link>
         </div>
@@ -808,8 +780,8 @@ export default function SavedPlanningsPage() {
                   setQuery(e.target.value)
                   setSelectedKey("home")
                 }}
-                placeholder="Buscar planificaciones..."
-                className="w-full rounded-2xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+                placeholder="Buscar documentos..."
+                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-300 focus:bg-white focus:ring-4 focus:ring-indigo-100"
               />
             </div>
 
@@ -824,13 +796,13 @@ export default function SavedPlanningsPage() {
               type="button"
               onClick={() => setSelectedKey("home")}
               className={
-                "mb-2 flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left text-sm font-bold transition " +
+                "mb-2 flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-bold transition " +
                 (selectedNode.type === "home"
-                  ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-100"
+                  ? "bg-teal-50 text-teal-800 ring-1 ring-indigo-100"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900")
               }
             >
-              <Cloud className="h-4 w-4" />
+              <BookOpen className="h-4 w-4" />
               <span>Inicio</span>
               <ChevronRight className="ml-auto h-4 w-4" />
             </button>
@@ -854,7 +826,7 @@ export default function SavedPlanningsPage() {
                       onClick={() => setSelectedKey(yKey)}
                       className={
                         "flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-2 text-left text-sm font-bold transition " +
-                        (selectedKey === yKey ? "bg-indigo-50 text-indigo-700" : "text-slate-700 hover:bg-slate-50")
+                        (selectedKey === yKey ? "bg-teal-50 text-teal-800" : "text-slate-700 hover:bg-slate-50")
                       }
                     >
                       {yOpen ? <FolderOpen className="h-4 w-4 shrink-0" /> : <Folder className="h-4 w-4 shrink-0" />}
@@ -885,7 +857,7 @@ export default function SavedPlanningsPage() {
                                 onClick={() => setSelectedKey(mKey)}
                                 className={
                                   "flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2 py-1.5 text-left text-[13px] font-bold transition " +
-                                  (selectedKey === mKey ? "bg-sky-50 text-sky-700" : "text-slate-600 hover:bg-slate-50")
+                                  (selectedKey === mKey ? "bg-teal-50 text-teal-800" : "text-slate-600 hover:bg-slate-50")
                                 }
                               >
                                 <Folder className="h-3.5 w-3.5 shrink-0" />
@@ -913,7 +885,7 @@ export default function SavedPlanningsPage() {
                                           onClick={() => setSelectedKey(dKey)}
                                           className={
                                             "flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2 py-1.5 text-left text-xs font-bold transition " +
-                                            (selectedKey === dKey ? "bg-violet-50 text-violet-700" : "text-slate-600 hover:bg-slate-50")
+                                            (selectedKey === dKey ? "bg-teal-50 text-teal-800" : "text-slate-600 hover:bg-slate-50")
                                           }
                                         >
                                           <CalendarDays className="h-3.5 w-3.5 shrink-0" />
@@ -964,19 +936,19 @@ export default function SavedPlanningsPage() {
             {loading ? (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
-                  <div key={index} className="h-36 animate-pulse rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-                    <div className="h-10 w-10 rounded-2xl bg-slate-100" />
+                  <div key={index} className="h-36 animate-pulse rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <div className="h-10 w-10 rounded-lg bg-slate-100" />
                     <div className="mt-6 h-4 w-2/3 rounded bg-slate-100" />
                     <div className="mt-2 h-3 w-1/3 rounded bg-slate-100" />
                   </div>
                 ))}
               </div>
             ) : error ? (
-              <div className="rounded-3xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-bold text-rose-800">
+              <div className="rounded-xl border border-rose-200 bg-rose-50 p-8 text-center text-sm font-bold text-rose-800">
                 No se pudieron cargar las planificaciones. {error}
               </div>
             ) : filtered.length === 0 ? (
-              <div className="rounded-[32px] border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
+              <div className="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                 <Folder className="mx-auto h-12 w-12 text-slate-300" />
                 <h2 className="mt-4 text-2xl font-black text-slate-950">No hay planificaciones en esta vista</h2>
                 <p className="mx-auto mt-2 max-w-lg text-sm font-medium leading-6 text-slate-500">
@@ -984,10 +956,10 @@ export default function SavedPlanningsPage() {
                 </p>
                 <Link
                   href="/educador"
-                  className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-black text-white"
+                  className="mt-6 inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-3 text-sm font-black text-white"
                 >
                   <Plus className="h-4 w-4" />
-                  Crear planificación
+                  Crear documento
                 </Link>
               </div>
             ) : (
@@ -1003,11 +975,11 @@ export default function SavedPlanningsPage() {
                       ))}
                     </div>
                     <h2 className="mt-2 truncate text-2xl font-black tracking-tight text-slate-950 md:text-3xl">
-                      {selectedNode.type === "home" ? "Mis planificaciones" : selectedNode.label}
+                      {selectedNode.type === "home" ? "Mis documentos" : selectedNode.label}
                     </h2>
                     <p className="mt-1 text-sm font-medium text-slate-500">
                       {selectedNode.type === "home"
-                        ? "Navega por las carpetas del panel izquierdo."
+                        ? "Consulta tus documentos por fecha o tipo."
                         : selectedNode.type === "area"
                           ? pluralizePlan(selectedNode.area.items.length)
                           : "Selecciona una carpeta para seguir profundizando."}
