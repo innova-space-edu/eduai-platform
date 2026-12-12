@@ -1141,3 +1141,16 @@ for(const base of [.03,.07,.09,.01]){
  else assert(ph<7)
 }
 assert.equal(normalizeMath({...titrationModel,c:.03,d:83.333})!.d,83.33)
+
+import { missions as chemistryMissions, journal as chemistryJournal, readEvents as parseLabEvents } from "../components/whiteboard/lab-missions"
+for(const [id,mission] of chemistryMissions.entries()){
+ const events=["spill",mission.steps[0][0],"restart",...mission.steps.map(step=>step[0]),String(mission.answer)].map((key,at)=>({key,id,at:at+1}))
+ const saved=parseLabEvents(JSON.parse(JSON.stringify(events)))
+ const {records,rows}=chemistryJournal(saved)
+ assert.equal(records[id].tries,2)
+ assert.equal(records[id].done,true)
+ assert(rows.some(row=>row.alert))
+ assert(rows.some(row=>row.detail.includes(mission.result)))
+ assert.equal(chemistryJournal(saved.slice(0,2)).records[id].step,0)
+}
+assert.deepEqual(parseLabEvents([null,{id:500,key:"glass",at:1}]),[])
