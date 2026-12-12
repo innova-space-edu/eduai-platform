@@ -44,6 +44,8 @@ function patchPage() {
     source = source.replace(preflightSubjects + "\n\n", "")
   }
 
+  // The base source already imports this for pre-build typechecking.
+  source = source.replace('import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy";\n', "")
   if (!source.includes("const [aiMixed, setAiMixed]")) {
     throw new Error("[exam-omni] Ejecuta apply-mixed-edit-support.mjs antes de este parche")
   }
@@ -138,11 +140,11 @@ function patchPage() {
     source,
     block([
       "                texto: oa.texto,",
-      "                unidadNombre: oa.unidadNombre,",
+      "                unidadNombre: currentUnit?.label || oa.unidadNombre,",
     ]),
     block([
       "                texto: oa.texto,",
-      "                unidadNombre: oa.unidadNombre,",
+      "                unidadNombre: currentUnit?.label || oa.unidadNombre,",
       "                habilidades: oa.habilidades || [],",
       "                ejes: oa.ejes || [],",
     ]),
@@ -168,6 +170,7 @@ function patchPage() {
     "contexto pedagógico guardado",
   )
 
+  source = source.replace(/^  const generationCurriculum = \(\) => .*;\n/m, "")
   const promptReplacement = block([
     "  const buildAIPrompt = (): string => {",
     "    const totalQ = aiMC + aiTF + aiDev + aiMixed;",
@@ -307,21 +310,18 @@ function patchPage() {
     "placeholder disciplinar",
   )
 
-  source = source.replace('JSON.stringify([curriculumNivel, curriculumCurso, subject, [...selectedOAIds].sort()])', 'JSON.stringify([curriculumNivel, curriculumCurso, subject, [...selectedOAIds].sort(), aiRequireOA, [...aiModeIds].sort()])')
+  source = source.replace('JSON.stringify([curriculumNivel, curriculumCurso, subject, curriculumUnitId, [...selectedOAIds].sort()])', 'JSON.stringify([curriculumNivel, curriculumCurso, subject, curriculumUnitId, [...selectedOAIds].sort(), aiRequireOA, [...aiModeIds].sort()])')
   source = replaceRequired(
     source,
-    '          existingQuestions: questions.map((q) => q.question).filter((q) => q.trim()),',
-    block([
-      '          existingQuestions: questions.map((q) => q.question).filter((q) => q.trim()),',
-      '          curriculum: { requireOA: aiRequireOA, oaCodes: selectedOAs.map(getOASelectionKey), modeIds: aiModeIds },',
-    ]),
-    "contrato curricular para generación",
+    '          curriculum: generationCurriculum(),',
+    '          curriculum: { requireOA: aiRequireOA, oaCodes: selectedOAs.map(getOASelectionKey), modeIds: aiModeIds, nivel: curriculumNivel, curso: curriculumCurso, asignatura: subject, unidadId: curriculumUnitId || undefined },',
+    "contrato curricular canónico para generación",
   )
   source = replaceRequired(
     source,
-    'body: JSON.stringify({ prompt: singlePrompt, mode: "single", questionType: q.type }),',
-    'body: JSON.stringify({ prompt: singlePrompt, mode: "single", questionType: q.type, curriculum: { requireOA: aiRequireOA, oaCodes: selectedOAs.map(getOASelectionKey), modeIds: aiModeIds }, existingQuestions: [...questions, ...aiPreview.filter((item) => item.id !== q.id)].map((item) => item.question).filter(Boolean) }),',
-    "contrato curricular para regeneración",
+    'body: JSON.stringify({ prompt: singlePrompt, mode: "single", questionType: q.type, curriculum: {...generationCurriculum(), ...(q.oaCodes?.length ? {oaCodes:q.oaCodes,requireOA:true}: {})} }),',
+    'body: JSON.stringify({ prompt: singlePrompt, mode: "single", questionType: q.type, curriculum: { requireOA: aiRequireOA || Boolean(q.oaCodes?.length), oaCodes: q.oaCodes?.length ? q.oaCodes : selectedOAs.map(getOASelectionKey), modeIds: aiModeIds, nivel: curriculumNivel, curso: curriculumCurso, asignatura: subject, unidadId: curriculumUnitId || undefined }, existingQuestions: [...questions, ...aiPreview.filter((item) => item.id !== q.id)].map((item) => item.question).filter(Boolean) }),',
+    "contrato curricular canónico para regeneración",
   )
 
   source = source.replace('disabled={aiStatus === "generating" || aiRegenIdx !== null || !curriculumCurso || !subject}', 'disabled={aiStatus === "generating" || aiRegenIdx !== null || !curriculumCurso || !subject || (aiRequireOA && selectedOAs.length === 0) || aiModeIds.length === 0}')

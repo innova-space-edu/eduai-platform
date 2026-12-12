@@ -29,13 +29,7 @@ function patchPage() {
 
   source = replaceRequired(
     source,
-    block([
-      "type Question =",
-      "  | MultipleChoiceQuestion",
-      "  | TrueFalseQuestion",
-      "  | DevelopmentQuestion",
-      "  | MixedChoiceDevelopmentQuestion;",
-    ]),
+    "type Question = (MultipleChoiceQuestion | TrueFalseQuestion | DevelopmentQuestion | MixedChoiceDevelopmentQuestion) & { oaCodes?: string[]; pedagogicalMode?: string };",
     block([
       `// ${MARKER}`,
       "type QuestionPedagogyMeta = {",
@@ -62,6 +56,8 @@ function patchPage() {
       "    id: uid(),",
       '    question: (raw.question ?? raw.enunciado ?? "").trim(),',
       '    imageUrl: String(raw.imageUrl ?? raw.image_url ?? raw.image ?? "").trim(),',
+      '    oaCodes: Array.isArray(raw.oaCodes) ? raw.oaCodes.filter((c:unknown)=>typeof c==="string") : [],',
+      '    pedagogicalMode: typeof raw.pedagogicalMode === "string" ? raw.pedagogicalMode : undefined,',
       "  };",
     ]),
     block([

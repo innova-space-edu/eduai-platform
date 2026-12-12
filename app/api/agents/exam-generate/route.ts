@@ -1,3 +1,4 @@
+import { resolveCurricularSelection, buildSelectedOAContext } from "@/lib/planificador-curriculum"
 import { EXAM_AI_MAX_QUESTIONS } from "@/lib/exam/creator-limits"
 import { planExamBatches, normalizeStem, examContractIssues, extractExamQuestions, canonicalExamQuestion, constructedContractIssues } from "@/lib/exam/generation-contract.mjs"
 import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy"
@@ -687,18 +688,27 @@ async function generateExam(req: NextRequest, emit: (phase: string) => void = ()
   if (prompt.length > 100000) return NextResponse.json({ error: "El contexto supera el límite de 100.000 caracteres. Reduce el texto o divide la evaluación." }, { status: 413 })
   const curricular = body.curriculum;
   let curriculum: CurriculumContract | null = null;
+  let canonicalContext = "";
   if (curricular !== undefined) {
     if (!curricular || typeof curricular.requireOA !== "boolean" || !Array.isArray(curricular.oaCodes) || !Array.isArray(curricular.modeIds) || curricular.oaCodes.some((code: unknown) => typeof code !== "string" || !code.trim()) || curricular.modeIds.some((id: unknown) => !PEDAGOGICAL_MODES.some(mode => mode.id === id))) return NextResponse.json({ error: "Configuración curricular inválida." }, { status: 400 });
     curriculum = { requireOA: curricular.requireOA, oaCodes: Array.from(new Set<string>(curricular.oaCodes)), modeIds: Array.from(new Set<string>(curricular.modeIds)) };
     if (curriculum.requireOA && !curriculum.oaCodes.length) return NextResponse.json({ error: "Selecciona al menos un OA antes de generar preguntas." }, { status: 400 });
     if (!curriculum.modeIds.length) return NextResponse.json({ error: "Selecciona al menos un modo pedagógico." }, { status: 400 });
+    if (curricular.nivel !== undefined || curricular.curso !== undefined || curricular.asignatura !== undefined || curricular.unidadId !== undefined) {
+      if (!["basica","media","parvularia"].includes(curricular.nivel) || typeof curricular.curso !== "string" || typeof curricular.asignatura !== "string" || (curricular.unidadId !== undefined && typeof curricular.unidadId !== "string")) return NextResponse.json({error:"Contexto curricular inválido."},{status:400});
+      const state = {nivel:curricular.nivel,curso:curricular.curso,asignatura:curricular.asignatura};
+      const selection = resolveCurricularSelection(state,curricular.unidadId,curriculum.oaCodes);
+      if (!selection.validUnit || selection.invalidIds.length) return NextResponse.json({error:"Los OA o la unidad no corresponden al curso y asignatura."},{status:400});
+      curriculum.oaCodes = selection.picked.map(o=>o.codigoOficial||o.id);
+      canonicalContext = selection.picked.length ? buildSelectedOAContext(state,selection.picked.map(o=>o.id),curricular.unidadId) : "Sin OA seleccionados: no inventar códigos curriculares.";
+    }
   }
   const existing = Array.isArray(body.existingQuestions) ? body.existingQuestions.filter((q: unknown) => typeof q === "string").slice(-200) : [];
   const priorStems = new Set<string>(existing.map(normalizeStem));
   const curricularPrompt = curriculum ? `\nCONTRATO CURRICULAR: ${JSON.stringify(curriculum)}. Usa pedagogicalMode como identificador exacto de modeIds y oaCodes únicamente de esta lista. Si requireOA es true, incluye al menos uno.` : "";
   const allowedModes: string[] = Array.isArray(body.responseModes) ? body.responseModes.filter((mode: unknown) => typeof mode === "string" && ["short_text","long_text","math","text_math","math_steps"].includes(mode)) : [];
   const modeDirective = allowedModes.length ? `\nFORMAS DE RESPUESTA CONSTRUIDA: usa responseMode exactamente de ${JSON.stringify(allowedModes)}. Si es short_text incluye acceptedAnswers; en los demás casos incluye rubric con criterios concretos y puntos positivos. Mantén modelAnswer en todas.` : "";
-  const requestPrompt = enhancedPrompt + curricularPrompt + modeDirective + (existing.length ? `\nNo repitas preguntas existentes: ${JSON.stringify(existing.map((q: string) => q.slice(0, 500)))}` : "");
+  const requestPrompt = enhancedPrompt + curricularPrompt + "\n" + canonicalContext + modeDirective + (existing.length ? `\nNo repitas preguntas existentes: ${JSON.stringify(existing.map((q: string) => q.slice(0, 500)))}` : "");
 
   if (mode === "single") {
     const expectedType = body.questionType

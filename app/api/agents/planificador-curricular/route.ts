@@ -5,10 +5,14 @@ import { assertAICapabilityAllowed } from "@/lib/ai/access-policy"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { runAIText } from "@/lib/ai/gateway"
-import { cursoToKey, getOAs, type NivelKey } from "@/lib/mineduc-oa"
+import { cursoToKey, type NivelKey } from "@/lib/mineduc-oa"
 import {
   buildPlanningHorizonText,
   buildSelectedOAContext,
+  getCurriculumSnapshot,
+  buildCurriculumSequence,
+  buildSupplementalCurriculumContext,
+  resolveCurricularSelection,
   getPlannerSummary,
   getPlannerUnits,
   getPlanningHorizonConfig,
@@ -229,10 +233,12 @@ export async function POST(req: NextRequest) {
   const asignatura = typeof cfg.asignatura === "string" && cfg.asignatura.trim()
     ? cfg.asignatura.trim()
     : "Matemática"
-  const unidadId = typeof cfg.unidadId === "string" ? cfg.unidadId.trim() : ""
+  const requestedUnitId = typeof cfg.unidadId === "string" ? cfg.unidadId.trim() : ""
   const selectedOAIds = ensureArray(cfg.selectedOAIds)
   const tiempo = isTiempoPlanificacion(cfg.tiempoPlanificacion) ? cfg.tiempoPlanificacion : "semestral"
   const horizon = getPlanningHorizonConfig(tiempo)
+  const macro = ["mensual","semestral","anual"].includes(tiempo) && nivel !== "parvularia"
+  const unidadId = macro ? "" : requestedUnitId
   const calendarOptions = { region: normalizeChileRegion(cfg.regionCalendario), jec: cfg.jecCalendario, school: nivel !== "parvularia" ? true : undefined }
   const start = cfg.fechaInicioPlanificacion || ""
   const end = tiempo === "diaria" ? start : cfg.fechaFinPlanificacion || start
@@ -250,7 +256,10 @@ export async function POST(req: NextRequest) {
   const summary = getPlannerSummary({ nivel, curso, asignatura })
   const units = getPlannerUnits({ nivel, curso, asignatura })
   const selectedUnit = units.find((unit) => unit.id === unidadId)
-  const oaContext = buildSelectedOAContext({ nivel, curso, asignatura }, selectedOAIds, unidadId || undefined)
+  const state = { nivel, curso, asignatura }
+  const selection = resolveCurricularSelection(state, unidadId || undefined, selectedOAIds)
+  if (!selection.validUnit || selection.invalidIds.length) return NextResponse.json({error:"La unidad o los OA no corresponden al currículo seleccionado."},{status:400})
+  const oaContext = [buildSelectedOAContext(state, selection.picked.map(o=>o.id), unidadId || undefined), macro ? buildCurriculumSequence(state, selection.picked.map(o=>o.id)) : "", buildSupplementalCurriculumContext(state)].filter(Boolean).join("\n\n")
   const horizonText = buildPlanningHorizonText(tiempo, sesiones, duracionMinutos, periodoLabel)
   const teacherIdea = [...new Set([actividadGeneral, unidadesDeclaradas].filter(Boolean))].join("\n")
   const formatInstruction = buildFormatInstruction(tiempo, cfg.generarAgenteDia !== false)
@@ -263,7 +272,7 @@ export async function POST(req: NextRequest) {
   }
   const documentIdentity = planningIdentity({ module: `planner-${tiempo}`,
     config: cfg as unknown as Record<string, unknown>, resolved: { nivel, curso, asignatura, tiempo, selectedOAIds, unidadId, periodoLabel, sesiones, duracionMinutos, calendarVersion: CALENDAR_VERSION, dates },
-    message, history: history.filter(isChatHistoryItem), curriculum: getOAs(nivel, curso, asignatura).map((oa) => ({ id: oa.id, text: oa.texto })) })
+    message, history: history.filter(isChatHistoryItem), curriculum: getCurriculumSnapshot(state) })
   const reusableDocument = await reusePlanning({ supabase, userId: user.id, identity: documentIdentity, forceNew: forceNewGeneration })
   if (reusableDocument) return NextResponse.json(reusableDocument)
   const privateDocumentReferences = await planningReferences({ supabase, level: nivel, course: curso, subject: asignatura,

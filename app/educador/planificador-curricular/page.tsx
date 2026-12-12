@@ -148,8 +148,8 @@ export default function PlanificadorCurricularPage() {
   )
 
   const oaOptions = useMemo(
-    () => getPlannerOAOptions(curriculumState, config.unidadId || undefined),
-    [curriculumState, config.unidadId]
+    () => getPlannerOAOptions(curriculumState, config.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(config.tiempoPlanificacion) ? undefined : config.unidadId || undefined),
+    [curriculumState, config.unidadId, config.nivel, config.tiempoPlanificacion]
   )
 
   const summary = useMemo(
@@ -192,7 +192,8 @@ export default function PlanificadorCurricularPage() {
   useEffect(() => {
     setConfig((prev) => {
       const nextUnits = getPlannerUnits({ nivel: prev.nivel, curso: prev.curso, asignatura: prev.asignatura })
-      const nextUnitId = nextUnits.find((unit) => unit.id === prev.unidadId)?.id || nextUnits[0]?.id || ""
+      const macro = prev.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(prev.tiempoPlanificacion)
+      const nextUnitId = macro ? "" : nextUnits.find((unit) => unit.id === prev.unidadId)?.id || nextUnits[0]?.id || ""
       const allowedOA = new Set(getPlannerOAOptions({ nivel: prev.nivel, curso: prev.curso, asignatura: prev.asignatura }, nextUnitId || undefined).map((oa) => oa.id))
 
       return {
@@ -201,7 +202,7 @@ export default function PlanificadorCurricularPage() {
         selectedOAIds: prev.selectedOAIds.filter((id) => allowedOA.has(id)),
       }
     })
-  }, [config.nivel, config.curso, config.asignatura])
+  }, [config.nivel, config.curso, config.asignatura, config.tiempoPlanificacion])
 
   function updateHorizon(tiempo: TiempoPlanificacion) {
     const next = getPlanningHorizonConfig(tiempo)
@@ -232,13 +233,13 @@ export default function PlanificadorCurricularPage() {
       if (exists) {
         return { ...prev, selectedOAIds: prev.selectedOAIds.filter((item) => item !== id) }
       }
-      if (prev.selectedOAIds.length >= 12) return prev
+      if (!(prev.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(prev.tiempoPlanificacion)) && prev.selectedOAIds.length >= 12) return prev
       return { ...prev, selectedOAIds: [...prev.selectedOAIds, id] }
     })
   }
 
   function selectAllVisibleOA() {
-    const ids = oaOptions.slice(0, 12).map((oa) => oa.id)
+    const ids = (config.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(config.tiempoPlanificacion) ? oaOptions : oaOptions.slice(0,12)).map((oa) => oa.id)
     setConfig((prev) => ({ ...prev, selectedOAIds: ids }))
   }
 
@@ -493,7 +494,7 @@ export default function PlanificadorCurricularPage() {
                   {units.map((unit) => (
                     <button
                       key={unit.id}
-                      onClick={() => setConfig((prev) => ({ ...prev, unidadId: unit.id, selectedOAIds: [] }))}
+                      onClick={() => setConfig((prev) => prev.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(prev.tiempoPlanificacion) ? ({ ...prev, unidadId: "", selectedOAIds: [...new Set([...prev.selectedOAIds,...unit.oaIds])] }) : ({ ...prev, unidadId: unit.id, selectedOAIds: [] }))}
                       className={`rounded-2xl border p-3 text-left transition-all ${
                         config.unidadId === unit.id
                           ? "border-emerald-500 bg-emerald-50 text-emerald-900"
@@ -511,7 +512,7 @@ export default function PlanificadorCurricularPage() {
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">OA seleccionables</h3>
-                <p className="text-xs text-slate-500">Puedes elegir varios OA reales. Máximo 12 para evitar respuestas demasiado extensas.</p>
+                <p className="text-xs text-slate-500">{config.nivel !== "parvularia" && ["mensual","semestral","anual"].includes(config.tiempoPlanificacion) ? "Puedes elegir OA de varias unidades para todo el período." : "Puedes elegir varios OA reales. Máximo 12 por planificación corta."}</p>
               </div>
               <div className="flex gap-2">
                 <button onClick={selectAllVisibleOA} className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100">Seleccionar visibles</button>

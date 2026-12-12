@@ -18,6 +18,7 @@ import {
   buildPlanningHorizonText,
   getPlannerOAOptions,
   getPlannerUnits,
+  suggestCurriculumWeeks,
   type TiempoPlanificacion,
 } from "@/lib/planificador-curriculum"
 import type { PlanningProfileId } from "@/lib/school-planning-profiles"
@@ -289,7 +290,7 @@ export default function PlannerPage() {
       }
 
       const nextUnits = getPlannerUnits({ nivel: previous.nivel, curso: previous.curso, asignatura: previous.asignatura })
-      const unitId = nextUnits.find((item) => item.id === previous.unidadId)?.id || nextUnits[0]?.id || ""
+      const unitId = isSchoolPlanningMacro(previous.tiempoPlanificacion) ? "" : nextUnits.find((item) => item.id === previous.unidadId)?.id || nextUnits[0]?.id || ""
       const nextOA = getPlannerOAOptions({ nivel: previous.nivel, curso: previous.curso, asignatura: previous.asignatura }, unitId || undefined)
       const allowedOA = new Set(nextOA.map((item) => item.id))
       const selectedOAIds = previous.selectedOAIds.filter((id) => allowedOA.has(id))
@@ -482,6 +483,14 @@ export default function PlannerPage() {
         selectedOATIds: [...oatIds],
       }
     })
+  }
+  function suggestWeeksFromProgram() {
+    const weeklyHours = Number(config.horasSemanales.match(/\d+(?:[.,]\d+)?/)?.[0]?.replace(",",".") || 0)
+    if (!weeklyHours || !config.selectedOAIds.length) { setStatus("Selecciona OA y completa las horas semanales."); return }
+    const next = suggestCurriculumWeeks(curricularState, config.weeklyOAPlan, config.selectedOAIds, weeklyHours)
+    if (next.every((w,i)=>w.oaIds.length===config.weeklyOAPlan[i].oaIds.length)) { setStatus("No hay semanas vacías que distribuir, o debes seleccionar un solo módulo de Ciencias para la Ciudadanía."); return }
+    setConfig(p=>({...p,weeklyOAPlan:next}))
+    setStatus("Propuesta de distribución aplicada a semanas vacías. Revisa y ajusta antes de generar.")
   }
   function toggleWeekOA(weekKey: string, oaId: string) {
     setConfig((previous) => ({
@@ -788,6 +797,7 @@ export default function PlannerPage() {
         <div><p className="text-xs font-black uppercase text-rose-800">Currículum BCEP por jornada</p><p className="mt-1 font-black">Cada planificación del día puede usar un núcleo distinto</p><p className="mt-1 text-sm text-slate-700">Selecciona el núcleo y luego uno o más OA para cada jornada. EduAI conservará esa combinación en diaria, semanal, quincenal, mensual y semestral.</p></div>
         <div className="grid gap-2 md:grid-cols-3"><div className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-700 ring-1 ring-rose-200">1 · Mañana · núcleo independiente</div><div className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-700 ring-1 ring-rose-200">2 · Intermedia · núcleo independiente</div><div className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-700 ring-1 ring-rose-200">3 · Tarde · núcleo independiente</div></div>
       </div>}
+      {institutionalMacro && units.length > 0 && <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3"><p className="font-semibold text-indigo-900">Secuencia orientativa del programa</p><div className="mt-2 flex flex-wrap gap-2">{units.map(u=><button key={u.id} type="button" className="rounded-lg border border-indigo-300 bg-white px-3 py-2 text-left text-xs" onClick={()=>setConfig(p=>({...p,selectedOAIds:[...new Set([...p.selectedOAIds,...u.oaIds])]}))}>{u.label} · {u.oaIds.length} OA{u.estimatedHours ? " · "+u.estimatedHours+" h" : u.estimatedWeeks ? " · "+u.estimatedWeeks+" semanas" : ""}</button>)}</div><p className="mt-2 text-xs text-slate-600">Añade los OA de una unidad y distribúyelos en las semanas lectivas. Para Ciencias para la Ciudadanía, escoge un módulo por propuesta.</p><button type="button" onClick={suggestWeeksFromProgram} className="mt-2 rounded-lg bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">Sugerir distribución semanal</button></div>}
       {!isParvularia && !institutionalMacro && units.length > 0 && <div><Label>Unidad o módulo</Label><div className="grid gap-3">{units.map((item) => <button key={item.id} onClick={() => setConfig((p) => ({ ...p, unidadId: item.id, selectedOAIds: [] }))} className={`rounded-2xl border-2 p-4 text-left ${choiceClass(config.unidadId === item.id, "indigo")}`}><div className="flex justify-between gap-3"><div><p className="font-black">{item.label}</p><p className="mt-1 text-xs text-slate-600">{item.oaIds.length} OA asociados</p></div><Check selected={config.unidadId === item.id} color="indigo" /></div></button>)}</div></div>}
       {!isParvularia && <div><button onClick={() => setOpenOA(!openOA)} className="flex w-full items-center justify-between rounded-2xl border-2 border-slate-300 bg-slate-50 p-4 text-left"><div><p className="font-black">Objetivos de Aprendizaje</p><p className="mt-1 text-xs text-slate-600">{config.selectedOAIds.length} seleccionado(s)</p></div><span className="text-xl font-black">{openOA ? "−" : "+"}</span></button>{openOA && <div className="mt-3 grid max-h-[520px] gap-3 overflow-y-auto md:grid-cols-2">{oaOptions.length ? oaOptions.map((item) => { const selected = config.selectedOAIds.includes(item.id); return <button key={item.id} onClick={() => toggleOA(item.id)} className={`rounded-2xl border-2 p-4 text-left ${choiceClass(selected)}`}><div className="flex justify-between gap-3"><div><p className="font-black">{item.codigoOficial || item.id}</p><p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-slate-700">{item.texto}</p>{item.ambito && item.nucleo && <p className="mt-3 text-xs font-black text-emerald-800">{item.tipo === "oat" ? "OAT · " : "OA · "}{item.ambito} · {item.nucleo}</p>}</div><Check selected={selected} /></div></button> }) : <div className="md:col-span-2 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-sm font-bold text-slate-600">No hay OA locales disponibles.</div>}</div>}</div>}
       {config.nivel === "parvularia" && <div className="rounded-2xl border-2 border-rose-300 bg-rose-50 p-5">

@@ -1,3 +1,4 @@
+import { resolveCurricularSelection, buildSelectedOAContext, buildSupplementalCurriculumContext } from "@/lib/planificador-curriculum"
 import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { buildDesignPromptDirective, getDesignTemplateSummary } from "@/lib/design-templates/registry"
@@ -410,6 +411,17 @@ export async function POST(request: NextRequest) {
   if (!content) return NextResponse.json({ error: "Falta el contenido base." }, { status: 400, headers: HEADERS })
   if (["topic", "text", "url"].includes(sourceType) && content.length > MAX_TEXT) return NextResponse.json({ error: "El texto es demasiado extenso." }, { status: 413, headers: HEADERS })
 
+  let curriculumContext=""
+  let curriculumMetadata: Record<string,unknown> | undefined
+  if(body.curriculum!==undefined) {
+    const c=body.curriculum
+    if(!c||!["basica","media","parvularia"].includes(c.nivel)||typeof c.curso!=="string"||typeof c.asignatura!=="string"||(c.unidadId!==undefined&&typeof c.unidadId!=="string")||!Array.isArray(c.selectedOAIds)||!c.selectedOAIds.length||c.selectedOAIds.some((id:unknown)=>typeof id!=="string")) return NextResponse.json({error:"Selección curricular inválida."},{status:400,headers:HEADERS})
+    const state={nivel:c.nivel,curso:c.curso,asignatura:c.asignatura}
+    const selected=resolveCurricularSelection(state,c.unidadId,c.selectedOAIds)
+    if(!selected.validUnit||selected.invalidIds.length) return NextResponse.json({error:"La unidad y los OA deben pertenecer al curso y la asignatura."},{status:400,headers:HEADERS})
+    curriculumContext=[buildSelectedOAContext(state,selected.picked.map(o=>o.id),c.unidadId),buildSupplementalCurriculumContext(state)].filter(Boolean).join("\n\n")
+    curriculumMetadata={...state,unidadId:c.unidadId,unidadNombre:selected.unit?.label,selectedOAIds:selected.picked.map(o=>o.id),oaCodes:selected.picked.map(o=>o.codigoOficial||o.id),sourceUrl:selected.unit?.sourceUrl,sourcePages:selected.unit?.sourcePages}
+  }
   const key = process.env.GEMINI_API_KEY
   if (!key) return NextResponse.json({ error: "El motor de generación no está configurado." }, { status: 503, headers: HEADERS })
 
@@ -425,7 +437,7 @@ export async function POST(request: NextRequest) {
 
     const customTemplate = await loadCustomTemplate(supabase, user.id, designTemplateId)
     const designDirective = buildDesignPromptDirective(customTemplate ? "eduai-canva-classroom" : designTemplateId, "generic")
-    const prompt = promptFor(format, extracted.title || fileName, extracted.rawText, designDirective, customTemplate)
+    const prompt = promptFor(format, extracted.title || fileName, extracted.rawText, designDirective, customTemplate)+"\n\n"+(curriculumContext ? "CONTEXTO CURRICULAR LOCAL. Mantén estos OA, no inventes códigos, diferencia indicadores sugeridos de documentados. Relaciona los criterios de evaluación con el OA.\n"+curriculumContext : "No se ha seleccionado contexto curricular: no atribuyas códigos ni indicadores oficiales a la fuente.")
 
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
       method: "POST",
@@ -472,7 +484,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      output: { format, data: { ...data, _design: design } },
+      output: { format, data: { ...data, _design: design, ...(curriculumMetadata ? {_curriculum:curriculumMetadata}: {}) } },
       source: { type: sourceType, title: extracted.title || fileName || "Fuente", wordCount: extracted.wordCount || 0 },
       generatedAt: new Date().toISOString(),
     }, { headers: HEADERS })

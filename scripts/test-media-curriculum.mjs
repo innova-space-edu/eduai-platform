@@ -24,7 +24,7 @@ registerHooks({
 })
 
 const { getOAs, getOA, getAvailableAsignaturas, getCurriculumRecord, normalizeAsignatura } = await import("../lib/mineduc-oa.ts")
-const { getPlannerOAOptions, getPlannerUnits, buildSelectedOAContext } = await import("../lib/planificador-curriculum.ts")
+const { getPlannerOAOptions, getPlannerUnits, buildSelectedOAContext, getCurriculumSnapshot, resolveCurricularSelection, buildCurriculumSequence, buildSupplementalCurriculumContext, suggestCurriculumWeeks } = await import("../lib/planificador-curriculum.ts")
 const json = (path) => JSON.parse(readFileSync(resolve(root, path), "utf8"))
 const manifest = json("data/mineduc/references/media-2026-manifest.json")
 const originals = json("data/mineduc/references/media-before-20261106.json")
@@ -192,3 +192,53 @@ assert.deepEqual(math1.map(u=>u.estimatedHours),[58,56,58,56])
 assert.equal(math1.filter(u=>u.oaIds.includes(getOA("basica","1° Básico","Matemática",1).id)).length,2)
 assert.equal(new Set(math1.flatMap(u=>u.oaIds)).size,20)
 console.log("Programas Matemática: distribución anual comprobada y relación muchos a muchos")
+
+
+// Cross-tool selection contract across the entire catalogue (including compatible English proposals).
+const catalogue=json("data/mineduc/index.json").niveles.filter(n=>["basica","media"].includes(n.id)).flatMap(n=>n.files.map(row=>({nivel:n.id,row})))
+assert.equal(catalogue.length,188)
+for(const {nivel,row} of catalogue){
+  const raw=json("data/mineduc/"+row.path)
+  const curso=String(row.curso).replace("_basico","° Básico").replace("_medio","° Medio")
+  const registered=getAvailableAsignaturas(nivel,curso).find(a=>getCurriculumRecord(nivel,curso,a)?.sourceFile==="data/mineduc/"+row.path)
+  assert.ok(registered,row.path+" must be exposed in the UI")
+  const state={nivel,curso,asignatura:registered}
+  const snapshot=getCurriculumSnapshot(state)
+  assert.ok(snapshot.units.length && snapshot.objectives.length,row.path)
+  for(const unit of snapshot.units){
+    const selected=resolveCurricularSelection(state,unit.id)
+    assert.ok(selected.validUnit,row.path)
+    assert.deepEqual(selected.all.map(o=>o.id).sort(),[...unit.oaIds].sort(),row.path)
+    const code=selected.all[0].codigoOficial || selected.all[0].id
+    assert.equal(resolveCurricularSelection(state,unit.id,[code]).picked[0].id,selected.all[0].id)
+    assert.equal(resolveCurricularSelection(state,unit.id,["FAKE-OA"]).invalidIds.length,1)
+  }
+  assert.equal(resolveCurricularSelection(state,"invented-unit").validUnit,false)
+}
+const chemistry={nivel:"media",curso:"1° Medio",asignatura:"Química"}
+const chemUnits=getPlannerUnits(chemistry)
+assert.equal(resolveCurricularSelection(chemistry,chemUnits[0].id,["CN1M OA 20"]).invalidIds.length,1)
+assert.ok(buildCurriculumSequence(chemistry).includes("CN1M OA 20"))
+assert.ok(buildSupplementalCurriculumContext(chemistry).includes("cotejo"))
+const weeks=Array.from({length:12},(_,i)=>({key:"w"+i,dates:["2026-03-02","2026-03-03","2026-03-04","2026-03-05","2026-03-06"],oaIds:[]}))
+const ids=chemUnits.flatMap(u=>u.oaIds)
+const filled=suggestCurriculumWeeks(chemistry,weeks,ids,4)
+assert.ok(filled.every(w=>w.oaIds.length))
+assert.deepEqual([...new Set(filled.flatMap(w=>w.oaIds))].sort(),[...new Set(ids)].sort())
+const manual=weeks.map((w,i)=>i===0?{...w,oaIds:[ids.at(-1)]}:w)
+assert.deepEqual(suggestCurriculumWeeks(chemistry,manual,ids,4)[0],manual[0])
+const cpc={nivel:"media",curso:"3° Medio",asignatura:"Ciencias para la Ciudadanía"}
+const cpcUnits=getPlannerUnits(cpc)
+assert.equal(new Set(cpcUnits.map(u=>u.moduleId)).size,4)
+assert.deepEqual(suggestCurriculumWeeks(cpc,weeks,cpcUnits.flatMap(u=>u.oaIds),4),weeks)
+const oneModule=cpcUnits.filter(u=>u.moduleId===cpcUnits[0].moduleId).flatMap(u=>u.oaIds)
+assert.ok(suggestCurriculumWeeks(cpc,weeks,oneModule,4).every(w=>w.oaIds.length))
+const {resolveToolCurriculum}=await import("../lib/planner-oa-bridge.ts")
+const local=resolveToolCurriculum({text:"Crea una evaluación de Química de 1° medio, unidad 4, OA 20"})
+assert.ok(local.ok)
+assert.deepEqual(local.codes,["CN1M OA 20"])
+assert.equal(resolveToolCurriculum({text:"Rúbrica de Química"}).ok,false)
+assert.equal(resolveToolCurriculum({text:"Química 1° medio unidad 1 OA 20"}).ok,false)
+assert.equal(resolveToolCurriculum({text:"Ciencias para la Ciudadanía 3° medio unidad 1"}).ok,false)
+assert.equal(resolveToolCurriculum({text:"Química 1° medio y 2° medio"}).ok,false)
+console.log("PASS cross-tool curriculum: 188 selections, code/ID resolution, weekly distribution, modular safeguards and ChatClaw scope")
