@@ -7,10 +7,10 @@ type Phase={name:string;short:string;start:number;end:number;sample:number;descr
 const phase=(name:string,short:string,start:number,end:number,sample:number,description:string,detail:string,count:string):Phase=>({name,short,start,end,sample,description,detail,count})
 export const mitosisPhases=[
  phase("Interfase","Interfase",0,.7,.25,"La célula crece y replica el ADN durante la fase S.","La cromatina permanece dentro del núcleo. La interfase precede a la mitosis.","2n = 4 · ADN 2C → 4C"),
- phase("Profase y prometafase","Profase",.7,1.85,1,"La cromatina se condensa; se organiza el huso.","La envoltura nuclear se desarma y los microtúbulos capturan los cinetocoros.","2n = 4 · ADN 4C"),
+ phase("Profase y prometafase","Profase",.7,1.85,1.36,"La cromatina se condensa y se organiza el huso.","La envoltura nuclear se desarma y los microtúbulos capturan los cinetocoros.","2n = 4 · ADN 4C"),
  phase("Metafase","Metafase",1.85,2.25,2,"Los cromosomas duplicados se alinean en el ecuador.","Las cromátidas hermanas permanecen unidas en el centrómero.","2n = 4 · ADN 4C"),
  phase("Anafase","Anafase",2.25,3.05,2.7,"Las cromátidas hermanas se separan hacia polos opuestos.","Cada polo recibe cuatro cromosomas de una cromátida.","4 cromosomas por polo"),
- phase("Telofase","Telofase",3.05,3.55,3.3,"Se reconstituyen las envolturas nucleares.","Los cromosomas comienzan a descondensarse; el huso desaparece.","2 núcleos · 2n = 4 cada uno"),
+ phase("Telofase","Telofase",3.05,3.55,3.3,"Se reconstituyen las envolturas nucleares.","Los cromosomas se descondensan y el huso desaparece.","2 núcleos · 2n = 4 cada uno"),
  phase("Citocinesis","Citocinesis",3.55,4,3.8,"El surco de división se profundiza hasta separar el citoplasma.","El anillo contráctil divide la célula animal.","2 células hijas · 2n = 4"),
  phase("Mitosis completada","Resultado",4,4,4,"Se obtienen dos células hijas diploides.","Conservan el número de cromosomas de la célula original.","2 células · 2n = 4 · ADN 2C")
 ] as const
@@ -40,11 +40,42 @@ export function divisionFrame(type:string,progress:number){
  return {p,stage,phase,t,second,replication,condensation,alignment:align,separation,split,nuclear,reform,recombined:mei?smooth((p-.25)/.10):0,spindle:(1-nuclear)*(1-reform)}
 }
 export const divisionFrameBox={x:12,y:43,w:336,h:239}
-export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));const t=f.second?1:smooth(f.split)
+export function divisionCamera(m:DivisionModel){const f=divisionFrame(m.type,divisionProgress(m));if(m.type==="mitosis"&&m.c===1){
+ const pan=smooth((f.p-2.25)/1.15)
+ return [lerp(40,2,pan),lerp(26,13,pan),lerp(256,172,pan),lerp(186,212,pan)] as const
+ }
+ const t=f.second?1:smooth(f.split)
  return m.c!==1?[0,0,336,239] as const:[lerp(53,4,t),lerp(35,8,t),lerp(230,168,t),lerp(164,224,t)] as const}
+
+// Local cell coordinates shared by the artwork and the touch targets.
+type Frame=ReturnType<typeof divisionFrame>
+export function mitoticPosition(f:Frame,i:number,side:number){
+ const row=i-1.5, gather=smooth((f.p-2.32)/.75)
+ const x=lerp(i%2?23:-23,0,f.alignment)
+ const y=lerp(row*16,row*37,f.alignment)
+ return {x:lerp(x,side*(80+(i%2?12:-12)*gather),f.separation),
+ y:lerp(y,row*16,gather)}
+}
+export function mitoticEnvelope(f:Frame){
+ const t=f.split, blend=smooth((t-.62)/.38)
+ return {x:168-lerp((132+18*t)*(.7071-.17*t),80,blend),
+ y:119-lerp(95*(1-.10*t)*(.7071+.293*t),84,blend),blend}
+}
+export const unwind=(f:Frame)=>smooth((f.p-3.18)/.46)
 export function divisionPoints(m:DivisionModel){
  const f=divisionFrame(m.type,divisionProgress(m)),[vx,vy,vw,vh]=divisionCamera(m),box=divisionFrameBox,s=Math.min(box.w/vw,box.h/vh)
  const to=(id:string,title:string,description:string,detail:string,x:number,y:number)=>({id,title,description,detail,x:box.x+(box.w-vw*s)/2+(x-vx)*s,y:box.y+(box.h-vh*s)/2+(y-vy)*s})
+ if(m.type==="mitosis"){
+ const edge=mitoticEnvelope(f),q=mitoticPosition(f,1,-1)
+ const points=[to("division-membrane","Membrana plasmática","Delimita el citoplasma de la célula animal.","Durante la citocinesis se estrecha entre los dos núcleos.",edge.x,edge.y)]
+ const daughter=f.reform>.3
+ if(f.nuclear>.3||daughter)points.push(to("division-nucleus","Envoltura nuclear",daughter?"Se forma una envoltura alrededor de cada grupo de cromosomas.":"Rodea el ADN y lo separa del citoplasma.","Se desarma en prometafase y se reconstruye en telofase.",daughter?88:168,119-(daughter?47:55.1)))
+ const diffuse=f.condensation<.5||unwind(f)>.5
+ points.push(to("division-chromosomes",diffuse?"Cromatina":f.separation>0?"Cromosomas hijos":"Cromosomas duplicados",f.phase.description,f.phase.detail,168+q.x,119+q.y))
+ if(f.spindle>.18)points.push(to("division-spindle","Huso mitótico","Sus fibras conectan los polos con los cromosomas.","Los microtúbulos se acortan al separar las cromátidas.",49,119))
+ if(f.split>.01&&edge.blend<.55)points.push(to("division-cytokinesis","Surco de división","La membrana se hunde por acción del anillo contráctil.","El surco se cierra y separa las dos células hijas.",168,119-95*(1-.98*f.split)))
+ return points.filter(p=>p.x>box.x+8&&p.x<box.x+box.w-8&&p.y>=73&&p.y<box.y+box.h-8)
+ }
  const cx=f.second?88:168,cy=f.second?119:119,dx=f.second?0:80*f.separation,dy=f.second?56*f.separation:0
  // Match the top of the left lobe to the pole of the next vertical division.
  const t=f.split,blend=smooth((t-.62)/.38)

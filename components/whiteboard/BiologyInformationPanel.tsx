@@ -8,6 +8,6 @@ export function BiologyInformationPanel({points,selectedId,visible,onVisible,onS
  {hasPrintedPoints&&<p className="text-[10px] leading-snug text-slate-500">Las marcas originales de la ilustración permanecen visibles.</p>}
  {showCard?<div data-bio-info-card="true" aria-live="polite" className="min-h-[56px] rounded-md border border-slate-100 bg-slate-50 p-2.5">
  {active?<><div className="flex items-start justify-between gap-2"><p className="font-bold leading-snug text-sky-900">{active.title}</p>{!requiredSelection&&<button type="button" aria-label="Cerrar ficha informativa" onClick={()=>onSelect(null)} className="shrink-0 rounded px-2 text-slate-600">×</button>}</div><p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Función</p><p className="leading-relaxed text-slate-800">{active.description}</p><p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Dato clave</p><p className="leading-relaxed text-slate-700">{active.detail}</p></>:<p className="leading-relaxed text-slate-500">Toca un punto pequeño o selecciona una estructura. Su ficha aparecerá siempre aquí.</p>}
- </div>:<p className="text-[10px] leading-snug text-slate-500">La ficha del hueso aparece junto a la ilustración.</p>}
+ </div>:<p className="text-[10px] leading-snug text-slate-500">Toca un punto o elige una estructura para ver su ficha junto a la ilustración.</p>}
  </section>
 }
