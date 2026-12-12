@@ -383,10 +383,10 @@ export async function GET(request: NextRequest) {
   try {
     // ── Listar todos los usuarios ─────────────────────────────────────────
     if (action === "users") {
-      const page = parseInt(searchParams.get("page") || "1")
+      const page = Math.max(1, Math.min(100000, parseInt(searchParams.get("page") || "1") || 1))
       const limit = 30
       const from = (page - 1) * limit
-      const search = searchParams.get("search") || ""
+      const search = (searchParams.get("search") || "").replace(/[(),.%*\\"]/g, " ").trim().slice(0, 100)
 
       let query = admin
         .from("profiles")
@@ -427,7 +427,7 @@ export async function GET(request: NextRequest) {
     // ── Listar todos los reportes de soporte ──────────────────────────────
     if (action === "reports") {
       const status = searchParams.get("status") || ""
-      const page = parseInt(searchParams.get("page") || "1")
+      const page = Math.max(1, Math.min(100000, parseInt(searchParams.get("page") || "1") || 1))
       const limit = 20
       const from = (page - 1) * limit
 
@@ -438,7 +438,12 @@ export async function GET(request: NextRequest) {
         .range(from, from + limit - 1)
 
       if (status) query = query.eq("status", status)
-      const { data, count } = await query
+      const category = searchParams.get("category") || ""
+      if (["problema","cuenta","contenido","sugerencia","otro"].includes(category)) query = query.eq("category", category)
+      const search = (searchParams.get("search") || "").replace(/[(),.%*\\"]/g, " ").trim().slice(0, 100)
+      if (search) query = query.or(`subject.ilike.%${search}%,description.ilike.%${search}%,user_name.ilike.%${search}%`)
+      const { data, count, error: reportError } = await query
+      if (reportError) throw new Error(reportError.message)
       return NextResponse.json({ reports: data || [], total: count || 0, page, limit })
     }
 
@@ -448,11 +453,17 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(report)
     }
 
+    if (action === "traffic") {
+      const { data, error: trafficError } = await admin.rpc("eduai_admin_traffic_snapshot")
+      if (trafficError) return NextResponse.json({ error: "Analítica de tráfico no disponible" }, { status: 503 })
+      return NextResponse.json(data, { headers: { "Cache-Control": "private, no-store" } })
+    }
+
     // ── Estadísticas globales rápidas ─────────────────────────────────────
     if (action === "stats") {
       const { count: totalUsers } = await admin.from("profiles").select("*", { count: "exact", head: true })
       const { count: totalSessions } = await admin.from("study_sessions").select("*", { count: "exact", head: true })
-      const { count: openReports } = await admin.from("admin_reports").select("*", { count: "exact", head: true }).eq("status", "abierto")
+      const { count: openReports } = await admin.from("admin_reports").select("*", { count: "exact", head: true }).in("status", ["abierto", "en_revision"])
       const { count: totalExams } = await admin.from("teacher_exams").select("*", { count: "exact", head: true })
       const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
       const { count: activeToday } = await admin.from("study_sessions").select("*", { count: "exact", head: true }).gte("created_at", since)
@@ -511,6 +522,7 @@ export async function POST(request: NextRequest) {
     // ── Responder a un reporte ────────────────────────────────────────────
     if (action === "reply_report") {
       const { reportId, reply, newStatus } = body
+      if (typeof reply !== "string" || !reply.trim() || reply.length > 10000 || (newStatus && !["abierto","en_revision","resuelto","cerrado"].includes(newStatus))) return NextResponse.json({ error: "Respuesta o estado inválido" }, { status: 400 })
       if (!reportId || !reply) return NextResponse.json({ error: "reportId y reply requeridos" }, { status: 400 })
 
       const patch: Record<string, unknown> = {
@@ -528,6 +540,7 @@ export async function POST(request: NextRequest) {
     // ── Cambiar estado de reporte ─────────────────────────────────────────
     if (action === "update_report_status") {
       const { reportId, status: newStatus } = body
+      if (!reportId || !["abierto","en_revision","resuelto","cerrado"].includes(newStatus)) return NextResponse.json({ error: "Estado inválido" }, { status: 400 })
       const patch: Record<string, unknown> = { status: newStatus }
       if (newStatus === "resuelto" || newStatus === "cerrado") patch.resolved_at = new Date().toISOString()
       const { error: err } = await admin.from("admin_reports").update(patch).eq("id", reportId)
