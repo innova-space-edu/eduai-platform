@@ -199,7 +199,10 @@ const catalogue=json("data/mineduc/index.json").niveles.filter(n=>["basica","med
 assert.equal(catalogue.length,188)
 for(const {nivel,row} of catalogue){
   const raw=json("data/mineduc/"+row.path)
-  const state={nivel,curso:raw.metadata.curso,asignatura:raw.metadata.asignatura}
+  const curso=String(row.curso).replace("_basico","° Básico").replace("_medio","° Medio")
+  const registered=getAvailableAsignaturas(nivel,curso).find(a=>getCurriculumRecord(nivel,curso,a)?.sourceFile==="data/mineduc/"+row.path)
+  assert.ok(registered,row.path+" must be exposed in the UI")
+  const state={nivel,curso,asignatura:registered}
   const snapshot=getCurriculumSnapshot(state)
   assert.ok(snapshot.units.length && snapshot.objectives.length,row.path)
   for(const unit of snapshot.units){
