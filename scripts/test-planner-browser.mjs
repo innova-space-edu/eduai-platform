@@ -19,7 +19,7 @@ const stubs={
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
  "@/lib/supabase/client":'export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:"fixture-user"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})}}}',
  "@/components/ai/TrainingFeedback":'export default function Feedback(){return null}',
- "@/lib/planning-pdf":'export async function exportPlanningPdf(){}',
+ "@/lib/clean-class-planning-pdf":'export async function exportCleanClassPlanningPdf(){}',
  "@/lib/school-planning-pdf":'export async function exportSchoolPlanningPdf(){}',
  "@/lib/parvularia-planning-pdf":'export async function exportParvulariaPlanningPdf(){}',
  "@/components/educador/SchoolPlanningPreview":'export default function Preview(){return null}',
@@ -68,6 +68,7 @@ try{
    await page.select('[aria-label="Horizonte"]',horizon)
    await page.waitForFunction(d=>document.querySelector('[aria-label="Fecha de término"]')?.value===d,{},end)
   }
+  await setInput('[aria-label="Profesor o profesora"]',"Docente de prueba")
   await clickText("Continuar")
   await page.waitForSelector("[data-planner-unit]")
   assert.equal(await page.$$eval("[data-planner-unit]",e=>e.length),4)
