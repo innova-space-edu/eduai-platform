@@ -1144,7 +1144,7 @@ assert.equal(normalizeMath({...titrationModel,c:.03,d:83.333})!.d,83.33)
 
 import { missions as chemistryMissions, journal as chemistryJournal, readEvents as parseLabEvents } from "../components/whiteboard/lab-missions"
 for(const [id,mission] of chemistryMissions.entries()){
- const events=["spill",mission.steps[0][0],"restart",...mission.steps.map(step=>step[0]),String(mission.answer)].map((key,at)=>({key,id,at:at+1}))
+ const events=["spill",mission.steps[0][0],"restart",...mission.steps.map(step=>step[0]),String(mission.answer)].map((key,at)=>({key,id,v:2,at:at+1}))
  const saved=parseLabEvents(JSON.parse(JSON.stringify(events)))
  const {records,rows}=chemistryJournal(saved)
  assert.equal(records[id].tries,2)
@@ -1157,8 +1157,16 @@ assert.deepEqual(parseLabEvents([null,{id:500,key:"glass",at:1}]),[])
 
 const emergency=["Gafas","Frasco X","restart","alerta","nota","restart"].map((key,i)=>({id:5,key,at:i+1,text:"Prueba de registro"}))
 const incidentLog=parseLabEvents(emergency)
-assert.equal(chemistryJournal(incidentLog.slice(0,3)).records[5].issue,"fire")
-assert.equal(chemistryJournal(incidentLog.slice(0,4)).records[5].alerted,true)
-assert.equal(chemistryJournal(incidentLog).records[5].tries,2)
+assert.equal(chemistryJournal(incidentLog.slice(0,3)).rows[0].alert,true)
+assert.equal(chemistryJournal(incidentLog.slice(0,4)).rows[0].detail.includes("alerta"),true)
+assert.equal(chemistryJournal(incidentLog).rows[0].attempt,2)
 assert(chemistryJournal(incidentLog).rows.some(row=>row.detail.includes("Prueba de registro")))
 assert.equal(parseLabEvents([{id:5,key:"nota",text:"",at:1}]).length,0)
+const replayBench=(keys:string[])=>chemistryJournal(parseLabEvents(keys.map((key,i)=>({key,id:0,v:2,at:i+1,text:"Anotación propia"}))))
+const equipped=["Delantal","Gafas","Guantes"]
+assert.equal(replayBench([...equipped,"Sal"]).records[0].issue,"contamination")
+assert.equal(replayBench([...equipped,"Guardar"]).records[0].step,3)
+const accident=replayBench([...equipped,"nota","glass","restart"])
+assert(accident.rows.some(r=>r.manual && r.detail.includes("Anotación propia")))
+assert(accident.rows.some(r=>r.alert))
+assert.equal(accident.records[0].tries,2)

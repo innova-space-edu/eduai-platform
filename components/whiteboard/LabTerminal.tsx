@@ -1,4 +1,11 @@
-import { journal, type LabEvent } from "./lab-missions";
+import {
+  order,
+  closing,
+  extras,
+  seconds,
+  journal,
+  type LabEvent,
+} from "./lab-missions";
 import React, { useRef, useState, useEffect } from "react";
 import { missions, phet, incidents, type Attempt } from "./lab-missions";
 import { renders } from "./chem-assets";
@@ -33,6 +40,11 @@ const css = `
 .labwin .bubble{animation:labrise 2s linear infinite}
 .labwin .reveal{animation:labfade 1.6s ease-out}
 .labwin .gear{font-size:28px;height:48px;line-height:48px}
+@keyframes tumble{from{transform:translateY(var(--drop)) rotate(-8deg);opacity:1}to{transform:translateY(0) rotate(66deg);opacity:1}}
+@keyframes impactReveal{0%,98%{opacity:0}100%{opacity:1}}
+.labwin .tumble{opacity:0;transform-box:fill-box;transform-origin:center;animation:tumble var(--travel) ease-in backwards}
+.labwin .fall [data-glass]{animation:impactReveal var(--travel) both}
+.labwin .fall .shard,.labwin .fall .splash{animation-delay:var(--travel)}
 @keyframes labfall{from{transform:translateY(-55px)}to{transform:translateY(12px)}}
 @keyframes labrise{from{transform:translateY(0);opacity:1}to{transform:translateY(-56px);opacity:0}}
 @keyframes labfade{from{opacity:0}to{opacity:1}}
@@ -53,6 +65,13 @@ const css = `
 @media(max-width:820px){.labwin .labgrid{grid-template-columns:1fr;padding:7px}.labwin header,.labwin nav{padding:8px}.labwin select{max-width:100%}.labwin .tools button{font-size:11px}.labwin aside{padding:12px}.labwin .tools{gap:3px;padding:5px}}
 `;
 const icons: Record<string, string> = {
+  Delantal: "🥼",
+  Guantes: "🧤",
+  Residuos: "♻",
+  Lavar: "🚿",
+  Guardar: "▦",
+  Retirar: "🥼",
+  Manos: "🧼",
   Gafas: "🥽",
   Lupa: "🔍",
   Tiempo: "⏱",
@@ -77,23 +96,27 @@ const safety: Record<string, string> = {
   Extracto: "Extracto de col · no ingieras muestras del laboratorio.",
   Agua: "Agua · seca los derrames según el protocolo del laboratorio.",
   Clavos: "Clavos · precaución con las puntas.",
-  "Muestra A":
-    "Simulacro · A representa un producto corrosivo. Riesgo de quemaduras.",
-  "Muestra B":
-    "Simulacro · B representa un producto inflamable. Riesgo de incendio.",
-  "Frasco X":
-    "Simulacro · peligro de explosión. Material excluido del ensayo. No usar.",
+  Sal: "Cloruro de sodio · no es intercambiable con el cloruro de calcio. No añadas reactivos ajenos al protocolo.",
+  Azúcar: "Sacarosa · no la pruebes. Mantén las muestras separadas.",
   Etiquetas:
-    "A · corrosivo. B · inflamable. X · explosivo y prohibido. Etiquetas ficticias.",
+    "No mezcles hipoclorito de sodio con vinagre ni con otros limpiadores. Lee la ficha de seguridad.",
 };
-function Tutor({ fire }: { fire: boolean }) {
+function Tutor({
+  fire,
+  level,
+  good,
+}: {
+  fire: boolean;
+  level: number;
+  good: boolean;
+}) {
   return (
     <g transform="translate(682 127)" aria-label="Clara, tutora de química">
       <ellipse cy="-20" rx="48" ry="61" fill="#362b41" />
       <circle cx="34" cy="-62" r="25" fill="#362b41" />
       <path
         d="M-76 120L-69 53Q-64 22 0 17Q65 22 69 53L78 120Z"
-        fill="#fafcff"
+        fill={level ? "#fafcff" : "#268682"}
         stroke="#a2c1d1"
         strokeWidth="3"
       />
@@ -112,21 +135,29 @@ function Tutor({ fire }: { fire: boolean }) {
       />
       {[-1, 1].map((i) => (
         <g key={i}>
-          <rect
-            x={i * 19 - 18}
-            y="-36"
-            width="36"
-            height="24"
-            rx="9"
-            fill="#d3f5ff88"
-            stroke="#275670"
-            strokeWidth="3"
-          />
+          {level >= 2 && (
+            <rect
+              x={i * 19 - 18}
+              y="-36"
+              width="36"
+              height="24"
+              rx="9"
+              fill="#d3f5ff88"
+              stroke="#275670"
+              strokeWidth="3"
+            />
+          )}
           <circle cx={i * 16} cy="-24" r="4" fill="#283347" />
         </g>
       ))}
       <path
-        d={fire ? "M-9 2Q0 -7 9 2" : "M-10 -3Q0 7 10 -3"}
+        d={
+          fire
+            ? "M-9 2Q0 -7 9 2"
+            : good
+              ? "M-12 -4Q0 13 12 -4Z"
+              : "M-10 -3Q0 7 10 -3"
+        }
         fill="none"
         stroke="#904842"
         strokeWidth="3"
@@ -135,20 +166,20 @@ function Tutor({ fire }: { fire: boolean }) {
         <path
           d="M-56 60L-89 98L-121 67"
           fill="none"
-          stroke="#effaff"
+          stroke={level ? "#effaff" : "#268682"}
           strokeWidth="30"
           strokeLinecap="round"
         />
         <path
           d="M-121 69l-9 -21m8 23l12 -9"
-          stroke="#198bb5"
+          stroke={level >= 3 ? "#198bb5" : "#efb28a"}
           strokeWidth="14"
           strokeLinecap="round"
         />
       </g>
       <rect x="-56" y="104" width="112" height="26" rx="10" fill="#103c54" />
       <text y="122" textAnchor="middle" fontSize="14" fill="white">
-        Prof. Clara
+        {good ? "¡Muy bien!" : "Prof. Clara"}
       </text>
     </g>
   );
@@ -211,12 +242,60 @@ function Material({ name }: { name: string }) {
   if (name === "Sensor" || name === "Balanza")
     return (
       <g>
+        {name === "Balanza" ? (
+          <ellipse
+            cy="-45"
+            rx="39"
+            ry="7"
+            fill="#d7e5ec"
+            stroke="#58768a"
+            strokeWidth="3"
+          />
+        ) : (
+          <path
+            d="M39 0Q64 0 53 -21L46 -48"
+            fill="none"
+            stroke="#557182"
+            strokeWidth="4"
+          />
+        )}
         <rect x="-40" y="-44" width="80" height="58" rx="10" fill="#33556b" />
         <rect x="-32" y="-35" width="64" height="25" rx="4" fill="#b6f8e1" />
         <text y="-17" textAnchor="middle" fontSize="15">
           {name === "Sensor" ? "°C" : "0.0 g"}
         </text>
         <circle cy="2" r="6" fill="#69e6d4" />
+      </g>
+    );
+  if (name === "Lupa")
+    return (
+      <g stroke="#174361" strokeWidth="6">
+        <path d="M9 -6L32 16" strokeWidth="12" strokeLinecap="round" />
+        <circle cx="-8" cy="-21" r="23" fill="#a4e8ff" />
+        <path d="M-21 -19Q-20 -31 -9 -33" stroke="white" fill="none" />
+      </g>
+    );
+  if (name === "Delantal")
+    return (
+      <g stroke="#476f84" strokeWidth="2" fill="white">
+        <path d="M-10 -44L-30 -34L-43 1L-29 5L-19 -16L-21 17H21L19 -16L29 5L43 1L30 -34L10 -44Z" />
+        <path d="M-10 -44L0 -15L10 -44Z" fill="#1a917f" />
+        <path d="M0 -15V17M6 -3h10v10H6Z" />
+      </g>
+    );
+  if (name === "Guantes")
+    return (
+      <g>
+        {[-1, 1].map((d) => (
+          <path
+            key={d}
+            transform={"scale(" + d + " 1) translate(21 0) rotate(12)"}
+            fill="#35acda"
+            stroke="#135981"
+            strokeWidth="2"
+            d="M-10 16V5L-21 -15Q-21 -22 -16 -19L-11 -12V-36Q-8 -44 -5 -36V-20V-44Q-1 -50 2 -44V-20V-40Q6 -46 9 -40V-18V-33Q15 -40 16 -32V-8L11 6V16Z"
+          />
+        ))}
       </g>
     );
   if (icons[name])
@@ -234,13 +313,13 @@ function Material({ name }: { name: string }) {
         height="42"
         rx="6"
         fill={
-          name === "Frasco X"
-            ? "#d95534"
-            : name === "Extracto"
-              ? "#7445a2"
-              : name === "Muestra B"
-                ? "#e4bc2f"
-                : "#79c7dc"
+          name === "Extracto"
+            ? "#823cbc"
+            : name === "Vinagre"
+              ? "#e3ab4c"
+              : name === "Agua"
+                ? "#74caec"
+                : "#dee7ef"
         }
       />
       <image x="-38" y="-68" width="76" height="94" href={renders.bottle} />
@@ -252,14 +331,22 @@ function Material({ name }: { name: string }) {
         fill="#a32c27"
         textAnchor="middle"
       >
-        {name.startsWith("Muestra") || name === "Frasco X"
-          ? name.slice(-1)
-          : "⚠"}
+        {(
+          {
+            Sal: "NaCl",
+            Azúcar: "Sac.",
+            Agua: "H₂O",
+            Vinagre: "Ac.",
+            Bicarbonato: "Bic.",
+            Extracto: "Col",
+          } as Record<string, string>
+        )[name] || "!"}
       </text>
     </g>
   );
 }
 function Room({
+  progress,
   id,
   s,
   zoom,
@@ -268,42 +355,80 @@ function Room({
   id: number;
   s: Attempt;
   zoom: boolean;
+  progress: number;
   send: (name: string) => void;
 }) {
-  const k = s.step,
+  const end = closing(id),
+    clean = s.step - end,
+    prep = s.step < 3,
+    working = !prep && clean < 0;
+  const k = clean > 0 ? 0 : Math.max(0, s.step - 2),
     gas = (id === 0 && k >= 3) || (id === 1 && k === 3),
     twins = id === 3 || id === 4,
-    balloon = id === 1 && k >= 3 && k <= 4;
+    balloon =
+      id === 1
+        ? k === 3
+          ? progress
+          : k === 4
+            ? 1
+            : k === 5
+              ? 1 - progress
+              : 0
+        : 0;
+  const level = clean >= 4 ? 0 : Math.min(3, s.step);
+  const destination: Record<string, Pos> = {
+    Delantal: { x: 684, y: 191 },
+    Gafas: { x: 681, y: 105 },
+    Guantes: { x: 556, y: 181 },
+    Residuos: { x: 109, y: 123 },
+    Lavar: { x: 76, y: 267 },
+    Guardar: { x: 99, y: 90 },
+    Retirar: { x: 680, y: 160 },
+    Manos: { x: 76, y: 267 },
+  };
+
   const liquid = (right: boolean) =>
-    id === 5
-      ? k < 4
-        ? "none"
-        : k === 4
-          ? "#36a4ed"
-          : "#60cdb6"
-      : id === 4
+    clean > 0
+      ? "none"
+      : id === 5
         ? k < 2
           ? "none"
-          : right
-            ? k >= 4
-              ? "#2978ce"
-              : "#873caa"
-            : k >= 3
-              ? "#ea4782"
-              : "#873caa"
-        : id === 3
-          ? right && k >= 3
-            ? "#75cfee"
+          : "#87d0ec"
+        : id === 6
+          ? k >= 3
+            ? "#87d0ec"
             : "none"
-          : id === 2 && k === 3
-            ? "#fcffff"
-            : id === 1 || k >= 2
-              ? "#78cbea"
-              : "none";
-  const items = [
-    ...new Set(missions[id].steps.map((a) => a[0])),
-    ...(id === 5 ? ["Frasco X"] : []),
-  ];
+          : id === 4
+            ? k < 2
+              ? "none"
+              : right
+                ? k >= 4
+                  ? "#2978ce"
+                  : "#873caa"
+                : k >= 3
+                  ? "#ea4782"
+                  : "#873caa"
+            : id === 3
+              ? right && k >= 3
+                ? "#75cfee"
+                : "none"
+              : id === 2 && k === 3
+                ? "#fcffff"
+                : id === 1 || k >= 2
+                  ? "#78cbea"
+                  : "none";
+  const current = missions[id].steps[s.step]?.[0],
+    dest = destination[current];
+  const items = prep
+    ? ["Delantal", "Gafas", "Guantes", "Agua"]
+    : clean >= 0
+      ? ["Residuos", "Lavar", "Guardar", "Retirar", "Manos"]
+      : [
+          ...new Set([
+            ...missions[id].steps.slice(3, end).map((a) => a[0]),
+            ...extras[id],
+          ]),
+        ];
   const [positions, place] = useState<Record<string, Pos>>({});
   const [selected, select] = useState("");
   const [hint, setHint] = useState("");
@@ -314,9 +439,16 @@ function Room({
     origin: Pos;
     old: Pos;
   } | null>(null);
-  const target = positions.vessel ?? { x: 400, y: 240 };
-  const current = missions[id].steps[k]?.[0],
-    locked = !!s.issue || !current;
+  const [impact, setImpact] = useState<Pos | null>(null);
+  const crash = s.issue === "glass" ? impact : null;
+  const travel = {
+    "--travel": (crash ? Math.sqrt(350 - crash.y) / 27 : 0) + "s",
+    "--drop": (crash?.y ?? 290) - 312 + "px",
+  } as React.CSSProperties;
+  const target = crash
+    ? { x: crash.x, y: 240 }
+    : (positions.vessel ?? { x: 400, y: 240 });
+  const locked = !!s.issue || !current || progress < 1;
   const home = (name: string) => ({
     x: ((items.indexOf(name) + 0.5) * 800) / items.length,
     y: 496,
@@ -327,12 +459,14 @@ function Room({
   }
   function applyTool(name: string) {
     if (!name || locked) return;
-    if (name === "Frasco X")
-      place((p) => ({ ...p, vessel: { x: 400, y: 240 } }));
     send(name);
     select("");
     setHint("");
-    place((p) => ({ ...p, [name]: home(name) }));
+    place((p) =>
+      name === current && ["Guantes", "Guardar", "Residuos"].includes(name)
+        ? {}
+        : { ...p, [name]: home(name) },
+    );
   }
   function position(e: React.PointerEvent<SVGGElement>) {
     const point = new DOMPoint(e.clientX, e.clientY).matrixTransform(
@@ -404,8 +538,39 @@ function Room({
           activate();
           return;
         }
-        if (name === "Gafas") {
+        if (
+          vessel &&
+          dest &&
+          clean >= 0 &&
+          clean < 3 &&
+          Math.hypot(q.x - dest.x, q.y - dest.y) < 94
+        ) {
+          put(p.old);
+          applyTool(current);
+          return;
+        }
+        if (
+          !vessel &&
+          destination[name] &&
+          Math.hypot(q.x - destination[name].x, q.y - destination[name].y) <
+            (name === "Gafas" ? 51 : 71)
+        ) {
+          put(p.old);
           applyTool(name);
+          return;
+        }
+        if (!vessel && destination[name] && q.y < 265) {
+          put(p.old);
+          setHint("Acerca el objeto al lugar señalado por Clara.");
+          return;
+        }
+        if (vessel && (q.y < 130 || q.x < 29 || q.x > 771 || q.y > 551)) {
+          put(p.old);
+          setImpact({
+            x: Math.min(704, Math.max(96, q.x)),
+            y: Math.min(290, Math.max(55, q.y)),
+          });
+          send("glass");
           return;
         }
         if (q.x < 29 || q.x > 771 || q.y > 551) {
@@ -414,11 +579,11 @@ function Room({
             setHint("Deja el instrumento sobre la mesa, lejos del borde.");
             return;
           }
-          send(vessel ? "glass" : "spill");
+          send("spill");
           return;
         }
         if (vessel) {
-          if (q.y < 105 && k > 1) {
+          if (q.y < 160 && k > 1) {
             put(p.old);
             send("spill");
             return;
@@ -445,6 +610,11 @@ function Room({
           ) {
             put(p.old);
             setHint("Revisa qué vaso indica la tutora.");
+            return;
+          }
+          if (destination[name]) {
+            put(p.old);
+            setHint("Busca el círculo de destino.");
             return;
           }
           applyTool(name);
@@ -592,7 +762,11 @@ function Room({
             </text>
           </g>
         ) : (
-          <Tutor fire={s.issue === "fire"} />
+          <Tutor
+            level={level}
+            good={!!s.done || (!s.issue && !s.note && s.step > 0)}
+            fire={!!s.issue || !!s.note}
+          />
         )}
         <path d="M0 249H800V288H0Z" fill="#547789" />
         <path d="M0 270H800V440H0Z" fill="url(#lab1)" />
@@ -625,21 +799,53 @@ function Room({
           fill="white"
           fontSize={Math.min(
             19,
-            600 / (missions[id].steps[k]?.[1].length || 20),
+            600 / (missions[id].steps[s.step]?.[1].length || 20),
           )}
           textAnchor="middle"
           fontWeight="600"
         >
           {s.issue
-            ? "⚠   Simulación detenida"
+            ? "⚠ " + incidents[s.issue][0]
             : s.done
               ? "✓   Misión completada"
-              : k === 0
-                ? "Primero, protege tus ojos"
-                : missions[id].steps[k]?.[1] || "Observa el resultado"}
+              : progress < 1
+                ? "Observa el cambio…"
+                : s.step === 0
+                  ? "Viste a Clara con el delantal."
+                  : missions[id].steps[s.step]?.[1] || "Observa el resultado"}
         </text>
+        {crash && (
+          <g
+            pointerEvents="none"
+            transform={"translate(" + crash.x + " 312)"}
+            style={travel}
+          >
+            <image
+              className="tumble"
+              href={id <= 1 ? renders.flask : renders.glass}
+              x="-85"
+              y="-104"
+              width="170"
+              height="208"
+            />
+          </g>
+        )}
+        {moving.current?.name === "vessel" && target.y < 200 && !s.issue && (
+          <ellipse
+            pointerEvents="none"
+            cx={target.x}
+            cy="355"
+            rx={Math.max(26, target.y * 0.42)}
+            ry="12"
+            fill="#12354a44"
+          />
+        )}
         <g
+          style={travel}
           data-vessel=""
+          className={s.issue === "glass" ? "fall" : ""}
+          opacity={clean >= 3 && !s.issue ? 0 : 1}
+          pointerEvents={clean >= 3 ? "none" : undefined}
           {...control("vessel")}
           transform={`translate(${target.x} ${target.y}) scale(${zoom ? 1.13 : 0.87}) translate(-400 -240)`}
         >
@@ -672,7 +878,9 @@ function Room({
                 fontSize="22"
                 textAnchor="middle"
               >
-                {k >= 5 ? "28 °C" : "20 °C"}
+                {(20 + 8 * (k === 4 ? progress : k > 4 ? 1 : 0))
+                  .toFixed(1)
+                  .replace(".", ",") + " °C"}
               </text>
             </g>
           )}
@@ -702,7 +910,11 @@ function Room({
                 fontSize="21"
                 textAnchor="middle"
               >
-                {k < 2 ? "— g" : k === 5 ? "149,6 g" : "150,0 g"}
+                {k < 2
+                  ? "— g"
+                  : k === 5
+                    ? (150 - 0.4 * progress).toFixed(1).replace(".", ",") + " g"
+                    : "150,0 g"}
               </text>
             </g>
           )}
@@ -752,6 +964,7 @@ function Room({
                         <path
                           className="reveal"
                           d="M10 -45V95"
+                          opacity={progress}
                           stroke="#b34e21"
                           strokeWidth="15"
                           strokeDasharray="22 4 5 3"
@@ -770,7 +983,38 @@ function Room({
                       opacity=".81"
                     />
                     {id === 2 && k === 4 && (
-                      <ellipse cy="89" rx="66" ry="12" fill="white" />
+                      <>
+                        <ellipse
+                          cy="89"
+                          rx="66"
+                          ry={12 * progress}
+                          fill="white"
+                        />
+                        {Array.from({ length: 40 }, (_, j) => (
+                          <circle
+                            key={j}
+                            cx={Math.sin(j * 43) * 61}
+                            cy={
+                              ((j * 17) % 80) * (1 - progress) + 85 * progress
+                            }
+                            r="3"
+                            fill="white"
+                          />
+                        ))}
+                      </>
+                    )}
+                    {id === 0 && k === 3 && (
+                      <g fill="#f6ffff" opacity=".94">
+                        {Array.from({ length: 48 }, (_, j) => (
+                          <circle
+                            key={j}
+                            cx={Math.sin(j * 7) * (19 + (12 * (j % 5)) / 5)}
+                            cy={43 - (j % 15) * 6 * Math.sin(progress * 2.6)}
+                            r={5 + 2 * Math.sin(j)}
+                            stroke="#b0d8e2"
+                          />
+                        ))}
+                      </g>
                     )}
                     {gas &&
                       Array.from({ length: 23 }, (_, j) => (
@@ -797,9 +1041,9 @@ function Room({
                     <g key={k} className="reveal">
                       <path d="M-23 -100H23L8 -129H-8Z" fill="#e77233" />
                       <ellipse
-                        cy={balloon ? -137 : -123}
-                        rx={balloon ? 68 : 23}
-                        ry={balloon ? 57 : 13}
+                        cy={-123 - 14 * balloon}
+                        rx={23 + 45 * balloon}
+                        ry={13 + 44 * balloon}
                         fill="url(#globo)"
                       />
                     </g>
@@ -824,15 +1068,21 @@ function Room({
                         : "Seco"
                       : id === 4
                         ? i
-                          ? "Muestra B"
-                          : "Muestra A"
+                          ? k >= 4
+                            ? "Con bicarbonato"
+                            : "Vaso de base"
+                          : k >= 3
+                            ? "Con vinagre"
+                            : "Vaso de ácido"
                         : id === 2
                           ? "Precipitación"
                           : id === 1
                             ? "Sistema"
                             : id === 5
-                              ? "Ensayo virtual"
-                              : "Matraz"}
+                              ? "Disolución"
+                              : id === 6
+                                ? "Vaso"
+                                : "Matraz"}
                   </text>
                 </g>
               ))
@@ -864,7 +1114,7 @@ function Room({
               ))}
             </g>
           )}
-          {k > 1 && !s.issue && !icons[missions[id].steps[k - 1]?.[0]] && (
+          {k > 1 && !s.issue && !icons[missions[id].steps[s.step - 1]?.[0]] && (
             <g key={k} className="pour" pointerEvents="none">
               <g
                 transform={`translate(${id === 3 || (id === 4 && k === 4) ? 500 : id === 4 ? 300 : 400} ${id <= 1 ? 115 : 137})`}
@@ -887,7 +1137,7 @@ function Room({
               </g>
             </g>
           )}
-          {s.issue && s.issue !== "glass" && s.issue !== "fire" && (
+          {(s.issue === "spill" || s.issue === "eyes") && (
             <g fill="#158cc7" className="splash">
               <ellipse cx="230" cy="345" rx="103" ry="30" />
               {Array.from({ length: 16 }, (_, i) => (
@@ -903,10 +1153,59 @@ function Room({
         </g>
         <rect y="422" width="800" height="143" fill="url(#lab1)" />
         <path d="M0 558H800" stroke="#2d5267" strokeWidth="14" />
+        {dest && !s.issue && (
+          <g
+            data-destination={current}
+            onClick={() => {
+              if (selected && !locked) applyTool(selected);
+            }}
+            style={{ cursor: "pointer" }}
+            transform={`translate(${dest.x} ${dest.y})`}
+          >
+            <circle
+              r="45"
+              fill="#36eabe22"
+              stroke="#04a67f"
+              strokeWidth="4"
+              strokeDasharray="9 5"
+            />
+            {clean >= 0 && clean < 3 && (
+              <>
+                <rect
+                  x="-66"
+                  y="-14"
+                  width="132"
+                  height="29"
+                  fill="#125479"
+                  rx="10"
+                />
+                <text y="6" textAnchor="middle" fill="white" fontSize="16">
+                  {current}
+                </text>
+              </>
+            )}
+          </g>
+        )}
+        {(clean === 2 || clean === 5) && progress < 1 && (
+          <g>
+            {Array.from({ length: 18 }, (_, j) => (
+              <circle
+                key={j}
+                cx={86 + 14 * Math.sin(j)}
+                cy={216 + ((j * 13 + progress * 290) % 86)}
+                r="5"
+                fill="#adf5ff"
+              />
+            ))}
+          </g>
+        )}
+        {clean >= 3 && (
+          <image x="70" y="60" width="63" height="92" href={renders.glass} />
+        )}
         {items.map((name) => {
           const p = positions[name] ?? home(name),
             active = selected === name,
-            next = current === name;
+            next = !working && current === name;
           return (
             <g
               key={name}
@@ -934,16 +1233,14 @@ function Room({
                 width="102"
                 height="27"
                 rx="9"
-                fill={
-                  name === "Frasco X" ? "#aa3219" : next ? "#00675f" : "#fcfeff"
-                }
+                fill={next ? "#00675f" : "#fcfeff"}
               />
               <text
                 y="42"
                 textAnchor="middle"
                 fontSize="15"
                 fontWeight="600"
-                fill={next || name === "Frasco X" ? "white" : "#103b55"}
+                fill={next ? "white" : "#103b55"}
               >
                 {name}
               </text>
@@ -982,7 +1279,7 @@ function Room({
               ? "Escribe qué observaste y qué evidencia apoya tu conclusión."
               : selected
                 ? "Arrastra al recipiente o tócalo para aplicar. Suelta sobre la mesa para dejar el material."
-                : "Toma un objeto de la mesa. Sigue el contorno verde y evita los bordes.")}
+                : "Elige el material correcto. Arrástralo al destino o selecciónalo y toca Usar.")}
         {!locked && safety[selected || current || ""] && (
           <div
             role="status"
@@ -1027,7 +1324,9 @@ export function LabTerminal({
   close: () => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [id, choose] = useState(events.at(-1)?.id ?? 0),
+  const [id, choose] = useState(
+      events.filter((e) => e.v === 2).at(-1)?.id ?? 6,
+    ),
     [zoom, setZoom] = useState(false),
     { records } = React.useMemo(() => journal(events), [events]);
   const [drafts, write] = useState<Record<string, string>>({});
@@ -1044,19 +1343,33 @@ export function LabTerminal({
     current = m.steps[s.step],
     previous = m.steps[s.step - 1],
     error = s.issue && incidents[s.issue];
+  const last = [...events]
+    .reverse()
+    .find((e) => e.id === id && e.v === 2 && e.key !== "nota");
+  const duration = seconds(id, s.step);
+  const [clock, tick] = useState(0);
+  const progress =
+    duration && last && last.key === previous?.[0] && !s.issue
+      ? Math.max(0, Math.min(1, (clock - last.at) / (duration * 1000)))
+      : 1;
+  useEffect(() => {
+    if (!open || progress >= 1) return;
+    const timer = setInterval(() => tick(Date.now()), 45);
+    return () => clearInterval(timer);
+  }, [open, progress < 1]);
   const send = (key: string) => {
-    record({ id, key, at: Date.now() });
+    record({ v: 2, id, key, at: Date.now() });
     if (key === "restart") setKind("Hipótesis");
     else if (
       key === "alerta" ||
-      key === "Frasco X" ||
+      extras[id].includes(key) ||
       key === "glass" ||
       key === "spill" ||
-      (s.step === 0 && key !== "Gafas")
+      (s.step < 3 && key !== current?.[0])
     )
       setKind("Seguridad");
     else if (key === current?.[0])
-      setKind(s.step + 1 === m.steps.length ? "Conclusión" : "Observación");
+      setKind(s.step + 1 >= closing(id) ? "Conclusión" : "Observación");
   };
   const draftKey = id + "-" + s.tries + "-" + kind;
   const draft = drafts[draftKey] || "";
@@ -1104,9 +1417,9 @@ export function LabTerminal({
                 setZoom(false);
               }}
             >
-              {missions.map((v, i) => (
+              {order.map((i, idx) => (
                 <option key={i} value={i}>
-                  {records[i].done ? "✓ " : ""}0{i + 1} · {v.name}
+                  {records[i].done ? "✓ " : ""}0{idx + 1} · {missions[i].name}
                 </option>
               ))}
             </select>
@@ -1122,6 +1435,7 @@ export function LabTerminal({
           <div className="labgrid">
             <article>
               <Room
+                progress={progress}
                 key={id + "-" + s.tries}
                 id={id}
                 s={s}
@@ -1170,13 +1484,46 @@ export function LabTerminal({
                 </div>
               ) : (
                 <>
-                  <h2>{current ? current[1] : m.name}</h2>
+                  <h2>
+                    {progress < 1
+                      ? "Observa el proceso"
+                      : current
+                        ? current[1]
+                        : m.name}
+                  </h2>
+                  {duration > 0 && (
+                    <div
+                      data-clock=""
+                      style={{
+                        background: "#124452",
+                        padding: 10,
+                        borderRadius: 10,
+                        color: "white",
+                      }}
+                    >
+                      {id === 3 && s.step === 6
+                        ? "Día virtual " + Math.floor(progress * 5)
+                        : "Tiempo didáctico · " +
+                          (progress * duration).toFixed(1) +
+                          " / " +
+                          duration +
+                          " s"}
+                      <progress
+                        value={progress}
+                        max={1}
+                        style={{ width: "100%" }}
+                      />
+                    </div>
+                  )}
                   {current ? (
                     <>
                       <p>{m.goal}</p>
                       <div className="note">
-                        {previous ? previous[2] : current[2]}
+                        {previous
+                          ? previous[2]
+                          : "Primero equipa a Clara. Arrastra el delantal al torso, las gafas al rostro y los guantes a la mano."}
                       </div>
+                      {s.step >= closing(id) && <p>{m.result}</p>}
                       {s.note && <p style={{ color: "#a53c12" }}>{s.note}</p>}
                       <details>
                         <summary style={{ cursor: "pointer" }}>
@@ -1194,14 +1541,20 @@ export function LabTerminal({
                       <p>{previous[2]}</p>
                       <div className="note">{m.result}</div>
                       <p>{m.application}</p>
-                      {s.done ? (
+                      {progress < 1 ? null : s.done ? (
                         <>
                           <strong>✓ Respuesta correcta</strong>
+                          <p>
+                            Clara · ¡Excelente trabajo! Observaste el proceso y
+                            dejaste el laboratorio en orden.
+                          </p>
                           <p>{m.quiz[m.answer + 1]}</p>
                           <button
                             className="primary"
                             onClick={() => {
-                              choose((id + 1) % missions.length);
+                              choose(
+                                order[(order.indexOf(id) + 1) % order.length],
+                              );
                               setZoom(false);
                             }}
                           >
@@ -1243,6 +1596,7 @@ export function LabTerminal({
                   e.preventDefault();
                   if (!draft.trim()) return;
                   record({
+                    v: 2,
                     id,
                     key: "nota",
                     at: Date.now(),
@@ -1307,7 +1661,11 @@ export function LabJournal({
   events: LabEvent[];
   compact?: boolean;
 }) {
-  const rows = React.useMemo(() => journal(events).rows, [events]);
+  const rows = React.useMemo(
+    () =>
+      journal(events).rows.sort((a, b) => Number(b.manual) - Number(a.manual)),
+    [events],
+  );
   return (
     <section
       aria-label="Bitácora automática"
@@ -1329,24 +1687,31 @@ export function LabJournal({
         </p>
       )}
       <div style={{ maxHeight: compact ? 150 : 460, overflowY: "auto" }}>
-        {rows.map(({ id, at, detail, attempt, alert }, i) => (
-          <div
-            key={rows.length - i}
-            style={{
-              padding: "9px 0",
-              borderBottom: "1px solid #cddce7",
-              color: alert ? "#a22d14" : undefined,
-            }}
-          >
-            <b>
-              {missions[id].name} · Intento {attempt}
-            </b>
-            <div style={{ fontSize: 11, color: "#426c83" }}>
-              {new Date(at).toLocaleString("es-CL")}
+        {rows.map(
+          ({ title, archive, manual, at, detail, attempt, alert }, i) => (
+            <div
+              key={rows.length - i}
+              style={{
+                background: manual ? "#dbf8ed" : undefined,
+                padding: "9px 4px",
+                whiteSpace: "pre-wrap",
+                overflowWrap: "anywhere",
+                borderBottom: "1px solid #cddce7",
+                color: alert ? "#a22d14" : undefined,
+              }}
+            >
+              <b>
+                {manual ? "✎ Mi bitácora · " : alert ? "⚠ Incidente · " : ""}
+                {title} · Intento {attempt}
+                {archive ? " · anterior" : ""}
+              </b>
+              <div style={{ fontSize: 11, color: "#426c83" }}>
+                {new Date(at).toLocaleString("es-CL")}
+              </div>
+              {detail}
             </div>
-            {detail}
-          </div>
-        ))}
+          ),
+        )}
       </div>
     </section>
   );

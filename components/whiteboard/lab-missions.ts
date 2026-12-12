@@ -25,7 +25,7 @@ const powder: Step = [
   "Añade la porción de bicarbonato.",
   "El ácido reacciona con el bicarbonato. La espuma contiene burbujas de CO₂.",
 ];
-export const missions: Mission[] = [
+const legacy: Mission[] = [
   {
     name: "El gas invisible",
     goal: "¿Qué evidencia indica que se formó una sustancia nueva?",
@@ -36,7 +36,7 @@ export const missions: Mission[] = [
       ["Lupa", "Examina las burbujas.", "El gas se desprende y pasa al aire."],
     ],
     result:
-      "Ácido acético + bicarbonato de sodio → acetato de sodio + agua + CO₂.",
+      "Ácido acético + bicarbonato de sodio → acetato de sodio + agua + CO₂. CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑.",
     application: "El CO₂ forma cavidades en las masas de repostería.",
     quiz: ["¿Qué gas se libera?", "Oxígeno", "Dióxido de carbono"],
     answer: 1,
@@ -199,14 +199,154 @@ export const missions: Mission[] = [
     answer: 1,
   },
 ];
+// Stable indices keep earlier notebook entries associated with their original experiment.
+export const order = [6, 0, 1, 2, 3, 4, 5];
+const protection: Step[] = [
+  [
+    "Delantal",
+    "Viste a Clara con el delantal.",
+    "El delantal protege la ropa frente a salpicaduras. Se usa cerrado.",
+  ],
+  [
+    "Gafas",
+    "Coloca las gafas en los ojos de Clara.",
+    "Las gafas cubren los ojos. Unos anteojos comunes no ofrecen la misma protección.",
+  ],
+  [
+    "Guantes",
+    "Pon los guantes en las manos de Clara.",
+    "La protección adecuada depende de la ficha de seguridad. Evita tocarte la cara.",
+  ],
+];
+const cleanup: Step[] = [
+  [
+    "Residuos",
+    "Lleva el recipiente al punto de residuos.",
+    "El docente indica el contenedor compatible. No mezcles residuos ni los viertas al desagüe.",
+  ],
+  [
+    "Lavar",
+    "Lleva el material vacío al lavadero.",
+    "Se lavó el material autorizado después de separar los residuos.",
+  ],
+  [
+    "Guardar",
+    "Devuelve el material limpio al estante.",
+    "Dejar libre y seca la mesa evita derrames y confusiones.",
+  ],
+  [
+    "Retirar",
+    "Retira la protección de Clara.",
+    "Primero retira los guantes sin tocar el exterior. Retira delantal y gafas cuando el área sea segura.",
+  ],
+  [
+    "Manos",
+    "Lava las manos con agua y jabón.",
+    "El lavado de manos es necesario incluso cuando se usan guantes.",
+  ],
+];
+const thermal: Mission = {
+  name: "Calor de disolución",
+  goal: "¿Qué pasa con la temperatura al disolver cloruro de calcio en agua?",
+  steps: [
+    gear,
+    ["Agua", "Vierte agua en el vaso.", "El agua actúa como disolvente."],
+    [
+      "Sensor",
+      "Coloca el termómetro en el agua.",
+      "La temperatura inicial simulada es 20 °C.",
+    ],
+    [
+      "CaCl₂",
+      "Selecciona cloruro de calcio sólido.",
+      "El sólido libera iones calcio y cloruro. Su hidratación libera más energía de la que requiere separar la red.",
+    ],
+    [
+      "Tiempo",
+      "Observa la lectura estabilizada.",
+      "El sensor pasa de 20 °C a 28 °C. El cambio ilustrativo depende de la cantidad de soluto y del agua.",
+    ],
+  ],
+  result:
+    "CaCl₂(s) → Ca²⁺(ac) + 2 Cl⁻(ac). Esta disolución es exotérmica. El aumento simulado es de 8 °C.",
+  application: "Algunos paquetes térmicos aprovechan el calor de disolución.",
+  quiz: [
+    "¿Qué indica el aumento de temperatura?",
+    "La disolución liberó calor",
+    "Se generó oxígeno",
+  ],
+  answer: 0,
+};
+const induction: Mission = {
+  name: "Seguridad y limpieza",
+  goal: "Equipa a Clara, revisa las etiquetas y practica cómo dejar el puesto listo.",
+  steps: [
+    gear,
+    [
+      "Etiquetas",
+      "Lee la advertencia de seguridad.",
+      "No mezcles hipoclorito de sodio con vinagre ni con otros limpiadores. Pueden liberarse gases peligrosos. Estos productos no forman parte del ensayo.",
+    ],
+    [
+      "Agua",
+      "Ensaya el trasvase solo con agua.",
+      "Comprueba que el recipiente esté estable, alejado del borde y sin grietas.",
+    ],
+  ],
+  result:
+    "Se practicaron protección, lectura de etiquetas, manipulación y limpieza en orden.",
+  application:
+    "Antes de trabajar, ubica las salidas y el equipo de emergencia con tu docente.",
+  quiz: [
+    "¿Qué haces ante un frasco sin etiqueta?",
+    "Lo pruebo",
+    "Lo dejo cerrado y aviso al docente",
+  ],
+  answer: 1,
+};
+export const missions: Mission[] = [
+  ...legacy.slice(0, 5),
+  thermal,
+  induction,
+].map((m) => ({
+  ...m,
+  steps: [...protection, ...m.steps.slice(1), ...cleanup],
+}));
+export const extras = [
+  ["Sal", "Azúcar"],
+  ["Sal", "Agua"],
+  ["Azúcar", "Sal"],
+  ["Sal", "Azúcar"],
+  ["Sal", "Agua"],
+  ["Sal", "Azúcar"],
+  ["Sal", "Azúcar"],
+];
+export const closing = (id: number) =>
+  missions[id].steps.length - cleanup.length;
+export function seconds(id: number, step: number) {
+  const n = step - 2;
+  if (step === closing(id) + 2 || step === closing(id) + 5) return 2;
+  if (id === 0 && n === 3) return 5;
+  if (id === 1 && (n === 3 || n === 5)) return n === 3 ? 6 : 3;
+  if (id === 2 && (n === 3 || n === 4)) return 4;
+  if (id === 3 && n === 4) return 6;
+  if (id === 4 && (n === 3 || n === 4)) return 3;
+  if (id === 5 && n === 4) return 6;
+  return 0;
+}
+
 export const incidents = {
+  contamination: [
+    "Muestra contaminada",
+    "El material seleccionado no figura en el procedimiento. El ensayo queda invalidado. No presupongas que se produjo una reacción. Avisa al docente antes de retirar la muestra.",
+  ],
   fire: [
     "Explosión e incendio simulados",
     "Se utilizó un frasco excluido. El fuego alcanza la manga de la tutora. Alerta al docente y activa el protocolo de emergencia. Si tu ropa se incendia, no corras. Detente, tírate al suelo y rueda.",
   ],
   eyes: [
     "Salpicadura sin protección",
-    "No manipules las muestras sin gafas. Una salpicadura puede lesionar los ojos.",
+    "Una salpicadura puede alcanzar la piel o los ojos. Antes de manipular muestras, verifica el delantal, las gafas y los guantes adecuados.",
   ],
   spill: [
     "Derrame en la mesa",
@@ -242,13 +382,25 @@ export function act(m: Mission, s: Attempt, key: string): Attempt {
     };
   }
   if (key === "glass" || key === "spill") return { ...s, issue: key };
-  if (s.step === 0 && key !== "Gafas") return { ...s, issue: "eyes" };
-  if (m === missions[5] && key === "Frasco X") return { ...s, issue: "fire" };
+  const id = missions.indexOf(m);
+  if (id >= 0) {
+    if (s.step < 3 && !["Delantal", "Guantes", "Gafas"].includes(key))
+      return { ...s, issue: "eyes" };
+    if (extras[id].includes(key)) return { ...s, issue: "contamination" };
+  }
+  if (id < 0 && s.step === 0 && key !== "Gafas") return { ...s, issue: "eyes" };
+  if (m === legacy[5] && key === "Frasco X") return { ...s, issue: "fire" };
   if (step[0] !== key) return { ...s, note: "Revisa el orden. " + step[1] };
   return { ...s, step: s.step + 1, note: undefined };
 }
 
-export type LabEvent = { id: number; key: string; at: number; text?: string };
+export type LabEvent = {
+  v?: 2;
+  id: number;
+  key: string;
+  at: number;
+  text?: string;
+};
 export function readEvents(raw: unknown): LabEvent[] {
   if (!Array.isArray(raw)) return [];
   return raw
@@ -271,10 +423,13 @@ export function readEvents(raw: unknown): LabEvent[] {
           "restart",
           "spill",
           "glass",
+          ...extras[e.id],
+          ...(legacy[e.id]?.steps ?? []).map((a) => a[0]),
           ...missions[e.id].steps.map((a) => a[0]),
         ].includes(e.key),
     )
-    .map(({ id, key, at, text }) => ({
+    .map(({ id, key, at, text, v }) => ({
+      ...(v === 2 ? { v: 2 as const } : {}),
       id,
       key,
       at,
@@ -283,11 +438,14 @@ export function readEvents(raw: unknown): LabEvent[] {
 }
 export function journal(events: LabEvent[]) {
   const records = missions.map(() => initial);
-  const rows = events.map(({ id, key, at, text }) => {
-    const before = records[id],
-      m = missions[id],
+  const old = legacy.map(() => initial);
+  const rows = events.map(({ id, key, at, text, v }) => {
+    const archive = v !== 2 && id < legacy.length;
+    const table = archive ? old : records;
+    const before = table[id],
+      m = archive ? legacy[id] : missions[id],
       s = key === "nota" ? before : act(m, before, key);
-    records[id] = s;
+    table[id] = s;
     const step = m.steps[before.step];
     const detail =
       key === "alerta" && s.alerted
@@ -311,13 +469,18 @@ export function journal(events: LabEvent[]) {
                       ? key +
                         " · " +
                         step[2] +
-                        (s.step === m.steps.length ? " " + m.result : "")
+                        (s.step === (archive ? m.steps.length : closing(id))
+                          ? " " + m.result
+                          : "")
                       : "";
     return {
       id,
       at,
       attempt: s.tries,
       detail,
+      manual: key === "nota",
+      title: m.name,
+      archive,
       alert: key !== "nota" && !!s.issue,
     };
   });
