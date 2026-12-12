@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import AdminTopTools from "@/components/admin/AdminTopTools"
+import AdminIncidentBell from "@/components/admin/AdminIncidentBell"
 import { ArrowLeft, Users, MessageSquare, BarChart2, ClipboardList, Search, RefreshCw, ChevronRight, BookOpen, FileBarChart, Layers3, Bot, ShieldCheck, Activity } from "lucide-react"
 
 type Tab = "dashboard" | "usuarios" | "reportes"
@@ -17,7 +18,7 @@ type UserRow = {id:string;name:string|null;email:string;level:number;xp:number;s
 type Report = {id:string;subject:string;description:string;category:string;status:string;user_name:string|null;user_email:string|null;created_at:string;admin_reply:string|null}
 const statuses: Record<string,string> = {abierto:"Abierto",en_revision:"En revisión",resuelto:"Resuelto",cerrado:"Cerrado"}
 const categories: Record<string,string> = {problema:"Error",cuenta:"Cuenta",contenido:"Contenido",sugerencia:"Sugerencia",otro:"Otro"}
-const roles:Record<string,string> = {admin:"Administrador",teacher:"Docente",student:"Estudiante",parent:"Apoderado",other:"Otro",educator:"Docente"}
+const roles:Record<string,string> = {admin:"Administrador",teacher:"Docente",student:"Estudiante",university_student:"Estudiante universitario",researcher:"Investigador",professional:"Profesional",parent:"Apoderado",other:"Otro",educator:"Docente"}
 const tabs = [{id:"dashboard",label:"Resumen",icon:BarChart2},{id:"usuarios",label:"Usuarios",icon:Users},{id:"reportes",label:"Soporte",icon:MessageSquare}] as const
 const privacy = [["/consentimiento?return=admin","Mis condiciones y privacidad"],["/admin/autorizaciones-familiares","Autorizaciones familiares"],["/admin/actas-privacidad","Actas de privacidad"],["/admin/actas-familiares","Actas familiares"],["/admin/registros","Exportar registros"]] as const
 const operations = [["/admin/parvularia-corpus","Biblioteca Parvularia"],["/admin/examenes","Exámenes y seguridad"],["/admin/exam-security/users","Control examen en vivo"]] as const
@@ -65,7 +66,7 @@ export default function AdminPage(){
   if(loading)return <div className="grid min-h-screen place-items-center bg-white text-slate-600">Cargando administración…</div>
   if(!authorized)return <div className="grid min-h-screen place-items-center bg-white p-6 text-slate-900"><div className={panel+" p-6"}><h1 className="font-bold">Acceso denegado</h1><p className="my-3 text-sm">{accessError||"Inicia sesión para continuar."}</p><Link href="/dashboard" className={button}>Volver al inicio</Link></div></div>
   const overview=analytics?.overview
-  const metrics=[{label:"Usuarios registrados",value:fmt(stats?.totalUsers),icon:Users},{label:"Vistas web · 7 días",value:traffic?fmt(traffic.views7+traffic.publicViews7):"—",icon:BarChart2},{label:"Activos · últimos 5 min",value:fmt(traffic?.recent),icon:Activity},{label:"Módulos con actividad",value:overview?overview.activeModules+"/"+overview.totalModules:"—",icon:Layers3},{label:"Agentes con actividad",value:overview?overview.activeAgents+"/"+overview.totalAgents:"—",icon:Bot},{label:"Soporte pendiente",value:fmt(stats?.openReports),icon:MessageSquare}]
+  const metrics=[{label:"Usuarios registrados",value:fmt(stats?.totalUsers),icon:Users},{label:"Vistas web · 7 días",value:traffic?fmt(traffic.views7+traffic.publicViews7):"—",icon:BarChart2},{label:"Activos · últimos 5 min",value:fmt(traffic?.recent),icon:Activity},{label:"Módulos con uso o datos",value:overview?overview.activeModules+"/"+overview.totalModules:"—",icon:Layers3},{label:"Agentes con uso o datos",value:overview?overview.activeAgents+"/"+overview.totalAgents:"—",icon:Bot},{label:"Soporte pendiente",value:fmt(stats?.openReports),icon:MessageSquare}]
   function pageNav(page:number,total:number,limit:number,change:(n:number)=>void){return <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-3 py-2 text-xs text-slate-600"><span>{total?((page-1)*limit+1)+"–"+Math.min(page*limit,total):"0"} de {fmt(total)}</span><div className="flex gap-2"><button className={button} disabled={page<=1||listBusy} onClick={()=>change(page-1)}>Anterior</button><button className={button} disabled={page*limit>=total||listBusy} onClick={()=>change(page+1)}>Siguiente</button></div></div>}
   return <div className="min-h-screen bg-slate-50 text-slate-900">
     <header className="border-b border-slate-200 bg-white">
@@ -75,6 +76,7 @@ export default function AdminPage(){
         <div className="min-w-0 flex-1"><h1 className="font-semibold">Panel de Administración</h1><p className="text-xs text-slate-600">EduAI — Innova Space Education</p></div>
         <AdminTopTools initialReport={analytics}/>
         <Link href="/admin/reporte" className={button+" inline-flex items-center gap-2"}><FileBarChart size={15}/>Reporte completo</Link>
+        <AdminIncidentBell placement="inline"/>
         <button className={button} title="Actualizar" aria-label="Actualizar" disabled={summaryBusy||saving} onClick={()=>setRefresh(n=>n+1)}><RefreshCw size={16} className={summaryBusy?"animate-spin":""}/></button>
       </div>
       <nav aria-label="Administración" className="mx-auto flex max-w-[1500px] gap-1 overflow-x-auto px-4">{tabs.map(t=><button key={t.id} aria-current={tab===t.id?"page":undefined} onClick={()=>{setTab(t.id);setNotice("");setError("")}} className={"flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium "+(tab===t.id?"border-violet-700 text-violet-700":"border-transparent text-slate-600 hover:text-slate-900")}><t.icon size={16}/>{t.label}</button>)}</nav>
