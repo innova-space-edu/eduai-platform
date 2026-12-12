@@ -39,13 +39,13 @@ export async function POST(request: NextRequest) {
       const origin = request.headers.get("origin")
       const host = request.headers.get("host")
       const sameOrigin = origin && host && (() => { try { return new URL(origin).host === host } catch { return false } })()
-      if (!sameOrigin || body.eventType !== "page_view" || !["/login", "/register"].includes(body.path) || /bot|crawler|spider|headless/i.test(request.headers.get("user-agent") || "")) return NextResponse.json({ tracked: false })
+      if (!sameOrigin || (request.headers.get("sec-fetch-site") && request.headers.get("sec-fetch-site") !== "same-origin") || body.eventType !== "page_view" || !["/login", "/register"].includes(body.path) || /bot|crawler|spider|headless/i.test(request.headers.get("user-agent") || "")) return NextResponse.json({ tracked: false })
       const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
       const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
       if (!url || !key) return NextResponse.json({ tracked: false })
       const service = createServiceClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } })
-      const { error } = await service.rpc("record_eduai_public_view")
-      return NextResponse.json({ tracked: !error })
+      const { data, error } = await service.rpc("record_eduai_public_view")
+      return NextResponse.json({ tracked: !error && data === true })
     }
     const path = typeof body.path === "string" ? body.path.slice(0, 500) : ""
     const module = resolveAnalyticsModule(path)
