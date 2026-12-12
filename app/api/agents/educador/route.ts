@@ -1301,7 +1301,8 @@ export async function POST(req: NextRequest) {
   const wantsSecuencia = messageLC.includes("secuencia") || messageLC.includes("distribuye") || messageLC.includes("semana")
 
   const explicitResource = nivel !== "parvularia" && isResourceIntent(body.outputIntent) ? body.outputIntent : null
-  const outputIntent: EducadorOutputIntent = explicitResource || (body.outputIntent === "planificacion" ? "planificacion" : getOutputIntent({
+  const inferredSpecial = nivel !== "parvularia" && body.outputIntent === undefined ? (/\bferia\s+cient[ií]fica\b/i.test(message)? "feria":/\bproyecto\s+(?:abp|steam)\b/i.test(message)?"proyecto":/\bsalida\s+pedag[oó]gica\b/i.test(message)?"salida":/\bcampa[ñn]a\s+escolar\b/i.test(message)?"campana":/\btaller\s+pr[aá]ctico\b/i.test(message)?"taller":/\bevento\s+escolar\b/i.test(message)?"evento":null) : null
+  const outputIntent: EducadorOutputIntent = explicitResource || inferredSpecial || (body.outputIntent === "planificacion" ? "planificacion" : getOutputIntent({
     wantsRubrica,
     wantsIndicadores,
     wantsTarea,
@@ -1616,7 +1617,7 @@ REGLAS:
   if (!selectedOAIds.length && oaConnection.resolvedOAIds.length) selectedOAIds = oaConnection.resolvedOAIds
   const connectedOAContext = buildConnectedOAContext(oaConnection)
 
-  if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"curriculum",phaseIndex:2,phaseLabel:"Currículo y fechas validados",detail:"Recuperando OA, unidades y documentos compatibles."})
+  if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"curriculum",phaseIndex:2,phaseLabel:cleanResourceIntent?"Currículo y selección validados":"Currículo y fechas validados",detail:"Recuperando OA, unidades y documentos compatibles."})
   const promptContext = buildPromptContext({
     nivel, curso, asignatura, contexto, mes, unidadId,
     selectedOAIds, selectedOATIds, tiempoPlanificacion,
@@ -1637,7 +1638,7 @@ REGLAS:
   }
   const resourceMeta={profesor,curso,asignatura,unidad:classUnit?.label,duracion:duracionMinutos,contexto:contexto||message}
   if(cleanResourceIntent){
-    if(explicitResource&&(!profesor||!selectedOAIds.length))return NextResponse.json({error:"Completa docente y selecciona los OA del documento."},{status:400})
+    if(explicitResource&&(!profesor||!oaConnection.manuallySelected))return NextResponse.json({error:"Completa docente y selecciona los OA del documento."},{status:400})
     if(!classOAs.length)return NextResponse.json({error:"Selecciona al menos un OA curricular válido para generar el documento."},{status:400})
     if(cleanResourceIntent==="rubrica"&&classOAs.length>resourceOptions.criteria)return NextResponse.json({error:"El número de criterios debe ser igual o mayor al número de OA seleccionados."},{status:400})
     if(classOAs.length>30)return NextResponse.json({error:"Selecciona hasta 30 OA pertinentes para un documento."},{status:400})
@@ -2572,7 +2573,7 @@ REGLAS DE LAS CELDAS:
     const generateWholePlanning = async () => {
       const initialAI = await runAIText({
         messages: recordPlanningPrompt(aiMessages),
-        capability: isStructuredParvularia || isInstitutionalMacro || (!useCompactResourcePrompt && (sesiones > 1 || selectedOAIds.length > 1)) ? "long_context" : "text",
+        capability: cleanResourceIntent || isStructuredParvularia || isInstitutionalMacro || (!useCompactResourcePrompt && (sesiones > 1 || selectedOAIds.length > 1)) ? "long_context" : "text",
         maxOutputTokens: strategy.maxTokens,
         context: {
           userId: user.id,
