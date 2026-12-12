@@ -1,5 +1,8 @@
 import { strict as assert } from "node:assert"
 import { unzipSync, strFromU8 } from "fflate"
+import { exportCleanClassPlanningPdf } from "../lib/clean-class-planning-pdf"
+import { parseClassDraft, renderClassPlanning, PLANNING_CREDIT, classDraftPrompt } from "../lib/clean-class-planning"
+import { buildShortSchoolChronogram, isShortSchoolChronogram, isSchoolPlanningMacro, getSchoolPlanningPeriodLabel } from "../lib/school-planning-template"
 import { exportPlanningPdf } from "../lib/planning-pdf"
 import { exportSchoolPlanningPdf } from "../lib/school-planning-pdf"
 import { exportParvulariaPlanningPdf } from "../lib/parvularia-planning-pdf"
@@ -13,11 +16,37 @@ function checkPdf(doc: Awaited<ReturnType<typeof exportPlanningPdf>>, label: str
 }
 
 async function main() {
+  const meta={profesor:"Docente de prueba",curso:"1° Medio",asignatura:"Artes Visuales",unidad:"Arte digital",duracion:45,sesiones:1,fechas:["2026-12-02"]}
+  const oas=[{id:"ar1",codigoOficial:"AR1M OA 03",texto:"Crear proyectos visuales."}]
+  const raw={indicadores:[{oaId:"ar1",texto:"Expresa una intención artística."}],sesiones:[{objetivo:"Crear un collage con intención expresiva.",introduccion:"Activar conocimientos previos.",desarrollo:"Crear y revisar un collage digital.",finalizacion:"Compartir y reflexionar.",ticketTipo:"salida",ticket:"¿Qué recurso visual utilizaste?",nee:"Entregar instrucciones breves y un ejemplo visual.",minutos:[9,27,9]}]}
+  const draft=parseClassDraft(JSON.stringify(raw),meta,oas)
+  const text=renderClassPlanning(meta,oas,draft)
+  assert(text.endsWith(PLANNING_CREDIT))
+  assert(text.includes("Docente de prueba")&&text.includes("AR1M OA 03")&&text.includes("2026-12-02"))
+  assert(!/dashboard|Presenton|certificad|rúbrica|<br>/i.test(text))
+  assert.throws(()=>parseClassDraft(JSON.stringify({...raw,dashboard:"extra"}),meta,oas))
+  assert.throws(()=>parseClassDraft(JSON.stringify({...raw,indicadores:[{oaId:"fake",texto:"Indicador"}]}),meta,oas))
+  assert.throws(()=>parseClassDraft(JSON.stringify({...raw,sesiones:[{...raw.sesiones[0],minutos:[9,25,9]}]}),meta,oas))
+  assert.throws(()=>parseClassDraft(JSON.stringify({...raw,sesiones:[{...raw.sesiones[0],nee:"Certificada por MINEDUC"}]}),meta,oas))
+  assert(classDraftPrompt(meta,oas,"","Clase","Arte digital").includes("solamente con un objeto JSON"))
+  const daily=await exportCleanClassPlanningPdf(text,false)
+  assert(daily.output().includes(PLANNING_CREDIT)&&daily.output().includes("Docente de prueba"))
+  const dates=["2027-05-03","2027-05-06","2027-05-10","2027-05-17"]
+  const rows=buildShortSchoolChronogram(dates,["ar1"],"u4")
+  assert.deepEqual(rows.flatMap(w=>w.dates),dates)
+  assert.equal(rows.length,3)
+  assert(rows.every(w=>w.unitIds?.[0]==="u4"&&w.oaIds[0]==="ar1"))
+  assert.deepEqual(buildShortSchoolChronogram(["2027-05-31","2027-06-01"],["ar1"]).map(w=>w.month),["mayo","junio"])
+  for(const horizon of ["diaria","semanal","quincenal","mensual","semestral","anual"] as const){
+    assert.equal(isShortSchoolChronogram(horizon)||isSchoolPlanningMacro(horizon),horizon!=="diaria")
+    assert(getSchoolPlanningPeriodLabel(horizon,"mayo").length>0)
+  }
+  console.log("[planning-export] daily strict schema and credit; six horizon routing and short chronogram dates OK")
   const huge = "Actividad con materiales concretos y observaciones. ".repeat(180)
   const generic = "| HUNO | HDOS | HTRES | HCUATRO | HCINCO | HSEIS | HSIETE |\n|---|---|---|---|---|---|---|\n| " + huge + " FINGENERICO | DOS | TRES | CUATRO | CINCO | SEIS | FINSEPTIMA |"
   checkPdf(await exportPlanningPdf({ title: "Prueba de siete columnas" }, generic, false), "general", ["FINGENERICO", "FINSEPTIMA", "HSIETE"])
   const school = "| SEMANA / FECHA | OA | INDICADORES DE EVALUACIÓN | OBJETIVO DE LA CLASE |\n|---|---|---|---|\n| Semana 1 | " + huge + " FINOA | Indicador | FINOBJETIVO |\n| Semana 2 | OA | Indicador | FINCRONOGRAMA |"
-  checkPdf(await exportSchoolPlanningPdf({ year: 2026, periodLabel: "Planificación mensual", professor: "Docente", subject: "Matemática", hours: "4", course: "2 medio", preferContentRows: true }, school, false), "institutional", ["FINOA", "FINOBJETIVO", "FINCRONOGRAMA"])
+  checkPdf(await exportSchoolPlanningPdf({ year: 2026, periodLabel: "Planificación mensual", professor: "Docente", subject: "Matemática", hours: "4", course: "2 medio", preferContentRows: true }, school, false), "institutional", ["FINOA", "FINOBJETIVO", "FINCRONOGRAMA",PLANNING_CREDIT])
   const preschool = JSON.stringify({ titulo: "Planificación semanal", nivelEducativo: "NT1", objetivoAprendizaje: huge + " FINRESUMEN", filas: [{ jornada: "Jornada uno", ambitoNucleo: "Exploración", objetivosAprendizajes: "OA", experienciaAprendizaje: "Inicio: " + huge + " Desarrollo: " + huge + " Finalización: FINEXPERIENCIA", orientacionesRelevantes: "Orientaciones", rolEquipoFamilia: "Familia", recursos: "Recursos", evaluacion: "FINEVALUACION" }] })
   checkPdf(await exportParvulariaPlanningPdf(preschool, false), "preschool", ["FINRESUMEN", "FINEXPERIENCIA", "FINEVALUACION"])
   const dataUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2ioAAAAASUVORK5CYII="
