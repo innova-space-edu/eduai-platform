@@ -9,7 +9,7 @@ const norm=(x:string)=>x.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLower
 function plain(value:unknown, max:number, label:string) {
   if(typeof value!=="string")throw Error("Falta "+label)
   const s=value.trim()
-  if(!s||s.length>max||/[\x00-\x08\x0b-\x1f]|[\r\n]|<[^>]*>|[\x60]|[|]|[\u2500-\u257f]|(?:\+\-{3,})|(?:\*\*|__)/u.test(s))throw Error("Formato inválido en "+label)
+  if(!s||s.length>max||/[\x00-\x08\x0b-\x1f]|[\r\n]|<[^>]*>|[\x60]|[|]|[\u2500-\u257f]|(?:\+-{3,})|(?:\*\*|__)/u.test(s))throw Error("Formato inválido en "+label)
   if(/\b(?:certificad[ao]|avalad[ao]|aprobado por mineduc|dashboard de gestion|presenton pro|design engine)\b/.test(norm(s)))throw Error("Afirmación o decoración no permitida en "+label)
   return s
 }
