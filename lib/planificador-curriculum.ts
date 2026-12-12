@@ -558,7 +558,7 @@ export function buildSupplementalCurriculumContext(state: PlannerCurriculumState
 
 // Suggest a distribution, never overwrite teacher assignments. Relative weighting when exact
 // durations are unavailable or the period is shorter than the program; dates come from school calendar.
-export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[]}>(state: PlannerCurriculumState, weeks:T[], selectedIds:string[], weeklyHours:number, unitId?:string): T[] {
+export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[];unitIds?:string[]}>(state: PlannerCurriculumState, weeks:T[], selectedIds:string[], weeklyHours:number, unitId?:string): T[] {
   if (!weeks.length || !Number.isFinite(weeklyHours) || weeklyHours<=0) return weeks
   const selected = new Set(selectedIds)
   let units = getPlannerUnits(state).filter(u=>!unitId||u.id===unitId)
@@ -578,10 +578,11 @@ export function suggestCurriculumWeeks<T extends {oaIds:string[];dates?:string[]
     const end=elapsed/capacity*total
     if(week.oaIds.length) return week
     let cursor=0
-    const ids=units.flatMap((unit,j)=>{
+    const assigned=units.filter((unit,j)=>{
       const from=cursor;cursor+=weights[j]
-      return cursor>start+1e-9 && from<end-1e-9 ? unit.oaIds.filter(id=>selected.has(id)) : []
+      return cursor>start+1e-9 && from<end-1e-9
     })
-    return {...week,oaIds:[...new Set(ids)]}
+    const ids=assigned.flatMap(unit=>unit.oaIds.filter(id=>selected.has(id)))
+    return {...week,oaIds:[...new Set(ids)],unitIds:assigned.map(u=>u.id)}
   })
 }
