@@ -4,7 +4,7 @@ import { PLANNING_CREDIT } from "@/lib/clean-class-planning"
 export function isCleanClassPlanning(content:string) {
   return /^# Planificación docente\s*$/m.test(content) && /^## Indicadores de evaluación o progreso\s*$/m.test(content) && /^## Adaptación NEE\s*$/m.test(content)
 }
-const strip=(s:string)=>s.replace(/\*\*/g,"").replace(/[‹›｜＼]/g,c=>({"‹":"<","›":">","｜":"|","＼":"\\"}[c]||c)).trim()
+const strip=(s:string)=>s.replace(/\*\*/g,"").replace(/[‹›｜＼]/g,c=>(({ "‹":"<","›":">","｜":"|","＼":"\\" } as Record<string,string>)[c]||c)).trim()
 export async function exportCleanClassPlanningPdf(content:string,download=true){
   if(!isCleanClassPlanning(content))throw Error("El documento no corresponde a la plantilla diaria.")
   const doc=new jsPDF({orientation:"portrait",unit:"mm",format:"a4"})
