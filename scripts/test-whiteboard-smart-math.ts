@@ -916,3 +916,25 @@ for(let a=0;a<=2;a++)for(let b=0;b<=2;b++)for(let i=0;i<4;i++){
  assert.deepEqual(frame.inheritanceLab,base.inheritanceLab)
 }
 console.log("[biology-motion] leaf + chloroplast, mirrored cleavage, periodic DNA, 36 gamete paths, continuous playback")
+
+import {plantImage} from "../components/whiteboard/plant-asset"
+import {pathPoint} from "../components/whiteboard/PhotosynthesisScene"
+assert.equal(hashCellAsset("sha256").update(Buffer.from(plantImage.split(",")[1],"base64")).digest("hex"),"ac373f6191b5ac24d0ab51766ddac58edf095d08b3d3b6e60283f0a98ad8c999")
+assert(leafMarkup.includes(plantImage))
+assert.deepEqual(pathPoint([[0,0],[3,0],[3,7]],.5),[3,2])
+const plantBase=biologyTemplate("photosynthesis")
+for(const a of [0,70])for(const b of [0,60])for(const c of [0,80]){
+ for(let i=0;i<5;i++){
+  const m={...plantBase,a,b,c,d:(i+.5)/5}
+  const html=render(m,"photo-flow")
+  assert(html.includes('data-photo-stage="'+i+'"'))
+  for(const [kind,active] of Object.entries({light:a,water:c,oxygen:a*c,carbon:a*b*c,energy:a*b*c,sugar:a*b*c})){
+   assert.equal(html.includes('data-particle="'+kind+'"'),active>0,kind)
+  }
+ }
+}
+const molecularMotion=(d:number)=>[...render({...plantBase,d},"plant").matchAll(/data-particle="(\w+)" transform="([^"]+)"/g)].map(m=>m[1]+m[2])
+const positions=molecularMotion(.2)
+assert(positions.length>10)
+assert(molecularMotion(.21).every((value,i)=>value!==positions[i]))
+console.log("[photosynthesis] three scales, six moving particle types, 40 phase and resource combinations")
