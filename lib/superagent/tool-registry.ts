@@ -284,7 +284,7 @@ Para development: omite options y correctAnswer, agrega "modelAnswer": "respuest
               .join("\n\n");
             return {
               success: true,
-              output: `✅ **${qs.length} preguntas generadas** sobre "${topic}":\n\n${summary}`,
+              output: `✅ **${qs.length} preguntas generadas** sobre "${topic}"${curriculum.ok ? " · OA locales: "+curriculum.codes.join(", ") : " · Propuesta general sin OA verificados"}:\n\n${summary}`,
               data: parsed,
             };
           } catch {
@@ -292,7 +292,7 @@ Para development: omite options y correctAnswer, agrega "modelAnswer": "respuest
           }
         }
 
-        return { success: true, output: raw };
+        return { success: false, output: "El generador no devolvió preguntas estructuradas válidas; no se incorporó contenido." };
       } catch (err) {
         return {
           success: false,
@@ -604,7 +604,7 @@ Incluye 4-5 criterios medibles.`;
 
         return {
           success: true,
-          output: `📊 **Rúbrica para "${task}"**:\n\n${data.text}`,
+          output: `📊 **Rúbrica para "${task}"**${curriculum.ok ? " · OA locales: "+curriculum.codes.join(", ") : " · Propuesta general sin OA verificados"}:\n\n${data.text}`,
         };
       } catch (err) {
         return {
