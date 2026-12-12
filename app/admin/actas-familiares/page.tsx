@@ -1,5 +1,6 @@
 "use client"
 import LegalAdminHeader from "@/components/admin/LegalAdminHeader"
+import { familyPurposes } from "@/lib/family-consent/config"
 import { useEffect, useMemo, useState, useCallback } from "react"
 
 type Act = {
@@ -69,6 +70,7 @@ export default function FamilyActsPage() {
               <div><dt className="text-xs text-slate-500">Referencia de verificación</dt><dd className="break-all">{a.evidence_reference||"Sin folio externo"}</dd></div>
               <div><dt className="text-xs text-slate-500">Versión de formulario</dt><dd>{a.document_version}</dd></div>
             <div><dt className="text-xs text-slate-500">Institución</dt><dd>{a.institution_name}</dd></div><div><dt className="text-xs text-slate-500">Archivada</dt><dd>{timeCL(a.archived_at)}</dd></div><div><dt className="text-xs text-slate-500">Identidad verificada</dt><dd>{timeCL(a.identity_verified_at)}</dd></div><div><dt className="text-xs text-slate-500">Facultad legal verificada</dt><dd>{timeCL(a.legal_capacity_verified_at)}</dd></div></dl>
+            <details className="mt-3 rounded-lg border border-slate-200 p-3 text-sm"><summary className="cursor-pointer font-medium">Decisiones del formulario</summary><dl className="mt-2 divide-y divide-slate-100">{familyPurposes("eduai").map(p=><div key={p.key} className="flex justify-between gap-3 py-2"><dt>{p.title}</dt><dd className="font-medium">{a.decisions?.[p.key]===true?"Sí":a.decisions?.[p.key]===false?"No":"No consta"}</dd></div>)}</dl></details>
             {a.authorization_status==="revoked" && <p className="mt-2 text-xs text-red-700">Revocación: {timeCL(a.revoked_at)}. El acta histórica se conserva.</p>}
           </details>)}
         </div>
