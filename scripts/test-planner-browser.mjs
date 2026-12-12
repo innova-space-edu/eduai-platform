@@ -17,15 +17,16 @@ mkdirSync(folder,{recursive:true})
 const stubs={
  "next/navigation":'const router={push(){},replace(){}};export const useRouter=()=>router;',
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
- "@/lib/supabase/client":'export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:"fixture-user"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})}}}',
+ "@/lib/supabase/client":"const fixture=[{\"id\":\"rubric-test\",\"user_id\":\"fixture-user\",\"title\":\"Rúbrica de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Inglés\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa1\"],\"content\":\"# Rúbrica de evaluación\\n\\n## Objetivo del documento\\nEvaluar presentación.\\n\\nGenerado por Eduai Platform . 2026\",\"planning_json\":{\"outputIntent\":\"rubrica\"},\"created_at\":\"2026-12-11T12:00:00Z\",\"updated_at\":\"2026-12-11T12:00:00Z\"},{\"id\":\"plan-test\",\"user_id\":\"fixture-user\",\"title\":\"Planificación de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Química\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa2\"],\"content\":\"# Planificación docente\",\"planning_json\":{},\"created_at\":\"2026-12-10T12:00:00Z\",\"updated_at\":\"2026-12-10T12:00:00Z\"}];export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:\"fixture-user\"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})},from:()=>({select:()=>({eq:()=>({order:async()=>({data:fixture,error:null})})})})}}}",
  "@/components/ai/TrainingFeedback":'export default function Feedback(){return null}',
- "@/lib/clean-class-planning-pdf":'export async function exportCleanClassPlanningPdf(){};export async function exportCleanResourcePdf(){}',
+ "@/lib/clean-class-planning-pdf":'export async function exportCleanClassPlanningPdf(){};export async function exportCleanResourcePdf(){};export function isCleanClassPlanning(){return false}',
+ "@/lib/planning-pdf":'export async function exportPlanningPdf(){}',
  "@/lib/school-planning-pdf":'export async function exportSchoolPlanningPdf(){}',
  "@/lib/parvularia-planning-pdf":'export async function exportParvulariaPlanningPdf(){}',
  "@/components/educador/SchoolPlanningPreview":'export default function Preview(){return null}',
  "@/components/educador/ParvulariaPlanningPreview":'export default function Preview(){return null}'
 }
-const source='import React from "react";import {createRoot} from "react-dom/client";import Planner from "./app/educador/planner-page";createRoot(document.getElementById("root")).render(<Planner/>);'
+const source='import React from "react";import {createRoot} from "react-dom/client";import Planner from "./app/educador/planner-page";import Archive from "./app/educador/planificaciones/page";createRoot(document.getElementById("root")).render(location.pathname==="/archive"?<Archive/>:<Planner/>);'
 const bundle=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"planner-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},plugins:[{name:"mock-infrastructure-only",setup(b){
  b.onResolve({filter:/.*/},a=>Object.hasOwn(stubs,a.path)?{path:a.path,namespace:"fixture"}:undefined)
  b.onLoad({filter:/.*/,namespace:"fixture"},a=>({contents:stubs[a.path],loader:"tsx",resolveDir:process.cwd()}))
@@ -125,7 +126,20 @@ try{
  await clickText("Feria científica")
  assert.equal(await page.$eval('[aria-label="Tipo de documento"]',e=>e.value),"feria")
  assert.equal(await page.$('[aria-label="Horizonte"]'),null)
+ await page.goto(base+"/archive",{waitUntil:"networkidle0"})
+ await page.waitForFunction(()=>document.body.textContent.includes("Archivo pedagógico"))
+ assert.equal(await page.$eval("main article",els=>els.length),2)
+ assert.equal(await page.evaluate(()=>document.body.textContent.includes("Planificaciones organizadas como una nube")),false)
+ await page.select('[aria-label="Filtrar por tipo de documento"]',"rubrica")
+ await page.waitForFunction(()=>document.querySelectorAll("main article").length===1)
+ assert.ok(await page.$eval("main article",el=>el.textContent.includes("Rúbrica de evaluación")))
+ await page.screenshot({path:join(folder,"archive-filter.png")})
+ await page.select('[aria-label="Filtrar por tipo de documento"]',"feria")
+ await page.waitForFunction(()=>document.body.textContent.includes("No hay documentos de este tipo"))
+ await page.select('[aria-label="Filtrar por tipo de documento"]',"")
+ await page.waitForFunction(()=>document.querySelectorAll("main article").length===2)
  assert.deepEqual(errors,[])
+ console.log("PASS archive: actual teaching list, type filter, empty state and restored items")
  console.log("PASS planner browser: unit/OA switching, weekly/fortnight dates, search, real progress UI and completion at desktop/mobile")
 }finally{
  if(browser)await browser.close()
