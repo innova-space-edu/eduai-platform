@@ -988,3 +988,22 @@ for(const [query,title] of [["huso","Huso mitótico"],["CINETOCOROS","Cinetocoro
 }
 assert.equal(findConcepts("","zzzzz").length,0)
 console.log("[dictionary] contextual results, accents, plurals, chemical notation and empty results")
+
+import {strandPoint} from "../components/whiteboard/nucleic-acids"
+for(const d of [0,1,2])for(const a of [4,10,16])for(const c of [0,.5,1]){
+ const model=normalizeMath({...dnaModel,a,c,d})!
+ assert.equal(model.d,d)
+ const svg=render(model,"nucleic-"+d+"-"+a+"-"+c)
+ assert.equal((svg.match(/data-nucleotide=/g)||[]).length,d===0?2*a:a)
+ assert.equal(svg.includes("Uracilo"),d===2)
+ assert.equal(svg.includes('data-nucleotide="Timina"'),d!==2)
+ for(let b=0;b<=360;b+=5){
+  const frame={...model,b}
+  const dots=biologyPoints(frame)
+  assert.equal(dots.length,d===0?12:10)
+  const anchor=strandPoint(frame,(a-1)*.24,0)
+  assert.equal(dots[0].x,anchor.x)
+  for(const dot of dots)for(const other of dots)if(dot!==other)assert(Math.hypot(dot.x-other.x,dot.y-other.y)>=19)
+ }
+}
+console.log("[nucleic-acids] 27 strand configurations, 1971 marker positions")
