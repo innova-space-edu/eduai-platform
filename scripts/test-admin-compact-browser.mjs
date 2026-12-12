@@ -28,7 +28,7 @@ const user={id:"user-test",name:"Cuenta de prueba",email:"fixture@example.test",
 let report={id:"ticket-test",subject:"Reporte de prueba",description:"Solicitud de prueba",category:"problema",status:"abierto",user_name:"Usuario de prueba",user_email:"fixture@example.test",created_at:"2026-12-11T12:00:00Z",admin_reply:null}
 const posts=[]
 let analyticsCalls=0
-let releaseAnalytics=null, holdAnalytics=false
+let releaseAnalytics=null, holdAnalytics=false, markAnalyticsStarted=null
 const server=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost")
  if(url.pathname==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].text)}
@@ -42,7 +42,7 @@ const server=createServer(async(req,res)=>{
   res.setHeader("Content-Type","application/json")
   if(req.method==="POST"){let raw="";for await(const part of req)raw+=part;const data=JSON.parse(raw);posts.push(data);report={...report,status:data.status||data.newStatus||report.status,admin_reply:data.reply||report.admin_reply};return res.end(JSON.stringify({success:true}))}
   const action=url.searchParams.get("action")
-  if(action==="analytics"){analyticsCalls++;if(holdAnalytics)await new Promise(resolve=>{releaseAnalytics=resolve});return res.end(JSON.stringify(analytics))}
+  if(action==="analytics"){analyticsCalls++;if(holdAnalytics)await new Promise(resolve=>{releaseAnalytics=resolve;markAnalyticsStarted?.()});return res.end(JSON.stringify(analytics))}
   if(action==="stats")return res.end(JSON.stringify(stats))
   if(action==="traffic")return res.end(JSON.stringify(traffic))
   if(action==="users"){const items=url.searchParams.get("search")==="nadie"?[]:[user];return res.end(JSON.stringify({users:items,total:items.length}))}
@@ -66,12 +66,14 @@ try{
  for(const width of [1440,390]){
   await page.setViewport({width,height:900})
   holdAnalytics=true
+  const analyticsStarted=new Promise(resolve=>{markAnalyticsStarted=resolve})
   await page.goto(base,{waitUntil:"domcontentloaded"})
   await text("Consultando actividad…")
   await page.waitForFunction(()=>document.querySelector("main")?.textContent.includes("100"))
+  await analyticsStarted
   assert.ok(releaseAnalytics,"analytics must still be pending when traffic renders")
   holdAnalytics=false
-  releaseAnalytics();releaseAnalytics=null
+  releaseAnalytics();releaseAnalytics=null;markAnalyticsStarted=null
   await text("Planificador MINEDUC")
   await text("EduAI — Innova Space Education")
   await text("Vistas web · 7 días")
