@@ -5,7 +5,6 @@ const root = process.cwd()
 
 const targets = [
   "app/api/agents/exam-feedback/route.ts",
-  "app/api/agents/exam-math-rescore/route.ts",
   "app/api/agents/exam-time/route.ts",
   "app/api/agents/examen-docente/route.ts",
 ]
