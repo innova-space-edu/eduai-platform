@@ -121,7 +121,7 @@ def solve_query(raw):
                 variance=sum((v-mean)**2 for v in values)/n
                 result=variance if op=="varianza poblacional" else sp.sqrt(variance)
                 formula=r"\sigma^2=\frac{\sum(x_i-\bar{x})^2}{n}" if op=="varianza poblacional" else r"\sigma=\sqrt{\frac{\sum(x_i-\bar{x})^2}{n}}"
-            return response("Estadística descriptiva",[f"Se utilizan los {n} datos indicados.",block(formula)],tex(result),"Estadística poblacional cuando corresponde. Los datos no salen del navegador.")
+            return response("Estadística descriptiva",[f"Se utilizan los {n} datos indicados.",block(formula)],tex(result),"Estadística poblacional cuando corresponde. No se requiere un modelo de IA.")
         m=re.fullmatch(r"([+-]?\d+(?:\.\d+)?)\s*%\s+de\s+([+-]?\d+(?:\.\d+)?)",s,re.I)
         if m:
             a,b=expression(m[1]),expression(m[2]); result=a*b/100
