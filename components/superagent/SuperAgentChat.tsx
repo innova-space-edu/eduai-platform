@@ -7,6 +7,9 @@
 
 "use client"
 
+import { calculateLocally } from "@/lib/math/local-python"
+import MathRenderer from "@/components/ui/MathRenderer"
+
 import TrainingFeedback from "@/components/ai/TrainingFeedback"
 import React, {
   useCallback, useEffect, useRef, useState
@@ -116,6 +119,13 @@ export default function SuperAgentChat({
     history.push({ role: "user", content })
 
     try {
+      const signal = abortRef.current?.signal
+      const local = await calculateLocally(content,signal)
+      if(signal?.aborted)throw new DOMException("Cancelado","AbortError")
+      if(local){
+        setMessages(prev=>prev.map(m=>m.id===loadingMsg.id?{...m,content:local.text,provider:local.provider,model:"SymPy",loading:false}:m))
+        return
+      }
       const res = await fetch("/api/superagent/chat", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
@@ -216,10 +226,10 @@ export default function SuperAgentChat({
                 </div>
               ) : (
                 <>
-                  <div
+                  {msg.provider==="Python · SymPy local" ? <MathRenderer content={msg.content}/> : <div
                     className="text-sm leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: renderMd(msg.content) }}
-                  />
+                  />}
                   {msg.role === "assistant" && <TrainingFeedback answer={msg.content} prompt={messages.slice(0,messages.indexOf(msg)).reverse().find(m=>m.role==="user")?.content} module="superagent" />}
                   {showProviderInfo && msg.role === "assistant" && msg.provider && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
