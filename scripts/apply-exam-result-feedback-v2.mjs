@@ -342,7 +342,7 @@ function getArtifactFromStorage(examId: string, attemptId: string, index: number
     )
   }
 
-  if (!source.includes(RESCORE_MERGE_MARKER)) {
+  if (!source.includes("EXAM_MATH_RESCORE_RETIRED_V1") && !source.includes(RESCORE_MERGE_MARKER)) {
     source = replaceRequired(
       source,
       `      return { ...data, submission: rescored.submission }`,
@@ -368,7 +368,7 @@ function getArtifactFromStorage(examId: string, attemptId: string, index: number
 
 function patchMathRescoreRoute() {
   let source = load(RESCORE_ROUTE)
-  if (source.includes(RESCORE_ROUTE_MARKER)) return
+  if (source.includes("EXAM_MATH_RESCORE_RETIRED_V1") || source.includes(RESCORE_ROUTE_MARKER)) return
 
   const oldSelect = `.select("id, exam_id, answers")`
   if (!source.includes(oldSelect)) {
