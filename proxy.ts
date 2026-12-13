@@ -21,6 +21,7 @@ const PROTECTED_ROUTES = [
   "/creator-hub", "/audio-lab", "/image-studio", "/workspace",
   "/educador", "/superagent", "/chat-global", "/music", "/exam-focus",
   "/pizarra-interactiva",
+  "/terminal-quimica",
   "/repositorio",
   "/formularios",
 ]
