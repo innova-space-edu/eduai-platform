@@ -25,3 +25,5 @@ for(const level of ["initial","advanced"])for(let i=0;i<20;i++){
  assert(model,e.question);assert.deepEqual(equationSolution(model),{kind:"unique",x:e.answer})
 }
 console.log("PASS: local math routing, no false verification, power precedence and 40 practice equations")
+
+for(const q of ["determinante: 1,2;3,4","producto escalar: 1,2 | 3,4","integral definida 0 a 2: x","inecuación: 2x<4","binomial: 3,1/2,1","verifica pasos: 2x=4;x=2","regresión lineal: 1,2;2,4"])assert(isLocalMathCandidate(q),q)
