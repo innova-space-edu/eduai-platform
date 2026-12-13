@@ -67,6 +67,8 @@ def expression(text, *, rational_variable=False):
             else: raise Unsupported("Operación no admitida")
         elif isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id in FUNCTIONS and len(n.args)==1 and not n.keywords:
             a=sub(n.args[0])
+            if a.free_symbols and (not rational_variable or n.func.id not in ("sin","cos","tan","exp")):
+                raise Unsupported("Función simbólica con dominio no certificado")
             v=FUNCTIONS[n.func.id](a)
         else: raise Unsupported("Sintaxis no admitida")
         if v.has(sp.zoo,sp.nan,sp.oo,-sp.oo,sp.I) or v.is_real is False:
