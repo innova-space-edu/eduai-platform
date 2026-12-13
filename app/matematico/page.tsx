@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import MathRenderer from "@/components/ui/MathRenderer"
 import { calculateLocally } from "@/lib/math/local-python"
+import {readMathUsage,MATH_USAGE_EVENT} from "@/lib/math/usage"
 
 const QUICK = [
   { icon: "➕", label: "Álgebra",      prompt: "Resuelve paso a paso: " },
@@ -14,6 +15,12 @@ const QUICK = [
   { icon: "📉", label: "Funciones",    prompt: "Analiza la función: " },
   { icon: "🧩", label: "Ecuaciones",   prompt: "Resuelve el sistema de ecuaciones: " },
   { icon: "🔷", label: "Trigonometría",prompt: "Resuelve el problema de trigonometría: " },
+  { icon: "▦", label: "Matrices",prompt: "determinante: 1,2;3,4" },
+  { icon: "↗", label: "Vectores",prompt: "producto escalar: 1,2,3 | 4,5,6" },
+  { icon: "∫", label: "Integral definida",prompt: "integral definida 0 a 2: x^2" },
+  { icon: "📊", label: "Probabilidad",prompt: "binomial: 10,1/2,3" },
+  { icon: "✓", label: "Verificar pasos",prompt: "verifica pasos: 3x+5=20;3x=15;x=5" },
+  { icon: "📈", label: "Dispersión",prompt: "dispersión: 1,2;2,4;3,5" },
 ]
 
 interface Message {
@@ -27,6 +34,8 @@ export default function MatematicoPage() {
   const [messages, setMessages] = useState<Message[]>([])
   const [input, setInput] = useState("")
   const [loading, setLoading] = useState(false)
+  const [usage,setUsage]=useState({answers:0,verified:0,generatedQuestions:0})
+  useEffect(()=>{const refresh=()=>setUsage(readMathUsage());refresh();window.addEventListener(MATH_USAGE_EVENT,refresh);window.addEventListener("storage",refresh);return()=>{window.removeEventListener(MATH_USAGE_EVENT,refresh);window.removeEventListener("storage",refresh)}},[])
   const bottomRef = useRef<HTMLDivElement>(null)
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }) }, [messages, loading])
 
@@ -72,6 +81,7 @@ export default function MatematicoPage() {
         </div>
       </div>
       <div className="max-w-3xl mx-auto w-full flex-1 px-4 py-6 flex flex-col gap-4">
+        <details className="rounded-xl border border-soft px-3 py-2 text-xs text-sub"><summary className="cursor-pointer font-semibold">Uso de Python en este navegador</summary><p className="mt-2">Respuestas locales sin consultar IA: {usage.answers} · verificadas: {usage.verified} · preguntas generadas: {usage.generatedQuestions}.</p><p className="text-muted2">Conteo del dispositivo, no es una medición global de ahorro ni de tokens.</p></details>
         {messages.length === 0 && (
           <>
             <div className="bg-gradient-to-br from-orange-500/10 to-amber-500/5 border border-orange-500/20 rounded-2xl p-6 text-center">
