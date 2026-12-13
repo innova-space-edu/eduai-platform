@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react"
 import MathRenderer from "@/components/ui/MathRenderer"
+import { calculateLocally } from "@/lib/math/local-python"
 import QuizMode from "./QuizMode"
 import QuizResults from "./QuizResults"
 import { useStudySession, type StudySession } from "@/hooks/useStudySession"
@@ -129,6 +130,9 @@ export default function StudyClient({ topic, subtopic, initialSession }: Props) 
     setMessages(prev => [...prev, { role: "ai", content: "" }])
     try {
       const isSocratic = mode === "socratic"
+      // Preserve Socratic hints, practice and initial lesson generation.
+      const local = !isFirst && (mode==="examples"||mode==="theory") ? await calculateLocally(userText) : null
+      if(local){setMessages(prev=>prev.map((m,i)=>i===prev.length-1?{role:"ai",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*"}:m));return}
       const res = await fetch(isSocratic ? "/api/agents/socratic" : "/api/agents/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -344,7 +348,7 @@ export default function StudyClient({ topic, subtopic, initialSession }: Props) 
                     <span className="text-blue-400 text-xs font-medium">{selectedType === "socratic" ? "ASc — Modo Sócrates" : "AGT"}</span>
                   </div>
                   <MathRenderer content={msg.content} />
-                  {!streaming && i === messages.length - 1 && msg.role === "ai" && msg.content && (
+                  {!streaming && i === messages.length - 1 && msg.role === "ai" && msg.content && !msg.content.endsWith("*Python · SymPy local; sin llamada a IA.*") && (
                     <VisualBlock topic={selectedSubtopic || topic} context={msg.content} />
                   )}
                   {!streaming && msg.content && (
