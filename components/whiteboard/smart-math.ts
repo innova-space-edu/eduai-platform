@@ -190,7 +190,12 @@ export function polygonMetrics(points:Point[]){
  for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];sum+=a.x*b.y-b.x*a.y;perimeter+=Math.hypot(b.x-a.x,b.y-a.y)}
  return {area:Math.abs(sum)/2,perimeter}
 }
-export function practiceExercise(index:number){
- const i=Math.max(0,Math.floor(index))%20,a=i%5+2,b=i%3+2,x=1+i%Math.max(1,Math.floor((20-b)/a)),c=a*x+b
+export function practiceExercise(index:number,level="initial"){
+ const i=Math.max(0,Math.floor(index))%20
+ if(level==="advanced"){
+  const a=i%7+3,b=i%5+2,d=i%2+1,x=i%2===0?-(i%5+1):i%5+1,c=(a-d)*x+b
+  return {question:`${a}x + ${b} = ${d}x ${c<0?"-":"+"} ${Math.abs(c)}`,answer:x,hint:`Resta ${d}x y ${b} en ambos miembros; luego divide por ${a-d}.`}
+ }
+ const a=i%5+2,b=i%3+2,x=1+i%Math.max(1,Math.floor((20-b)/a)),c=a*x+b
  return {question:`${a}x + ${b} = ${c}`,answer:x,hint:`Resta ${b} a ambos lados y divide por ${a}.`}
 }
