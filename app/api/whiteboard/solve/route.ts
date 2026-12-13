@@ -50,14 +50,14 @@ function normalizeAiResult(payload: any, latex: string): WhiteboardSolveResult {
         index: index + 1,
         explanation: cleanText(step?.explanation, 1200),
         latex: normalizeLatexForDisplay(cleanText(step?.latex, 2200)),
-        valid: typeof step?.valid === "boolean" ? step.valid : null,
+        valid: null,
       }))
     : []
   const verificationLines = Array.isArray(payload?.verification?.lines)
     ? payload.verification.lines.slice(0, 30).map((line: any, index: number) => ({
         index,
         latex: normalizeLatexForDisplay(cleanText(line?.latex, 2200)),
-        valid: typeof line?.valid === "boolean" ? line.valid : null,
+        valid: null,
         message: cleanText(line?.message, 1200),
         operation: cleanText(line?.operation, 300) || null,
       }))
@@ -72,7 +72,7 @@ function normalizeAiResult(payload: any, latex: string): WhiteboardSolveResult {
     engine: "ai-assisted",
     verification: payload?.verification
       ? {
-          valid: typeof payload.verification.valid === "boolean" ? payload.verification.valid : null,
+          valid: null,
           substitutionLatex: normalizeLatexForDisplay(cleanText(payload.verification.substitutionLatex, 3000)) || undefined,
           message: cleanText(payload.verification.message, 1800) || undefined,
           lines: verificationLines,
@@ -140,7 +140,7 @@ async function addPedagogicalExplanation(
   supabase: SupabaseClient,
   userId: string,
 ) {
-  if (mode === "graph" || mode === "hint" || result.engine === "ai-assisted") return result
+  if (mode === "graph" || mode === "hint" || result.engine === "ai-assisted" || !result.verified) return result
   try {
     const response = await runAIText({
       messages: [
@@ -168,7 +168,7 @@ Escribe una explicación pedagógica breve, indicando la operación realizada en
       },
       supabase,
     })
-    return { ...result, explanation: response.data || result.explanation }
+    return { ...result, explanation: result.explanation + (response.data ? "\n\nApoyo pedagógico de IA (no modifica el resultado calculado):\n" + response.data : "") }
   } catch {
     return result
   }
@@ -204,7 +204,9 @@ export async function POST(request: Request) {
 
     let result = await callPythonMathEngine({ latex: primaryLatex, lines, mode })
     if (!result) result = solveDeterministically(primaryLatex, lines)
-    if (!result || (mode === "verify" && result.verification?.lines?.some((line) => line.valid === null))) {
+    // A missing or inconclusive verification is never promoted to an AI verdict.
+    // Preserve opt-in assistance for genuinely unsupported non-verification tasks.
+    if (!result && mode !== "verify" && body?.allowAIFallback === true) {
       try {
         result = await solveWithAI(primaryLatex, lines, mode, supabase, user.id)
       } catch (error) {
@@ -213,7 +215,7 @@ export async function POST(request: Request) {
         if (!result) throw error
       }
     }
-    if (!result) throw new Error("Ningún motor pudo interpretar el problema.")
+    if (!result) return NextResponse.json({ error: "El motor matemático no admite esta expresión. Reformúlala o solicita apoyo de IA explícitamente (sin certificación).", code: "MATH_UNSUPPORTED" }, { status: 422, headers: NO_CACHE })
 
     if (mode === "hint") {
       const firstStep = result.steps[0]
@@ -223,7 +225,7 @@ export async function POST(request: Request) {
         steps: firstStep ? [firstStep] : [],
         explanation: firstStep?.explanation || "Identifica la operación principal y aplícala de forma equivalente en ambos lados.",
       }
-    } else {
+    } else if (mode === "explain" || body?.explainWithAI === true) {
       result = await addPedagogicalExplanation(result, mode, supabase, user.id)
     }
 
