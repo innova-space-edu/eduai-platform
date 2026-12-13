@@ -1,13 +1,22 @@
 from __future__ import annotations
 
 import os
+import secrets
+import importlib.util
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
-from sympy import Eq, Symbol, diff, simplify, solve, sympify
+from sympy import Eq, Symbol, diff, simplify, solveset, S, FiniteSet
 from sympy.core.expr import Expr
-from sympy.parsing.latex import parse_latex
+# The browser and server share exactly the same reviewed parser.
+source = Path(__file__).with_name("eduai_math_engine.py")
+if not source.is_file():
+    source = Path(__file__).resolve().parents[2] / "public" / "eduai-math-engine.py"
+spec = importlib.util.spec_from_file_location("eduai_math_engine", source)
+math_core = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(math_core)
 
 app = FastAPI(title="EduAI Whiteboard Math Engine", version="1.0.0")
 
@@ -55,7 +64,9 @@ class SolveResponse(BaseModel):
 
 def authorize(authorization: str | None) -> None:
     token = os.getenv("WHITEBOARD_MATH_ENGINE_TOKEN", "").strip()
-    if token and authorization != f"Bearer {token}":
+    if not token:
+        raise HTTPException(status_code=503, detail="Math engine authentication not configured")
+    if not authorization or not secrets.compare_digest(authorization, f"Bearer {token}"):
         raise HTTPException(status_code=401, detail="Unauthorized")
 
 
@@ -69,25 +80,22 @@ def strip_math_delimiters(value: str) -> str:
 
 
 def parse_expression(value: str) -> Expr:
-    source = strip_math_delimiters(value)
-    try:
-        return parse_latex(source)
-    except Exception:
-        safe = (
-            source.replace("\\cdot", "*")
-            .replace("\\times", "*")
-            .replace("^", "**")
-            .replace("\\pi", "pi")
-        )
-        return sympify(safe, evaluate=True)
+    expr=math_core.expression(strip_math_delimiters(value))
+    if expr.free_symbols:
+        math_core.polynomial(expr)
+    return expr
 
 
 def parse_equation(value: str) -> Eq | Expr:
-    source = strip_math_delimiters(value)
+    source=strip_math_delimiters(value)
     if "=" not in source:
         return parse_expression(source)
-    left, right = source.split("=", 1)
-    return Eq(parse_expression(left), parse_expression(right))
+    if source.count("=")!=1:
+        raise ValueError("Expected one equality")
+    left,right=source.split("=")
+    a,b=parse_expression(left),parse_expression(right)
+    math_core.polynomial(a-b)
+    return Eq(a,b,evaluate=False)
 
 
 def latex_string(value: Any) -> str:
@@ -104,18 +112,17 @@ def equation_difference(value: Eq | Expr) -> Expr:
 
 def expressions_equivalent(first: str, second: str) -> bool | None:
     try:
-        a = parse_equation(first)
-        b = parse_equation(second)
-        if isinstance(a, Eq) and isinstance(b, Eq):
-            diff_a = equation_difference(a)
-            diff_b = equation_difference(b)
-            if simplify(diff_a - diff_b) == 0 or simplify(diff_a + diff_b) == 0:
-                return True
-            ratio = simplify(diff_a / diff_b)
-            if ratio.is_number and ratio != 0:
-                return True
-            return False
-        return simplify(equation_difference(a) - equation_difference(b)) == 0
+        a,b=parse_equation(first),parse_equation(second)
+        if isinstance(a,Eq) != isinstance(b,Eq):
+            return None
+        if isinstance(a,Eq):
+            left=solveset(equation_difference(a),math_core.X,domain=S.Reals)
+            right=solveset(equation_difference(b),math_core.X,domain=S.Reals)
+            if left==right:return True
+            if isinstance(left,FiniteSet) and isinstance(right,FiniteSet):return False
+            if left in (S.Reals,S.EmptySet) and right in (S.Reals,S.EmptySet):return False
+            return None
+        return bool(simplify(a-b)==0)
     except Exception:
         return None
 
@@ -172,30 +179,32 @@ def solve_symbolic(request: SolveRequest) -> SolveResponse:
     source = strip_math_delimiters(request.latex)
     parsed = parse_equation(source)
     variables = sorted(equation_difference(parsed).free_symbols, key=lambda symbol: symbol.name)
-    variable = variables[0] if variables else Symbol("x")
+    variable = math_core.X
 
     if request.mode == "verify" and len(request.lines) > 1:
         verified_lines = verify_lines(request.lines)
-        valid = all(line.valid is not False for line in verified_lines)
+        valid = False if any(line.valid is False for line in verified_lines) else True if all(line.valid is True for line in verified_lines) else None
         return SolveResponse(
             normalizedLatex=source,
             classification="procedure",
             steps=[Step(index=line.index, explanation=line.message, latex=line.latex, valid=line.valid) for line in verified_lines],
             answerLatex=strip_math_delimiters(request.lines[-1]),
             explanation="Cada línea fue comparada simbólicamente con la anterior.",
-            verified=valid and all(line.valid is not None for line in verified_lines),
+            verified=valid is True,
             verification=Verification(valid=valid, lines=verified_lines),
             warning="Algunos pasos no pudieron demostrarse." if any(line.valid is None for line in verified_lines) else None,
         )
 
     if isinstance(parsed, Eq):
-        solutions = solve(parsed, variable)
+        solutions = solveset(equation_difference(parsed), variable, domain=S.Reals)
+        if solutions not in (S.Reals,S.EmptySet) and not isinstance(solutions,FiniteSet):
+            raise ValueError("Uncertified solution set")
         steps = [
-            Step(index=1, explanation="Se lleva la ecuación a una forma simbólica equivalente.", latex=latex_string(equation_difference(parsed)), valid=True),
-            Step(index=2, explanation=f"Se resuelve respecto de {variable}.", latex=latex_string(solutions), valid=True),
+            Step(index=1, explanation="Se lleva la ecuación a una forma simbólica equivalente.", latex=latex_string(equation_difference(parsed))+"=0", valid=True),
+            Step(index=2, explanation="Se obtiene el conjunto de soluciones reales.", latex=latex_string(solutions), valid=True),
         ]
-        answer = ",\\quad ".join(f"{variable}={latex_string(solution)}" for solution in solutions) if solutions else "\\varnothing"
-        valid = all(simplify(parsed.lhs.subs(variable, solution) - parsed.rhs.subs(variable, solution)) == 0 for solution in solutions)
+        answer = latex_string(solutions) if solutions in (S.Reals,S.EmptySet) else "x\\in "+latex_string(solutions)
+        valid = solutions in (S.Reals,S.EmptySet) or all(simplify(parsed.lhs.subs(variable,v)-parsed.rhs.subs(variable,v))==0 for v in solutions)
         graph = graph_payload(equation_difference(parsed), variable)
         return SolveResponse(
             normalizedLatex=source,
@@ -238,8 +247,21 @@ def solve_route(request: SolveRequest, authorization: str | None = Header(defaul
         response = solve_symbolic(request)
         if request.mode == "hint":
             response.answerLatex = ""
-            response.steps = response.steps[:1]
+            response.steps = [Step(index=1, explanation="Identifica la operación principal antes de resolver.", latex="")]
             response.explanation = response.steps[0].explanation if response.steps else "Identifica la operación principal."
         return response
     except Exception as error:
-        raise HTTPException(status_code=422, detail=f"No fue posible interpretar la expresión: {error}") from error
+        raise HTTPException(status_code=422, detail="Expresión fuera del dominio matemático admitido") from error
+
+
+class CalculateRequest(BaseModel):
+    message: str = Field(min_length=1,max_length=512)
+
+
+@app.post("/calculate")
+def calculate_route(request: CalculateRequest, authorization: str | None = Header(default=None)):
+    authorize(authorization)
+    result=math_core.solve_query(request.message)
+    if result is None:
+        raise HTTPException(status_code=422, detail="Consulta fuera del dominio admitido")
+    return {**result,"provider":"Python · SymPy servidor"}
