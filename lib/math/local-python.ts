@@ -14,6 +14,8 @@ export function isLocalMathCandidate(input: string): boolean {
 }
 
 export function calculateLocally(message: string, signal?: AbortSignal): Promise<PythonMathAnswer | null> {
+  // Keep assessment interfaces and their existing controls separate from tutoring.
+  if (typeof location!=="undefined" && /^\/(?:examen|exam)(?:\/|$)/.test(location.pathname)) return Promise.resolve(null)
   if (typeof Worker==="undefined"||pending||signal?.aborted||!isLocalMathCandidate(message)) return Promise.resolve(null)
   return new Promise(resolve=>{
     try { if(!worker)worker=new Worker("/eduai-math-worker.js?v=1") } catch { resolve(null);return }
