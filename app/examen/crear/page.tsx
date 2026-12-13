@@ -963,6 +963,26 @@ export default function CrearExamenPage() {
 
   // ── Generar examen con IA ─────────────────────────────────────────────────
   const generationCurriculum = () => ({ nivel:curriculumNivel, curso:curriculumCurso, asignatura:subject, unidadId:curriculumUnitId || undefined, oaCodes:selectedOAs.map(o=>getOASelectionKey(o)), requireOA:selectedOAs.length>0, modeIds:PEDAGOGICAL_MODES.map(m=>m.id) });
+  const generatePython = async () => {
+    if(!isMathSubject || !curriculumCurso || aiStatus==="generating" || aiRegenIdx!==null)return;
+    const total=aiMC+aiTF+aiDev;
+    if(total<1 || total>Math.min(30,AI_TOTAL_LIMIT)){setAiError("Define una cantidad válida de preguntas.");return}
+    if(selectedOAs.length&&!selectedOAs.some(o=>getOASelectionKey(o)===mathOA)){setAiError("Selecciona el OA que corresponde a esta familia de ejercicios.");return}
+    if(aiPreview.length&&!window.confirm("Hay preguntas sin incorporar. ¿Generar otra vista previa?"))return;
+    abortRef.current?.abort();
+    const controller=new AbortController();abortRef.current=controller;
+    const scope=getGenerationScope();
+    aiApplyLockRef.current=false;setAiError("");setAiRegenError("");setAiTechnicalDetail("");setAiProgress(null);setAiPreview([]);setAiProvider("");setAiStatus("generating");setAiProgressLabel("Calculando ejercicios y pauta con Python…");
+    try{
+      const raw=await generateMathQuestions({family:mathFamily,counts:{mc:aiMC,tf:aiTF,dev:aiDev},difficulty:aiDiff,existing:questions.map(q=>q.question)},controller.signal);
+      if(controller.signal.aborted||abortRef.current!==controller)return;
+      const generated=raw.map(q=>({...q,oaCodes:mathOA&&selectedOAs.some(o=>getOASelectionKey(o)===mathOA)?[mathOA]:[]}));
+      const normalized=generated.map(normalizeAIQuestion);
+      if(findBlockingQualityIssues(normalized).length)throw Error("La pauta requiere revisión antes de incorporarse.");
+      aiPreviewScopeRef.current=scope;setAiPreview(normalized);setAiProvider("python");setAiStatus("done");setAiProgressLabel("");
+    }catch(e){if(controller.signal.aborted||abortRef.current!==controller)return;setAiError(e instanceof Error?e.message:"No se pudo generar con Python.");setAiStatus("error");setAiProgressLabel("")}
+  };
+
   const buildAIPrompt = (): string => {
     const totalQ = aiMC + aiTF + aiDev;
     const diffMap = {
@@ -1020,25 +1040,6 @@ REGLAS ESTRICTAS:
 10. Si una pregunta requiere apoyo visual, puedes devolver imageUrl; si no, usa imageUrl:"".`;
   };
 
-  const generatePython = async () => {
-    if(!isMathSubject || !curriculumCurso || aiStatus==="generating" || aiRegenIdx!==null)return;
-    const total=aiMC+aiTF+aiDev;
-    if(total<1 || total>Math.min(30,AI_TOTAL_LIMIT)){setAiError("Define una cantidad válida de preguntas.");return}
-    if(selectedOAs.length&&!selectedOAs.some(o=>getOASelectionKey(o)===mathOA)){setAiError("Selecciona el OA que corresponde a esta familia de ejercicios.");return}
-    if(aiPreview.length&&!window.confirm("Hay preguntas sin incorporar. ¿Generar otra vista previa?"))return;
-    abortRef.current?.abort();
-    const controller=new AbortController();abortRef.current=controller;
-    const scope=getGenerationScope();
-    aiApplyLockRef.current=false;setAiError("");setAiRegenError("");setAiTechnicalDetail("");setAiProgress(null);setAiPreview([]);setAiProvider("");setAiStatus("generating");setAiProgressLabel("Calculando ejercicios y pauta con Python…");
-    try{
-      const raw=await generateMathQuestions({family:mathFamily,counts:{mc:aiMC,tf:aiTF,dev:aiDev},difficulty:aiDiff,existing:questions.map(q=>q.question)},controller.signal);
-      if(controller.signal.aborted||abortRef.current!==controller)return;
-      const generated=raw.map(q=>({...q,oaCodes:mathOA&&selectedOAs.some(o=>getOASelectionKey(o)===mathOA)?[mathOA]:[]}));
-      const normalized=generated.map(normalizeAIQuestion);
-      if(findBlockingQualityIssues(normalized).length)throw Error("La pauta requiere revisión antes de incorporarse.");
-      aiPreviewScopeRef.current=scope;setAiPreview(normalized);setAiProvider("python");setAiStatus("done");setAiProgressLabel("");
-    }catch(e){if(controller.signal.aborted||abortRef.current!==controller)return;setAiError(e instanceof Error?e.message:"No se pudo generar con Python.");setAiStatus("error");setAiProgressLabel("")}
-  };
   const generateAI = async () => {
     if (!curriculumCurso || !subject) {
       setAiError("Selecciona el curso y la asignatura en el paso 1.");
