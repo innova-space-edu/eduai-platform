@@ -84,6 +84,59 @@ def inspect_field(text, label):
         checks.append({"label":label,"valid":valid,"message":message})
     return checks
 
+
+def explicit_equations(text):
+    # Only full delimited equations or a plain sequence of equations; do not extract numbers from prose.
+    s=str(text or "")[:12000]
+    rows=re.findall(r"\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$",s)
+    if rows:return [clean(a or b).strip() for a,b in rows if "=" in (a or b)]
+    return [clean(row).strip() for row in s.splitlines() if "=" in row]
+
+def linear_solution_set(line):
+    # Exact affine arithmetic; reject variable denominators and nonlinear operations.
+    s=clean(line).replace("^","**").replace("{","(").replace("}",")")
+    s=re.sub(r"(?<=\d)\s*(?=x)","*",s)
+    if len(s)>160 or s.count("=")!=1 or not re.fullmatch(r"[x0-9.\s()+*/=-]+",s):return None
+    if any(len(n)>12 for n in re.findall(r"\d+",s)):return None
+    def parse(part):
+        root=ast.parse(part.strip(),mode="eval")
+        if sum(1 for _ in ast.walk(root))>60:raise ValueError()
+        def calc(n):
+            if isinstance(n,ast.Name) and n.id=="x":return Fraction(1),Fraction(0)
+            if isinstance(n,ast.Constant) and type(n.value) in (int,float):
+                v=ast.get_source_segment(part.strip(),n)
+                if not v or not re.fullmatch(r"\d+(?:\.\d+)?|\.\d+",v):raise ValueError()
+                return Fraction(0),Fraction(v)
+            if isinstance(n,ast.UnaryOp) and isinstance(n.op,(ast.UAdd,ast.USub)):
+                a,b=calc(n.operand);return (a,b) if isinstance(n.op,ast.UAdd) else (-a,-b)
+            if isinstance(n,ast.BinOp):
+                a,b=calc(n.left);c,d=calc(n.right)
+                if isinstance(n.op,ast.Add):return a+c,b+d
+                if isinstance(n.op,ast.Sub):return a-c,b-d
+                if isinstance(n.op,ast.Mult) and not(a and c):return a*d+b*c,b*d
+                if isinstance(n.op,ast.Div) and not c and d:return a/d,b/d
+            raise ValueError()
+        return calc(root.body)
+    try:
+        a,b=parse(s.split("=")[0]);c,d=parse(s.split("=")[1]);a-=c;b-=d
+        return ("all",None) if not a and not b else ("none",None) if not a else ("unique",-b/a)
+    except (ValueError,SyntaxError,ZeroDivisionError,OverflowError,RecursionError):return None
+
+def procedure_checks(question,steps):
+    originals=explicit_equations(question)
+    if len(originals)!=1:return []
+    ref=linear_solution_set(originals[0])
+    if ref is None:return []
+    checks=[]
+    for i,step in enumerate(steps[:30]):
+        for eq in explicit_equations(step):
+            if "x" not in eq:continue
+            current=linear_solution_set(eq)
+            valid=None if current is None else current==ref
+            checks.append({"label":"Procedimiento · paso "+str(i+1),"valid":valid,"message":"Conserva el conjunto solución de la ecuación inicial." if valid is True else "No conserva el conjunto solución de la ecuación inicial." if valid is False else "No se pudo comprobar este paso."})
+    return checks
+
+
 def verify_question(q):
     checks=[]
     for label,field in (("Respuesta",q.get("modelAnswer")),("Resultado final",q.get("expectedLatex")),("Explicación",q.get("explanation"))):
@@ -92,6 +145,7 @@ def verify_question(q):
         if isinstance(criterion,dict): checks+=inspect_field(criterion.get("criteria"),"Criterio "+str(i+1))
     for i,step in enumerate((q.get("solutionSteps") or [])[:30]):
         checks+=inspect_field(step,"Paso "+str(i+1))
+    checks+=procedure_checks(q.get("question"), q.get("solutionSteps") or [])
     ref=tales_reference(q.get("question"))
     if ref:
         ab,ad,bc,unit=ref
