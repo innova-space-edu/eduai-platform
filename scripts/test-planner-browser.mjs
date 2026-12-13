@@ -27,18 +27,22 @@ const stubs={
  "@/components/educador/ParvulariaPlanningPreview":'export default function Preview(){return null}'
 }
 const source='import React from "react";import {createRoot} from "react-dom/client";import Planner from "./app/educador/planner-page";import Archive from "./app/educador/planificaciones/page";createRoot(document.getElementById("root")).render(location.pathname==="/archive"?<Archive/>:<Planner/>);'
-const bundle=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"planner-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},plugins:[{name:"mock-infrastructure-only",setup(b){
+const bundle=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"planner-fixture.tsx"},bundle:true,write:false,outfile:join(folder,"fixture.js"),loader:{".woff2":"dataurl",".woff":"dataurl",".ttf":"dataurl"},format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},plugins:[{name:"mock-infrastructure-only",setup(b){
  b.onResolve({filter:/.*/},a=>Object.hasOwn(stubs,a.path)?{path:a.path,namespace:"fixture"}:undefined)
  b.onLoad({filter:/.*/,namespace:"fixture"},a=>({contents:stubs[a.path],loader:"tsx",resolveDir:process.cwd()}))
 }}]})
+const jsBundle=bundle.outputFiles.find(f=>f.path.endsWith("/fixture.js"))
+const mathCSS=bundle.outputFiles.find(f=>f.path.endsWith("/fixture.css"))
+assert.ok(jsBundle,"Planner fixture must produce executable JavaScript")
+assert.ok(mathCSS?.text.includes("KaTeX"),"Planner fixture must include actual math styles")
 const css=(await postcss([tailwind({base:process.cwd(),optimize:false})]).process(readFileSync("app/globals.css","utf8"),{from:resolve("app/globals.css")})).css
 const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
 
 let sent=[]
 const server=createServer(async(req,res)=>{
  const path=req.url?.split("?")[0]
- if(path==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].text)}
- if(path==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css)}
+ if(path==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(jsBundle.text)}
+ if(path==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css+"\n"+mathCSS.text)}
  if(path==="/api/agents/educador"){
    res.setHeader("Content-Type","application/json")
    if(req.method==="POST"){let raw="";for await(const part of req)raw+=part;sent.push(JSON.parse(raw));await new Promise(r=>setTimeout(r,4300));return res.end(JSON.stringify({text:"# Planificación de prueba\nSesión 1 · 2027-05-03",provider:"fixture"}))}
