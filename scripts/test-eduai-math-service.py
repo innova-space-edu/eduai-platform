@@ -1,9 +1,9 @@
-import importlib.util, pathlib, unittest, os
+import importlib.util, pathlib, unittest, os, sys
 from unittest.mock import patch
 from fastapi import HTTPException
 p=pathlib.Path(__file__).resolve().parents[1]/"services/whiteboard-math-engine/main.py"
 spec=importlib.util.spec_from_file_location("math_service",p)
-m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
+m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
 class ServiceTests(unittest.TestCase):
     def test_auth(self):
         with patch.dict(os.environ,{"WHITEBOARD_MATH_ENGINE_TOKEN":""}):
