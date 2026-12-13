@@ -9,7 +9,7 @@ export function useExamPythonVerification(){
   if(pending.current)throw Error("Hay una comprobación en curso.");
   pending.current=true;setBusy(true);
   try{
-   const w=worker.current??new Worker("/exam-python-worker.js?v=2");worker.current=w;
+   const w=worker.current??new Worker("/exam-python-worker.js?v=3");worker.current=w;
    const id=++sequence.current;
    return await new Promise<PythonResult[]>((resolve,reject)=>{
     const fail=(message:string)=>{clearTimeout(timer);w.terminate();if(worker.current===w)worker.current=null;reject(Error(message));};

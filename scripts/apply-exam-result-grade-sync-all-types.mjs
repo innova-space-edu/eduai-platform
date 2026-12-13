@@ -9,7 +9,7 @@ if (!existsSync(LATEX_FIX)) {
 
 let source = readFileSync(LATEX_FIX, "utf8")
 
-if (!source.includes(MARKER)) {
+if (!source.includes("EXAM_MATH_RESCORE_RETIRED_V1") && !source.includes(MARKER)) {
   const from = `async function tryRescoreSubmission(originalFetch: typeof fetch, data: any) {
   const submissionId = data?.submission?.id
   if (!submissionId) return data

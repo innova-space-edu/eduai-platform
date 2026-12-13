@@ -6,7 +6,7 @@ async function load(){
   importScripts(base+"pyodide.js");
   const py=await loadPyodide({indexURL:base});
   await py.loadPackage("sympy");
-  const source=await fetch("/eduai-math-engine.py?v=1",{cache:"no-cache"});
+  const source=await fetch("/eduai-math-engine.py?v=2",{cache:"no-cache"});
   if(!source.ok)throw Error("Motor Python no disponible");
   await py.runPythonAsync(await source.text());
   return py;
@@ -16,12 +16,13 @@ async function load(){
 let busy=false;
 self.onmessage=async({data})=>{
  const id=data?.id;
- if(busy||typeof data?.message!=="string"||data.message.length>512){self.postMessage({id,result:null});return;}
+ if(busy|| (data?.action==="generate" ? !data.request||JSON.stringify(data.request).length>100000 : typeof data?.message!=="string"||data.message.length>512)){self.postMessage({id,result:null});return;}
  busy=true;
  try{
   const py=await load();
-  py.globals.set("math_input",data.message);
-  const raw=await py.runPythonAsync("json.dumps(solve_query(math_input), ensure_ascii=False)");
+  const generate=data.action==="generate";
+  py.globals.set("math_input",generate?JSON.stringify(data.request):data.message);
+  const raw=await py.runPythonAsync(generate?"json.dumps(generate_exercises(json.loads(math_input)), ensure_ascii=False)":"json.dumps(solve_query(math_input), ensure_ascii=False)");
   self.postMessage({id,result:JSON.parse(raw)});
  }catch{self.postMessage({id,error:"Motor local no disponible"});}
  finally{busy=false;}

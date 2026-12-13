@@ -326,6 +326,13 @@ function patchPage() {
 
   source = source.replace('disabled={aiStatus === "generating" || aiRegenIdx !== null || !curriculumCurso || !subject}', 'disabled={aiStatus === "generating" || aiRegenIdx !== null || !curriculumCurso || !subject || (aiRequireOA && selectedOAs.length === 0) || aiModeIds.length === 0}')
 
+  // Python templates cannot silently ignore mixed questions, required OA or excluded pedagogical modes.
+  if (source.includes("const generatePython = async () => {")) {
+    source = replaceRequired(source,
+      '    const total=aiMC+aiTF+aiDev;',
+      '    if(aiMixed>0){setAiError("Python admite alternativas, V/F y desarrollo. Deja en cero alternativa + desarrollo o usa generación IA.");return}\n    if(aiRequireOA&&!selectedOAs.length){setAiError("Selecciona un OA antes de generar con Python.");return}\n    if(!aiModeIds.includes("aplicacion")){setAiError("Activa el modo pedagógico Aplicación para usar estas plantillas.");return}\n    const total=aiMC+aiTF+aiDev;',
+      "contrato de generación Python");
+  }
   const pedagogyPanel = block([
     '                  <div className="rounded-3xl border border-violet-200 bg-white/80 p-4">',
     '                    <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">',

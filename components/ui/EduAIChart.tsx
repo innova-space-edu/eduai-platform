@@ -2,9 +2,10 @@
 
 import { useMemo, useRef } from "react"
 
-type ChartType = "bar" | "line" | "quadratic"
+type ChartType = "bar" | "line" | "quadratic" | "scatter"
 type ChartSpec = {
   type: ChartType
+  points: {x:number;y:number}[]
   title: string
   labels: string[]
   values: number[]
@@ -23,17 +24,20 @@ function parseSpec(raw: string): ChartSpec | null {
   } catch {
     return null
   }
-  if (!data || !["bar", "line", "quadratic"].includes(String(data.type))) return null
+  if (!data || !["bar", "line", "quadratic", "scatter"].includes(String(data.type))) return null
   const type = data.type as ChartType
   const safeNumber = (v: unknown, fallback: number) =>
     typeof v === "number" && Number.isFinite(v) && Math.abs(v) < 1e6 ? v : fallback
   const labels = Array.isArray(data.labels) ? data.labels.slice(0, 20).map(v => String(v).slice(0, 20)) : []
   const values = Array.isArray(data.values) ? data.values.slice(0, 20).map(v => safeNumber(v, 0)) : []
-  if (type !== "quadratic" && (!values.length || values.length !== labels.length)) return null
+  const points = Array.isArray(data.points) ? data.points.slice(0,100).filter(p=>Array.isArray(p)&&p.length===2&&p.every(v=>typeof v==="number"&&Number.isFinite(v)&&Math.abs(v)<1e6)).map(p=>({x:p[0] as number,y:p[1] as number})) : []
+  if(type==="scatter" && !points.length)return null
+  if (type !== "quadratic" && type !== "scatter" && (!values.length || values.length !== labels.length)) return null
   const xMin = safeNumber(data.xMin, -5)
   const xMax = safeNumber(data.xMax, 5)
   return {
     type,
+    points,
     title: String(data.title || "Gráfica EduAI").slice(0, 90),
     labels,
     values,
@@ -63,7 +67,7 @@ export default function EduAIChart({ raw }: { raw: string }) {
         const x = spec.xMin + (spec.xMax - spec.xMin) * index / 100
         return { x, y: spec.a * x * x + spec.b * x + spec.c }
       })
-    : spec.values.map((y, index) => ({ x: index, y }))
+    : spec.type==="scatter" ? spec.points : spec.values.map((y, index) => ({ x: index, y }))
   const ys = points.map(p => p.y).filter(Number.isFinite)
   const rawMin = Math.min(0, ...ys)
   const rawMax = Math.max(0, ...ys)
@@ -72,6 +76,8 @@ export default function EduAIChart({ raw }: { raw: string }) {
   const yMax = rawMax + padding
   const scaleY = (v: number) => top + (yMax - v) / (yMax - yMin) * chartH
   const scaleX = (index: number) => left + index / Math.max(1, points.length - 1) * chartW
+  const xLo=Math.min(...points.map(p=>p.x)),xHi=Math.max(...points.map(p=>p.x))
+  const scatterX=(x:number)=>left+chartW*(xHi===xLo?0.5:(x-xLo)/(xHi-xLo))
   const yZero = scaleY(0)
   const plot = points.map((p, index) => scaleX(index).toFixed(2) + "," + scaleY(p.y).toFixed(2)).join(" ")
   const chartTitle = spec.title
@@ -115,9 +121,9 @@ export default function EduAIChart({ raw }: { raw: string }) {
               const y = Math.min(yZero, scaleY(p.y))
               return <rect key={index} x={x} y={y} width={slot * 0.7} height={Math.max(1, Math.abs(scaleY(p.y) - yZero))} rx="4" fill="#2563eb" />
             })
-          : <polyline points={plot} fill="none" stroke="#2563eb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
+          : spec.type==="scatter" ? points.map((p,index)=><circle key={index} cx={scatterX(p.x)} cy={scaleY(p.y)} r="5" fill="#2563eb"><title>{`${p.x}, ${p.y}`}</title></circle>) : <polyline points={plot} fill="none" stroke="#2563eb" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />}
         {spec.type === "line" && points.map((p, index) => <circle key={index} cx={scaleX(index)} cy={scaleY(p.y)} r="4" fill="#7c3aed" />)}
-        {spec.type === "quadratic"
+        {spec.type === "scatter" ? Array.from({length:5},(_,i)=><text key={i} x={left+chartW*i/4} y={height-25} textAnchor="middle" fontSize="11" fill="#475569">{Number((xLo+(xHi-xLo)*i/4).toPrecision(5))}</text>) : spec.type === "quadratic"
           ? Array.from({ length: 5 }, (_, index) => {
               const value = spec.xMin + (spec.xMax - spec.xMin) * index / 4
               return <text key={index} x={left + chartW * index / 4} y={height - 25} textAnchor="middle" fontSize="11" fill="#475569">{Number(value.toFixed(2))}</text>
