@@ -102,9 +102,141 @@ def clean_query(raw):
     elif s.startswith("$") and s.endswith("$"): s=s[1:-1]
     return s.strip()
 
+
+def scalar(raw):
+    value=expression(raw)
+    if value.free_symbols or value.is_Rational is not True: raise Unsupported()
+    return value
+
+def vector(raw):
+    parts=raw.strip().split(",")
+    if not 1<=len(parts)<=8: raise Unsupported()
+    return [scalar(p) for p in parts]
+
+def matrix(raw):
+    rows=[vector(row) for row in raw.split(";")]
+    if not 1<=len(rows)<=5 or len(rows[0])>5 or any(len(row)!=len(rows[0]) for row in rows): raise Unsupported()
+    return sp.Matrix(rows)
+
+def chart(result, spec):
+    fence=chr(96)*3
+    result["text"]+="\n\n"+fence+"eduai-chart\n"+json.dumps(spec)+"\n"+fence
+    return result
+
+def advanced_query(s):
+    m=re.fullmatch(r"(determinante|inversa|transpuesta|rango)(?:\s+matriz)?\s*:\s*(.+)",s,re.I)
+    if m:
+        a=matrix(m[2]); op=m[1].lower()
+        if op in ("determinante","inversa") and a.rows!=a.cols: raise Unsupported()
+        if op=="inversa" and a.det()==0:
+            return {"text":"La matriz es singular; no tiene inversa.","provider":"Python · SymPy local","verified":False}
+        value={"determinante":lambda:a.det(),"inversa":lambda:a.inv(),"transpuesta":lambda:a.T,"rango":lambda:a.rank()}[op]()
+        if op=="inversa" and a*value!=sp.eye(a.rows): raise Unsupported()
+        return response("Álgebra lineal",[block(tex(a)),"Se realiza la operación matricial exacta."],tex(value))
+    m=re.fullmatch(r"(producto matricial|suma matricial)\s*:\s*(.+?)\s*\|\s*(.+)",s,re.I)
+    if m:
+        a,b=matrix(m[2]),matrix(m[3]); product=m[1].lower()=="producto matricial"
+        if (product and a.cols!=b.rows) or (not product and a.shape!=b.shape):raise Unsupported()
+        return response("Operación matricial",[block(tex(a)+(r"\cdot " if product else "+")+tex(b))],tex(a*b if product else a+b))
+    m=re.fullmatch(r"(producto escalar|producto vectorial|distancia)\s*:\s*(.+?)\s*\|\s*(.+)",s,re.I)
+    if m:
+        a,b=sp.Matrix(vector(m[2])),sp.Matrix(vector(m[3]))
+        if a.shape!=b.shape: raise Unsupported()
+        op=m[1].lower()
+        if op=="producto vectorial":
+            if a.rows!=3: raise Unsupported()
+            value=a.cross(b)
+        elif op=="producto escalar": value=a.dot(b)
+        else: value=sp.sqrt((a-b).dot(a-b))
+        return response("Vectores",[block(tex(a)+r",\quad "+tex(b)),"Se calculan las componentes con aritmética exacta."],tex(value))
+    m=re.fullmatch(r"(?:inecuaci[oó]n\s*:\s*)?(.+?)(<=|>=|≤|≥|<|>)(.+)",s,re.I)
+    if m:
+        a,b=expression(m[1]),expression(m[3]); p=polynomial(a-b)
+        if p.degree()>2 or not p.as_expr().free_symbols:raise Unsupported()
+        rel={"<":sp.Lt,">":sp.Gt,"<=":sp.Le,"≥":sp.Ge,"≤":sp.Le,">=":sp.Ge}[m[2]](a,b)
+        result=sp.solve_univariate_inequality(rel,X,relational=False)
+        return response("Inecuación real",[block(tex(rel)),"Se determina el conjunto de valores reales que satisface la desigualdad."],r"x\in "+tex(result))
+    m=re.fullmatch(r"integral definida\s+([+-]?\d+(?:\.\d+)?)\s+a\s+([+-]?\d+(?:\.\d+)?)\s*:\s*(.+)",s,re.I)
+    if m:
+        a,b=scalar(m[1]),scalar(m[2]); p=polynomial(expression(m[3])).as_expr()
+        primitive=sp.integrate(p,X)
+        if sp.expand(sp.diff(primitive,X)-p)!=0:raise Unsupported()
+        return response("Integral definida",[block(r"\int_{"+tex(a)+"}^{"+tex(b)+"}"+tex(p)+r"\,dx"),block("F(x)="+tex(primitive))],tex(primitive.subs(X,b)-primitive.subs(X,a)))
+    m=re.fullmatch(r"(combinaciones|permutaciones)\s*:\s*(\d{1,3})\s*,\s*(\d{1,3})",s,re.I)
+    if m:
+        n,k=int(m[2]),int(m[3])
+        if not 0<=k<=n<=100:raise Unsupported()
+        combinations=m[1].lower()=="combinaciones"
+        val=sp.binomial(n,k)*(1 if combinations else sp.factorial(k))
+        return response("Combinatoria",[block(r"\binom{"+str(n)+"}{"+str(k)+"}"+("" if combinations else r"\cdot "+str(k)+"!"))],tex(val))
+    m=re.fullmatch(r"binomial\s*:\s*(\d{1,3})\s*,\s*([0-9./]+)\s*,\s*(\d{1,3})",s,re.I)
+    if m:
+        n,k=int(m[1]),int(m[3]); p=scalar(m[2])
+        if not 0<=k<=n<=100 or not 0<=p<=1:raise Unsupported()
+        v=sp.binomial(n,k)*p**k*(1-p)**(n-k)
+        return response("Distribución binomial",[block(r"P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}"),f"Probabilidad de exactamente {k} éxitos en {n} ensayos independientes."],tex(v),f"Aproximación decimal: {float(v):.8g}.")
+    m=re.fullmatch(r"normal acumulada\s*:\s*(.+?),\s*(.+?),\s*(.+)",s,re.I)
+    if m:
+        mu,sigma,z=map(scalar,m.groups())
+        if sigma<=0:raise Unsupported()
+        v=(1+sp.erf((z-mu)/(sigma*sp.sqrt(2))))/2
+        return response("Distribución normal",[block(r"P(X\leq z)=\Phi\left(\frac{z-\mu}{\sigma}\right)")],tex(v),f"Aproximación decimal: {float(v.evalf(15)):.8g}.")
+    m=re.fullmatch(r"(varianza muestral|desviaci[oó]n est[aá]ndar muestral|regresi[oó]n lineal|histograma|dispersi[oó]n)\s*:\s*(.+)",s,re.I)
+    if m:
+        op=m[1].lower()
+        if op.startswith(("regresi","dispersi")):
+            pairs=[vector(row) for row in m[2].split(";")]
+            if not 2<=len(pairs)<=20 or any(len(p)!=2 for p in pairs):raise Unsupported()
+            xs,ys=zip(*pairs); mx=sum(xs)/len(xs); my=sum(ys)/len(ys)
+            den=sum((x-mx)**2 for x in xs)
+            if op.startswith("regresi"):
+                if den==0:raise Unsupported()
+                a=sum((x-mx)*(y-my) for x,y in pairs)/den;b=my-a*mx
+                result=response("Regresión lineal por mínimos cuadrados",["Se minimiza la suma de cuadrados de los residuos."],r"\hat y="+tex(a*X+b))
+            else:result=response("Diagrama de dispersión",["Cada par representa una observación."],str(len(pairs))+r"\ \text{observaciones}")
+            points=[[float(x),float(y)] for x,y in pairs]
+            if any(abs(v)>=1e6 for p in points for v in p):raise Unsupported()
+            return chart(result,{"type":"scatter","title":"Datos observados","points":points})
+        parts=m[2].split(",")
+        if not 2<=len(parts)<=50:raise Unsupported()
+        vals=[scalar(p) for p in parts]; n=len(vals); mean=sum(vals)/n
+        if op=="histograma":
+            lo,hi=min(vals),max(vals)
+            width=(hi-lo)/5 if hi!=lo else sp.Integer(1)
+            counts=[0]*5
+            for v in vals:counts[min(4,int((v-lo)/width))]+=1
+            labels=[f"{float(lo+i*width):.4g}–{float(lo+(i+1)*width):.4g}" for i in range(5)]
+            return chart(response("Histograma",["Cinco intervalos de igual amplitud; el último incluye el extremo superior."],str(n)+r"\ \text{datos}"),{"type":"bar","title":"Frecuencias por intervalo","labels":labels,"values":counts})
+        variance=sum((v-mean)**2 for v in vals)/(n-1)
+        return response("Estadística muestral",[block(r"s^2=\frac{\sum(x_i-\bar{x})^2}{n-1}")],tex(variance if op=="varianza muestral" else sp.sqrt(variance)))
+    return None
+
+def check_procedure(raw):
+    lines=raw.split(";")
+    if not 2<=len(lines)<=12:raise Unsupported()
+    def form(line):
+        if line.count("=")!=1:raise Unsupported()
+        a,b=line.split("=");p=polynomial(expression(a)-expression(b))
+        return sp.solveset(p.as_expr(),X,domain=sp.S.Reals)
+    sets=[form(line) for line in lines]
+    if any(not isinstance(s,sp.FiniteSet) and s not in (sp.S.Reals,sp.S.EmptySet) for s in sets):raise Unsupported()
+    steps=["Paso 1: ecuación de referencia. "+block(tex(sets[0]))]
+    first_error=None
+    for i in range(1,len(sets)):
+        equal=sets[i]==sets[i-1]
+        if not equal and first_error is None:first_error=i+1
+        steps.append(f"Paso {i+1}: "+("conserva el conjunto solución." if equal else "cambia el conjunto solución.")+" "+block(tex(sets[i])))
+    result=response("Verificación de procedimiento",steps,tex(sets[0]),"Se comparan conjuntos solución reales; no se certifican justificaciones omitidas.")
+    result["verified"]=first_error is None
+    if first_error:result["text"]+=f"\n\n**Primera transición incorrecta: paso {first_error}.**"
+    return result
+
 def solve_query(raw):
     try:
         s=clean_query(raw)
+        if s.lower().startswith('verifica pasos:'):return check_procedure(s.split(':',1)[1])
+        advanced=advanced_query(s)
+        if advanced is not None:return advanced
         # Explicit statistics commands; commas/semicolons separate data, decimals use point.
         m=re.fullmatch(r"(media|promedio|mediana|varianza poblacional|desviaci[oó]n est[aá]ndar poblacional)(?:\s+de|\s*:)\s*([\d.,;+\-\s]+)",s,re.I)
         if m:
