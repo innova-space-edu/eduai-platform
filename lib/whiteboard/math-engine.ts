@@ -449,7 +449,8 @@ export async function callPythonMathEngine(input: {
   mode: string
 }): Promise<WhiteboardSolveResult | null> {
   const endpoint = process.env.WHITEBOARD_MATH_ENGINE_URL?.trim()
-  if (!endpoint) return null
+  const token = process.env.WHITEBOARD_MATH_ENGINE_TOKEN?.trim()
+  if (!endpoint || !token) return null
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 18000)
   try {
@@ -457,11 +458,12 @@ export async function callPythonMathEngine(input: {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(process.env.WHITEBOARD_MATH_ENGINE_TOKEN ? { Authorization: `Bearer ${process.env.WHITEBOARD_MATH_ENGINE_TOKEN}` } : {}),
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(input),
       signal: controller.signal,
       cache: "no-store",
+      redirect: "error",
     })
     if (!response.ok) return null
     const result = await response.json()
