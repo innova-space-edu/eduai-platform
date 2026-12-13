@@ -313,3 +313,79 @@ def solve_query(raw):
         return None
     except (ZeroDivisionError, ArithmeticError):
         return {"text":"La operación no está definida en el dominio real admitido. Revisa el denominador o el dominio.","provider":"Python · SymPy local","verified":False}
+
+def generate_exercises(request):
+    """Fixed deterministic authoring routine, no model output or user code execution."""
+    import random
+    if not isinstance(request,dict):raise Unsupported()
+    family=request.get("family")
+    counts=request.get("counts",{})
+    if family not in ("linear","fractions","percentages","quadratic","mean","binomial"):raise Unsupported()
+    if not isinstance(counts,dict) or any(type(counts.get(k,0)) is not int or counts.get(k,0)<0 for k in ("mc","tf","dev")):raise Unsupported()
+    total=sum(counts.get(k,0) for k in ("mc","tf","dev"))
+    if not 1<=total<=30:raise Unsupported()
+    seed=request.get("seed",0)
+    if type(seed) is not int or not 0<=seed<=2**32-1:raise Unsupported()
+    rng=random.Random(seed)
+    level=request.get("difficulty","medio")
+    if level not in ("facil","medio","dificil","mixto"):raise Unsupported()
+    seen=set(str(v) for v in request.get("existing",[])[:200])
+    out=[]
+    for kind in ("mc","tf","dev"):
+        for _ in range(counts.get(kind,0)):
+            for attempt in range(200):
+                n={"facil":5,"medio":12,"dificil":20,"mixto":rng.choice([5,12,20])}[level]
+                a=rng.randint(2,n); b=rng.randint(1,n); x=rng.randint(1,n)*(rng.choice([-1,1]) if n>5 and family=="linear" else 1)
+                if family=="linear":
+                    c=a*x+b; prompt="Resuelve la ecuación $"+f"{a}x+{b}={c}"+"$."; answer=sp.Integer(x)
+                    steps=[block(f"{a}x={c}-{b}"),block(f"{a}x={a*x}"),block("x="+tex(answer))]
+                    if sp.solveset(expression(f"{a}x+{b}-{c}"),X,domain=sp.S.Reals)!=sp.FiniteSet(answer):raise Unsupported()
+                elif family=="fractions":
+                    d=rng.randint(2,n+2); e=rng.randint(2,n+2)
+                    answer=sp.Rational(a,d)+sp.Rational(b,e)
+                    prompt="Calcula $"+r"\frac{"+str(a)+"}{"+str(d)+"}+"+r"\frac{"+str(b)+"}{"+str(e)+"}$."
+                    steps=[block(r"\frac{"+str(a*e+b*d)+"}{"+str(d*e)+"}"),block(tex(answer))]
+                elif family=="percentages":
+                    p=rng.choice([5,10,15,20,25,30,40,50,60,75]); base=10*a+b
+                    answer=sp.Rational(p*base,100)
+                    prompt=f"Calcula el {p}% de {base}."
+                    steps=[block(r"\frac{"+str(p)+"}{100}"+r"\cdot "+str(base)),block(tex(answer))]
+                elif family=="quadratic":
+                    a=rng.randint(1,n); b=rng.randint(1,n)
+                    poly=sp.expand((X-a)*(X+b)); answer=sp.Integer(a)
+                    prompt="Determina la solución positiva de $"+tex(poly)+"=0$."
+                    steps=[block(tex(sp.factor(poly))+"=0"),block(r"x\in "+tex(sp.FiniteSet(a,-b))),"La única solución positiva es "+block(tex(answer))]
+                    if sp.solveset(poly,X,domain=sp.S.Reals)!=sp.FiniteSet(a,-b):raise Unsupported()
+                elif family=="mean":
+                    vals=[rng.randint(1,n*2) for _ in range(4)]
+                    answer=sp.Rational(sum(vals),len(vals))
+                    prompt="Calcula la media aritmética de "+", ".join(map(str,vals))+"."
+                    steps=[block(r"\frac{"+ "+".join(map(str,vals))+"}{4}"),block(tex(answer))]
+                else:
+                    trials=rng.randint(2,8); k=rng.randint(0,trials); p=rng.choice([sp.Rational(1,2),sp.Rational(1,4),sp.Rational(3,4)])
+                    answer=sp.binomial(trials,k)*p**k*(1-p)**(trials-k)
+                    prompt=f"En {trials} ensayos independientes con probabilidad de éxito "+"$"+tex(p)+"$"+f", calcula la probabilidad de exactamente {k} éxitos."
+                    steps=[block(r"\binom{"+str(trials)+"}{"+str(k)+"}("+tex(p)+")^{"+str(k)+"}(1-"+tex(p)+")^{"+str(trials-k)+"}"),block(tex(answer))]
+                if kind=="tf":
+                    proposed=answer if rng.randrange(2)==0 else (answer/2 if family=="binomial" and answer>0 else answer+1)
+                    stem=prompt+" La respuesta es $"+tex(proposed)+"$. ¿Verdadero o falso?"
+                else:stem=prompt
+                if stem not in seen:break
+            else:raise Unsupported("No hay suficientes variantes")
+            seen.add(stem)
+            expected="$"+tex(answer)+"$"
+            explanation="Resultado exacto calculado con Python: "+expected+"."
+            q={"question":stem,"expectedLatex":expected,"modelAnswer":"\n".join(steps),"solutionSteps":steps,"explanation":explanation,"pedagogicalMode":"aplicacion","oaCodes":[]}
+            if kind=="tf":
+                truth=proposed==answer
+                q.update(type="true_false",options=["Verdadero","Falso"],correctAnswer=0 if truth else 1,answerText="Verdadero" if truth else "Falso",selectionPoints=1,justificationMaxPoints=2,maxPoints=3)
+            elif kind=="mc":
+                options=[answer,answer+1,answer+2,answer-1]
+                if family=="binomial":
+                    options=[answer]+[sp.Rational(i,10) for i in rng.sample(range(11),11) if sp.Rational(i,10)!=answer][:3]
+                if len(set(options))!=4:raise Unsupported()
+                rng.shuffle(options)
+                q.update(type="multiple_choice",options=["$"+tex(v)+"$" for v in options],correctAnswer=options.index(answer),answerText=expected,maxPoints=1)
+            else:q.update(type="development",responseMode="math_steps",rubric=[{"criteria":"Plantea la operación o ecuación correspondiente.","points":1},{"criteria":"Desarrolla correctamente las operaciones y justifica el procedimiento.","points":2},{"criteria":"Obtiene el resultado exacto "+expected+".","points":1}],maxPoints=4)
+            out.append(q)
+    return out
