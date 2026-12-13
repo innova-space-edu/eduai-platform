@@ -6,6 +6,9 @@
 
 "use client"
 
+import { calculateLocally } from "@/lib/math/local-python"
+import MathRenderer from "@/components/ui/MathRenderer"
+
 import React, { useEffect, useRef, useState, useCallback } from "react"
 import Link from "next/link"
 
@@ -149,6 +152,13 @@ export default function SuperAgentChatPage() {
     const t0 = Date.now()
 
     try {
+      const signal = abortRef.current?.signal
+      const local = (task==="general" || task==="fast") ? await calculateLocally(text,signal) : null
+      if(signal?.aborted)throw new DOMException("Cancelado","AbortError")
+      if(local){
+        setMessages(prev=>prev.map(m=>m.id===loadingMsg.id?{...m,content:local.text,provider:local.provider,model:"SymPy",loading:false}:m))
+        return
+      }
       const res = await fetch("/api/superagent/chat", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
@@ -406,10 +416,10 @@ export default function SuperAgentChatPage() {
                   </div>
                 ) : (
                   <>
-                    <div
+                    {msg.provider==="Python · SymPy local" ? <MathRenderer content={msg.content}/> : <div
                       className="text-sm leading-relaxed prose-sm"
                       dangerouslySetInnerHTML={{ __html: renderMd(msg.content) }}
-                    />
+                    />}
 
                     {/* Metadata del proveedor */}
                     {msg.role === "assistant" && msg.provider && msg.provider !== "Sistema" && (

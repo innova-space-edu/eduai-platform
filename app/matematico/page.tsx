@@ -3,6 +3,7 @@ import TrainingFeedback from "@/components/ai/TrainingFeedback"
 import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import MathRenderer from "@/components/ui/MathRenderer"
+import { calculateLocally } from "@/lib/math/local-python"
 
 const QUICK = [
   { icon: "➕", label: "Álgebra",      prompt: "Resuelve paso a paso: " },
@@ -35,15 +36,21 @@ export default function MatematicoPage() {
     setMessages(prev => [...prev, { role: "user", content: text }])
     setLoading(true)
     try {
+      const local = await calculateLocally(text)
+      if (local) {
+        setMessages(prev => [...prev, { role: "assistant", content: local.text, provider: local.provider }])
+        return
+      }
       const res = await fetch("/api/agents/matematico", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: text, history: messages.slice(-8) }),
       })
       const data = await res.json()
+      if (!res.ok) throw new Error(data.error || "No fue posible calcular.")
       setMessages(prev => [...prev, { role: "assistant", content: data.text, provider: data.provider }])
-    } catch {
-      setMessages(prev => [...prev, { role: "assistant", content: "Error al conectar." }])
+    } catch (error) {
+      setMessages(prev => [...prev, { role: "assistant", content: error instanceof Error ? error.message : "Error al conectar." }])
     } finally {
       setLoading(false)
     }
@@ -60,7 +67,7 @@ export default function MatematicoPage() {
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center text-lg">🧮</div>
           <div>
             <h1 className="text-main font-semibold text-sm">Matemático — Paso a paso</h1>
-            <p className="text-muted2 text-xs">Resolución con notación LaTeX profesional</p>
+            <p className="text-muted2 text-xs">Python para cálculos · IA para apoyo conceptual</p>
           </div>
         </div>
       </div>
@@ -71,7 +78,7 @@ export default function MatematicoPage() {
               <div className="text-4xl mb-2">🧮</div>
               <h2 className="text-main font-semibold">Agente Matemático</h2>
               <p className="text-sub text-sm mt-1">
-                Resuelvo problemas con notación matemática profesional — igual que en un libro de texto
+                Los cálculos compatibles se resuelven con Python en tu navegador, sin consumir una API de IA. La IA ayuda con problemas abiertos o explicaciones conceptuales.
               </p>
               <div className="mt-4 bg-header-theme border border-orange-500/10 rounded-2xl p-5 text-left">
                 <p className="text-muted2 text-xs mb-3 font-medium uppercase tracking-wider">Vista previa de LaTeX</p>
@@ -157,7 +164,7 @@ export default function MatematicoPage() {
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === "Enter" && !e.shiftKey && (e.preventDefault(), send(input))}
-            placeholder="Escribe un problema: ecuación, integral, geometría..."
+            placeholder="Ej.: 2x+5=17, derivada: x^3, media: 2,4,6"
             className="flex-1 bg-card-theme border border-medium rounded-xl px-4 py-3 text-main placeholder-gray-400 text-sm focus:outline-none focus:border-orange-500/50"
           />
           <button

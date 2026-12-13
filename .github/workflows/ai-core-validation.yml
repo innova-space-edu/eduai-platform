@@ -4,6 +4,12 @@ on:
   pull_request:
     paths:
       - "lib/ai/**"
+      - "lib/math/**"
+      - "public/eduai-math-*"
+      - "services/whiteboard-math-engine/**"
+      - "scripts/test-eduai-math-engine.py"
+      - "scripts/test-eduai-math-service.py"
+      - "scripts/test-math-routing.ts"
       - "lib/video/**"
       - "lib/video-agent.ts"
       - "lib/image-config.ts"
@@ -109,6 +115,17 @@ jobs:
         run: npx tsx scripts/test-malecns-source-boundary.ts
       - name: Probar biblioteca privada de planificaciones
         run: npm run test:planning-library
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Matemática exacta con Python (misma versión que Pyodide)
+        run: |
+          python -m pip install sympy==1.13.3
+          python scripts/test-eduai-math-engine.py
+          python -m pip install -r services/whiteboard-math-engine/requirements.txt
+          python scripts/test-eduai-math-engine.py
+          python scripts/test-eduai-math-service.py
+          npx tsx scripts/test-math-routing.ts
       - name: Verificar TypeScript real
         shell: bash
         run: |

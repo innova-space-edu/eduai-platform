@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import MiraVoicePopup from "@/components/mira/MiraVoicePopup"
 import MathRenderer from "@/components/ui/MathRenderer"
+import { calculateLocally } from "@/lib/math/local-python"
 import { normalizeChatText } from "@/lib/text/normalize-chat-text"
 import {
   ArrowRight,
@@ -497,6 +498,9 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
     setChatLoading(true)
 
     try {
+      // Never bypass a selected tool or an attached document.
+      const local = !requestedToolName && !attachments.length ? await calculateLocally(text) : null
+      if(local){appendChatMessage({role:"assistant",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*"});return}
       const response = await fetch("/api/agents/claw-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

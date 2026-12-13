@@ -39,7 +39,7 @@ export function compileMathExpression(input:string,allowY=true):(x:number,y?:num
 }
 const clean=(s:string)=>s.trim().replace(/\\(?:left|right)/g,"").replace(/\\(?:cdot|times)/g,"*").replace(/\\div/g,"/").replace(/\\sin/g,"sin").replace(/\\cos/g,"cos").replace(/\^\{([23])\}/g,"^$1").replace(/²/g,"^2").replace(/−/g,"-").replace(/×/g,"*").replace(/÷/g,"/").replace(/\s+/g,"").replace(/^\$|\$$/g,"")
 // Accept only unambiguous degree <= 2 terms. Never fit coefficients from sampled values.
-function polynomial(value:string):[number,number,number]|null{
+export function polynomial(value:string):[number,number,number]|null{
  if(!value||value.length>100||!/^[0-9x.+\-*^]+$/.test(value))return null
  const terms=value.match(/[+-]?[^+-]+/g)||[]
  if(terms.join("")!==value)return null
