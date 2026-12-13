@@ -1,3 +1,4 @@
+import { recordMathUsage } from "./usage"
 /** Browser-only shared calculation. Nothing is sent to an AI provider here. */
 export type PythonMathAnswer = { text: string; provider: string; verified: boolean }
 let worker: Worker | null = null
@@ -26,6 +27,7 @@ export function calculateLocally(message: string, signal?: AbortSignal): Promise
     pending=true
     let timer: ReturnType<typeof setTimeout>
     const finish=(answer: PythonMathAnswer | null, reset=false)=>{
+      if(answer)recordMathUsage(answer.verified?"verified":"answer")
       clearTimeout(timer);signal?.removeEventListener("abort",abort)
       current.onmessage=null;current.onerror=null
       if(reset){current.terminate();if(worker===current)worker=null}
