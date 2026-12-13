@@ -97,7 +97,10 @@ def clean_query(raw):
     s=raw.strip().strip("¿?").strip()
     s=re.sub(r"^(?:resuelve|calcula|simplifica)(?:\s+(?:paso a paso|con explicación))?\s*:\s*", "",s,flags=re.I)
     s=re.sub(r"^(?:resuelve|calcula)\s+(?=[\d(xy$\\+-])", "",s,flags=re.I)
-    return s.strip().rstrip("?").strip()
+    s=s.strip().rstrip("?").strip()
+    if s.startswith("$$") and s.endswith("$$"): s=s[2:-2]
+    elif s.startswith("$") and s.endswith("$"): s=s[1:-1]
+    return s.strip()
 
 def solve_query(raw):
     try:
