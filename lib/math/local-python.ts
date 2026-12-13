@@ -7,10 +7,10 @@ let pending = false
 // Avoid delaying unrelated chat requests or extracting a formula from prose.
 export function isLocalMathCandidate(input: string): boolean {
   const s=input.trim()
-  if (!s || s.length>512 || /[\r\n]/.test(s)) return false
+  if (!s || s.length>512 || /[\r\n]/.test(s) || /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(s)) return false
   if (/^(?:derivada|deriva|integral|integra|factoriza|simplifica|l[ií]mite|media|promedio|mediana|varianza poblacional|desviaci[oó]n est[aá]ndar poblacional)\b/i.test(s)) return true
   const rest=s.replace(/^(?:resuelve|calcula)(?:\s+(?:paso a paso|con explicación))?\s*:?\s*/i,"").trim()
-  return /[\dxyπ]/i.test(rest) && /^[\dxyπe\s.+*/^()=;,%$\\{}²³−×÷·?-]+$/.test(rest.replace(/\bde\b/g,"").replace(/\\?(?:sqrt|sin|cos|tan|ln|log|exp|abs|pi|frac|dfrac|tfrac|cdot|times|div|left|right)\b/g,""))
+  return (/^(?:resuelve|calcula)\b/i.test(s) || /[+*/^=;%²³×÷·−()-]/.test(rest)) && /[\dxyπ]/i.test(rest) && /^[\dxyπe\s.+*/^()=;,%$\\{}²³−×÷·?-]+$/.test(rest.replace(/\bde\b/g,"").replace(/\\?(?:sqrt|sin|cos|tan|ln|log|exp|abs|pi|frac|dfrac|tfrac|cdot|times|div|left|right)\b/g,""))
 }
 
 export function calculateLocally(message: string, signal?: AbortSignal): Promise<PythonMathAnswer | null> {
@@ -18,6 +18,7 @@ export function calculateLocally(message: string, signal?: AbortSignal): Promise
   return new Promise(resolve=>{
     try { if(!worker)worker=new Worker("/eduai-math-worker.js?v=1") } catch { resolve(null);return }
     const current=worker, id=++nextId
+    if(!current){resolve(null);return}
     pending=true
     let timer: ReturnType<typeof setTimeout>
     const finish=(answer: PythonMathAnswer | null, reset=false)=>{
@@ -33,8 +34,9 @@ export function calculateLocally(message: string, signal?: AbortSignal): Promise
       finish(r&&typeof r.text==="string"&&r.text.length<=12000&&r.provider==="Python · SymPy local"&&typeof r.verified==="boolean"?r:null,Boolean(e.data.error))
     }
     current.onerror=()=>finish(null,true)
+    timer=setTimeout(()=>finish(null,true),35000)
     signal?.addEventListener("abort",abort,{once:true})
-    timer=setTimeout(()=>finish(null,true),20000)
+    if(signal?.aborted){abort();return}
     try{current.postMessage({id,message})}catch{finish(null,true)}
   })
 }
