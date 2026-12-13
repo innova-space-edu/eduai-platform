@@ -1,3 +1,4 @@
+import {recordMathUsage} from "./usage"
 export const MATH_FAMILIES = [
  {id:"linear",label:"Ecuaciones lineales"},
  {id:"fractions",label:"Suma de fracciones"},
@@ -28,6 +29,7 @@ export function generateMathQuestions(request:MathGenerationRequest,signal?:Abor
    if(!Array.isArray(q)||q.length!==total||Object.entries(expected).some(([type,n])=>q.filter(x=>x?.type===type).length!==n)||q.some(x=>!x.question||!x.expectedLatex||!x.modelAnswer||!Array.isArray(x.solutionSteps)||!x.solutionSteps.length||(x.type==="development"?!Array.isArray(x.rubric)||!x.rubric.length:!Number.isInteger(x.correctAnswer)||x.correctAnswer<0||x.correctAnswer>=x.options?.length))){
     finish(Error("No se generó una tanda completa y válida."));return
    }
+   recordMathUsage("generated",q.length)
    finish(undefined,q)
   }
   w.onerror=()=>finish(Error("No se pudo iniciar Python."))
