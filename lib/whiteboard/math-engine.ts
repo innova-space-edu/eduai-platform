@@ -140,10 +140,10 @@ class ExpressionParser {
   }
 
   private term(): number {
-    let value = this.power()
+    let value = this.unary()
     while (this.peek()?.type === "operator" && (this.peek().value === "*" || this.peek().value === "/")) {
       const operator = this.consume().value
-      const right = this.power()
+      const right = this.unary()
       if (operator === "/" && Math.abs(right) < EPSILON) throw new Error("División por cero")
       value = operator === "*" ? value * right : value / right
     }
@@ -151,10 +151,10 @@ class ExpressionParser {
   }
 
   private power(): number {
-    let value = this.unary()
+    let value = this.primary()
     if (this.peek()?.type === "operator" && this.peek().value === "^") {
       this.consume()
-      value = Math.pow(value, this.power())
+      value = Math.pow(value, this.unary())
     }
     return value
   }
@@ -165,7 +165,7 @@ class ExpressionParser {
       const value = this.unary()
       return operator === "-" ? -value : value
     }
-    return this.primary()
+    return this.power()
   }
 
   private primary(): number {
@@ -418,9 +418,9 @@ export function solveDeterministically(latex: string, lines: string[] = []): Whi
       steps: verificationLines.map((line) => ({ index: line.index, explanation: line.message, latex: line.latex, valid: line.valid })),
       answerLatex: lines.at(-1) || normalizedLatex,
       explanation: "Se verificó cada transición que el motor determinista puede interpretar.",
-      verified: verificationLines.every((line) => line.valid !== false),
+      verified: verificationLines.every((line) => line.valid === true),
       engine: "deterministic",
-      verification: { valid: verificationLines.every((line) => line.valid !== false), lines: verificationLines },
+      verification: { valid: verificationLines.some((line) => line.valid === false) ? false : verificationLines.every((line) => line.valid === true) ? true : null, lines: verificationLines },
       graph: graphFromLatex(normalizedLatex),
       warning: verificationLines.some((line) => line.valid === null) ? "Algunos pasos requieren revisión simbólica avanzada." : null,
     }
