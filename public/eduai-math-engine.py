@@ -149,7 +149,7 @@ def advanced_query(s):
         elif op=="producto escalar": value=a.dot(b)
         else: value=sp.sqrt((a-b).dot(a-b))
         return response("Vectores",[block(tex(a)+r",\quad "+tex(b)),"Se calculan las componentes con aritmética exacta."],tex(value))
-    m=re.fullmatch(r"(?:inecuaci[oó]n\s*:\s*)?(.+?)(<=|>=|≤|≥|<|>)(.+)",s,re.I)
+    m=re.fullmatch(r"(?:inecuaci[oó]n\s*:\s*)?([0-9xy.()+*/^\s-]+?)(<=|>=|≤|≥|<|>)([0-9xy.()+*/^\s-]+)",s,re.I)
     if m:
         a,b=expression(m[1]),expression(m[3]); p=polynomial(a-b)
         if p.degree()>2 or not p.as_expr().free_symbols:raise Unsupported()
