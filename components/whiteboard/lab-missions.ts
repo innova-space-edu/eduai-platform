@@ -417,7 +417,7 @@ export function readEvents(raw: unknown): LabEvent[] {
         e.at < 8640000000000000 &&
         [
           ...(e.id === 5 ? ["Frasco X", "alerta"] : []),
-          ...(typeof e.text === "string" && e.text.trim() ? ["nota"] : []),
+          ...(typeof e.text === "string" && e.text.trim() ? ["nota","mesa","apunte","incidente"] : []),
           "0",
           "1",
           "restart",
@@ -433,13 +433,14 @@ export function readEvents(raw: unknown): LabEvent[] {
       id,
       key,
       at,
-      ...(key === "nota" ? { text: text.trim().slice(0, 700) } : {}),
+      ...(["nota","mesa","apunte","incidente"].includes(key) ? { text: text.trim().slice(0, 700) } : {}),
     }));
 }
 export function journal(events: LabEvent[]) {
   const records = missions.map(() => initial);
   const old = legacy.map(() => initial);
   const rows = events.map(({ id, key, at, text, v }) => {
+    if(["mesa","apunte","incidente"].includes(key))return {id,at,attempt:0,detail:text||"",manual:key==="apunte",title:"Mesa libre",archive:false,alert:key==="incidente"}
     const archive = v !== 2 && id < legacy.length;
     const table = archive ? old : records;
     const before = table[id],
