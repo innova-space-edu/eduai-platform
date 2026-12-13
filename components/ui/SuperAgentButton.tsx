@@ -1,5 +1,8 @@
 "use client";
 
+import { calculateLocally } from "@/lib/math/local-python";
+import MathRenderer from "@/components/ui/MathRenderer";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -360,6 +363,8 @@ export default function SuperAgentButton() {
       setMessages(newMsgs);
       setLoading(true);
       try {
+        const local = await calculateLocally(msg);
+        if(local){setMessages(prev=>[...prev,{role:"assistant",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*"}]);return;}
         const res = await fetch("/api/agents/claw-chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -525,7 +530,7 @@ export default function SuperAgentButton() {
                       className={`max-w-[82%] rounded-2xl px-3 py-2.5 ${m.role === "user" ? "bg-blue-600 text-white rounded-tr-sm" : "bg-card-soft-theme text-main rounded-tl-sm"}`}
                     >
                       {m.role === "assistant" ? (
-                        <MsgContent text={m.content} />
+                        m.content.endsWith("*Python · SymPy local; sin llamada a IA.*") ? <MathRenderer content={m.content}/> : <MsgContent text={m.content} />
                       ) : (
                         <span className="text-sm">{m.content}</span>
                       )}
