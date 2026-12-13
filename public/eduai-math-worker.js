@@ -6,7 +6,7 @@ async function load(){
   importScripts(base+"pyodide.js");
   const py=await loadPyodide({indexURL:base});
   await py.loadPackage("sympy");
-  const source=await fetch("/eduai-math-engine.py?v=1",{cache:"no-cache"});
+  const source=await fetch("/eduai-math-engine.py?v=2",{cache:"no-cache"});
   if(!source.ok)throw Error("Motor Python no disponible");
   await py.runPythonAsync(await source.text());
   return py;
