@@ -87,26 +87,7 @@ function attachEvidenceToSubmission(data: any, artifacts: any[]) {
   return { ...data, submission: { ...data.submission, answers: nextAnswers } }
 }
 
-async function tryRescoreSubmission(originalFetch: typeof fetch, data: any) {
-  const submissionId = data?.submission?.id
-  if (!submissionId) return data
-
-  try {
-    const res = await originalFetch("/api/agents/exam-math-rescore", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ submissionId }),
-    })
-    const rescored = await res.json().catch(() => ({}))
-    if (res.ok && rescored?.success && rescored?.submission) {
-      return { ...data, submission: rescored.submission }
-    }
-  } catch {
-    // Si el recalculo no está disponible, se usa la entrega original.
-  }
-
-  return data
-}
+// EXAM_MATH_RESCORE_RETIRED_V1: preserve the official submission and its grade.
 
 function escapeHtml(value: unknown) {
   return String(value ?? "")
@@ -265,8 +246,7 @@ export default function ExamLatexAnswerFix() {
             const response = await originalFetch(input, { ...init, body: JSON.stringify(nextBody) })
             const data = await response.clone().json().catch(() => null)
             if (!response.ok || !data?.success) return response
-            const rescoredData = await tryRescoreSubmission(originalFetch, data)
-            const finalData = attachEvidenceToSubmission(rescoredData, artifacts)
+            const finalData = attachEvidenceToSubmission(data, artifacts)
             setTimeout(injectDevelopmentEvidence, 300)
             setTimeout(injectDevelopmentEvidence, 1200)
             return new Response(JSON.stringify(finalData), {
