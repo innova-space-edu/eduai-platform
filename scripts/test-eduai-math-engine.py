@@ -40,4 +40,32 @@ class MathEngineTests(unittest.TestCase):
         self.assertFalse(m.solve_query("1/0")["verified"])
         self.assertFalse(m.solve_query("sqrt(-1)")["verified"])
 
+
+    def test_advanced(self):
+        for q,answer in [("determinante: 1,2;3,4","-2"),("producto escalar: 1,2,3 | 4,5,6","32"),("distancia: 0,0 | 3,4","5"),("integral definida 0 a 2: x","2"),("combinaciones: 5,2","10"),("permutaciones: 5,2","20"),("binomial: 3,1/2,1",r"\frac{3}{8}"),("normal acumulada: 0,1,0",r"\frac{1}{2}"),("varianza muestral: 1,3","2")]:
+            with self.subTest(q=q):self.answer(q,answer)
+        for q in ["inversa: 1,2;3,4","producto matricial: 1,2;3,4 | 2,0;0,2","inecuación: 2x+1<5","regresión lineal: 1,2;2,4;3,6","histograma: 1,2,3,4,5","dispersión: 1,2;2,4"]:
+            with self.subTest(q=q):self.assertTrue(m.solve_query(q)["verified"])
+        for q in ["determinante: 1,2,3","binomial: 2,2,1","normal acumulada: 0,0,1","producto vectorial: 1,2 | 2,3","regresión lineal: 1,2;1,3","determinante: __import__('os')"]:
+            with self.subTest(q=q):self.assertIsNone(m.solve_query(q))
+        self.assertFalse(m.solve_query("inversa: 1,2;2,4")["verified"])
+        self.assertTrue(m.solve_query("verifica pasos: 3x+5=20;3x=15;x=5")["verified"])
+        bad=m.solve_query("verifica pasos: 3x+5=20;3x=25;x=5")
+        self.assertFalse(bad["verified"]);self.assertIn("paso 2",bad["text"])
+    def test_generation(self):
+        for family in ("linear","fractions","percentages","quadratic","mean","binomial"):
+            for seed in range(5):
+                req={"family":family,"counts":{"mc":5,"tf":3,"dev":4},"seed":seed,"difficulty":"mixto"}
+                qs=m.generate_exercises(req)
+                self.assertEqual(len(qs),12)
+                self.assertEqual(len(set(q["question"] for q in qs)),12)
+                for q in qs:
+                    self.assertTrue(q["solutionSteps"])
+                    self.assertTrue(q["expectedLatex"])
+                    if q["type"]=="multiple_choice":
+                        self.assertEqual(len(set(q["options"])),4)
+                        self.assertEqual(q["options"][q["correctAnswer"]],q["expectedLatex"])
+                    if q["type"]=="development":self.assertEqual(sum(r["points"] for r in q["rubric"]),q["maxPoints"])
+        with self.assertRaises(m.Unsupported):m.generate_exercises({"family":"linear","counts":{"mc":31}})
+
 if __name__=="__main__": unittest.main(verbosity=2)
