@@ -1,4 +1,5 @@
 import { runAIText } from "@/lib/ai/gateway"
+import { exactMathFallback } from "@/lib/math/exact-fallback"
 import { createClient } from "@/lib/supabase/server"
 
 type HistoryMessage = {
@@ -22,6 +23,9 @@ export async function POST(req: Request) {
     if (!message) {
       return Response.json({ error: "Escribe una consulta matemática antes de enviar." }, { status: 400 })
     }
+
+    const exact = exactMathFallback(message)
+    if (exact) return Response.json({ text: exact, provider: "Motor determinista", model: "Fracciones exactas", verified: true, generationAvoided: true })
 
     const safeHistory: HistoryMessage[] = history
       .filter((item: unknown): item is HistoryMessage => {
@@ -51,7 +55,7 @@ FORMATO LATEX OBLIGATORIO:
 NUNCA escribas: "x^2", "sqrt(x)", "1/2" — siempre $x^2$, $\\sqrt{x}$, $\\frac{1}{2}$
 
 GRÁFICAS: Solo cuando soliciten una gráfica, añade un bloque de código con lenguaje eduai-chart y un JSON válido. Para y=a x^2+b x+c usa {"type":"quadratic","title":"Gráfica","a":1,"b":-2,"c":1,"xMin":-4,"xMax":6}. Para datos usa {"type":"bar","title":"Datos","labels":["A","B"],"values":[2,5]}. Nunca inventes datos.
-PYTHON: Cuando se pida, ofrece código en un bloque marcado python. No afirmes haberlo ejecutado si no usaste un motor aislado.
+PYTHON: El navegador intenta primero calcular con Python. Si llegas a esta ruta, la consulta no fue resuelta localmente o solicita apoyo conceptual. Prioriza interpretación y explicación. No afirmes haber ejecutado Python ni verificado simbólicamente resultados que no provengan de un motor matemático. Si se pide código, ofrécelo sin afirmar que fue ejecutado.
 FORMATO: Evita códigos LaTeX crudos sin delimitadores. Las fórmulas deben poder renderizarse. Usa colores y tablas solo cuando aporten claridad.
 
 ESTRUCTURA OBLIGATORIA:
@@ -94,7 +98,7 @@ Responde siempre en español.`,
     })
 
     return Response.json({
-      text: result.data,
+      text: result.data + "\n\n*Apoyo de IA: los cálculos de esta respuesta no fueron certificados por Python.*",
       provider: result.provider,
       model: result.model,
       reused: result.reused,
