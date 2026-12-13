@@ -1,5 +1,6 @@
 import { runAIText } from "@/lib/ai/gateway"
 import { exactMathFallback } from "@/lib/math/exact-fallback"
+import { calculateOnPythonServer } from "@/lib/math/server-python"
 import { createClient } from "@/lib/supabase/server"
 
 type HistoryMessage = {
@@ -24,6 +25,8 @@ export async function POST(req: Request) {
       return Response.json({ error: "Escribe una consulta matemática antes de enviar." }, { status: 400 })
     }
 
+    const python = await calculateOnPythonServer(message)
+    if(python)return Response.json({...python,model:"SymPy",generationAvoided:true})
     const exact = exactMathFallback(message)
     if (exact) return Response.json({ text: exact, provider: "Motor determinista", model: "Fracciones exactas", verified: true, generationAvoided: true })
 
