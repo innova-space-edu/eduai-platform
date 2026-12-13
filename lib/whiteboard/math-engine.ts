@@ -1,3 +1,4 @@
+import { polynomial as polynomialCoefficients } from "@/components/whiteboard/math-expression"
 import type {
   WhiteboardGraphPoint,
   WhiteboardSolveResult,
@@ -226,21 +227,14 @@ function equationResidual(latex: string, x: number) {
 }
 
 function polynomialForEquation(latex: string): Polynomial | null {
-  try {
-    const f0 = equationResidual(latex, 0)
-    const f1 = equationResidual(latex, 1)
-    const fm1 = equationResidual(latex, -1)
-    const c = f0
-    const b = (f1 - fm1) / 2
-    const a = (f1 + fm1) / 2 - c
-    for (const x of [-3, -2, 0.5, 2, 4]) {
-      const expected = a * x * x + b * x + c
-      if (!closeEnough(equationResidual(latex, x), expected, 1e-6)) return null
-    }
-    return { a: Math.abs(a) < EPSILON ? 0 : a, b: Math.abs(b) < EPSILON ? 0 : b, c: Math.abs(c) < EPSILON ? 0 : c }
-  } catch {
-    return null
-  }
+  const equation=splitEquation(latex)
+  if(!equation)return null
+  const left=polynomialCoefficients(latexToEngineExpression(equation.left))
+  const right=polynomialCoefficients(latexToEngineExpression(equation.right))
+  if(!left||!right)return null
+  const [c,b,a]=left.map((v,i)=>v-right[i])
+  if(![...left,...right,a,b,c].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1000000))return null
+  return {a,b,c}
 }
 
 function formatNumber(value: number) {
@@ -248,27 +242,25 @@ function formatNumber(value: number) {
   return Number(value.toPrecision(10)).toString()
 }
 
-function normalizePolynomial(poly: Polynomial) {
-  const scale = Math.abs(poly.a) > EPSILON ? poly.a : Math.abs(poly.b) > EPSILON ? poly.b : poly.c
-  if (Math.abs(scale) < EPSILON) return poly
-  return { a: poly.a / scale, b: poly.b / scale, c: poly.c / scale }
-}
-
 function equationsEquivalent(first: string, second: string) {
-  const left = polynomialForEquation(first)
-  const right = polynomialForEquation(second)
-  if (!left || !right) return null
-  const a = normalizePolynomial(left)
-  const b = normalizePolynomial(right)
-  return closeEnough(a.a, b.a, 1e-6) && closeEnough(a.b, b.b, 1e-6) && closeEnough(a.c, b.c, 1e-6)
+  const left=polynomialForEquation(first),right=polynomialForEquation(second)
+  if(!left||!right)return null
+  const a=[left.a,left.b,left.c],b=[right.a,right.b,right.c]
+  const pivot=a.findIndex(v=>v!==0)
+  if(pivot<0)return b.every(v=>v===0)
+  if(b.every(v=>v===0))return false
+  if(b[pivot]!==0&&a.every((v,i)=>BigInt(v)*BigInt(b[pivot])===BigInt(b[i])*BigInt(a[pivot])))return true
+  // Non-proportional polynomials can have the same roots (x²=0 versus x=0).
+  return left.a===0&&right.a===0&&left.b!==0&&right.b!==0?false:null
 }
 
 function expressionsEquivalent(first: string, second: string) {
+  const a=polynomialCoefficients(latexToEngineExpression(first)),b=polynomialCoefficients(latexToEngineExpression(second))
+  if(a&&b&&[...a,...b].every(v=>Number.isSafeInteger(v)&&Math.abs(v)<=1000000))return a.every((v,i)=>v===b[i])
+  // Numeric sampling may disprove equality but cannot prove symbolic equivalence.
   try {
-    return DEFAULT_SAMPLES.every((x) => closeEnough(evaluateLatex(first, { x }), evaluateLatex(second, { x }), 1e-6))
-  } catch {
-    return null
-  }
+    return DEFAULT_SAMPLES.every(x=>closeEnough(evaluateLatex(first,{x}),evaluateLatex(second,{x}),1e-6))?null:false
+  }catch{return null}
 }
 
 export function verifyProcedure(lines: string[]): WhiteboardVerificationLine[] {
@@ -314,6 +306,23 @@ function graphFromLatex(latex: string) {
 export function solveDeterministically(latex: string, lines: string[] = []): WhiteboardSolveResult | null {
   const normalizedLatex = normalizeLatexForDisplay(latex)
   if (!normalizedLatex) return null
+
+  const verificationLines = lines.length > 1 ? verifyProcedure(lines) : []
+  if (verificationLines.length) {
+    return {
+      normalizedLatex,
+      classification: "procedure",
+      steps: verificationLines.map((line) => ({ index: line.index, explanation: line.message, latex: line.latex, valid: line.valid })),
+      answerLatex: lines.at(-1) || normalizedLatex,
+      explanation: "Se verificó cada transición que el motor determinista puede interpretar.",
+      verified: verificationLines.every((line) => line.valid === true),
+      engine: "deterministic",
+      verification: { valid: verificationLines.some((line) => line.valid === false) ? false : verificationLines.every((line) => line.valid === true) ? true : null, lines: verificationLines },
+      graph: graphFromLatex(normalizedLatex),
+      warning: verificationLines.some((line) => line.valid === null) ? "Algunos pasos requieren revisión simbólica avanzada." : null,
+    }
+  }
+
 
   const equation = splitEquation(normalizedLatex)
   if (equation) {
@@ -393,6 +402,7 @@ export function solveDeterministically(latex: string, lines: string[] = []): Whi
   if (!normalizedLatex.includes("x")) {
     try {
       const value = evaluateLatex(normalizedLatex)
+      if(!Number.isFinite(value))return null
       const answer = formatNumber(value)
       return {
         normalizedLatex,
@@ -410,21 +420,6 @@ export function solveDeterministically(latex: string, lines: string[] = []): Whi
     }
   }
 
-  const verificationLines = lines.length > 1 ? verifyProcedure(lines) : []
-  if (verificationLines.length) {
-    return {
-      normalizedLatex,
-      classification: "procedure",
-      steps: verificationLines.map((line) => ({ index: line.index, explanation: line.message, latex: line.latex, valid: line.valid })),
-      answerLatex: lines.at(-1) || normalizedLatex,
-      explanation: "Se verificó cada transición que el motor determinista puede interpretar.",
-      verified: verificationLines.every((line) => line.valid === true),
-      engine: "deterministic",
-      verification: { valid: verificationLines.some((line) => line.valid === false) ? false : verificationLines.every((line) => line.valid === true) ? true : null, lines: verificationLines },
-      graph: graphFromLatex(normalizedLatex),
-      warning: verificationLines.some((line) => line.valid === null) ? "Algunos pasos requieren revisión simbólica avanzada." : null,
-    }
-  }
 
   const graph = graphFromLatex(normalizedLatex)
   if (graph) {
@@ -433,8 +428,8 @@ export function solveDeterministically(latex: string, lines: string[] = []): Whi
       classification: "function",
       steps: [],
       answerLatex: normalizedLatex,
-      explanation: "La expresión se interpretó como una función graficable.",
-      verified: true,
+      explanation: "La expresión se interpretó como una función graficable mediante muestreo numérico.",
+      verified: false,
       engine: "deterministic",
       verification: null,
       graph,
