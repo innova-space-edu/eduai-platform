@@ -21,7 +21,8 @@ import {
 } from "@/lib/exam/theme-utils";
 import { getPlannerUnits, getPlannerOAOptions, resolveCurricularSelection, buildSelectedOAContext } from "@/lib/planificador-curriculum";
 import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy";
-import { enrichQuestionAnswerKey } from "@/lib/exam/question-quality";
+import { enrichQuestionAnswerKey, findBlockingQualityIssues } from "@/lib/exam/question-quality";
+import { generateMathQuestions, MATH_FAMILIES, type MathFamily } from "@/lib/math/generate-exercises";
 
 // Tipo local para el editor de colores del creador.
 // No depende de lib/exam/theme-utils para evitar romper el build si el tema público
@@ -729,7 +730,10 @@ export default function CrearExamenPage() {
   const [aiDiff, setAiDiff] = useState<Difficulty>("mixto");
   const [aiStatus, setAiStatus] = useState<AIStatus>("idle");
   const [aiError, setAiError] = useState("");
-  const [aiProvider, setAiProvider] = useState<"groq" | "openrouter" | "cloudflare" | "multiple" | "">("");
+  const [aiProvider, setAiProvider] = useState<"groq" | "openrouter" | "cloudflare" | "multiple" | "python" | "">("");
+  const [mathFamily,setMathFamily]=useState<MathFamily>("linear");
+  const [mathOA,setMathOA]=useState("");
+  const isMathSubject=/matem[aá]tica|c[aá]lculo|probabilidad|estad[ií]stica/i.test(subject);
   const [aiPreview, setAiPreview] = useState<Question[]>([]);
   const [aiProgressLabel, setAiProgressLabel] = useState("");
   const [aiProgress,setAiProgress]=useState<ExamGenerationProgress|null>(null);
@@ -1016,6 +1020,25 @@ REGLAS ESTRICTAS:
 10. Si una pregunta requiere apoyo visual, puedes devolver imageUrl; si no, usa imageUrl:"".`;
   };
 
+  const generatePython = async () => {
+    if(!isMathSubject || !curriculumCurso || aiStatus==="generating" || aiRegenIdx!==null)return;
+    const total=aiMC+aiTF+aiDev;
+    if(total<1 || total>Math.min(30,AI_TOTAL_LIMIT)){setAiError("Define una cantidad válida de preguntas.");return}
+    if(selectedOAs.length&&!selectedOAs.some(o=>getOASelectionKey(o)===mathOA)){setAiError("Selecciona el OA que corresponde a esta familia de ejercicios.");return}
+    if(aiPreview.length&&!window.confirm("Hay preguntas sin incorporar. ¿Generar otra vista previa?"))return;
+    abortRef.current?.abort();
+    const controller=new AbortController();abortRef.current=controller;
+    const scope=getGenerationScope();
+    aiApplyLockRef.current=false;setAiError("");setAiRegenError("");setAiTechnicalDetail("");setAiProgress(null);setAiPreview([]);setAiProvider("");setAiStatus("generating");setAiProgressLabel("Calculando ejercicios y pauta con Python…");
+    try{
+      const raw=await generateMathQuestions({family:mathFamily,counts:{mc:aiMC,tf:aiTF,dev:aiDev},difficulty:aiDiff,existing:questions.map(q=>q.question)},controller.signal);
+      if(controller.signal.aborted||abortRef.current!==controller)return;
+      const generated=raw.map(q=>({...q,oaCodes:mathOA&&selectedOAs.some(o=>getOASelectionKey(o)===mathOA)?[mathOA]:[]}));
+      const normalized=generated.map(normalizeAIQuestion);
+      if(findBlockingQualityIssues(normalized).length)throw Error("La pauta requiere revisión antes de incorporarse.");
+      aiPreviewScopeRef.current=scope;setAiPreview(normalized);setAiProvider("python");setAiStatus("done");setAiProgressLabel("");
+    }catch(e){if(controller.signal.aborted||abortRef.current!==controller)return;setAiError(e instanceof Error?e.message:"No se pudo generar con Python.");setAiStatus("error");setAiProgressLabel("")}
+  };
   const generateAI = async () => {
     if (!curriculumCurso || !subject) {
       setAiError("Selecciona el curso y la asignatura en el paso 1.");
@@ -2407,6 +2430,13 @@ Usa el mismo esquema de calidad que antes.`;
                     </div>
                   </div>
 
+                  {isMathSubject&&curriculumNivel!=="parvularia"&&<div className="space-y-2 rounded-xl border border-soft p-3">
+                    <p className="text-sm font-semibold">Generación matemática · Python</p>
+                    <p className="text-xs text-muted2">Elige la familia y confirma su correspondencia con el OA. Los enunciados y las pautas se calculan localmente, sin IA.</p>
+                    <select aria-label="Familia matemática" className="w-full rounded-lg border border-soft bg-card-theme p-2 text-sm" value={mathFamily} onChange={e=>setMathFamily(e.target.value as MathFamily)} disabled={aiStatus==="generating"}>{MATH_FAMILIES.map(f=><option key={f.id} value={f.id}>{f.label}</option>)}</select>
+                    {selectedOAs.length>0&&<select aria-label="OA de los ejercicios Python" className="w-full rounded-lg border border-soft bg-card-theme p-2 text-sm" value={mathOA} onChange={e=>setMathOA(e.target.value)} disabled={aiStatus==="generating"}><option value="">Selecciona un OA pertinente</option>{selectedOAs.map(o=><option key={getOASelectionKey(o)} value={getOASelectionKey(o)}>{getOASelectionKey(o)} · {o.texto}</option>)}</select>}
+                    <button type="button" onClick={generatePython} disabled={aiStatus==="generating"||aiRegenIdx!==null||!curriculumCurso} className="w-full rounded-xl bg-emerald-700 px-3 py-2 text-sm font-bold text-white disabled:opacity-50">Generar con Python</button>
+                  </div>}
                   {/* Botón generar */}
                   <button
                     onClick={generateAI}
@@ -2455,7 +2485,7 @@ Usa el mismo esquema de calidad que antes.`;
                             >
                               {aiProvider === "openrouter"
                                 ? "OpenRouter"
-                                : aiProvider === "multiple" ? "Varios proveedores" : aiProvider === "cloudflare" ? "Cloudflare" : "Groq"}
+                                : aiProvider === "python" ? "Python · cálculo exacto" : aiProvider === "multiple" ? "Varios proveedores" : aiProvider === "cloudflare" ? "Cloudflare" : "Groq"}
                             </span>
                           )}
                         </p>
