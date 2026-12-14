@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LabJournal } from "./LabJournal";
 import { LabTerminal } from "./LabTerminal";
-import { phet, journal, type LabEvent } from "./lab-missions";
+import { phet, journal, missions, FIRE_DRILL_ID, type LabEvent } from "./lab-missions";
 import { readLabLog, appendLabEvent } from "./lab-link";
 import {
   bottles,
@@ -15,7 +15,7 @@ import {
 import type { scene } from "./LabScene";
 
 export default function ChemistryLab() {
-  const [guided, setGuided] = useState(false),
+  const [guided, setGuided] = useState(false),[initialMission,setInitialMission]=useState<number|undefined>(),
     [events, setEvents] = useState<LabEvent[]>([]),
     [note, setNote] = useState(""),
     [warning, warn] = useState(""),
@@ -162,9 +162,10 @@ export default function ChemistryLab() {
  `}</style>
       <header>
         <h1>⚗ Terminal de química</h1>
-        <button className="primary" onClick={() => {toggleRecording(false);setGuided(true)}}>
-          Misiones guiadas · 7
+        <button className="primary" onClick={() => {toggleRecording(false);setInitialMission(undefined);setGuided(true)}}>
+          Misiones guiadas · {missions.length}
         </button>
+        <button onClick={()=>{toggleRecording(false);setInitialMission(FIRE_DRILL_ID);setGuided(true)}}>Simulacro de incendio</button>
         <a href={phet} target="_blank" rel="noopener noreferrer">
           PhET ↗
         </a>
@@ -341,6 +342,7 @@ export default function ChemistryLab() {
       </div>
       {guided && (
         <LabTerminal
+          initialMission={initialMission}
           events={events}
           journalEvents={savedEvents}
           recording={recording}

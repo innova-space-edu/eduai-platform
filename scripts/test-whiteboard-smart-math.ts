@@ -1142,9 +1142,9 @@ for(const base of [.03,.07,.09,.01]){
 }
 assert.equal(normalizeMath({...titrationModel,c:.03,d:83.333})!.d,83.33)
 
-import { missions as chemistryMissions, journal as chemistryJournal, readEvents as parseLabEvents } from "../components/whiteboard/lab-missions"
+import { missions as chemistryMissions, journal as chemistryJournal, readEvents as parseLabEvents, FIRE_DRILL_ID, order as chemistryOrder } from "../components/whiteboard/lab-missions"
 for(const [id,mission] of chemistryMissions.entries()){
- const events=["spill",mission.steps[0][0],"restart",...mission.steps.map(step=>step[0]),String(mission.answer)].map((key,at)=>({key,id,v:2,at:at+1}))
+ const events=["spill",mission.steps[0][0],"restart",...mission.steps.flatMap(step=>step[0]==="Simulacro"?[step[0],"alerta"]:[step[0]]),String(mission.answer)].map((key,at)=>({key,id,v:2,at:at+1}))
  const saved=parseLabEvents(JSON.parse(JSON.stringify(events)))
  const {records,rows}=chemistryJournal(saved)
  assert.equal(records[id].tries,2)
@@ -1154,6 +1154,19 @@ for(const [id,mission] of chemistryMissions.entries()){
  assert.equal(chemistryJournal(saved.slice(0,2)).records[id].step,0)
 }
 assert.deepEqual(parseLabEvents([null,{id:500,key:"glass",at:1}]),[])
+assert.equal(chemistryMissions.length,8)
+assert.equal(chemistryOrder.at(-1),FIRE_DRILL_ID)
+assert.equal(chemistryMissions[5].name,"Calor de disolución")
+assert.equal(chemistryMissions[6].name,"Seguridad y limpieza")
+const fireReplay=(keys:string[])=>chemistryJournal(parseLabEvents(keys.map((key,i)=>({key,id:FIRE_DRILL_ID,v:2,at:i+1}))))
+const firePreparation=["Delantal","Gafas","Guantes","Simulacro"]
+assert.equal(fireReplay(firePreparation).records[FIRE_DRILL_ID].issue,"fire")
+assert.equal(fireReplay([...firePreparation,"restart","1"]).records[FIRE_DRILL_ID].issue,"fire")
+assert.equal(fireReplay([...firePreparation,"alerta"]).records[FIRE_DRILL_ID].issue,undefined)
+assert.equal(fireReplay([...firePreparation,"alerta","1"]).records[FIRE_DRILL_ID].done,true)
+assert(fireReplay([...firePreparation,"alerta"]).rows.some(row=>row.alert))
+assert.equal(fireReplay([...firePreparation,"alerta","restart"]).records[FIRE_DRILL_ID].tries,2)
+console.log("[chemistry-fire-drill] restored visual emergency, mandatory alert, assessment, stable mission indices and replay")
 
 const emergency=["Gafas","Frasco X","restart","alerta","nota","restart"].map((key,i)=>({id:5,key,at:i+1,text:"Prueba de registro"}))
 const incidentLog=parseLabEvents(emergency)
