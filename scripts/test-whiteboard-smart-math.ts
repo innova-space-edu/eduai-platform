@@ -1228,3 +1228,27 @@ assert.deepEqual(parseLabEvents(guidedRecording),guidedRecording)
 assert.equal(groupJournal(guidedRecording).length,3)
 assert.equal(chemistryJournal(parseLabEvents(guidedRecording)).rows.find(r=>r.id===0)?.attempt,2)
 assert.equal(parseLabEvents([{...guidedRecording[0],prior:{step:1000000,tries:-1}}])[0].prior,undefined)
+
+import {eraseInk} from "../components/whiteboard/ink-eraser"
+let eraserSeq=0
+const eraserId=()=>"fragment-"+(++eraserSeq)
+const inkLine={id:"ink-original",points:[{x:0,y:0},{x:200,y:0}],width:4,color:"#2563eb",opacity:.28}
+const cutInk=eraseInk([inkLine],{x:100,y:0},{x:100,y:0},12,eraserId)
+assert.equal(cutInk.length,2)
+assert.equal(cutInk[0].points.at(-1)?.x,86)
+assert.equal(cutInk[1].points[0].x,114)
+assert.equal(cutInk[0].id,inkLine.id)
+assert.notEqual(cutInk[1].id,inkLine.id)
+assert(cutInk.every(s=>s.color===inkLine.color&&s.opacity===inkLine.opacity&&s.width===4))
+assert.equal(inkLine.points.length,2)
+const swept=eraseInk([inkLine],{x:50,y:-30},{x:150,y:30},12,eraserId)
+assert.equal(swept.length,2)
+assert(swept[0].points.at(-1)!.x<100&&swept[1].points[0].x>100)
+const distant=[inkLine]
+assert.equal(eraseInk(distant,{x:0,y:100},{x:200,y:100},12,eraserId),distant)
+assert.equal(eraseInk([inkLine],{x:0,y:0},{x:200,y:0},12,eraserId).length,0)
+assert.equal(eraseInk([{...inkLine,points:[{x:0,y:0}]}],{x:0,y:0},{x:0,y:0},12,eraserId).length,0)
+const zigzag={...inkLine,points:[{x:0,y:0},{x:100,y:0},{x:0,y:20},{x:100,y:20}]}
+assert.equal(eraseInk([zigzag],{x:50,y:-30},{x:50,y:50},12,eraserId).length,4)
+assert.equal(eraseInk(distant,{x:0,y:0},{x:0,y:0},NaN,eraserId),distant)
+console.log("[whiteboard-eraser] exact sparse segments, swept path, multiple crossings, immutable fragments, color and opacity preserved")

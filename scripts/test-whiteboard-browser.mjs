@@ -211,6 +211,27 @@ try{
  await dispatch([ev("pointermove",1,30,660),ev("pointermove",2,100,660),ev("pointermove",3,200,660)]);
  await dispatch([ev("pointercancel",1,30,660),ev("lostpointercapture",2,100,660),ev("pointerup",3,200,660)]);
  await waitCount(0);await waitStrokes(41);
+ // Partial erasure on the real studio, including a swept path, cancellation and history.
+ await p.click('button[aria-label="Borrar"]');
+ await p.waitForSelector('select[aria-label="Tamaño de la goma"]');
+ await dispatch([ev("pointerdown",1,30,480)]);
+ await waitCount(1);await waitStrokes(42);
+ await dispatch([ev("pointermove",1,70,480)]);
+ await waitStrokes(44);
+ await dispatch([ev("pointercancel",1,70,480)]);
+ await waitCount(0);await waitStrokes(41);
+ await dispatch([ev("pointerdown",1,30,480),ev("pointermove",1,70,480),ev("pointerup",1,70,480)]);
+ await waitCount(0);await waitStrokes(44);
+ assert.equal(await p.$eval('[data-whiteboard-object]',els=>els.length),2);
+ await p.click('button[aria-label="Deshacer"]');await waitStrokes(41);
+ await p.click('button[aria-label="Rehacer"]');await waitStrokes(44);
+ await p.click('button[aria-label="Deshacer"]');await waitStrokes(41);
+ await p.select('select[aria-label="Tamaño de la goma"]',"40");
+ assert.equal(await p.$eval('select[aria-label="Tamaño de la goma"]',e=>e.value),"40");
+ await dispatch([ev("pointerdown",1,150,150),ev("pointerup",1,150,150)]);
+ await waitCount(0);await waitStrokes(41);
+ assert.equal(await p.$eval('[data-whiteboard-object]',els=>els.length),2);
+ console.log("[whiteboard-eraser-browser] partial drag, cancellation, undo/redo, adjustable size and protected objects OK");
  await p.click('button[aria-label="Mover"]');
  const one='[data-whiteboard-object="one"] > g[role="button"]',two='[data-whiteboard-object="two"] > g[role="button"]';
  await dispatch([ev("pointerdown",1,150,150,one),ev("pointerdown",2,500,150,two)]);

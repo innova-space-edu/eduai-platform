@@ -1,5 +1,6 @@
 "use client"
 import {simulationRecordText, backgroundInk, appendSimulationChanges} from "./journal-session"
+import {eraseInk} from "./ink-eraser"
 import {currentNotebookKey,readLabLog,mergeLabLog,confirmLabLog} from "./lab-link"
 import {phet,readEvents,type LabEvent} from "./lab-missions"
 import {chemAction,orbitChem,crystals,materials} from "./chemistry"
@@ -357,16 +358,15 @@ function BackgroundLayer({ background, height }: { background: Background; heigh
   const base = background === "black" ? "#0b1220" : background === "blue" ? "#0b2a52" : "#fff", dark = background === "black" || background === "blue"
   return <g><rect width={W} height={height} fill={base} />{background === "ruled" && <>{Array.from({ length: Math.ceil(height / 38) }, (_, i) => <line key={i} x1={0} y1={(i + 1) * 38} x2={W} y2={(i + 1) * 38} stroke="#bfdbfe" />)}<line x1={90} y1={0} x2={90} y2={height} stroke="#fda4af" strokeWidth={2} /></>}{(background === "grid" || dark) && <>{Array.from({ length: 51 }, (_, i) => <line key={`v${i}`} x1={i * 28} y1={0} x2={i * 28} y2={height} stroke={dark ? (background === "black" ? "#1e293b" : "#17467a") : "#e2e8f0"} />)}{Array.from({ length: Math.ceil(height / 28) }, (_, i) => <line key={`h${i}`} x1={0} y1={i * 28} x2={W} y2={i * 28} stroke={dark ? (background === "black" ? "#1e293b" : "#17467a") : "#e2e8f0"} />)}</>}{background === "dots" && Array.from({ length: Math.ceil(height / 30) }, (_, r) => Array.from({ length: 47 }, (_, c) => <circle key={`${r}-${c}`} cx={c * 30 + 15} cy={r * 30 + 15} r={1.5} fill="#94a3b8" />))}</g>
 }
-const distance = (p: Point, a: Point, b: Point) => { const dx = b.x - a.x, dy = b.y - a.y; if (!dx && !dy) return Math.hypot(p.x - a.x, p.y - a.y); const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy))); return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy)) }
-const hitsStroke = (s: Stroke, p: Point) => s.points.some((point, i) => i > 0 && distance(p, s.points[i - 1], point) < Math.max(18, s.width + 12))
 function fileData(file: File) { return new Promise<string>((resolve, reject) => { const r = new FileReader(); r.onload = () => typeof r.result === "string" ? resolve(r.result) : reject(new Error("Archivo inválido")); r.onerror = () => reject(r.error); r.readAsDataURL(file) }) }
 async function compress(src: string) { if (!src.startsWith("data:image/")) return src; return new Promise<string>((resolve) => { const image = new Image(); image.onload = () => { const scale = Math.min(1, 1000 / Math.max(image.naturalWidth, image.naturalHeight)), canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(image.naturalHeight * scale)); const ctx = canvas.getContext("2d"); if (!ctx) return resolve(src); ctx.drawImage(image, 0, 0, canvas.width, canvas.height); resolve(canvas.toDataURL("image/jpeg", .8)) }; image.onerror = () => resolve(src); image.src = src }) }
 
 export default function WhiteboardMathStudio() {
   const router = useRouter(), svgRef = useRef<SVGSVGElement>(null), scrollRef = useRef<HTMLDivElement>(null), imageRef = useRef<HTMLInputElement>(null), importRef = useRef<HTMLInputElement>(null), videoRef = useRef<HTMLVideoElement>(null), streamRef = useRef<MediaStream | null>(null), saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null), pendingImageParent = useRef<string | null>(null)
   const [notebook, setNotebook] = useState<Notebook>(() => newNotebook()), [tool, setTool] = useState<Tool>("pen"), [color, setColor] = useState("#0f172a"), [width, setWidth] = useState(5), [activeStrokes, setActiveStrokes] = useState<Stroke[]>([]), [interaction, setInteraction] = useState<Interaction | null>(null), [undoStack, setUndoStack] = useState<Page[]>([]), [redoStack, setRedoStack] = useState<Page[]>([]), [tab, setTab] = useState<Tab>("background"), [panelOpen, setPanelOpen] = useState(false), [zoom, setZoom] = useState(.85), [expanded, setExpanded] = useState(false), [cloud, setCloud] = useState<"idle" | "saving" | "synced" | "local" | "error">("idle"), [showLibrary, setShowLibrary] = useState(false), [saved, setSaved] = useState<Saved[]>([]), [libraryLoading, setLibraryLoading] = useState(false), [showAi, setShowAi] = useState(false), [aiPrompt, setAiPrompt] = useState(""), [aiStyle, setAiStyle] = useState("educational"), [aiLoading, setAiLoading] = useState(false), [aiError, setAiError] = useState(""), [aiMode, setAiMode] = useState<AiVisualMode>("image"), [aiPreview, setAiPreview] = useState(""), [camera, setCamera] = useState(false), [cameraError, setCameraError] = useState(""), [exporting, setExporting] = useState(false), [customExpression, setCustomExpression] = useState("sin(x)+cos(y)")
+  const [eraserRadius,setEraserRadius]=useState(12),[eraserCursor,setEraserCursor]=useState<Point|null>(null),[erasedPreview,setErasedPreview]=useState<Stroke[]|null>(null),[eraserWarning,setEraserWarning]=useState("")
   const activeStroke=activeStrokes[0]??null
-  const page = useMemo(() => notebook.pages.find((p) => p.id === notebook.activePageId) || notebook.pages[0], [notebook]), items = useMemo(() => itemsOf(page), [page]), itemMap = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]), selected = items.find((i) => i.id === page.activeBlockId) || null, background = backgroundOf(page), strokes = [...page.strokes, ...activeStrokes]
+  const page = useMemo(() => notebook.pages.find((p) => p.id === notebook.activePageId) || notebook.pages[0], [notebook]), items = useMemo(() => itemsOf(page), [page]), itemMap = useMemo(() => new Map(items.map((item) => [item.id, item])), [items]), selected = items.find((i) => i.id === page.activeBlockId) || null, background = backgroundOf(page), strokes = [...(erasedPreview??page.strokes), ...activeStrokes]
   const childrenOf = useCallback((parentId: string) => items.filter((item) => item.parentId === parentId), [items])
   const topItems = useMemo(() => items.filter((item) => !item.parentId || !itemMap.has(item.parentId)), [items, itemMap])
   const absolutePosition = useCallback((item: Item) => { let x = item.x, y = item.y, parentId = item.parentId, guard = 0; while (parentId && guard++ < 12) { const parent = itemMap.get(parentId); if (!parent) break; x += parent.x; y += parent.y; parentId = parent.parentId } return { x, y } }, [itemMap])
@@ -407,21 +407,22 @@ export default function WhiteboardMathStudio() {
   useEffect(()=>{if(!touchSettings)return;const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setTouchSettings(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[touchSettings])
   useEffect(()=>{setHardwareContacts(Math.max(0,navigator.maxTouchPoints||0))},[])
   const inkPointers=useRef(new Map<number,{stroke:Stroke;tool:Tool}>()),finishedInk=useRef<Stroke[]>([]),inkPage=useRef<Page|null>(null),inkFrame=useRef<number|null>(null)
+  const eraserGesture=useRef<{pointer:number;page:Page;last:Point;strokes:Stroke[];overflow:boolean}|null>(null)
   const objectPointers=useRef(new Map<number,{interaction:Interaction;gesture:ObjectGesture;point:Point}>())
   const objectBatch=useRef<{page:Page;changed:boolean;multi:boolean}|null>(null)
   const pinches=useRef(new Map<string,{ids:[number,number];item:Item;start:[Point,Point]}>())
   const previousTap=useRef<ObjectTap|null>(null),sketchPointer=useRef<number|null>(null)
   const navPointers=useRef(new Map<number,Point>())
   const navigation=useRef<{distance:number;zoom:number;x:number;y:number;left:number;top:number}|null>(null)
-  const countContacts=()=>setContactCount(inkPointers.current.size+objectPointers.current.size+navPointers.current.size+(sketchPointer.current===null?0:1))
-  const busy=()=>inkPointers.current.size>0||objectPointers.current.size>0||navPointers.current.size>0||sketchPointer.current!==null
+  const countContacts=()=>setContactCount(Number(!!eraserGesture.current)+inkPointers.current.size+objectPointers.current.size+navPointers.current.size+(sketchPointer.current===null?0:1))
+  const busy=()=>!!eraserGesture.current||inkPointers.current.size>0||objectPointers.current.size>0||navPointers.current.size>0||sketchPointer.current!==null
   const previewInk=()=>{if(inkFrame.current!==null)return;inkFrame.current=requestAnimationFrame(()=>{inkFrame.current=null;setActiveStrokes([...finishedInk.current,...Array.from(inkPointers.current.values(),v=>v.stroke)])})}
   useEffect(()=>{
     previousTap.current=null
-    setActiveStrokes([]);setInteraction(null);setContactCount(0)
+    setActiveStrokes([]);setErasedPreview(null);setEraserCursor(null);setEraserWarning("");setInteraction(null);setContactCount(0)
     return ()=>{
-      const ids=[...inkPointers.current.keys(),...objectPointers.current.keys(),...navPointers.current.keys(),...(sketchPointer.current===null?[]:[sketchPointer.current])]
-      inkPointers.current.clear();finishedInk.current=[];inkPage.current=null
+      const ids=[...(eraserGesture.current?[eraserGesture.current.pointer]:[]),...inkPointers.current.keys(),...objectPointers.current.keys(),...navPointers.current.keys(),...(sketchPointer.current===null?[]:[sketchPointer.current])]
+      eraserGesture.current=null;inkPointers.current.clear();finishedInk.current=[];inkPage.current=null
       objectPointers.current.clear();objectBatch.current=null;pinches.current.clear()
       navPointers.current.clear();navigation.current=null;sketchPointer.current=null;sketchStart.current=null
       if(inkFrame.current!==null){cancelAnimationFrame(inkFrame.current);inkFrame.current=null}
@@ -736,10 +737,15 @@ export default function WhiteboardMathStudio() {
   const closeCamera = () => { streamRef.current?.getTracks().forEach((t) => t.stop()); streamRef.current=null; if (videoRef.current) videoRef.current.srcObject=null; setCamera(false); setCameraError("") }
   const capture = async () => { const video=videoRef.current; if (!video?.videoWidth) return; const canvas=document.createElement("canvas"), scale=Math.min(1,1200/video.videoWidth); canvas.width=video.videoWidth*scale; canvas.height=video.videoHeight*scale; canvas.getContext("2d")?.drawImage(video,0,0,canvas.width,canvas.height); await addImage(canvas.toDataURL("image/jpeg",.82),"Fotografía"); closeCamera() }
 
-  const hitItem = (item: Item, p: Point) => { const a = absolutePosition(item); return p.x >= a.x - 8 && p.x <= a.x + item.width + 8 && p.y >= a.y - 8 && p.y <= a.y + item.height + 8 }
-  const erase = (p: Point) => { const stroke=[...page.strokes].reverse().find((s)=>hitsStroke(s,p)); if (stroke) return commit((current)=>({...current,strokes:current.strokes.filter((s)=>s.id!==stroke.id)})); const item=[...items].reverse().find((i)=>hitItem(i,p)); if (item) { const remove=new Set([item.id]); let changed=true; while(changed){changed=false; for(const candidate of items) if(candidate.parentId && remove.has(candidate.parentId) && !remove.has(candidate.id)){remove.add(candidate.id);changed=true}} commit((current)=>({...current,blocks:current.blocks.filter((b)=>!remove.has(b.id)),activeBlockId:null})) } }
+  const applyEraser=(p:Point)=>{
+    const gesture=eraserGesture.current;if(!gesture||gesture.overflow)return
+    const next=eraseInk(gesture.strokes,gesture.last,p,eraserRadius,id)
+    gesture.last=p
+    if(next.length>900){gesture.overflow=true;setErasedPreview(null);setEraserWarning("Se alcanzó el límite de trazos de la hoja. Esta pasada no se aplicó.");return}
+    if(next!==gesture.strokes){gesture.strokes=next;setErasedPreview(next)}
+  }
   const pointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
-    if(event.button!==0||inkPointers.current.has(event.pointerId)||objectPointers.current.has(event.pointerId)||navPointers.current.has(event.pointerId)||sketchPointer.current===event.pointerId)return
+    if(event.button!==0||eraserGesture.current||inkPointers.current.has(event.pointerId)||objectPointers.current.has(event.pointerId)||navPointers.current.has(event.pointerId)||sketchPointer.current===event.pointerId)return
     if(event.pointerType==="touch"&&touchMode==="navigation"){
       if(inkPointers.current.size||objectPointers.current.size||sketchPointer.current!==null||navPointers.current.size>=Math.min(2,contactLimit))return
       const scroll=scrollRef.current;if(!scroll)return
@@ -761,7 +767,12 @@ export default function WhiteboardMathStudio() {
       setInkSelection(null);setSketchBox({pageId:page.id,bounds:inkBounds([[p]])});countContacts();return
     }
     if(tool==="select"){if(!busy()&&page.activeBlockId)noHistory(current=>({...current,activeBlockId:null}));return}
-    if(tool==="eraser"){if(!busy()&&event.isPrimary)erase(p);return}
+    if(tool==="eraser"){
+      if(busy()||!event.isPrimary)return
+      event.currentTarget.setPointerCapture(event.pointerId)
+      eraserGesture.current={pointer:event.pointerId,page:clone(page),last:p,strokes:page.strokes,overflow:false}
+      setEraserWarning("");setEraserCursor(p);setInkSelection(null);setSketchBox(null);applyEraser(p);countContacts();return
+    }
     const parallel=touchMode==="multi"&&(tool==="pen"||tool==="marker")
     if(inkPointers.current.has(event.pointerId)||inkPointers.current.size>=(parallel?contactLimit:1)||(!parallel&&!event.isPrimary))return
     if(!inkPointers.current.size){inkPage.current=clone(page);finishedInk.current=[]}
@@ -783,6 +794,11 @@ export default function WhiteboardMathStudio() {
       return
     }
     const p=point(event)
+    if(tool==="eraser"&&!classMode){
+      if(event.isPrimary)setEraserCursor(p)
+      if(eraserGesture.current?.pointer===event.pointerId)applyEraser(p)
+      return
+    }
     if(sketchPointer.current===event.pointerId&&sketchStart.current){setSketchBox({pageId:page.id,bounds:inkBounds([[sketchStart.current,p]])});return}
     const contact=objectPointers.current.get(event.pointerId)
     if(contact){
@@ -842,6 +858,17 @@ export default function WhiteboardMathStudio() {
   const pointerUp = (event: ReactPointerEvent<SVGSVGElement>) => {
     const cancelled=event.type!=="pointerup"
     const release=()=>{if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId)}
+    const erasing=eraserGesture.current
+    if(erasing?.pointer===event.pointerId){
+      if(!cancelled)applyEraser(point(event))
+      eraserGesture.current=null
+      if(!cancelled&&!erasing.overflow&&erasing.page.id===page.id&&erasing.strokes!==page.strokes){
+        setUndoStack(stack=>[...stack.slice(-79),erasing.page]);setRedoStack([])
+        formulaIds.current={pageId:page.id,ids:[]};smartIds.current={pageId:"",ids:[]}
+        updatePage(page.id,current=>({...current,strokes:erasing.strokes,updatedAt:now()}))
+      }
+      setErasedPreview(null);setEraserCursor(null);countContacts();release();return
+    }
     if(navPointers.current.delete(event.pointerId)){
       const scroll=scrollRef.current,p=[...navPointers.current.values()][0]
       navigation.current=p&&scroll?{distance:0,zoom,x:p.x,y:p.y,left:scroll.scrollLeft,top:scroll.scrollTop}:null
@@ -1121,7 +1148,7 @@ export default function WhiteboardMathStudio() {
     }
     beginItem(e,item,"drag")}} className={interactive?"cursor-move":""}><title>Doble toque, doble clic o Intro para editar propiedades</title><rect width={item.width} height={item.height} fill="transparent"/>{visual}{children.length>0&&<g clipPath={`url(#${clipId})`}>{children.map((child)=>renderItem(child,item))}</g>}</g></g>
   }
-  const selectionOverlay = selected&&!classMode ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})${selected.kind==="shape"&&!is3DShape(selected.shape)?` rotate(${selected.rotationZ} ${selected.width/2} ${selected.height/2})`:""}`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/><g role="button" tabIndex={0} aria-label="Editar propiedades del objeto seleccionado" transform={`translate(${Math.max(5,selected.width-125)} ${position.y>=38?-36:selected.height+8})`} className="cursor-pointer" onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();reopenObjectProperties(selected.id)}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();reopenObjectProperties(selected.id)}}}><title>Recuperar parámetros y herramientas</title><rect width={115} height={28} rx={7} fill="#1d4ed8" stroke="white" strokeWidth={1.5}/><path d="M10 8 H23 M10 14 H23 M10 20 H23 M15 5 V11 M20 11 V17 M13 17 V23" stroke="white" fill="none" strokeWidth={1.5}/><text x={69} y={18} textAnchor="middle" fontSize={11} fontWeight={600} fill="white">Propiedades</text></g>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}{selected.kind==="math"&&!mathDemo&&mathHandles(selected.model,selected.width,selected.height).filter(h=>!(h.key==="science-spatial-rotate"&&selected.model.type==="cell-space"&&selected.model.bioStyle!=="schematic")&&!(h.key==="science-cell"&&imageCell(selected.model))).map(handle=><g key={handle.key} data-math-handle={handle.key} transform={`translate(${handle.x} ${handle.y})`} onPointerDown={e=>beginItem(e,selected,"math-handle",handle.key)} className="cursor-grab"><title>{handle.label}</title>{isDivision(selected.model)&&(handle.key==="science-control"||handle.key==="science-track")?<rect x={-20} y={-5} width={40} height={26} fill="transparent"/>:<circle r={20} fill="transparent"/>}<circle r={8} fill="#16a34a" stroke="white" strokeWidth={2}/></g>)}
+  const selectionOverlay = selected&&!classMode&&tool!=="eraser" ? (()=>{const position=absolutePosition(selected),rotatable=isRotatable(selected);return <g data-selection="true" transform={`translate(${position.x} ${position.y})${selected.kind==="shape"&&!is3DShape(selected.shape)?` rotate(${selected.rotationZ} ${selected.width/2} ${selected.height/2})`:""}`}><rect x={-6} y={-6} width={selected.width+12} height={selected.height+12} rx={9} fill="none" stroke="#2563eb" strokeWidth={3} strokeDasharray="10 7" pointerEvents="none"/><g role="button" tabIndex={0} aria-label="Editar propiedades del objeto seleccionado" transform={`translate(${Math.max(5,selected.width-125)} ${position.y>=38?-36:selected.height+8})`} className="cursor-pointer" onPointerDown={e=>e.stopPropagation()} onClick={e=>{e.stopPropagation();reopenObjectProperties(selected.id)}} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();reopenObjectProperties(selected.id)}}}><title>Recuperar parámetros y herramientas</title><rect width={115} height={28} rx={7} fill="#1d4ed8" stroke="white" strokeWidth={1.5}/><path d="M10 8 H23 M10 14 H23 M10 20 H23 M15 5 V11 M20 11 V17 M13 17 V23" stroke="white" fill="none" strokeWidth={1.5}/><text x={69} y={18} textAnchor="middle" fontSize={11} fontWeight={600} fill="white">Propiedades</text></g>{rotatable&&<g transform={`translate(${Math.max(8,selected.width/2-52)} -58)`} className="cursor-grab active:cursor-grabbing" onPointerDown={(e)=>beginItem(e,selected,"rotate")}><title>Arrastra para girar la figura o el gráfico</title><path d="M 52 40 L 52 52" stroke="#7c3aed" strokeWidth={3}/><rect width={104} height={40} rx={20} fill="#7c3aed" stroke="#fff" strokeWidth={3}/><path d="M 22 22a10 10 0 1 1 4 7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round"/><path d="M 19 28l7 1-1-7" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round"/><text x={61} y={25} fill="#fff" fontSize={14} fontWeight={900} textAnchor="middle">Girar</text></g>}{selected.kind==="math"&&!mathDemo&&mathHandles(selected.model,selected.width,selected.height).filter(h=>!(h.key==="science-spatial-rotate"&&selected.model.type==="cell-space"&&selected.model.bioStyle!=="schematic")&&!(h.key==="science-cell"&&imageCell(selected.model))).map(handle=><g key={handle.key} data-math-handle={handle.key} transform={`translate(${handle.x} ${handle.y})`} onPointerDown={e=>beginItem(e,selected,"math-handle",handle.key)} className="cursor-grab"><title>{handle.label}</title>{isDivision(selected.model)&&(handle.key==="science-control"||handle.key==="science-track")?<rect x={-20} y={-5} width={40} height={26} fill="transparent"/>:<circle r={20} fill="transparent"/>}<circle r={8} fill="#16a34a" stroke="white" strokeWidth={2}/></g>)}
     {selected.kind==="shape"&&selected.sketchPoints&&["polygon","line","vector"].includes(selected.shape)&&selected.sketchPoints.map((p,i)=><g key={i} data-vertex={i} transform={`translate(${p.x*selected.width} ${p.y*selected.height})`} onPointerDown={e=>beginItem(e,selected,"vertex",String(i))} className="cursor-grab"><title>Vértice {i+1}</title><circle r={20} fill="transparent"/><circle r={7} fill="#16a34a" stroke="white" strokeWidth={2}/></g>)}<rect x={selected.width-10} y={selected.height-10} width={22} height={22} rx={5} fill="#2563eb" stroke="#fff" strokeWidth={3} className="cursor-nwse-resize" onPointerDown={(e)=>beginItem(e,selected,"resize")}/></g>})():null
   const tabs:[Tab,string,ReactNode][]=[["background","Fondos",<Palette size={14}/>],["2d","2D",<Shapes size={14}/>],["3d","3D",<Box size={14}/>],["graphs","Gráficos",<Grid3X3 size={14}/>],["media","Contenido",<ImageIcon size={14}/>]]
   const selectedChildren = selected ? childrenOf(selected.id).length : 0
@@ -1132,6 +1159,8 @@ export default function WhiteboardMathStudio() {
       {classMode?<div className="flex shrink-0 items-center gap-2 rounded-lg border bg-white p-1 text-xs"><span className="px-2">Presentación: objetos protegidos contra arrastre</span>{selected?.kind==="math"&&scienceDefinition(selected.model.type)?.animation&&<button onClick={()=>runMathDemo()} className={`${button} bg-indigo-600 text-white`}>Animar</button>}{mathDemo&&<><button onClick={()=>demoPlaying?pauseMathDemo():runMathDemo(true)} className={button}>{demoPlaying?"Pausar":"Continuar / repetir"}</button><button onClick={stopMathDemo} className={button}>Restablecer</button></>}</div>:<div data-whiteboard-toolbar="compact" className="flex shrink-0 items-center gap-1 overflow-x-auto whitespace-nowrap rounded-lg border bg-white px-1 py-0.5">
         <button aria-expanded={panelOpen} onClick={()=>{if(!panelOpen){sideTrail.current=[];setSideSection("menu")}setPanelOpen(v=>!v)}} className={`${button} shrink-0 border ${panelOpen?"bg-blue-50 text-blue-700":""}`}><Layers size={16}/>Panel</button>
         {([["select","Mover",<MousePointer2 size={16}/>],["pen","Lápiz",<Brush size={16}/>],["smart","Inteligente",<Sparkles size={16}/>],["formula","Fórmula",<Type size={16}/>],["marker","Resaltar",<Highlighter size={16}/>],["eraser","Borrar",<Eraser size={16}/>],["sketch","Boceto",<Shapes size={16}/>]] as [Tool,string,ReactNode][]).map(([key,label,icon])=><button key={key} title={label} aria-label={label} type="button" aria-pressed={tool===key} onClick={()=>{if(busy())return;smartIds.current={pageId:"",ids:[]};setTool(key);if(key==="formula"){formulaIds.current={pageId:page.id,ids:[]};openSide("formula");setFormulaStatus("Escribe una fórmula y pulsa Reconocer.")}else if(key==="sketch"){openSide("notebook")}}} className={`${button} shrink-0 px-2 ${tool===key?"bg-blue-600 text-white":"text-slate-700"}`}>{icon}<span className="hidden xl:inline">{label}</span></button>)}
+        {tool==="eraser"&&<label className="flex shrink-0 items-center gap-1 px-1 text-xs">Goma<select aria-label="Tamaño de la goma" value={eraserRadius} disabled={!!eraserGesture.current} onChange={e=>{if(!busy())setEraserRadius(Number(e.target.value))}} className="rounded-md border bg-white px-1 py-1"><option value={12}>Pequeña</option><option value={24}>Mediana</option><option value={40}>Grande</option></select></label>}
+        {eraserWarning&&<span role="status" className="shrink-0 text-xs text-rose-700">{eraserWarning}</span>}
         <button aria-label="Estilo del trazo" title="Estilo del trazo" onClick={()=>toggleSide("style")} className={`${button} shrink-0 px-2 border`}><Palette size={15}/><span className="h-3 w-3 rounded-full border" style={{background:color}}/><ChevronDown size={12}/></button>
         <button onClick={()=>toggleSide("insert")} className={`${button} shrink-0 border`}><Plus size={15}/>Insertar</button>
         <button title="Diseño de página" aria-label="Diseño de página" onClick={()=>toggleSide("page")} className={`${button} shrink-0 px-2`}><Grid3X3 size={16}/></button>
@@ -1254,7 +1283,8 @@ export default function WhiteboardMathStudio() {
             <label className="flex items-center gap-2"><input type="checkbox" checked={directTouch} disabled={contactCount>0} onChange={e=>{if(!busy())setDirectTouch(e.target.checked)}}/>Tacto directo sobre objetos</label>
             <span className="text-slate-500">{hardwareContacts?`Dispositivo: ${hardwareContacts} contactos declarados`:"Capacidad táctil no declarada"} · {contactCount}/{contactLimit}</span>
           </div>}
-          <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-auto bg-slate-100 p-2"><div className="mx-auto shadow-sm" style={{width:W*zoom,minWidth:W*zoom}}><svg data-whiteboard-canvas="true" ref={svgRef} viewBox={`0 0 ${W} ${page.canvasHeight}`} width={W*zoom} height={page.canvasHeight*zoom} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp} className={`block touch-none select-none ${tool==="eraser"?"cursor-cell":tool==="select"?"cursor-default":"cursor-crosshair"}`}><BackgroundLayer background={background} height={page.canvasHeight}/>{topItems.map((item)=>renderItem(item))}{strokes.map((s)=><polyline key={s.id} data-whiteboard-stroke={s.id} points={s.points.map((p)=>`${p.x},${p.y}`).join(" ")} fill="none" stroke={s.color} strokeWidth={s.width} strokeOpacity={s.opacity} strokeLinecap="round" strokeLinejoin="round" pointerEvents="none"/>)}{selectionOverlay}
+          <div ref={scrollRef} className="relative min-h-0 flex-1 overflow-auto bg-slate-100 p-2"><div className="mx-auto shadow-sm" style={{width:W*zoom,minWidth:W*zoom}}><svg data-whiteboard-canvas="true" ref={svgRef} viewBox={`0 0 ${W} ${page.canvasHeight}`} width={W*zoom} height={page.canvasHeight*zoom} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerUp} onLostPointerCapture={pointerUp} onPointerLeave={()=>{if(!eraserGesture.current)setEraserCursor(null)}} className={`block touch-none select-none ${tool==="eraser"?"cursor-none":tool==="select"?"cursor-default":"cursor-crosshair"}`}><BackgroundLayer background={background} height={page.canvasHeight}/>{topItems.map((item)=>renderItem(item))}{strokes.map((s)=><polyline key={s.id} data-whiteboard-stroke={s.id} points={s.points.map((p)=>`${p.x},${p.y}`).join(" ")} fill="none" stroke={s.color} strokeWidth={s.width} strokeOpacity={s.opacity} strokeLinecap="round" strokeLinejoin="round" pointerEvents="none"/>)}{selectionOverlay}
+            {tool==="eraser"&&eraserCursor&&!classMode&&<g data-selection="true" data-eraser-cursor="true" pointerEvents="none"><circle cx={eraserCursor.x} cy={eraserCursor.y} r={eraserRadius} fill="none" stroke="#0f172a" strokeWidth={2.5}/><circle cx={eraserCursor.x} cy={eraserCursor.y} r={eraserRadius} fill="none" stroke="#ffffff" strokeWidth={1.2} strokeDasharray="4 3"/></g>}
             {tool === "sketch" && sketchBox?.pageId === page.id && <rect data-selection="true"
               {...sketchBox.bounds} fill="#6366f1" fillOpacity={.12} stroke="#4f46e5" strokeWidth={2}
               strokeDasharray="8 5" pointerEvents="none" />}
