@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, FlaskConical, ShieldCheck, WifiOff } from "lucide-react";
+import { createClient as createServerClient } from "@/lib/supabase/server";
+import { ArrowLeft, FlaskConical, ShieldCheck, Terminal, WifiOff } from "lucide-react";
 import LiteRTPrewarm from "@/components/admin/LiteRTPrewarm";
 import ModelLabWorkspace from "@/components/admin/ModelLabWorkspace";
 import styles from "./model-lab.module.css";
@@ -14,8 +15,29 @@ function getBuildFingerprint() {
   return { commit, branch, environment };
 }
 
-export default function AdminModelLabPage() {
+async function getDellTerminalUrl(): Promise<string | null> {
+  const configured = process.env.EDUAI_DELL_TERMINAL_URL?.trim();
+  const ownerId = process.env.EDUAI_DELL_TERMINAL_OWNER_ID?.trim();
+  if (!configured || !ownerId) return null;
+  try {
+    const url = new URL(configured);
+    if (url.protocol !== "https:" || !url.hostname.endsWith(".ts.net") ||
+        url.port !== "9443" || url.username || url.password ||
+        url.pathname !== "/" || url.search || url.hash) return null;
+    const supabase = await createServerClient();
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user?.email || user.id !== ownerId) return null;
+    const { data, error } = await supabase.from("admin_emails")
+      .select("email").eq("email", user.email).maybeSingle();
+    return !error && data ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export default async function AdminModelLabPage() {
   const build = getBuildFingerprint();
+  const dellTerminalUrl = await getDellTerminalUrl();
   return (
     <main className={styles.darkLab + " flex min-h-[100dvh] flex-col px-3 py-3 text-white sm:px-5 lg:h-[calc(100dvh-4rem)] lg:min-h-0 lg:overflow-hidden"}>
       <LiteRTPrewarm />
@@ -31,6 +53,11 @@ export default function AdminModelLabPage() {
             <p className="mt-1 text-xs text-slate-400">Modelos, entrenamiento y rendimiento organizados por sección.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            {dellTerminalUrl && (
+              <a href={dellTerminalUrl} target="_blank" rel="noopener noreferrer" title="Requiere Tailscale y autenticación independiente en Debian" className="inline-flex items-center gap-2 rounded-xl border border-violet-400/30 bg-violet-950/30 px-3 py-2 text-xs font-bold text-violet-100 hover:bg-violet-950/50">
+                <Terminal className="h-4 w-4" /> Dell Terminal
+              </a>
+            )}
             <Link href="/local-ai/offline" className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/15 bg-emerald-950/20 px-3 py-2 text-xs font-bold text-emerald-100 hover:bg-emerald-950/30">
               <WifiOff className="h-4 w-4" /> Local offline
             </Link>
