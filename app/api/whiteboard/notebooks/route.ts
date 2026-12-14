@@ -50,21 +50,23 @@ async function upsertNotebook(supabase: Awaited<ReturnType<typeof createClient>>
   if(error)throw new Error("No fue posible sincronizar el cuaderno. La copia local se conserva.")
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: "Debes iniciar sesión." }, { status: 401, headers: NO_CACHE })
 
-    const { data, error } = await supabase
+    const params=new URL(request.url).searchParams,classes=params.get("folder")==="classes",offset=Math.max(0,Math.min(100000,Math.floor(Number(params.get("offset"))||0)))
+    const query = supabase
       .from("whiteboard_notebooks")
       .select("id,title,active_page_id,settings,created_at,updated_at,whiteboard_pages(id)")
       .eq("user_id", user.id)
       .order("updated_at", { ascending: false })
-      .limit(60)
+    const {data,error}=await (classes?query.eq("settings->>folder","Clases EduAI").range(offset,offset+59):query.limit(60))
     if (error) throw error
 
     return NextResponse.json({
+      hasMore:classes&&(data||[]).length===60,
       notebooks: (data || []).map((item: any) => ({
         id: item.id,
         title: item.title,
