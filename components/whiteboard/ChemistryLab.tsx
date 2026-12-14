@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LabJournal } from "./LabJournal";
 import { LabTerminal } from "./LabTerminal";
-import { phet, type LabEvent } from "./lab-missions";
+import { phet, journal, type LabEvent } from "./lab-missions";
 import { readLabLog, appendLabEvent } from "./lab-link";
 import {
   bottles,
@@ -21,7 +21,7 @@ export default function ChemistryLab() {
     [warning, warn] = useState(""),
     [gpu, status] = useState("Preparando mesa…");
   const [recording,setRecording]=useState(false), [savedEvents,setSavedEvents]=useState<LabEvent[]>([]);
-  const recordingRef=useRef(false);
+  const recordingRef=useRef(false), runRef=useRef(""), eventsRef=useRef<LabEvent[]>([]);
   const [bench, set] = useState(initialBench),
     [tool, pick] = useState(-1);
   const live = useRef(bench);
@@ -36,7 +36,8 @@ export default function ChemistryLab() {
     const log = readLabLog();
     if (log) {
       book.current = log.id;
-      setEvents(log.events.filter(e=>!e.simulation));
+      eventsRef.current=log.events.filter(e=>!e.simulation);
+      setEvents(eventsRef.current);
       setSavedEvents(log.events);
     } else
       warn(
@@ -67,14 +68,16 @@ export default function ChemistryLab() {
       view.current = null;
     };
   }, []);
-  function toggleRecording(enabled:boolean){recordingRef.current=enabled;setRecording(enabled)}
+  function toggleRecording(enabled:boolean){if(enabled&&!recordingRef.current)runRef.current=crypto.randomUUID();if(!enabled)runRef.current="";recordingRef.current=enabled;setRecording(enabled)}
   function record(e: LabEvent) {
-    setEvents((prev) => [...prev, e]);
+    const prior=recordingRef.current&&!["mesa","apunte","incidente"].includes(e.key)?journal(eventsRef.current).records[e.id]:undefined;
+    const stored:LabEvent=recordingRef.current?{...e,run:runRef.current,...(prior?{prior}:{})}:e;
+    eventsRef.current=[...eventsRef.current,stored];setEvents(eventsRef.current);
     if (!recordingRef.current) return;
-    setSavedEvents(prev=>[...prev,e]);
+    setSavedEvents(prev=>[...prev,stored]);
     if (book.current)
       try {
-        appendLabEvent(book.current, e);
+        appendLabEvent(book.current, stored);
       } catch {
         warn(
           "No se pudo guardar en el cuaderno activo. Copia tus notas antes de salir.",
@@ -159,7 +162,7 @@ export default function ChemistryLab() {
  `}</style>
       <header>
         <h1>⚗ Terminal de química</h1>
-        <button className="primary" onClick={() => setGuided(true)}>
+        <button className="primary" onClick={() => {toggleRecording(false);setGuided(true)}}>
           Misiones guiadas · 7
         </button>
         <a href={phet} target="_blank" rel="noopener noreferrer">
@@ -191,6 +194,7 @@ export default function ChemistryLab() {
                 pick(-1);
                 view.current?.update(b, -1, -1, false);
                 log("mesa", "Mesa reiniciada");
+                toggleRecording(false);
               }}
             >
               Reiniciar mesa
@@ -343,7 +347,7 @@ export default function ChemistryLab() {
           onRecordingChange={toggleRecording}
           open
           record={record}
-          close={() => setGuided(false)}
+          close={() => {toggleRecording(false);setGuided(false)}}
         />
       )}
     </main>

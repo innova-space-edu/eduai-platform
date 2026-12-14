@@ -11,7 +11,7 @@ export function groupJournal(events:LabEvent[]){
  rows.forEach((row,index)=>{
   const event=ordered[ordered.length-index-1], def=event.simulation?scienceDefinition(event.simulation):undefined
   const date=new Date(row.at).toLocaleDateString("sv-SE",{timeZone:"America/Santiago"})
-  const key=[date,event.simulation||row.title,event.run||row.attempt,row.archive].join("|")
+  const key=[date,event.simulation||row.title,event.run||"",row.attempt,row.archive].join("|")
   let group=groups.get(key)
   if(!group){const mission=event.simulation||row.title==="Mesa libre"?undefined:journalMission(row.id,row.archive),guide=def?experimentGuide(def):undefined
    group={key,date,title:def?.label||row.title,subject:def?.subject||"Química",goal:guide?.question||mission?.goal||"Explorar y observar los cambios de la mesa libre.",procedure:guide?.procedure||mission?.steps.map(step=>step[1]).join("\n")||"Exploración libre.",variables:guide?.variables||"",expected:mission?.result||"",simulation:def?.kind,missionId:mission?row.id:undefined,rows:[]}

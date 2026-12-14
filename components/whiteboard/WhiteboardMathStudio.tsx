@@ -41,7 +41,7 @@ import { center, edgeCount, extrudePolygon, getPolyhedron, solidFaces } from "./
 
 import {
   ArrowLeft, BookOpen, Box, Brush, Camera, ChevronDown, ChevronLeft, ChevronRight, ChevronUp,
-  Cloud, CloudOff, Copy, Download, Eraser, Expand, FileJson, FileText, Grid3X3, Highlighter, HelpCircle,
+  Copy, Download, Eraser, Expand, FileJson, FileText, Grid3X3, Highlighter, HelpCircle,
   Image as ImageIcon, Layers, LoaderCircle, Minimize2, MousePointer2, Palette, Plus, Redo2,
   RotateCw, Save, Settings, Shapes, Sparkles, Square, Trash2, Type, Undo2, Upload, X,
 } from "lucide-react"

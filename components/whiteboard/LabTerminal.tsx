@@ -1421,6 +1421,7 @@ export function LabTerminal({
               id="labpick"
               value={id}
               onChange={(e) => {
+                onRecordingChange(false);
                 choose(+e.target.value);
                 setZoom(false);
               }}

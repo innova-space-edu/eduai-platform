@@ -1218,3 +1218,13 @@ assert(simulationRecordText(journalModel).length>0)
 assert(!toolCategories.some(t=>["practice","style","properties"].includes(t.key)))
 for(const term of ["Variable independiente","Cartografía","Algoritmo","Estequiometría","Metacognición"])assert(findConcepts("",term).some(t=>t.title===term),term)
 console.log("[organized-lab-journal] event validation, date/run grouping, coalescing, contrast, glossary and menu checks")
+
+const guidedRecording:LabEvent[]=[
+ {v:2,id:0,key:"Gafas",at:journalBase,run:"guided-1",prior:{step:1,tries:2}},
+ {v:2,id:6,key:"mesa",text:"Primera experiencia",at:journalBase+1,run:"free-1"},
+ {v:2,id:6,key:"mesa",text:"Segunda experiencia",at:journalBase+2,run:"free-2"}
+]
+assert.deepEqual(parseLabEvents(guidedRecording),guidedRecording)
+assert.equal(groupJournal(guidedRecording).length,3)
+assert.equal(chemistryJournal(parseLabEvents(guidedRecording)).rows.find(r=>r.id===0)?.attempt,2)
+assert.equal(parseLabEvents([{...guidedRecording[0],prior:{step:1000000,tries:-1}}])[0].prior,undefined)

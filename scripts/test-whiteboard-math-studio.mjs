@@ -166,3 +166,6 @@ console.log(`EduAI Digital Whiteboard: OK (${requiredFiles.length} archivos y co
 
 check(page.includes('"/pizarra-interactiva/bitacora?notebook="')&&page.includes("openJournal"),"La bitácora debe tener una página independiente y guardar antes de navegar")
 check(page.includes("recordSimulation")&&page.includes("appendSimulationChanges"),"Falta registro voluntario de simulaciones")
+
+const chemLab=read("components/whiteboard/ChemistryLab.tsx")
+check(chemLab.includes("if (!recordingRef.current) return;")&&chemLab.includes("appendLabEvent(book.current, stored)"),"Las prácticas sin consentimiento no deben persistir eventos")
