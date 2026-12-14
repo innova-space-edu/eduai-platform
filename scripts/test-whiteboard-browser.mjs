@@ -146,11 +146,12 @@ import React from "react";
 import {createRoot} from "react-dom/client";
 import Studio from "./components/whiteboard/WhiteboardMathStudio";
 const storage=new Map();
+storage.set("eduai-whiteboard-guide-v1:class-fixture-owner","seen");
 const shape=(id,x)=>({id,kind:"shape",shape:"polygon",x,y:100,width:180,height:180,opacity:1,rotationX:0,rotationY:0,rotationZ:0,sketchPoints:[{x:.2,y:.8},{x:.5,y:.2},{x:.8,y:.8}]});
 storage.set("eduai-digital-whiteboard-current-v4",JSON.stringify({id:"test",activePageId:"page",pages:[{id:"page",blocks:[shape("one",100),shape("two",450)],strokes:[],canvasHeight:1050}]}));
 Object.defineProperty(window,"localStorage",{configurable:true,value:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)}});
 Object.defineProperty(navigator,"maxTouchPoints",{configurable:true,value:40});
-window.fetch=async()=>new Response(JSON.stringify({notebooks:[]}),{status:200,headers:{"Content-Type":"application/json"}});
+window.fetch=async(_url,init)=>{if(init?.method==="POST"&&init.body)window.__lastNotebook=JSON.parse(init.body).notebook;return new Response(JSON.stringify({notebooks:[]}),{status:200,headers:{"Content-Type":"application/json"}})};
 const captures=new WeakMap();
 SVGElement.prototype.setPointerCapture=function(id){let ids=captures.get(this);if(!ids)captures.set(this,ids=new Set());ids.add(id)};
 SVGElement.prototype.hasPointerCapture=function(id){return captures.get(this)?.has(id)||false};
@@ -163,7 +164,7 @@ const multitouchBundle=await build({
  loader:{".css":"empty"},
  plugins:[{name:"studio-test-stubs",setup(b){
   b.onResolve({filter:/^(next\/navigation|@\/lib\/supabase\/client)$/},a=>({path:a.path,namespace:"studio-stub"}));
-  b.onLoad({filter:/.*/,namespace:"studio-stub"},a=>({loader:"js",contents:a.path==="next/navigation"?"export const useRouter=()=>({back(){}})":"export const createClient=()=>({auth:{getUser:async()=>({data:{user:null}})}})"}));
+  b.onLoad({filter:/.*/,namespace:"studio-stub"},a=>({loader:"js",contents:a.path==="next/navigation"?"export const useRouter=()=>({back(){}})":"export const createClient=()=>({auth:{getUser:async()=>({data:{user:{id:\"class-fixture-owner\"}}})},from:()=>{const plan={\"id\":\"fixture-planning\",\"title\":\"Sistemas\",\"nivel\":\"media\",\"curso\":\"1° medio A\",\"asignatura\":\"Matemática\",\"content\":\"# Planificación docente\\n\\n## Indicadores de evaluación o progreso\\n\\n| OA | Indicador pedagógico propuesto |\\n| --- | --- |\\n| OA1 | Explica un concepto |\\n\\n## Objetivo de clase\\n\\nComprender sistemas.\\n\\n| Etapa | Tiempo | Actividad |\\n| --- | --- | --- |\\n| Introducción | 10 min | Activar conocimientos |\\n| Desarrollo | 25 min | Resolver sistemas |\\n| Finalización | 10 min | Revisar |\\n\\n## Ticket de entrada\\n\\n¿Qué recuerdas de la clase anterior?\\n\\n## Adaptación NEE\\n\\nApoyo visual.\",\"planning_json\":{\"sessionDates\":[\"2026-12-14\"]}};const query={select:()=>query,eq:()=>query,order:()=>query,limit:async()=>({data:[plan],error:null}),maybeSingle:async()=>({data:plan,error:null})};return query}})"}));
  }}]
 });
 const multiBrowser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true});
@@ -263,6 +264,36 @@ try{
  await waitCount(0);
  const width=await p.$eval(one+' > rect',e=>Number(e.getAttribute("width")));
  assert(Math.abs(width-360)<2);
+ // The guided-class flow uses the same mounted production studio and its autosave.
+ const clickText=async(text)=>{await p.waitForFunction(t=>Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()===t&&!e.disabled),{},text);await p.evaluate(t=>Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()===t&&!e.disabled).click(),text)};
+ await clickText("Modo clase");
+ await p.waitForSelector('select[aria-label="Seleccionar planificación"] option[value="fixture-planning"]');
+ await p.select('select[aria-label="Seleccionar planificación"]',"fixture-planning");
+ await clickText("Abrir cuaderno de clase");
+ await p.waitForSelector('[data-class-stage="ticket-entrada"]');
+ assert((await p.$eval('[data-class-stage]',el=>el.textContent)).includes("¿Qué recuerdas de la clase anterior?"));
+ await clickText("Editar actividad");
+ await p.type('textarea[aria-label="Respuesta preparada"]',"Una ecuación tiene incógnitas.");
+ await clickText("Cerrar edición");
+ assert(!(await p.$eval('[data-class-stage]',el=>el.textContent)).includes("Una ecuación tiene incógnitas."));
+ await clickText("Revelar respuesta");
+ await p.waitForFunction(()=>document.querySelector('[data-class-stage]').textContent.includes("Una ecuación tiene incógnitas."));
+ await p.click('button[aria-label="Iniciar cronómetro"]');
+ await p.waitForSelector('button[aria-label="Pausar cronómetro"]');
+ await p.click('button[aria-label="Pausar cronómetro"]');
+ await clickText("Completar y avanzar");
+ await p.waitForSelector('[data-class-stage="inicio"]');
+ assert(!(await p.$eval('[data-class-stage]',el=>el.textContent)).includes("Una ecuación tiene incógnitas."));
+ await clickText("Lápiz");
+ await dispatch([ev("pointerdown",1,30,450),ev("pointermove",1,100,450),ev("pointerup",1,100,450)]);
+ await waitCount(0);await waitStrokes(1);
+ await p.waitForFunction(()=>{const book=window.__lastNotebook,run=book?.pages?.[0]?.blocks?.find(b=>b.kind==="page-settings")?.classRun;return book?.folder==="Clases EduAI"&&run?.steps?.[0]?.completed===true&&run.steps[0].revealed===true&&run.steps[0].answer==="Una ecuación tiene incógnitas."&&book.pages[1]?.strokes?.length===1},{timeout:10000});
+ const persisted=await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")));
+ assert.equal(persisted.classRun.planningId,"fixture-planning");
+ assert.equal(persisted.classRun.course,"1° medio A");
+ assert.equal(persisted.pages.length,4);
+ assert.equal(persisted.classRun.steps.reduce((n,s)=>n+s.minutes,0),45);
+ console.log("[guided-class-browser] saved planning, hidden/revealed answer, separate timer, stage navigation, existing ink tools and autosave OK");
  assert.deepEqual(multiErrors,[]);
  console.log("[whiteboard-multitouch] studio mounted; 40 synthetic contacts, cap, batch undo/redo, cancellation, independent objects/vertices and pinch OK");
 }finally{await multiBrowser.close()}
