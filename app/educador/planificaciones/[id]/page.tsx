@@ -364,6 +364,7 @@ export default function SavedPlanningDetailPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
+              {item.nivel!=="parvularia"&&isCleanClassPlanning(item.content||"")&&<Link href={"/pizarra-interactiva?planning="+encodeURIComponent(item.id)} className="rounded-2xl border border-blue-200 bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700">Impartir en cuaderno</Link>}
               <button
                 onClick={handleExport}
                 disabled={exporting}
