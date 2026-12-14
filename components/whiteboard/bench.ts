@@ -152,3 +152,12 @@ export function perform(old: Bench, { kind, cup, index = 0 }: Action) {
         : ""),
   );
 }
+
+/** Restore only a structurally valid, bounded virtual bench from same-tab navigation. */
+export function readBench(value:unknown):Bench|null{
+ if(!value||typeof value!=="object")return null
+ const b=value as Partial<Bench>
+ if(!Array.isArray(b.cups)||b.cups.length!==2||!b.cups.every(c=>c&&Array.isArray(c.ml)&&c.ml.length===4&&c.ml.every(v=>typeof v==="number"&&Number.isFinite(v)&&v>=-1e-8&&v<=250.00001)&&volume(c)<=250.00001&&typeof c.dirty==="boolean"&&typeof c.stored==="boolean"))return null
+ if(![5,10,25,50,100].includes(b.dose??0)||!(b.selected===0||b.selected===1)||typeof b.tare!=="number"||!Number.isFinite(b.tare)||b.tare<0||b.tare>331||typeof b.reading!=="string"||typeof b.incident!=="boolean")return null
+ return {cups:b.cups.map(c=>({ml:c.ml.map(v=>Math.max(0,v)),dirty:c.dirty,stored:c.stored})),dose:b.dose!,selected:b.selected,tare:b.tare,reading:b.reading.slice(0,700),incident:b.incident}
+}

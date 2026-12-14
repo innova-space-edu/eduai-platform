@@ -164,7 +164,9 @@ if (failures.length) {
 
 console.log(`EduAI Digital Whiteboard: OK (${requiredFiles.length} archivos y controles críticos validados)`)
 
-check(page.includes('"/pizarra-interactiva/bitacora?notebook="')&&page.includes("openJournal"),"La bitácora debe tener una página independiente y guardar antes de navegar")
+check(page.includes("journalHref(currentView)")&&page.includes("openSavedRoute")&&page.includes("wireNotebook(snapshot)"),"La bitácora debe guardar antes de navegar con el contexto del cuaderno")
+check(!page.includes("router.back()")&&page.includes('replaceDestination("/dashboard")'),"Volver debe tener destino explícito y no reabrir el laboratorio por historial")
+check(page.includes("chemistryHref(currentView)")&&page.includes("resolveNotebookView(requested,restored)"),"El laboratorio debe conservar el cuaderno, página y modo solicitados")
 check(page.includes("recordSimulation")&&page.includes("appendSimulationChanges"),"Falta registro voluntario de simulaciones")
 
 const chemLab=read("components/whiteboard/ChemistryLab.tsx")

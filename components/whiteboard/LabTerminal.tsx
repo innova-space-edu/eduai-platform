@@ -1401,7 +1401,7 @@ export function LabTerminal({
       }}
       onKeyDown={(e) => {
         e.stopPropagation();
-        if (e.key === "Escape") close();
+        if (e.key === "Escape") {e.preventDefault();close();}
       }}
     >
       {open && (

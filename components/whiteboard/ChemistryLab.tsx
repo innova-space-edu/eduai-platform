@@ -2,12 +2,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { LabJournal } from "./LabJournal";
 import { LabTerminal } from "./LabTerminal";
-import { phet, journal, missions, FIRE_DRILL_ID, type LabEvent } from "./lab-missions";
+import { phet, journal, missions, FIRE_DRILL_ID, readEvents, type LabEvent } from "./lab-missions";
 import { readLabLog, appendLabEvent } from "./lab-link";
+import {readNotebookView,notebookHref,journalHref,replaceDestination,type NotebookView} from "./notebook-navigation";
 import {
   bottles,
   locations,
   initialBench,
+  readBench,
   perform,
   volume,
   type Action,
@@ -24,6 +26,8 @@ export default function ChemistryLab() {
   const recordingRef=useRef(false), runRef=useRef(""), eventsRef=useRef<LabEvent[]>([]);
   const [bench, set] = useState(initialBench),
     [tool, pick] = useState(-1);
+  const [returnView,setReturnView]=useState<NotebookView>({book:"",page:"",mode:"notebook",locked:false});
+  const [navigationReady,setNavigationReady]=useState(false);
   const live = useRef(bench);
   useEffect(() => {
     live.current = bench;
@@ -33,7 +37,10 @@ export default function ChemistryLab() {
     book = useRef(""),
     handler = useRef<(f: number, t: number) => void>(() => {});
   useEffect(() => {
-    const log = readLabLog();
+    const requested=readNotebookView(window.location.search);
+    const log = readLabLog(requested.book||undefined);
+    const origin={...requested,book:requested.book||log?.id||""};
+    setReturnView(origin);
     if (log) {
       book.current = log.id;
       eventsRef.current=log.events.filter(e=>!e.simulation);
@@ -43,6 +50,15 @@ export default function ChemistryLab() {
       warn(
         "Práctica temporal. Abre la terminal desde un cuaderno para guardar tus registros.",
       );
+    if(new URLSearchParams(window.location.search).get("resume")==="1"){
+      try{
+        const key="eduai-lab-return-v1:"+origin.book+":"+origin.page+":"+origin.mode
+        const saved=JSON.parse(sessionStorage.getItem(key)||"null");sessionStorage.removeItem(key)
+        const previous=readBench(saved?.bench)
+        if(previous){live.current=previous;set(previous);pick(Number.isInteger(saved.tool)&&saved.tool>=-1&&saved.tool<bottles.length?saved.tool:-1);setNote(typeof saved.note==="string"?saved.note.slice(0,700):"");const recovered=readEvents(saved.events);if(recovered.length){eventsRef.current=recovered;setEvents(recovered)}}
+      }catch{}
+    }
+    setNavigationReady(true);
     let alive = true;
     function unavailable() {
       status("Vista ligera · WebGL no disponible");
@@ -137,7 +153,7 @@ export default function ChemistryLab() {
   const cup = bench.selected;
   const light = gpu.startsWith("Vista");
   return (
-    <main className="clab">
+    <main className="clab" data-navigation-ready={navigationReady?"true":"false"}>
       <style>{`
  .clab{background:#eef5f6;color:#153648;min-height:100dvh;font:15px/1.45 system-ui;padding-bottom:32px}
  .clab>header,.clab .line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -170,8 +186,8 @@ export default function ChemistryLab() {
           PhET ↗
         </a>
         <label className="flex items-center gap-2"><input type="checkbox" checked={recording} onChange={e=>toggleRecording(e.target.checked)}/> Activar bitácora</label>
-        <a href="/pizarra-interactiva/bitacora">Bitácoras</a>
-        <a href="/pizarra-interactiva">Volver al cuaderno</a>
+        <a href={journalHref(returnView,true)} onClick={e=>{e.preventDefault();if(!navigationReady)return;try{sessionStorage.setItem("eduai-lab-return-v1:"+returnView.book+":"+returnView.page+":"+returnView.mode,JSON.stringify({bench,tool,note,events:eventsRef.current}))}catch{warn("No se pudo conservar la mesa temporal. Revisa el almacenamiento del navegador.");return}window.location.assign(journalHref(returnView,true))}}>Bitácoras</a>
+        <a href={notebookHref(returnView)} onClick={e=>{e.preventDefault();if(navigationReady)replaceDestination(notebookHref(returnView))}}>{returnView.mode==="class"?"Volver a la clase":"Volver al cuaderno"}</a>
       </header>
       {warning && (
         <div role="alert" className="danger">

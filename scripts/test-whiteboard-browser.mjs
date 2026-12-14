@@ -3,6 +3,7 @@
 import assert from "node:assert/strict"
 import { createRequire } from "node:module"
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs"
+import {createServer} from "node:http"
 import { join } from "node:path"
 import { tmpdir } from "node:os"
 import puppeteer from "puppeteer-core"
@@ -380,3 +381,87 @@ try{
  assert.deepEqual(fireErrors,[]);
  console.log("[chemistry-fire-browser] actual animated incident, mandatory alert, quiz and eight guided missions OK");
 }finally{await fireBrowser.close()}
+
+
+// Real same-origin route transitions using the production pages and a local fixture account.
+const navSource=` 
+import React from "react";
+import {createRoot} from "react-dom/client";
+import Studio from "./components/whiteboard/WhiteboardMathStudio";
+import ChemistryLab from "./components/whiteboard/ChemistryLab";
+import JournalPage from "./app/pizarra-interactiva/bitacora/page";
+import ClassHistory from "./app/pizarra-interactiva/clases/page";
+import {manualClass,createClassRun} from "./components/whiteboard/class-session";
+const currentKey="eduai-digital-whiteboard-current-v4";
+if(!localStorage.getItem("eduai-navigation-initialized")){
+ const date=new Date().toISOString(),draft=manualClass();
+ draft.title="Navegación de prueba";draft.course="1° medio A";draft.subject="Química";
+ draft.steps[1].body="Desarrollo conservado";
+ const ids=["p1","p2","p3"],run=createClassRun(draft,"class-fixture-owner",ids,date);
+ const book={id:"class-fixture",title:"Clase de prueba",folder:"Clases EduAI",classRun:run,activePageId:"p2",createdAt:date,updatedAt:date,pages:ids.map((id,i)=>({id,title:draft.steps[i].title,blocks:[{id:"settings-"+i,kind:"page-settings",background:"grid",createdAt:date}],strokes:i===1?[{id:"kept-stroke",points:[{x:80,y:80},{x:140,y:90}],color:"#2563eb",width:4,opacity:1}]:[],canvasHeight:1050,createdAt:date,updatedAt:date}))};
+ localStorage.setItem(currentKey,JSON.stringify(book));localStorage.setItem("eduai-whiteboard-guide-v1:class-fixture-owner","seen");localStorage.setItem("eduai-navigation-initialized","1");
+}
+const response=(value,status=200)=>new Response(JSON.stringify(value),{status,headers:{"Content-Type":"application/json"}});
+window.fetch=async(input,init)=>{
+ const url=new URL(String(input),location.origin),book=JSON.parse(localStorage.getItem(currentKey));
+ if(url.pathname==="/api/whiteboard/notebooks"){
+  if(init?.method==="POST")return response({ok:true});
+  return response({notebooks:[{id:book.id,title:book.title,folder:book.folder,updatedAt:book.updatedAt,createdAt:book.createdAt,pageCount:book.pages.length}],hasMore:false});
+ }
+ if(url.pathname==="/api/whiteboard/notebooks/"+book.id)return response({notebook:book});
+ return response({error:"No encontrado"},404);
+};
+const path=location.pathname;
+createRoot(document.getElementById("root")).render(path==="/terminal-quimica"?<ChemistryLab/>:path==="/pizarra-interactiva/bitacora"?<JournalPage/>:path==="/pizarra-interactiva/clases"?<ClassHistory/>:path==="/dashboard"?<h1>Panel EDUAI</h1>:<Studio/>);
+`;
+const navBundle=await build({
+ stdin:{contents:navSource,loader:"tsx",resolveDir:process.cwd(),sourcefile:"whiteboard-navigation-fixture.tsx"},
+ bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},
+ loader:{".css":"empty"},
+ plugins:[{name:"navigation-stubs",setup(b){
+  b.onResolve({filter:/^@\/lib\/supabase\/client$/},a=>({path:a.path,namespace:"nav-stub"}));
+  b.onResolve({filter:/^\.\/LabScene$/},a=>({path:a.path,namespace:"nav-stub"}));
+  b.onLoad({filter:/.*/,namespace:"nav-stub"},a=>({loader:"js",contents:a.path==="./LabScene"?"export const scene=()=>({update(){},reset(){},dispose(){}})":"export const createClient=()=>({auth:{getUser:async()=>({data:{user:{id:'class-fixture-owner'}}})}})"}));
+ }}]
+});
+const navServer=createServer((req,res)=>{
+ if(req.url==="/fixture.js"){res.writeHead(200,{"Content-Type":"application/javascript"});res.end(navBundle.outputFiles[0].text);return}
+ if(req.url==="/fixture.css"){res.writeHead(200,{"Content-Type":"text/css"});res.end(readFileSync(join(process.cwd(),"components/whiteboard/class-workspace.css"),"utf8"));return}
+ res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});
+ res.end('<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="/fixture.css"></head><body><div id="root"></div><script src="/fixture.js"></script></body></html>');
+});
+await new Promise(resolve=>navServer.listen(0,"127.0.0.1",resolve));
+const navBrowser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true});
+try{
+ const p=await navBrowser.newPage(),navErrors=[];
+ p.on("pageerror",e=>navErrors.push(String(e)));
+ await p.setViewport({width:1440,height:1000});
+ const origin="http://127.0.0.1:"+navServer.address().port;
+ const click=async(t)=>{await p.waitForFunction(t=>Array.from(document.querySelectorAll("button,a")).some(e=>e.textContent.trim()===t&&!e.disabled),{},t);await p.evaluate(t=>Array.from(document.querySelectorAll("button,a")).find(e=>e.textContent.trim()===t&&!e.disabled).click(),t)};
+ const go=async(label,path)=>{await Promise.all([p.waitForNavigation({waitUntil:"load"}),click(label)]);assert.equal(new URL(p.url()).pathname,path)};
+ const checkView=(mode,locked=false)=>{const u=new URL(p.url());assert.equal(u.searchParams.get("book"),"class-fixture");assert.equal(u.searchParams.get("page"),"p2");assert.equal(u.searchParams.get("mode"),mode);assert.equal(u.searchParams.get("locked")==="1",locked)};
+ const labReady=()=>p.waitForSelector('[data-navigation-ready="true"]');
+ await p.goto(origin+"/pizarra-interactiva?book=class-fixture&page=p2&mode=notebook");
+ await p.waitForSelector('[data-whiteboard-stroke="kept-stroke"]');
+ assert.equal(await p.$('[data-class-shell]'),null);
+ await go("⚗ Terminal de química","/terminal-quimica");await labReady();checkView("notebook");
+ await click("Agua");await click("Vaso A · 0 mL");
+ await p.waitForFunction(()=>Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()==="Vaso A · 25 mL"));
+ await go("Bitácoras","/pizarra-interactiva/bitacora");
+ await go("Volver al laboratorio","/terminal-quimica");await labReady();checkView("notebook");
+ await p.waitForFunction(()=>Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()==="Vaso A · 25 mL"));
+ await go("Volver al cuaderno","/pizarra-interactiva");await p.waitForSelector('[data-whiteboard-stroke="kept-stroke"]');checkView("notebook");assert.equal(await p.$('[data-class-shell]'),null);
+ await click("Modo clase");await p.waitForSelector('[data-class-stage="desarrollo"]');
+ await click("Modo presentación");await p.waitForFunction(()=>new URLSearchParams(location.search).get("locked")==="1");
+ await go("⚗ Terminal de química","/terminal-quimica");await labReady();checkView("class",true);
+ await go("Volver a la clase","/pizarra-interactiva");await p.waitForSelector('[data-class-stage="desarrollo"]');checkView("class",true);
+ await go("Bitácoras","/pizarra-interactiva/bitacora");await go("Volver al cuaderno","/pizarra-interactiva");await p.waitForSelector('[data-class-stage="desarrollo"]');checkView("class",true);
+ await go("Historial de clases","/pizarra-interactiva/clases");await go("Volver al cuaderno","/pizarra-interactiva");await p.waitForSelector('[data-class-stage="desarrollo"]');checkView("class",true);
+ await p.goto(origin+"/pizarra-interactiva?book=missing-book&mode=notebook");
+ await p.waitForFunction(()=>document.body.textContent.includes("No se pudo abrir el cuaderno"));
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")).id),"class-fixture");
+ await go("Abrir cuaderno actual","/pizarra-interactiva");await p.waitForSelector('[data-whiteboard-stroke="kept-stroke"]');assert.equal(await p.$('[data-class-shell]'),null);
+ await Promise.all([p.waitForNavigation({waitUntil:"load"}),p.click('button[aria-label="Volver al panel de EDUAI"]')]);assert.equal(new URL(p.url()).pathname,"/dashboard");
+ assert.deepEqual(navErrors,[]);
+ console.log("[whiteboard-navigation-browser] real route round trips, exact mode/page, journal bench recovery, missing notebook safety, dashboard exit OK");
+}finally{await navBrowser.close();await new Promise(resolve=>navServer.close(resolve))}
