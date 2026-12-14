@@ -2,7 +2,7 @@
 // Uses Chromium/Puppeteer already present in EDUAI and the esbuild dependency of tsx.
 import assert from "node:assert/strict"
 import { createRequire } from "node:module"
-import { existsSync, mkdirSync, writeFileSync } from "node:fs"
+import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { tmpdir } from "node:os"
 import puppeteer from "puppeteer-core"
@@ -271,6 +271,22 @@ try{
  await p.select('select[aria-label="Seleccionar planificación"]',"fixture-planning");
  await clickText("Abrir cuaderno de clase");
  await p.waitForSelector('[data-class-stage="ticket-entrada"]');
+ // Apply the real scoped stylesheet in this isolated component fixture (Tailwind is not bundled by esbuild here).
+ await p.addStyleTag({content:readFileSync(join(process.cwd(),"components/whiteboard/class-workspace.css"),"utf8")});
+ await p.waitForSelector('[data-class-agenda="true"]');await p.waitForSelector('[data-class-utilities="true"]');
+ const desktop=await p.evaluate(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();const a=rect('[data-class-left-panel]'),b=rect('[data-class-canvas-panel]'),c=rect('[data-class-right-panel]');return {left:a.width,canvas:b.width,right:c.width,ordered:a.right<=b.left&&b.right<=c.left,grid:getComputedStyle(document.querySelector('[data-class-grid]')).gridTemplateColumns}});
+ assert(desktop.ordered&&desktop.canvas>desktop.left&&desktop.canvas>desktop.right,JSON.stringify(desktop));
+ assert.equal(await p.$eval('[data-class-templates] button',els=>els.length),5);
+ assert.equal(await p.$eval('[data-class-timer]',els=>els.length),1);
+ await p.click('button[aria-label="Registrar participación"]');
+ await p.waitForFunction(()=>document.querySelector('.edu-class-participation strong')?.textContent==='1');
+ await p.click('button[aria-label="Restar participación"]');
+ await p.waitForFunction(()=>document.querySelector('.edu-class-participation strong')?.textContent==='0');
+ await p.click('button[aria-label="Cerrar herramientas de clase"]');
+ await p.waitForFunction(()=>!document.querySelector('[data-class-right-panel]'));
+ await p.click('button[aria-label="Mostrar u ocultar temporizador y participación"]');
+ await p.waitForSelector('[data-class-right-panel]');
+ console.log('[guided-class-layout] desktop three columns, five functional templates, single timer and participation controls OK');
  assert((await p.$eval('[data-class-stage]',el=>el.textContent)).includes("¿Qué recuerdas de la clase anterior?"));
  await clickText("Editar actividad");
  await p.type('textarea[aria-label="Respuesta preparada"]',"Una ecuación tiene incógnitas.");
@@ -293,6 +309,18 @@ try{
  assert.equal(persisted.classRun.course,"1° medio A");
  assert.equal(persisted.pages.length,4);
  assert.equal(persisted.classRun.steps.reduce((n,s)=>n+s.minutes,0),45);
+ // A compact viewport keeps the canvas primary; toggling either side panel does not stack content.
+ await p.setViewport({width:390,height:844});
+ await p.waitForFunction(()=>getComputedStyle(document.querySelector("[data-class-right-panel]")).position==="absolute");
+ await p.click('button[aria-label="Mostrar u ocultar temporizador y participación"]');
+ await p.waitForFunction(()=>!document.querySelector("[data-class-right-panel]"));
+ await p.click('button[aria-label="Mostrar u ocultar panel de clase"]');
+ await p.waitForSelector("[data-class-left-panel]");
+ const mobile=await p.evaluate(()=>{const a=document.querySelector("[data-class-left-panel]"),b=document.querySelector("[data-class-canvas-panel]");return {drawer:getComputedStyle(a).position,canvas:b.getBoundingClientRect().width,viewport:window.innerWidth}});
+ assert(mobile.drawer==="absolute"&&mobile.canvas<=mobile.viewport&&mobile.canvas>250,JSON.stringify(mobile));
+ await p.click('button[aria-label="Cerrar panel de clase"]');
+ await p.waitForFunction(()=>!document.querySelector("[data-class-left-panel]"));
+ console.log("[guided-class-layout] mobile drawer and canvas width OK");
  console.log("[guided-class-browser] saved planning, hidden/revealed answer, separate timer, stage navigation, existing ink tools and autosave OK");
  assert.deepEqual(multiErrors,[]);
  console.log("[whiteboard-multitouch] studio mounted; 40 synthetic contacts, cap, batch undo/redo, cancellation, independent objects/vertices and pinch OK");
