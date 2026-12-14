@@ -8,7 +8,7 @@ import {
   type LabEvent,
 } from "./lab-missions";
 import React, { useRef, useState, useEffect } from "react";
-import { missions, phet, incidents, FIRE_DRILL_ID, type Attempt } from "./lab-missions";
+import { missions, phet, incidentDetails, FIRE_DRILL_ID, type Attempt } from "./lab-missions";
 import { renders } from "./chem-assets";
 
 const css = `
@@ -651,7 +651,7 @@ function Room({
         viewBox="0 0 800 565"
         role="group"
         aria-label={
-          s.issue ? incidents[s.issue][0] : missions[id].name + " · paso " + k
+          s.issue ? incidentDetails(id,s.issue)[0] : missions[id].name + " · paso " + k
         }
       >
         <defs>
@@ -807,7 +807,7 @@ function Room({
           fontWeight="600"
         >
           {s.issue
-            ? "⚠ " + incidents[s.issue][0]
+            ? "⚠ " + incidentDetails(id,s.issue)[0]
             : s.done
               ? "✓   Misión completada"
               : progress < 1
@@ -1351,7 +1351,7 @@ export function LabTerminal({
     s = records[id],
     current = m.steps[s.step],
     previous = m.steps[s.step - 1],
-    error = s.issue && incidents[s.issue];
+    error = s.issue && incidentDetails(id,s.issue);
   const last = [...events]
     .reverse()
     .find((e) => e.id === id && e.v === 2 && !e.simulation && !["nota","mesa","apunte","incidente"].includes(e.key));

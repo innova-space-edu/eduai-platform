@@ -369,6 +369,7 @@ export const incidents = {
     "No desplaces el material al borde de la mesa. Los fragmentos pueden causar cortes. No los recojas con las manos.",
   ],
 };
+export function incidentDetails(id:number,issue:keyof typeof incidents){return id===FIRE_DRILL_ID&&issue==="fire"?["Incendio simulado","Se activó un escenario ficticio de emergencia. Hay llamas simuladas en la mesa y la manga de Clara. Suspende la actividad, avisa al docente y sigue el protocolo de emergencia del laboratorio. Si tu ropa se incendia, no corras: detente, tírate al suelo y rueda."]:incidents[issue]}
 export type Attempt = {
   step: number;
   tries: number;
@@ -480,7 +481,7 @@ export function journal(events: LabEvent[]) {
           : key === "restart"
             ? "Reinicio de la práctica"
             : s.issue
-              ? incidents[s.issue].join(". ")
+              ? incidentDetails(id,s.issue).join(". ")
               : s.done
                 ? "Conclusión correcta · " +
                   m.quiz[m.answer + 1] +

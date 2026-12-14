@@ -342,3 +342,41 @@ try{
  assert.deepEqual(multiErrors,[]);
  console.log("[whiteboard-multitouch] studio mounted; 40 synthetic contacts, cap, batch undo/redo, cancellation, independent objects/vertices and pinch OK");
 }finally{await multiBrowser.close()}
+
+ // Exercise the original animated fire scene using the production guided lab component.
+const fireSource=`
+import React,{useState} from "react";
+import {createRoot} from "react-dom/client";
+import {LabTerminal} from "./components/whiteboard/LabTerminal";
+import {FIRE_DRILL_ID} from "./components/whiteboard/lab-missions";
+function FireHarness(){
+ const [events,setEvents]=useState(["Delantal","Gafas","Guantes"].map((key,i)=>({v:2,id:FIRE_DRILL_ID,key,at:Date.now()+i})));
+ const [recording,setRecording]=useState(false);
+ return <LabTerminal open initialMission={FIRE_DRILL_ID} events={events} journalEvents={recording?events:[]} recording={recording} onRecordingChange={setRecording} record={event=>setEvents(old=>[...old,event])} close={()=>{}}/>;
+}
+createRoot(document.getElementById("root")).render(<FireHarness/>);
+`;
+const fireBundle=await build({stdin:{contents:fireSource,loader:"tsx",resolveDir:process.cwd(),sourcefile:"whiteboard-fire-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'}});
+const fireBrowser=await puppeteer.launch({executablePath:installed||await chromium.executablePath(),args:installed?["--no-sandbox","--disable-dev-shm-usage"]:chromium.args,headless:true});
+try{
+ const p=await fireBrowser.newPage(),fireErrors=[];
+ p.on("pageerror",e=>fireErrors.push(String(e)));
+ await p.setViewport({width:1366,height:900});
+ await p.setContent('<!doctype html><html lang="es"><head><meta charset="utf-8"></head><body><div id="root"></div></body></html>');
+ await p.addScriptTag({content:fireBundle.outputFiles[0].text});
+ await p.waitForSelector("dialog[open]");
+ const press=async(t)=>{await p.waitForFunction(t=>Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()===t&&!e.disabled),{},t);await p.evaluate(t=>Array.from(document.querySelectorAll("button")).find(e=>e.textContent.trim()===t&&!e.disabled).click(),t)};
+ assert.equal(await p.$eval("#labpick",e=>e.value),"7");
+ assert.equal(await p.$$eval("#labpick option",e=>e.length),8);
+ await press("Iniciar simulacro de incendio");
+ await p.waitForSelector('[data-fire-drill-active="true"] .flames');
+ assert(await p.$eval('[data-fire-drill-active]',e=>e.textContent.includes("SIMULACRO")));
+ assert(await p.evaluate(()=>Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()==="Reintentar desde el inicio"&&e.disabled)));
+ await p.screenshot({path:join(directory,"chemistry-fire-emergency.png")});
+ await press("Dar la alerta y pedir ayuda");
+ await p.waitForFunction(()=>!document.querySelector("[data-fire-drill-active]"));
+ await press("Detener la actividad, alertar y seguir el protocolo de emergencia");
+ await p.waitForFunction(()=>document.querySelector("dialog").textContent.includes("Respuesta correcta"));
+ assert.deepEqual(fireErrors,[]);
+ console.log("[chemistry-fire-browser] actual animated incident, mandatory alert, quiz and eight guided missions OK");
+}finally{await fireBrowser.close()}
