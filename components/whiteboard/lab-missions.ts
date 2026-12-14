@@ -400,6 +400,8 @@ export type LabEvent = {
   key: string;
   at: number;
   text?: string;
+  simulation?: string;
+  run?: string;
 };
 export function readEvents(raw: unknown): LabEvent[] {
   if (!Array.isArray(raw)) return [];
@@ -415,7 +417,7 @@ export function readEvents(raw: unknown): LabEvent[] {
         Number.isSafeInteger(e.at) &&
         e.at > 0 &&
         e.at < 8640000000000000 &&
-        [
+        ((e.v === 2 && typeof e.simulation === "string" && /^[a-z][a-z0-9-]{0,60}$/.test(e.simulation) && typeof e.run === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(e.run) && ["sim-start","sim-change","sim-end"].includes(e.key) && typeof e.text === "string" && e.text.trim()) || [
           ...(e.id === 5 ? ["Frasco X", "alerta"] : []),
           ...(typeof e.text === "string" && e.text.trim() ? ["nota","mesa","apunte","incidente"] : []),
           "0",
@@ -426,20 +428,22 @@ export function readEvents(raw: unknown): LabEvent[] {
           ...extras[e.id],
           ...(legacy[e.id]?.steps ?? []).map((a) => a[0]),
           ...missions[e.id].steps.map((a) => a[0]),
-        ].includes(e.key),
+        ].includes(e.key)),
     )
-    .map(({ id, key, at, text, v }) => ({
+    .map(({ id, key, at, text, v, simulation, run }) => ({
       ...(v === 2 ? { v: 2 as const } : {}),
       id,
       key,
       at,
       ...(["nota","mesa","apunte","incidente"].includes(key) ? { text: text.trim().slice(0, 700) } : {}),
+      ...(["sim-start","sim-change","sim-end"].includes(key) ? {simulation,run,text:text.trim().slice(0,700)} : {}),
     }));
 }
 export function journal(events: LabEvent[]) {
   const records = missions.map(() => initial);
   const old = legacy.map(() => initial);
-  const rows = events.map(({ id, key, at, text, v }) => {
+  const rows = events.map(({ id, key, at, text, v, simulation, run }) => {
+    if (simulation && run) return {id,at,attempt:0,detail:text||"",manual:false,title:simulation,archive:false,alert:false,simulation,run};
     if(["mesa","apunte","incidente"].includes(key))return {id,at,attempt:0,detail:text||"",manual:key==="apunte",title:"Mesa libre",archive:false,alert:key==="incidente"}
     const archive = v !== 2 && id < legacy.length;
     const table = archive ? old : records;
@@ -487,3 +491,5 @@ export function journal(events: LabEvent[]) {
   });
   return { records, rows: rows.reverse() };
 }
+
+export function journalMission(id:number, archive:boolean){return archive?legacy[id]:missions[id]}

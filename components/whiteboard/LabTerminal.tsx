@@ -1326,7 +1326,7 @@ export function LabTerminal({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [id, choose] = useState(
-      events.filter((e) => e.v === 2 && !["mesa","apunte","incidente"].includes(e.key)).at(-1)?.id ?? 6,
+      events.filter((e) => e.v === 2 && !e.simulation && !["mesa","apunte","incidente"].includes(e.key)).at(-1)?.id ?? 6,
     ),
     [zoom, setZoom] = useState(false),
     { records } = React.useMemo(() => journal(events), [events]);
@@ -1346,7 +1346,7 @@ export function LabTerminal({
     error = s.issue && incidents[s.issue];
   const last = [...events]
     .reverse()
-    .find((e) => e.id === id && e.v === 2 && !["nota","mesa","apunte","incidente"].includes(e.key));
+    .find((e) => e.id === id && e.v === 2 && !e.simulation && !["nota","mesa","apunte","incidente"].includes(e.key));
   const duration = seconds(id, s.step);
   const [clock, tick] = useState(0);
   const progress =

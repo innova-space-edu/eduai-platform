@@ -34,17 +34,17 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
     <>
       <button
         type="button"
-        title="Diccionario del cuaderno"
-        aria-label="Diccionario del cuaderno"
+        title="Diccionario EduAI"
+        aria-label="Diccionario EduAI"
         aria-haspopup="dialog"
         onClick={open}
-        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
+        className="inline-flex h-9 gap-1.5 px-2 shrink-0 items-center justify-center rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100"
       >
-        <BookOpen size={18} />
+        <BookOpen size={18} /><span className="hidden sm:inline text-xs font-semibold">Diccionario EduAI</span>
       </button>
       <dialog
         ref={dialog}
-        aria-label="Diccionario del cuaderno"
+        aria-label="Diccionario EduAI"
         onClose={() => setContext(null)}
         onKeyDown={(e) => {
           e.stopPropagation()
@@ -61,7 +61,7 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
         <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-3 overflow-y-auto p-4 text-sm">
           <div className="flex items-center gap-2">
             <BookOpen size={18} className="text-indigo-600" />
-            <strong className="flex-1">Diccionario</strong>
+            <strong className="flex-1">Diccionario EduAI</strong>
             <button
               type="button"
               aria-label="Cerrar diccionario"
@@ -105,7 +105,7 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
               </>
             ) : (
               <div className="grid gap-1">
-                <p>No encontramos ese término en el cuaderno.</p>
+                <p>No encontramos ese término en el diccionario EduAI.</p>
                 <a
                   ref={external}
                   href={"https://es.wiktionary.org/w/index.php?" + new URLSearchParams({ search: query.trim() })}

@@ -20,6 +20,8 @@ export default function ChemistryLab() {
     [note, setNote] = useState(""),
     [warning, warn] = useState(""),
     [gpu, status] = useState("Preparando mesa…");
+  const [recording,setRecording]=useState(false), [savedEvents,setSavedEvents]=useState<LabEvent[]>([]);
+  const recordingRef=useRef(false);
   const [bench, set] = useState(initialBench),
     [tool, pick] = useState(-1);
   const live = useRef(bench);
@@ -34,7 +36,8 @@ export default function ChemistryLab() {
     const log = readLabLog();
     if (log) {
       book.current = log.id;
-      setEvents(log.events);
+      setEvents(log.events.filter(e=>!e.simulation));
+      setSavedEvents(log.events);
     } else
       warn(
         "Práctica temporal. Abre la terminal desde un cuaderno para guardar tus registros.",
@@ -66,6 +69,8 @@ export default function ChemistryLab() {
   }, []);
   function record(e: LabEvent) {
     setEvents((prev) => [...prev, e]);
+    if (!recordingRef.current) return;
+    setSavedEvents(prev=>[...prev,e]);
     if (book.current)
       try {
         appendLabEvent(book.current, e);
@@ -159,6 +164,8 @@ export default function ChemistryLab() {
         <a href={phet} target="_blank" rel="noopener noreferrer">
           PhET ↗
         </a>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={recording} onChange={e=>{recordingRef.current=e.target.checked;setRecording(e.target.checked)}}/> Activar bitácora</label>
+        <a href="/pizarra-interactiva/bitacora">Bitácoras</a>
         <a href="/pizarra-interactiva">Volver al cuaderno</a>
       </header>
       {warning && (
@@ -313,7 +320,7 @@ export default function ChemistryLab() {
           </label>
           <button
             className="primary"
-            disabled={!note.trim()}
+            disabled={!recording||!note.trim()}
             onClick={() => {
               log("apunte", note.trim());
               setNote("");
@@ -324,7 +331,7 @@ export default function ChemistryLab() {
           <p className="muted">
             Registro local. La sincronización se retoma al volver al cuaderno.
           </p>
-          <LabJournal events={events} />
+          <LabJournal events={savedEvents} compact />
         </aside>
       </div>
       {guided && (
