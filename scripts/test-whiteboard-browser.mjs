@@ -222,7 +222,7 @@ try{
  await waitCount(0);await waitStrokes(41);
  await dispatch([ev("pointerdown",1,30,480),ev("pointermove",1,70,480),ev("pointerup",1,70,480)]);
  await waitCount(0);await waitStrokes(44);
- assert.equal(await p.$eval('[data-whiteboard-object]',els=>els.length),2);
+ assert.equal(await p.$$eval('[data-whiteboard-object]',els=>els.length),2);
  await p.click('button[aria-label="Deshacer"]');await waitStrokes(41);
  await p.click('button[aria-label="Rehacer"]');await waitStrokes(44);
  await p.click('button[aria-label="Deshacer"]');await waitStrokes(41);
@@ -230,7 +230,7 @@ try{
  assert.equal(await p.$eval('select[aria-label="Tamaño de la goma"]',e=>e.value),"40");
  await dispatch([ev("pointerdown",1,150,150),ev("pointerup",1,150,150)]);
  await waitCount(0);await waitStrokes(41);
- assert.equal(await p.$eval('[data-whiteboard-object]',els=>els.length),2);
+ assert.equal(await p.$$eval('[data-whiteboard-object]',els=>els.length),2);
  console.log("[whiteboard-eraser-browser] partial drag, cancellation, undo/redo, adjustable size and protected objects OK");
  await p.click('button[aria-label="Mover"]');
  const one='[data-whiteboard-object="one"] > g[role="button"]',two='[data-whiteboard-object="two"] > g[role="button"]';
