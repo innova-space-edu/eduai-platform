@@ -80,7 +80,7 @@ for (const feature of [
 
 check(page.indexOf("topItems.map") >= 0 && page.indexOf("topItems.map") < page.indexOf("strokes.map((s)"), "Los trazos no se renderizan por encima de los objetos")
 check(page.includes("useState(false), [zoom"), "El panel de herramientas no comienza cerrado")
-check(page.includes('pointerEvents={interactive?"all":"none"}'), "Los objetos bloquean el dibujo cuando está activo el lápiz")
+check(page.includes('pointerEvents={interactive||objectErase?"all":"none"}') && page.includes('objectErase=!classMode&&tool==="eraser"&&eraserMode==="objects"') && page.includes('interactive=classMode||tool==="select"||(directTouch&&(tool==="pen"||tool==="smart"))'), "Los objetos deben dejar pasar el dibujo salvo interacción táctil explícita o borrado de objeto")
 check(page.includes('onPointerDown={(e)=>beginItem(e,selected,"rotate")}'), "El botón Girar no inicia la rotación con el mouse")
 check(page.includes("rotationX:original.rotationX-dy*.72"), "El arrastre vertical no modifica la rotación X")
 check(page.includes("rotationY:original.rotationY+dx*.72"), "El arrastre horizontal no modifica la rotación Y")
