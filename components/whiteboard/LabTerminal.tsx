@@ -8,7 +8,7 @@ import {
   type LabEvent,
 } from "./lab-missions";
 import React, { useRef, useState, useEffect } from "react";
-import { missions, phet, incidents, type Attempt } from "./lab-missions";
+import { missions, phet, incidentDetails, FIRE_DRILL_ID, type Attempt } from "./lab-missions";
 import { renders } from "./chem-assets";
 
 const css = `
@@ -389,7 +389,7 @@ function Room({
   };
 
   const liquid = (right: boolean) =>
-    clean > 0
+    id===FIRE_DRILL_ID?"none":clean > 0
       ? "none"
       : id === 5
         ? k < 2
@@ -420,8 +420,8 @@ function Room({
                   : "none";
   const current = missions[id].steps[s.step]?.[0],
     dest = destination[current];
-  const items = prep
-    ? ["Delantal", "Gafas", "Guantes", "Agua"]
+  const items = id===FIRE_DRILL_ID&&!prep?[]:prep
+    ? ["Delantal", "Gafas", "Guantes", ...(id===FIRE_DRILL_ID?[]:["Agua"])]
     : clean >= 0
       ? ["Residuos", "Lavar", "Guardar", "Retirar", "Manos"]
       : [
@@ -651,7 +651,7 @@ function Room({
         viewBox="0 0 800 565"
         role="group"
         aria-label={
-          s.issue ? incidents[s.issue][0] : missions[id].name + " · paso " + k
+          s.issue ? incidentDetails(id,s.issue)[0] : missions[id].name + " · paso " + k
         }
       >
         <defs>
@@ -807,7 +807,7 @@ function Room({
           fontWeight="600"
         >
           {s.issue
-            ? "⚠ " + incidents[s.issue][0]
+            ? "⚠ " + incidentDetails(id,s.issue)[0]
             : s.done
               ? "✓   Misión completada"
               : progress < 1
@@ -1248,7 +1248,7 @@ function Room({
             </g>
           );
         })}
-        {s.issue === "fire" && !s.alerted && <Fire />}
+        {s.issue === "fire" && !s.alerted && <g data-fire-drill-active="true"><Fire /></g>}
         {s.alerted && (
           <g className="reveal">
             <rect
@@ -1275,7 +1275,7 @@ function Room({
         <b>Clara · </b>
         {s.issue
           ? "Práctica detenida. Lee la advertencia antes de reiniciar."
-          : hint ||
+          : id===FIRE_DRILL_ID&&!prep? s.alerted?"Alerta registrada. Revisa la pregunta de seguridad.":"Escenario de emergencia ficticio. Inícialo desde el panel de la misión.":hint ||
             (!current
               ? "Escribe qué observaste y qué evidencia apoya tu conclusión."
               : selected
@@ -1315,6 +1315,7 @@ function Room({
 }
 export function LabTerminal({
   open,
+  initialMission,
   events,
   journalEvents,
   recording,
@@ -1323,6 +1324,7 @@ export function LabTerminal({
   close,
 }: {
   open: boolean;
+  initialMission?:number;
   events: LabEvent[];
   journalEvents: LabEvent[];
   recording: boolean;
@@ -1332,7 +1334,7 @@ export function LabTerminal({
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [id, choose] = useState(
-      events.filter((e) => e.v === 2 && !e.simulation && !["mesa","apunte","incidente"].includes(e.key)).at(-1)?.id ?? 6,
+      initialMission!==undefined&&missions[initialMission]?initialMission:events.filter((e) => e.v === 2 && !e.simulation && !["mesa","apunte","incidente"].includes(e.key)).at(-1)?.id ?? 6,
     ),
     [zoom, setZoom] = useState(false),
     { records } = React.useMemo(() => journal(events), [events]);
@@ -1349,7 +1351,7 @@ export function LabTerminal({
     s = records[id],
     current = m.steps[s.step],
     previous = m.steps[s.step - 1],
-    error = s.issue && incidents[s.issue];
+    error = s.issue && incidentDetails(id,s.issue);
   const last = [...events]
     .reverse()
     .find((e) => e.id === id && e.v === 2 && !e.simulation && !["nota","mesa","apunte","incidente"].includes(e.key));
@@ -1368,7 +1370,7 @@ export function LabTerminal({
     record({ v: 2, id, key, at: Date.now() });
     if (key === "restart") setKind("Hipótesis");
     else if (
-      key === "alerta" ||
+      key === "alerta" || key === "Simulacro" ||
       extras[id].includes(key) ||
       key === "glass" ||
       key === "spill" ||
@@ -1527,6 +1529,7 @@ export function LabTerminal({
                   {current ? (
                     <>
                       <p>{m.goal}</p>
+                      {id===FIRE_DRILL_ID&&current[0]==="Simulacro"&&<button className="primary" onClick={()=>send("Simulacro")}>Iniciar simulacro de incendio</button>}
                       <div className="note">
                         {previous
                           ? previous[2]
@@ -1561,6 +1564,7 @@ export function LabTerminal({
                           <button
                             className="primary"
                             onClick={() => {
+                              onRecordingChange(false);
                               choose(
                                 order[(order.indexOf(id) + 1) % order.length],
                               );

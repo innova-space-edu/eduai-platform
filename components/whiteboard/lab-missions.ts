@@ -200,7 +200,8 @@ const legacy: Mission[] = [
   },
 ];
 // Stable indices keep earlier notebook entries associated with their original experiment.
-export const order = [6, 0, 1, 2, 3, 4, 5];
+export const FIRE_DRILL_ID = 7;
+export const order = [6, 0, 1, 2, 3, 4, 5, FIRE_DRILL_ID];
 const protection: Step[] = [
   [
     "Delantal",
@@ -304,6 +305,15 @@ const induction: Mission = {
   ],
   answer: 1,
 };
+const fireDrill:Mission={
+  name:"Alerta de incendio · simulacro",
+  goal:"Reconocer un incendio simulado y practicar la respuesta segura ante una emergencia.",
+  steps:[...protection,["Simulacro","Inicia el escenario virtual de emergencia.","Observa la alarma y las llamas simuladas. Detén la actividad y avisa al docente."]],
+  result:"Se detuvo el ensayo, se dio la alerta y se siguió el protocolo de emergencia. No se manipularon reactivos ni fuentes reales de fuego.",
+  application:"Identifica las salidas y las normas de emergencia de tu laboratorio con el docente. No regreses al área hasta recibir autorización.",
+  quiz:["Ante un incendio en el laboratorio, ¿qué corresponde hacer?","Continuar la práctica","Detener la actividad, alertar y seguir el protocolo de emergencia"],
+  answer:1,
+};
 export const missions: Mission[] = [
   ...legacy.slice(0, 5),
   thermal,
@@ -312,6 +322,7 @@ export const missions: Mission[] = [
   ...m,
   steps: [...protection, ...m.steps.slice(1), ...cleanup],
 }));
+missions.push(fireDrill);
 export const extras = [
   ["Sal", "Azúcar"],
   ["Sal", "Agua"],
@@ -320,9 +331,10 @@ export const extras = [
   ["Sal", "Agua"],
   ["Sal", "Azúcar"],
   ["Sal", "Azúcar"],
+  [],
 ];
 export const closing = (id: number) =>
-  missions[id].steps.length - cleanup.length;
+  id===FIRE_DRILL_ID?missions[id].steps.length:missions[id].steps.length - cleanup.length;
 export function seconds(id: number, step: number) {
   const n = step - 2;
   if (step === closing(id) + 2 || step === closing(id) + 5) return 2;
@@ -357,6 +369,7 @@ export const incidents = {
     "No desplaces el material al borde de la mesa. Los fragmentos pueden causar cortes. No los recojas con las manos.",
   ],
 };
+export function incidentDetails(id:number,issue:keyof typeof incidents){return id===FIRE_DRILL_ID&&issue==="fire"?["Incendio simulado","Se activó un escenario ficticio de emergencia. Hay llamas simuladas en la mesa y la manga de Clara. Suspende la actividad, avisa al docente y sigue el protocolo de emergencia del laboratorio. Si tu ropa se incendia, no corras: detente, tírate al suelo y rueda."]:incidents[issue]}
 export type Attempt = {
   step: number;
   tries: number;
@@ -369,7 +382,7 @@ export type Attempt = {
 export const initial: Attempt = { step: 0, tries: 1 };
 export function act(m: Mission, s: Attempt, key: string): Attempt {
   if (s.issue === "fire" && !s.alerted)
-    return key === "alerta" ? { ...s, alerted: true } : s;
+    return key === "alerta" ? (m===fireDrill?{...s,issue:undefined,alerted:true}:{ ...s, alerted: true }) : s;
   if (key === "restart") return { step: 0, tries: s.tries + 1 };
   if (s.issue || s.done) return s;
   const step = m.steps[s.step];
@@ -391,6 +404,7 @@ export function act(m: Mission, s: Attempt, key: string): Attempt {
   if (id < 0 && s.step === 0 && key !== "Gafas") return { ...s, issue: "eyes" };
   if (m === legacy[5] && key === "Frasco X") return { ...s, issue: "fire" };
   if (step[0] !== key) return { ...s, note: "Revisa el orden. " + step[1] };
+  if(m===fireDrill&&key==="Simulacro")return {...s,step:s.step+1,issue:"fire",note:undefined};
   return { ...s, step: s.step + 1, note: undefined };
 }
 
@@ -425,7 +439,7 @@ export function readEvents(raw: unknown): LabEvent[] {
         e.at > 0 &&
         e.at < 8640000000000000 &&
         ((e.v === 2 && typeof e.simulation === "string" && /^[a-z][a-z0-9-]{0,60}$/.test(e.simulation) && validRun(e.run) && ["sim-start","sim-change","sim-end"].includes(e.key) && typeof e.text === "string" && e.text.trim()) || [
-          ...(e.id === 5 ? ["Frasco X", "alerta"] : []),
+          ...(e.id === 5 ? ["Frasco X", "alerta"] : e.id===FIRE_DRILL_ID?["alerta"]:[]),
           ...(typeof e.text === "string" && e.text.trim() ? ["nota","mesa","apunte","incidente"] : []),
           "0",
           "1",
@@ -461,13 +475,13 @@ export function journal(events: LabEvent[]) {
     const step = m.steps[before.step];
     const detail =
       key === "alerta" && s.alerted
-        ? "Se dio la alerta y se suspendió el ensayo. La tutora siguió el protocolo de emergencia."
+        ? "Se dio la alerta y se suspendió el ensayo. La tutora siguió el protocolo de emergencia."+(id===FIRE_DRILL_ID?" "+m.result:"")
         : key === "nota"
           ? "Mi registro · " + text
           : key === "restart"
             ? "Reinicio de la práctica"
             : s.issue
-              ? incidents[s.issue].join(". ")
+              ? incidentDetails(id,s.issue).join(". ")
               : s.done
                 ? "Conclusión correcta · " +
                   m.quiz[m.answer + 1] +
