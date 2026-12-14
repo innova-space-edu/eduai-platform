@@ -71,9 +71,9 @@ for (const feature of [
   'data-whiteboard-tools="left"',
   "const deletePage =",
   "const clearPage =",
-  "Eliminar hoja",
-  "Borrar todo",
-  "Guardado en Supabase",
+  "Eliminar página actual",
+  "Limpiar hoja",
+  "Estado de guardado",
   "Carpeta de cuadernos",
   "Mis cuadernos",
 ]) check(page.includes(feature), `La pizarra digital no contiene: ${feature}`)
@@ -97,8 +97,7 @@ for (const removedFeature of [
 ]) check(!page.includes(removedFeature), `La interfaz aún depende de la función retirada: ${removedFeature}`)
 
 // The old automatic solver remains removed; only the explicit practice action may call it.
-check(page.includes("studioPractice:true"), "Falta la generación de ejercicios bajo demanda")
-check(page.includes("generatePractice"), "Falta acción explícita para ejercicios IA")
+check(!page.includes("studioPractice:true")&&!page.includes("generatePractice"),"La práctica de ecuaciones fue retirada del cuaderno")
 const solve = read("app/api/whiteboard/solve/route.ts")
 check(solve.includes('body?.studioPractice===true'), "Falta separación de práctica del solucionador anterior")
 check(solve.includes('profile.ageBand!=="adult"') && solve.includes('!privacy.ai_generation'), "La práctica IA debe exigir edad y permiso")
@@ -164,3 +163,9 @@ if (failures.length) {
 }
 
 console.log(`EduAI Digital Whiteboard: OK (${requiredFiles.length} archivos y controles críticos validados)`)
+
+check(page.includes('"/pizarra-interactiva/bitacora?notebook="')&&page.includes("openJournal"),"La bitácora debe tener una página independiente y guardar antes de navegar")
+check(page.includes("recordSimulation")&&page.includes("appendSimulationChanges"),"Falta registro voluntario de simulaciones")
+
+const chemLab=read("components/whiteboard/ChemistryLab.tsx")
+check(chemLab.includes("if (!recordingRef.current) return;")&&chemLab.includes("appendLabEvent(book.current, stored)"),"Las prácticas sin consentimiento no deben persistir eventos")

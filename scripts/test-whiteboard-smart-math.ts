@@ -767,8 +767,8 @@ assert.equal(normalizeMath({...animalTemplate,a:0,b:13})?.b,11)
 assert.equal(normalizeMath({...animalTemplate,a:1,b:13,bioStyle:"schematic"})?.b,6)
 console.log("[cell-images] 104 image-backed views; original WebP SHA256; 12 animal and 14 plant structures; no rotation")
 
-assert.equal(toolCategories.length,9)
-assert.equal(new Set(toolCategories.map(t=>t.key)).size,9)
+assert.equal(toolCategories.length,6)
+assert.equal(new Set(toolCategories.map(t=>t.key)).size,6)
 assert.equal(guideSlides.length,6)
 assert(searchGuideTools("ecuacion").some(t=>t.key==="formula"))
 assert(searchGuideTools("gráficos").some(t=>t.key==="insert"))
@@ -784,7 +784,7 @@ for(const slide of guideSlides){
  assert(toolCategories.some(t=>t.key===slide.section))
  for(const example of slide.previews){const template=[...mathTemplates,...scienceTemplates].find(([k])=>k===example.kind);assert(template,example.kind);assert(normalizeMath({...template[2],...example.patch}))}
 }
-console.log("[whiteboard-guide] nine searchable categories, six slides, real templates and independent per-user browser persistence")
+console.log("[whiteboard-guide] six searchable categories, six slides, real templates and independent per-user browser persistence")
 
 assert.equal(skeletalParts.length,24)
 assert.equal(new Set(skeletalParts.map(p=>p.id)).size,24)
@@ -1191,3 +1191,64 @@ import {initialBench,perform,volume} from "../components/whiteboard/bench"
  assert.equal(log.records[6].step,0)
  assert(log.rows[0].alert&&log.rows[2].manual)
 }
+
+import {appendSimulationChanges,backgroundInk,simulationRecordText} from "../components/whiteboard/journal-session"
+import {groupJournal} from "../components/whiteboard/LabJournal"
+import type {LabEvent} from "../components/whiteboard/lab-missions"
+const journalBase=Date.parse("2026-12-12T15:00:00Z")
+const simEvents:LabEvent[]=[
+ {v:2,id:6,key:"sim-start",simulation:"heart",run:"run-a",at:journalBase,text:"Frecuencia: 72"},
+ {v:2,id:6,key:"sim-change",simulation:"heart",run:"run-a",at:journalBase+100,text:"Frecuencia: 90"},
+ {v:2,id:6,key:"sim-change",simulation:"heart",run:"run-a",at:journalBase+200,text:"Frecuencia: 95"},
+ {v:2,id:6,key:"sim-start",simulation:"heart",run:"run-b",at:journalBase+300,text:"Frecuencia: 72"},
+ {v:2,id:0,key:"Gafas",at:journalBase+400},
+ {v:2,id:6,key:"sim-start",simulation:"heart",run:"run-a",at:journalBase+86400000,text:"Frecuencia: 72"}
+]
+assert.deepEqual(parseLabEvents(simEvents),simEvents)
+assert.equal(groupJournal(simEvents).length,4)
+assert.equal(groupJournal(simEvents).find(g=>g.key.includes("run-a")&&g.date==="2026-12-12")?.rows.length,3)
+assert.equal(appendSimulationChanges(simEvents.slice(0,2),[simEvents[2]]).length,2)
+assert.equal(appendSimulationChanges(simEvents.slice(0,2),[simEvents[2]])[1].text,"Frecuencia: 95")
+assert.deepEqual(parseLabEvents([{...simEvents[0],run:"<bad>"}]),[])
+assert.equal(backgroundInk("black"),"#ffffff")
+assert.equal(backgroundInk("blue"),"#ffffff")
+assert.equal(backgroundInk("grid"),"#0f172a")
+const journalModel=scienceTemplates.find(([kind])=>kind==="heart")![2]
+assert(simulationRecordText(journalModel).length>0)
+assert(!toolCategories.some(t=>["practice","style","properties"].includes(t.key)))
+for(const term of ["Variable independiente","Cartografía","Algoritmo","Estequiometría","Metacognición"])assert(findConcepts("",term).some(t=>t.title===term),term)
+console.log("[organized-lab-journal] event validation, date/run grouping, coalescing, contrast, glossary and menu checks")
+
+const guidedRecording:LabEvent[]=[
+ {v:2,id:0,key:"Gafas",at:journalBase,run:"guided-1",prior:{step:1,tries:2}},
+ {v:2,id:6,key:"mesa",text:"Primera experiencia",at:journalBase+1,run:"free-1"},
+ {v:2,id:6,key:"mesa",text:"Segunda experiencia",at:journalBase+2,run:"free-2"}
+]
+assert.deepEqual(parseLabEvents(guidedRecording),guidedRecording)
+assert.equal(groupJournal(guidedRecording).length,3)
+assert.equal(chemistryJournal(parseLabEvents(guidedRecording)).rows.find(r=>r.id===0)?.attempt,2)
+assert.equal(parseLabEvents([{...guidedRecording[0],prior:{step:1000000,tries:-1}}])[0].prior,undefined)
+
+import {eraseInk} from "../components/whiteboard/ink-eraser"
+let eraserSeq=0
+const eraserId=()=>"fragment-"+(++eraserSeq)
+const inkLine={id:"ink-original",points:[{x:0,y:0},{x:200,y:0}],width:4,color:"#2563eb",opacity:.28}
+const cutInk=eraseInk([inkLine],{x:100,y:0},{x:100,y:0},12,eraserId)
+assert.equal(cutInk.length,2)
+assert(Math.abs(cutInk[0].points.at(-1)!.x-86)<1e-8)
+assert(Math.abs(cutInk[1].points[0].x-114)<1e-8)
+assert.equal(cutInk[0].id,inkLine.id)
+assert.notEqual(cutInk[1].id,inkLine.id)
+assert(cutInk.every(s=>s.color===inkLine.color&&s.opacity===inkLine.opacity&&s.width===4))
+assert.equal(inkLine.points.length,2)
+const swept=eraseInk([inkLine],{x:50,y:-30},{x:150,y:30},12,eraserId)
+assert.equal(swept.length,2)
+assert(swept[0].points.at(-1)!.x<100&&swept[1].points[0].x>100)
+const distant=[inkLine]
+assert.equal(eraseInk(distant,{x:0,y:100},{x:200,y:100},12,eraserId),distant)
+assert.equal(eraseInk([inkLine],{x:0,y:0},{x:200,y:0},12,eraserId).length,0)
+assert.equal(eraseInk([{...inkLine,points:[{x:0,y:0}]}],{x:0,y:0},{x:0,y:0},12,eraserId).length,0)
+const zigzag={...inkLine,points:[{x:0,y:0},{x:100,y:0},{x:0,y:20},{x:100,y:20}]}
+assert.equal(eraseInk([zigzag],{x:50,y:-30},{x:50,y:50},12,eraserId).length,4)
+assert.equal(eraseInk(distant,{x:0,y:0},{x:0,y:0},NaN,eraserId),distant)
+console.log("[whiteboard-eraser] exact sparse segments, swept path, multiple crossings, immutable fragments, color and opacity preserved")

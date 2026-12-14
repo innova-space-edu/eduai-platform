@@ -10,12 +10,12 @@ export function mergeLabLog(id: string, events: LabEvent[]) {
     const delta = pending(id);
     if (!delta.length) return events;
     const seen = new Set(
-      events.map((e) => JSON.stringify([e.at, e.key, e.id, e.text])),
+      events.map((e) => JSON.stringify([e.at, e.key, e.id, e.text, e.run, e.simulation])),
     );
     return [
       ...events,
       ...delta.filter(
-        (e) => !seen.has(JSON.stringify([e.at, e.key, e.id, e.text])),
+        (e) => !seen.has(JSON.stringify([e.at, e.key, e.id, e.text, e.run, e.simulation])),
       ),
     ];
   } catch {
