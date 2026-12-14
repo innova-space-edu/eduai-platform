@@ -67,6 +67,7 @@ export default function ChemistryLab() {
       view.current = null;
     };
   }, []);
+  function toggleRecording(enabled:boolean){recordingRef.current=enabled;setRecording(enabled)}
   function record(e: LabEvent) {
     setEvents((prev) => [...prev, e]);
     if (!recordingRef.current) return;
@@ -164,7 +165,7 @@ export default function ChemistryLab() {
         <a href={phet} target="_blank" rel="noopener noreferrer">
           PhET ↗
         </a>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={recording} onChange={e=>{recordingRef.current=e.target.checked;setRecording(e.target.checked)}}/> Activar bitácora</label>
+        <label className="flex items-center gap-2"><input type="checkbox" checked={recording} onChange={e=>toggleRecording(e.target.checked)}/> Activar bitácora</label>
         <a href="/pizarra-interactiva/bitacora">Bitácoras</a>
         <a href="/pizarra-interactiva">Volver al cuaderno</a>
       </header>
@@ -337,6 +338,9 @@ export default function ChemistryLab() {
       {guided && (
         <LabTerminal
           events={events}
+          journalEvents={savedEvents}
+          recording={recording}
+          onRecordingChange={toggleRecording}
           open
           record={record}
           close={() => setGuided(false)}

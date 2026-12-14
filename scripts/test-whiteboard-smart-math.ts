@@ -767,8 +767,8 @@ assert.equal(normalizeMath({...animalTemplate,a:0,b:13})?.b,11)
 assert.equal(normalizeMath({...animalTemplate,a:1,b:13,bioStyle:"schematic"})?.b,6)
 console.log("[cell-images] 104 image-backed views; original WebP SHA256; 12 animal and 14 plant structures; no rotation")
 
-assert.equal(toolCategories.length,9)
-assert.equal(new Set(toolCategories.map(t=>t.key)).size,9)
+assert.equal(toolCategories.length,6)
+assert.equal(new Set(toolCategories.map(t=>t.key)).size,6)
 assert.equal(guideSlides.length,6)
 assert(searchGuideTools("ecuacion").some(t=>t.key==="formula"))
 assert(searchGuideTools("gráficos").some(t=>t.key==="insert"))
@@ -784,7 +784,7 @@ for(const slide of guideSlides){
  assert(toolCategories.some(t=>t.key===slide.section))
  for(const example of slide.previews){const template=[...mathTemplates,...scienceTemplates].find(([k])=>k===example.kind);assert(template,example.kind);assert(normalizeMath({...template[2],...example.patch}))}
 }
-console.log("[whiteboard-guide] nine searchable categories, six slides, real templates and independent per-user browser persistence")
+console.log("[whiteboard-guide] six searchable categories, six slides, real templates and independent per-user browser persistence")
 
 assert.equal(skeletalParts.length,24)
 assert.equal(new Set(skeletalParts.map(p=>p.id)).size,24)
@@ -1191,3 +1191,30 @@ import {initialBench,perform,volume} from "../components/whiteboard/bench"
  assert.equal(log.records[6].step,0)
  assert(log.rows[0].alert&&log.rows[2].manual)
 }
+
+import {appendSimulationChanges,backgroundInk,simulationRecordText} from "../components/whiteboard/journal-session"
+import {groupJournal} from "../components/whiteboard/LabJournal"
+import type {LabEvent} from "../components/whiteboard/lab-missions"
+const journalBase=Date.parse("2026-12-12T15:00:00Z")
+const simEvents:LabEvent[]=[
+ {v:2,id:6,key:"sim-start",simulation:"heart",run:"run-a",at:journalBase,text:"Frecuencia: 72"},
+ {v:2,id:6,key:"sim-change",simulation:"heart",run:"run-a",at:journalBase+100,text:"Frecuencia: 90"},
+ {v:2,id:6,key:"sim-change",simulation:"heart",run:"run-a",at:journalBase+200,text:"Frecuencia: 95"},
+ {v:2,id:6,key:"sim-start",simulation:"heart",run:"run-b",at:journalBase+300,text:"Frecuencia: 72"},
+ {v:2,id:0,key:"Gafas",at:journalBase+400},
+ {v:2,id:6,key:"sim-start",simulation:"heart",run:"run-a",at:journalBase+86400000,text:"Frecuencia: 72"}
+]
+assert.deepEqual(parseLabEvents(simEvents),simEvents)
+assert.equal(groupJournal(simEvents).length,4)
+assert.equal(groupJournal(simEvents).find(g=>g.key.includes("run-a")&&g.date==="2026-12-12")?.rows.length,3)
+assert.equal(appendSimulationChanges(simEvents.slice(0,2),[simEvents[2]]).length,2)
+assert.equal(appendSimulationChanges(simEvents.slice(0,2),[simEvents[2]])[1].text,"Frecuencia: 95")
+assert.deepEqual(parseLabEvents([{...simEvents[0],run:"<bad>"}]),[])
+assert.equal(backgroundInk("black"),"#ffffff")
+assert.equal(backgroundInk("blue"),"#ffffff")
+assert.equal(backgroundInk("grid"),"#0f172a")
+const journalModel=scienceTemplates.find(([kind])=>kind==="heart")![2]
+assert(simulationRecordText(journalModel).length>0)
+assert(!toolCategories.some(t=>["practice","style","properties"].includes(t.key)))
+for(const term of ["Variable independiente","Cartografía","Algoritmo","Estequiometría","Metacognición"])assert(findConcepts("",term).some(t=>t.title===term),term)
+console.log("[organized-lab-journal] event validation, date/run grouping, coalescing, contrast, glossary and menu checks")

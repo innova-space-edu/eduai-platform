@@ -1316,11 +1316,17 @@ function Room({
 export function LabTerminal({
   open,
   events,
+  journalEvents,
+  recording,
+  onRecordingChange,
   record,
   close,
 }: {
   open: boolean;
   events: LabEvent[];
+  journalEvents: LabEvent[];
+  recording: boolean;
+  onRecordingChange: (enabled:boolean)=>void;
   record: (e: LabEvent) => void;
   close: () => void;
 }) {
@@ -1406,6 +1412,7 @@ export function LabTerminal({
             <a href={phet} target="_blank" rel="noopener noreferrer">
               PhET ↗
             </a>
+            <label><input type="checkbox" checked={recording} onChange={e=>onRecordingChange(e.target.checked)}/> Activar bitácora</label>
             <button onClick={close}>Volver al laboratorio ×</button>
           </header>
           <nav>
@@ -1639,16 +1646,15 @@ export function LabTerminal({
                     write((v) => ({ ...v, [draftKey]: value }));
                   }}
                 />
-                <button className="primary" disabled={!draft.trim()}>
+                <button className="primary" disabled={!recording||!draft.trim()}>
                   Guardar registro
                 </button>
               </form>
-              <LabJournal events={events} compact />
+              <LabJournal events={journalEvents} compact />
             </aside>
           </div>
           <footer>
-            Simulación escolar · tiempos acelerados · bitácora automática en el
-            cuaderno.
+            Simulación escolar · tiempos acelerados · {recording?"bitácora activada":"sin registrar en la bitácora"}.
           </footer>
         </>
       )}
