@@ -407,7 +407,7 @@ export default function WhiteboardMathStudio() {
   const openSide=(section:typeof sideSection)=>{goSide(section);setPanelOpen(true)}
   const toggleSide=(section:typeof sideSection)=>{if(panelOpen&&sideSection===section)setPanelOpen(false);else openSide(section)}
   const backSide=()=>setSideSection(sideTrail.current.pop()||"menu")
-  const exploreWelcome=(section:GuideSection,subject?:GuideSubject)=>{dismissWelcome();setLessonMode(false);if(subject){setSubject(subject);setModelSearch("");sideTrail.current=["menu","insert"];setSideSection("subject");setPanelOpen(true)}else openSide(section)}
+  const exploreWelcome=(section:GuideSection,subject?:GuideSubject)=>{dismissWelcome();setClassLocked(false);if(subject){setSubject(subject);setModelSearch("");sideTrail.current=["menu","insert"];setSideSection("subject");setPanelOpen(true)}else openSide(section)}
   useEffect(()=>{if(!fitWidth||!scrollRef.current)return;const el=scrollRef.current;const resize=()=>setZoom(Math.max(.18,Math.min(1.35,(el.clientWidth-20)/W)));const observer=new ResizeObserver(resize);observer.observe(el);resize();return()=>observer.disconnect()},[fitWidth])
   useEffect(()=>{if(!panelOpen)return;const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setPanelOpen(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[panelOpen])
   const sketchStart = useRef<Point | null>(null)
@@ -512,7 +512,8 @@ export default function WhiteboardMathStudio() {
   useEffect(() => {let alive=true;async function hydrate(){
     try{
       const params=new URLSearchParams(window.location.search),requested=readNotebookView(window.location.search),planning=params.get("planning")
-      const raw=localStorage.getItem(CURRENT)||firstLocal(OLD_CURRENT);let restored=raw?normalizeNotebook(JSON.parse(raw)):null
+      const raw=localStorage.getItem(CURRENT)||firstLocal(OLD_CURRENT);let restored:Notebook|null=null
+      try{restored=raw?normalizeNotebook(JSON.parse(raw)):null}catch(e){if(!requested.book)throw e}
       if(requested.book){
         const local=restored?.id===requested.book?restored:localLibrary().find(n=>n.id===requested.book)||null
         if(params.has("classNotebook")||!local){
@@ -543,7 +544,7 @@ export default function WhiteboardMathStudio() {
   }
   function enterLaboratory(){if(saveBeforeNavigation())window.location.assign(chemistryHref(currentView))}
   function exitNotebook(){if(!hydrated||saveBeforeNavigation())replaceDestination("/dashboard")}
-  function openClassHistory(){if(saveBeforeNavigation())window.location.assign(classHistoryHref(currentView))}
+  function openClassHistory(){void openSavedRoute(classHistoryHref(currentView))}
   useEffect(()=>{
     if(!hydrated)return
     function restoreLog(){
@@ -604,7 +605,8 @@ export default function WhiteboardMathStudio() {
     }
   }, [hydrated, notebook, queueSave, interaction, activeStroke])
   const [journalOpening,setJournalOpening]=useState(false)
-  async function openJournal(){
+  async function openJournal(){return openSavedRoute(journalUrl)}
+  async function openSavedRoute(destination:string){
     if(journalOpening||busy()||!hydrated)return
     const snapshot={...notebook,labEvents:mergeLabLog(notebook.id,notebook.labEvents??[]),updatedAt:now()}
     if(!saveLocal(snapshot)){setSaveError("No se pudo guardar el cuaderno antes de abrir la bitácora.");return}
@@ -614,8 +616,8 @@ export default function WhiteboardMathStudio() {
     try{
       await queuedSave.current
       const response=await fetch("/api/whiteboard/notebooks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({notebook:wireNotebook(snapshot)}),signal:AbortSignal.timeout(30000)})
-      if(!response.ok)throw Error("No se pudo sincronizar la bitácora. La copia local está conservada.")
-      window.location.assign(journalUrl)
+      if(!response.ok)throw Error("No se pudo sincronizar el cuaderno. La copia local está conservada.")
+      window.location.assign(destination)
     }catch(e){setSaveError(e instanceof Error?e.message:"No se pudo abrir la bitácora.");setCloud("local")}
     finally{setJournalOpening(false)}
   }
@@ -1085,7 +1087,7 @@ export default function WhiteboardMathStudio() {
   const addPage = () => { if(busy()||notebook.pages.length>=80)return; const p=newPage(notebook.pages.length); setNotebook((n)=>({...n,pages:[...n.pages,p],activePageId:p.id,updatedAt:now()})); setUndoStack([]);setRedoStack([]) }
   const openPage = (pageId:string) => { if(busy())return; setNotebook((n)=>({...n,activePageId:pageId,updatedAt:now()}));setUndoStack([]);setRedoStack([]);requestAnimationFrame(()=>scrollRef.current?.scrollTo({top:0})) }
   const loadLibrary = async () => { setLibraryLoading(true);const owner=(await createClient().auth.getUser().catch(()=>null))?.data.user?.id;const local=localLibrary().filter(n=>!n.classRun||n.classRun.ownerId===owner).map((n)=>({id:n.id,title:n.title,folder:n.folder||"Mis cuadernos",pageCount:n.pages.length,updatedAt:n.updatedAt,source:"local" as const}));let remote:Saved[]=[];try{const response=await fetch("/api/whiteboard/notebooks",{cache:"no-store"});if(response.ok)remote=(await response.json()).notebooks.map((n:Saved)=>({...n,folder:n.folder||"Mis cuadernos",source:"cloud" as const}))}catch{}const seen=new Set<string>();setSaved([...remote,...local].filter((n)=>{const key=`${n.source}:${n.id}`;if(seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)));setShowLibrary(true);setLibraryLoading(false) }
-  const openSaved = async (entry:Saved) => { if(busy())return; try{const restored=entry.source==="local"?localLibrary().find((n)=>n.id===entry.id)||null:normalizeNotebook((await(await fetch(`/api/whiteboard/notebooks/${entry.id}`,{cache:"no-store"})).json()).notebook);if(!restored)throw new Error("Cuaderno incompatible.");if(restored.classRun&&(await createClient().auth.getUser()).data.user?.id!==restored.classRun.ownerId)throw Error("No puedes abrir una clase de otra cuenta.");if(busy())return;setNotebook(restored);setLessonMode(Boolean(restored.classRun));setClassLocked(false);setShowLibrary(false);setUndoStack([]);setRedoStack([])}catch(e){alert(e instanceof Error?e.message:"No fue posible abrir el cuaderno.")} }
+  const openSaved = async (entry:Saved) => { if(busy())return; try{const restored=entry.source==="local"?localLibrary().find((n)=>n.id===entry.id)||null:normalizeNotebook((await(await fetch(`/api/whiteboard/notebooks/${entry.id}`,{cache:"no-store"})).json()).notebook);if(!restored)throw new Error("Cuaderno incompatible.");if(restored.classRun&&(await createClient().auth.getUser()).data.user?.id!==restored.classRun.ownerId)throw Error("No puedes abrir una clase de otra cuenta.");if(busy()||!saveBeforeNavigation())return;setNotebook(restored);setLessonMode(Boolean(restored.classRun));setClassLocked(false);setShowLibrary(false);setUndoStack([]);setRedoStack([])}catch(e){alert(e instanceof Error?e.message:"No fue posible abrir el cuaderno.")} }
   const patchClass=(fn:(run:ClassRun)=>ClassRun)=>setNotebook(n=>n.classRun?{...n,classRun:fn(n.classRun),updatedAt:now()}:n)
   const patchClassStep=(stepId:string,fn:(step:ClassStep)=>ClassStep)=>setNotebook(n=>{if(!n.classRun)return n;const steps=n.classRun.steps.map(step=>step.id===stepId?fn(step):step),next=steps.find(s=>s.id===stepId);return {...n,classRun:{...n.classRun,steps},pages:n.pages.map(p=>p.id===stepId&&next&&p.title!==next.title?{...p,title:next.title,updatedAt:now()}:p),updatedAt:now()}})
   const createClass=(draft:ClassDraft,ownerId:string)=>{
@@ -1280,8 +1282,9 @@ export default function WhiteboardMathStudio() {
   const selectedChildren = selected ? childrenOf(selected.id).length : 0
 
   const guidedClass=Boolean(lessonMode&&activeClass)
+  if(!hydrated&&saveError)return <main className="mx-auto max-w-xl space-y-4 p-6"><h1 className="text-xl font-bold">No se pudo abrir el cuaderno</h1><p role="alert" className="text-sm text-slate-700">{saveError}</p><p className="text-sm text-slate-600">No se ha reemplazado el cuaderno guardado.</p><div className="flex flex-wrap gap-2"><button className={button+" border"} onClick={()=>replaceDestination("/pizarra-interactiva?mode=notebook")}>Abrir cuaderno actual</button><button className={button+" border"} onClick={exitNotebook}>Volver al panel de EDUAI</button></div></main>
   return <div data-class-shell={guidedClass?"true":undefined} className="flex h-[100dvh] w-full min-w-0 max-w-full min-h-0 flex-col overflow-hidden bg-slate-100 text-slate-900">
-    <header data-class-header={guidedClass?"true":undefined} className="z-40 flex min-w-0 shrink-0 items-center gap-1 overflow-x-auto sm:gap-2 border-b bg-white px-2 py-1"><button title="Volver al panel de EDUAI" aria-label="Volver al panel de EDUAI" onClick={exitNotebook} className={button}><ArrowLeft size={16}/></button><h1 className="min-w-0 flex-1 truncate text-sm font-bold">Cuaderno digital interactivo</h1><span className="hidden max-w-32 truncate text-xs text-slate-500 md:block">{notebook.title}</span><span title={saveError||"Estado de guardado"} role="status" className={"shrink-0 text-xs "+(saveError?"text-rose-700":"text-slate-500")}>{cloud==="synced"?"Guardado":cloud==="saving"?"Guardando…":cloud==="error"?"Sin guardar":saveError?"Copia local · sin sincronizar":"Copia local"}</span><button onClick={()=>queueSave({...notebook,updatedAt:now()},0)} className={`${button} bg-blue-600 text-white`}><Save size={15}/>Guardar</button><button type="button" aria-pressed={lessonMode} onClick={toggleLessonMode} title={lessonMode?"Cambiar a modo laboratorio":"Abrir modo clase"} className={`${button} shrink-0 border ${lessonMode?"border-blue-300 bg-blue-50 text-blue-800":""}`}><BookOpen size={15}/>{lessonMode?"Modo laboratorio":"Modo clase"}</button><button className={button+" shrink-0 border text-teal-800"} onClick={enterLaboratory}>⚗ Terminal de química</button><button onClick={()=>void openJournal()} disabled={journalOpening} className={button+" shrink-0 border"}><Layers size={15}/>{journalOpening?"Abriendo…":"Bitácoras"}</button><NotebookDictionary model={selected?.kind==="math"?(mathDemo?.id===selected.id?mathDemo.model:selected.model):undefined}/><button type="button" aria-label="Guía de la pizarra" title="Guía de la pizarra" onClick={()=>setWelcomeOpen(true)} className={`${button} shrink-0 border px-2`}><HelpCircle size={17}/></button><button aria-label={expanded?"Reducir":"Expandir"} title={expanded?"Reducir":"Expandir"} onClick={()=>{setExpanded(v=>!v);setPanelOpen(expanded)}} className={button}>{expanded?<Minimize2 size={16}/>:<Expand size={16}/>}</button></header>
+    <header data-class-header={guidedClass?"true":undefined} className="z-40 flex min-w-0 shrink-0 items-center gap-1 overflow-x-auto sm:gap-2 border-b bg-white px-2 py-1"><button title="Volver al panel de EDUAI" aria-label="Volver al panel de EDUAI" onClick={exitNotebook} className={button}><ArrowLeft size={16}/></button><h1 className="min-w-0 flex-1 truncate text-sm font-bold">Cuaderno digital interactivo</h1><span className="hidden max-w-32 truncate text-xs text-slate-500 md:block">{notebook.title}</span><span title={saveError||"Estado de guardado"} role="status" className={"shrink-0 text-xs "+(saveError?"text-rose-700":"text-slate-500")}>{cloud==="synced"?"Guardado":cloud==="saving"?"Guardando…":cloud==="error"?"Sin guardar":saveError?"Copia local · sin sincronizar":"Copia local"}</span><button onClick={()=>queueSave({...notebook,updatedAt:now()},0)} className={`${button} bg-blue-600 text-white`}><Save size={15}/>Guardar</button><button type="button" aria-pressed={lessonMode} onClick={toggleLessonMode} title={lessonMode?"Cambiar a modo cuaderno":"Abrir modo clase"} className={`${button} shrink-0 border ${lessonMode?"border-blue-300 bg-blue-50 text-blue-800":""}`}><BookOpen size={15}/>{lessonMode?"Modo cuaderno":"Modo clase"}</button><button className={button+" shrink-0 border text-teal-800"} onClick={enterLaboratory}>⚗ Terminal de química</button><button onClick={()=>void openJournal()} disabled={journalOpening} className={button+" shrink-0 border"}><Layers size={15}/>{journalOpening?"Abriendo…":"Bitácoras"}</button><NotebookDictionary model={selected?.kind==="math"?(mathDemo?.id===selected.id?mathDemo.model:selected.model):undefined}/><button type="button" aria-label="Guía de la pizarra" title="Guía de la pizarra" onClick={()=>setWelcomeOpen(true)} className={`${button} shrink-0 border px-2`}><HelpCircle size={17}/></button><button aria-label={expanded?"Reducir":"Expandir"} title={expanded?"Reducir":"Expandir"} onClick={()=>{setExpanded(v=>!v);setPanelOpen(expanded)}} className={button}>{expanded?<Minimize2 size={16}/>:<Expand size={16}/>}</button></header>
     <main className="flex min-h-0 min-w-0 flex-1 flex-col gap-1 p-1">
       {guidedClass&&activeClass&&<ClassFlow run={activeClass} active={page.id} onSelect={selectClassStep} agendaOpen={classAgendaOpen} utilitiesOpen={classUtilitiesOpen} onAgenda={()=>{setPanelOpen(false);setClassAgendaOpen(v=>panelOpen||!v);if(window.matchMedia("(max-width:1023px)").matches)setClassUtilitiesOpen(false)}} onUtilities={()=>{setClassUtilitiesOpen(v=>!v);if(window.matchMedia("(max-width:1023px)").matches){setClassAgendaOpen(false);setPanelOpen(false)}}} onNew={()=>{if(!busy()){setInitialPlanning("");setClassPicker(true)}}}/>}
       {guidedClass&&<div className="edu-class-status"><span>{classLocked?"Presentación: objetos protegidos contra arrastre":"Edición: puedes escribir y mover objetos"}</span><button className="edu-class-pill" onClick={()=>{if(!busy()){setClassLocked(v=>!v);setPanelOpen(false);setTool("select")}}}>{classLocked?"Activar edición":"Modo presentación"}</button></div>}

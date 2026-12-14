@@ -1298,3 +1298,27 @@ assert.equal(youtubeEmbed("https://youtu.be/abcdefghijk"),"https://www.youtube-n
 assert.equal(youtubeEmbed("https://youtube.com.example.org/watch?v=abcdefghijk"),"")
 assert.equal(manualClass().steps.length,3)
 console.log("[guided-class-workspace] daily planner sessions, dates, duration conservation, indicators, hidden answers, clock, media URL safety and notebook persistence")
+
+import {readNotebookView,resolveNotebookView,notebookHref,chemistryHref,journalHref,journalReturnHref,classHistoryHref} from "../components/whiteboard/notebook-navigation"
+import {readBench} from "../components/whiteboard/bench"
+const navBook={id:"book-a",activePageId:"p2",pages:[{id:"p1"},{id:"p2"},{id:"extra"}],classRun:{steps:[{id:"p1"},{id:"p2"}]}}
+const plainView={book:"book-a",page:"p2",mode:"notebook" as const,locked:false}
+const lessonView={...plainView,mode:"class" as const,locked:true}
+for(const view of [plainView,lessonView]){
+ for(const href of [notebookHref(view),chemistryHref(view),classHistoryHref(view),journalHref(view)]){
+  assert.deepEqual(readNotebookView(new URL(href,"https://eduai.test").search),view)
+ }
+ assert.equal(journalReturnHref(new URL(journalHref(view),"https://eduai.test").search),notebookHref(view))
+ assert.equal(journalReturnHref(new URL(journalHref(view,true),"https://eduai.test").search),chemistryHref(view,true))
+ assert.deepEqual(resolveNotebookView(view,navBook),view)
+}
+assert.equal(resolveNotebookView(readNotebookView(""),navBook).mode,"notebook")
+assert.equal(readNotebookView("?classNotebook=book-a").mode,"class")
+assert.equal(resolveNotebookView({...lessonView,page:"extra"},navBook).page,"p2")
+assert.equal(resolveNotebookView(lessonView,{...navBook,classRun:undefined}).mode,"notebook")
+assert.equal(readNotebookView("?book=https://evil.example&mode=bad&locked=1").book,"")
+assert.equal(journalReturnHref("?from=https://evil.example"),"/pizarra-interactiva?mode=notebook")
+assert.deepEqual(readBench(initialBench()),initialBench())
+assert.equal(readBench({...initialBench(),dose:500}),null)
+assert.equal(readBench({...initialBench(),cups:[]}),null)
+console.log("[whiteboard-navigation] explicit mode, notebook and page round trips, allowlisted destinations and virtual bench restore")

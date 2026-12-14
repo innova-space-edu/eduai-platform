@@ -14,7 +14,7 @@ function viewParams(view:NotebookView){
  return p
 }
 export const notebookHref=(view:NotebookView)=>"/pizarra-interactiva?"+viewParams(view)
-export const chemistryHref=(view:NotebookView)=>"/terminal-quimica?"+viewParams(view)
+export function chemistryHref(view:NotebookView,resume=false){const p=viewParams(view);if(resume)p.set("resume","1");return "/terminal-quimica?"+p}
 export function journalHref(view:NotebookView,fromLab=false){
  const p=viewParams(view)
  if(view.book)p.set("notebook",safeId(view.book))
@@ -24,7 +24,7 @@ export function journalHref(view:NotebookView,fromLab=false){
 export const classHistoryHref=(view:NotebookView)=>"/pizarra-interactiva/clases?"+viewParams(view)
 export function journalReturnHref(search:string){
  const p=new URLSearchParams(search),view=readNotebookView(search)
- return p.get("from")==="lab"?chemistryHref(view):notebookHref(view)
+ return p.get("from")==="lab"?chemistryHref(view,true):notebookHref(view)
 }
 export function resolveNotebookView(view:NotebookView,book:{id:string;activePageId:string;pages:{id:string}[];classRun?:{steps:{id:string}[]}}):NotebookView{
  const mode=view.mode==="class"&&book.classRun?"class":"notebook"
