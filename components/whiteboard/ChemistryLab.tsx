@@ -4,6 +4,7 @@ import { LabJournal } from "./LabJournal";
 import { LabTerminal } from "./LabTerminal";
 import { phet, journal, missions, FIRE_DRILL_ID, type LabEvent } from "./lab-missions";
 import { readLabLog, appendLabEvent } from "./lab-link";
+import {readNotebookView,notebookHref,journalHref,replaceDestination,type NotebookView} from "./notebook-navigation";
 import {
   bottles,
   locations,
@@ -24,6 +25,7 @@ export default function ChemistryLab() {
   const recordingRef=useRef(false), runRef=useRef(""), eventsRef=useRef<LabEvent[]>([]);
   const [bench, set] = useState(initialBench),
     [tool, pick] = useState(-1);
+  const [returnView,setReturnView]=useState<NotebookView>({book:"",page:"",mode:"notebook",locked:false});
   const live = useRef(bench);
   useEffect(() => {
     live.current = bench;
@@ -33,7 +35,9 @@ export default function ChemistryLab() {
     book = useRef(""),
     handler = useRef<(f: number, t: number) => void>(() => {});
   useEffect(() => {
-    const log = readLabLog();
+    const requested=readNotebookView(window.location.search);
+    const log = readLabLog(requested.book||undefined);
+    setReturnView({...requested,book:requested.book||log?.id||""});
     if (log) {
       book.current = log.id;
       eventsRef.current=log.events.filter(e=>!e.simulation);
@@ -170,8 +174,8 @@ export default function ChemistryLab() {
           PhET ↗
         </a>
         <label className="flex items-center gap-2"><input type="checkbox" checked={recording} onChange={e=>toggleRecording(e.target.checked)}/> Activar bitácora</label>
-        <a href="/pizarra-interactiva/bitacora">Bitácoras</a>
-        <a href="/pizarra-interactiva">Volver al cuaderno</a>
+        <a href={journalHref(returnView,true)}>Bitácoras</a>
+        <a href={notebookHref(returnView)} onClick={e=>{e.preventDefault();replaceDestination(notebookHref(returnView))}}>{returnView.mode==="class"?"Volver a la clase":"Volver al cuaderno"}</a>
       </header>
       {warning && (
         <div role="alert" className="danger">

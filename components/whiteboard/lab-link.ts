@@ -22,9 +22,11 @@ export function mergeLabLog(id: string, events: LabEvent[]) {
     return events;
   }
 }
-export function readLabLog() {
+export function readLabLog(expectedId?:string) {
   try {
-    const n = JSON.parse(localStorage.getItem(currentNotebookKey) || "null");
+    let n = JSON.parse(localStorage.getItem(currentNotebookKey) || "null");
+    if(expectedId&&n?.id!==expectedId){const library=JSON.parse(localStorage.getItem("eduai-digital-whiteboard-library-v4")||"[]");n=Array.isArray(library)?library.find(b=>b?.id===expectedId):null}
+    if(expectedId&&n?.id!==expectedId)return null;
     return typeof n?.id === "string" && Array.isArray(n.pages)
       ? {
           id: n.id as string,
