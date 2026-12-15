@@ -13,11 +13,11 @@ const postcss=createRequire(require.resolve("@tailwindcss/postcss"))("postcss")
 const folder=join(process.env.RUNNER_TEMP||tmpdir(),"admin-compact-browser")
 mkdirSync(folder,{recursive:true})
 const stubs={
- "next/navigation":'const router={push(){},replace(){}};export const useRouter=()=>router;export const usePathname=()=>"/admin";',
+ "next/navigation":'const router={push(){},replace(){}};export const useRouter=()=>router;export const usePathname=()=>location.pathname==="/" ? "/admin" : location.pathname;export const useParams=()=>({shortCode:location.pathname.split("/").filter(Boolean).at(-1)});',
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
  "@/lib/supabase/client":'export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:"fixture",email:"admin@example.test"}}})},from:()=>({select:()=>({eq:()=>({maybeSingle:async()=>({data:{email:"admin@example.test"},error:null})})})})}}'
 }
-const source="import React from \"react\";import {createRoot} from \"react-dom/client\";import Admin from \"./app/admin/page\";import Family from \"./app/admin/autorizaciones-familiares/page\";import Privacy from \"./app/admin/actas-privacidad/page\";import Acts from \"./app/admin/actas-familiares/page\";import Exports from \"./app/admin/registros/page\";import Consent from \"./app/consentimiento/page\";const pages={\"/admin/autorizaciones-familiares\":Family,\"/admin/actas-privacidad\":Privacy,\"/admin/actas-familiares\":Acts,\"/admin/registros\":Exports,\"/consentimiento\":Consent};const Page=pages[location.pathname]||Admin;createRoot(document.getElementById(\"root\")).render(<Page/>);"
+const source="import React from \"react\";import {createRoot} from \"react-dom/client\";import Admin from \"./app/admin/page\";import Family from \"./app/admin/autorizaciones-familiares/page\";import Privacy from \"./app/admin/actas-privacidad/page\";import Acts from \"./app/admin/actas-familiares/page\";import Exports from \"./app/admin/registros/page\";import Consent from \"./app/consentimiento/page\";import QR from \"./app/q/[shortCode]/page\";import Bell from \"./components/admin/AdminIncidentBell\";const pages={\"/admin/autorizaciones-familiares\":Family,\"/admin/actas-privacidad\":Privacy,\"/admin/actas-familiares\":Acts,\"/admin/registros\":Exports,\"/consentimiento\":Consent};const Page=pages[location.pathname]||Admin;createRoot(document.getElementById(\"root\")).render(location.pathname.startsWith(\"/q/\")?<><QR/><Bell/></>:location.pathname===\"/qr-studio\"?<main><h1>QR Studio interno</h1><Bell/></main>:<Page/>);"
 const bundle=await build({stdin:{contents:source,loader:"tsx",resolveDir:process.cwd(),sourcefile:"admin-fixture.tsx"},bundle:true,write:false,format:"iife",platform:"browser",jsx:"automatic",define:{"process.env.NODE_ENV":'"production"'},plugins:[{name:"mock-admin-transport",setup(b){b.onResolve({filter:/.*/},a=>Object.hasOwn(stubs,a.path)?{path:a.path,namespace:"fixture"}:undefined);b.onLoad({filter:/.*/,namespace:"fixture"},a=>({contents:stubs[a.path],loader:"tsx",resolveDir:process.cwd()}))}}]})
 const css=(await postcss([tailwind({base:process.cwd(),optimize:false})]).process(readFileSync("app/globals.css","utf8"),{from:resolve("app/globals.css")})).css
 const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
@@ -27,13 +27,14 @@ const traffic={views7:60,publicViews7:40,users7:3,todayUsers:2,recent:1,days:Arr
 const user={id:"user-test",name:"Cuenta de prueba",email:"fixture@example.test",level:2,xp:0,streak_days:0,created_at:"2026-11-01",role:"teacher",lastSignIn:"2026-12-11T12:00:00Z",suspended:false}
 let report={id:"ticket-test",subject:"Reporte de prueba",description:"Solicitud de prueba",category:"problema",status:"abierto",user_name:"Usuario de prueba",user_email:"fixture@example.test",created_at:"2026-12-11T12:00:00Z",admin_reply:null}
 const posts=[]
-let analyticsCalls=0
+let analyticsCalls=0, overviewCalls=0
 let releaseAnalytics=null, holdAnalytics=false, markAnalyticsStarted=null
 const server=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost")
  if(url.pathname==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(bundle.outputFiles[0].text)}
  if(url.pathname==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css)}
- if(url.pathname==="/api/admin/edu-claw/overview"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({checkedAt:"2026-12-12T12:00:00Z",monitor:"fixture",incidents:[],tasks:[],providers:[],counts:{open:0,acknowledged:0,high:0,pendingTasks:0},limitations:[],completeSystemAudit:false}))}
+ if(url.pathname==="/api/admin/edu-claw/overview"){overviewCalls++;res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({checkedAt:"2026-12-12T12:00:00Z",monitor:"fixture",incidents:[],tasks:[],providers:[],counts:{open:0,acknowledged:0,high:0,pendingTasks:0},limitations:[],completeSystemAudit:false}))}
+ if(url.pathname==="/api/qr/DEMO"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({resource:{title:"Recurso QR compartido",description:"Lectura de prueba",resource_type:"text",text_content:"Material de clase",visibility:"public"}}))}
  if(url.pathname==="/api/privacy/self"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({accepted:true,isAdmin:true,minorRestricted:false,acceptedAt:"2026-12-01T12:00:00Z",choices:{ai_generation:true,ai_documents:false,ai_voice:false,optional_analytics:false}}))}
  if(url.pathname==="/api/family-consent/admin"){res.setHeader("Content-Type","application/json");return res.end(JSON.stringify({requests:[{id:"family-1",student_name_declared:"Estudiante prueba",guardian_full_name:"Adulto prueba",guardian_email:"fixture@example.test",guardian_relationship:"Tutor",institution_name:"Institución prueba",status:"submitted",submitted_at:"2026-12-01T12:00:00Z",decisions:{platform_access:true}}],statistics:{totals:{accessYes:1,accessNo:0,pendingReview:1,approved:0,awaitingResponse:0,answered:1},byPurpose:[{key:"platform_access",title:"Ingreso",yes:1,no:0}]},statisticsComplete:true}))}
  if(url.pathname==="/api/admin/actas-privacidad"){res.setHeader("Content-Type","application/json");const before=url.searchParams.get("before");return res.end(JSON.stringify({acts:[{folio:before?"ACTA-PRIV-1":"ACTA-PRIV-2",accountId:"fixture",name:"Titular prueba",email:"fixture@example.test",version:"v1",date:"2026-12-01T12:00:00Z",origin:"signup_declarations",choices:{ai_generation:true}}],next:before?null:"2"}))}
@@ -139,6 +140,22 @@ try{
     await page.screenshot({path:join(folder,"legal-"+path.split("/").at(-1).split("?")[0]+"-"+width+".png")})
   }
  }
+ // Render the actual shared QR page together with the globally mounted administrative bell.
+ // The server responds as an authenticated administrator to prove the route guard is effective.
+ for(const width of [1440,390]){
+  await page.setViewport({width,height:900})
+  const before=overviewCalls
+  await page.goto(base+"/q/DEMO",{waitUntil:"networkidle0"})
+  await text("Recurso QR compartido");await text("Material de clase")
+  assert.equal(await page.$$eval('button[aria-label^="Notificaciones administrativas"]',e=>e.length),0)
+  assert.equal(await page.$$eval('[aria-label="Centro de notificaciones Edu Claw"]',e=>e.length),0)
+  assert.equal(overviewCalls,before,"Shared QR must not request administrative overview")
+  await noOverflow()
+ }
+ await page.goto(base+"/qr-studio",{waitUntil:"networkidle0"})
+ await page.waitForSelector('button[aria-label^="Notificaciones administrativas"]')
+ assert.equal(await page.$$eval('button[aria-label^="Notificaciones administrativas"]',e=>e.length),1)
+ console.log("[qr-shared-bell] shared QR desktop/mobile has no bell or administrative requests; internal QR Studio retains bell")
  assert.deepEqual(errors,[])
  console.log("PASS compact admin: real component, one navigation, live metrics, users search, support filter/reply/status, desktop/mobile overflow")
 }finally{if(releaseAnalytics)releaseAnalytics();if(browser)await browser.close();await new Promise(r=>server.close(r))}
