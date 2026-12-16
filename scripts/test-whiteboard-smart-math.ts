@@ -1322,3 +1322,45 @@ assert.deepEqual(readBench(initialBench()),initialBench())
 assert.equal(readBench({...initialBench(),dose:500}),null)
 assert.equal(readBench({...initialBench(),cups:[]}),null)
 console.log("[whiteboard-navigation] explicit mode, notebook and page round trips, allowlisted destinations and virtual bench restore")
+
+import {syncClassPlanning,parseClassPlanning as parseSyncPlan,createClassRun as createSyncRun} from "../components/whiteboard/class-session"
+const syncPlan={id:"saved-plan",title:"Química",curso:"1° medio",asignatura:"Química",updated_at:"2026-12-16T10:00:00Z",content:`# Planificación docente
+
+## Objetivos de Aprendizaje
+
+Unidad: Reacciones
+
+- **OA 17:** Explicar reacciones químicas.
+
+## Indicadores de evaluación o progreso
+
+| OA | Indicador pedagógico propuesto |
+| --- | --- |
+| OA 17 | Identifica evidencias |
+
+## Objetivo de clase
+
+Reconocer evidencias.
+
+| Etapa | Tiempo | Actividad |
+| --- | --- | --- |
+| Introducción | 10 min | Observar |
+| Desarrollo | 25 min | Investigar |
+| Finalización | 10 min | Concluir |
+
+## Ticket de salida
+
+¿Qué evidencia observaste?
+
+## Adaptación NEE
+
+Apoyo visual.
+`};
+const linkedDraft=parseSyncPlan(syncPlan)[0];
+assert.deepEqual(linkedDraft.objectives,["OA 17: Explicar reacciones químicas."]);
+assert.equal(linkedDraft.unit,"Reacciones");
+const linkedRun=createSyncRun(linkedDraft,"owner",["start","work","end","ticket"]);
+linkedRun.steps[1].completed=true;linkedRun.steps[1].participation=5;linkedRun.notes="Notas conservadas";linkedRun.indicators[0].met=true;
+const refreshed=syncClassPlanning(linkedRun,{...linkedDraft,objective:"Objetivo actualizado",steps:linkedDraft.steps.map(x=>x.kind==="desarrollo"?{...x,body:"Investigar y comparar"}:x)},()=>"new");
+assert.equal(refreshed.steps[1].id,"work");assert.equal(refreshed.steps[1].body,"Investigar y comparar");assert.equal(refreshed.steps[1].participation,5);assert.equal(refreshed.steps[1].completed,true);assert.equal(refreshed.notes,"Notas conservadas");assert.equal(refreshed.indicators[0].met,true);assert.equal(refreshed.objective,"Objetivo actualizado");
+console.log("[class-planning-sync] imported OA, unit and stages; preserved page identity, progress and notes");

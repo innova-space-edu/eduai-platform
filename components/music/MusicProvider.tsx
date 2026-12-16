@@ -17,7 +17,7 @@ import {
   type EduMusicPlaylist,
   type EduMusicTrack,
 } from "@/lib/music/eduai-music-catalog";
-import { nextPlaybackId } from "@/lib/music/playback-order.mjs";
+import { nextPlaybackId, nextMixId } from "@/lib/music/playback-order.mjs";
 import { isRadioTrack, nextRadioAttempt } from "@/lib/music/radio-session.mjs";
 import { MIX_FAVORITE_SEED_ARTISTS } from "@/lib/music/mix-favorite-seed";
 import { chooseMixRequests, inferredMixSong, learnedVideoTrack, mixSongKey, normalizeArtist, trackMixKey, type MixSong } from "@/lib/music/mix-favorite";
@@ -1393,6 +1393,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
           playbackHistoryRef.current = [];
         }
       }
+      mixAdvancePendingRef.current = false;
       autoAdvanceRef.current = undefined;
       failedPlaybackRef.current.delete(track.id);
       if (track.youtubeVideoId) {
@@ -1677,14 +1678,17 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       setPlaying(resume);
     };
     if (mixActiveRef.current) {
-      const list = mixCurrentQueueRef.current.filter((track) => canAutoPlay(track, failedPlaybackRef.current));
-      const index = list.findIndex((t) => t.id === currentId);
-      const artist = normalizeArtist(currentTrack.artist);
-      const remaining = list.slice(Math.max(0, index + 1)).filter((t) => t.id !== currentId);
-      const next = remaining.find((track) => normalizeArtist(track.artist) !== artist) || remaining[0];
+      const order = mixCurrentQueueRef.current;
+      const list = order.filter(track=>canAutoPlay(track,failedPlaybackRef.current));
+      const nextId = nextMixId(order.map(t=>t.id),new Set(list.map(t=>t.id)),currentId,reason==="manual");
+      const next = list.find(track=>track.id===nextId);
       if (next) {
-        switchTo(next);
-        if (list.length - list.indexOf(next) <= 4) void refillMixFavorite();
+        mixAdvancePendingRef.current=false;
+        switchTo(next, reason==="manual" || playingRef.current);
+        if (order.length-order.findIndex(t=>t.id===next.id)<=4) void refillMixFavorite();
+      } else if(reason==="manual"&&list.some(t=>t.id===currentId)){
+        setMixFavoriteError("No hay otra canción disponible en la cola. Puedes encontrar más sin detener la reproducción.");
+        void refillMixFavorite(true);
       } else {
         mixAdvancePendingRef.current = true;
         setPlaying(false);
@@ -1756,7 +1760,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     if (!playable.length) return;
     const index = playable.findIndex((track) => track.id === currentId);
     let prev: EduMusicTrack | undefined;
-    if (shuffle) {
+    if (shuffle || mixActiveRef.current) {
       while (playbackHistoryRef.current.length && !prev) {
         const id = playbackHistoryRef.current.pop();
         prev = playable.find((track) => track.id === id && id !== currentId);
@@ -1764,7 +1768,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     }
     prev ??= playable[(index - 1 + playable.length) % playable.length];
     if (prev) {
-      const shouldContinue = playingRef.current;
+      mixAdvancePendingRef.current=false;
+      autoAdvanceRef.current=undefined;
+      const shouldContinue = mixActiveRef.current || playingRef.current;
       setCurrentId(prev.id);
       setPlaying(shouldContinue);
     }
@@ -1819,19 +1825,26 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
           player.unMute?.();
           const loadedId = youtubeVideoIdRef.current;
           if (forceLoad || loadedId !== videoId) {
-            youtubeVideoIdRef.current = videoId;
             const load = playingRef.current ? player.loadVideoById : player.cueVideoById;
-            load?.call(player, {
+            if(typeof load!=="function")throw Error("YouTube no está listo");
+            load.call(player, {
               videoId,
               startSeconds: previewStartSeconds,
               ...(previewSeconds ? { endSeconds: previewStartSeconds + previewSeconds } : {}),
             });
+            youtubeVideoIdRef.current = videoId;
           }
           if (playingRef.current) player.playVideo?.();
-        } catch {}
+        } catch {
+          youtubeVideoIdRef.current="";
+          if(!cancelled&&loadFailures++<2)mountRetry=window.setTimeout(mountPlayer,400);
+          else if(!cancelled){setOnlineError("No se pudo cambiar el video. Selecciona otra canción o abre la fuente.");setPlaying(false)}
+        }
       };
 
-      if (youtubePlayerRef.current && target.tagName !== "IFRAME") {
+      // React owns a stable host, not the iframe that the YouTube API replaces.
+      const attachedFrame = youtubePlayerRef.current?.getIframe?.();
+      if (youtubePlayerRef.current && (!attachedFrame || !target.contains(attachedFrame))) {
         try { youtubePlayerRef.current.destroy?.(); } catch {}
         youtubePlayerRef.current = null;
         youtubeReadyRef.current = false;
@@ -1839,7 +1852,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       }
       if (!youtubePlayerRef.current) {
         youtubeReadyRef.current = false;
-        youtubePlayerRef.current = new window.YT.Player(YOUTUBE_PLAYER_ID, {
+        const mount=document.createElement("div");
+        target.replaceChildren(mount);
+        youtubePlayerRef.current = new window.YT.Player(mount, {
           height: "100%",
           width: "100%",
           videoId,
@@ -1927,7 +1942,17 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       }
       try {
         const reportedId = player.getVideoData?.()?.video_id;
-        if (reportedId && reportedId !== currentTrack.youtubeVideoId) return;
+        if (reportedId && reportedId !== currentTrack.youtubeVideoId) {
+          // A stale iframe must not leave the visible queue on a different song indefinitely.
+          if(playingRef.current&&Date.now()-lastProgress>3500&&!recoveryAttempted){
+            recoveryAttempted=true;
+            const start=Math.max(0,Number(asExtendedTrack(currentTrack)?.previewStartSeconds||0));
+            const length=Math.max(0,Number(asExtendedTrack(currentTrack)?.previewSeconds||0));
+            player.loadVideoById?.({videoId:currentTrack.youtubeVideoId,startSeconds:start,...(length?{endSeconds:start+length}:{})});
+          }
+          if(playingRef.current&&Date.now()-lastProgress>20000){setOnlineError("YouTube no confirmó el cambio de canción. Pulsa reproducir o selecciona otra.");setPlaying(false)}
+          return;
+        }
         const time = Number(player.getCurrentTime?.() || 0);
         const duration = Number(player.getDuration?.() || 0);
         const state = Number(player.getPlayerState?.());
