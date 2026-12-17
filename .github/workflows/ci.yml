@@ -140,6 +140,9 @@ jobs:
       - name: EDUAI Music YouTube learning
         run: npx tsx scripts/test-mix-favorite-learning.ts
 
+      - name: EDUAI Music complete favorites and playback order
+        run: node --test scripts/test-music-favorites-sync.mjs scripts/test-music-playback-order.mjs
+
       - name: EDUAI Audio Lab Gemini TTS regression
         run: npx tsx scripts/test-gemini-narration.ts
 
