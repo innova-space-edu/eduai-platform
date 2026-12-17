@@ -119,3 +119,23 @@ details.edu-class-card[open] .edu-class-chevron{transform:rotate(90deg)}
 [data-class-shell="true"] .edu-class-card input[type="number"]{font-size:12px}
 [data-class-templates="true"]{min-height:52px}
 @media(max-width:1023px){[data-class-canvas-panel="true"]{grid-row:1}[data-class-shell="true"] main{padding:4px;gap:4px}}
+
+/* Keep the panel heading fully visible; give content and canvas predictable space. */
+.edu-class-panel-heading{flex-shrink:0;padding:10px;gap:6px;overflow:visible}
+.edu-class-panel-heading strong{font-size:15px}
+.edu-class-agenda,.edu-class-utilities{overflow-x:hidden;gap:6px;scrollbar-gutter:stable}
+.edu-class-card{padding:10px;border-radius:12px}
+.edu-class-card-title{margin-bottom:5px}
+.edu-class-templates{padding:6px;gap:5px;min-height:42px}
+.edu-class-template{min-width:0;padding:8px 5px;border-radius:9px;font-size:11px}
+.edu-class-template>svg{width:17px;height:17px}
+.edu-class-flow{padding:4px 8px;gap:6px;border-radius:12px}
+.edu-class-mode-label>span{width:30px;height:29px}
+.edu-class-status{padding:2px 8px;font-size:11px}
+.edu-class-timer{min-height:52px;margin:5px 0;border-radius:15px}
+.edu-class-participation{min-height:52px;margin:5px 0}
+[data-class-canvas-panel="true"]>[data-class-stage]{flex-shrink:0;min-height:0}
+[data-class-stage]>div:nth-of-type(2){max-height:clamp(90px,22vh,230px)}
+@media(min-width:1024px){[data-class-grid="true"]{--class-left:clamp(216px,17vw,275px);--class-right:clamp(205px,14vw,242px);gap:7px}}
+@media(max-width:1023px){.edu-class-template{min-width:122px}.edu-class-flow-actions{gap:4px}}
+@media(max-height:800px){[data-class-header="true"]{min-height:42px;padding:3px 8px}.edu-class-card{padding:8px}.edu-class-template{padding:6px 5px}.edu-class-timer{min-height:46px}.edu-class-panel-heading{padding:8px}}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { nextPlaybackId } from "../lib/music/playback-order.mjs";
+import { nextPlaybackId, nextMixId } from "../lib/music/playback-order.mjs";
 const order = ["a","b","c","d"];
 const all = new Set(order);
 test("shuffle plays every favorite before repeating", () => {
@@ -33,4 +33,13 @@ test("empty, single-track and exhausted shuffle lists", () => {
 });
 test("a failed song is not returned by the selector", () => {
   assert.equal(nextPlaybackId(order, new Set(["c","d"]), "b", true, true, new Set(), () => 0), "c");
+});
+
+test("Mix advances in displayed order, including same artist and skips failed videos",()=>{
+ assert.equal(nextMixId(order,all,"a",true),"b");
+ assert.equal(nextMixId(order,new Set(["a","c","d"]),"b",true),"c");
+ assert.equal(nextMixId(order,all,"d",true),"a");
+ assert.equal(nextMixId(order,all,"d",false),undefined);
+ assert.equal(nextMixId(["a"],new Set(["a"]),"a",true),undefined);
+ assert.equal(nextMixId(order,new Set(["b"]),undefined,false),"b");
 });

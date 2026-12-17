@@ -39,7 +39,8 @@ export default function AdminIncidentBell({ placement = "floating" }: { placemen
   const legalWorkspace = ["/consentimiento","/admin/autorizaciones-familiares","/admin/actas-privacidad","/admin/actas-familiares","/admin/registros"].includes(pathname || "");
   // Shared QR resources are a reader-facing surface, even for signed-in administrators.
   const inSharedQr = pathname === "/q" || pathname?.startsWith("/q/") === true;
-  const hidden = inSharedQr || legalWorkspace || (pathname === "/admin" ? !inline : inline);
+  const immersiveWorkspace = pathname === "/pizarra-interactiva" || pathname === "/terminal-quimica" || pathname === "/music" || pathname?.startsWith("/music/") === true;
+  const hidden = immersiveWorkspace || inSharedQr || legalWorkspace || (pathname === "/admin" ? !inline : inline);
   const inPublicExam = pathname?.startsWith("/examen/p/") === true;
   const [admin, setAdmin] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
