@@ -18,6 +18,7 @@ import {
   type EduMusicTrack,
 } from "@/lib/music/eduai-music-catalog";
 import { nextPlaybackId, nextMixId } from "@/lib/music/playback-order.mjs";
+import { readCompleteFavorites } from "@/lib/music/favorites-sync.mjs";
 import { isRadioTrack, nextRadioAttempt } from "@/lib/music/radio-session.mjs";
 import { MIX_FAVORITE_SEED_ARTISTS } from "@/lib/music/mix-favorite-seed";
 import { chooseMixRequests, inferredMixSong, learnedVideoTrack, mixSongKey, normalizeArtist, trackMixKey, type MixSong } from "@/lib/music/mix-favorite";
@@ -110,6 +111,7 @@ type MusicContextValue = {
   allTracks: EduMusicTrack[];
   liked: Set<string>;
   favoriteSyncStatus: "local" | "syncing" | "synced";
+  refreshFavorites: () => Promise<void>;
   favoriteTracks: EduMusicTrack[];
   favoriteSession: boolean;
   startFavorites: () => void;
@@ -521,6 +523,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const supabase = useMemo(() => createClient(), []);
   const favoriteCloudUserRef = useRef<string | null>(null);
   const favoriteCloudFlushingRef = useRef(false);
+  const favoriteReadPendingRef = useRef(false);
   const favoriteLocalRevisionRef = useRef(0);
   const [favoriteSyncStatus, setFavoriteSyncStatus] = useState<"local" | "syncing" | "synced">("local");
   const [mixFavoriteActive, setMixFavoriteActive] = useState(false);
@@ -730,14 +733,13 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     if (stored.playlistId) setSelectedPlaylistId(stored.playlistId);
     if (stored.likedTrackIds) setLikedTrackIds(stored.likedTrackIds);
     if (stored.likedTracks?.length) {
-      setLikedTrackSnapshots(stored.likedTracks.map(sanitizeStoredTrack).slice(0, 2000));
+      setLikedTrackSnapshots(stored.likedTracks.map(sanitizeStoredTrack));
     } else if (stored.likedTrackIds?.length && stored.onlineTracks?.length) {
       const likedIds = new Set(stored.likedTrackIds);
       setLikedTrackSnapshots(
         stored.onlineTracks
           .map(sanitizeStoredTrack)
-          .filter((track) => likedIds.has(track.id))
-          .slice(0, 2000),
+          .filter((track) => likedIds.has(track.id)),
       );
     }
     if (stored.userPlaylists) setUserPlaylists(stored.userPlaylists);
@@ -773,7 +775,8 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   // copia privada por usuario en Supabase. Si la tabla aún no existe,
   // conservamos intacta la copia local (sin sobrescribirla con una lista vacía).
   const syncCloudFavorites = useCallback(async () => {
-    if (!hydrated || typeof window === "undefined") return;
+    if (!hydrated || typeof window === "undefined" || favoriteReadPendingRef.current) return;
+    favoriteReadPendingRef.current=true;
     setFavoriteSyncStatus("syncing");
     try {
       const { data: auth } = await supabase.auth.getUser();
@@ -782,9 +785,10 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       favoriteCloudUserRef.current = userId;
       const revisionAtStart = favoriteLocalRevisionRef.current;
 
-      const { data: remote, error } = await supabase
-        .from(FAVORITES_CLOUD_TABLE).select("track_id,track").eq("user_id", userId).order("created_at", { ascending: true }).order("track_id").limit(2000);
-      if (error) { setFavoriteSyncStatus("local"); return; }
+      const readAll=()=>readCompleteFavorites(async(start,end)=>await supabase
+        .from(FAVORITES_CLOUD_TABLE).select("track_id,track",{count:"exact"}).eq("user_id",userId).order("created_at",{ascending:true}).order("track_id").range(start,end),
+        (row:{track_id:string})=>row.track_id);
+      const remote=await readAll();
 
       const importKey = `${FAVORITES_IMPORT_PREFIX}${userId}`;
       const local = safeReadState();
@@ -815,9 +819,9 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         setFavoriteSyncStatus("local");
         return;
       }
-      const { data: saved, error: refreshError } = await supabase
-        .from(FAVORITES_CLOUD_TABLE).select("track_id,track").eq("user_id", userId).order("created_at", { ascending: true }).order("track_id").limit(2000);
-      if (refreshError) { setFavoriteSyncStatus("local"); return; }
+      const saved=await readAll();
+      const {data:verifiedAuth}=await supabase.auth.getUser();
+      if(verifiedAuth.user?.id!==userId){setFavoriteSyncStatus("local");return;}
 
       // Si hubo clics durante la carga, no sustituir el estado más reciente.
       const remoteRows = saved || [];
@@ -835,7 +839,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       setFavoriteSyncStatus("synced");
     } catch {
       setFavoriteSyncStatus("local");
-    }
+    } finally {favoriteReadPendingRef.current=false;}
   }, [flushFavoriteChanges, hydrated, supabase]);
 
   useEffect(() => {
@@ -1086,7 +1090,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
       playlistId: selectedPlaylistId,
       volume,
       likedTrackIds,
-      likedTracks: likedTrackSnapshots.slice(0, 2000),
+      likedTracks: likedTrackSnapshots,
       userPlaylists,
       onlineTracks: [...onlineTracks.filter((track) => !isRadioTrack(track)).slice(0, 60), ...onlineTracks.filter(isRadioTrack).slice(-60)],
       onlineQuery,
@@ -1103,7 +1107,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       localStorage.setItem(FAVORITES_BACKUP_KEY, JSON.stringify({
-        likedTrackIds, likedTracks: likedTrackSnapshots.slice(0, 2000),
+        likedTrackIds, likedTracks: likedTrackSnapshots,
       }));
     } catch (error) {
       console.warn("[EDUAI Music] No se pudo guardar favoritos en navegador", error);
@@ -2002,7 +2006,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     );
     setLikedTrackSnapshots((prev) =>
       alreadyLiked ? prev.filter((item) => item.id !== id)
-        : [track, ...prev.filter((item) => item.id !== id)].slice(0, 2000),
+        : [track, ...prev.filter((item) => item.id !== id)],
     );
     queueFavoriteChange({
       op: alreadyLiked ? "remove" : "add", trackId: id,
@@ -2033,7 +2037,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     if (playlistId === "pl-liked") {
       const track = getTrack(trackId) || fallbackFavoriteTrack(trackId);
       setLikedTrackIds((prev) => (prev.includes(trackId) ? prev : [...prev, trackId]));
-      setLikedTrackSnapshots((prev) => [track, ...prev.filter((item) => item.id !== trackId)].slice(0, 2000));
+      setLikedTrackSnapshots((prev) => [track, ...prev.filter((item) => item.id !== trackId)]);
       queueFavoriteChange({ op: "add", trackId, track });
       setPendingTrackId(null);
       return;
@@ -2308,6 +2312,7 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
     allTracks,
     liked,
     favoriteSyncStatus,
+    refreshFavorites:syncCloudFavorites,
     favoriteTracks,
     favoriteSession,
     startFavorites,

@@ -2468,14 +2468,12 @@ function NeonMain({
 
   const recentTracks = (music.recentTracks.length ? music.recentTracks : tracks).slice(0, 6);
   const catalogTracks =
-    music.view === "mix" ? [] :
+    music.view === "mix" || music.view === "liked" ? [] :
     music.view === "search"
       ? tracks.slice(0, 48)
       : music.view === "home"
         ? recentTracks
-        : music.view === "liked"
-          ? tracks
-          : tracks.slice(0, 10);
+        : tracks.slice(0, 10);
   const tableTracks = music.view === "liked" || music.view === "mix" || music.view === "radio" ? tracks : tracks.slice(0, 10);
   const catalogScrollerRef = useRef<HTMLDivElement>(null);
   const catalogPausedRef = useRef(false);
@@ -2558,7 +2556,7 @@ function NeonMain({
   }
 
   return (
-    <main data-embedded-radio={music.view === "radio" && isEmbedTrack(music.currentTrack) && Boolean(getEmbedUrl(music.currentTrack))} className="neon-main min-h-0 overflow-hidden px-[clamp(12px,1.2vw,20px)] pb-3 pt-5">
+    <main data-favorites-view={music.view==="liked"?"true":undefined} data-embedded-radio={music.view === "radio" && isEmbedTrack(music.currentTrack) && Boolean(getEmbedUrl(music.currentTrack))} className="neon-main min-h-0 overflow-hidden px-[clamp(12px,1.2vw,20px)] pb-3 pt-5">
       <div className="gaming-main-stack flex h-full min-h-0 flex-col">
         <div className="gaming-hero relative shrink-0 px-[clamp(12px,2vw,30px)] pt-[clamp(6px,1vh,14px)]">
           <GamingHeroScene />
@@ -2722,7 +2720,8 @@ function NeonMain({
                 <button type="button" aria-pressed={radioFavoritesOnly} onClick={() => setRadioFavoritesOnly(true)} className={cn("neon-filter-chip inline-flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-[9px] font-black", radioFavoritesOnly ? "is-active border-fuchsia-300/60 text-fuchsia-100" : "border-fuchsia-300/25 text-slate-300")}>♥ Favoritas ({music.radioFavoriteTracks.length})</button>
               </div>
             ) : music.view === "liked" ? (
-              <div className="flex shrink-0 items-center gap-2">
+              <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                <button type="button" onClick={()=>void music.refreshFavorites()} disabled={music.favoriteSyncStatus==="syncing"} className="neon-filter-chip rounded-full border border-cyan-300/25 px-2 py-1 text-[9px] font-black text-cyan-100 disabled:opacity-40" aria-label="Actualizar favoritos">{music.favoriteSyncStatus==="syncing"?"Sincronizando…":"Actualizar"}</button>
                 <button type="button" onClick={music.startFavorites} disabled={!music.favoriteTracks.length} className="flex items-center gap-1 rounded-full border border-cyan-300/30 bg-cyan-400/15 px-3 py-1.5 text-[9px] font-black text-cyan-100 disabled:opacity-40">
                   {music.shuffle ? <Shuffle className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                   {music.shuffle ? "Reproducir aleatorio" : "Reproducir favoritos"}
@@ -2789,7 +2788,7 @@ function NeonMain({
                   </h2>
                   <p className="text-[9px] text-slate-500">
                     {music.view === "liked"
-                      ? `${tracks.length} canciones guardadas · desliza hacia abajo para ver todas`
+                      ? `${tracks.length} canciones guardadas · ${music.radioFavoriteTracks.length} radios en su sección`
                       : music.view === "radio" ? `${tracks.length} emisoras · lista completa abajo`
                       : catalogTracks.length
                         ? music.view === "search"
@@ -2808,7 +2807,7 @@ function NeonMain({
                       ? "✓ Guardados en tu cuenta"
                       : music.favoriteSyncStatus === "syncing"
                         ? "Sincronizando favoritos…"
-                        : "Solo en este dispositivo"}
+                        : "Copia local · actualizar"}
                   </span>
                 ) : (
                   <span className="text-[9px] font-black uppercase tracking-[.14em] text-cyan-300">{sourceLabel(music.currentTrack.source)}</span>
@@ -2870,7 +2869,7 @@ function NeonMain({
 
             <div className="gaming-table-section flex min-h-0 flex-1 flex-col">
               <div className="mb-1.5 flex shrink-0 items-center justify-between">
-                <h2 className="text-[13px] font-black text-white">{music.view === "mix" ? "Lista completa · Mix Favorite" : music.view === "home" ? "Canciones para ti" : music.view === "radio" ? "Lista completa de emisoras" : "Canciones"}</h2>
+                <h2 className="text-[13px] font-black text-white">{music.view === "mix" ? "Lista completa · Mix Favorite" : music.view === "home" ? "Canciones para ti" : music.view === "radio" ? "Lista completa de emisoras" : music.view === "liked" ? "Todas tus canciones favoritas" : "Canciones"}</h2>
                 <span className="text-[9px] font-bold text-cyan-300/85">{tableTracks.length} resultados</span>
               </div>
               {tableTracks.length ? (
@@ -4461,6 +4460,11 @@ export default function EduAIMusicPlayer({
         .gaming-catalog-controls button { display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid #12eaff80;color:#6dffe1;background:#031827; }
         .gaming-catalog-controls svg { width:17px;height:17px; }
         .eduai-music-cyber .gaming-table-section { flex:1;min-height:0; }
+        .eduai-music-cyber [data-favorites-view="true"] .gaming-catalog-controls { display:none!important; }
+        .eduai-music-cyber [data-favorites-view="true"] .gaming-results-stack { gap:6px; }
+        .eduai-music-cyber [data-favorites-view="true"] .gaming-song-list { min-height:0;max-height:none; }
+        .eduai-music-cyber [data-favorites-view="true"] .neon-track-row { min-height:36px; }
+        @media(max-width:767px){.eduai-music-cyber [data-favorites-view="true"] .gaming-song-list{max-height:60dvh;min-height:180px;}}
         .eduai-music-cyber .gaming-song-list { flex:1;min-height:0 !important;max-height:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#12eaff55 transparent; }
         .eduai-music-cyber .neon-track-row { min-height:36px;border-radius:8px; }
         .eduai-music-cyber .neon-right-panel { padding:var(--music-pad);overflow:hidden; }
