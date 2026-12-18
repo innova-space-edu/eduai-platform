@@ -172,7 +172,24 @@ const institutionalRepairNew = `        const institutionalRepairAI = await runA
           model: institutionalRepairAI.model,
           reused: institutionalRepairAI.reused,
         }`
-replaceRequired(institutionalRepairOld, institutionalRepairNew, "reparación de cronograma institucional")
+if (source.includes("const generateInstitutionalPlanning = async () => {")) {
+  // The current path validates and retries structured blocks; the obsolete
+  // full-document repair is intentionally no longer present.
+  const required = [
+    "institutionalOutput ? await generateInstitutionalPlanning()",
+    "const ai = await runAIStructuredGateway({",
+    "schema: INSTITUTIONAL_DRAFT_SCHEMA",
+    "module: \"educador-institutional-batch-v2\"",
+    "parseInstitutionalDraft(ai.data, batch)",
+    "renderInstitutionalPlanning(",
+    "inspectInstitutionalTable(result.text, weeklyOAPlan)",
+  ]
+  if (required.some(marker => !source.includes(marker)) || source.includes("const institutionalRepairAI =")) {
+    throw new Error("[educador-ai-gateway] Contrato incompleto del cronograma institucional por bloques")
+  }
+} else {
+  replaceRequired(institutionalRepairOld, institutionalRepairNew, "reparación de cronograma institucional")
+}
 
 const repairOld = `      const repaired = await callAI([
         ...aiMessages,
