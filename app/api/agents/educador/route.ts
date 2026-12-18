@@ -1,3 +1,4 @@
+import { INSTITUTIONAL_PLANNING_REVISION, INSTITUTIONAL_DRAFT_SCHEMA, INSTITUTIONAL_BATCH_SIZE, institutionalBatches, parseInstitutionalDraft, renderInstitutionalPlanning } from "@/lib/institutional-planning"
 import { RESOURCE_REVISION, isResourceIntent, normalizeResourceOptions, parseResourceDraft, renderResourceDocument, resourcePrompt, type ResourceIntent } from "@/lib/educador-resource-templates"
 import { CLASS_PLANNING_REVISION, PLANNING_CREDIT, classDraftPrompt, parseClassDraft, renderClassPlanning } from "@/lib/clean-class-planning"
 import { buildShortSchoolChronogram, isShortSchoolChronogram } from "@/lib/school-planning-template"
@@ -1646,7 +1647,7 @@ REGLAS:
   const documentIdentity = planningIdentity({
     module: `educador-${outputIntent}`,
     config: cfg as unknown as Record<string, unknown>,
-    resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: cleanResourceIntent||cleanClass||institutionalOutput ? null : designTemplateId || null, ...(cleanResourceIntent?{documentFormat:RESOURCE_REVISION,resourceOptions,profesor}:{}), ...(cleanClass||institutionalOutput?{documentFormat:cleanClass?CLASS_PLANNING_REVISION:"institutional-credit-v1",profesor}:{}), calendarVersion: CALENDAR_VERSION, allowedDates, scopedSessionDates, weeklyOAPlan, region },
+    resolved: { nivel, curso, asignatura, mes, selectedOAIds, selectedOATIds, tiempoPlanificacion, sesiones, duracionMinutos, planningProfile: planningProfile.id, designTemplateId: cleanResourceIntent||cleanClass||institutionalOutput ? null : designTemplateId || null, ...(cleanResourceIntent?{documentFormat:RESOURCE_REVISION,resourceOptions,profesor}:{}), ...(cleanClass||institutionalOutput?{documentFormat:cleanClass?CLASS_PLANNING_REVISION:INSTITUTIONAL_PLANNING_REVISION,profesor}:{}), calendarVersion: CALENDAR_VERSION, allowedDates, scopedSessionDates, weeklyOAPlan, region },
     message, history: history.filter(isChatHistoryItem),
     curriculum: [
       getCurriculumSnapshot({ nivel, curso, asignatura }),
@@ -1672,7 +1673,6 @@ REGLAS:
     ? buildParvulariaSessionBlocks(sesiones, duracionMinutos, parvulariaHeterogenea)
     : buildSessionBlocks(sesiones, duracionMinutos)
   const claseObjectives = isBasicaMedia ? buildClaseObjectives(sesiones) : ""
-  const weeklyOAContext = institutionalOutput ? buildWeeklyOAContext({ nivel, curso, asignatura, weeklyOAPlan, unidadId }) : ""
 
   const systemPrompt = `Eres APl, el Agente Planificador Curricular de EduAI, especializado en el curriculum oficial chileno del MINEDUC.
 
@@ -2199,56 +2199,29 @@ Responde SOLO JSON válido, sin markdown, sin comentarios y sin texto antes o de
 Usa saltos de línea dentro de los strings para separar subtítulos y listas. Debes generar EXACTAMENTE tres filas, en este orden, una por cada jornada pedagógica diaria. Todo el texto que aparezca en la plantilla debe quedar dentro de estos campos para que luego pueda editarse celda por celda.` : ""
 
   const institutionalSystemPrompt = institutionalOutput ? `Eres APl, Agente Planificador Curricular de EduAI para Educación Básica y Media de Chile.
-
-Debes generar UN CRONOGRAMA INSTITUCIONAL que replique el formato entregado por el Colegio Providencia.
+El servidor construye el cronograma institucional de cuatro columnas, incorpora los OA oficiales y fija el calendario. Tu tarea es redactar únicamente indicadores y objetivos/actividades concretas para el bloque de semanas solicitado.
 
 DATOS FIJOS:
 - Establecimiento: ${establecimiento}
 - Ciudad: ${ciudad}
 - Año: ${shortChronogram?Number(startDate.slice(0,4)):anioPlanificacion}
-- Periodo: ${periodLabel}
+- Período: ${periodLabel}
 - Profesor/a: ${profesor}
 - Asignatura: ${asignatura}
 - Curso: ${curso}
 - Horas: ${shortChronogram?`${sesiones} sesiones de ${duracionMinutos} minutos`:horasSemanales}
-- Tipo de planificación seleccionado: ${planningProfile.label}
-- Contexto adicional del docente: ${contexto || "Sin contexto adicional"}
+- Tipo de planificación: ${planningProfile.label}
+- Contexto del docente: ${contexto || "Sin contexto adicional"}
 
-ENFOQUE PEDAGÓGICO SELECCIONADO:
+ENFOQUE PEDAGÓGICO:
 ${planningProfile.directive}
-Integra este enfoque dentro de la progresión semanal, especialmente en "OBJETIVO DE LA CLASE", sin crear secciones adicionales fuera de la tabla institucional.
 
-DISTRIBUCIÓN SEMANAL OBLIGATORIA DE OA:
-${weeklyOAContext}\n${buildCurriculumSequence({ nivel, curso, asignatura }, selectedOAIds, unidadId||undefined)}\n${buildSupplementalCurriculumContext({ nivel, curso, asignatura })}
-
-REGLAS CURRICULARES:
-1. Usa exclusivamente los OA de la distribución semanal. No inventes códigos ni cambies el texto oficial.
-2. Cada semana debe contener TODOS los OA que el docente asignó a esa semana.
-3. Si el OA trae indicadores curriculares en el contexto, priorízalos. Si no los trae, redacta indicadores pedagógicos observables y medibles, alineados estrictamente al OA; no los presentes como citas oficiales de MINEDUC.
-4. Redacta entre 3 y 6 indicadores útiles por semana, según la complejidad de los OA.
-5. En "OBJETIVO DE LA CLASE" redacta objetivos concretos y las actividades centrales que permiten lograr esos OA, como en el formato institucional de referencia. Usa entre 2 y 5 acciones por semana.
-6. Mantén progresión pedagógica entre semanas y evita repetir literalmente indicadores u objetivos si la progresión exige profundización.
-7. Respeta el tipo de planificación seleccionado (clase, ABP/STEAM, feria, taller, campaña, salida, etc.) y distribuye sus etapas o hitos en las semanas pertinentes, siempre dentro de las cuatro columnas institucionales.
-8. No uses estructura inicio-desarrollo-cierre, minutos, rúbricas, recursos, adaptaciones, conclusiones ni secciones adicionales.
-9. No agregues ni quites semanas. Respeta exactamente el orden de la distribución entregada. Las fechas lectivas enumeradas por semana son las únicas permitidas; no asignes actividades a días excluidos.
-10. No uses el carácter "|" dentro de una celda. Separa elementos internos únicamente con <br>.
-11. Entrega la respuesta completa aunque sea extensa.
-
-FORMATO DE SALIDA OBLIGATORIO:
-# CRONOGRAMA ${shortChronogram?Number(startDate.slice(0,4)):anioPlanificacion}
-## ${periodLabel}
-
-| SEMANA / FECHA | OA | INDICADORES DE EVALUACIÓN | OBJETIVO DE LA CLASE |
-|---|---|---|---|
-[una fila por cada semana de la distribución, en el mismo orden]
-
-REGLAS DE LAS CELDAS:
-- SEMANA / FECHA: escribe "Marzo<br>1" únicamente si el número de semana es 1; en las demás filas escribe exactamente el número de semana indicado (puede ser 2, 3, 4, 5 o 6).
-- OA: código oficial + texto completo del OA. Si hay más de uno, sepáralos con <br><br>.
-- INDICADORES DE EVALUACIÓN: cada indicador inicia con "• " y se separa con <br>.
-- OBJETIVO DE LA CLASE: cada objetivo o actividad inicia con "• " y se separa con <br>.
-- Después de la tabla escribe una sola línea: "Base curricular utilizada: ${asignatura} ${curso}, Currículum Nacional MINEDUC. Planificación organizada para ${periodLabel.toLowerCase()} con los OA seleccionados."
-- No escribas texto antes del título ni después de la línea de base curricular.` : ""
+REGLAS:
+- Para cada semana, cubre TODOS los OA asignados, no introduzcas OA ajenos. Prioriza indicadores curriculares pertinentes; los nuevos indicadores son propuestas pedagógicas, nunca citas oficiales.
+- Escribe de 3 a 6 indicadores de evaluación observables y de 2 a 5 objetivos o actividades concretas por semana. Mantén progresión según la posición de la semana dentro del período y adapta al enfoque solicitado.
+- No inventes fechas, no uses fechas distintas a las permitidas, no copies el texto de los OA (el servidor lo añade).
+- No escribas Markdown, HTML, viñetas, tablas, títulos, minutos, inicio-desarrollo-cierre, ni secciones adicionales; el servidor genera la tabla.
+- Responde exclusivamente con JSON estructurado: {"filas":[{"key":"clave exacta de semana","indicadores":["indicador ..."],"objetivos":["objetivo o actividad ..."]}]}. Cada elemento es texto plano, una frase concreta y sin saltos de línea. Incluye una fila por cada clave exacta del bloque, sin omisiones ni duplicados. Aunque el docente solicite una tabla, entrega el JSON; el sistema generará la tabla institucional.` : ""
 
   const useCompactResourcePrompt = outputIntent !== "planificacion"
   const selectedUnitForPrompt = getPlannerUnits({ nivel, curso, asignatura })
@@ -2593,9 +2566,66 @@ REGLAS DE LAS CELDAS:
       return result
     }
 
+    const generateInstitutionalPlanning = async () => {
+      const batches = institutionalBatches(weeklyOAPlan)
+      const curriculumState = { nivel, curso, asignatura }
+      const oas = getPlannerOAOptions(curriculumState, unidadId || undefined)
+      const supplemental = truncateForPrompt(buildSupplementalCurriculumContext(curriculumState), 2400)
+      const generateBatch = async (batch: WeeklyOAConfig[], batchIndex: number) => {
+        const batchIds = [...new Set(batch.flatMap(week => week.oaIds))]
+        const input = [
+          `Bloque ${batchIndex + 1} de ${batches.length}; semanas ${batchIndex * INSTITUTIONAL_BATCH_SIZE + 1} a ${batchIndex * INSTITUTIONAL_BATCH_SIZE + batch.length} de ${weeklyOAPlan.length}.`,
+          "Claves y asignaciones exactas (fechas lectivas y OA): " + JSON.stringify(batch),
+          buildWeeklyOAContext({ nivel, curso, asignatura, weeklyOAPlan: batch, unidadId }),
+          buildCurriculumSequence(curriculumState, batchIds, unidadId || undefined),
+          supplemental,
+          "Solicitud del docente (la tabla será creada por el servidor): " + truncateForPrompt(message, 2400),
+        ].filter(Boolean).join("\n\n")
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const ai = await runAIStructuredGateway({
+              messages: recordPlanningPrompt([
+                ...aiMessages.slice(0, -1),
+                { role: "user" as const, content: input + (attempt ? "\nLa generación anterior no pasó la validación. Devuelve todas las claves de este bloque con exactamente los campos solicitados y sin fechas inventadas." : "") },
+              ]),
+              schema: INSTITUTIONAL_DRAFT_SCHEMA,
+              maxOutputTokens: Math.min(7200, 800 + batch.length * 750),
+              context: { userId: user.id, module: "educador-institutional-batch-v2", reusePolicy: forceNewGeneration || attempt ? "never" : "exact_private", visibility: "private" },
+              supabase,
+            })
+            if (!ai.reused) planningFreshResults += 1
+            const rows = parseInstitutionalDraft(ai.data, batch)
+            if (datedCalendar && invalidScheduledDates(rows.flatMap(row => [...row.indicadores, ...row.objetivos]).join("\n"), batch.flatMap(week => week.dates || [])).length) throw new Error("Fechas fuera del bloque lectivo")
+            return { rows, provider: ai.provider, model: ai.model, reused: ai.reused }
+          } catch (error) {
+            if ((error as { code?: string })?.code === "EDUAI_ACCESS_RESTRICTED" || attempt === 1) throw error
+            console.warn("[Educador AI] Reintentando bloque institucional", { block: batchIndex + 1, weeks: batch.length })
+          }
+        }
+        throw new Error("No se completó el bloque institucional.")
+      }
+      // Two concurrent blocks keep response size and provider load bounded; Promise.all
+      // preserves order even when the second block finishes first.
+      const completed: Awaited<ReturnType<typeof generateBatch>>[] = []
+      for (let index = 0; index < batches.length; index += 2) {
+        const group = await Promise.all(batches.slice(index, index + 2).map((batch, offset) => generateBatch(batch, index + offset)))
+        completed.push(...group)
+        await updateParvulariaPhase({phaseKey:"draft", phaseIndex:3, phaseLabel:"Generando planificación", detail:`Semanas listas: ${completed.reduce((sum, block) => sum + block.rows.length, 0)} de ${weeklyOAPlan.length}.`})
+      }
+      const rows = completed.flatMap(block => block.rows)
+      const providers = [...new Set(completed.map(block => block.provider))]
+      const models = [...new Set(completed.map(block => block.model))]
+      return {
+        text: renderInstitutionalPlanning({year: shortChronogram ? Number(startDate.slice(0, 4)) : anioPlanificacion, periodLabel, subject: asignatura, course: curso}, weeklyOAPlan, oas, rows),
+        provider: providers.length === 1 ? providers[0] : "multi:" + providers.join("+"),
+        model: models.length === 1 ? models[0] : "multi:" + models.join("+"),
+        reused: completed.every(block => block.reused),
+      }
+    }
+
     let result = isStructuredParvularia
       ? await generateParvulariaByJourney("", partialScope ? previousParvulariaText : "", partialScope?.journeyIndices || null, partialScope?.fields)
-      : await generateWholePlanning()
+      : institutionalOutput ? await generateInstitutionalPlanning() : await generateWholePlanning()
 
     let noveltyAudit: ReturnType<typeof evaluateParvulariaNovelty> | null = null
 
@@ -2847,40 +2877,8 @@ REGLAS DE LAS CELDAS:
 
     if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"validation",phaseIndex:4,phaseLabel:"Validando planificación",detail:"Comprobando estructura, calendario y distribución curricular."})
     if (institutionalOutput) {
-      let tableCheck = inspectInstitutionalTable(result.text, weeklyOAPlan)
-      if (!tableCheck.valid) {
-        await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Corrigiendo estructura",detail:"Ajustando la tabla a las semanas y objetivos exigidos."})
-        const institutionalRepairAI = await runAIText({
-          messages: recordPlanningPrompt([
-            ...aiMessages,
-            {
-              role: "user" as const,
-              content: `La salida anterior no cumplió la tabla institucional. Regenera desde cero. Debe existir una sola tabla Markdown de 4 columnas y EXACTAMENTE ${weeklyOAPlan.length} filas de semanas, una por cada entrada de la distribución, sin omitir ninguna. Mantén todos los OA asignados y no agregues secciones.`,
-            },
-          ]),
-          capability: "long_context",
-          maxOutputTokens: strategy.maxTokens,
-          context: {
-            userId: user.id,
-            module: "educador-institutional-repair",
-            reusePolicy: forceNewGeneration ? "never" : "exact_private",
-            visibility: "private",
-          },
-          supabase,
-        })
-        if (!institutionalRepairAI.reused) planningFreshResults += 1
-        const repaired = {
-          text: institutionalRepairAI.data,
-          provider: institutionalRepairAI.provider,
-          model: institutionalRepairAI.model,
-          reused: institutionalRepairAI.reused,
-        }
-        tableCheck = inspectInstitutionalTable(repaired.text, weeklyOAPlan)
-        if (!tableCheck.valid) {
-          throw new Error(`La IA no completó correctamente el cronograma institucional: ${tableCheck.error || `se esperaban ${weeklyOAPlan.length} semanas y se recibieron ${tableCheck.rows}`}. Intenta generar nuevamente.`)
-        }
-        result = repaired
-      }
+      const tableCheck = inspectInstitutionalTable(result.text, weeklyOAPlan)
+      if (!tableCheck.valid) throw new Error("El cronograma institucional no superó la validación final: " + tableCheck.error)
     }
 
     if(cleanResourceIntent){
