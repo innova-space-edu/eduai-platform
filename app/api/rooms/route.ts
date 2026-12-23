@@ -17,6 +17,20 @@ async function handle(req:Request,method:string){
   const {db,user,name}=ctx;const url=new URL(req.url);const body=method==="GET"?Object.fromEntries(url.searchParams):await req.json().catch(()=>null)
   if(!body)return response({error:"Solicitud inválida."},400)
   const action=body.action||(method==="PATCH"?"join":method==="GET"?"list":"create")
+  if(action==="incoming"){
+   const memberships=await db.from("collab_people").select("room_id").eq("user_id",user.id).eq("status","approved")
+   requireOk(memberships)
+   const ids=(memberships.data||[]).map(m=>m.room_id)
+   if(!ids.length)return response({calls:[]})
+   const recent=await db.from("collab_chat").select("id,room_id,user_id,user_name,content,created_at").in("room_id",ids).gte("created_at",new Date(Date.now()-60000).toISOString()).order("created_at",{ascending:false}).limit(300)
+   requireOk(recent)
+   const rows=recent.data||[]
+   const calls=rows.filter(m=>m.user_id!==user.id&&m.content==="[EduAI:videollamada]"&&!rows.some(x=>x.room_id===m.room_id&&x.user_id===m.user_id&&x.content==="[EduAI:cancelar:"+m.id+"]"))
+   if(!calls.length)return response({calls:[]})
+   const rooms=await db.from("collab_spaces").select("id,code,topic").in("id",[...new Set(calls.map(m=>m.room_id))])
+   requireOk(rooms)
+   return response({calls:calls.flatMap(m=>{const room=rooms.data?.find(r=>r.id===m.room_id);return room?[{id:m.id,caller:m.user_name,code:room.code,topic:room.topic,created_at:m.created_at}]:[]})})
+  }
   if(action==="list"){
    const {data:members,error}=await db.from("collab_people").select("room_id,status").eq("user_id",user.id).in("status",["approved","pending"]);if(error)throw Error("No se pudieron cargar las salas.")
    const ids=(members||[]).map(m=>m.room_id)
@@ -47,9 +61,18 @@ async function handle(req:Request,method:string){
    return response({code,status})
   }
   if(!host&&member?.status!=="approved")return response({status:member?.status||"not_joined",error:"Necesitas autorización del anfitrión."},403)
+  if(action==="history"){
+   const before=clean(body.before,40),beforeId=clean(body.beforeId,36)
+   let query=db.from("collab_chat").select("*").eq("room_id",room.id)
+   if(before&&uuid(beforeId)&&Number.isFinite(Date.parse(before))){const stamp=new Date(before).toISOString();query=query.or("created_at.lt."+stamp+",and(created_at.eq."+stamp+",id.lt."+beforeId+")")}
+   else if(before||beforeId)return response({error:"Cursor inválido."},400)
+   const chat=await query.order("created_at",{ascending:false}).order("id",{ascending:false}).limit(100)
+   requireOk(chat)
+   return response({messages:(chat.data||[]).reverse(),hasMore:(chat.data||[]).length===100})
+  }
   if(action==="state"){
    requireOk(await db.from("collab_people").update({last_seen:new Date().toISOString()}).eq("room_id",room.id).eq("user_id",user.id))
-   const [people,chat,tools]=await Promise.all([db.from("collab_people").select("user_id,name,status,last_seen,peer_id,call_seen,mic,camera,hand").eq("room_id",room.id).in("status",host?["approved","pending","denied"]:["approved"]),db.from("collab_chat").select("*").eq("room_id",room.id).order("created_at",{ascending:false}).limit(150),db.from("collab_tools").select("*").eq("room_id",room.id).order("updated_at",{ascending:false}).limit(200)])
+   const [people,chat,tools]=await Promise.all([db.from("collab_people").select("user_id,name,status,last_seen,peer_id,call_seen,mic,camera,hand").eq("room_id",room.id).in("status",host?["approved","pending","denied"]:["approved"]),db.from("collab_chat").select("*").eq("room_id",room.id).order("created_at",{ascending:false}).order("id",{ascending:false}).limit(150),db.from("collab_tools").select("*").eq("room_id",room.id).order("updated_at",{ascending:false}).limit(200)])
    requireOk(people);requireOk(chat);requireOk(tools)
    return response({room:publicRoom(room,host),userId:user.id,userName:name,people:people.data,messages:(chat.data||[]).reverse(),tools:tools.data})
   }
