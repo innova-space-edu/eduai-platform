@@ -5,14 +5,14 @@ import {Camera,CameraOff,Hand,Mic,MicOff,MonitorUp,PhoneOff,Video,Users} from "l
 type Person={user_id:string;name:string;peer_id:string;mic:boolean;camera:boolean;hand:boolean}
 type Signal={id:number;sender:string;payload:{type:"offer"|"answer"|"candidate";description?:RTCSessionDescriptionInit;candidate?:RTCIceCandidateInit}}
 type Peer={pc:RTCPeerConnection;stream:MediaStream;pending:RTCIceCandidateInit[]}
-const btn="flex min-w-14 flex-col items-center justify-center gap-1 rounded-2xl border border-soft bg-card-theme p-2 text-xs text-main transition hover:border-violet-400 disabled:opacity-40"
+const btn="flex min-w-14 flex-col items-center justify-center gap-1 rounded-2xl border border-slate-300 bg-white p-2 text-xs text-slate-800 transition hover:border-violet-400 disabled:opacity-40"
 function Tile({person,stream,local=false,large=false}:{person:Person;stream?:MediaStream;local?:boolean;large?:boolean}){
  const ref=useRef<HTMLVideoElement>(null)
  useEffect(()=>{if(ref.current){ref.current.srcObject=stream||null;void ref.current.play().catch(()=>{})}},[stream])
  return <div className={"relative isolate overflow-hidden rounded-2xl border border-violet-300/35 bg-card-theme shadow-sm "+(large?"min-h-[220px] flex-1":"aspect-video min-h-20")} style={{backgroundImage:"linear-gradient(135deg,rgba(167,139,250,.18),rgba(45,212,191,.11))"}}>
   <video ref={ref} autoPlay playsInline muted={local} className={"absolute inset-0 h-full w-full object-contain "+(!person.camera?"opacity-0":"")}/>
   {!person.camera&&<div className="absolute inset-0 grid place-items-center"><div className={"grid place-items-center rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 font-bold text-white shadow-md "+(large?"h-20 w-20 text-3xl":"h-10 w-10 text-lg")}>{person.name.slice(0,1).toUpperCase()}</div></div>}
-  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2"><span className="truncate rounded-full bg-card-theme/90 px-2.5 py-1 text-xs font-semibold">{person.name}{local?" (tú)":""}</span><span className="flex items-center gap-1 rounded-full bg-card-theme/90 p-1.5">{person.hand&&<Hand size={14} className="text-amber-600"/>}{person.mic?<Mic size={14} className="text-emerald-600"/>:<MicOff size={14} className="text-rose-600"/>}</span></div>
+  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2"><span className="truncate rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-slate-900">{person.name}{local?" (tú)":""}</span><span className="flex items-center gap-1 rounded-full bg-white/95 p-1.5">{person.hand&&<Hand size={14} className="text-amber-600"/>}{person.mic?<Mic size={14} className="text-emerald-600"/>:<MicOff size={14} className="text-rose-600"/>}</span></div>
  </div>
 }
 export default function CallPanel({code,userId,userName,enabled,onExit}:{code:string;userId:string;userName:string;enabled:boolean;onExit:()=>void}){
