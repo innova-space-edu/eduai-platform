@@ -25,7 +25,7 @@ async function handle(req:Request,method:string){
    const recent=await db.from("collab_chat").select("id,room_id,user_id,user_name,content,created_at").in("room_id",ids).gte("created_at",new Date(Date.now()-60000).toISOString()).order("created_at",{ascending:false}).limit(300)
    requireOk(recent)
    const rows=recent.data||[]
-   const calls=rows.filter(m=>m.user_id!==user.id&&m.content==="[EduAI:videollamada]"&&!rows.some(x=>x.room_id===m.room_id&&x.user_id===m.user_id&&x.content==="[EduAI:cancelar:"+m.id+"]"))
+   const calls=rows.filter(m=>m.user_id!==user.id&&m.content==="[EduAI:videollamada]"&&!rows.some(x=>x.room_id===m.room_id&&((x.user_id===m.user_id&&x.content==="[EduAI:cancelar:"+m.id+"]")||(x.user_id===user.id&&["[EduAI:aceptada:"+m.id+"]","[EduAI:rechazada:"+m.id+"]"].includes(x.content)))))
    if(!calls.length)return response({calls:[]})
    const rooms=await db.from("collab_spaces").select("id,code,topic").in("id",[...new Set(calls.map(m=>m.room_id))])
    requireOk(rooms)
@@ -61,6 +61,16 @@ async function handle(req:Request,method:string){
    return response({code,status})
   }
   if(!host&&member?.status!=="approved")return response({status:member?.status||"not_joined",error:"Necesitas autorización del anfitrión."},403)
+  if(action==="call-history"){
+   const invitations=await db.from("collab_chat").select("id,user_id,user_name,created_at").eq("room_id",room.id).eq("content","[EduAI:videollamada]").order("created_at",{ascending:false}).limit(100)
+   requireOk(invitations)
+   const calls=invitations.data||[]
+   const markers=calls.flatMap(c=>["[EduAI:aceptada:"+c.id+"]","[EduAI:rechazada:"+c.id+"]","[EduAI:cancelar:"+c.id+"]"])
+   if(!markers.length)return response({calls:[]})
+   const events=await db.from("collab_chat").select("user_id,user_name,content,created_at").eq("room_id",room.id).in("content",markers).order("created_at",{ascending:true})
+   requireOk(events)
+   return response({calls:calls.map(c=>{const accepted=(events.data||[]).filter(e=>e.user_id!==c.user_id&&e.content==="[EduAI:aceptada:"+c.id+"]");const rejected=(events.data||[]).filter(e=>e.user_id!==c.user_id&&e.content==="[EduAI:rechazada:"+c.id+"]");const end=(events.data||[]).find(e=>e.user_id===c.user_id&&e.content==="[EduAI:cancelar:"+c.id+"]");return {...c,accepted,rejected,status:end?(accepted.length?"finalizada":"cancelada"):accepted.length?"aceptada":Date.now()-Date.parse(c.created_at)<60000?"pendiente":rejected.length?"rechazada":"perdida",durationSeconds:end&&accepted.length?Math.max(0,Math.round((Date.parse(end.created_at)-Date.parse(accepted[0].created_at))/1000)):null}})})
+  }
   if(action==="history"){
    const before=clean(body.before,40),beforeId=clean(body.beforeId,36)
    let query=db.from("collab_chat").select("*").eq("room_id",room.id)
@@ -82,6 +92,19 @@ async function handle(req:Request,method:string){
    if(action==="rotate")requireOk(await db.from("collab_spaces").update({invite_token:crypto.randomUUID()}).eq("id",room.id))
    if(action==="admit"){if(!uuid(body.userId)||body.userId===user.id||!["approved","denied"].includes(body.status))return response({error:"Participante inválido."},400);requireOk(await db.from("collab_people").update({status:body.status,...(body.status==="denied"?{peer_id:null,call_seen:null}: {})}).eq("room_id",room.id).eq("user_id",body.userId))}
    return response({ok:true})
+  }
+  if(action==="call-response"){
+   if(!uuid(body.id)||!["aceptada","rechazada"].includes(body.status))return response({error:"Respuesta inválida."},400)
+   const invitation=await db.from("collab_chat").select("id,user_id,created_at").eq("room_id",room.id).eq("id",body.id).eq("content","[EduAI:videollamada]").maybeSingle()
+   requireOk(invitation)
+   if(!invitation.data||invitation.data.user_id===user.id||Date.now()-Date.parse(invitation.data.created_at)>=60000)return response({error:"Invitación vencida o inválida."},409)
+   const cancelled=await db.from("collab_chat").select("id").eq("room_id",room.id).eq("user_id",invitation.data.user_id).eq("content","[EduAI:cancelar:"+body.id+"]").limit(1)
+   requireOk(cancelled)
+   if(cancelled.data?.length)return response({error:"La llamada fue cancelada."},409)
+   const content="[EduAI:"+body.status+":"+body.id+"]"
+   const saved=await db.from("collab_chat").insert({room_id:room.id,user_id:user.id,user_name:name,content,type:"chat"}).select("*").single()
+   requireOk(saved)
+   return response({message:saved.data})
   }
   if(action==="message"||action==="ai-message"){
    const content=clean(body.content,16000);if(!content)return response({error:"Escribe un mensaje."},400)
