@@ -38,7 +38,8 @@ export default function CallPanel({code,userId,userName,enabled,onExit,autoJoin=
   p={pc,stream,pending:[]};peers.current.set(id,p)
   pc.ontrack=e=>{if(!stream.getTracks().some(t=>t.id===e.track.id))stream.addTrack(e.track);setRemote(prev=>({...prev,[id]:new MediaStream(stream.getTracks())}))}
   pc.onicecandidate=e=>{if(e.candidate&&alive.current)void api("signal",{to:id,payload:{type:"candidate",candidate:e.candidate.toJSON()}}).catch(()=>{})}
-  pc.onconnectionstatechange=()=>{if(pc.connectionState==="failed")setError("No se pudo conectar con un participante. Sal y vuelve a entrar; algunas redes requieren TURN.")}
+  let restarts=0,lastRestart=0
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==="connected"){restarts=0;setError("");return}if(pc.connectionState!=="failed"||!alive.current)return;if(peer.current.localeCompare(id)>=0)return;if(restarts>=3||Date.now()-lastRestart<2000){setError("No se pudo recuperar la conexión directa.");return}restarts++;lastRestart=Date.now();setError("Recuperando conexión multimedia…");void (async()=>{try{if(pc.signalingState!=="stable")return;await pc.setLocalDescription(await pc.createOffer({iceRestart:true}));await api("signal",{to:id,payload:{type:"offer",description:pc.localDescription?.toJSON()}})}catch{setError("No se pudo recuperar la conexión directa.")}})()}
   if(initiator){pc.addTransceiver("audio",{direction:"sendrecv"});pc.addTransceiver("video",{direction:"sendrecv"})}
   return p
  }
@@ -65,7 +66,7 @@ export default function CallPanel({code,userId,userName,enabled,onExit,autoJoin=
     // Process offers first. ICE may arrive before SDP, so candidates are queued.
     for(const sig of (data.signals||[]) as Signal[]){if(ids.has(sig.sender)){try{await accept(sig)}catch{setError("Error al negociar una conexión. Puedes volver a entrar.")}}cursor.current=Math.max(cursor.current,Number(sig.id))}
     for(const p of roster)if(p.peer_id!==peer.current&&!peers.current.has(p.peer_id)&&peer.current.localeCompare(p.peer_id)<0){try{await offer(p.peer_id)}catch{peers.current.get(p.peer_id)?.pc.close();peers.current.delete(p.peer_id)}}
-   }catch(e){if(!stopped){failures++;setError("Conexión interrumpida. Reintentando…");if(failures>=5){leave();setError("Conexión perdida. Vuelve a entrar a la llamada.")}}}
+   }catch(e){if(!stopped){failures++;setError("Conexión interrumpida. Reintentando…");if(failures>=5&&navigator.onLine){try{await api("call-join");cursor.current=0;for(const p of peers.current.values())p.pc.close();peers.current.clear();setRemote({});failures=0}catch{setError("Conexión interrumpida. Esperando recuperación…")}}}}
    finally{polling.current=false}
   }
   void poll();const timer=window.setInterval(()=>void poll(),1600)
