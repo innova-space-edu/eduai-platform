@@ -1,6 +1,7 @@
 "use client"
 import {useCallback,useEffect,useRef,useState} from "react"
 import Link from "next/link"
+import {createClient} from "@/lib/supabase/client"
 import MathRenderer from "@/components/ui/MathRenderer"
 import CallPanel from "./CallPanel"
 import {ArrowLeft,BookOpen,CalendarDays,Check,ChevronRight,ClipboardList,Copy,FileText,Folder,Link2,Mail,MessageCircle,PanelRightClose,PanelRightOpen,Pencil,Paperclip,Plus,Send,Shield, Sparkles,Users,Video,X} from "lucide-react"
@@ -75,6 +76,8 @@ export default function CollabClient({code,invite}:{code:string;invite:string}){
  },[code])
  const join=useCallback(async()=>{try{const res=await fetch("/api/rooms",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,token:invite})});const data=await res.json().catch(()=>({}));if(res.status===401){setAccess("login");return}if(!res.ok)throw Error(data.error||"No se pudo entrar.");setAccess(data.status);if(data.status==="approved"&&invite){const next=new URL(window.location.href);next.searchParams.delete("invite");window.history.replaceState(null,"",next.pathname+next.search)}await refresh()}catch(e){setError(e instanceof Error?e.message:"No se pudo entrar.");setAccess("error")}},[code,invite,refresh])
  useEffect(()=>{if(!joined.current){joined.current=true;void join()}const timer=window.setInterval(()=>{if(document.visibilityState==="visible")void refresh()},2500);const resume=()=>{if(document.visibilityState==="visible")void refresh()};window.addEventListener("online",resume);document.addEventListener("visibilitychange",resume);return()=>{window.clearInterval(timer);window.removeEventListener("online",resume);document.removeEventListener("visibilitychange",resume)}},[join,refresh])
+ const roomId=state?.room.id
+ useEffect(()=>{if(!roomId)return;const supabase=createClient();const channel=supabase.channel("collab-room-"+roomId).on("postgres_changes",{event:"INSERT",schema:"public",table:"collab_chat",filter:"room_id=eq."+roomId},()=>void refresh()).subscribe();return()=>{void supabase.removeChannel(channel)}},[roomId,refresh])
  const host=state?.room.host_id===state?.userId
  const toggle=(p:Panel)=>setPanel(prev=>prev===p?null:p)
  const shareLink=()=>window.location.origin+"/collab/"+encodeURIComponent(code)+(state?.room.invite_token?"?invite="+encodeURIComponent(state.room.invite_token):"")
