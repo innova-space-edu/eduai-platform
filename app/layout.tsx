@@ -11,6 +11,7 @@ import ExamLatexAnswerFix from "@/components/exam/ExamLatexAnswerFix"
 import EduAIUsageTracker from "@/components/analytics/EduAIUsageTracker"
 import DashboardLegalFooter from "@/components/legal/DashboardLegalFooter"
 import AdminIncidentBell from "@/components/admin/AdminIncidentBell"
+import IncomingCallNotice from "@/components/collab/IncomingCallNotice"
 import LegacyConsentCountdown from "@/components/legal/LegacyConsentCountdown"
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({
             {children}
             <HeaderNavigationGuard />
             <AdminIncidentBell />
+            <IncomingCallNotice />
             <DashboardLegalFooter />
             <ExamUiPolish />
             <EditExamTimeButton />
