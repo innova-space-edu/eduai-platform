@@ -47,6 +47,12 @@ async function handle(req:Request,method:string){
    return response({code,status})
   }
   if(!host&&member?.status!=="approved")return response({status:member?.status||"not_joined",error:"Necesitas autorización del anfitrión."},403)
+  if(action==="history"){
+   const offset=Math.max(0,Math.min(1000000,Math.floor(Number(body.offset)||0)))
+   const chat=await db.from("collab_chat").select("*").eq("room_id",room.id).order("created_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+99)
+   requireOk(chat)
+   return response({messages:(chat.data||[]).reverse(),hasMore:(chat.data||[]).length===100})
+  }
   if(action==="state"){
    requireOk(await db.from("collab_people").update({last_seen:new Date().toISOString()}).eq("room_id",room.id).eq("user_id",user.id))
    const [people,chat,tools]=await Promise.all([db.from("collab_people").select("user_id,name,status,last_seen,peer_id,call_seen,mic,camera,hand").eq("room_id",room.id).in("status",host?["approved","pending","denied"]:["approved"]),db.from("collab_chat").select("*").eq("room_id",room.id).order("created_at",{ascending:false}).limit(150),db.from("collab_tools").select("*").eq("room_id",room.id).order("updated_at",{ascending:false}).limit(200)])
