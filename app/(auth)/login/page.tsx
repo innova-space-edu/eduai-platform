@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
 import { Zap, Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react"
+import { Smartphone, ArrowRight } from "lucide-react"
 import LegalFooter from "@/components/legal/LegalFooter"
 import { PRIVACY_TERMS_VERSION } from "@/components/legal/PrivacyConsentPanel"
 import { hasLegacyConsentGrace } from "@/lib/family-consent/transition"
@@ -165,6 +166,15 @@ export default function LoginPage() {
             </Link>
           </p>
         </div>
+
+        <Link href="/descargar" className="mt-4 flex items-center gap-3 rounded-2xl border border-medium bg-card-theme p-4 text-left transition-colors hover:bg-card-soft-theme">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300"><Smartphone size={21} aria-hidden="true" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-main">EduAI en Android</span>
+            <span className="mt-0.5 block text-xs text-muted2">Descarga gratuita · requisitos e instalación</span>
+          </span>
+          <ArrowRight size={18} className="shrink-0 text-muted2" aria-hidden="true" />
+        </Link>
 
         <LegalFooter compact />
       </div>
