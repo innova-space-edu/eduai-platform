@@ -93,6 +93,10 @@ export async function proxy(request: NextRequest) {
   if (isPublicRepositoryRead(pathname, request.method) || isPublicRepositorySubmission(pathname, request.method)) {
     return NextResponse.next({ request })
   }
+  // Android download information is public and exposes no account or private data.
+  if (["GET", "HEAD"].includes(request.method) && /^\/descargar\/?$/.test(pathname)) {
+    return NextResponse.next({ request })
+  }
   // Public survey links are intentionally accessible without an EDUAI session.
   // The isolated API verifies publication, limits submissions, and never exposes results.
   if ((request.method === "GET" && /^\/f\/[a-f0-9-]{36}\/?$/i.test(pathname)) ||
