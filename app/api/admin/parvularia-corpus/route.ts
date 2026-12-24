@@ -3,7 +3,7 @@ import { createHash } from "node:crypto"
 import { createClient as createAdminClient } from "@supabase/supabase-js"
 import { unzipSync } from "fflate"
 import * as mammoth from "mammoth"
-import * as cheerio from "cheerio"
+import { loadHtml } from "@/lib/html-extraction"
 import { createClient as createServerClient } from "@/lib/supabase/server"
 import { embedParvulariaActivities, PARVULARIA_EMBEDDING_MODEL } from "@/lib/parvularia-embeddings"
 
@@ -225,7 +225,7 @@ async function parseDocx(fileName: string, bytes: Uint8Array): Promise<ParsedSou
     mammoth.convertToHtml({ buffer }),
   ])
 
-  const $ = cheerio.load(html)
+  const $ = loadHtml(html)
   const tables: string[][][] = []
   $("table").each((_index, tableNode) => {
     const rows: string[][] = []

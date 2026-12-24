@@ -1,6 +1,8 @@
 import { randomUUID } from "crypto"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import { createClient } from "@/lib/supabase/server"
+import { extractWithPdfInspector } from "@/lib/papers/pdf-inspector"
+import { renderClawPdfPage } from "@/lib/superagent/claw-pdf-render"
 import { normalizeChatText } from "@/lib/text/normalize-chat-text"
 
 export const runtime = "nodejs"
@@ -109,6 +111,11 @@ async function parsePdf(buffer: Buffer) {
   let text = ""
 
   try {
+    const inspected=await extractWithPdfInspector(buffer)
+    if(inspected.extractionAvailable && inspected.text.trim()) text=inspected.markdown||inspected.text
+  } catch { /* Preserve the existing local parser fallback. */ }
+  try {
+    if(!text) {
     const pdfModule: any = await import("pdf-parse")
     const PDFParseCtor = pdfModule.PDFParse
 
@@ -123,6 +130,7 @@ async function parsePdf(buffer: Buffer) {
     } else if (typeof pdfModule.default === "function") {
       const result = await pdfModule.default(buffer)
       text = String(result?.text || "")
+    }
     }
   } catch (error) {
     warnings.push(`Extracción PDF local incompleta: ${error instanceof Error ? error.message : "error"}`)
@@ -286,6 +294,13 @@ export async function POST(req: Request) {
     const buffer = Buffer.from(await file.arrayBuffer())
     const mimeType = String(file.type || "").toLowerCase()
 
+    if (formData.get("operation")==="render_pdf") {
+      if(ext!=="pdf" && mimeType!=="application/pdf") return Response.json({error:"Selecciona un PDF."},{status:415})
+      try {
+        const rendered=await renderClawPdfPage(new Uint8Array(buffer),Number(formData.get("page")||1))
+        return new Response(new Uint8Array(rendered.png),{headers:{"Content-Type":"image/png","Cache-Control":"private, no-store","X-PDF-Page":String(rendered.page),"X-PDF-Pages":String(rendered.total)}})
+      }catch(error){return Response.json({error:error instanceof Error?error.message:"No se pudo convertir el PDF."},{status:422})}
+    }
     let result: { text: string; warnings: string[]; kind: string }
 
     if (ext === "pdf" || mimeType === "application/pdf") {
@@ -313,7 +328,7 @@ export async function POST(req: Request) {
     }
 
     const text = normalizeChatText(String(result.text || "")).slice(0, MAX_EXTRACTED_CHARS)
-    if (!text) {
+    if (!text && result.kind !== "pdf") {
       return Response.json({
         error: "No pude extraer información utilizable de este archivo.",
         warnings: result.warnings,
@@ -328,7 +343,7 @@ export async function POST(req: Request) {
       kind: result.kind,
       text,
       chars: text.length,
-      warnings: result.warnings,
+      warnings: text ? result.warnings : [...result.warnings,"Sin texto extraído. Puedes convertir el PDF original a PNG."],
     })
   } catch (error) {
     console.error("[Claw files] extraction failed:", error)

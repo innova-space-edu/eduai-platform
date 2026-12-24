@@ -13,9 +13,9 @@ export async function POST(request: NextRequest) {
   if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 })
 
   const body = await request.json().catch(() => ({}))
-  const { query } = body as { query: string }
+  const { query, skipAI } = body as { query: string; skipAI?: boolean }
 
-  if (!query?.trim()) {
+  if (typeof query!=="string" || !query.trim() || query.length>1000) {
     return NextResponse.json({ error: "query requerida" }, { status: 400 })
   }
 
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
   // ─── 3. Agente Investigador (Gemini + Google Search grounding) ─────────────
   // Aprovecha el agente existente de EduAI para obtener fuentes reales
   const geminiKey = process.env.GEMINI_API_KEY
-  if (geminiKey) {
+  if (geminiKey && skipAI !== true) {
     try {
       const GEMINI_MODEL = process.env.GEMINI_FAST_MODEL || "gemini-2.5-flash"
       const res = await fetch(

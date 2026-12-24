@@ -6,6 +6,9 @@ import Link from "next/link"
 import MiraVoicePopup from "@/components/mira/MiraVoicePopup"
 import MathRenderer from "@/components/ui/MathRenderer"
 import { calculateLocally } from "@/lib/math/local-python"
+import ClawArtifacts, { safeClawArtifacts } from "@/components/ui/ClawArtifacts"
+import type { ClawArtifact } from "@/lib/superagent/tool-registry"
+import { isExactPdfImageRequest, requestedPdfPage } from "@/lib/superagent/claw-intent"
 import { normalizeChatText } from "@/lib/text/normalize-chat-text"
 import {
   ArrowRight,
@@ -32,7 +35,7 @@ import {
 } from "lucide-react"
 
 type Role = "user" | "assistant"
-type Message = { role: Role; content: string }
+type Message = { role: Role; content: string; artifacts?: ClawArtifact[]; engine?: "deterministic"|"agent"|"ai"|"navigation"|"manual" }
 type Suggestion = { label: string; href: string; emoji: string }
 type CapabilityTool = {
   name: string
@@ -290,6 +293,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
   const [capabilitiesError, setCapabilitiesError] = useState("")
   const [selectedTool, setSelectedTool] = useState<CapabilityTool | null>(null)
   const [attachments, setAttachments] = useState<ChatAttachment[]>([])
+  const originalFiles = useRef(new Map<string,File>())
   const [uploadingFiles, setUploadingFiles] = useState(false)
   const [attachmentError, setAttachmentError] = useState("")
   const [copiedMessageIndex, setCopiedMessageIndex] = useState<number | null>(null)
@@ -384,6 +388,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
           chars: Number(data.chars || String(data.text || "").length),
           warnings: Array.isArray(data.warnings) ? data.warnings.map(String) : [],
         }
+        if(attachment.kind==="pdf")originalFiles.current.set(attachment.id,file)
         setAttachments((current) => [...current, attachment].slice(0, MAX_CHAT_ATTACHMENTS))
       }
     } catch (error) {
@@ -438,6 +443,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
     const decoder = new TextDecoder()
     let buffer = ""
     let full = ""
+    let completed = false
 
     const handleEvent = (block: string) => {
       const dataLine = block
@@ -453,6 +459,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
       if (Array.isArray(payload.suggestions)) {
         setSuggestions(payload.suggestions)
       }
+      if (payload.done === true) completed = true
       if (payload.error) throw new Error(String(payload.error))
     }
 
@@ -468,8 +475,11 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
 
       buffer += decoder.decode()
       if (buffer.trim()) handleEvent(buffer)
-      if (!full.trim()) updateLastAssistantMessage("Listo.")
-      return full.trim() || "Listo."
+      if (!completed || !full.trim()) throw new Error("El flujo terminó sin una respuesta completa. Intenta nuevamente.")
+      return full.trim()
+    } catch(error) {
+      updateLastAssistantMessage(full.trim() ? full+"\n\n*Respuesta interrumpida. Puedes volver a intentarlo.*" : "No se recibió una respuesta completa. Intenta nuevamente.")
+      throw error
     } finally {
       reader.releaseLock()
     }
@@ -498,6 +508,21 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
     setChatLoading(true)
 
     try {
+      const pdfs=attachments.filter(file=>file.kind==="pdf"||file.mimeType==="application/pdf")
+      if(pdfs.length && isExactPdfImageRequest(text) && (!requestedToolName||requestedToolName==="generate_image")){
+        if(pdfs.length!==1){appendChatMessage({role:"assistant",content:"Hay varios PDF activos. Deja adjunto el que deseas convertir e indica la página."});return}
+        const pdf=pdfs[0], original=originalFiles.current.get(pdf.id)
+        if(!original){appendChatMessage({role:"assistant",content:"Vuelve a adjuntar el PDF original para conservar exactamente el formato."});return}
+        const form=new FormData();form.append("file",original);form.append("operation","render_pdf");form.append("page",String(requestedPdfPage(text)))
+        const result=await fetch("/api/agents/claw-files",{method:"POST",body:form})
+        if(!result.ok)throw new Error((await result.json().catch(()=>({}))).error||"No se pudo convertir el documento.")
+        const png=await result.blob()
+        if(png.type!=="image/png"||png.size>2_500_000)throw new Error("El resultado no es una imagen PNG válida.")
+        const page=result.headers.get("X-PDF-Page")||"1",total=result.headers.get("X-PDF-Pages")||"1"
+        const src="data:image/png;base64,"+await blobToBase64(png)
+        appendChatMessage({role:"assistant",content:`**Página ${page} de ${total} convertida a PNG.**\n\nSe conserva el diseño del PDF original, sin reconstrucción por IA ni publicación en la galería.`,artifacts:[{kind:"image",mimeType:"image/png",src,name:pdf.name.replace(/\.pdf$/i,"")+`-pagina-${page}.png`}]})
+        return
+      }
       // Never bypass a selected tool or an attached document.
       const local = !requestedToolName && !attachments.length ? await calculateLocally(text) : null
       if(local){appendChatMessage({role:"assistant",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*"});return}
@@ -506,7 +531,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
-          history: nextMessages.slice(-10),
+          history: nextMessages.slice(-10).map(({role,content})=>({role,content})),
           attachments: activeAttachmentPayload,
           stream: !requestedToolName,
           pageContext: {
@@ -539,11 +564,11 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
         await consumeClawStream(response)
       } else {
         const data = await response.json()
-        appendChatMessage({ role: "assistant", content: data.reply || "Listo." })
+        appendChatMessage({ role: "assistant", content: data.reply || "No se recibió un resultado.", artifacts:safeClawArtifacts(data.artifacts), engine:data.engine })
         setSuggestions(Array.isArray(data.suggestions) ? data.suggestions : [])
       }
     } catch (error) {
-      appendChatMessage({
+      if(messagesRef.current.at(-1)?.role!=="assistant")appendChatMessage({
         role: "assistant",
         content: error instanceof Error ? `No pude completar la acción: ${error.message}` : "No pude completar la acción.",
       })
@@ -576,7 +601,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: text,
-          history: nextMessages.slice(-10),
+          history: nextMessages.slice(-10).map(({role,content})=>({role,content})),
           attachments: activeAttachmentPayload,
           pageContext: {
             pathname: "/dashboard",
@@ -598,7 +623,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
       if (!response.ok) throw new Error(data?.error || "No se pudo responder")
 
       const reply = String(data.reply || "Listo.").trim()
-      appendChatMessage({ role: "assistant", content: reply })
+      appendChatMessage({ role: "assistant", content: reply, artifacts:safeClawArtifacts(data.artifacts), engine:data.engine })
       setSuggestions(Array.isArray(data.suggestions) ? data.suggestions : [])
       return reply
     } catch (error) {
@@ -826,7 +851,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
           {messages.map((message, index) => (
             <div key={`${message.role}-${index}`} className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}>
               <div
-                className={`group relative max-w-[94%] rounded-2xl px-3 py-2.5 text-[13px] leading-5 shadow-sm lg:max-w-[86%] lg:rounded-3xl lg:px-4 lg:py-3 lg:text-sm lg:leading-6 min-[2048px]:max-w-[80%] min-[2048px]:px-5 min-[2048px]:py-4 min-[2048px]:text-base min-[2048px]:leading-7 ${
+                className={`group relative min-w-0 max-w-[94%] rounded-2xl px-3 py-2.5 text-[13px] leading-5 shadow-sm lg:max-w-[86%] lg:rounded-3xl lg:px-4 lg:py-3 lg:text-sm lg:leading-6 min-[2048px]:max-w-[80%] min-[2048px]:px-5 min-[2048px]:py-4 min-[2048px]:text-base min-[2048px]:leading-7 ${
                   message.role === "user"
                     ? "claw-refresh-user rounded-br-md bg-blue-600 text-white lg:rounded-br-lg"
                     : "claw-refresh-assistant rounded-bl-md border border-soft bg-card-soft-theme pr-10 text-main lg:rounded-bl-lg lg:pr-11"
@@ -844,7 +869,10 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
                   </button>
                 )}
                 {message.role === "assistant" ? renderContent(message.content) : <p className="whitespace-pre-wrap">{message.content}</p>}
-                {message.role === "assistant" && index > 0 && !loading && <TrainingFeedback comparisonOnly answer={message.content} prompt={messages.slice(0,index).reverse().find(m=>m.role==="user")?.content} module="claw" />}
+                {message.role === "assistant" && <ClawArtifacts artifacts={message.artifacts}/>}
+                {message.role === "assistant" && message.engine && ["deterministic","agent","ai","manual"].includes(message.engine) && <span className="mt-2 inline-flex rounded-full border border-soft px-2 py-1 text-[10px] text-muted2">{message.engine==="deterministic"?"Herramienta local / servicio · sin IA":message.engine==="agent"?"Agente EduAI":message.engine==="manual"?"Operación manual":"IA"}</span>}
+
+                {message.role === "assistant" && index > 0 && !loading && !message.artifacts?.length && <TrainingFeedback comparisonOnly answer={message.content} prompt={messages.slice(0,index).reverse().find(m=>m.role==="user")?.content} module="claw" />}
               </div>
             </div>
           ))}
@@ -1002,7 +1030,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
                   </span>
                   <button
                     type="button"
-                    onClick={() => setAttachments((current) => current.filter((item) => item.id !== file.id))}
+                    onClick={() => { originalFiles.current.delete(file.id); setAttachments((current) => current.filter((item) => item.id !== file.id)) }}
                     className="ml-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full hover:bg-blue-100"
                     aria-label={`Quitar ${file.name}`}
                     title="Quitar archivo"

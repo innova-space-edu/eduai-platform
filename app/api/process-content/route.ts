@@ -48,8 +48,8 @@ async function extractSafeUrl(url: string) {
     throw new Error("La URL debe apuntar a una página HTML")
   }
   const html = (await response.text()).slice(0, 2_000_000)
-  const cheerio = await import("cheerio")
-  const $ = cheerio.load(html)
+  const { loadHtml } = await import("@/lib/html-extraction")
+  const $ = loadHtml(html)
   $("script, style, nav, footer, header, aside, iframe, noscript, .ad, .advertisement").remove()
   const title = $("h1").first().text().trim() || $("title").text().trim() || "Fuente web"
   const raw = ($("article").first().text() || $("main").first().text() || $("body").text())

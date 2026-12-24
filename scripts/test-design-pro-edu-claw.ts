@@ -1,3 +1,4 @@
+import "./test-html-extraction";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DESIGN_REFERENCES, resolveDesignReference, buildVisualSkillPrompt } from "../lib/visual-design/design-references";
@@ -40,6 +41,7 @@ assert.ok(pro.includes('"/api/image-studio/pro/optimize"'));
 assert.ok(pro.includes("allowProviderFallback: allowFallback"));
 assert.ok(gen.includes('source === "image-studio-pro"') || gen.includes('body?.source === "image-studio-pro"'));
 assert.ok(gen.includes("recordImageProviderFailures(attempts)"));
+assert.match(gen, /if \(privateResult\) \{\s*await recordImageProviderFailures\(attempts\.map\(attempt => \(\{ \.\.\.attempt, error: "Proveedor no disponible para solicitud privada" \}\)\)\)\s*\} else \{\s*await recordImageProviderFailures\(attempts\)/);
 assert.ok(gen.includes("providerOrder(\"auto\", mode).filter"));
 assert.ok(api.includes("requireIncidentAdmin()"));
 assert.ok(api.includes('status === "resolved"'));

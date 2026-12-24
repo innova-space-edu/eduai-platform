@@ -1,0 +1,27 @@
+# Claw: integración y estado de ejecución
+Cambios incrementales sobre el núcleo y el registro existentes. No cambian proveedores, roles, tablas, despliegues de producción ni servidores.
+ 
+| Área | Estado del candidato |
+| --- | --- |
+| Image Studio | Solicitud natural → API real; resultado HTTPS habitual, o artefacto raster temporal si usa un adjunto (sin galería, almacenamiento público ni caché). |
+| ChatPaper / PDF | Comparte el extractor local pdf-inspector usado por ChatPaper; mantiene fallback existente. Conversión exacta de página del PDF original desde Claw, con pdf-parse, sin generación por IA; no persiste ni indexa otro documento. El RAG completo de ChatPaper sigue requiriendo un documento del usuario en su Storage privado. |
+| Investigador, Redactor, Matemático, Traductor | Adaptadores a las API de los agentes existentes, sin crear otro motor. La búsqueda externa no recibe archivos activos por defecto. |
+| Examen docente | Usa exam-generate y su verificación curricular, devuelve preguntas y pauta en vista previa, no guarda ni publica una evaluación. |
+| Formularios Studio | Usa su generador real, devuelve vista previa; el usuario revisa antes de publicar. |
+| QR Studio | Enlace HTTPS explícito; crea recurso autenticado por defecto, devuelve acceso y descarga. Sin enlace, pide uno. |
+| Planificador, rúbricas, adaptación, explicación, resumen, código | Herramientas actuales de texto; se conserva el puente OA local donde aplica. Borrador de planificación no equivale a planificación institucional guardada. Integración con formulario/plantillas/guardado completos requiere los campos y validaciones específicas. |
+| Audio Lab | Narración y podcast usan endpoints existentes y artefactos tipados en lugar de HTML. |
+| Video Studio | Trabajo solicitado solo cuando API confirma jobId; distingue en cola de completado y de fallo. |
+| EduAI Music | Recomendación y enlace, no se afirma reproducción real. |
+| Pizarra, cuaderno, Creator Hub, editor multimedia, galería, workspace, biblioteca, nube, colaborar, reportes, admin | Navegación disponible donde corresponde; integraciones de edición/almacenamiento/administración no se marcan como ejecutadas. Requieren contratos específicos, permisos y pruebas de cada flujo. |
+
+Pruebas locales: TypeScript; regresión de intención y Markdown; prueba de núcleo con fetch simulado verificando ruta, parámetros y sesión reenviada, resultado/error/control de privacidad; render real de PDF sintético de dos páginas. No se invoca ningún proveedor de pago, no se genera contenido real de usuarios y no se certifican aún las API autenticadas en producción.
+
+## Segunda etapa: herramienta primero, IA como respaldo
+
+- **Exclusiones expresas:** Video Studio no está disponible en Claw; no existe adaptador para generar video ni editar audio/video. El orquestador responde que la edición es manual. Narración, podcast y dictado mantienen sus flujos existentes; no se introduce reproducción automática de música.
+- **Sin IA generativa:** cálculo exacto compartido, gráficos de datos y funciones evaluadas por el motor de pizarra, OA recuperados de la base curricular, búsqueda de Biblioteca y metadatos musicales; búsqueda web usa Serper/Tavily/DuckDuckGo sin Gemini primero, después Investigador si no hay resultados. Consultas limitadas a metadatos del usuario en planificador, ChatPaper, Creator Hub, workspace, Pizarra, Open Work, plantillas, Nube, galería, formularios, QR, reportes y salas. Estadísticas administrativas solo mediante el endpoint que verifica rol.
+- **Acciones explícitas:** crear Workspace, nota privada por proyecto exacto, cuaderno Open Work, pizarra con objetos de texto editables, plantilla geométrica privada del Cuaderno creativo, sala sin invitaciones, reporte con asunto/descripción, tabla explícita editable y formulario borrador (preguntas exactas = sin IA). No eliminar, compartir, publicar ni escalar permisos. No reintentar una escritura no confirmada.
+- **Contenido que requiere razonamiento:** un llamado al núcleo existente para texto de pizarra si solo se indica tema; generadores reales de Creator Hub con guardado como borrador, Formularios y Examen Docente; Planificador curricular real para una sesión con OA local inequívoco, fecha y duración explícitas; si faltan condiciones devuelve propuesta de planificación sin guardar, no inventa calendario/institución. ChatPaper consulta la caché guardada o su RAG autenticado. Si no existe herramienta aplicable, el chat usa la IA existente, sin crear un segundo orquestador. Los agentes especializados pueden usar sus validaciones, proveedores y reintentos internos existentes; no se promete una única llamada al proveedor cuando el motor necesita varias.
+- **Límites:** ninguna operación activa la edición de audio/video, genera video, publica encuestas, comparte archivos originales de Nube EduAI, modifica permisos ni administración de usuarios. La edición libre del Cuaderno creativo sigue en el usuario; Claw prepara plantillas. Consulta de Nube acotada a materiales propios; el texto explícito puede guardarse en Workspace sin subir a buckets públicos. No se certifican todavía ejecuciones de producción autenticadas.
+- **Pruebas:** test:claw-execution incluye intención, regresiones, PDF real sintético y adaptadores directos con fetch/Supabase simulados. Verifica autenticación/propietario, no-IA con datos exactos, fallback de búsqueda explícito, generación de una plantilla PNG, ausencia de video/edición, guardado como borrador y no repetir escrituras ambiguas.

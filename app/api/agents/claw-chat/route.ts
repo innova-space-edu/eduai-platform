@@ -5,7 +5,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import {
-  buildCoreSystemPrompt,
+  buildCoreMessages,
   canStreamCoreAI,
   coreGatewayCapability,
   coreTokenBudget,
@@ -13,12 +13,16 @@ import {
   runCoreCycle,
 } from "@/lib/superagent/superagent-core";
 import type { CoreContext, CoreMessage } from "@/lib/superagent/superagent-core";
-import { streamAIText, type GatewayMessage } from "@/lib/ai/gateway";
+import { streamAIText } from "@/lib/ai/gateway";
 import { getEnabledTools, isMusicListeningRequest } from "@/lib/superagent/tool-registry";
 import { EDUAI_PAGES, searchEduAIPages } from "@/lib/superagent/eduai-map";
 import { getEduAIPlatformKnowledgeContext } from "@/lib/eduai/platform-knowledge";
 import { classifyMaleCNSSource } from "@/lib/eduai/malecns-source-boundary";
+import { isExplicitNavigation } from "@/lib/superagent/claw-intent";
 import { normalizeChatText } from "@/lib/text/normalize-chat-text";
+
+export const runtime = "nodejs";
+export const maxDuration = 120;
 
 type RouteSuggestion = { label: string; href: string; emoji: string };
 
@@ -72,14 +76,14 @@ function inferRouteSuggestions(reply: string, userMessage: string) {
     userMessage.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
   );
   const needsMusicPlayback = isMusicListeningRequest(userMessage) || isMusicNavigation;
-  for (const page of searchEduAIPages(`${userMessage} ${reply}`, 6)) {
+  for (const page of isExplicitNavigation(userMessage) ? searchEduAIPages(userMessage, 3) : []) {
     if (page.key === "music" && !needsMusicPlayback) continue;
     add({ label: page.label, href: page.href, emoji: page.emoji });
   }
 
   for (const page of EDUAI_PAGES) {
     if (page.key === "music" && !needsMusicPlayback) continue;
-    if (reply.includes(page.href)) {
+    if (reply.includes(`](${page.href})`)) {
       add({ label: page.label, href: page.href, emoji: page.emoji });
     }
   }
@@ -93,7 +97,6 @@ function buildSuggestions(reply: string, message: string, toolUsed?: string) {
   const toolMap: Record<string, string> = {
     generate_image: "image_studio",
     generate_image_prompt: "image_studio",
-    generate_edu_video: "video_studio",
     recommend_focus_music: "music",
     narrate_text: "audio_lab",
     generate_podcast: "audio_lab",
@@ -107,6 +110,23 @@ function buildSuggestions(reply: string, message: string, toolUsed?: string) {
     explain_concept: "study",
     generate_code: "creator_hub",
     fix_code_error: "creator_hub",
+    research_topic: "investigator",
+    write_document: "writer",
+    solve_math: "math",
+    generate_qr: "qr_studio",
+    create_workspace:"workspace",
+    create_notebook:"open_work",
+    create_whiteboard:"whiteboard",
+    create_collaboration_room:"collaboration",
+    create_creator_document:"creator_hub",
+    create_creative_template:"creative_notebook",
+    save_workspace_note:"workspace",
+    make_data_table:"creator_hub",
+    search_library:"library",
+    ask_paper:"paper",
+    search_web_sources:"investigator",
+    search_music_catalog:"music",
+    lookup_curriculum:"educator",
   };
 
   const key = toolUsed ? toolMap[toolUsed] : undefined;
@@ -240,7 +260,7 @@ export async function POST(req: NextRequest) {
     if (!user) return NextResponse.json({ error: "No autenticado" }, { status: 401 });
 
     const { message, history = [], userName, pageContext, requestedTool, stream = false, attachments } = await req.json();
-    const cleanMessage = String(message || "").trim();
+    const cleanMessage = typeof message==="string" ? message.trim().slice(0,32000) : "";
 
     if (!cleanMessage) return NextResponse.json({ error: "Mensaje vacío" }, { status: 400 });
 
@@ -278,6 +298,7 @@ export async function POST(req: NextRequest) {
       pageMode: `${buildClawConversationMode(context.mode)}${displayName ? ` Nombre visible del usuario: ${displayName}.` : ""}${platformKnowledge ? `\n${platformKnowledge}` : ""}`,
       availableActions: context.availableActions,
       sourceContext: sourceContext || undefined,
+      hasPdfAttachment:safeFiles.some(file=>file.kind==="pdf"||file.mimeType==="application/pdf"),
       requestedTool:
         typeof requestedTool === "string"
           ? requestedTool.slice(0, 100)
@@ -285,20 +306,15 @@ export async function POST(req: NextRequest) {
     };
 
     if (stream === true && canStreamCoreAI(cleanMessage, coreContext)) {
-      const task = detectCoreAITask(cleanMessage);
-      const aiMessages: GatewayMessage[] = [
-        { role: "system", content: buildCoreSystemPrompt(coreContext) },
-        ...messages
-          .filter((item) => item.role !== "system")
-          .map((item) => ({ role: item.role, content: item.content } as GatewayMessage)),
-      ];
+      const task = sourceContext ? "long_context" : detectCoreAITask(cleanMessage);
+      const aiMessages = buildCoreMessages(messages,coreContext);
 
       const source = await streamAIText({
         messages: aiMessages,
-        maxOutputTokens: coreTokenBudget(task, true),
+        maxOutputTokens: coreTokenBudget(task, true, cleanMessage, Boolean(sourceContext)),
         preferredProvider: task === "general" ? "groq" : undefined,
         fallbackToDefault: true,
-        lite: task === "general",
+        lite: task === "general" && coreTokenBudget(task,true,cleanMessage) <= 1200,
         fastPath: true,
         context: {
           userId: user.id,
@@ -336,6 +352,7 @@ export async function POST(req: NextRequest) {
               done: true,
               suggestions: buildSuggestions(full, cleanMessage),
               task,
+              engine: "ai",
             })}\n\n`));
             controller.close();
           } catch (error) {
@@ -385,6 +402,9 @@ export async function POST(req: NextRequest) {
       latencyMs: result.latencyMs,
       toolUsed: result.toolUsed,
       wasToolCall: result.wasToolCall,
+      actionStatus: result.actionStatus,
+      engine: result.engine,
+      artifacts: result.toolResult?.artifacts || [],
       reused: Boolean(result.reused),
     });
   } catch (err: unknown) {

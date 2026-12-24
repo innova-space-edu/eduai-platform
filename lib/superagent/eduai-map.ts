@@ -91,15 +91,6 @@ export const EDUAI_PAGES: EduAIPage[] = [
     group: "media",
   },
   {
-    key: "video_studio",
-    label: "Video Studio",
-    href: "/video-studio",
-    emoji: "🎬",
-    description: "Creación de videos educativos con IA.",
-    keywords: ["video", "animación", "animacion", "text to video"],
-    group: "media",
-  },
-  {
     key: "paper",
     label: "Chat Paper",
     href: "/paper",

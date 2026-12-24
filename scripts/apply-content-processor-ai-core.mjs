@@ -137,8 +137,8 @@ if (!currentExtract.includes('fetchSafeRemoteBytes')) {
     throw new Error("La URL debe apuntar a una página HTML")
   }
   const html = buffer.toString("utf8")
-  const cheerio = await import("cheerio")
-  const $ = cheerio.load(html)
+  const { loadHtml } = await import("@/lib/html-extraction")
+  const $ = loadHtml(html)
   $("script, style, nav, footer, header, aside, iframe, noscript, .ad, .advertisement").remove()
   const title = $("h1").first().text().trim() || $("title").text().trim() || "Fuente web"
   const raw = ($("article").first().text() || $("main").first().text() || $("body").text())

@@ -109,8 +109,8 @@ async function scrapeWithFetch(url: string): Promise<ScrapeResult | null> {
     const pageTitle = cleanText(titleMatch?.[1] ?? url, 200)
 
     try {
-      const cheerio = await import("cheerio")
-      const $ = cheerio.load(html)
+      const { loadHtml } = await import("@/lib/html-extraction")
+      const $ = loadHtml(html)
       $(
         [
           "script", "style", "nav", "footer", "header", "aside", "iframe", "noscript",
