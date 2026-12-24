@@ -77,7 +77,10 @@ export function CardiacAtlas({ m, uid }: { m: MathModel; uid: string }) {
     h.avOpen = false
     h.output = 0
   }
-  if (weak) h.contraction *= 0.4
+  if (weak) {
+    h.contraction *= 0.4
+    h.output *= 0.4
+  }
   const cut = cardiacReveal(m),
     focus = heartLandmarks(m).find((p) => p.id === m.heartFocus)
   const paint = (name: string) => "url(#" + uid + "-cr-" + name + ")"
@@ -369,6 +372,37 @@ export function CardiacAtlas({ m, uid }: { m: MathModel; uid: string }) {
       ))}
     </g>
   )
+  // Educational lead II waveform, phase-locked to the mechanical cycle.
+  // Arrest here represents asystole only; other arrest rhythms are not modeled.
+  const wave = (t: number) => {
+    const g = (center: number, width: number, amplitude: number) =>
+      amplitude * Math.exp(-0.5 * ((t - center) / width) ** 2)
+    return stopped ? 0 : g(.32,.025,.13) + g(.445,.008,-.12) +
+      g(.46,.009,1) + g(.48,.009,-.24) + g(.765,.045,.28)
+  }
+  const ecgX = 354, ecgY = 151, ecgW = 182, ecgH = 58
+  const ecgPath = Array.from({length: 241}, (_, i) => {
+    const t = i / 240
+    return (i ? "L" : "M") + (ecgX + t * ecgW).toFixed(2) + " " +
+      (ecgY + 43 - wave(t) * 36).toFixed(2)
+  }).join(" ")
+  const ecg = (
+    <g data-cardiac-ecg="lead-ii" pointerEvents="none">
+      {label(stopped ? "ECG · Asistolia (ejemplo)" : "ECG · Derivación II simulada",445,145,9.5,teal,195,700)}
+      <rect x={ecgX} y={ecgY} width={ecgW} height={ecgH} rx="4" fill="#fff7f7" stroke="#e4b9b9"/>
+      {Array.from({length: 24},(_,i)=><path key={"v"+i} d={`M${ecgX+i*7.8} ${ecgY} v${ecgH}`} stroke="#eacaca" strokeWidth=".45"/>)}
+      {Array.from({length: 8},(_,i)=><path key={"h"+i} d={`M${ecgX} ${ecgY+i*8} h${ecgW}`} stroke="#eacaca" strokeWidth=".45"/>)}
+      <path d={ecgPath} stroke={teal} strokeWidth="1.7" fill="none" strokeLinejoin="round"/>
+      {!stopped && <>
+        <path d={`M${ecgX+p*ecgW} ${ecgY} v${ecgH}`} stroke="#64748b" strokeDasharray="2 2"/>
+        <circle cx={ecgX+p*ecgW} cy={ecgY+43-wave(p)*36} r="3" fill={teal} stroke="white"/>
+        {label("P",ecgX+.32*ecgW,ecgY+29,8,ink,14,700)}
+        {label("QRS",ecgX+.46*ecgW,ecgY+8,8,ink,28,700)}
+        {label("T",ecgX+.765*ecgW,ecgY+23,8,ink,14,700)}
+      </>}
+      {label(stopped ? "Sin actividad eléctrica detectable" : "1 ciclo · "+h.seconds.toFixed(2)+" s · amplitud ilustrativa",445,220,8.5,ink,195)}
+    </g>
+  )
   const messages =
     mode === "normal"
       ? h.semilunarOpen
@@ -489,6 +523,8 @@ export function CardiacAtlas({ m, uid }: { m: MathModel; uid: string }) {
           {messages.map((line, i) => (
             <g key={i}>{label(line, 445, 109 + i * 13, 10.4)}</g>
           ))}
+          {ecg}
+          <g transform="translate(311.5 180) scale(.3)">
           {plaque ? (
             <g>
               {label(
@@ -539,11 +575,12 @@ export function CardiacAtlas({ m, uid }: { m: MathModel; uid: string }) {
           ) : (
             circuit
           )}
+          </g>
           {label(
             stopped
               ? "Sin circulación efectiva"
               : weak
-                ? "Contracción reducida"
+                ? "Bombeo débil · " + Number(h.output.toFixed(2)) + " L/min"
                 : m.a + " lat/min · " + Number(h.output.toFixed(2)) + " L/min",
             445,
             256,
