@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server"
 import { runAIText, streamAIText, type GatewayMessage } from "@/lib/ai/gateway"
 import { getAvailableProviders, getModelForTask } from "@/lib/ai-router-v5"
 import type { Message, AITaskType } from "@/lib/ai-router-v5"
-import { runCoreCycle } from "@/lib/superagent/superagent-core"
+import { runCoreCycle, canStreamCoreAI } from "@/lib/superagent/superagent-core"
 import type { CoreContext } from "@/lib/superagent/superagent-core"
 
 export const runtime = "nodejs"
@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Streaming SSE compatible con la interfaz existente, ahora sobre AI Gateway.
-    if (wantStream) {
+    if (wantStream && canStreamCoreAI(lastUserMessage)) {
       const source = await streamAIText({
         messages: messagesForGateway,
         maxOutputTokens: maxTokens,
@@ -233,6 +233,8 @@ export async function POST(req: NextRequest) {
       latencyMs: result.latencyMs,
       wasToolCall: result.wasToolCall,
       toolUsed: result.toolUsed,
+      actionStatus: result.actionStatus,
+      artifacts: result.toolResult?.artifacts || [],
       reused: Boolean(result.reused),
     })
   } catch (error) {

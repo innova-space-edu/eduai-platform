@@ -918,7 +918,10 @@ export async function POST(req: Request) {
     ? String(body.educationalContext)
     : undefined
   const textPriority = body?.textPriority === true
-  const requireStorage = body?.requireStorage === true || source === "image-studio-pro"
+  // Attachment-derived output stays in the private chat. Do not upload it to
+  // the existing public-URL bucket, gallery, asset index or reusable cache.
+  const privateResult = source === "superagent" && body?.privateResult === true
+  const requireStorage = !privateResult && (body?.requireStorage === true || source === "image-studio-pro")
 
   if (!prompt) {
     return Response.json({ success: false, error: "Prompt requerido" }, { status: 400 })
@@ -953,10 +956,11 @@ export async function POST(req: Request) {
       source,
       textPriority,
       requireStorage,
+      ...(privateResult?{privateResult:true}:{}),
     },
   })
 
-  const reusable = await findReusableGeneration({
+  const reusable = privateResult ? null : await findReusableGeneration({
     supabase,
     userId: user.id,
     fingerprint,
@@ -1014,8 +1018,8 @@ export async function POST(req: Request) {
     capability: "image",
     fingerprint,
     module: source || "image-studio",
-    reusePolicy: "exact_private",
-    requestJson: { prompt, style, width, height, provider, mode, topic },
+    reusePolicy: privateResult ? "never" : "exact_private",
+    requestJson: privateResult ? { style,width,height,provider,mode,privateResult:true } : { prompt, style, width, height, provider, mode, topic },
   })
 
   try {
@@ -1094,7 +1098,7 @@ export async function POST(req: Request) {
       })
     }
 
-    await recordImageProviderFailures(attempts)
+    await recordImageProviderFailures(privateResult ? attempts.map(attempt=>({...attempt,error:"Proveedor no disponible para solicitud privada"})) : attempts)
 
     if (!imageBase64) {
       const details = attempts.map(formatAttempt)
@@ -1106,21 +1110,31 @@ export async function POST(req: Request) {
         supabase,
         requestId,
         status: "failed",
-        error: compactDetails || "Ningún proveedor quedó disponible",
+        error: privateResult ? "No private image provider succeeded" : compactDetails || "Ningún proveedor quedó disponible",
         latencyMs: Date.now() - startedAt,
-        metadata: { attempts, providerOrder: order },
+        metadata: privateResult ? {providerOrder:order,privateResult:true} : { attempts, providerOrder: order },
       })
       return Response.json(
         {
           success: false,
           code: "IMAGE_PROVIDERS_FAILED",
-          error: `No se pudo generar la imagen. ${compactDetails || "Ningún proveedor quedó disponible."}${qualityHint}`,
-          attempts,
+          error: privateResult ? "No se pudo generar la imagen privada." : `No se pudo generar la imagen. ${compactDetails || "Ningún proveedor quedó disponible."}${qualityHint}`,
+          attempts: privateResult ? [] : attempts,
           providerOrder: order,
           elapsedMs: Date.now() - startedAt,
         },
         { status: 503, headers: { "Cache-Control": "no-store" } }
       )
+    }
+
+    if (privateResult) {
+      // Bound the response to the platform's function payload limit.
+      if (!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(imageBase64) || imageBase64.length > 3_500_000) {
+        await finishGenerationRequest({supabase,requestId,status:"failed",error:"Private image exceeded the response limit",latencyMs:Date.now()-startedAt})
+        return Response.json({success:false,error:"La imagen privada excede el tamaño permitido. Solicita una imagen más sencilla."},{status:413,headers:{"Cache-Control":"no-store"}})
+      }
+      await finishGenerationRequest({supabase,requestId,status:"completed",provider:usedProvider,model:usedModel,latencyMs:Date.now()-startedAt,metadata:{privateResult:true,persistentReuseReady:false}})
+      return Response.json({success:true,imageUrl:imageBase64,provider:usedProvider,model:usedModel,type:"base64",privateResult:true},{headers:{"Cache-Control":"private, no-store"}})
     }
 
     let stored: StoredImage | null = null
@@ -1269,19 +1283,19 @@ export async function POST(req: Request) {
       { headers: { "Cache-Control": "no-store" } }
     )
   } catch (error) {
-    console.error("[Image][POST]", error)
+    console.error("[Image][POST]", privateResult ? "Private image request failed" : error)
     await finishGenerationRequest({
       supabase,
       requestId,
       status: "failed",
-      error: errMsg(error).slice(0, 1_900),
+      error: privateResult ? "Private image request failed" : errMsg(error).slice(0, 1_900),
       latencyMs: Date.now() - startedAt,
     })
     return Response.json(
       {
         success: false,
         code: "IMAGE_INTERNAL_ERROR",
-        error: `Error interno de generación: ${errMsg(error)}`,
+        error: privateResult ? "Error en la generación privada." : `Error interno de generación: ${errMsg(error)}`,
         elapsedMs: Date.now() - startedAt,
       },
       { status: 500, headers: { "Cache-Control": "no-store" } }

@@ -113,7 +113,7 @@ export async function executeSuggestedAction(params: {
 
   return {
     ok: true,
-    executed: true,
+    executed: false,
     target: suggestion.target,
     intent: suggestion.intent,
     label: suggestion.label,

@@ -59,7 +59,8 @@
     "test:school-calendar": "tsx scripts/test-chile-school-calendar.ts",
     "test:whiteboard-smart": "tsx scripts/test-whiteboard-smart-math.ts",
     "test:curriculum:assessment": "node --experimental-strip-types scripts/test-curriculum-assessment.mjs && node --experimental-strip-types scripts/generate-curriculum-assessment.mjs",
-    "curriculum:assessment:generate": "node --experimental-strip-types scripts/generate-curriculum-assessment.mjs --write"
+    "curriculum:assessment:generate": "node --experimental-strip-types scripts/generate-curriculum-assessment.mjs --write",
+    "test:claw-execution": "node --import tsx scripts/test-claw-execution.ts"
   },
   "dependencies": {
     "@andresaya/edge-tts": "^1.8.0",

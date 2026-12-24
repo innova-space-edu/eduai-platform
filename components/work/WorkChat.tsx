@@ -1,5 +1,7 @@
 "use client"
 
+import ClawArtifacts, {safeClawArtifacts} from "@/components/ui/ClawArtifacts"
+import type {ClawArtifact} from "@/lib/superagent/tool-registry"
 import TrainingFeedback from "@/components/ai/TrainingFeedback"
 import { useCallback, useEffect, useRef, useState } from "react"
 import Link from "next/link"
@@ -29,6 +31,7 @@ type ChatMessage = {
   provider?: string
   model?: string
   toolUsed?: string
+  artifacts?: ClawArtifact[]
   citations?: WorkCitation[]
   loading?: boolean
 }
@@ -301,9 +304,10 @@ export function WorkChat({
         provider: data.provider,
         model: data.model,
         toolUsed: data.toolUsed,
+        artifacts:safeClawArtifacts(data.artifacts),
       } : message))
 
-      if (data.toolUsed) {
+      if (data.toolUsed && data.actionStatus==="completed") {
         onResultCreated({
           id: `${pendingId}-${data.toolUsed}`,
           title: data.toolUsed.replace(/_/g, " "),
@@ -473,9 +477,10 @@ export function WorkChat({
                         }}
                       >{prepareRichChatContent(normalizeToolMedia(message.content))}</ReactMarkdown>
                     </div>
+                    {message.role === "assistant" && <ClawArtifacts artifacts={message.artifacts}/>}
                     {message.role === "assistant" && (
                       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-soft pt-2 text-[10px] text-muted2">
-                        <TrainingFeedback answer={message.content} prompt={messages.slice(0,messages.indexOf(message)).reverse().find(m=>m.role==="user")?.content} module="work" />
+                        {!message.artifacts?.length && <TrainingFeedback answer={message.content} prompt={messages.slice(0,messages.indexOf(message)).reverse().find(m=>m.role==="user")?.content} module="work" />}
                         {message.provider && <span>{message.provider}{message.model ? ` · ${message.model}` : ""}</span>}
                         {message.toolUsed && <span className="rounded-full bg-teal-500/10 px-2 py-0.5 text-teal-600">{message.toolUsed.replace(/_/g, " ")}</span>}
                         {!!message.citations?.length && <span>{message.citations.length} fuentes</span>}

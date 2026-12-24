@@ -8,6 +8,8 @@
 "use client"
 
 import { calculateLocally } from "@/lib/math/local-python"
+import ClawArtifacts, {safeClawArtifacts} from "@/components/ui/ClawArtifacts"
+import type {ClawArtifact} from "@/lib/superagent/tool-registry"
 import MathRenderer from "@/components/ui/MathRenderer"
 
 import TrainingFeedback from "@/components/ai/TrainingFeedback"
@@ -26,6 +28,7 @@ interface Message {
   provider?:   string
   model?:      string
   toolUsed?:   string
+  artifacts?: ClawArtifact[]
   latencyMs?:  number
   loading?:    boolean
 }
@@ -52,18 +55,6 @@ function uid() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`
 }
 
-function renderMd(text: string) {
-  return text
-    .replace(/!\[([^\]]*)\]\((data:image\/[^)]+|https?:\/\/[^)]+)\)/g, "<img src=\"$2\" alt=\"$1\" class=\"mt-3 max-h-80 w-full rounded-xl border border-soft object-contain bg-white\" />")
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.*?)\*/g, "<em>$1</em>")
-    .replace(/`([^`]+)`/g,
-      "<code class='bg-card-soft-theme px-1.5 py-0.5 rounded text-xs font-mono'>$1</code>")
-    .replace(/^### (.+)/gm, "<h3 class='font-bold text-sm mt-3 mb-1'>$1</h3>")
-    .replace(/^## (.+)/gm,  "<h2 class='font-bold text-base mt-4 mb-1'>$1</h2>")
-    .replace(/^- (.+)/gm,   "<li class='ml-4 list-disc text-sm'>$1</li>")
-    .replace(/\n\n/g, "</p><p class='mt-2'>")
-}
 
 function providerColor(p?: string) {
   if (!p) return "text-muted2"
@@ -148,6 +139,7 @@ export default function SuperAgentChat({
         provider:   data.provider,
         model:      data.model,
         toolUsed:   data.toolUsed,
+        artifacts: safeClawArtifacts(data.artifacts),
         latencyMs:  data.latencyMs,
         loading:    false,
       }
@@ -226,11 +218,8 @@ export default function SuperAgentChat({
                 </div>
               ) : (
                 <>
-                  {msg.provider==="Python · SymPy local" ? <MathRenderer content={msg.content}/> : <div
-                    className="text-sm leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: renderMd(msg.content) }}
-                  />}
-                  {msg.role === "assistant" && <TrainingFeedback answer={msg.content} prompt={messages.slice(0,messages.indexOf(msg)).reverse().find(m=>m.role==="user")?.content} module="superagent" />}
+                  {msg.role==="assistant"?<><MathRenderer content={msg.content}/><ClawArtifacts artifacts={msg.artifacts}/></>:<p className="whitespace-pre-wrap">{msg.content}</p>}
+                  {msg.role === "assistant" && !msg.artifacts?.length && <TrainingFeedback answer={msg.content} prompt={messages.slice(0,messages.indexOf(msg)).reverse().find(m=>m.role==="user")?.content} module="superagent" />}
                   {showProviderInfo && msg.role === "assistant" && msg.provider && (
                     <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                       <span className={`text-[10px] font-medium ${providerColor(msg.provider)}`}>

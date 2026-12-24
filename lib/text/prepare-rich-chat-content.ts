@@ -9,6 +9,10 @@ export function prepareRichChatContent(raw: string): string {
     .map((part, index) => {
       if (index % 2 === 1) return part;
       return part
+        // Break tags emitted by models are text, not trusted HTML.
+        .split("\n").map(line=>line.trimStart().startsWith("|")
+          ? line.replace(/<br\s*\/?\s*>/gi," · ")
+          : line.replace(/<br\s*\/?\s*>/gi,"  \n")).join("\n")
         .replace(/\\\[([\s\S]*?)\\\]/g, (_match, value: string) => "\n\n$$\n" + value.trim() + "\n$$\n\n")
         .replace(/\\\(([\s\S]*?)\\\)/g, (_match, value: string) => "$" + value.trim() + "$")
         .replace(/^[ \t]*\[[ \t]*([^\n\]]*\\(?:frac|sqrt|Delta|quad|neq|pm|sum|int|alpha|beta|gamma)[^\n\]]*)[ \t]*\][ \t]*$/gm,

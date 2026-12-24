@@ -1,6 +1,8 @@
 "use client";
 
 import { calculateLocally } from "@/lib/math/local-python";
+import ClawArtifacts, {safeClawArtifacts} from "@/components/ui/ClawArtifacts";
+import type {ClawArtifact} from "@/lib/superagent/tool-registry";
 import MathRenderer from "@/components/ui/MathRenderer";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -8,7 +10,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import EduAIMusicPlayer from "@/components/music/EduAIMusicPlayer";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; artifacts?: ClawArtifact[] };
 type PanelTab = "tips" | "chat" | "music";
 type Suggestion = { label: string; href: string; emoji: string };
 type Tip = {
@@ -255,50 +257,7 @@ function StatusDot({ online }: { online: boolean }) {
   );
 }
 
-function MsgContent({ text }: { text: string }) {
-  const parts = text.split(
-    /(!\[[^\]]*\]\((?:data:image\/[^)]+|https?:\/\/[^)]+)\)|\[[^\]]+\]\([^)]+\)|<audio controls src="data:audio\/mpeg;base64,[^"]+"><\/audio>)/g,
-  );
-  return (
-    <span className="whitespace-pre-wrap text-sm leading-relaxed">
-      {parts.map((p, i) => {
-        const img = p.match(
-          /^!\[([^\]]*)\]\((data:image\/[^)]+|https?:\/\/[^)]+)\)$/,
-        );
-        if (img)
-          return (
-            <img
-              key={i}
-              src={img[2]}
-              alt={img[1] || "Imagen generada"}
-              className="my-2 max-h-56 w-full rounded-xl border border-soft object-contain bg-white"
-            />
-          );
 
-        const audio = p.match(
-          /^<audio controls src="(data:audio\/mpeg;base64,[^"]+)"><\/audio>$/,
-        );
-        if (audio)
-          return (
-            <audio key={i} controls src={audio[1]} className="mt-2 w-full" />
-          );
-
-        const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (m)
-          return (
-            <Link
-              key={i}
-              href={m[2]}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-100 text-violet-700 hover:bg-violet-200 font-medium text-xs transition mx-0.5"
-            >
-              {m[1]} →
-            </Link>
-          );
-        return <span key={i}>{p}</span>;
-      })}
-    </span>
-  );
-}
 
 export default function SuperAgentButton() {
   const pathname = usePathname();
@@ -368,13 +327,14 @@ export default function SuperAgentButton() {
         const res = await fetch("/api/agents/claw-chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: msg, history: newMsgs.slice(-10) }),
+          body: JSON.stringify({ message: msg, history: newMsgs.slice(-10).map(({role,content})=>({role,content})) }),
         });
         const data = await res.json();
+        if (!res.ok) throw new Error("No se pudo responder");
         if (data.reply) {
           setMessages((prev) => [
             ...prev,
-            { role: "assistant", content: data.reply },
+            { role: "assistant", content: data.reply, artifacts:safeClawArtifacts(data.artifacts) },
           ]);
           if (data.suggestions?.length) setSuggestions(data.suggestions);
         }
@@ -530,7 +490,7 @@ export default function SuperAgentButton() {
                       className={`max-w-[82%] rounded-2xl px-3 py-2.5 ${m.role === "user" ? "bg-blue-600 text-white rounded-tr-sm" : "bg-card-soft-theme text-main rounded-tl-sm"}`}
                     >
                       {m.role === "assistant" ? (
-                        m.content.endsWith("*Python · SymPy local; sin llamada a IA.*") ? <MathRenderer content={m.content}/> : <MsgContent text={m.content} />
+                        <><MathRenderer content={m.content}/><ClawArtifacts artifacts={m.artifacts}/></>
                       ) : (
                         <span className="text-sm">{m.content}</span>
                       )}

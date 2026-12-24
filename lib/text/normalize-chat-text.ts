@@ -14,11 +14,11 @@ function decodeEntitiesOnce(value: string) {
   return value
     .replace(/&#x([0-9a-f]+);?/gi, (_, hex: string) => {
       const code = Number.parseInt(hex, 16)
-      return Number.isFinite(code) ? String.fromCodePoint(code) : _
+      return Number.isInteger(code) && code>=0 && code<=0x10ffff && !(code>=0xd800&&code<=0xdfff) ? String.fromCodePoint(code) : _
     })
     .replace(/&#(\d+);?/g, (_, decimal: string) => {
       const code = Number.parseInt(decimal, 10)
-      return Number.isFinite(code) ? String.fromCodePoint(code) : _
+      return Number.isInteger(code) && code>=0 && code<=0x10ffff && !(code>=0xd800&&code<=0xdfff) ? String.fromCodePoint(code) : _
     })
     .replace(/&([a-z]+);/gi, (match, name: string) => NAMED_ENTITIES[name.toLowerCase()] ?? match)
 }

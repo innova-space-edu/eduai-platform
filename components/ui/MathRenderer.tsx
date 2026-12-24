@@ -79,9 +79,10 @@ export default function MathRenderer({ content, className = "" }: Props) {
           strong: ({ children }) => <strong className="font-bold text-main">{children}</strong>,
           em: ({ children }) => <em className="italic text-sub">{children}</em>,
           blockquote: ({ children }) => <blockquote className="my-3 border-l-4 border-blue-400 bg-blue-500/5 py-2 pl-3 italic text-sub">{children}</blockquote>,
-          table: ({ children }) => <div className="my-3 max-w-full overflow-x-auto rounded-lg border border-soft"><table className="w-full border-collapse text-sm">{children}</table></div>,
-          th: ({ children }) => <th className="border-b border-soft bg-blue-500/10 px-3 py-2 text-left font-bold text-main">{children}</th>,
-          td: ({ children }) => <td className="border-b border-soft px-3 py-2 text-sub">{children}</td>,
+          table: ({ children }) => <div className="my-3 max-w-full overflow-x-auto rounded-lg border border-soft"><table className="w-full min-w-max border-collapse text-sm">{children}</table></div>,
+          th: ({ children }) => <th className="min-w-[7rem] border-b border-soft bg-blue-500/10 px-3 py-2 text-left font-bold text-main">{children}</th>,
+          td: ({ children }) => <td className="max-w-[28rem] min-w-[7rem] whitespace-normal break-words border-b border-soft px-3 py-2 text-sub">{children}</td>,
+          img: ({src,alt}) => <img src={src} alt={alt||"Imagen EduAI"} className="my-3 h-auto max-w-full rounded-xl object-contain" />,
           a: ({ children, href }) => <a href={href} target={href?.startsWith("https://") ? "_blank" : undefined} rel={href?.startsWith("https://") ? "noopener noreferrer" : undefined} className="font-medium text-blue-700 underline underline-offset-2">{children}</a>,
         }}
       >
