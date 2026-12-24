@@ -2,6 +2,7 @@ import { randomUUID } from "crypto"
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import { createClient } from "@/lib/supabase/server"
 import { extractWithPdfInspector } from "@/lib/papers/pdf-inspector"
+import { extractClawPdfText } from "@/lib/superagent/claw-document-text"
 import { renderClawPdfPage } from "@/lib/superagent/claw-pdf-render"
 import { normalizeChatText } from "@/lib/text/normalize-chat-text"
 
@@ -109,34 +110,25 @@ Devuelve Markdown limpio y legible:
 async function parsePdf(buffer: Buffer) {
   const warnings: string[] = []
   let text = ""
-
+  let completeLocalText=false
+  try {
+    const local=await extractClawPdfText(buffer)
+    text=local.text
+    completeLocalText=local.sufficient
+    if(local.missingPages.length)warnings.push("PDF con páginas sin texto local: "+local.missingPages.join(", "))
+  } catch {
+    warnings.push("Extracción de texto local incompleta.")
+  }
+  let textBased=false
   try {
     const inspected=await extractWithPdfInspector(buffer)
-    if(inspected.extractionAvailable && inspected.text.trim()) text=inspected.markdown||inspected.text
+    textBased=inspected.pdfType==="TextBased"&&inspected.confidence>=0.85&&!inspected.pagesNeedingOcr.length
+    if(!text.trim()&&inspected.extractionAvailable&&inspected.text.trim())text=inspected.markdown||inspected.text
   } catch { /* Preserve the existing local parser fallback. */ }
-  try {
-    if(!text) {
-    const pdfModule: any = await import("pdf-parse")
-    const PDFParseCtor = pdfModule.PDFParse
 
-    if (typeof PDFParseCtor === "function") {
-      const parser: any = new PDFParseCtor({ data: new Uint8Array(buffer) })
-      try {
-        const result = await parser.getText()
-        text = String(result?.text || result || "")
-      } finally {
-        if (typeof parser.destroy === "function") await parser.destroy().catch(() => undefined)
-      }
-    } else if (typeof pdfModule.default === "function") {
-      const result = await pdfModule.default(buffer)
-      text = String(result?.text || "")
-    }
-    }
-  } catch (error) {
-    warnings.push(`Extracción PDF local incompleta: ${error instanceof Error ? error.message : "error"}`)
-  }
-
-  if (buffer.byteLength <= MAX_VISUAL_BYTES) {
+  // Only use vision when a scanned/mixed document actually needs it. A
+  // complete text-based PDF (e.g., a table of agreements) needs no model.
+  if (!(completeLocalText && textBased) && buffer.byteLength <= MAX_VISUAL_BYTES) {
     const visual = await extractVisualInformation(
       [{ bytes: buffer, mimeType: "application/pdf", label: "PDF completo" }],
       "Analiza este PDF como material adjunto de una conversación educativa.",

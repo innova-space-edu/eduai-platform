@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/admin/ai-core/local-factory": ["./artifacts/ai/eduai-local-corpus-manifest.json"],
     "/api/admin/ai-core/local-knowledge-pack": ["./artifacts/ai/knowledge/**/*"],
+    "/api/agents/claw-chat": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf"],
+    "/api/superagent/chat": ["./node_modules/pdfjs-dist/standard_fonts/LiberationSans-*.ttf"],
   },
 
   // El Model Lab local necesita aislamiento cross-origin para SharedArrayBuffer y WASM multihilo.

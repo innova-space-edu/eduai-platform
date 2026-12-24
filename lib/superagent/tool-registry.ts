@@ -5,6 +5,7 @@ import { isLocalMathCandidate } from "@/lib/math/local-python"
 import { normalizeForm } from "@/lib/forms/model"
 import { normalizeIntent } from "./claw-intent"
 import { buildClawImageRequest } from "./claw-image-prompt"
+import { wantsDocumentGraphic, renderDocumentGraphic, DocumentGraphicError } from "./claw-document-graphic"
 import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy"
 import { resolveToolCurriculum } from "@/lib/planner-oa-bridge"
 // lib/superagent/tool-registry.ts
@@ -839,6 +840,19 @@ Incluye 4-5 criterios medibles.`;
     async execute(args, baseUrl, options) {
       try {
         const prompt = typeof args.prompt === "string" ? args.prompt.trim() : String(args.content || "").trim();
+        const source = typeof args.sourceContext === "string" ? args.sourceContext : "";
+        if (wantsDocumentGraphic(prompt,source)) {
+          // Compose real text instead of asking a diffusion model to paint
+          // letters. No image provider, storage, cache or extra model call.
+          try {
+            const rendered=await renderDocumentGraphic(source,prompt);
+            const artifact=inlineArtifact("image","data:image/png;base64,"+rendered.png.toString("base64"),"eduai-infografia-documental.png");
+            if(!artifact)throw new Error("La imagen supera el límite de respuesta.");
+            return {success:true,engine:"deterministic",output:"**Infografía documental generada en alta resolución.**\n\nTexto y datos extraídos del documento, composición tipográfica real, sin traducciones ni texto inventado por un modelo de imagen. Descárgala desde esta conversación; no se publicó en la galería.",artifacts:[artifact]};
+          } catch(error){
+            return {success:false,status:"prepared",engine:"deterministic",output:error instanceof DocumentGraphicError?error.message:"No se pudo componer la imagen documental sin perder legibilidad. No se envió el documento a un generador de imágenes."};
+          }
+        }
         const visual = buildClawImageRequest(prompt,normalizeText(args.style));
         const privateResult = Boolean(sourceMaterial(args));
 
