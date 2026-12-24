@@ -1098,7 +1098,11 @@ export async function POST(req: Request) {
       })
     }
 
-    await recordImageProviderFailures(privateResult ? attempts.map(attempt=>({...attempt,error:"Proveedor no disponible para solicitud privada"})) : attempts)
+    if (privateResult) {
+      await recordImageProviderFailures(attempts.map(attempt => ({ ...attempt, error: "Proveedor no disponible para solicitud privada" })))
+    } else {
+      await recordImageProviderFailures(attempts)
+    }
 
     if (!imageBase64) {
       const details = attempts.map(formatAttempt)

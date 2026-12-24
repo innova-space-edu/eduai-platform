@@ -105,8 +105,8 @@ async function fetchCrossrefMetadata(doi: string): Promise<string> {
 
 async function extractHtmlDocument(html: string, url: string): Promise<string> {
   try {
-    const cheerio = await import("cheerio")
-    const $ = cheerio.load(html)
+    const { loadHtml } = await import("@/lib/html-extraction")
+    const $ = loadHtml(html)
     const title = normalizeText($("title").first().text() || $("h1").first().text(), 300)
     const description = normalizeText(
       $("meta[name='description']").attr("content") || $("meta[property='og:description']").attr("content") || "",

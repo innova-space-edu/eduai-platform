@@ -338,9 +338,9 @@ async function extractUrl(url: string) {
   if (!response.ok) throw new Error(`La página respondió HTTP ${response.status}`)
   const contentType = response.headers.get("content-type") || ""
   if (!contentType.includes("text/html") && !contentType.includes("application/xhtml+xml")) throw new Error("La URL debe apuntar a una página HTML")
-  const cheerio = await import("cheerio")
+  const { loadHtml } = await import("@/lib/html-extraction")
   const html = (await response.text()).slice(0, 2_000_000)
-  const $ = cheerio.load(html)
+  const $ = loadHtml(html)
   $("script,style,nav,footer,header,aside,iframe,noscript,.ad,.advertisement").remove()
   const title = $("h1").first().text().trim() || $("title").text().trim() || "Fuente web"
   const text = ($("article").first().text() || $("main").first().text() || $("body").text()).replace(/\s+/g, " ").trim().slice(0, 14_000)

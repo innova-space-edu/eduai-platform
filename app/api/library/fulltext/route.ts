@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import * as cheerio from "cheerio"
+import { loadHtml } from "@/lib/html-extraction"
 import { FULLTEXT_SOURCE_LABELS, type FullTextBook, type FullTextSearchResponse, type FullTextSourceId } from "@/lib/library/fulltext"
 import { findOpenEditions } from "@/lib/library/open-editions"
 
@@ -255,7 +255,7 @@ async function searchOpenStax(query: string, signal: AbortSignal): Promise<FullT
 
   for (const page of pages) {
     if (page.status !== "fulfilled") continue
-    const $ = cheerio.load(page.value)
+    const $ = loadHtml(page.value)
     $("a[href]").each((_, element) => {
       const anchor = $(element)
       const href = absoluteUrl(anchor.attr("href"), "https://openstax.org")
@@ -296,7 +296,7 @@ async function searchScielo(query: string, signal: AbortSignal): Promise<FullTex
   params.append("filter[files_available][]", "epub")
   const searchUrl = `https://books.scielo.org/search/?${params.toString()}`
   const html = await fetchHtml(searchUrl, signal)
-  const $ = cheerio.load(html)
+  const $ = loadHtml(html)
   const candidates: ScieloCandidate[] = []
 
   $("h3").each((_, element) => {
@@ -316,7 +316,7 @@ async function searchScielo(query: string, signal: AbortSignal): Promise<FullTex
     let pdf = ""
     let epub = ""
     try {
-      const detail = cheerio.load(await fetchHtml(item.url, signal))
+      const detail = loadHtml(await fetchHtml(item.url, signal))
       detail("a[href]").each((_, element) => {
         const anchor = detail(element)
         const href = absoluteUrl(anchor.attr("href"), item.url)

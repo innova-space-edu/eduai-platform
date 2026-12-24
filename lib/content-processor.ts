@@ -49,7 +49,7 @@ interface ProcessResult {
 
 export async function extractFromURL(url: string): Promise<ExtractedContent> {
   try {
-    const cheerio = await import("cheerio")
+    const { loadHtml } = await import("@/lib/html-extraction")
     const res = await fetch(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; EduAI/1.0)" },
       signal: AbortSignal.timeout(15000),
@@ -57,7 +57,7 @@ export async function extractFromURL(url: string): Promise<ExtractedContent> {
 
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const html = await res.text()
-    const $ = cheerio.load(html)
+    const $ = loadHtml(html)
 
     $("script, style, nav, footer, header, aside, .ad, .advertisement, .sidebar, noscript, iframe").remove()
 

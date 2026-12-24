@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import * as cheerio from "cheerio"
+import { loadHtml } from "@/lib/html-extraction"
 import type { MineducBook, MineducCatalogResponse } from "@/lib/library/mineduc-types"
 
 const CURRICULUM_BASE = "https://www.curriculumnacional.cl"
@@ -123,7 +123,7 @@ type Candidate = {
 }
 
 function extractCandidates(html: string, includeAll: boolean) {
-  const $ = cheerio.load(html)
+  const $ = loadHtml(html)
   const unique = new Map<string, Candidate>()
 
   $("a[href]").each((_, element) => {
@@ -162,7 +162,7 @@ function extractCandidates(html: string, includeAll: boolean) {
 async function enrichCandidate(candidate: Candidate): Promise<MineducBook | null> {
   try {
     const html = await fetchHtml(candidate.detailUrl)
-    const $ = cheerio.load(html)
+    const $ = loadHtml(html)
     const mainText = cleanText($("main").text() || $("body").text())
 
     if (!/Textos Escolares MINEDUC/i.test(mainText) && !/Texto\s+(?:del|de)\s+Estudiante/i.test(mainText)) {
@@ -252,7 +252,7 @@ async function enrichCandidate(candidate: Candidate): Promise<MineducBook | null
 }
 
 function extractTotal(html: string, fallback: number) {
-  const text = cleanText(cheerio.load(html)("body").text())
+  const text = cleanText(loadHtml(html)("body").text())
   const patterns = [
     /(?:de|un total de)\s+([\d.]+)\s+resultados/i,
     /([\d.]+)\s+resultados/i,
