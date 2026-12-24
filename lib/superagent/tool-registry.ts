@@ -1,3 +1,8 @@
+import type { SupabaseClient } from "@supabase/supabase-js"
+import { DIRECT_TOOLS } from "./direct-tools"
+import { directIntent, manualMediaIntent, type DirectToolName } from "./direct-intent"
+import { isLocalMathCandidate } from "@/lib/math/local-python"
+import { normalizeForm } from "@/lib/forms/model"
 import { normalizeIntent } from "./claw-intent"
 import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy"
 import { resolveToolCurriculum } from "@/lib/planner-oa-bridge"
@@ -31,7 +36,8 @@ export type ToolName =
   | "write_document"
   | "solve_math"
   | "generate_form"
-  | "generate_qr";
+  | "generate_qr"
+  | DirectToolName;
 
 export type ToolCategory =
   | "exam"
@@ -52,6 +58,8 @@ export interface ToolParam {
 
 export interface ToolExecutionOptions {
   headers?: HeadersInit;
+  supabase?: SupabaseClient | null;
+  userId?: string;
 }
 
 export interface ToolDefinition {
@@ -76,6 +84,7 @@ export interface ToolResult {
   error?: string;
   status?: "completed" | "queued" | "recommendation" | "prepared";
   artifacts?: ClawArtifact[];
+  engine?: "deterministic" | "agent" | "ai";
 }
 export interface ClawArtifact {
   kind: "image" | "audio";
@@ -208,6 +217,7 @@ function localCurriculum(args:Record<string,unknown>, text:string, subject?:stri
 // ── Definición de tools ───────────────────────────────────────────────────────
 
 export const TOOL_REGISTRY: ToolDefinition[] = [
+  ...DIRECT_TOOLS,
   {
     name: "generate_exam_questions",
     label: "Generar preguntas",
@@ -434,6 +444,17 @@ Devuelve SOLO el texto adaptado.`;
         const level = normalizeText(args.level) || "Enseñanza media";
         const sessions = Math.min(8, Math.max(1, Number(args.sessions) || 3));
         const curriculum = localCurriculum(args,topic,subject);
+        const full=String(args.originalMessage||topic)
+        const dates=[...new Set(full.match(/\b20\d{2}-\d{2}-\d{2}\b/g)||[])]
+        const duration=Number(full.match(/\b(\d{2,3})\s*(?:minutos|min)\b/i)?.[1])
+        const date=dates[0]
+        if(curriculum.ok&&curriculum.state.nivel!=="parvularia"&&sessions===1&&dates.length===1&&duration>=15&&duration<=300&&Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date){
+          const config={...curriculum.state,contexto:topic,unidadId:curriculum.unitId,selectedOAIds:curriculum.oaIds,tiempoPlanificacion:"diaria",sesiones:1,duracionMinutos:duration,fechaInicioPlanificacion:date,fechaFinPlanificacion:date,anioPlanificacion:Number(date.slice(0,4)),sessionDates:[date],plannerContractVersion:3,establecimiento:"Sin especificar",ciudad:"Sin especificar"};
+          const response=await callInternalAPI(baseUrl,"/api/agents/educador",{message:withSources(full,args),history:[],config,outputIntent:"planificacion"},options);
+          const data=await readJsonOrText(response);
+          if(!response.ok||typeof data.text!=="string"||!data.text.trim())return {success:false,engine:"agent",output:"El Planificador no confirmó una planificación válida para esa fecha, curso y OA. Revisa el calendario y selección."};
+          return {success:true,engine:"agent",output:"**Planificación generada con el Planificador curricular (vista previa, sin guardar).**\n\n"+data.text,data:{selectedOAIds:data.selectedOAIds,provider:data.provider,optimization:data.optimization}};
+        }
 
         const prompt = `Crea una planificación de ${sessions} clase(s) para:
 - Asignatura: ${subject}
@@ -955,75 +976,6 @@ Incluye 4-5 criterios medibles.`;
   },
 
   {
-    name: "generate_edu_video",
-    label: "Video educativo",
-    icon: "🎬",
-    description: "Crea un job de video educativo con el motor de Video Studio.",
-    category: "media",
-    enabled: true,
-    params: [
-      {
-        name: "prompt",
-        type: "string",
-        description: "Descripción del video",
-        required: true,
-      },
-      { name: "style", type: "string", description: "Estilo", required: false },
-      {
-        name: "duration",
-        type: "number",
-        description: "Duración",
-        required: false,
-      },
-      {
-        name: "withAudio",
-        type: "boolean",
-        description: "Incluir audio",
-        required: false,
-      },
-    ],
-    async execute(args, baseUrl, options) {
-      try {
-        const prompt = normalizeText(args.prompt || args.content);
-        const style = normalizeText(args.style) || "educational animation";
-        const duration = Math.min(10, Math.max(2, Number(args.duration) || 6));
-        const withAudio = Boolean(args.withAudio);
-
-        const res = await callInternalAPI(
-          baseUrl,
-          "/api/agents/video",
-          {
-            prompt,
-            style,
-            duration,
-            withAudio,
-            mode: "text_to_video",
-          },
-          options,
-        );
-        const data = await readJsonOrText(res);
-        if (!res.ok)
-          throw new Error(String(data.error || `HTTP ${res.status}`));
-
-        const jobId = String(data.jobId || "");
-        if (!jobId || data.success === false) throw new Error("No se confirmó un trabajo de video.");
-        return {
-          success: true,
-          status: "queued",
-          output: `🎬 **Video enviado a la cola de generación.**\n\n- Job: \`${jobId}\`\n- Estado: \`${String(data.status || "queued")}\`\n- Duración: ${duration}s\n\nPuedes revisar el avance en [Video Studio](/video-studio).`,
-          data,
-        };
-      } catch (err) {
-        return {
-          success: false,
-          output: "No se pudo iniciar la generación de video. Puedes revisar [Video Studio](/video-studio).",
-          error: err instanceof Error ? err.message : String(err),
-        };
-      }
-    },
-  },
-
-  {
     name: "recommend_focus_music",
     label: "Música focus",
     icon: "🎵",
@@ -1061,6 +1013,7 @@ Incluye 4-5 criterios medibles.`;
       return {
         success: true,
         status: "recommendation",
+        engine: "deterministic",
         output: `🎵 **Sesión musical recomendada**\n\nActividad: ${activity || "estudio"}${subject ? `\nAsignatura: ${subject}` : ""}\n\n${recommendation}\n\nTambién puedes usar el módulo [EduAI Music](/music), que integra playlists, favoritos y reproducción persistente.`,
       };
     },
@@ -1167,21 +1120,40 @@ Incluye 4-5 criterios medibles.`;
   },
   {
     name:"generate_form",label:"Crear formulario",icon:"📋",category:"content",enabled:true,
-    description:"Genera una vista previa de preguntas con Formularios Studio; no publica encuestas.",
+    description:"Crea un borrador privado con preguntas proporcionadas o el generador de Formularios Studio; nunca publica.",
     params:[{name:"request",type:"string",description:"Tema del formulario",required:true}],
     async execute(args,baseUrl,options){
       const request=String(args.request||args.content||"").trim();
-      if(request.length<12)return {success:false,output:"Indica el objetivo o tema del formulario."};
+      if(request.length<12)return {success:false,status:"prepared",output:"Indica el objetivo o tema del formulario."};
+      const kind=/entrevista/i.test(request)?"entrevista":/registro/i.test(request)?"registro":/checklist|lista de cotejo/i.test(request)?"checklist":"encuesta";
+      const explicit=request.match(/\bpreguntas\s*:\s*([\s\S]+)/i)?.[1];
+      const provided=explicit?.split(/\n|;/).map(q=>q.replace(/^\s*\d+[.)]\s*/,"").trim()).filter(Boolean)||[];
+      let engine:ToolResult["engine"]="deterministic";
       try{
-        // The existing forms API accepts a maximum 600-character topic. No silent truncation of document content.
-        if(args.sourceContext || request.length>600)return {success:false,output:"El generador de Formularios admite un tema de hasta 600 caracteres. Resume el objetivo o abre Formularios Studio."};
-        const count=Math.max(2,Math.min(20,Number(request.match(/\b(\d{1,2})\s+preguntas?\b/i)?.[1])||6));
-        const res=await callInternalAPI(baseUrl,"/api/agents/formularios/generate",{topic:request,kind:"encuesta",count},options);
-        const data=await readJsonOrText(res);
-        const form=data.suggestion as {title?:string;description?:string;questions?:Array<{label?:string;options?:unknown[]}>}|undefined;
-        if(!res.ok||!form?.questions?.length||form.questions.some(q=>!q.label))throw new Error("Sin preguntas válidas.");
-        return {success:true,output:`**${form.title||"Formulario"} (vista previa; no publicado)**\n\n${form.description||""}\n\n${form.questions.map((q,i)=>`${i+1}. ${q.label}${q.options?.length?"\n   "+q.options.map(String).join(" · "):""}`).join("\n\n")}\n\n[Abrir Formularios Studio](/formularios)`,data:form};
-      }catch{return {success:false,output:"No pude generar el formulario con Formularios Studio."};}
+        let form;
+        if(provided.length){
+          if(provided.length>60||provided.some(q=>q.length>240))return {success:false,status:"prepared",output:"Usa hasta 60 preguntas de 240 caracteres."};
+          const name=(request.match(/["“]([^"”]+)["”]/)?.[1]||"Formulario de Claw").slice(0,160);
+          form=normalizeForm({title:name,kind,questions:provided.map(label=>({id:crypto.randomUUID(),label,type:"short",required:false,options:[]})),settings:{}});
+        }else{
+          if(args.sourceContext||request.length>600)return {success:false,status:"prepared",output:"Indica las preguntas exactas o un tema de hasta 600 caracteres para Formularios Studio."};
+          const count=Math.max(2,Math.min(20,Number(request.match(/\b(\d{1,2})\s+preguntas?\b/i)?.[1])||6));
+          engine="ai";
+          const res=await callInternalAPI(baseUrl,"/api/agents/formularios/generate",{topic:request,kind,count},options);
+          const data=await readJsonOrText(res);
+          const raw=data.suggestion as {title?:string;questions?:unknown[]}|undefined;
+          if(!res.ok||!raw?.questions?.length)return {success:false,engine,output:"El generador de Formularios no devolvió preguntas válidas."};
+          form=normalizeForm(raw);
+        }
+        if(!form.questions.length)return {success:false,engine,output:"No hay preguntas válidas para guardar."};
+        let saved=false;
+        if(options?.supabase&&options.userId){
+          const r=await options.supabase.from("eduai_forms").insert({...form,status:"draft",user_id:options.userId}).select("id,title,status").single();
+          saved=Boolean(!r.error&&r.data?.id&&r.data.status==="draft");
+          if(!saved)return {success:false,engine,output:"El formulario se preparó, pero no se confirmó el guardado. Revisa Formularios Studio antes de reintentar."};
+        }
+        return {success:true,engine,output:`**${form.title} (${saved?"borrador guardado":"vista previa sin guardar"}; no publicado)**\n\n${form.questions.map((q,i)=>`${i+1}. ${q.label}${q.options?.length?"\n   "+q.options.join(" · "):""}`).join("\n\n")}\n\n[Formularios Studio](/formularios)`,data:form};
+      }catch{return {success:false,engine,output:"No se confirmó el formulario. Revisa Formularios Studio antes de repetir."};}
     },
   },
   {
@@ -1200,7 +1172,7 @@ Incluye 4-5 criterios medibles.`;
         const resource=data.resource as {short_code?:string}|undefined;
         const code=resource?.short_code;
         if(!res.ok||!code||!/^[-_A-Za-z0-9]+$/.test(code))throw new Error("No se confirmó el recurso");
-        return {success:true,output:`**Código QR creado.** El acceso requiere iniciar sesión en EduAI.\n\n[Ver recurso](/q/${code}) · [Descargar PNG](/api/qr/${code}/download) · [QR Studio](/qr-studio)`};
+        return {success:true,engine:"deterministic",output:`**Código QR creado.** El acceso requiere iniciar sesión en EduAI.\n\n[Ver recurso](/q/${code}) · [Descargar PNG](/api/qr/${code}/download) · [QR Studio](/qr-studio)`};
       }catch{return {success:false,output:"No se pudo crear el código QR."};}
     },
   },
@@ -1221,7 +1193,7 @@ Incluye 4-5 criterios medibles.`;
         },options);
         const data=await readJsonOrText(response);
         if(!response.ok||typeof data.text!=="string"||!data.text.trim()) throw new Error("El agente no devolvió un resultado válido.");
-        return {success:true,output:data.text};
+        return {success:true,output:data.text,engine:route==="matematico"&&data.verified===true&&typeof data.provider==="string"&&/Python|determinista/i.test(data.provider)?"deterministic":"agent"};
       }catch{return {success:false,output:"No se pudo completar la solicitud con "+label+"."};}
     },
   })),
@@ -1283,8 +1255,12 @@ export function isMusicListeningRequest(message: string): boolean {
 export function detectToolFromMessage(message: string): ToolName | null {
   const m = message.toLowerCase();
   const n = normalizeIntent(message).replace(/^[¿¡\s]+/,"");
+  if(manualMediaIntent(message))return null;
   if (/^\s*(?:como|que|cual|cuales|explica como|ensename a)\b/.test(n) && /\b(?:generar|crear|hacer|usar|funciona|convertir)\b/.test(n)) return null;
   if (/\b(?:no|sin)\s+(?:generes|generar|crees|crear|hagas|hacer|ejecutes|ejecutar)\b/.test(n)) return null;
+  const direct=directIntent(message);
+  if(direct)return direct;
+  if(isLocalMathCandidate(message))return "solve_math";
   if (/\b(?:prompt|instrucciones)\b[^.!?]{0,45}\b(?:imagen|ilustracion|visual)\b/.test(n)) return "generate_image_prompt";
   if (
     /corrige|arregla|soluciona|fix|error|bug|typescript|build failed/i.test(
@@ -1299,12 +1275,6 @@ export function detectToolFromMessage(message: string): ToolName | null {
     )
   )
     return "generate_code";
-  if (
-    /(?:genera(r)?|crea(r)?|haz)\s*(un\s*)?(video|animaci[oó]n)|(?:convierte|transforma)\s+[^.!?]{0,70}\s+en\s+video/i.test(
-      m,
-    )
-  )
-    return "generate_edu_video";
   if (isMusicListeningRequest(message))
     return "recommend_focus_music";
   if (/\b(?:crea|crear|genera|generar|haz|hagas|hacer|prepara)\b[^.!?]{0,50}\b(?:podcast|micro.?podcast|episodio de audio)\b/.test(n)) return "generate_podcast";

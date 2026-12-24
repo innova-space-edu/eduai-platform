@@ -35,7 +35,7 @@ import {
 } from "lucide-react"
 
 type Role = "user" | "assistant"
-type Message = { role: Role; content: string; artifacts?: ClawArtifact[] }
+type Message = { role: Role; content: string; artifacts?: ClawArtifact[]; engine?: "deterministic"|"agent"|"ai"|"navigation"|"manual" }
 type Suggestion = { label: string; href: string; emoji: string }
 type CapabilityTool = {
   name: string
@@ -564,7 +564,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
         await consumeClawStream(response)
       } else {
         const data = await response.json()
-        appendChatMessage({ role: "assistant", content: data.reply || "No se recibió un resultado.", artifacts:safeClawArtifacts(data.artifacts) })
+        appendChatMessage({ role: "assistant", content: data.reply || "No se recibió un resultado.", artifacts:safeClawArtifacts(data.artifacts), engine:data.engine })
         setSuggestions(Array.isArray(data.suggestions) ? data.suggestions : [])
       }
     } catch (error) {
@@ -623,7 +623,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
       if (!response.ok) throw new Error(data?.error || "No se pudo responder")
 
       const reply = String(data.reply || "Listo.").trim()
-      appendChatMessage({ role: "assistant", content: reply, artifacts:safeClawArtifacts(data.artifacts) })
+      appendChatMessage({ role: "assistant", content: reply, artifacts:safeClawArtifacts(data.artifacts), engine:data.engine })
       setSuggestions(Array.isArray(data.suggestions) ? data.suggestions : [])
       return reply
     } catch (error) {
@@ -870,6 +870,8 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
                 )}
                 {message.role === "assistant" ? renderContent(message.content) : <p className="whitespace-pre-wrap">{message.content}</p>}
                 {message.role === "assistant" && <ClawArtifacts artifacts={message.artifacts}/>}
+                {message.role === "assistant" && message.engine && ["deterministic","agent","ai","manual"].includes(message.engine) && <span className="mt-2 inline-flex rounded-full border border-soft px-2 py-1 text-[10px] text-muted2">{message.engine==="deterministic"?"Herramienta local / servicio · sin IA":message.engine==="agent"?"Agente EduAI":message.engine==="manual"?"Operación manual":"IA"}</span>}
+
                 {message.role === "assistant" && index > 0 && !loading && !message.artifacts?.length && <TrainingFeedback comparisonOnly answer={message.content} prompt={messages.slice(0,index).reverse().find(m=>m.role==="user")?.content} module="claw" />}
               </div>
             </div>

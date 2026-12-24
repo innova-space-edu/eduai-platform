@@ -36,7 +36,7 @@ async function main(){
     requests.push({path,body,headers:new Headers(init?.headers)})
     if(failure)return new Response(JSON.stringify({success:false,error:"test error"}),{status:503,headers:{"Content-Type":"application/json"}})
     if(path.endsWith("/exam-generate"))return Response.json({success:true,questions:Array.from({length:body.mc+body.tf+body.dev},(_,i)=>({question:"Pregunta "+i,options:["A","B","C","D"],type:"multiple_choice",correctAnswer:0}))})
-    if(path.endsWith("/formularios/generate"))return Response.json({suggestion:{title:"Encuesta de prueba",questions:[{label:"Pregunta simulada"}]}})
+    if(path.endsWith("/formularios/generate"))return Response.json({suggestion:{title:"Encuesta de prueba",kind:"encuesta",questions:[{id:"q1",type:"short",label:"Pregunta simulada",required:false,options:[]}],settings:{}}})
     if(path.endsWith("/qr"))return Response.json({resource:{short_code:"Example123"}})
     return Response.json(path.endsWith("/imagenes")?{success:true,imageUrl:body.privateResult?png:"https://example.org/test.png",provider:"fixture"}:{success:true,text:"resultado simulado"})
   }
@@ -69,8 +69,10 @@ async function main(){
     assert.equal((await runCoreCycle([{role:"user",content:"Crea un QR"}],{},"https://eduai.invalid")).actionStatus,"prepared")
     assert.equal(requests.length,previous)
     failure=true
-    const video=await getToolByName("generate_edu_video")!.execute({prompt:"video de prueba"},"https://eduai.invalid")
-    assert.equal(video.success,false)
+    assert.equal(getToolByName("generate_edu_video"),undefined)
+    const beforeVideo=requests.length
+    const video=await runCoreCycle([{role:"user",content:"Genera un video de prueba"}],{},"https://eduai.invalid")
+    assert.equal(video.actionStatus,"prepared");assert.equal(requests.length,beforeVideo)
     assert.equal(inlineArtifact("image","data:image/svg+xml;base64,abcd","bad"),null)
     const failed=await runCoreCycle([{role:"user",content:"Genera una imagen"}],{},"https://eduai.invalid")
     assert.equal(failed.actionStatus,"failed");assert.ok(!failed.text.includes("test error"))

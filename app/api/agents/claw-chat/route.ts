@@ -97,7 +97,6 @@ function buildSuggestions(reply: string, message: string, toolUsed?: string) {
   const toolMap: Record<string, string> = {
     generate_image: "image_studio",
     generate_image_prompt: "image_studio",
-    generate_edu_video: "video_studio",
     recommend_focus_music: "music",
     narrate_text: "audio_lab",
     generate_podcast: "audio_lab",
@@ -115,6 +114,19 @@ function buildSuggestions(reply: string, message: string, toolUsed?: string) {
     write_document: "writer",
     solve_math: "math",
     generate_qr: "qr_studio",
+    create_workspace:"workspace",
+    create_notebook:"open_work",
+    create_whiteboard:"whiteboard",
+    create_collaboration_room:"collaboration",
+    create_creator_document:"creator_hub",
+    create_creative_template:"creative_notebook",
+    save_workspace_note:"workspace",
+    make_data_table:"creator_hub",
+    search_library:"library",
+    ask_paper:"paper",
+    search_web_sources:"investigator",
+    search_music_catalog:"music",
+    lookup_curriculum:"educator",
   };
 
   const key = toolUsed ? toolMap[toolUsed] : undefined;
@@ -340,6 +352,7 @@ export async function POST(req: NextRequest) {
               done: true,
               suggestions: buildSuggestions(full, cleanMessage),
               task,
+              engine: "ai",
             })}\n\n`));
             controller.close();
           } catch (error) {
@@ -390,6 +403,7 @@ export async function POST(req: NextRequest) {
       toolUsed: result.toolUsed,
       wasToolCall: result.wasToolCall,
       actionStatus: result.actionStatus,
+      engine: result.engine,
       artifacts: result.toolResult?.artifacts || [],
       reused: Boolean(result.reused),
     });

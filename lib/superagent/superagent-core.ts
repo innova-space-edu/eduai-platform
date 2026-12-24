@@ -18,6 +18,8 @@ import {
   isStudyIntent,
   searchEduAIPages,
 } from "./eduai-map"
+import { exactMathFallback } from "@/lib/math/exact-fallback"
+import { manualMediaIntent } from "./direct-intent"
 import { isExplicitNavigation, referencesAttachment, normalizeIntent, isExactPdfImageRequest } from "./claw-intent"
 
 export type CoreTaskType = "coding" | "reasoning" | "long_context" | "general"
@@ -59,6 +61,7 @@ export interface CoreResponse {
   toolResult?: ToolResult
   wasToolCall: boolean
   reused?: boolean
+  engine?: "deterministic" | "agent" | "ai" | "navigation" | "manual"
   actionStatus?: "navigation" | "completed" | "queued" | "failed" | "recommendation" | "prepared"
 }
 
@@ -102,7 +105,7 @@ REGLAS:
 - Mantén teléfonos, fechas, horarios, valores, nombres propios y referencias legales exactamente como aparecen en la fuente, salvo normalización tipográfica evidente.
 - Si entregas un producto educativo, hazlo directamente utilizable.
 - Si mencionas una ruta interna, usa enlace Markdown exacto.
-- No afirmes que ejecutaste una acción si sólo estás explicando.
+- No afirmes que ejecutaste una acción si sólo estás explicando. No generes video ni edites archivos de audio/video: esas funciones están fuera de Claw.
 - Las herramientas son operadas por el router de EduAI antes de llegar a esta conversación; no inventes ejecuciones.
 - Mantén formato limpio y evita introducciones largas.`
 }
@@ -158,7 +161,7 @@ export function extractToolArgs(toolName: ToolName, message: string, context: Co
 
     case "plan_curriculum":
       args.topic = message
-      args.sessions = Math.min(8, Math.max(1, Number(message.match(/\b(\d{1,2})\s+(?:clases|sesiones)\b/i)?.[1]) || 3))
+      args.sessions = Math.min(8, Math.max(1, Number(message.match(/\b(\d{1,2})\s+(?:clases|sesiones)\b/i)?.[1]) || (/\bclase\b/i.test(message)?1:3)))
       break
 
     case "explain_concept":
@@ -204,7 +207,7 @@ export function extractToolArgs(toolName: ToolName, message: string, context: Co
   // Only content-bearing tools may receive document data, and only when the
   // user refers to the active attachment (or requests a text transformation).
   // Navigation, music and code tools never inherit unrelated documents.
-  const sourceTools: ToolName[] = ["generate_image","generate_image_prompt","summarize_text","translate_text","proofread_text","adapt_for_pie","generate_exam_questions","plan_curriculum","generate_rubric","explain_concept","write_document","solve_math","narrate_text","generate_podcast","generate_form"]
+  const sourceTools: ToolName[] = ["generate_image","generate_image_prompt","summarize_text","translate_text","proofread_text","adapt_for_pie","generate_exam_questions","plan_curriculum","generate_rubric","explain_concept","write_document","solve_math","narrate_text","generate_podcast","generate_form","create_whiteboard","create_creator_document","make_data_table"]
   const transform = ["summarize_text","translate_text","proofread_text","adapt_for_pie"].includes(toolName)
   const followup = /^(?:ahora\s+)?(?:hazlo|crealo|generalo|resumelo|traducelo|conviertelo|mejoralo)\b/.test(normalizeIntent(message))
   if (context.sourceContext && sourceTools.includes(toolName) && (referencesAttachment(message)||transform||followup||context.requestedTool)) {
@@ -237,6 +240,7 @@ function buildStudyAction(userText: string, context: CoreContext, t0: number): C
     latencyMs: Date.now() - t0,
     wasToolCall: false,
     actionStatus: "navigation",
+    engine:"navigation",
   }
 }
 
@@ -252,6 +256,7 @@ function buildNavigationAction(userText: string, t0: number): CoreResponse | nul
     latencyMs: Date.now() - t0,
     wasToolCall: false,
     actionStatus: "navigation",
+    engine:"navigation",
   }
 }
 
@@ -264,6 +269,7 @@ function buildSearchAction(userText: string, t0: number): CoreResponse {
     latencyMs: Date.now() - t0,
     wasToolCall: false,
     actionStatus: "navigation",
+    engine:"navigation",
   }
 }
 
@@ -284,7 +290,7 @@ function trySafeInternalAction(userText: string, context: CoreContext, t0: numbe
 
 
 export function canStreamCoreAI(userText: string, context: CoreContext = {}) {
-  if (context.requestedTool || (context.hasPdfAttachment && isExactPdfImageRequest(userText))) return false
+  if (context.requestedTool || manualMediaIntent(userText) || (!context.sourceContext && exactMathFallback(userText)) || (context.hasPdfAttachment && isExactPdfImageRequest(userText))) return false
   return !detectToolFromMessage(userText) && !trySafeInternalAction(userText, context, Date.now())
 }
 
@@ -299,6 +305,12 @@ export async function runCoreCycle(
   const lastUser = [...messages].reverse().find((message) => message.role === "user")
   const userText = lastUser?.content ?? ""
 
+  const manual=manualMediaIntent(userText)||(context.requestedTool==="generate_edu_video"?"video":null)
+  if(manual)return {text:manual==="video"?"Video Studio no está disponible. No inicié ninguna generación de video.":"La edición de audio o video se realiza manualmente por el usuario en los editores de EduAI. No modifiqué archivos.",provider:"EduAI Router",model:"Operación manual",task:"general",wasToolCall:false,actionStatus:"prepared",engine:"manual"}
+  if(!context.requestedTool&&!context.sourceContext){
+    const exact=exactMathFallback(userText)
+    if(exact)return {text:exact,provider:"Motor determinista",model:"Cálculo exacto",task:"reasoning",toolUsed:"solve_math",wasToolCall:true,actionStatus:"completed",engine:"deterministic"}
+  }
   const requestedTool = context.requestedTool
     ? getEnabledTools().find((tool) => tool.name === context.requestedTool)?.name
     : undefined
@@ -315,12 +327,12 @@ export async function runCoreCycle(
     const tool = getToolByName(toolName)
     if (tool?.enabled) {
       const args = extractToolArgs(toolName, userText, context, messages)
-      if (["plan_curriculum","generate_exam_questions","generate_rubric"].includes(toolName)) {
+      if (["plan_curriculum","generate_exam_questions","generate_rubric","lookup_curriculum"].includes(toolName)) {
         args.originalMessage = userText
         if (context.subject) args.subject = context.subject
         if (context.studentCourse) args.level = context.studentCourse
       }
-      const result = await tool.execute(args, baseUrl, options)
+      const result = await tool.execute(args, baseUrl, {...options,supabase:aiRuntime.supabase,userId:aiRuntime.userId})
 
       if (result.success) {
         return {
@@ -333,6 +345,7 @@ export async function runCoreCycle(
           toolResult: result,
           wasToolCall: result.status !== "recommendation",
           actionStatus: result.status || "completed",
+          engine: result.engine || "agent",
         }
       }
 
@@ -346,6 +359,7 @@ export async function runCoreCycle(
         toolResult: result,
         wasToolCall: result.status !== "prepared",
         actionStatus: result.status === "prepared" ? "prepared" : "failed",
+        engine: result.engine || "agent",
       }
     }
   }
@@ -382,6 +396,7 @@ export async function runCoreCycle(
     latencyMs: result.latencyMs,
     wasToolCall: false,
     reused: result.reused,
+    engine: "ai",
   }
 }
 

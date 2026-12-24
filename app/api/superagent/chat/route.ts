@@ -234,6 +234,7 @@ export async function POST(req: NextRequest) {
       wasToolCall: result.wasToolCall,
       toolUsed: result.toolUsed,
       actionStatus: result.actionStatus,
+      engine: result.engine,
       artifacts: result.toolResult?.artifacts || [],
       reused: Boolean(result.reused),
     })
