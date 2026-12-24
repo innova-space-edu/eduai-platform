@@ -5,7 +5,7 @@ export type DirectToolName =
   | "list_resources" | "search_library" | "lookup_curriculum"
   | "create_workspace" | "create_notebook" | "create_whiteboard"
   | "create_collaboration_room" | "create_support_report"
-  | "create_creator_document" | "make_data_table" | "save_workspace_note" | "admin_summary" | "create_creative_template" | "make_chart" | "ask_paper" | "search_web_sources" | "search_music_catalog"
+  | "create_creator_document" | "revise_creator_document" | "make_data_table" | "save_workspace_note" | "admin_summary" | "create_creative_template" | "make_chart" | "ask_paper" | "search_web_sources" | "search_music_catalog"
 
 export function manualMediaIntent(text:string):"video"|"editing"|null {
   const n=normalizeIntent(text)

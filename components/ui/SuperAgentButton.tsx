@@ -1,6 +1,7 @@
 "use client";
 
 import { calculateLocally } from "@/lib/math/local-python";
+import { isWorkflowRequest } from "@/lib/superagent/claw-workflow"
 import ClawArtifacts, {safeClawArtifacts} from "@/components/ui/ClawArtifacts";
 import type {ClawArtifact} from "@/lib/superagent/tool-registry";
 import MathRenderer from "@/components/ui/MathRenderer";
@@ -322,7 +323,7 @@ export default function SuperAgentButton() {
       setMessages(newMsgs);
       setLoading(true);
       try {
-        const local = await calculateLocally(msg);
+        const local = !isWorkflowRequest(msg) ? await calculateLocally(msg) : null;
         if(local){setMessages(prev=>[...prev,{role:"assistant",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*"}]);return;}
         const res = await fetch("/api/agents/claw-chat", {
           method: "POST",

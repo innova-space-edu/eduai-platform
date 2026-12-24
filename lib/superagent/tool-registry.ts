@@ -4,6 +4,7 @@ import { directIntent, manualMediaIntent, type DirectToolName } from "./direct-i
 import { isLocalMathCandidate } from "@/lib/math/local-python"
 import { normalizeForm } from "@/lib/forms/model"
 import { normalizeIntent } from "./claw-intent"
+import { buildClawImageRequest } from "./claw-image-prompt"
 import { PEDAGOGICAL_MODES } from "@/lib/exam/subject-pedagogy"
 import { resolveToolCurriculum } from "@/lib/planner-oa-bridge"
 // lib/superagent/tool-registry.ts
@@ -60,6 +61,8 @@ export interface ToolExecutionOptions {
   headers?: HeadersInit;
   supabase?: SupabaseClient | null;
   userId?: string;
+  deadlineAt?: number;
+  onDispatch?: (kind: "gateway" | "specialized") => void;
 }
 
 export interface ToolDefinition {
@@ -84,6 +87,7 @@ export interface ToolResult {
   error?: string;
   status?: "completed" | "queued" | "recommendation" | "prepared";
   artifacts?: ClawArtifact[];
+  reused?: boolean;
   engine?: "deterministic" | "agent" | "ai";
 }
 export interface ClawArtifact {
@@ -149,13 +153,17 @@ async function callInternalAPI(
   body: Record<string, unknown>,
   options?: ToolExecutionOptions,
 ): Promise<Response> {
+  if(options?.deadlineAt && Date.now()>=options.deadlineAt)throw new Error("Presupuesto de tiempo agotado antes de iniciar.");
   const url = `${baseUrl}${path}`;
   const safeBody =
     path === "/api/superagent/chat" ? { ...body, skipTools: true } : body;
 
+  if(path === "/api/superagent/chat")options?.onDispatch?.("gateway");
+  else if(path.startsWith("/api/agents/"))options?.onDispatch?.("specialized");
   return fetch(url, {
     method: "POST",
     redirect: "error",
+    signal: AbortSignal.timeout(Math.max(1, Math.min(105000, options?.deadlineAt ? options.deadlineAt-Date.now() : 105000))),
     headers: buildRequestHeaders(options),
     body: JSON.stringify(safeBody),
   });
@@ -830,8 +838,8 @@ Incluye 4-5 criterios medibles.`;
     ],
     async execute(args, baseUrl, options) {
       try {
-        const prompt = normalizeText(args.prompt || args.content);
-        const style = normalizeText(args.style) || "educational";
+        const prompt = typeof args.prompt === "string" ? args.prompt.trim() : String(args.content || "").trim();
+        const visual = buildClawImageRequest(prompt,normalizeText(args.style));
         const privateResult = Boolean(sourceMaterial(args));
 
         const res = await callInternalAPI(
@@ -839,16 +847,16 @@ Incluye 4-5 criterios medibles.`;
           "/api/agents/imagenes",
           {
             prompt: privateResult ? withSources(prompt,args) : prompt,
-            style,
-            width: 1024,
-            height: 576,
+            style: visual.style,
+            width: visual.width,
+            height: visual.height,
+            customPrompt: privateResult ? withSources(visual.customPrompt,args) : visual.customPrompt,
             provider: "auto",
             mode: "quality",
             source: "superagent",
             requireStorage: !privateResult,
             privateResult,
-            educationalContext: "Imagen solicitada desde EduAI Claw para uso educativo.",
-            textPriority: /infograf|afiche|formato|documento/i.test(prompt),
+            textPriority: visual.textPriority,
           },
           options,
         );
@@ -869,6 +877,7 @@ Incluye 4-5 criterios medibles.`;
           success: true,
           output: `🎨 **Imagen generada con ${provider}.**\n\n![Imagen generada por EduAI](${imageUrl})\n\nTambién quedó disponible desde [Image Studio](/image-studio) y la [Galería](/galeria).`,
           data,
+          reused: data.reused===true,
         };
       } catch (err) {
         return {

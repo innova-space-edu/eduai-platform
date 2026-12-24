@@ -8,6 +8,7 @@ import MathRenderer from "@/components/ui/MathRenderer"
 import { calculateLocally } from "@/lib/math/local-python"
 import ClawArtifacts, { safeClawArtifacts } from "@/components/ui/ClawArtifacts"
 import type { ClawArtifact } from "@/lib/superagent/tool-registry"
+import { isWorkflowRequest, emptyClawMetrics, type ClawMetrics } from "@/lib/superagent/claw-workflow"
 import { isExactPdfImageRequest, requestedPdfPage } from "@/lib/superagent/claw-intent"
 import { normalizeChatText } from "@/lib/text/normalize-chat-text"
 import {
@@ -35,7 +36,7 @@ import {
 } from "lucide-react"
 
 type Role = "user" | "assistant"
-type Message = { role: Role; content: string; artifacts?: ClawArtifact[]; engine?: "deterministic"|"agent"|"ai"|"navigation"|"manual" }
+type Message = { role: Role; content: string; artifacts?: ClawArtifact[]; engine?: "deterministic"|"agent"|"ai"|"navigation"|"manual"; metrics?:ClawMetrics }
 type Suggestion = { label: string; href: string; emoji: string }
 type CapabilityTool = {
   name: string
@@ -424,11 +425,11 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
     setLoading(value)
   }
 
-  const updateLastAssistantMessage = (content: string) => {
+  const updateLastAssistantMessage = (content: string, metrics?:ClawMetrics) => {
     const current = [...messagesRef.current]
     const lastIndex = current.length - 1
     if (lastIndex >= 0 && current[lastIndex]?.role === "assistant") {
-      current[lastIndex] = { role: "assistant", content }
+      current[lastIndex] = { ...current[lastIndex], role: "assistant", content, ...(metrics?{metrics,engine:"ai" as const}:{}) }
     } else {
       current.push({ role: "assistant", content })
     }
@@ -459,7 +460,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
       if (Array.isArray(payload.suggestions)) {
         setSuggestions(payload.suggestions)
       }
-      if (payload.done === true) completed = true
+      if (payload.done === true) { completed = true; if(payload.metrics)updateLastAssistantMessage(full,payload.metrics) }
       if (payload.error) throw new Error(String(payload.error))
     }
 
@@ -509,7 +510,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
 
     try {
       const pdfs=attachments.filter(file=>file.kind==="pdf"||file.mimeType==="application/pdf")
-      if(pdfs.length && isExactPdfImageRequest(text) && (!requestedToolName||requestedToolName==="generate_image")){
+      if(pdfs.length && !isWorkflowRequest(text) && isExactPdfImageRequest(text) && (!requestedToolName||requestedToolName==="generate_image")){
         if(pdfs.length!==1){appendChatMessage({role:"assistant",content:"Hay varios PDF activos. Deja adjunto el que deseas convertir e indica la página."});return}
         const pdf=pdfs[0], original=originalFiles.current.get(pdf.id)
         if(!original){appendChatMessage({role:"assistant",content:"Vuelve a adjuntar el PDF original para conservar exactamente el formato."});return}
@@ -524,8 +525,8 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
         return
       }
       // Never bypass a selected tool or an attached document.
-      const local = !requestedToolName && !attachments.length ? await calculateLocally(text) : null
-      if(local){appendChatMessage({role:"assistant",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*"});return}
+      const local = !requestedToolName && !attachments.length && !isWorkflowRequest(text) ? await calculateLocally(text) : null
+      if(local){appendChatMessage({role:"assistant",content:local.text+"\n\n*Python · SymPy local; sin llamada a IA.*",engine:"deterministic",metrics:{...emptyClawMetrics(),deterministicSteps:1}});return}
       const response = await fetch("/api/agents/claw-chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -564,7 +565,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
         await consumeClawStream(response)
       } else {
         const data = await response.json()
-        appendChatMessage({ role: "assistant", content: data.reply || "No se recibió un resultado.", artifacts:safeClawArtifacts(data.artifacts), engine:data.engine })
+        appendChatMessage({ role: "assistant", content: data.reply || "No se recibió un resultado.", artifacts:safeClawArtifacts(data.artifacts), engine:data.engine,metrics:data.metrics })
         setSuggestions(Array.isArray(data.suggestions) ? data.suggestions : [])
       }
     } catch (error) {
@@ -623,7 +624,7 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
       if (!response.ok) throw new Error(data?.error || "No se pudo responder")
 
       const reply = String(data.reply || "Listo.").trim()
-      appendChatMessage({ role: "assistant", content: reply, artifacts:safeClawArtifacts(data.artifacts), engine:data.engine })
+      appendChatMessage({ role: "assistant", content: reply, artifacts:safeClawArtifacts(data.artifacts), engine:data.engine,metrics:data.metrics })
       setSuggestions(Array.isArray(data.suggestions) ? data.suggestions : [])
       return reply
     } catch (error) {
@@ -872,6 +873,13 @@ export default function ClawStudyConsole({ displayName = "Usuario", isAdmin = fa
                 {message.role === "assistant" && <ClawArtifacts artifacts={message.artifacts}/>}
                 {message.role === "assistant" && message.engine && ["deterministic","agent","ai","manual"].includes(message.engine) && <span className="mt-2 inline-flex rounded-full border border-soft px-2 py-1 text-[10px] text-muted2">{message.engine==="deterministic"?"Herramienta local / servicio · sin IA":message.engine==="agent"?"Agente EduAI":message.engine==="manual"?"Operación manual":"IA"}</span>}
 
+                {message.role === "assistant" && message.metrics && <div className="mt-1 flex flex-wrap gap-x-2 text-[10px] text-muted2" title="Solicitudes al motor y agentes; los proveedores pueden realizar reintentos internos.">
+                  {message.metrics.deterministicSteps>0 && <span>{message.metrics.deterministicSteps} sin IA</span>}
+                  {message.metrics.gatewayRequests>0 && <span>{message.metrics.gatewayRequests} solicitud(es) IA</span>}
+                  {message.metrics.specializedExecutions>0 && <span>{message.metrics.specializedExecutions} servicio(s) especializado(s)</span>}
+                  {message.metrics.reusedResults>0 && <span>{message.metrics.reusedResults} reutilizado(s)</span>}
+                  {message.metrics.reportedTokens!==null && <span>{message.metrics.reportedTokens} tokens reportados</span>}
+                </div>}
                 {message.role === "assistant" && index > 0 && !loading && !message.artifacts?.length && <TrainingFeedback comparisonOnly answer={message.content} prompt={messages.slice(0,index).reverse().find(m=>m.role==="user")?.content} module="claw" />}
               </div>
             </div>

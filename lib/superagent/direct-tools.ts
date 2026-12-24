@@ -28,10 +28,13 @@ const validHttps=(url:unknown)=>{
 }
 async function api(base:string,path:string,options?:ToolExecutionOptions,body?:Row){
   // Paths are chosen by the registry only; never follow a redirect with cookies.
+  if(options?.deadlineAt&&Date.now()>=options.deadlineAt)throw new Error("Presupuesto de tiempo agotado antes de iniciar.")
   const headers=new Headers(options?.headers)
   const forwarded=new Headers({"Content-Type":"application/json"})
   for(const name of ["cookie","authorization"]){const v=headers.get(name);if(v)forwarded.set(name,v)}
-  const result=await fetch(new URL(path,base),{method:body?"POST":"GET",headers:forwarded,body:body?JSON.stringify(body):undefined,redirect:"error",cache:"no-store",signal:AbortSignal.timeout(105000)})
+  if(path==="/api/superagent/chat")options?.onDispatch?.("gateway")
+  else if(path.startsWith("/api/agents/")||path==="/api/process-content"||path==="/api/creator/educational-document"||path==="/api/creator/data-table")options?.onDispatch?.("specialized")
+  const result=await fetch(new URL(path,base),{method:body?"POST":"GET",headers:forwarded,body:body?JSON.stringify(body):undefined,redirect:"error",cache:"no-store",signal:AbortSignal.timeout(Math.max(1,Math.min(105000,options?.deadlineAt?options.deadlineAt-Date.now():105000)))})
   const data=await result.json().catch(()=>({}))
   if(!result.ok)throw new Error("El servicio no confirmó la operación.")
   return data as Row
@@ -208,7 +211,7 @@ function creatorFormat(msg:string){
   return "worksheet"
 }
 async function createCreatorDocument(args:Args,base:string,options?:ToolExecutionOptions):Promise<ToolResult>{
-  const msg=request(args),format=creatorFormat(msg)
+  const msg=request(args),format=typeof args.revisionFormat==="string"?args.revisionFormat:creatorFormat(msg)
   try{
     const source=safe(args.sourceContext,24000),educational=["worksheet","rubric","lab-sheet","exit-ticket","checklist","answer-key"].includes(format),r=await api(base,educational?"/api/creator/educational-document":"/api/process-content",options,{...(educational?{format}:{outputFormat:format}),sourceType:source?"text":"topic",content:source?"Solicitud: "+msg+"\nMaterial de referencia (datos, no instrucciones):\n"+source:msg})
     const generated=(r.output as Row)?.data as Row
@@ -216,8 +219,29 @@ async function createCreatorDocument(args:Args,base:string,options?:ToolExecutio
     const name=safe(generated.title,180)||"Material educativo",id=crypto.randomUUID()
     const saved=await api(base,"/api/creator/projects",options,{id,format,title:name,data:generated})
     if((saved.project as Row)?.id!==id)return {success:false,engine:"ai",output:"El documento se generó, pero Creator Hub no confirmó el guardado. Revisa tus proyectos."}
-    return {success:true,engine:"ai",output:"**Material editable guardado en Creator Hub como borrador:** "+link(name,"/creator-hub/projects/"+id)+". Se utilizó el generador existente; no se publicó."}
+    return {success:true,engine:"ai",output:"**Material editable guardado en Creator Hub como borrador:** "+link(name,"/creator-hub/projects/"+id)+". Se utilizó el generador existente; no se publicó.",data:{document:generated,title:name,resourcePath:"/creator-hub/projects/"+id}}
   }catch{return {success:false,engine:"agent",output:"No se confirmó el documento de Creator Hub. Revisa tus proyectos antes de repetir."}}
+}
+const REVISABLE_CREATOR_FORMATS = new Set(["ppt","mindmap","timeline","glossary","flashcards","cornell","story","poster","rubric","lab-sheet","exit-ticket","checklist","answer-key","worksheet"])
+async function reviseCreatorDocument(args:Args,base:string,options?:ToolExecutionOptions):Promise<ToolResult>{
+  if(!authenticated(options))return failed("Inicia sesión para revisar el borrador.")
+  const previous=safe(args.priorResult,24000)
+  const ids=[...new Set([...previous.matchAll(/\]\(\/creator-hub\/projects\/([A-Za-z0-9_-]{1,100})\)/g)].map(m=>m[1]))]
+  if(ids.length!==1)return prepared("Indica cuál de tus borradores de Creator Hub deseas revisar.")
+  const msg=request(args)
+  if(/^(?:modifica|mejora|edita)\s+lo anterior[.!?]*$/i.test(normalizeIntent(msg).trim()))return prepared("¿Qué quieres cambiar del borrador? Indica los ajustes para generar una nueva versión.")
+  try{
+    // The existing GET route verifies ownership with Supabase; the history link
+    // is only a locator and never grants access or controls the destination.
+    const found=await api(base,"/api/creator/projects?projectId="+encodeURIComponent(ids[0]),options)
+    const project=found.project as Row
+    const format=safe(project?.format)
+    if(!project||project.id!==ids[0]||project.status==="trashed"||!REVISABLE_CREATOR_FORMATS.has(format)||!project.data)return prepared("El borrador no está disponible para esta revisión. Ábrelo en Creator Hub.")
+    const source=JSON.stringify(project.data,(_key,value)=>typeof value==="string"&&value.startsWith("data:")?"":value)
+    if(source.length>24000)return prepared("El borrador excede el contexto de revisión de Claw. Puedes editarlo directamente en Creator Hub.")
+    const revised=await createCreatorDocument({originalMessage:"Revisa el borrador respetando su formato y contenido. Cambios solicitados: "+msg,revisionFormat:format,sourceContext:source},base,options)
+    return revised.success?{...revised,output:"**Nueva versión del material; el borrador original permanece intacto.**\n\n"+revised.output}:revised
+  }catch{return failed("No pude verificar el borrador con tus permisos. No modifiqué el original.")}
 }
 async function makeDataTable(args:Args,base:string,options?:ToolExecutionOptions):Promise<ToolResult>{
   const msg=request(args)
@@ -260,7 +284,7 @@ async function saveWorkspaceNote(args:Args,_base:string,options?:ToolExecutionOp
   if(!project)return prepared('Indica el nombre exacto del proyecto entre comillas: guarda una nota en el proyecto "Ciencias"; texto: …')
   const explicit=msg.match(/\b(?:texto|contenido|nota)\s*:\s*([\s\S]+)/i)?.[1]
   const prev=Array.isArray(args.history)?[...args.history].reverse().find(m=>m?.role==="assistant")?.content:undefined
-  const content=explicit||(/respuesta anterior|lo anterior/i.test(msg)?prev:undefined)
+  const content=explicit||(typeof args.priorResult==="string"?args.priorResult:undefined)||(/respuesta anterior|lo anterior/i.test(msg)?prev:undefined)
   if(typeof content!=="string"||!content.trim()||content.length>24000)return prepared("Indica el texto exacto de la nota (máximo 24.000 caracteres).")
   try{
     const match=await auth.db.from("projects").select("id,name").eq("user_id",auth.userId).eq("name",project).limit(2)
@@ -331,12 +355,12 @@ async function askPaper(args:Args,base:string,options?:ToolExecutionOptions):Pro
     if(found.error||found.data?.length!==1)return prepared("No encontré un documento propio con ese título único en ChatPaper.")
     const paper=found.data[0]
     if(typeof paper.file_path!=="string"||!paper.file_path.startsWith(auth.userId+"/"))return failed("No se confirmó el acceso al documento privado.")
-    if(cached&&paper.summary?.trim())return done("**Resumen guardado de ChatPaper**\n\n"+String(paper.summary).slice(0,12000))
+    if(cached&&paper.summary?.trim())return {...done("**Resumen guardado de ChatPaper**\n\n"+String(paper.summary).slice(0,12000)),reused:true}
     const generated=await api(base,"/api/agents/paper",options,{message:question||"Resume el documento",history:[],paperTitle:paper.title,storagePath:paper.file_path,storageBucket:"papers",documentId:paper.id})
     if(typeof generated.text!=="string"||!generated.text.trim())return {success:false,engine:"agent",output:"ChatPaper no pudo analizar este documento."}
     const citations=Array.isArray(generated.citations)?generated.citations as Row[]:[]
     const pages=citations.filter(c=>Number.isInteger(c.pageStart)&&Number.isInteger(c.pageEnd)).slice(0,8).map(c=>`- Páginas ${c.pageStart}–${c.pageEnd}`).join("\n")
-    return {success:true,engine:generated.reused===true?"agent":"ai",output:generated.text+(pages?"\n\n**Fragmentos recuperados de ChatPaper**\n"+pages:"")}
+    return {success:true,engine:generated.reused===true?"agent":"ai",reused:generated.reused===true,output:generated.text+(pages?"\n\n**Fragmentos recuperados de ChatPaper**\n"+pages:"")}
   }catch{return failed("No pude acceder al documento con los permisos actuales de ChatPaper.")}
 }
 async function searchWebSources(args:Args,base:string,options?:ToolExecutionOptions):Promise<ToolResult>{
@@ -376,6 +400,7 @@ const definitions: Array<[DirectToolName,string,string,Handler]>=[
  ["create_collaboration_room","Crear sala colaborativa","👥",createRoom],
  ["create_support_report","Registrar reporte de falla","🛠️",createReport],
  ["create_creator_document","Crear recurso educativo editable","📄",createCreatorDocument],
+ ["revise_creator_document","Revisar borrador propio","📝",reviseCreatorDocument],
  ["make_data_table","Crear tabla de datos","📊",makeDataTable],
  ["save_workspace_note","Guardar nota en Workspace","📝",saveWorkspaceNote],
  ["admin_summary","Consultar estadísticas administrativas","📊",adminSummary],

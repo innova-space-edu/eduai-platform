@@ -11,7 +11,7 @@ import { runCoreCycle, canStreamCoreAI } from "@/lib/superagent/superagent-core"
 import type { CoreContext } from "@/lib/superagent/superagent-core"
 
 export const runtime = "nodejs"
-export const maxDuration = 60
+export const maxDuration = 120
 
 const EDUAI_SYSTEM_PROMPT = `Eres EduAI Claw, el asistente inteligente de EduAI Platform — una plataforma educativa chilena.
 
@@ -182,6 +182,7 @@ export async function POST(req: NextRequest) {
               provider: "EduAI AI Gateway",
               model: "stream",
               task,
+              metrics:{toolExecutions:0,deterministicSteps:0,gatewayRequests:1,specializedExecutions:0,reusedResults:0,reportedTokens:null},
             })}\n\n`))
             controller.close()
           } catch (streamError) {
@@ -235,6 +236,8 @@ export async function POST(req: NextRequest) {
       toolUsed: result.toolUsed,
       actionStatus: result.actionStatus,
       engine: result.engine,
+      metrics: result.metrics,
+      steps: result.steps,
       artifacts: result.toolResult?.artifacts || [],
       reused: Boolean(result.reused),
     })
