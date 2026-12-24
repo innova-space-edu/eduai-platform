@@ -25,6 +25,35 @@ const RELEASE = {
 const EXPECTED_URL = "https://github.com/innova-space-edu/eduai-platform/releases/download/android-v0.6/EDUAI-Mobile-v0.6.apk"
 const downloadUrl = process.env.NEXT_PUBLIC_EDUAI_ANDROID_DOWNLOAD_URL === EXPECTED_URL ? EXPECTED_URL : null
 
+// Revalidate the public counter on demand, at most every ten minutes.
+export const revalidate = 600
+
+async function getDownloadCount(): Promise<number | null> {
+  if (!downloadUrl) return null
+
+  try {
+    const response = await fetch("https://api.github.com/repos/innova-space-edu/eduai-platform/releases/tags/android-v0.6", {
+      headers: { Accept: "application/vnd.github+json" },
+      next: { revalidate: 600 },
+      signal: AbortSignal.timeout(3500),
+    })
+    if (!response.ok) return null
+
+    const release = await response.json() as {
+      tag_name?: unknown
+      draft?: unknown
+      assets?: Array<{ browser_download_url?: unknown; state?: unknown; download_count?: unknown }>
+    }
+    if (release.tag_name !== "android-v0.6" || release.draft !== false || !Array.isArray(release.assets)) return null
+    const asset = release.assets.find((item) => item?.browser_download_url === EXPECTED_URL && item.state === "uploaded")
+    const count = asset?.download_count
+    return typeof count === "number" && Number.isSafeInteger(count) && count >= 0 ? count : null
+  } catch {
+    // A temporary GitHub outage must not interrupt the page or its download link.
+    return null
+  }
+}
+
 const features = [
   { icon: MessageCircle, title: "Claw y agentes", text: "Consulta, investiga, planifica y trabaja con las herramientas educativas desde tu teléfono." },
   { icon: BookOpen, title: "Tus recursos", text: "Accede a tus documentos, cuadernos y espacio de trabajo con la misma cuenta de EduAI." },
@@ -37,7 +66,9 @@ const steps = [
   { title: "Instala e inicia sesión", text: "Abre EduAI Mobile e ingresa con tu cuenta de EduAI. Conserva las autorizaciones de seguridad de tu dispositivo." },
 ]
 
-export default function DownloadPage() {
+export default async function DownloadPage() {
+  const downloadCount = await getDownloadCount()
+
   return (
     <main className="min-h-screen bg-app text-main">
       <header className="border-b border-soft bg-card-theme">
@@ -86,7 +117,8 @@ export default function DownloadPage() {
               <p className="mt-3 text-xs leading-relaxed text-muted2">Android 10 o posterior · ARM64 · {RELEASE.size} aprox. · Internet requerido</p>
             </div>
 
-            <div aria-hidden="true" className="mx-auto w-full max-w-[250px] rounded-[2.4rem] border-[7px] border-slate-900 bg-white p-3.5 text-slate-800 shadow-2xl dark:border-slate-600">
+            <div className="mx-auto flex w-full max-w-[300px] flex-col-reverse gap-4 lg:flex-col">
+              <div aria-hidden="true" className="mx-auto w-full max-w-[250px] rounded-[2.4rem] border-[7px] border-slate-900 bg-white p-3.5 text-slate-800 shadow-2xl dark:border-slate-600">
               <div className="mx-auto mb-7 h-1.5 w-16 rounded-full bg-slate-200" />
               <div className="flex flex-col items-center py-6 text-center">
                 <Image src="/eduai-icon-512.png" alt="" width={68} height={68} />
@@ -104,6 +136,17 @@ export default function DownloadPage() {
               </div>
               <div className="mt-5 flex items-center justify-between rounded-xl bg-blue-600 px-3 py-2.5 text-[10px] font-semibold text-white"><span>Explorar agentes</span><ArrowRight size={14} /></div>
               <div className="mx-auto mt-6 h-1.5 w-20 rounded-full bg-slate-200" />
+              </div>
+              <aside aria-label="Descargas de EduAI Mobile" className="flex items-center gap-3 rounded-2xl border border-blue-500/20 bg-card-theme p-4 shadow-sm">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300"><Download size={21} aria-hidden="true" /></div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-muted2">Descargas de la app</p>
+                  <p className="mt-0.5 text-3xl font-bold tabular-nums tracking-tight text-main">
+                    {downloadCount === null ? <span aria-label="Conteo temporalmente no disponible">—</span> : new Intl.NumberFormat("es-CL").format(downloadCount)}
+                  </p>
+                  <p className="mt-1 text-xs text-muted2">v{RELEASE.version} beta · {downloadCount === null ? "Consulta no disponible" : "Fuente: GitHub Releases"}</p>
+                </div>
+              </aside>
             </div>
           </div>
         </section>
