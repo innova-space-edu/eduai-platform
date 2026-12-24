@@ -53,9 +53,9 @@ type PageContext = {
 function normalizeHistory(history: unknown, message: string): CoreMessage[] {
   const safeHistory = Array.isArray(history)
     ? history
-        .filter((m): m is { role: string; content: string } => m && typeof m.role === "string" && typeof m.content === "string")
+        .filter((m): m is { role: string; content: string } => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
         .slice(-10)
-        .map((m): CoreMessage => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content }))
+        .map((m): CoreMessage => ({ role: m.role === "assistant" ? "assistant" : "user", content: m.content.slice(0,24000) }))
     : [];
 
   const last = safeHistory[safeHistory.length - 1];
@@ -119,6 +119,7 @@ function buildSuggestions(reply: string, message: string, toolUsed?: string) {
     create_whiteboard:"whiteboard",
     create_collaboration_room:"collaboration",
     create_creator_document:"creator_hub",
+    revise_creator_document:"creator_hub",
     create_creative_template:"creative_notebook",
     save_workspace_note:"workspace",
     make_data_table:"creator_hub",
@@ -353,7 +354,9 @@ export async function POST(req: NextRequest) {
               suggestions: buildSuggestions(full, cleanMessage),
               task,
               engine: "ai",
+              metrics:{toolExecutions:0,deterministicSteps:0,gatewayRequests:1,specializedExecutions:0,reusedResults:0,reportedTokens:null},
             })}\n\n`));
+            console.info("[Claw metrics]",JSON.stringify({status:"stream_completed",gatewayRequests:1}));
             controller.close();
           } catch (error) {
             controller.enqueue(encoder.encode(`data: ${JSON.stringify({
@@ -404,6 +407,8 @@ export async function POST(req: NextRequest) {
       wasToolCall: result.wasToolCall,
       actionStatus: result.actionStatus,
       engine: result.engine,
+      metrics: result.metrics,
+      steps: result.steps,
       artifacts: result.toolResult?.artifacts || [],
       reused: Boolean(result.reused),
     });

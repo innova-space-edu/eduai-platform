@@ -4,7 +4,7 @@ export function normalizeIntent(text: string) {
   return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
 }
 export function referencesAttachment(message: string) {
-  return /\b(?:adjunt[oa]s?|archivo(?:s)?|pdf|documento(?:s)?|imagen(?:es)? adjunta|material(?:es)?|este texto|esta entrevista|este formato|este contenido|segun lo anterior|a partir de esto|con esto|de esto)\b/.test(normalizeIntent(message))
+  return /\b(?:adjunt[oa]s?|archivo(?:s)?|pdf|documento(?:s)?|imagen(?:es)? adjunta|material(?:es)?|este texto|esta entrevista|este formato|este contenido|esta info(?:rmacion)?|esa info(?:rmacion)?|estos datos|esos datos|segun lo anterior|a partir de esto|con esto|de esto)\b/.test(normalizeIntent(message))
 }
 export function isExactPdfImageRequest(message: string) {
   const m = normalizeIntent(message)
