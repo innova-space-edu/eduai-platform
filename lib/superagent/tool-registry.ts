@@ -1254,7 +1254,7 @@ export function detectToolFromMessage(message: string): ToolName | null {
   if (/podcast|micro.?podcast|episodio de audio/i.test(m)) return "generate_podcast";
   if (/narr(a|ar|e)|escuchar|lee en voz|audio/i.test(m)) return "narrate_text";
   if (
-    /(?:genera(r)?|crea(r)?|haz|diseña)\s*(una\s*)?(imagen|ilustraci[oó]n|afiche|p[oó]ster|infograf[ií]a|portada|visual)/i.test(
+    /(?:\b(?:generar?|crear?|haz|hagas?|hacer|diseñ[ae]r?)\s+(?:(?:una?|la|el)\s+)?(?:imagen|ilustraci[oó]n|afiche|p[oó]ster|infograf[ií]a|portada|visual)\b|\b(?:convierte|convertir|transforma|transformar)\b[^.!?\n]{0,120}\ben\s+(?:(?:una?|la)\s+)?(?:imagen|infograf[ií]a)\b)/i.test(
       m,
     )
   )
