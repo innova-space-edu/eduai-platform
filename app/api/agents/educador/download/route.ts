@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     status: 200,
     headers: {
       ...headers,
-      "Content-Type": "application/pdf",
+      "Content-Type": "application/octet-stream",
       "Content-Disposition": `attachment; filename="${filename}"`,
       "Content-Length": String(bytes.byteLength),
     },
