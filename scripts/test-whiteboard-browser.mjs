@@ -175,6 +175,11 @@ try{
  await p.setViewport({width:1600,height:1200});
  await p.setContent('<!doctype html><html><head><style>body{margin:0}svg[data-whiteboard-canvas]{display:block;touch-action:none}button{margin:2px}</style></head><body><div id="root"></div></body></html>');
  await p.addScriptTag({content:multitouchBundle.outputFiles[0].text});
+ await p.waitForSelector('[data-notebook-entry]');
+ assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")).id),"test");
+ assert.equal(await p.evaluate(()=>!!window.__lastNotebook),false);
+ await p.$eval('[data-notebook-entry] .edu-notebook-entry-resume',e=>e.click());
+ await p.waitForFunction(()=>!document.querySelector("[data-notebook-entry]"));
  await p.waitForSelector('[data-whiteboard-object="two"]');
  await p.waitForFunction(()=>document.querySelector('[data-multitouch-count]')?.getAttribute("data-multitouch-limit")==="40");
  const gear='button[aria-label="Configuración táctil"]';
@@ -310,7 +315,33 @@ try{
  assert(reached.h>=110&&reached.vertical>0&&reached.horizontal>0,JSON.stringify(reached));
  await p.click('button[aria-label="Ajustar página completa"]');
  await p.waitForFunction(()=>{const v=document.querySelector('[data-whiteboard-scroll]'),s=v?.querySelector('svg[data-whiteboard-canvas]');return !!s&&s.getBoundingClientRect().width<=v.clientWidth&&s.getBoundingClientRect().height<=v.clientHeight});
- await clickText("Modo presentación");
+
+ // Scroll with the actual drawing tool active (wheel and independent rail).
+ await p.click('button[aria-label="Lápiz"]');
+ for(let i=0;i<12;i++)await p.click('button[aria-label="Acercar"]');
+ await p.$eval('[data-whiteboard-scroll]',v=>v.scrollTop=0);
+ const scrollBox=await (await p.$('[data-whiteboard-scroll]')).boundingBox();assert(scrollBox&&scrollBox.height>110);
+ await p.mouse.move(scrollBox.x+scrollBox.width/2,scrollBox.y+scrollBox.height/2);
+ await p.mouse.wheel({deltaY:350});
+ await p.waitForFunction(()=>document.querySelector('[data-whiteboard-scroll]').scrollTop>0);
+ const rail=await (await p.$('.edu-notebook-scroll-track')).boundingBox();assert(rail&&rail.height>30);
+ await p.$eval('[data-whiteboard-scroll]',v=>v.scrollTop=0);
+ const countBefore=await p.$eval('[data-whiteboard-stroke]',els=>els.length);
+ await p.mouse.move(rail.x+rail.width/2,rail.y+5);await p.mouse.down();await p.mouse.move(rail.x+rail.width/2,rail.y+rail.height-12,{steps:5});await p.mouse.up();
+ await p.waitForFunction(()=>document.querySelector('[data-whiteboard-scroll]').scrollTop>0);
+ assert.equal(await p.$eval('[data-whiteboard-stroke]',els=>els.length),countBefore);
+ assert.equal(await p.$eval('button[aria-label="Lápiz"]',e=>e.getAttribute("aria-pressed")),"true");
+ await p.click('button[data-presentation-toggle]');
+ await p.waitForFunction(()=>document.querySelector('[data-whiteboard-shell]').dataset.whiteboardPresentationMode==="true");
+ assert.equal(await p.$eval('[data-whiteboard-presentation="false"]',e=>getComputedStyle(e).touchAction),"none");
+ assert.equal(await p.$eval('button[aria-label="Lápiz"]',e=>e.getAttribute("aria-pressed")),"true");
+ await p.click('button[aria-label="Ajustar página completa"]');
+ await dispatch([ev("pointerdown",1,100,200),ev("pointermove",1,150,240),ev("pointerup",1,150,240)]);
+ await waitCount(0);await waitStrokes(countBefore+1);
+ await p.waitForFunction(n=>window.__lastNotebook?.pages?.[0]?.strokes?.length===n,{timeout:10000},countBefore+1);
+ await clickText("Salir de pantalla completa");
+ await p.waitForFunction(()=>document.querySelector('[data-whiteboard-shell]').dataset.whiteboardPresentationMode==="false");
+ await clickText("Bloquear edición");
  const touchAction=await p.$eval('[data-whiteboard-presentation="true"]',e=>getComputedStyle(e).touchAction);
  assert(touchAction==="manipulation"||touchAction.includes("pan-y"),touchAction);
  await clickText("Activar edición");
@@ -510,7 +541,7 @@ try{
  await p.waitForFunction(()=>Array.from(document.querySelectorAll("button")).some(e=>e.textContent.trim()==="Vaso A · 25 mL"));
  await go("Volver al cuaderno","/pizarra-interactiva");await p.waitForSelector('[data-whiteboard-stroke="kept-stroke"]');checkView("notebook");assert.equal(await p.$('[data-class-shell]'),null);
  await click("Modo clase");await p.waitForSelector('[data-class-stage="desarrollo"]');
- await click("Modo presentación");await p.waitForFunction(()=>new URLSearchParams(location.search).get("locked")==="1");
+ await click("Bloquear edición");await p.waitForFunction(()=>new URLSearchParams(location.search).get("locked")==="1");
  await go("⚗ Terminal de química","/terminal-quimica");await labReady();checkView("class",true);
  await go("Volver a la clase","/pizarra-interactiva");await p.waitForSelector('[data-class-stage="desarrollo"]');checkView("class",true);
  await go("Bitácoras","/pizarra-interactiva/bitacora");await go("Volver al cuaderno","/pizarra-interactiva");await p.waitForSelector('[data-class-stage="desarrollo"]');checkView("class",true);
@@ -518,7 +549,11 @@ try{
  await p.goto(origin+"/pizarra-interactiva?book=missing-book&mode=notebook");
  await p.waitForFunction(()=>document.body.textContent.includes("No se pudo abrir el cuaderno"));
  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")).id),"class-fixture");
- await go("Abrir cuaderno actual","/pizarra-interactiva");await p.waitForSelector('[data-whiteboard-stroke="kept-stroke"]');assert.equal(await p.$('[data-class-shell]'),null);
+ await go("Abrir cuaderno actual","/pizarra-interactiva");await p.waitForSelector("[data-notebook-entry]");await p.$eval("[data-notebook-entry] .edu-notebook-entry-resume",e=>e.click());await p.waitForSelector('[data-whiteboard-stroke="kept-stroke"]');
+ await p.click("[data-notebook-new]");await p.waitForFunction(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")).id!=="class-fixture");
+ const freshId=await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")).id);
+ assert(await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-library-v4")||"[]").some(x=>x.id==="class-fixture")));
+ await p.goto(origin+"/pizarra-interactiva");await p.waitForSelector("[data-notebook-entry]");await p.$eval("[data-notebook-entry] .edu-notebook-entry-resume",e=>e.click());await p.waitForFunction(()=>!document.querySelector("[data-notebook-entry]"));assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem("eduai-digital-whiteboard-current-v4")).id),freshId);assert.equal(await p.$("[data-class-shell]"),null);
  await Promise.all([p.waitForNavigation({waitUntil:"load"}),p.click('button[aria-label="Volver al panel de EDUAI"]')]);assert.equal(new URL(p.url()).pathname,"/dashboard");
  assert.deepEqual(navErrors,[]);
  console.log("[whiteboard-navigation-browser] real route round trips, exact mode/page, journal bench recovery, missing notebook safety, dashboard exit OK");
