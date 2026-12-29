@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -111,6 +111,7 @@ export default function SavedPlanningDetailPage() {
   const [item, setItem] = useState<SavedPlanning | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const mutationLock=useRef(false)
   const [deleting, setDeleting] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [status, setStatus] = useState("")
@@ -166,8 +167,8 @@ export default function SavedPlanningDetailPage() {
   }, [planningId, router, supabase])
 
   async function handleSave() {
-    if (!item) return
-
+    if (!item||mutationLock.current) return
+    mutationLock.current=true
     setSaving(true)
     setStatus("")
 
@@ -196,35 +197,31 @@ export default function SavedPlanningDetailPage() {
       updated_at: new Date().toISOString(),
     }
 
-    const { error } = await supabase.from("saved_plannings").update(payload).eq("id", item.id)
-    setSaving(false)
-
-    if (error) {
-      setStatus(`No se pudo guardar: ${error.message}`)
-      return
-    }
-
-    setStatus("Cambios guardados correctamente.")
-    setItem({ ...item, updated_at: payload.updated_at })
+    try{
+      const {data:auth}=await supabase.auth.getUser()
+      if(!auth.user)throw new Error("Tu sesión expiró.")
+      const {data,error}=await supabase.from("saved_plannings").update(payload).eq("id",item.id).eq("user_id",auth.user.id).select("id,updated_at").single()
+      if(error)throw error
+      if(data?.id!==item.id)throw new Error("No se confirmó la actualización del documento.")
+      setStatus("Cambios guardados correctamente en tu Archivo pedagógico.")
+      setItem(current=>current?{...current,updated_at:data.updated_at||payload.updated_at}:current)
+    }catch(error){setStatus("No se pudo guardar: "+(error&&typeof error==="object"&&"message" in error?String(error.message):"error desconocido"))}finally{mutationLock.current=false;setSaving(false)}
   }
 
   async function handleDelete() {
-    if (!item) return
+    if (!item||mutationLock.current) return
     const ok = window.confirm(`¿Seguro que deseas eliminar "${item.title}"?`)
     if (!ok) return
 
-    setDeleting(true)
-    setStatus("")
-
-    const { error } = await supabase.from("saved_plannings").delete().eq("id", item.id)
-    setDeleting(false)
-
-    if (error) {
-      setStatus(`No se pudo eliminar: ${error.message}`)
-      return
-    }
-
-    router.push("/educador/planificaciones")
+    mutationLock.current=true;setDeleting(true);setStatus("")
+    try{
+      const {data:auth}=await supabase.auth.getUser()
+      if(!auth.user)throw new Error("Tu sesión expiró.")
+      const {data,error}=await supabase.from("saved_plannings").delete().eq("id",item.id).eq("user_id",auth.user.id).select("id").single()
+      if(error)throw error
+      if(data?.id!==item.id)throw new Error("No se confirmó la eliminación del documento.")
+      router.push("/educador/planificaciones")
+    }catch(error){setStatus("No se pudo eliminar: "+(error&&typeof error==="object"&&"message" in error?String(error.message):"error desconocido"))}finally{mutationLock.current=false;setDeleting(false)}
   }
 
   async function handleExport() {
@@ -241,10 +238,10 @@ export default function SavedPlanningDetailPage() {
 
       if (item.nivel === "parvularia" && isParvulariaPlanningContent(item.content)) {
         await exportParvulariaPlanningPdf(item.content)
-      } else if (institutionalMeta) {
-        await exportSchoolPlanningPdf(institutionalMeta, item.content)
       } else if (item.nivel !== "parvularia" && isCleanResourceDocument(item.content)) {
         await exportCleanResourcePdf(item.content)
+      } else if (institutionalMeta) {
+        await exportSchoolPlanningPdf(institutionalMeta, item.content)
       } else if (item.nivel !== "parvularia" && isCleanClassPlanning(item.content)) {
         await exportCleanClassPlanningPdf(item.content)
       } else {
@@ -326,7 +323,7 @@ export default function SavedPlanningDetailPage() {
   ] as const
 
   const contentStats = getContentStats(item.content)
-  const institutionalPreviewMeta = buildSavedInstitutionalMeta(item)
+  const institutionalPreviewMeta = isCleanResourceDocument(item.content||"")?null:buildSavedInstitutionalMeta(item)
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-950 xl:flex xl:h-screen xl:flex-col xl:overflow-hidden">
@@ -374,14 +371,14 @@ export default function SavedPlanningDetailPage() {
               </button>
               <button
                 onClick={handleSave}
-                disabled={saving}
+                disabled={saving||deleting}
                 className="rounded-2xl border border-emerald-200 bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-50"
               >
                 {saving ? "Guardando..." : "Guardar cambios"}
               </button>
               <button
                 onClick={handleDelete}
-                disabled={deleting}
+                disabled={deleting||saving}
                 className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-2.5 text-sm font-bold text-rose-800 transition hover:bg-rose-100 disabled:opacity-50"
               >
                 {deleting ? "Eliminando..." : "Eliminar"}
@@ -393,7 +390,7 @@ export default function SavedPlanningDetailPage() {
 
       <div className="mx-auto max-w-7xl px-6 py-6 xl:flex xl:min-h-0 xl:w-full xl:flex-1 xl:flex-col xl:overflow-hidden">
         {status && (
-          <div className="mb-6 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-800">
+          <div role="status" className="mb-6 rounded-2xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm font-semibold text-sky-800">
             {status}
           </div>
         )}

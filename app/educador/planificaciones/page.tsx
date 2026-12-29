@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { ArrowLeft, BookOpen, CalendarDays, ChevronDown, ChevronRight, Download, FileText, Folder, FolderOpen, Pencil, Plus, Search, Trash2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
@@ -403,6 +403,8 @@ export default function SavedPlanningsPage() {
   const [items, setItems] = useState<SavedPlanning[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
+  const [actionError,setActionError]=useState("")
+  const actionLock=useRef(false)
   const [query, setQuery] = useState("")
   const [documentType,setDocumentType]=useState("")
   const [visibleCount,setVisibleCount]=useState(12)
@@ -486,23 +488,24 @@ export default function SavedPlanningsPage() {
   }
 
   async function handleDelete(id: string, title: string) {
+    if(actionLock.current)return
     const ok = window.confirm(`¿Seguro que deseas eliminar la planificación "${title}"?`)
     if (!ok) return
 
-    setDeletingId(id)
-    const { error } = await supabase.from("saved_plannings").delete().eq("id", id)
-    setDeletingId(null)
-
-    if (error) {
-      window.alert(`No se pudo eliminar: ${error.message}`)
-      return
-    }
-
-    setItems((prev) => prev.filter((item) => item.id !== id))
+    actionLock.current=true;setActionError("");setDeletingId(id)
+    try{
+      const {data:auth}=await supabase.auth.getUser()
+      if(!auth.user)throw new Error("Tu sesión expiró.")
+      const {data,error}=await supabase.from("saved_plannings").delete().eq("id",id).eq("user_id",auth.user.id).select("id").single()
+      if(error)throw error
+      if(data?.id!==id)throw new Error("No se confirmó la eliminación del documento.")
+      setItems(prev=>prev.filter(item=>item.id!==id))
+    }catch(error){setActionError("No se pudo eliminar: "+(error&&typeof error==="object"&&"message" in error?String(error.message):"error desconocido"))}finally{actionLock.current=false;setDeletingId(null)}
   }
 
   async function handleExport(item: SavedPlanning) {
-    setExportingId(item.id)
+    if(actionLock.current)return
+    actionLock.current=true;setActionError("");setExportingId(item.id)
 
     try {
       if (item.nivel === "parvularia" && item.content && getParvulariaDocument(item)) {
@@ -529,7 +532,10 @@ export default function SavedPlanningsPage() {
         },
         item.content || ""
       )
+    } catch(error){
+      setActionError("No se pudo exportar el PDF: "+(error instanceof Error?error.message:"error desconocido"))
     } finally {
+      actionLock.current=false
       setExportingId(null)
     }
   }
@@ -592,7 +598,7 @@ export default function SavedPlanningsPage() {
               </Link>
               <button
                 onClick={() => handleExport(item)}
-                disabled={exportingId === item.id}
+                disabled={!!exportingId||!!deletingId}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100 disabled:opacity-50"
               >
                 <Download className="h-4 w-4" />
@@ -600,7 +606,7 @@ export default function SavedPlanningsPage() {
               </button>
               <button
                 onClick={() => handleDelete(item.id, item.title)}
-                disabled={deletingId === item.id}
+                disabled={!!deletingId||!!exportingId}
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-rose-100 bg-rose-50 px-4 py-2.5 text-sm font-bold text-rose-700 transition hover:bg-rose-100 disabled:opacity-50"
               >
                 <Trash2 className="h-4 w-4" />
@@ -851,6 +857,7 @@ export default function SavedPlanningsPage() {
         </aside>
 
         <main className="min-w-0 bg-[#f6f8fc] lg:overflow-y-auto">
+          {actionError&&<div role="alert" className="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">{actionError}</div>}
           <div className="mx-auto max-w-7xl p-4 md:p-6 lg:p-8">
             {loading ? (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
