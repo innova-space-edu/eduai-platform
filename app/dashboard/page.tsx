@@ -10,6 +10,7 @@ import {
   Bot,
   FolderKanban,
   LibraryBig,
+  Info,
   LogOut,
   MessageCircle,
   MessageSquareWarning,
@@ -31,6 +32,7 @@ const NAV_LINKS = [
   { href: "/workspace", icon: FolderKanban, label: "Workspace", color: "#4338ca" },
   { href: "/qr-studio", icon: QrCode, label: "QR Studio", color: "#0891b2" },
   { href: "/profile", icon: UserCircle2, label: "Perfil", color: "#64748b" },
+  { href: "/acerca", icon: Info, label: "Acerca de EduAI", color: "#2563eb" },
 ]
 
 export default function Dashboard() {

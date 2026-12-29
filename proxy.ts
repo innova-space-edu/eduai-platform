@@ -97,6 +97,10 @@ export async function proxy(request: NextRequest) {
   if (["GET", "HEAD"].includes(request.method) && /^\/descargar\/?$/.test(pathname)) {
     return NextResponse.next({ request })
   }
+  // Public, static platform orientation only. No agent, API or account route is made public.
+  if (["GET", "HEAD"].includes(request.method) && /^\/acerca(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?\/?$/.test(pathname)) {
+    return NextResponse.next({ request })
+  }
   // Public survey links are intentionally accessible without an EDUAI session.
   // The isolated API verifies publication, limits submissions, and never exposes results.
   if ((request.method === "GET" && /^\/f\/[a-f0-9-]{36}\/?$/i.test(pathname)) ||

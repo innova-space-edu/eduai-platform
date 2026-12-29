@@ -88,6 +88,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Whiteboard autosave serialization and retry regression
+        run: node --import tsx scripts/test-whiteboard-autosave.ts
+
       - name: Whiteboard browser component regression
         run: node scripts/test-whiteboard-browser.mjs
 
@@ -139,6 +142,24 @@ jobs:
           node scripts/test-mobile-download-page.mjs
           node scripts/test-dashboard-app-link.mjs
           node scripts/test-mobile-download-browser.mjs
+
+      - name: Platform guide complete catalog and route verification
+        run: node --import tsx scripts/test-platform-guide.ts
+
+      - name: Platform guide visual navigation regression
+        run: node scripts/test-platform-guide-browser.mjs
+
+      - name: Platform guide visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-guide-browser
+          path: ${{ runner.temp }}/platform-guide-browser
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Platform guide public-route security regression
+        run: node scripts/test-platform-guide-access.mjs
 
       - name: EduAI welcome carousel and login regression
         run: node scripts/test-login-welcome-browser.mjs

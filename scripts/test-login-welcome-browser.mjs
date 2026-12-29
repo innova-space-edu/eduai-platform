@@ -14,8 +14,25 @@ const { build } = createRequire(require.resolve("tsx"))("esbuild")
 const postcss = createRequire(require.resolve("@tailwindcss/postcss"))("postcss")
 const folder = join(process.env.RUNNER_TEMP || tmpdir(), "login-welcome-browser")
 mkdirSync(folder, { recursive: true })
+const previewImages = {
+  "/login/welcome-claw.png": [1707, 903],
+  "/login/welcome-agents.png": [1630, 978],
+  "/login/welcome-creative.png": [1612, 996],
+}
+for (const [path, size] of Object.entries(previewImages)) {
+  const data = readFileSync("public" + path)
+  assert.equal(data.subarray(12,16).toString(), "IHDR", "Valid PNG: " + path)
+  assert.deepEqual([data.readUInt32BE(16),data.readUInt32BE(20)],size)
+  assert(data.length < 1_200_000, "Unexpected screenshot weight: " + path)
+  for (let idx=8;idx<data.length;) {
+    const length=data.readUInt32BE(idx)
+    assert(["IHDR","IDAT","IEND"].includes(data.subarray(idx+4,idx+8).toString()), "Unexpected ancillary screenshot metadata: " + path)
+    idx+=length+12
+  }
+}
 const stubs = {
   "next/navigation": 'export const useRouter=()=>({push(path){window.__route=path}})',
+  "next/image": 'import React from "react";export default function Image(props){return <img {...props}/>}',
   "next/link": 'import React from "react";export default function Link({children,prefetch,...p}){return <a {...p}>{children}</a>}',
   "@/components/legal/PrivacyConsentPanel": 'export const PRIVACY_TERMS_VERSION="fixture-version"',
   "@/lib/supabase/client": `
@@ -57,6 +74,7 @@ const server = createServer((req, res) => {
   const path = req.url?.split("?")[0]
   if (path === "/fixture.js") { res.setHeader("Content-Type", "application/javascript"); return res.end(bundle.outputFiles[0].text) }
   if (path === "/fixture.css") { res.setHeader("Content-Type", "text/css"); return res.end(css) }
+  if (Object.hasOwn(previewImages,path)) { res.setHeader("Content-Type","image/png"); return res.end(readFileSync("public"+path)) }
   if (path === "/eduai-logo.svg") { res.setHeader("Content-Type", "image/svg+xml"); return res.end(readFileSync("public/eduai-logo.svg")) }
   if (path === "/api/privacy/self") { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({isAdmin:false})) }
   res.setHeader("Content-Type", "text/html"); res.end(html)
@@ -71,6 +89,18 @@ try {
   const errors = []
   page.on("pageerror", error => errors.push(String(error)))
   await page.emulateMediaFeatures([{name:"prefers-reduced-motion",value:"reduce"}])
+  const verifyPreview = async path => {
+    const selector='img[src="'+path+'"]'
+    await page.waitForSelector(selector)
+    const actual=await page.$eval(selector,async el=>{
+      await el.decode()
+      const box=el.getBoundingClientRect()
+      return {size:[el.naturalWidth,el.naturalHeight],visible:box.width>100&&box.height>80,alt:el.alt}
+    })
+    assert.deepEqual(actual.size,previewImages[path])
+    assert(actual.visible&&actual.alt.startsWith("Captura real"))
+    assert.equal(await page.$$eval('img[src^="/login/welcome-"]',els=>els.length),1, "Only the current preview is mounted")
+  }
   const activeSlide = () => page.$eval('[aria-current="true"]', el => el.getAttribute("aria-label"))
   const waitSlide = text => page.waitForFunction(t => document.querySelector('[aria-current="true"]')?.getAttribute("aria-label").includes(t), {}, text)
   for (const [width,height] of [[1440,900],[1024,768],[390,844],[320,568]]) {
@@ -81,22 +111,29 @@ try {
     assert.match(await activeSlide(), /Claw/)
     assert.equal(await page.$$eval('[aria-label="Diapositivas"] button', els => els.length),4)
     assert(await page.$('a[href="/descargar"]'))
+    assert.match(await page.$eval('a[href="/acerca"]',el=>el.textContent),/Acerca de EduAI Platform/)
+    await verifyPreview("/login/welcome-claw.png")
+    if (width === 1440 || width === 390) await page.screenshot({path:join(folder,`welcome-claw-${width}.png`), fullPage:true})
     assert(await page.$('a[href="/register"]'))
     assert(await page.$("form button[type=submit]"))
     assert.deepEqual(await page.$eval('img[src="/eduai-logo.svg"]',async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}),[110,110])
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),true, "Horizontal overflow at "+width)
     await page.click('button[aria-label="Diapositiva siguiente"]')
     await waitSlide("Planificación")
+    await verifyPreview("/login/welcome-agents.png")
     await page.click('button[aria-label="Diapositiva siguiente"]')
     await waitSlide("Creatividad")
+    await verifyPreview("/login/welcome-creative.png")
     await page.click('button[aria-label="Diapositiva siguiente"]')
     await waitSlide("EduAI Mobile")
+    assert.equal(await page.$('img[src^="/login/welcome-"]'),null)
     await page.click('button[aria-label="Diapositiva siguiente"]')
     await waitSlide("Claw")
     await page.click('button[aria-label="Diapositiva anterior"]')
     await waitSlide("EduAI Mobile")
     await page.click('button[aria-label^="Mostrar Planificación"]')
     await waitSlide("Planificación")
+    await verifyPreview("/login/welcome-agents.png")
     if (width === 1440 || width === 390) await page.screenshot({path:join(folder,`welcome-${width}.png`), fullPage:true})
     if (width < 1024) {
       await page.click('a[href="#iniciar-sesion"]')
@@ -128,7 +165,7 @@ try {
     }
   }
   assert.deepEqual(errors,[])
-  console.log("PASS: production login carousel, official logo, mobile/desktop layouts, download link and isolated authentication/consent paths")
+  console.log("PASS: production login carousel with real screenshot decode, official logo, mobile/desktop layouts, guide/download links and isolated authentication/consent paths")
 } finally {
   if (browser) await browser.close()
   await new Promise(r=>server.close(r))
