@@ -17,7 +17,7 @@ mkdirSync(folder,{recursive:true})
 const stubs={
  "next/navigation":'const router={push(){},replace(){}};export const useRouter=()=>router;',
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
- "@/lib/supabase/client":"const fixture=[{\"id\":\"rubric-test\",\"user_id\":\"fixture-user\",\"title\":\"Rúbrica de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Inglés\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa1\"],\"content\":\"# Rúbrica de evaluación\\n\\n## Objetivo del documento\\nEvaluar presentación.\\n\\nGenerado por Eduai Platform . 2026\",\"planning_json\":{\"outputIntent\":\"rubrica\"},\"created_at\":\"2026-12-11T12:00:00Z\",\"updated_at\":\"2026-12-11T12:00:00Z\"},{\"id\":\"plan-test\",\"user_id\":\"fixture-user\",\"title\":\"Planificación de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Química\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa2\"],\"content\":\"# Planificación docente\",\"planning_json\":{},\"created_at\":\"2026-12-10T12:00:00Z\",\"updated_at\":\"2026-12-10T12:00:00Z\"}];export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:\"fixture-user\"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})},from:()=>({select:()=>({eq:()=>({order:async()=>({data:fixture,error:null})})})})}}",
+ "@/lib/supabase/client":"const fixture=[{\"id\":\"rubric-test\",\"user_id\":\"fixture-user\",\"title\":\"Rúbrica de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Inglés\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa1\"],\"content\":\"# Rúbrica de evaluación\\n\\n## Objetivo del documento\\nEvaluar presentación.\\n\\nGenerado por Eduai Platform . 2026\",\"planning_json\":{\"outputIntent\":\"rubrica\"},\"created_at\":\"2026-12-11T12:00:00Z\",\"updated_at\":\"2026-12-11T12:00:00Z\"},{\"id\":\"plan-test\",\"user_id\":\"fixture-user\",\"title\":\"Planificación de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Química\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa2\"],\"content\":\"# Planificación docente\",\"planning_json\":{},\"created_at\":\"2026-12-10T12:00:00Z\",\"updated_at\":\"2026-12-10T12:00:00Z\"}];function mutation(kind,payload){const eqs=[];const builder={eq(key,value){eqs.push([key,value]);return builder},select(){return builder},async single(){window.__plannerWrites??=[];window.__plannerWrites.push({kind,payload,eqs});await new Promise(r=>setTimeout(r,100));if(window.__plannerWriteMode===\"error\")return {data:null,error:{message:\"Fallo de guardado de prueba\"}};if(window.__plannerWriteMode===\"zero\")return {data:null,error:null};return {data:{id:kind===\"insert\"?\"saved-fixture\":eqs.find(e=>e[0]===\"id\")?.[1]},error:null}}};return builder}export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:\"fixture-user\"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})},from:()=>({select:()=>({eq:()=>({order:async()=>({data:fixture,error:null})})}),insert:payload=>mutation(\"insert\",payload),update:payload=>mutation(\"update\",payload),delete:()=>mutation(\"delete\",null)})}}",
  "@/components/ai/TrainingFeedback":'export default function Feedback(){return null}',
  "@/lib/planning-pdf":'export async function exportPlanningPdf(){}',
  "@/lib/school-planning-pdf":'export async function exportSchoolPlanningPdf(){}',
@@ -37,12 +37,49 @@ assert.ok(mathCSS?.text.includes("KaTeX"),"Planner fixture must include actual m
 const css=(await postcss([tailwind({base:process.cwd(),optimize:false})]).process(readFileSync("app/globals.css","utf8"),{from:resolve("app/globals.css")})).css
 const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
 
+// Exercise the actual HTTPS handler with only its authentication dependency mocked.
+const downloadBundle=await build({entryPoints:["app/api/agents/educador/download/route.ts"],bundle:true,write:false,format:"esm",platform:"node",plugins:[{name:"mock-download-auth",setup(b){
+ b.onResolve({filter:/^@\/lib\/supabase\/server$/},()=>({path:"auth",namespace:"fixture"}))
+ b.onLoad({filter:/.*/,namespace:"fixture"},()=>({contents:'export async function createClient(){return {auth:{getUser:async()=>({data:{user:globalThis.__eduaiTestUnauthenticated?null:{id:"fixture-user"}},error:null})}}}',loader:"js"}))
+}}]})
+const {POST:downloadPost}=await import("data:text/javascript;base64,"+Buffer.from(downloadBundle.outputFiles[0].contents).toString("base64"))
+const downloadPath="/api/agents/educador/download"
+const validTestPdf=new File(["%PDF-1.4\n%%EOF\n"],"rúbrica.pdf",{type:"application/pdf"})
+function requestPdf(file=validTestPdf,origin="https://eduai.test",extra={}){
+ const form=new FormData();form.append("pdf",file)
+ return new Request("https://eduai.test"+downloadPath,{method:"POST",body:form,headers:{origin,...extra}})
+}
+assert.equal((await downloadPost(requestPdf(validTestPdf,"https://otro.test"))).status,403)
+assert.equal((await downloadPost(requestPdf(validTestPdf,"https://eduai.test",{"sec-fetch-site":"cross-site"}))).status,403)
+globalThis.__eduaiTestUnauthenticated=true
+assert.equal((await downloadPost(requestPdf())).status,401)
+globalThis.__eduaiTestUnauthenticated=false
+assert.equal((await downloadPost(requestPdf(new File(["not PDF"],"bad.pdf",{type:"application/pdf"})))).status,400)
+assert.equal((await downloadPost(requestPdf(new File(["%PDF-1.4\n%%EOF\n"],"bad.exe",{type:"application/octet-stream"})))).status,400)
+assert.equal((await downloadPost(requestPdf(validTestPdf,"https://eduai.test",{"content-length":"5000000"}))).status,413)
+assert.equal((await downloadPost(requestPdf(new File([new Uint8Array(4*1024*1024+1)],"big.pdf",{type:"application/pdf"})))).status,413)
+const verifiedAttachment=await downloadPost(requestPdf())
+assert.equal(verifiedAttachment.status,200)
+assert.equal(verifiedAttachment.headers.get("content-disposition"),'attachment; filename="rubrica.pdf"')
+assert.match(verifiedAttachment.headers.get("cache-control"),/no-store/)
+assert.equal(await verifiedAttachment.text(),"%PDF-1.4\n%%EOF\n")
+console.log("PASS HTTPS attachment: auth, origin, PDF signature, size, filename and no cache")
+let downloadResponses=[]
 let sent=[]
 let failNextResource=false
 const server=createServer(async(req,res)=>{
  const path=req.url?.split("?")[0]
  if(path==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(jsBundle.text)}
  if(path==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css+"\n"+mathCSS.text)}
+ if(path===downloadPath&&req.method==="POST"){
+   try{
+     const request=new Request("http://"+req.headers.host+downloadPath,{method:"POST",body:req,duplex:"half",headers:req.headers})
+     const response=await downloadPost(request)
+     const bytes=Buffer.from(await response.arrayBuffer())
+     downloadResponses.push({status:response.status,bytes,disposition:response.headers.get("content-disposition")})
+     res.writeHead(response.status,Object.fromEntries(response.headers));return res.end(bytes)
+   }catch(error){res.statusCode=500;return res.end(String(error))}
+ }
  if(path==="/api/agents/educador"){
    res.setHeader("Content-Type","application/json")
    if(req.method==="POST"){
@@ -171,37 +208,72 @@ try{
  assert.equal(sent.at(-1).outputIntent,"rubrica")
  assert.deepEqual(sent.at(-1).resourceOptions,{criteria:7,levels:3,formVersion:1,requirements:rubricRequirements})
  assert.equal(sent.at(-1).config.selectedOAIds.length,1)
- // Real PDF exporter and direct download links with the shipped APK marker.
+ // Save errors must remain visible and duplicate clicks must not insert twice.
+ await page.evaluate(()=>{window.__plannerWriteMode="error"})
+ await clickText("💾 Guardar")
+ await page.waitForFunction(()=>document.body.textContent.includes("Fallo de guardado de prueba"))
+ await page.evaluate(()=>{
+   window.__plannerWriteMode="ok";
+   const button=[...document.querySelectorAll("button")].find(b=>b.textContent.includes("💾 Guardar"))
+   button.click();button.click()
+ })
+ await page.waitForFunction(()=>document.body.textContent.includes("Guardado correctamente en tu Archivo pedagógico"))
+ let writes=await page.evaluate(()=>window.__plannerWrites)
+ assert.equal(writes.length,2)
+ assert.ok(writes.every(w=>w.kind==="insert"))
+ assert.equal(writes[1].payload.user_id,"fixture-user")
+ assert.ok(writes[1].payload.content.includes("# Rúbrica de evaluación"))
+ await page.evaluate(()=>{window.__plannerWriteMode="zero"})
+ await clickText("Actualizar guardado")
+ await page.waitForFunction(()=>document.body.textContent.includes("No se confirmó la actualización del documento"))
+ writes=await page.evaluate(()=>window.__plannerWrites)
+ assert.equal(writes.length,3)
+ assert.equal(writes[2].kind,"update")
+ assert.deepEqual(writes[2].eqs,[["id","saved-fixture"],["user_id","fixture-user"]])
+ assert.ok(await page.$('a[href="/educador/planificaciones/saved-fixture"]'))
+ console.log("PASS saved planning: visible error, duplicate insert prevention, returned ID and owned update")
+ // Actual PDF exporter + top-level HTTPS form through the real route handler.
  await page.evaluate(()=>document.documentElement.setAttribute("data-eduai-mobile-page","educador"))
  await clickText("Exportar PDF")
  await page.waitForSelector("#eduai-planning-pdf-download[open]")
  const prepared=await page.evaluate(async()=>{
-   const links=[...document.querySelectorAll("#eduai-planning-pdf-download a")]
-   return Promise.all(links.map(async a=>{
-     const response=await fetch(a.href);const bytes=new Uint8Array(await response.arrayBuffer())
-     return {name:a.download,mime:response.headers.get("content-type"),magic:String.fromCharCode(...bytes.slice(0,5)),length:bytes.length}
-   }))
+   const form=document.querySelector("#eduai-pdf-transfer")
+   const file=form.querySelector("input[type=file]").files[0]
+   const fallback=document.querySelector("#eduai-pdf-local")
+   const response=await fetch(fallback.href)
+   const original=new Uint8Array(await file.arrayBuffer())
+   const bytes=new Uint8Array(await response.arrayBuffer())
+   return {action:new URL(form.action).pathname,method:form.method,enctype:form.enctype,target:form.target,name:file.name,mime:file.type,magic:String.fromCharCode(...original.slice(0,5)),length:original.length,identical:original.length===bytes.length&&original.every((b,i)=>b===bytes[i])}
  })
- assert.equal(prepared.length,2)
- assert.equal(prepared[0].mime,"application/pdf")
- assert.equal(prepared[1].mime,"application/octet-stream")
- assert.ok(prepared.every(x=>x.magic==="%PDF-"&&x.name.endsWith(".pdf")&&x.length>1000))
- assert.equal(prepared[0].length,prepared[1].length)
- const downloadDirectory=join(folder,"actual-downloads")
+ assert.equal(prepared.action,downloadPath)
+ assert.equal(prepared.method,"post")
+ assert.equal(prepared.enctype,"multipart/form-data")
+ assert.equal(prepared.target,"_self")
+ assert.equal(prepared.mime,"application/pdf")
+ assert.equal(prepared.magic,"%PDF-")
+ assert.ok(prepared.name.endsWith(".pdf")&&prepared.length>1000&&prepared.identical)
+ const downloadDirectory=join(folder,"actual-https-downloads")
  mkdirSync(downloadDirectory,{recursive:true})
  const cdp=await page.createCDPSession()
  await cdp.send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:downloadDirectory})
  await page.click("#eduai-pdf-save")
- const downloaded=join(downloadDirectory,prepared[0].name)
- for(let i=0;i<60&&!existsSync(downloaded);i++)await new Promise(r=>setTimeout(r,100))
- assert.ok(existsSync(downloaded),"actual PDF download from explicit link")
+ const downloaded=join(downloadDirectory,prepared.name)
+ for(let i=0;i<100&&!existsSync(downloaded);i++)await new Promise(r=>setTimeout(r,100))
+ assert.ok(existsSync(downloaded),"actual PDF download from HTTPS form")
+ assert.equal(downloadResponses.length,1)
+ assert.equal(downloadResponses[0].status,200)
+ assert.equal(downloadResponses[0].disposition,'attachment; filename="'+prepared.name+'"')
+ assert.deepEqual(readFileSync(downloaded),downloadResponses[0].bytes)
+ assert.equal(readFileSync(downloaded).length,prepared.length)
  assert.equal(readFileSync(downloaded).subarray(0,5).toString(),"%PDF-")
- await page.click("#eduai-planning-pdf-download button")
+ assert.ok(await page.$("#eduai-planning-pdf-download[open]"),"attachment must preserve planner document")
+ await page.click("#eduai-planning-pdf-download > button")
  await page.waitForFunction(()=>!document.querySelector("#eduai-planning-pdf-download"))
  await page.evaluate(()=>document.documentElement.removeAttribute("data-eduai-mobile-page"))
  await clickText("Exportar PDF")
  assert.equal(await page.$("#eduai-planning-pdf-download"),null)
- console.log("PASS actual rubric PDF bytes, explicit download, compatible MIME, desktop path")
+ assert.equal(downloadResponses.length,1)
+ console.log("PASS actual generated rubric PDF HTTPS attachment and unchanged desktop flow")
  // Navigate to each other resource, change an editable section count and verify
  // the real Planner transports that exact count without requiring a calendar.
  const resourceIntents=["indicadores","guia","tarea","adaptacion","interdisciplinario","actividad","secuencia","efemeride","feria","proyecto","evento","taller","campana","salida"]
