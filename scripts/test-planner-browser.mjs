@@ -60,6 +60,7 @@ assert.equal((await downloadPost(requestPdf(validTestPdf,"https://eduai.test",{"
 assert.equal((await downloadPost(requestPdf(new File([new Uint8Array(4*1024*1024+1)],"big.pdf",{type:"application/pdf"})))).status,413)
 const verifiedAttachment=await downloadPost(requestPdf())
 assert.equal(verifiedAttachment.status,200)
+assert.equal(verifiedAttachment.headers.get("content-type"),"application/octet-stream")
 assert.equal(verifiedAttachment.headers.get("content-disposition"),'attachment; filename="rubrica.pdf"')
 assert.match(verifiedAttachment.headers.get("cache-control"),/no-store/)
 assert.equal(await verifiedAttachment.text(),"%PDF-1.4\n%%EOF\n")
@@ -239,11 +240,9 @@ try{
  const prepared=await page.evaluate(async()=>{
    const form=document.querySelector("#eduai-pdf-transfer")
    const file=form.querySelector("input[type=file]").files[0]
-   const fallback=document.querySelector("#eduai-pdf-local")
-   const response=await fetch(fallback.href)
+   const buttons=document.querySelectorAll("#eduai-planning-pdf-download form button, #eduai-planning-pdf-download a")
    const original=new Uint8Array(await file.arrayBuffer())
-   const bytes=new Uint8Array(await response.arrayBuffer())
-   return {action:new URL(form.action).pathname,method:form.method,enctype:form.enctype,target:form.target,name:file.name,mime:file.type,magic:String.fromCharCode(...original.slice(0,5)),length:original.length,identical:original.length===bytes.length&&original.every((b,i)=>b===bytes[i])}
+   return {action:new URL(form.action).pathname,method:form.method,enctype:form.enctype,target:form.target,name:file.name,mime:file.type,magic:String.fromCharCode(...original.slice(0,5)),length:original.length,single:buttons.length===1}
  })
  assert.equal(prepared.action,downloadPath)
  assert.equal(prepared.method,"post")
@@ -251,7 +250,7 @@ try{
  assert.equal(prepared.target,"_self")
  assert.equal(prepared.mime,"application/pdf")
  assert.equal(prepared.magic,"%PDF-")
- assert.ok(prepared.name.endsWith(".pdf")&&prepared.length>1000&&prepared.identical)
+ assert.ok(prepared.name.endsWith(".pdf")&&prepared.length>1000&&prepared.single)
  const downloadDirectory=join(folder,"actual-https-downloads")
  mkdirSync(downloadDirectory,{recursive:true})
  const cdp=await page.createCDPSession()
