@@ -19,7 +19,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException, Request
 from exact_verifier import verify_subtraction
 
-app = FastAPI(title="EDUAI Nano/Lite Inference", docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(title="EDUAI Model Lab Inference", docs_url=None, redoc_url=None, openapi_url=None)
 ROOT = Path(os.getenv("EDUAI_MODEL_LAB_MODELS_DIR", "/models"))
 BASES = {
     "nano-r2": ("LiquidAI/LFM2.5-350M", None),
@@ -145,6 +145,8 @@ def load_adapter(model_id: str):
 
 def generate(model_id: str, messages: list[dict[str, str]], max_tokens: int) -> dict[str, Any]:
     with _MODEL_LOCK:
+        from hybrid_runtime import release
+        release() # Keep only one LLM resident across old and Hybrid requests.
         import torch
         model, tokenizer, device = load_adapter(model_id)
         # Nano can be a base tokenizer without a chat template. Match the
@@ -289,3 +291,66 @@ async def verify_math(request: Request):
     if not isinstance(payload, dict) or not isinstance(payload.get("prompt"), str):
         raise HTTPException(status_code=422, detail="INVALID_PAYLOAD")
     return verify_subtraction(payload["prompt"], payload.get("candidate"))
+
+
+# Same private service, token, queue and network boundary; no new tunnel or public endpoint.
+@app.get("/hybrid/status")
+async def hybrid_status(request: Request):
+    check_token(request)
+    from hybrid_runtime import status
+    return status()
+
+def execute_hybrid_job(identifier, prompt, area, history):
+    from hybrid_runtime import generate
+    try:
+        with _MODEL_LOCK:
+            _ACTIVE.clear()
+            gc.collect()
+            result=generate(prompt,area,history)
+        with _JOB_LOCK:
+            job=_JOBS.get(identifier)
+            if job is not None:job.update(state="completed",result=result,updated=time.monotonic())
+    except Exception as error:
+        print("HYBRID_JOB_FAILED",type(error).__name__,flush=True)
+        with _JOB_LOCK:
+            job=_JOBS.get(identifier)
+            if job is not None:job.update(state="error",error="HYBRID_INFERENCE_FAILURE",updated=time.monotonic())
+
+@app.post("/hybrid/jobs")
+async def submit_hybrid_job(request: Request):
+    check_token(request)
+    from hybrid_runtime import MODEL, parse, cpu_answer, status
+    body=bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body)>16000:raise HTTPException(status_code=413,detail="BODY_TOO_LARGE")
+    try:prompt,area,history=parse(json.loads(body))
+    except (ValueError,UnicodeError,TypeError):raise HTTPException(status_code=422,detail="INVALID_PAYLOAD") from None
+    actual,answer=cpu_answer(prompt,area,history)
+    if answer is not None:
+        return {"model":MODEL,"state":"completed","result":answer}
+    if not status()["llm_available"]:
+        return {"model":MODEL,"state":"unavailable","error":"LLM_NOT_CERTIFIED"}
+    with _JOB_LOCK:
+        prune_jobs()
+        if sum(v["state"]=="running" for v in _JOBS.values())>=_JOB_LIMIT:
+            raise HTTPException(status_code=429,detail="QUEUE_FULL")
+        identifier=secrets.token_urlsafe(24)
+        _JOBS[identifier]={"state":"running","model":MODEL,"created":time.monotonic(),"updated":time.monotonic()}
+        _QUEUE.submit(execute_hybrid_job,identifier,prompt,actual,history)
+    return {"job_id":identifier,"model":MODEL,"state":"running"}
+
+@app.get("/hybrid/jobs/{job_id}")
+async def inspect_hybrid_job(job_id: str,request: Request):
+    check_token(request)
+    from hybrid_runtime import MODEL
+    if not re.fullmatch(r"[A-Za-z0-9_-]{24,64}",job_id):
+        raise HTTPException(status_code=404,detail="JOB_NOT_FOUND")
+    with _JOB_LOCK:
+        prune_jobs()
+        job=_JOBS.get(job_id)
+        if job is None or job["model"]!=MODEL:raise HTTPException(status_code=404,detail="JOB_NOT_FOUND")
+        data={"state":job["state"],"model":MODEL}
+        if job["state"]=="completed":data["result"]=job["result"]
+        elif job["state"]=="error":data["error"]="HYBRID_INFERENCE_FAILURE"
+        return data

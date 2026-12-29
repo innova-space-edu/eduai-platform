@@ -65,7 +65,9 @@ export function savePlanningPdf(pdf: jsPDF, filename: string): "native-prompt" |
   let timer: number | undefined
   form.addEventListener("submit", async event => {
     if (save.disabled) { event.preventDefault(); return }
-    if (!usePicker && !share && canPost) {
+    // Prefer the verified native-compatible HTTPS attachment whenever it can be prepared.
+    // Web Share / picker presence does not guarantee document delivery in an embedded shell.
+    if (canPost) {
       save.disabled = true
       status.textContent = "Esperando a Android…"
       timer = window.setTimeout(() => {

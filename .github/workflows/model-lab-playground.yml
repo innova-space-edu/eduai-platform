@@ -1,9 +1,14 @@
-name: EDUAI Nano Lite Playground
+name: EDUAI Model Lab Contracts
 on:
   pull_request:
     paths:
       - "app/admin/model-lab/**"
       - "app/api/admin/model-lab-playground/**"
+      - "app/api/admin/model-lab-hybrid/**"
+      - "components/admin/HybridLabChat.tsx"
+      - "docs/EDUAI_HYBRID_ADMIN_HISTORY.sql"
+      - "scripts/test-hybrid-model-lab.mjs"
+      - "scripts/test-hybrid-history.sql"
       - "components/admin/NanoLitePlayground.tsx"
       - "components/admin/LabExactVerifier.tsx"
       - "components/admin/ModelLabWorkspace.tsx"
@@ -24,7 +29,9 @@ jobs:
         with:
           node-version: "22"
       - name: Model catalog and math reference
-        run: node --experimental-strip-types scripts/test-model-lab-playground.mjs
+        run: |
+          node --experimental-strip-types scripts/test-model-lab-playground.mjs
+          node --experimental-transform-types scripts/test-hybrid-model-lab.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -35,7 +42,18 @@ jobs:
           EDUAI_MODEL_LAB_TOKEN="ci-placeholder-only" docker compose -f services/eduai-model-lab-inference/compose.example.yml config --quiet
       - name: Validate private adapter service without loading models
         run: |
-          python -m pip install --disable-pip-version-check fastapi==0.115.12
+          python -m pip install --disable-pip-version-check fastapi==0.115.12 httpx==0.28.1
           python -m py_compile services/eduai-model-lab-inference/server.py
           cd services/eduai-model-lab-inference
-          python -m unittest -v test_server test_exact_verifier
+          python -m unittest -v test_server test_exact_verifier test_hybrid
+      - name: Validate private history schema in disposable PostgreSQL 17
+        run: |
+          docker run -d --name hybrid-history-ci -e POSTGRES_PASSWORD=ci-only postgres:17
+          trap 'docker rm -f hybrid-history-ci >/dev/null' EXIT
+          for i in $(seq 1 30); do
+            if docker exec hybrid-history-ci pg_isready -U postgres; then break; fi
+            sleep 1
+          done
+          printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); alter default privileges in schema public grant all privileges on tables to anon,authenticated,service_role;' | docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1
+          docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1 < docs/EDUAI_HYBRID_ADMIN_HISTORY.sql
+          docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1 < scripts/test-hybrid-history.sql

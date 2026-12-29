@@ -235,6 +235,13 @@ try{
  console.log("PASS saved planning: visible error, duplicate insert prevention, returned ID and owned update")
  // Actual PDF exporter + top-level HTTPS form through the real route handler.
  await page.evaluate(()=>document.documentElement.setAttribute("data-eduai-mobile-page","educador"))
+ // Even if Chromium advertises native picker/share, the prepared HTTPS attachment must take priority.
+ await page.evaluate(()=>{
+   window.__plannerAlternateDownloads=0
+   Object.defineProperty(window,"showSaveFilePicker",{configurable:true,value:async()=>{window.__plannerAlternateDownloads++;throw new Error("Alternate picker should not run")}})
+   Object.defineProperty(navigator,"share",{configurable:true,value:async()=>{window.__plannerAlternateDownloads++;throw new Error("Alternate share should not run")}})
+   Object.defineProperty(navigator,"canShare",{configurable:true,value:()=>true})
+ })
  await clickText("Exportar PDF")
  await page.waitForSelector("#eduai-planning-pdf-download[open]")
  const prepared=await page.evaluate(async()=>{
@@ -259,6 +266,7 @@ try{
  const downloaded=join(downloadDirectory,prepared.name)
  for(let i=0;i<100&&!existsSync(downloaded);i++)await new Promise(r=>setTimeout(r,100))
  assert.ok(existsSync(downloaded),"actual PDF download from HTTPS form")
+ assert.equal(await page.evaluate(()=>window.__plannerAlternateDownloads),0,"the HTTPS attachment must precede advertised alternate capabilities")
  assert.equal(downloadResponses.length,1)
  assert.equal(downloadResponses[0].status,200)
  assert.equal(downloadResponses[0].disposition,'attachment; filename="'+prepared.name+'"')

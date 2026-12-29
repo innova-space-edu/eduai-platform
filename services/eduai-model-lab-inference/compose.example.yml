@@ -7,6 +7,7 @@ services:
       EDUAI_MODEL_LAB_TOKEN: ${EDUAI_MODEL_LAB_TOKEN:?Set a high entropy private token}
       EDUAI_MODEL_LAB_MODELS_DIR: /models
       EDUAI_MODEL_LAB_R5_APPROVED: "false"
+      EDUAI_HYBRID_APPROVED_MANIFEST_SHA256: ${EDUAI_HYBRID_APPROVED_MANIFEST_SHA256:-}
       HF_HOME: /cache/huggingface
       OMP_NUM_THREADS: "4"
       MKL_NUM_THREADS: "4"
