@@ -48,6 +48,7 @@ export class NotebookAutosave<T extends {id:string}> {
   return action
  }
  flush(id:string,revision?:number){const e=this.entries.get(id);return e&&(revision===undefined||e.revision===revision)?this.send(e):Promise.resolve(false)}
+ isDirty(id:string){return this.entries.get(id)?.dirty}
  isCurrent(id:string,revision:number){return this.entries.get(id)?.revision===revision}
  retryAll(){for(const e of this.entries.values())if(e.dirty){e.attempt=0;void this.send(e)}}
  clearTimers(){for(const e of this.entries.values())if(e.timer){clearTimeout(e.timer);e.timer=undefined}}
