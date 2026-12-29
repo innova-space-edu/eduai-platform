@@ -79,12 +79,9 @@ export default async function DownloadPage() {
             <Image src="/eduai-logo.svg" width={38} height={38} alt="" unoptimized className="block h-[38px] w-[38px] object-contain" />
             EduAI Platform
           </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link href="/acerca" className="inline-flex items-center gap-2 rounded-full border border-medium px-4 py-2.5 text-sm font-semibold text-sub hover:bg-card-soft-theme"><BookOpen size={15} aria-hidden="true" /> Acerca de EduAI</Link>
           <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-medium px-4 py-2.5 text-sm font-semibold text-sub hover:bg-card-soft-theme">
             <ArrowLeft size={15} aria-hidden="true" /> Volver a EduAI
           </Link>
-          </div>
         </nav>
       </header>
 
@@ -168,7 +165,10 @@ export default async function DownloadPage() {
         </section>
 
         <section aria-labelledby="features-title" className="mt-8">
-          <h2 id="features-title" className="text-2xl font-bold tracking-tight">Aprende donde estés</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="features-title" className="text-2xl font-bold tracking-tight">Aprende donde estés</h2>
+            <Link href="/acerca" className="inline-flex items-center gap-2 rounded-full border border-medium px-4 py-2 text-sm font-semibold text-sub hover:bg-card-soft-theme"><BookOpen size={15} aria-hidden="true" /> Acerca de EduAI</Link>
+          </div>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {features.map(({ icon: Icon, title, text }) => (
               <article key={title} className="rounded-2xl border border-medium bg-card-theme p-5">
