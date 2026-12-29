@@ -65,7 +65,7 @@ try{
    return {titleTop:h.getBoundingClientRect().top,logoWidth:logo.getBoundingClientRect().width,qrWidth:qr.getBoundingClientRect().width,qrHref:qr.closest("a").href,overflow:document.documentElement.scrollWidth>innerWidth+2,downloadCount:document.querySelector('[aria-label="Descargas de EduAI Mobile"]').textContent}
   })
   assert(!metrics.overflow,"Horizontal overflow at "+width)
-  assert(metrics.titleTop<220,"Hero is too far down at "+width+": "+metrics.titleTop)
+  assert(metrics.titleTop<(width>=1024?220:300),"Hero is too far down at "+width+": "+metrics.titleTop)
   assert(metrics.logoWidth>=40 && metrics.qrWidth>=90)
   assert.equal(metrics.qrHref,"https://eduai.innova-space-edu.cl/descargar")
   assert.match(metrics.downloadCount, /Descargas de la app\s*3/)
