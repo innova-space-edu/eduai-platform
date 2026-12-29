@@ -93,6 +93,8 @@ try{
  let removed=await run("carta",{criteria:4,levels:4})
  assert.equal(removed.status,400);assert.equal(removed.data.code,"RESOURCE_REMOVED")
  assert.equal(fixture.requests.length,0)
+ let unsupported=await run("guia",{criteria:4,levels:4,formVersion:1,requirements:{}},{...base,nivel:"parvularia"})
+ assert.equal(unsupported.status,400);assert.equal(unsupported.data.code,"RESOURCE_LEVEL_UNSUPPORTED")
  let missing=await run("rubrica",{criteria:4,levels:4,formVersion:1,requirements:{}})
  assert.equal(missing.status,400);assert.equal(missing.data.code,"RESOURCE_SELECTION_INVALID")
  assert.equal(fixture.requests.length,0)
