@@ -436,32 +436,32 @@ Accesibilidad digital|Diseño de contenidos y herramientas para que puedan ser u
 Huella digital|Rastro de información que resulta de la actividad de una persona en entornos digitales.
 ` },
 { subjects:["Inglés"], levels:BM, text: `
-Noun|Sustantivo en inglés, palabra que designa una persona, lugar, cosa o idea.
-Adjective|Adjetivo en inglés; describe o caracteriza un sustantivo.
-Verb|Verbo en inglés; expresa acción, estado o proceso.
-Personal pronoun|Pronombre personal en inglés, como I, you, he, she, it, we y they.
-Present simple|Tiempo verbal para hábitos, hechos generales y estados actuales; en tercera persona singular afirmativa suele añadirse -s o -es.
-Present continuous|Estructura be + verbo en -ing usada, entre otros casos, para acciones en progreso.
-Past simple|Tiempo verbal que suele expresar acciones o situaciones terminadas en el pasado.
-Future with will|Construcción will + verbo base utilizada, entre otros usos, para predicciones y decisiones.
-Question word|Palabra interrogativa, como what, where, when, who o why.
-Preposition|Preposición; palabra usada para expresar relaciones de tiempo, lugar, dirección u otras.
-Countable noun|Sustantivo que puede contarse en unidades y normalmente tiene forma plural.
-Uncountable noun|Sustantivo que normalmente no se cuenta en unidades sin un cuantificador o unidad de medida.
-Comparative|Forma o construcción que compara dos características, como taller o more interesting.
-Superlative|Forma o construcción que indica un extremo dentro de un grupo, como tallest o most interesting.
-Modal verb|Verbo auxiliar que expresa significados como posibilidad, capacidad u obligación: can, might, must.
-Reading comprehension|Comprensión de textos escritos mediante identificación e interpretación de sentidos.
-Listening comprehension|Comprensión de mensajes orales escuchados.
+Noun|Sustantivo en inglés, palabra que designa una persona, lugar, cosa o idea.|sustantivo inglés
+Adjective|Adjetivo en inglés; describe o caracteriza un sustantivo.|adjetivo inglés
+Verb|Verbo en inglés; expresa acción, estado o proceso.|verbo inglés
+Personal pronoun|Pronombre personal en inglés, como I, you, he, she, it, we y they.|pronombre personal
+Present simple|Tiempo verbal para hábitos, hechos generales y estados actuales; en tercera persona singular afirmativa suele añadirse -s o -es.|presente simple
+Present continuous|Estructura be + verbo en -ing usada, entre otros casos, para acciones en progreso.|presente continuo
+Past simple|Tiempo verbal que suele expresar acciones o situaciones terminadas en el pasado.|pasado simple
+Future with will|Construcción will + verbo base utilizada, entre otros usos, para predicciones y decisiones.|futuro con will
+Question word|Palabra interrogativa, como what, where, when, who o why.|palabra interrogativa
+Preposition|Preposición; palabra usada para expresar relaciones de tiempo, lugar, dirección u otras.|preposición inglesa
+Countable noun|Sustantivo que puede contarse en unidades y normalmente tiene forma plural.|sustantivo contable
+Uncountable noun|Sustantivo que normalmente no se cuenta en unidades sin un cuantificador o unidad de medida.|sustantivo incontable
+Comparative|Forma o construcción que compara dos características, como taller o more interesting.|comparativo
+Superlative|Forma o construcción que indica un extremo dentro de un grupo, como tallest o most interesting.|superlativo
+Modal verb|Verbo auxiliar que expresa significados como posibilidad, capacidad u obligación: can, might, must.|verbo modal
+Reading comprehension|Comprensión de textos escritos mediante identificación e interpretación de sentidos.|comprensión lectora en inglés
+Listening comprehension|Comprensión de mensajes orales escuchados.|comprensión auditiva
 ` },
 { subjects:["Inglés"], levels:M, text: `
-Present perfect|Construcción have o has + participio pasado que relaciona situaciones pasadas con el presente.
-Past continuous|Construcción was o were + verbo en -ing para acciones que estaban en progreso en un momento pasado.
-Passive voice|Construcción que suele destacar la persona o elemento afectado por una acción, con be y participio pasado.
-Conditional sentence|Oración que expresa una condición y una posible consecuencia.
-Relative clause|Cláusula que aporta información sobre un antecedente, frecuentemente con who, which o that.
-Reported speech|Forma de informar palabras o ideas de otra persona sin necesariamente repetirlas de manera literal.
-Connective|Palabra o expresión que conecta ideas, como however, therefore o because.
+Present perfect|Construcción have o has + participio pasado que relaciona situaciones pasadas con el presente.|presente perfecto
+Past continuous|Construcción was o were + verbo en -ing para acciones que estaban en progreso en un momento pasado.|pasado continuo
+Passive voice|Construcción que suele destacar la persona o elemento afectado por una acción, con be y participio pasado.|voz pasiva
+Conditional sentence|Oración que expresa una condición y una posible consecuencia.|oración condicional
+Relative clause|Cláusula que aporta información sobre un antecedente, frecuentemente con who, which o that.|cláusula relativa
+Reported speech|Forma de informar palabras o ideas de otra persona sin necesariamente repetirlas de manera literal.|estilo indirecto
+Connective|Palabra o expresión que conecta ideas, como however, therefore o because.|conector en inglés
 ` },
 { subjects:["Artes Visuales","Artes visuales, audiovisuales y multimediales","Diseño y arquitectura","Estética"], levels:BM, text: `
 Línea visual|Trazo o elemento gráfico que marca una dirección, límite o recorrido.
