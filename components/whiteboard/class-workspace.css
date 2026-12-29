@@ -139,3 +139,38 @@ details.edu-class-card[open] .edu-class-chevron{transform:rotate(90deg)}
 @media(min-width:1024px){[data-class-grid="true"]{--class-left:clamp(216px,17vw,275px);--class-right:clamp(205px,14vw,242px);gap:7px}}
 @media(max-width:1023px){.edu-class-template{min-width:122px}.edu-class-flow-actions{gap:4px}}
 @media(max-height:800px){[data-class-header="true"]{min-height:42px;padding:3px 8px}.edu-class-card{padding:8px}.edu-class-template{padding:6px 5px}.edu-class-timer{min-height:46px}.edu-class-panel-heading{padding:8px}}
+
+
+/* Notebook scrolling and focus mode: keep the lesson toolbar and both panels
+   available without sacrificing the drawing viewport on short/mobile screens. */
+[data-class-shell="true"]>main{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+[data-class-grid="true"]{grid-template-rows:minmax(0,1fr);min-height:300px;flex:1 0 300px}
+[data-class-canvas-panel="true"]>[data-whiteboard-scroll="true"]:last-child{flex:1 1 0%;min-height:110px;overflow:auto}
+[data-whiteboard-scroll="true"]{overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:auto;touch-action:pan-x pan-y}
+[data-whiteboard-scroll="true"]:focus-visible{outline:2px solid #0878ec;outline-offset:-3px}
+[data-whiteboard-scroll="true"]>div{flex-shrink:0}
+[data-whiteboard-scroll="true"] svg[data-whiteboard-canvas="true"]{max-width:none;max-height:none}
+[data-whiteboard-scroll="true"] svg[data-whiteboard-presentation="true"]{touch-action:pan-x pan-y pinch-zoom}
+[data-whiteboard-view-controls="true"]{min-height:34px;scrollbar-width:thin}
+[data-whiteboard-view-controls="true"] button{white-space:nowrap}
+[data-class-stage]>div:nth-of-type(2){max-height:clamp(56px,22dvh,230px)}
+[data-class-shell="true"][data-whiteboard-expanded="true"] .edu-class-templates{padding:4px;gap:4px}
+[data-class-shell="true"][data-whiteboard-expanded="true"] [data-class-stage]>div:nth-of-type(2){max-height:clamp(56px,15dvh,170px)}
+/* Focus mode changes dimensions, never panel visibility. */
+@media(min-width:1024px){
+ [data-class-shell="true"][data-whiteboard-expanded="true"] [data-class-grid="true"]{--class-left:clamp(168px,14vw,205px);--class-right:clamp(164px,12vw,190px)}
+ [data-class-shell="true"][data-whiteboard-expanded="true"] .edu-class-card{padding:7px}
+ [data-class-shell="true"][data-whiteboard-expanded="true"] .edu-class-card-title{gap:4px}
+ [data-class-shell="true"][data-whiteboard-expanded="true"] .edu-class-card-title h3{overflow-wrap:anywhere}
+ [data-class-shell="true"][data-whiteboard-expanded="true"] .edu-class-card .edu-class-pill{white-space:normal;overflow-wrap:anywhere}
+ [data-whiteboard-expanded="true"]:not([data-class-shell="true"]) [data-whiteboard-layout="left-sidebar"]:has([data-whiteboard-sidebar="left"]){grid-template-columns:210px minmax(0,1fr)}
+}
+@media(max-width:1023px){
+ [data-class-shell="true"][data-whiteboard-expanded="true"] [data-class-grid="true"] [data-class-left-panel="true"]{width:min(76vw,245px)}
+ [data-class-shell="true"][data-whiteboard-expanded="true"] [data-class-grid="true"] [data-class-right-panel="true"]{width:min(76vw,220px)}
+}
+@media(max-height:600px){
+ [data-class-shell="true"] [data-class-stage]>div:nth-of-type(2){max-height:clamp(56px,18dvh,130px)}
+ [data-class-shell="true"] .edu-class-templates{padding:4px;min-height:36px}
+ [data-class-shell="true"] .edu-class-template{padding:5px}
+}
