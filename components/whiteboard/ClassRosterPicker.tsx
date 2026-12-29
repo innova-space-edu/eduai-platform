@@ -64,6 +64,10 @@ export function ClassRosterPicker({ course, schoolYear, roster, onRosterChange, 
         setStatus("El listado institucional requiere permiso administrativo. Puedes crear una lista privada del curso.")
         return
       }
+      if (response.status === 409) {
+        setStatus("El listado institucional no identifica un curso único. Revisa el curso o usa una lista privada.")
+        return
+      }
       const data = await response.json().catch(() => ({}))
       if (controller.signal.aborted) return
       if (!response.ok) throw new Error("No fue posible consultar el listado autorizado.")
@@ -105,7 +109,7 @@ export function ClassRosterPicker({ course, schoolYear, roster, onRosterChange, 
   }
 
   return <div className="mt-2 space-y-2">
-    <button type="button" className={pill + " w-full"} disabled={disabled} onClick={() => { onRegister(null); close() }} aria-label="Registrar participación sin identificar estudiante"><Plus size={15}/> Registrar sin nombre</button>
+    <button type="button" className={pill + " w-full"} disabled={disabled} onClick={() => { onRegister(null); close() }} aria-label="Registrar participación"><Plus size={15}/> Registrar sin nombre</button>
     <button type="button" className={pill + " w-full"} disabled={disabled} aria-expanded={open} onClick={() => open ? close() : setOpen(true)}><Users size={15}/> Seleccionar estudiante <ChevronDown size={15}/></button>
     {open && <section aria-label="Control privado del listado del curso" className="space-y-2 rounded-xl border border-blue-100 bg-blue-50/40 p-2">
       <div className="flex items-center justify-between gap-2"><strong className="text-xs text-blue-950">Listado del curso</strong><button type="button" className="rounded p-1" aria-label="Ocultar nombres" onClick={close}><X size={15}/></button></div>
