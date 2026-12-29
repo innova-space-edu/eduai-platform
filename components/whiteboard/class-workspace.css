@@ -174,3 +174,42 @@ details.edu-class-card[open] .edu-class-chevron{transform:rotate(90deg)}
  [data-class-shell="true"] .edu-class-templates{padding:4px;min-height:36px}
  [data-class-shell="true"] .edu-class-template{padding:5px}
 }
+
+/* One notebook scrollport: lesson content and SVG travel together, with a separate
+   touch rail. No fixed-height activity strip competing for the remaining canvas. */
+[data-whiteboard-shell="true"]{min-height:0;height:100vh;height:100dvh;overflow:hidden}
+[data-whiteboard-shell="true"]>main{display:flex;flex:1 1 0%;min-height:0;min-width:0;overflow:hidden}
+[data-whiteboard-layout="left-sidebar"]{grid-template-rows:minmax(0,1fr);min-height:0;flex:1 1 0%}
+[data-class-grid="true"]{min-height:0;flex:1 1 0%}
+[data-whiteboard-scroll-body="true"]{display:flex;flex:1 1 0%;height:0;min-height:0;min-width:0;overflow:hidden}
+[data-class-canvas-panel="true"]>[data-whiteboard-scroll-body="true"]:last-child{flex:1 1 0%;min-height:0;overflow:hidden}
+[data-whiteboard-scroll="true"]{position:relative;flex:1 1 0%;min-width:0;min-height:0;align-self:stretch;overflow:auto;overscroll-behavior:contain}
+[data-class-activity-content="true"]{width:100%;max-width:100%;margin-bottom:8px;min-width:0}
+[data-class-activity-content="true"]>[data-class-stage]{min-width:0}
+[data-class-activity-content="true"]>[data-class-stage]>div:nth-of-type(2){max-height:none;overflow:visible}
+[data-whiteboard-sheet="true"]{margin-inline:auto}
+[data-whiteboard-scroll-rail="true"]{flex:0 0 25px;display:flex;flex-direction:column;padding:2px;gap:2px;min-height:0;background:#eaf4ff;border-left:1px solid #c8def8;user-select:none;touch-action:none}
+[data-whiteboard-scroll-rail="true"]>button{flex:0 0 27px;display:grid;place-items:center;border:1px solid #c5daf4;border-radius:6px;background:#fff;color:#1659a6;font-weight:700;font-size:17px;touch-action:manipulation}
+.edu-notebook-scroll-track{position:relative;flex:1 1 0%;min-height:24px;border-radius:999px;background:#d6e7f7;cursor:ns-resize;touch-action:none}
+.edu-notebook-scroll-track>span{position:absolute;left:2px;right:2px;height:22px;border-radius:999px;background:#4795e4;pointer-events:none;top:0}
+.edu-notebook-scroll-track:focus-visible{outline:2px solid #0878ec;outline-offset:2px}
+[data-whiteboard-focus-toolbar="true"]{display:none}
+[data-whiteboard-shell][data-whiteboard-controls-compact="true"] [data-whiteboard-focus-toolbar="true"],[data-whiteboard-shell][data-whiteboard-presentation-mode="true"] [data-whiteboard-focus-toolbar="true"]{display:flex}
+[data-class-flow-container="true"]{flex:0 0 auto;min-width:0}
+[data-class-flow-container="true"][hidden],[data-class-status="true"][hidden],[data-class-activity-content="true"][hidden]{display:none!important}
+[data-whiteboard-shell="true"][data-whiteboard-presentation-mode="true"]{position:fixed;inset:0;z-index:9999;width:100%;max-width:none;height:100vh;height:100dvh;background:#f1f5f9}
+[data-whiteboard-shell="true"][data-whiteboard-presentation-mode="true"]:fullscreen{width:100%;height:100%;max-width:none}
+[data-whiteboard-shell="true"][data-whiteboard-presentation-mode="true"][data-whiteboard-controls-compact="true"]>[data-whiteboard-header="true"]{display:none}
+[data-whiteboard-shell="true"][data-whiteboard-controls-compact="true"]>main{padding:3px;gap:3px}
+[data-whiteboard-shell="true"][data-whiteboard-controls-compact="true"] [data-whiteboard-toolbar="compact"]{min-height:30px}
+[data-whiteboard-header="true"] [data-notebook-new="true"]{white-space:nowrap;flex-shrink:0}
+.edu-notebook-entry{position:fixed;inset:0;z-index:45;display:grid;place-items:center;background:#122d5f55;padding:16px;color:#18375e}
+.edu-notebook-entry>div{width:min(100%,440px);max-height:90dvh;overflow:auto;background:#fff;border:1px solid #c8e1fb;border-radius:22px;box-shadow:0 12px 45px #142b5c33;padding:24px;display:grid;gap:12px}
+.edu-notebook-entry>div>svg{color:#0878ec}
+.edu-notebook-entry h2{font-size:23px;font-weight:800;color:#12396f}
+.edu-notebook-entry p{font-size:14px;color:#52708e;line-height:1.5}
+.edu-notebook-entry button{display:flex;align-items:center;gap:9px;text-align:left;padding:12px;border:1px solid #c6dafa;border-radius:12px;background:#f0f8ff;color:#1957a4;font-size:14px}
+.edu-notebook-entry-resume{flex-direction:column;align-items:flex-start!important;background:#0878ec!important;color:white!important}
+.edu-notebook-entry-resume span{font-size:12px;overflow-wrap:anywhere}
+@media(pointer:coarse){[data-whiteboard-scroll-rail="true"]{flex-basis:32px}[data-whiteboard-scroll-rail="true"]>button{flex-basis:32px}}
+@media(max-height:600px){[data-whiteboard-shell="true"][data-whiteboard-presentation-mode="true"] [data-whiteboard-focus-toolbar="true"]{padding:2px;gap:2px}}
