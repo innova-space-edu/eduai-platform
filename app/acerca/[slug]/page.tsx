@@ -32,6 +32,11 @@ function Related({entries,title}:{entries:GuideEntry[];title:string}){
    </div>
  </section>
 }
+const realPreviews:Record<string,{src:string;alt:string;caption:string}> = {
+  claw:{src:"/login/welcome-claw.png",alt:"Vista del copiloto Claw en el panel de EduAI",caption:"Captura real de la consola Claw, adaptada para la guía."},
+  agentes:{src:"/login/welcome-agents.png",alt:"Catálogo de agentes de IA con tarjetas y buscador",caption:"Captura real del catálogo de agentes, adaptada para la guía."},
+  "creator-hub":{src:"/login/welcome-creative.png",alt:"Tarjetas de herramientas creativas del catálogo EduAI",caption:"Captura real de la categoría creativa de agentes de EduAI."},
+}
 const whiteboardSections=[
  {title:"Organiza tu cuaderno",text:"Crea o retoma cuadernos y páginas; cambia fondos, cuadrícula, formato, tamaño, zoom y navegación. Revisa el indicador de guardado, importa o exporta según tus necesidades."},
  {title:"Escribe, dibuja y crea",text:"Lápiz, borrador, resaltador, boceto inteligente, texto, fórmulas, cámara e imágenes permitidas. Selecciona los objetos y abre sus propiedades para editar formas, colores y dimensiones."},
@@ -44,6 +49,7 @@ export default async function PlatformGuideDetail({params}:Params){
  const {slug}=await params,item=findGuide(slug)
  if(!item)notFound()
  const related=(item.related||[]).map(findGuide).filter((x):x is GuideEntry=>Boolean(x))
+ const realPreview=realPreviews[slug]
  return <GuideFrame>
    <nav aria-label="Ruta de navegación" className="mb-4 flex flex-wrap items-center gap-2 text-sm text-muted2">
      <Link href="/acerca" className="inline-flex min-h-10 items-center gap-1.5 font-semibold hover:text-main hover:underline"><ArrowLeft size={16} aria-hidden="true"/> Volver a la guía</Link>
@@ -64,6 +70,12 @@ export default async function PlatformGuideDetail({params}:Params){
        </figure>
      </section>
 
+     {realPreview&&<figure className="mt-6 overflow-hidden rounded-2xl border border-medium bg-card-theme">
+       {/* Las imágenes son capturas locales, seleccionadas y adaptadas; no contienen sesiones ni identificadores privados. */}
+       {/* eslint-disable-next-line @next/next/no-img-element */}
+       <img loading="lazy" src={realPreview.src} alt={realPreview.alt} className="block h-auto max-h-[460px] w-full object-contain p-3"/>
+       <figcaption className="border-t border-soft px-4 py-2 text-xs text-muted2">{realPreview.caption}</figcaption>
+     </figure>}
      <div className="mt-6 grid gap-5 lg:grid-cols-2">
        <section className="rounded-3xl border border-medium bg-card-theme p-5 sm:p-6" aria-labelledby="guide-features">
          <h2 id="guide-features" className="text-xl font-bold">Qué puedes hacer</h2>
