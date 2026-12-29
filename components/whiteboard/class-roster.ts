@@ -45,3 +45,22 @@ export function parseRosterScope(course: unknown, schoolYear: unknown): { course
   if (!value || value.length > 120 || /[\u0000-\u001f\u007f]/.test(value) || !/^(?:20\d{2}|2100)$/.test(year)) return null
   return { course: value, schoolYear: year }
 }
+
+/** PostgREST treats * as a % alias, and SQL ILIKE also recognizes %, _ and \\.
+ * Permit only ordinary literal course labels; use equality otherwise. */
+export function literalCoursePattern(course: string): string | null {
+  return /^[\p{L}\p{N}\p{M} °ºª.()\/-]+$/u.test(course) ? course : null
+}
+
+/** A case-insensitive match must resolve to exactly one stored course label.
+ * Distinct labels differing only in case may represent different records, so
+ * never merge these cohorts or return a result for a nonmatching label. */
+export function resolveRosterCourse(labels: unknown[], requested: string, insensitive: boolean): "unique" | "ambiguous" | "mismatch" {
+  const requestedKey = insensitive ? requested.toLocaleLowerCase("es") : requested
+  const distinct = new Set<string>()
+  for (const label of labels) {
+    if (typeof label !== "string" || (insensitive ? label.toLocaleLowerCase("es") : label) !== requestedKey) return "mismatch"
+    distinct.add(label)
+  }
+  return distinct.size > 1 ? "ambiguous" : "unique"
+}
