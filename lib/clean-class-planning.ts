@@ -19,6 +19,15 @@ function exact(value:unknown,keys:string[],label:string):Record<string,unknown>{
   if(Object.keys(o).length!==keys.length||keys.some(k=>!Object.hasOwn(o,k)))throw Error("Campos incorrectos en "+label)
   return o
 }
+export function classDraftSchema(meta:ClassMeta,oaCount:number):Record<string,unknown>{
+  const string={type:"string"}
+  return {type:"object",additionalProperties:false,required:["indicadores","sesiones"],properties:{
+    indicadores:{type:"array",minItems:Math.max(1,oaCount),maxItems:Math.max(8,oaCount*3),items:{type:"object",additionalProperties:false,required:["oaId","texto"],properties:{oaId:string,texto:string}}},
+    sesiones:{type:"array",minItems:meta.sesiones,maxItems:meta.sesiones,items:{type:"object",additionalProperties:false,required:["objetivo","introduccion","desarrollo","finalizacion","ticketTipo","ticket","nee","minutos"],properties:{
+      objetivo:string,introduccion:string,desarrollo:string,finalizacion:string,ticketTipo:{type:"string",enum:["entrada","salida"]},ticket:string,nee:string,minutos:{type:"array",minItems:3,maxItems:3,items:{type:"integer",minimum:1}}
+    }}}
+  }}
+}
 export function parseClassDraft(raw:string,meta:ClassMeta,oas:ClassOA[]):ClassDraft{
   const d=exact(JSON.parse(raw.trim().replace(/^```(?:json)?\s*|\s*```$/gi,"")),["indicadores","sesiones"],"planificación")
   const ids=new Set(oas.map(o=>o.id))
