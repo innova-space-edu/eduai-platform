@@ -199,6 +199,9 @@ jobs:
       - name: Planning document and PDF layout regression
         run: npm run test:planning-export
 
+      - name: Planner actual route regression (mocked AI and auth)
+        run: node scripts/test-educador-resource-route.mjs
+
       - name: Planner browser synchronization regression
         run: node scripts/test-planner-browser.mjs
 
