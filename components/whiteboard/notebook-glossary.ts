@@ -1,4 +1,8 @@
-export type Concept = { title: string; description: string; detail?: string; aliases?: string; models: string[] }
+import { curricularConcepts, legacyConceptMetadata, type CurriculumGlossaryConcept, type DictionaryLevel } from "./curricular-glossary"
+export { dictionaryLevels, dictionarySubjects } from "./curricular-glossary"
+export type { DictionaryLevel } from "./curricular-glossary"
+
+export type Concept = CurriculumGlossaryConcept
 const entries: [string, string, string, string?, string?][] = [
   ["dna","ARN","Ácido ribonucleico. Contiene ribosa y suele presentarse como una sola hebra.","El ARN puede plegarse y formar regiones apareadas.","ácido ribonucleico"],
   ["dna","Nucleótido","Unidad compuesta por una base nitrogenada, un azúcar y uno o más fosfatos."],
@@ -358,13 +362,6 @@ const entries: [string, string, string, string?, string?][] = [
   ["general","Calentamiento","Preparación gradual del cuerpo antes de una actividad física."],
   ["general","Metacognición","Reflexión y regulación de los propios procesos de aprendizaje."],
 ]
-export const glossary: Concept[] = entries.map(([models, title, description, detail, aliases]) => ({
-  models: models.split(" "),
-  title,
-  description,
-  detail,
-  aliases,
-}))
 const normalize = (s: string) =>
   s
     .normalize("NFKD")
@@ -372,23 +369,62 @@ const normalize = (s: string) =>
     .toLowerCase()
     .trim()
     .replace(/\s+/g, " ")
+
+const termsByTitle = new Map<string, Concept>()
+function registerConcept(term: Concept) {
+  const key = normalize(term.title)
+  const previous = termsByTitle.get(key)
+  // Keep existing model-specific descriptions and contextual precedence.
+  if (previous) {
+    termsByTitle.set(key, {
+      ...previous,
+      aliases: [previous.aliases, term.aliases].filter(Boolean).join(" ") || undefined,
+      models: [...new Set([...previous.models, ...term.models])],
+      subjects: [...new Set([...(previous.subjects ?? []), ...(term.subjects ?? [])])],
+      levels: [...new Set([...(previous.levels ?? []), ...(term.levels ?? [])])],
+    })
+  } else {
+    termsByTitle.set(key, term)
+  }
+}
+for (const [modelKeys, title, description, detail, aliases] of entries) {
+  const models = modelKeys.split(" ")
+  registerConcept({ models, title, description, detail, aliases, ...legacyConceptMetadata(title, models) })
+}
+for (const concept of curricularConcepts) registerConcept(concept)
+export const glossary = [...termsByTitle.values()]
+
+export type DictionaryFilter = { level?: DictionaryLevel; subject?: string }
 export function findConcepts(
   kind: string,
   query: string,
   points: Pick<Concept, "title" | "description" | "detail">[] = [],
+  filter: DictionaryFilter = {},
 ) {
+  // Keep dynamic biology model points available while deduplicating known terms.
   const terms = [...glossary]
-  for (const point of points)
-    if (!terms.some((t) => normalize(t.title) === normalize(point.title))) terms.push({ ...point, models: [kind] })
+  const known = new Set(terms.map(t => normalize(t.title)))
+  for (const point of points) {
+    const key = normalize(point.title)
+    if (!known.has(key)) {
+      terms.push({ ...point, models: [kind], ...legacyConceptMetadata(point.title, [kind]) })
+      known.add(key)
+    }
+  }
   const q = normalize(query)
   const score = (t: Concept) => {
-    const title = normalize(t.title),
-      names = title + " " + normalize(t.aliases || "")
-    const plural = title.endsWith("r") ? title + "es" : title + "s"
-    const rank = !q ? 0 : title === q || plural === q ? 0 : title.startsWith(q) ? 1 : names.includes(q) ? 2 : 4
+    const title = normalize(t.title)
+    const names = title + " " + normalize(t.aliases || "")
+    const plural = /[aeiou]$/.test(title) ? title + "s" : title + "es"
+    const tokens = q.split(" ")
+    const rank = !q ? 0 : title === q || plural === q ? 0
+      : title.startsWith(q) ? 1 : names.includes(q) ? 2
+      : tokens.every(token => names.includes(token)) ? 3 : 4
     return rank * 2 + Number(!t.models.includes(kind))
   }
   return terms
+    .filter(t => (!filter.level || t.levels?.includes(filter.level))
+      && (!filter.subject || t.subjects?.includes(filter.subject)))
     .map((t) => ({ t, rank: score(t) }))
     .filter((x) => x.rank < 8)
     .sort((a, b) => a.rank - b.rank || (a.rank === 0 ? 0 : a.t.title.localeCompare(b.t.title, "es")))
