@@ -1,6 +1,6 @@
 import { INSTITUTIONAL_PLANNING_REVISION, INSTITUTIONAL_DRAFT_SCHEMA, INSTITUTIONAL_BATCH_SIZE, institutionalBatches, parseInstitutionalDraft, renderInstitutionalPlanning } from "@/lib/institutional-planning"
-import { RESOURCE_REVISION, isResourceIntent, normalizeResourceOptions, parseResourceDraft, renderResourceDocument, resourcePrompt, type ResourceIntent } from "@/lib/educador-resource-templates"
-import { CLASS_PLANNING_REVISION, PLANNING_CREDIT, classDraftPrompt, parseClassDraft, renderClassPlanning } from "@/lib/clean-class-planning"
+import { RESOURCE_REVISION, isResourceIntent, normalizeResourceOptions, resourceSelectionError, renderResourceDocument, resourcePrompt, resourceDraftSchema, resourceTokenBudget, generateValidatedResource, ResourceDraftValidationError, type ResourceIntent } from "@/lib/educador-resource-templates"
+import { CLASS_PLANNING_REVISION, PLANNING_CREDIT, classDraftPrompt, classDraftSchema, parseClassDraft, renderClassPlanning } from "@/lib/clean-class-planning"
 import { buildShortSchoolChronogram, isShortSchoolChronogram } from "@/lib/school-planning-template"
 import { compatiblePartialDocument, localJourneyBlueprint, mentionedJourneyIndices, partialParvulariaScope, mergeParvulariaFields, PARVULARIA_CONTENT_FIELDS, type ParvulariaContentField } from "@/lib/planning-efficiency"
 import { searchMissingParvulariaIdeas } from "@/lib/parvularia-web"
@@ -1316,7 +1316,7 @@ export async function POST(req: NextRequest) {
     wantsSecuencia,
   }))
   const cleanResourceIntent = nivel !== "parvularia" && isResourceIntent(outputIntent) ? outputIntent : null
-  const resourceOptions=normalizeResourceOptions(body.resourceOptions)
+  const resourceOptions=normalizeResourceOptions(body.resourceOptions,cleanResourceIntent||undefined)
   const designFormat = educadorDesignFormat(outputIntent)
   const designDirective = buildDesignPromptDirective(designTemplateId, designFormat)
   const designSummary = getDesignTemplateSummary(designTemplateId, designFormat)
@@ -1640,9 +1640,8 @@ REGLAS:
   const resourceMeta={profesor,curso,asignatura,unidad:classUnit?.label,duracion:duracionMinutos,contexto:contexto||message}
   if(cleanResourceIntent){
     if(explicitResource&&(!profesor||!oaConnection.manuallySelected))return NextResponse.json({error:"Completa docente y selecciona los OA del documento."},{status:400})
-    if(!classOAs.length)return NextResponse.json({error:"Selecciona al menos un OA curricular válido para generar el documento."},{status:400})
-    if(cleanResourceIntent==="rubrica"&&classOAs.length>resourceOptions.criteria)return NextResponse.json({error:"El número de criterios debe ser igual o mayor al número de OA seleccionados."},{status:400})
-    if(classOAs.length>30)return NextResponse.json({error:"Selecciona hasta 30 OA pertinentes para un documento."},{status:400})
+    const selectionError=resourceSelectionError(cleanResourceIntent,resourceOptions,classOAs.length)
+    if(selectionError)return NextResponse.json({error:selectionError,code:"RESOURCE_SELECTION_INVALID"},{status:400})
   }
   const documentIdentity = planningIdentity({
     module: `educador-${outputIntent}`,
@@ -2290,7 +2289,7 @@ REGLAS:
       : cleanClass
         ? {...basePlanningStrategy,maxTokens:Math.min(12000,2200+sesiones*1700+classOAs.length*150)}
       : cleanResourceIntent
-        ? {...basePlanningStrategy,maxTokens:Math.min(12000,4500+classOAs.length*180+(cleanResourceIntent==="rubrica"?resourceOptions.criteria*350:0))}
+        ? {...basePlanningStrategy,maxTokens:resourceTokenBudget(cleanResourceIntent,resourceOptions,classOAs.length)}
       : useCompactResourcePrompt
         ? {
             maxTokens: outputIntent === "rubrica" ? 4200 : 3400,
@@ -2299,7 +2298,7 @@ REGLAS:
           }
         : basePlanningStrategy
 
-    if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"draft",phaseIndex:3,phaseLabel:"Generando planificación",detail:"Construyendo sesiones o cronograma a partir de los OA y las fechas seleccionadas."})
+    if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"draft",phaseIndex:3,phaseLabel:cleanResourceIntent?"Generando documento":"Generando planificación",detail:cleanResourceIntent?"Construyendo el documento con las tablas, cantidades y OA seleccionados.":"Construyendo sesiones o cronograma a partir de los OA y las fechas seleccionadas."})
     if (isStructuredParvularia) {
       await updateParvulariaPhase({
         phaseKey: "draft",
@@ -2543,7 +2542,34 @@ REGLAS:
       }
     }
 
+    const generateResource = async (intent:ResourceIntent) => {
+      const {draft,result} = await generateValidatedResource({
+        intent, options:resourceOptions, oas:classOAs,
+        generate: async (retry) => {
+          if(retry) await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Corrigiendo documento",detail:"La primera versión no cumplió el formato; se está regenerando con los mismos OA y cantidades."})
+          const ai = await runAIStructuredGateway({
+            messages:recordPlanningPrompt(retry?[...aiMessages,{role:"user" as const,content:"Regenera desde cero el JSON completo según el esquema, las cantidades y OA seleccionados. Corrige: "+retry+". No agregues encabezados, texto externo ni campos diferentes."}]:aiMessages),
+            schema:resourceDraftSchema(intent,resourceOptions,classOAs.length),
+            maxOutputTokens:strategy.maxTokens,
+            context:{userId:user.id,module:retry?"educador-resource-repair-v2":`educador-${outputIntent}`,reusePolicy:forceNewGeneration||retry?"never":"exact_private",visibility:"private"},
+            supabase,
+          })
+          if(!ai.reused)planningFreshResults+=1
+          return ai
+        },
+        onValidation:async(retry)=>{
+          if(!retry)await updateParvulariaPhase({phaseKey:"validation",phaseIndex:4,phaseLabel:"Validando documento",detail:"Comprobando tablas, cantidades, criterios y OA."})
+        },
+      })
+      return {text:renderResourceDocument(intent,resourceOptions,resourceMeta,classOAs,draft),provider:result.provider,model:result.model,reused:result.reused}
+    }
+
     const generateWholePlanning = async () => {
+      if(cleanClass){
+        const ai=await runAIStructuredGateway({messages:recordPlanningPrompt(aiMessages),schema:classDraftSchema(classMeta,classOAs.length),maxOutputTokens:strategy.maxTokens,context:{userId:user.id,module:"educador-clean-class-structured",reusePolicy:forceNewGeneration?"never":"exact_private",visibility:"private"},supabase})
+        if(!ai.reused)planningFreshResults+=1
+        return {text:JSON.stringify(ai.data),provider:ai.provider,model:ai.model,reused:ai.reused}
+      }
       const initialAI = await runAIText({
         messages: recordPlanningPrompt(aiMessages),
         capability: cleanResourceIntent || isStructuredParvularia || isInstitutionalMacro || (!useCompactResourcePrompt && (sesiones > 1 || selectedOAIds.length > 1)) ? "long_context" : "text",
@@ -2625,7 +2651,7 @@ REGLAS:
 
     let result = isStructuredParvularia
       ? await generateParvulariaByJourney("", partialScope ? previousParvulariaText : "", partialScope?.journeyIndices || null, partialScope?.fields)
-      : institutionalOutput ? await generateInstitutionalPlanning() : await generateWholePlanning()
+      : institutionalOutput ? await generateInstitutionalPlanning() : cleanResourceIntent ? await generateResource(cleanResourceIntent) : await generateWholePlanning()
 
     let noveltyAudit: ReturnType<typeof evaluateParvulariaNovelty> | null = null
 
@@ -2875,35 +2901,25 @@ REGLAS:
       throw new Error("No se logró suficiente diversidad entre experiencias; vuelve a generar para obtener nuevas alternativas.")
     }
 
-    if (!isStructuredParvularia) await updateParvulariaPhase({phaseKey:"validation",phaseIndex:4,phaseLabel:"Validando planificación",detail:"Comprobando estructura, calendario y distribución curricular."})
+    if (!isStructuredParvularia&&!cleanResourceIntent) await updateParvulariaPhase({phaseKey:"validation",phaseIndex:4,phaseLabel:"Validando planificación",detail:"Comprobando estructura, calendario y distribución curricular."})
     if (institutionalOutput) {
       const tableCheck = inspectInstitutionalTable(result.text, weeklyOAPlan)
       if (!tableCheck.valid) throw new Error("El cronograma institucional no superó la validación final: " + tableCheck.error)
     }
 
-    if(cleanResourceIntent){
-      let draft
-      try{draft=parseResourceDraft(result.text,cleanResourceIntent,resourceOptions,classOAs)}catch(error){
-        await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Corrigiendo documento",detail:"Verificando tablas, criterios y OA."})
-        const fixed=await runAIText({messages:recordPlanningPrompt([...aiMessages,{role:"assistant" as const,content:result.text},{role:"user" as const,content:"Devuelve el JSON completo corregido. Error: "+(error instanceof Error?error.message:"estructura inválida")}]),capability:"long_context",maxOutputTokens:strategy.maxTokens,context:{userId:user.id,module:"educador-resource-repair",reusePolicy:forceNewGeneration?"never":"exact_private",visibility:"private"},supabase})
-        if(!fixed.reused)planningFreshResults+=1
-        draft=parseResourceDraft(fixed.data,cleanResourceIntent,resourceOptions,classOAs)
-        result={text:fixed.data,provider:fixed.provider,model:fixed.model,reused:fixed.reused}
-      }
-      result={...result,text:renderResourceDocument(cleanResourceIntent,resourceOptions,resourceMeta,classOAs,draft)}
-    }
     if(cleanClass){
       let draft
       try {draft=parseClassDraft(result.text,classMeta,classOAs)}
       catch(error){
         await updateParvulariaPhase({phaseKey:"repair",phaseIndex:5,phaseLabel:"Ajustando formato",detail:"Comprobando campos, OA y duración."})
-        const corrected=await runAIText({
-          messages:recordPlanningPrompt([...aiMessages,{role:"assistant" as const,content:result.text},{role:"user" as const,content:"Corrige el JSON completo conforme al esquema exacto. Error: "+(error instanceof Error?error.message:"estructura inválida")+". No agregues campos ni texto fuera del JSON."}]),
-          capability:"long_context",maxOutputTokens:strategy.maxTokens,context:{userId:user.id,module:"educador-clean-class-repair",reusePolicy:forceNewGeneration?"never":"exact_private",visibility:"private"},supabase
+        const corrected=await runAIStructuredGateway({
+          messages:recordPlanningPrompt([...aiMessages,{role:"user" as const,content:"Regenera el JSON completo conforme al esquema exacto. Error: "+(error instanceof Error&&!(error instanceof SyntaxError)?error.message:"estructura inválida")+". No agregues campos ni texto fuera del JSON."}]),
+          schema:classDraftSchema(classMeta,classOAs.length),maxOutputTokens:strategy.maxTokens,context:{userId:user.id,module:"educador-clean-class-repair",reusePolicy:"never",visibility:"private"},supabase
         })
         if(!corrected.reused)planningFreshResults+=1
-        draft=parseClassDraft(corrected.data,classMeta,classOAs)
-        result={text:corrected.data,provider:corrected.provider,model:corrected.model,reused:corrected.reused}
+        try{draft=parseClassDraft(JSON.stringify(corrected.data),classMeta,classOAs)}
+        catch{throw new ResourceDraftValidationError()}
+        result={text:JSON.stringify(corrected.data),provider:corrected.provider,model:corrected.model,reused:corrected.reused}
       }
       result={...result,text:renderClassPlanning(classMeta,classOAs,draft)}
     }
@@ -3011,6 +3027,7 @@ REGLAS:
       parvulariaSegundoCurso,
       parvulariaMotivoFusion,
       outputIntent,
+      resourceOptions:cleanResourceIntent?resourceOptions:undefined,
       institutionalPlanning: institutionalOutput,
       parvulariaInstitutionalPlanning: isStructuredParvularia,
       generationRunId: generationRunId||undefined,
@@ -3053,8 +3070,16 @@ REGLAS:
       await updateParvulariaPhase({ phaseKey: "failed", phaseIndex: 6, phaseLabel: "Ajuste no aplicado", detail: errorMessage, status: "failed" })
       return NextResponse.json({ error: errorMessage, code: "PARVULARIA_PARTIAL_RETRY", retryable: true }, { status: 422 })
     }
+    if (cleanResourceIntent&&(error as {code?:string})?.code==="EDUAI_ACCESS_RESTRICTED") {
+      await updateParvulariaPhase({phaseKey:"failed",phaseIndex:3,phaseLabel:"Acceso restringido",detail:"La cuenta no tiene acceso a esta generación.",status:"failed"})
+      return NextResponse.json({error:"La cuenta no tiene acceso a esta generación.",code:"EDUAI_ACCESS_RESTRICTED"},{status:403})
+    }
+    if (error instanceof ResourceDraftValidationError) {
+      await updateParvulariaPhase({phaseKey:"failed",phaseIndex:5,phaseLabel:"Documento pendiente de revisión",detail:error.message,status:"failed"})
+      return NextResponse.json({error:error.message,code:error.code,retryable:true},{status:422})
+    }
     if (institutionalOutput || cleanClass || cleanResourceIntent) {
-      await updateParvulariaPhase({phaseKey:"failed",phaseIndex:6,phaseLabel:"No se completó la generación",detail:"El cronograma no superó la validación.",status:"failed"})
+      await updateParvulariaPhase({phaseKey:"failed",phaseIndex:6,phaseLabel:"No se completó la generación",detail:cleanResourceIntent?"No fue posible completar el documento. Tus datos se conservan.":"La planificación no superó la validación.",status:"failed"})
       console.error("[Educador AI]", errorMessage)
       const gatewayUnavailable =
         errorMessage.includes("EduAI AI Gateway: todos los proveedores fallaron") ||
@@ -3067,7 +3092,7 @@ REGLAS:
               code: "AI_PROVIDERS_UNAVAILABLE",
               retryable: true,
             }
-          : { error: errorMessage },
+          : cleanResourceIntent ? {error:"No fue posible completar el documento. Tus datos se conservan; vuelve a intentarlo.",code:"RESOURCE_GENERATION_RETRY",retryable:true} : { error: errorMessage },
         { status: 503 },
       )
     }
