@@ -1,0 +1,135 @@
+// Regression of the actual login entry point with mocked Supabase/Next navigation.
+import assert from "node:assert/strict"
+import { createRequire } from "node:module"
+import { existsSync, mkdirSync, readFileSync } from "node:fs"
+import { join, resolve } from "node:path"
+import { tmpdir } from "node:os"
+import { createServer } from "node:http"
+import puppeteer from "puppeteer-core"
+import chromium from "@sparticuz/chromium"
+import tailwind from "@tailwindcss/postcss"
+
+const require = createRequire(import.meta.url)
+const { build } = createRequire(require.resolve("tsx"))("esbuild")
+const postcss = createRequire(require.resolve("@tailwindcss/postcss"))("postcss")
+const folder = join(process.env.RUNNER_TEMP || tmpdir(), "login-welcome-browser")
+mkdirSync(folder, { recursive: true })
+const stubs = {
+  "next/navigation": 'export const useRouter=()=>({push(path){window.__route=path}})',
+  "next/link": 'import React from "react";export default function Link({children,prefetch,...p}){return <a {...p}>{children}</a>}',
+  "@/components/legal/PrivacyConsentPanel": 'export const PRIVACY_TERMS_VERSION="fixture-version"',
+  "@/lib/supabase/client": `
+   let email="";
+   export function createClient(){
+    const query={select:()=>query,eq:()=>query,maybeSingle:async()=>({
+      data:email.startsWith("consent")?null:{policy_version:"fixture-version",terms_acknowledged_at:"now",data_warning_acknowledged_at:"now"},
+      error:email.startsWith("query-failure")?{message:"fixture error"}:null
+    })};
+    return {
+      auth:{
+        signInWithPassword:async(args)=>{
+          email=args.email; window.__credentials=args;
+          return email.startsWith("wrong")?{error:{message:"bad credentials"}}:{
+            data:{user:{id:"fixture",created_at:"2026-12-01T00:00:00Z",user_metadata:{birth_date:email.startsWith("minor")?"2020-01-01":"1990-01-01"}}},
+            error:null
+          }
+        },
+        signOut:async(args)=>{window.__signout=args}
+      },
+      from:()=>query
+    }
+   }
+  `,
+}
+const source = 'import React from "react";import {createRoot} from "react-dom/client";import Login from "./app/(auth)/login/page";createRoot(document.getElementById("root")).render(<Login/>);'
+const bundle = await build({
+  stdin: { contents: source, loader: "tsx", resolveDir: process.cwd(), sourcefile: "login-welcome-fixture.tsx" },
+  bundle: true, write: false, format: "iife", platform: "browser", jsx: "automatic",
+  define: { "process.env.NODE_ENV": '"production"' },
+  plugins: [{ name: "login-infrastructure-stubs", setup(b) {
+    b.onResolve({ filter: /.*/ }, a => Object.hasOwn(stubs, a.path) ? { path: a.path, namespace: "fixture" } : undefined)
+    b.onLoad({ filter: /.*/, namespace: "fixture" }, a => ({ contents: stubs[a.path], loader: "tsx", resolveDir: process.cwd() }))
+  } }],
+})
+const css = (await postcss([tailwind({base:process.cwd(),optimize:false})]).process(readFileSync("app/globals.css","utf8"), {from:resolve("app/globals.css")})).css
+const html = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
+const server = createServer((req, res) => {
+  const path = req.url?.split("?")[0]
+  if (path === "/fixture.js") { res.setHeader("Content-Type", "application/javascript"); return res.end(bundle.outputFiles[0].text) }
+  if (path === "/fixture.css") { res.setHeader("Content-Type", "text/css"); return res.end(css) }
+  if (path === "/eduai-logo.svg") { res.setHeader("Content-Type", "image/svg+xml"); return res.end(readFileSync("public/eduai-logo.svg")) }
+  if (path === "/api/privacy/self") { res.setHeader("Content-Type", "application/json"); return res.end(JSON.stringify({isAdmin:false})) }
+  res.setHeader("Content-Type", "text/html"); res.end(html)
+})
+await new Promise(r => server.listen(0, "127.0.0.1", r))
+const base = "http://127.0.0.1:" + server.address().port
+const installed = [process.env.CHROME_BIN, "/usr/bin/google-chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser"].find(p => p && existsSync(p))
+let browser
+try {
+  browser = await puppeteer.launch({executablePath:installed || await chromium.executablePath(), args:installed ? ["--no-sandbox","--disable-dev-shm-usage"] : chromium.args, headless:true})
+  const page = await browser.newPage()
+  const errors = []
+  page.on("pageerror", error => errors.push(String(error)))
+  await page.emulateMediaFeatures([{name:"prefers-reduced-motion",value:"reduce"}])
+  const activeSlide = () => page.$eval('[aria-current="true"]', el => el.getAttribute("aria-label"))
+  const waitSlide = text => page.waitForFunction(t => document.querySelector('[aria-current="true"]')?.getAttribute("aria-label").includes(t), {}, text)
+  for (const [width,height] of [[1440,900],[1024,768],[390,844],[320,568]]) {
+    await page.setViewport({width,height})
+    await page.goto(base + "/login", {waitUntil:"networkidle0"})
+    await page.waitForSelector("#login-email")
+    assert.match(await page.$eval("#welcome-heading", el => el.textContent), /Bienvenido a EduAI Platform/)
+    assert.match(await activeSlide(), /Claw/)
+    assert.equal(await page.$$eval('[aria-label="Diapositivas"] button', els => els.length),4)
+    assert(await page.$('a[href="/descargar"]'))
+    assert(await page.$('a[href="/register"]'))
+    assert(await page.$("form button[type=submit]"))
+    assert.deepEqual(await page.$eval('img[src="/eduai-logo.svg"]',async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}),[110,110])
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),true, "Horizontal overflow at "+width)
+    await page.click('button[aria-label="Diapositiva siguiente"]')
+    await waitSlide("Planificación")
+    await page.click('button[aria-label="Diapositiva siguiente"]')
+    await waitSlide("Creatividad")
+    await page.click('button[aria-label="Diapositiva siguiente"]')
+    await waitSlide("EduAI Mobile")
+    await page.click('button[aria-label="Diapositiva siguiente"]')
+    await waitSlide("Claw")
+    await page.click('button[aria-label="Diapositiva anterior"]')
+    await waitSlide("EduAI Mobile")
+    await page.click('button[aria-label^="Mostrar Planificación"]')
+    await waitSlide("Planificación")
+    if (width === 1440 || width === 390) await page.screenshot({path:join(folder,`welcome-${width}.png`), fullPage:true})
+    if (width < 1024) {
+      await page.click('a[href="#iniciar-sesion"]')
+      await page.waitForFunction(()=>location.hash==="#iniciar-sesion")
+      assert(await page.$eval("#login-email",el=>{const r=el.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight}))
+    }
+    await page.type("#login-email","wrong@example.invalid")
+    await page.type("#login-password","fixture-password")
+    await page.click('button[aria-label="Mostrar contraseña"]')
+    assert.equal(await page.$eval("#login-password",el=>el.type),"text")
+    await page.click('button[aria-label="Ocultar contraseña"]')
+    assert.equal(await page.$eval("#login-password",el=>el.type),"password")
+    await page.click("form button[type=submit]")
+    await page.waitForSelector('[role="alert"]')
+    assert.match(await page.$eval('[role="alert"]',el=>el.textContent), /Email o contraseña incorrectos/)
+    assert.equal(await page.evaluate(()=>window.__credentials.email),"wrong@example.invalid")
+  }
+  for (const [email,expected] of [["adult","/dashboard"],["minor","/autorizacion-pendiente"],["consent","/consentimiento"],["query-failure",null]]) {
+    await page.goto(base + "/login", {waitUntil:"networkidle0"})
+    await page.type("#login-email",email+"@example.invalid")
+    await page.type("#login-password","fixture-password")
+    await page.click("form button[type=submit]")
+    if (expected) {
+      await page.waitForFunction(route=>window.__route===route,{},expected)
+    } else {
+      await page.waitForFunction(()=>window.__signout?.scope==="local")
+      await page.waitForSelector('[role="alert"]')
+      assert.match(await page.$eval('[role="alert"]',el=>el.textContent),/No fue posible verificar/)
+    }
+  }
+  assert.deepEqual(errors,[])
+  console.log("PASS: production login carousel, official logo, mobile/desktop layouts, download link and isolated authentication/consent paths")
+} finally {
+  if (browser) await browser.close()
+  await new Promise(r=>server.close(r))
+}

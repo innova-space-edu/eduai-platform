@@ -16,6 +16,7 @@ import {
   Music2,
   QrCode,
   ShieldCheck,
+  Smartphone,
   UserCircle2,
   Users,
   Zap,
@@ -385,6 +386,21 @@ html:not(.dark) div:has(> style[data-eduai-dashboard-refresh]) .claw-refresh-com
               <p className="hidden text-xs text-sub lg:block min-[2048px]:text-sm">Claw es tu espacio principal de trabajo en EduAI</p>
             </div>
             <div className="flex min-w-0 items-center gap-2 overflow-x-auto lg:gap-2.5 min-[2048px]:gap-3">
+              <Link
+                href="/descargar"
+                aria-label="App"
+                data-eduai-header-action="app"
+                className="group flex items-center gap-1.5 rounded-lg border px-2 py-1.5 text-[11px] font-semibold transition-all hover:-translate-y-0.5 lg:rounded-xl lg:px-3 lg:text-xs min-[2048px]:px-4 min-[2048px]:py-2 min-[2048px]:text-sm"
+                style={{
+                  background: "rgba(37,99,235,0.10)",
+                  borderColor: "rgba(37,99,235,0.24)",
+                  color: "#1d4ed8",
+                }}
+                title="Descargar la app EduAI"
+              >
+                <Smartphone size={14} aria-hidden="true" className="transition-transform group-hover:scale-110" />
+                <span>App</span>
+              </Link>
               <Link
                 href="/biblioteca"
                 aria-label="Biblioteca"

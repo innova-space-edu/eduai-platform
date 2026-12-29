@@ -7,10 +7,12 @@ import {
 } from "lucide-react"
 import LegalFooter from "@/components/legal/LegalFooter"
 
+const DOWNLOAD_PAGE_URL = "https://eduai.innova-space-edu.cl/descargar"
+
 export const metadata: Metadata = {
   title: "Descargar EduAI para Android | EduAI Platform",
   description: "Descarga gratuita de EduAI Mobile para Android. Conoce los requisitos de compatibilidad, los pasos de instalación y la versión disponible.",
-  alternates: { canonical: "https://eduai.innova-space-edu.cl/descargar" },
+  alternates: { canonical: DOWNLOAD_PAGE_URL },
 }
 
 const RELEASE = {
@@ -72,9 +74,9 @@ export default async function DownloadPage() {
   return (
     <main className="min-h-screen bg-app text-main">
       <header className="border-b border-soft bg-card-theme">
-        <nav aria-label="Navegación de descarga" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
+        <nav aria-label="Navegación de descarga" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-main">
-            <Image src="/eduai-icon-512.png" width={38} height={38} alt="" />
+            <Image src="/eduai-logo.svg" width={38} height={38} alt="" unoptimized className="block h-[38px] w-[38px] object-contain" />
             EduAI Platform
           </Link>
           <Link href="/" className="inline-flex items-center gap-2 rounded-full border border-medium px-4 py-2.5 text-sm font-semibold text-sub hover:bg-card-soft-theme">
@@ -83,12 +85,12 @@ export default async function DownloadPage() {
         </nav>
       </header>
 
-      <div className="mx-auto max-w-6xl px-5 pb-10 pt-8 sm:px-8 sm:pt-12">
-        <section className="relative isolate overflow-hidden rounded-[2rem] border border-strong bg-card-theme p-6 sm:p-10 lg:p-12" aria-labelledby="download-title">
+      <div className="mx-auto max-w-6xl px-4 pb-10 pt-4 sm:px-8 sm:pt-6">
+        <section className="relative isolate overflow-hidden rounded-[2rem] border border-strong bg-card-theme p-5 sm:p-7 lg:p-8" aria-labelledby="download-title">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,.14),transparent_54%),radial-gradient(ellipse_at_bottom_left,rgba(124,58,237,.10),transparent_48%)]" />
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
-            <div>
-              <div className="mb-5 flex flex-wrap gap-2">
+          <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_.85fr] lg:gap-10">
+            <div className="lg:pt-1">
+              <div className="mb-4 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300"><CheckCircle2 size={14} /> Acceso gratuito</span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-1.5 text-xs font-bold text-blue-700 dark:text-blue-300"><Smartphone size={14} /> Android</span>
                 <span className="rounded-full bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">Versión de prueba</span>
@@ -96,11 +98,11 @@ export default async function DownloadPage() {
               <h1 id="download-title" className="max-w-xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
                 Lleva EduAI <span className="bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">contigo.</span>
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted2 sm:text-lg">
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-muted2 sm:text-lg">
                 Tu espacio educativo, ahora desde el teléfono. Accede a Claw, tus agentes, herramientas y recursos con la misma cuenta de EduAI Platform.
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 {downloadUrl ? (
                   <a href={downloadUrl} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-blue-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-blue-500/20 hover:bg-blue-700 sm:w-auto">
                     <Download size={20} aria-hidden="true" /> Descargar APK gratis
@@ -115,14 +117,25 @@ export default async function DownloadPage() {
                 </Link>
               </div>
               <p className="mt-3 text-xs leading-relaxed text-muted2">Android 10 o posterior · ARM64 · {RELEASE.size} aprox. · Internet requerido</p>
+
+              <aside aria-label="Descarga desde tu teléfono" className="mt-5 flex max-w-lg items-center gap-3 rounded-2xl border border-blue-500/20 bg-card-theme p-3 shadow-sm sm:gap-4">
+                <a href={DOWNLOAD_PAGE_URL} className="block shrink-0 rounded-lg bg-white p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600" aria-label="Abrir página oficial de descarga de EduAI">
+                  <Image src="/eduai-download-qr.svg" alt="Código QR para abrir la página oficial de descarga de EduAI" width={120} height={120} unoptimized className="block h-24 w-24 sm:h-28 sm:w-28" />
+                </a>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-main sm:text-base">Escanea y descarga</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted2 sm:text-sm">Abre la cámara de tu Android, escanea el código QR y descarga la app desde EduAI.</p>
+                  <a href={DOWNLOAD_PAGE_URL} className="mt-1.5 block break-all text-xs font-semibold text-blue-600 hover:underline dark:text-blue-300">eduai.innova-space-edu.cl/descargar</a>
+                </div>
+              </aside>
             </div>
 
-            <div className="mx-auto flex w-full max-w-[300px] flex-col-reverse gap-4 lg:flex-col">
-              <div aria-hidden="true" className="mx-auto w-full max-w-[250px] rounded-[2.4rem] border-[7px] border-slate-900 bg-white p-3.5 text-slate-800 shadow-2xl dark:border-slate-600">
-              <div className="mx-auto mb-7 h-1.5 w-16 rounded-full bg-slate-200" />
-              <div className="flex flex-col items-center py-6 text-center">
-                <Image src="/eduai-icon-512.png" alt="" width={68} height={68} />
-                <p className="mt-3 text-lg font-bold tracking-tight">EduAI Mobile</p>
+            <div className="mx-auto flex w-full max-w-[300px] flex-col gap-3">
+              <div aria-hidden="true" className="mx-auto w-full max-w-[238px] rounded-[2rem] border-[6px] border-slate-900 bg-white p-3 text-slate-800 shadow-2xl dark:border-slate-600">
+              <div className="mx-auto mb-2 h-1.5 w-16 rounded-full bg-slate-200" />
+              <div className="flex flex-col items-center pb-3 pt-1 text-center">
+                <Image src="/eduai-logo.svg" alt="" width={66} height={66} unoptimized className="block h-[66px] w-[66px] object-contain" />
+                <p className="mt-1.5 text-lg font-bold tracking-tight">EduAI Mobile</p>
                 <p className="text-[10px] text-slate-500">Tu espacio educativo con IA</p>
               </div>
               <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-violet-50 p-3">
@@ -134,10 +147,10 @@ export default async function DownloadPage() {
                   <div key={label} className="rounded-xl border border-slate-100 bg-slate-50 p-2 text-[10px] font-medium">{label}</div>
                 ))}
               </div>
-              <div className="mt-5 flex items-center justify-between rounded-xl bg-blue-600 px-3 py-2.5 text-[10px] font-semibold text-white"><span>Explorar agentes</span><ArrowRight size={14} /></div>
-              <div className="mx-auto mt-6 h-1.5 w-20 rounded-full bg-slate-200" />
+              <div className="mt-3 flex items-center justify-between rounded-xl bg-blue-600 px-3 py-2.5 text-[10px] font-semibold text-white"><span>Explorar agentes</span><ArrowRight size={14} /></div>
+              <div className="mx-auto mt-3 h-1.5 w-20 rounded-full bg-slate-200" />
               </div>
-              <aside aria-label="Descargas de EduAI Mobile" className="flex items-center gap-3 rounded-2xl border border-blue-500/20 bg-card-theme p-4 shadow-sm">
+              <aside aria-label="Descargas de EduAI Mobile" className="flex items-center gap-3 rounded-2xl border border-blue-500/20 bg-card-theme p-3 shadow-sm">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300"><Download size={21} aria-hidden="true" /></div>
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-muted2">Descargas de la app</p>
@@ -151,7 +164,7 @@ export default async function DownloadPage() {
           </div>
         </section>
 
-        <section aria-labelledby="features-title" className="mt-12">
+        <section aria-labelledby="features-title" className="mt-8">
           <h2 id="features-title" className="text-2xl font-bold tracking-tight">Aprende donde estés</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {features.map(({ icon: Icon, title, text }) => (

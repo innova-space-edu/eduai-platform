@@ -4,8 +4,10 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
-import { Zap, Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react"
-import { Smartphone, ArrowRight } from "lucide-react"
+import { Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react"
+import EduAIBrand from "@/components/branding/EduAIBrand"
+import LoginWelcomeCarousel from "@/components/auth/LoginWelcomeCarousel"
+// EDUAI_ANIMATED_BRAND_V1
 import LegalFooter from "@/components/legal/LegalFooter"
 import { PRIVACY_TERMS_VERSION } from "@/components/legal/PrivacyConsentPanel"
 import { hasLegacyConsentGrace } from "@/lib/family-consent/transition"
@@ -33,7 +35,7 @@ export default function LoginPage() {
         .select("policy_version,terms_acknowledged_at,data_warning_acknowledged_at")
         .eq("user_id", signedIn.user!.id).maybeSingle()
       if (consentError) {
-        await supabase.auth.signOut()
+        await supabase.auth.signOut({ scope: "local" })
         setError("No fue posible verificar tus preferencias. Intenta nuevamente.")
         setLoading(false)
         return
@@ -67,23 +69,25 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-app flex flex-col items-center justify-center px-4 py-8 relative overflow-x-hidden">
+    <main className="min-h-screen bg-app flex flex-col items-center justify-center px-4 py-5 relative overflow-x-hidden sm:py-8">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
         style={{ background: "radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%)" }} />
       <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] rounded-full pointer-events-none"
         style={{ background: "radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%)" }} />
 
-      <div className="w-full max-w-xl relative z-10 animate-fade-in-scale">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl mb-4"
-            style={{ background: "linear-gradient(135deg, #2563eb, #7c3aed)", boxShadow: "0 8px 32px rgba(37,99,235,0.28)" }}>
-            <Zap size={28} className="text-main" />
-          </div>
-          <h1 className="text-3xl font-bold text-main">
-            Edu<span style={{ color: "var(--accent-blue)" }}>AI</span>
-          </h1>
-          <p className="text-muted2 text-sm mt-1">Tu espacio educativo con IA</p>
+      <div className="relative z-10 grid w-full max-w-6xl grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-8">
+        <div className="min-w-0">
+          <LoginWelcomeCarousel />
         </div>
+        <div id="iniciar-sesion" className="min-w-0 scroll-mt-4">
+          <div className="mb-4 text-center">
+            <EduAIBrand
+              className="w-full"
+              logoClassName="h-14 w-14 sm:h-16 sm:w-16"
+              nameClassName="text-2xl font-bold tracking-tight text-main"
+            />
+            <p className="mt-1 text-xs text-muted2">Tu cuenta, tus recursos, tus clases</p>
+          </div>
 
         <div className="rounded-2xl p-6 border"
           style={{
@@ -97,10 +101,10 @@ export default function LoginPage() {
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="text-sub text-sm mb-2 block font-medium">Email</label>
+              <label htmlFor="login-email" className="text-sub text-sm mb-2 block font-medium">Email</label>
               <div className="relative">
                 <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted2" />
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)}
+                <input id="login-email" autoComplete="username" type="email" value={email} onChange={e => setEmail(e.target.value)}
                   placeholder="tu@email.com" required
                   className="w-full rounded-xl pl-10 pr-4 py-3 text-sm transition-all focus:outline-none"
                   style={inputStyle}
@@ -110,17 +114,17 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="text-sub text-sm mb-2 block font-medium">Contraseña</label>
+              <label htmlFor="login-password" className="text-sub text-sm mb-2 block font-medium">Contraseña</label>
               <div className="relative">
                 <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted2" />
-                <input type={showPass ? "text" : "password"} value={password}
+                <input id="login-password" autoComplete="current-password" type={showPass ? "text" : "password"} value={password}
                   onChange={e => setPassword(e.target.value)}
                   placeholder="••••••••" required
                   className="w-full rounded-xl pl-10 pr-10 py-3 text-sm transition-all focus:outline-none"
                   style={inputStyle}
                   onFocus={e => (e.currentTarget.style.borderColor = "rgba(37,99,235,0.45)")}
                   onBlur={e => (e.currentTarget.style.borderColor = "var(--border-medium)")} />
-                <button type="button" onClick={() => setShowPass(!showPass)}
+                <button type="button" aria-label={showPass ? "Ocultar contraseña" : "Mostrar contraseña"} aria-controls="login-password" aria-pressed={showPass} onClick={() => setShowPass(!showPass)}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted2 hover:text-sub transition-colors">
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
@@ -134,7 +138,7 @@ export default function LoginPage() {
             </p>
 
             {error && (
-              <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl border"
+              <div role="alert" className="flex items-center gap-2.5 px-4 py-3 rounded-xl border"
                 style={{ background: "rgba(220,38,38,0.07)", borderColor: "rgba(220,38,38,0.20)" }}>
                 <AlertCircle size={14} className="flex-shrink-0" style={{ color: "var(--accent-red)" }} />
                 <p className="text-sm" style={{ color: "var(--accent-red)" }}>{error}</p>
@@ -167,16 +171,8 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <Link href="/descargar" className="mt-4 flex items-center gap-3 rounded-2xl border border-medium bg-card-theme p-4 text-left transition-colors hover:bg-card-soft-theme">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300"><Smartphone size={21} aria-hidden="true" /></span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-main">EduAI en Android</span>
-            <span className="mt-0.5 block text-xs text-muted2">Descarga gratuita · requisitos e instalación</span>
-          </span>
-          <ArrowRight size={18} className="shrink-0 text-muted2" aria-hidden="true" />
-        </Link>
-
-        <LegalFooter compact />
+          <LegalFooter compact />
+        </div>
       </div>
     </main>
   )
