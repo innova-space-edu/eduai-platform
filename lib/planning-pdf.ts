@@ -1,3 +1,4 @@
+import { savePlanningPdf } from "@/lib/planning-mobile-download"
 import jsPDF from "jspdf"
 import { getPdfDesignStyle, pdfDesignFooterLabel } from "@/lib/design-templates/pdf-style"
 
@@ -521,6 +522,6 @@ export async function exportPlanningPdf(meta: PlanningPdfMeta, content: string, 
   drawFooter(doc, meta, pdfDesignFooterLabel(design))
 
   const fileName = `${safe(meta.title || "planificacion").toLowerCase().replace(/[^a-z0-9áéíóúüñ]+/gi, "-")}.pdf`
-  if (download) doc.save(fileName)
+  if (download) savePlanningPdf(doc, fileName)
   return doc
 }

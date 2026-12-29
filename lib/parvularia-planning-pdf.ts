@@ -1,3 +1,4 @@
+import { savePlanningPdf } from "@/lib/planning-mobile-download"
 import jsPDF from "jspdf"
 import { parseParvulariaPlanningDocument, type ParvulariaPlanningRow } from "@/lib/parvularia-planning"
 
@@ -252,6 +253,6 @@ export async function exportParvulariaPlanningPdf(content: string, download = tr
     .toLowerCase()
     .slice(0, 70)
 
-  if (download) doc.save(`${safe || "planificacion-parvularia"}.pdf`)
+  if (download) savePlanningPdf(doc, `${safe || "planificacion-parvularia"}.pdf`)
   return doc
 }

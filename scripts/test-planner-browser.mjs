@@ -19,7 +19,6 @@ const stubs={
  "next/link":'import React from "react";export default function Link({prefetch,children,...p}){return <a {...p}>{children}</a>}',
  "@/lib/supabase/client":"const fixture=[{\"id\":\"rubric-test\",\"user_id\":\"fixture-user\",\"title\":\"Rúbrica de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Inglés\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa1\"],\"content\":\"# Rúbrica de evaluación\\n\\n## Objetivo del documento\\nEvaluar presentación.\\n\\nGenerado por Eduai Platform . 2026\",\"planning_json\":{\"outputIntent\":\"rubrica\"},\"created_at\":\"2026-12-11T12:00:00Z\",\"updated_at\":\"2026-12-11T12:00:00Z\"},{\"id\":\"plan-test\",\"user_id\":\"fixture-user\",\"title\":\"Planificación de prueba\",\"nivel\":\"media\",\"curso\":\"1° Medio\",\"asignatura\":\"Química\",\"tiempo_planificacion\":\"diaria\",\"duracion_minutos\":45,\"sesiones\":1,\"selected_oa_ids\":[\"oa2\"],\"content\":\"# Planificación docente\",\"planning_json\":{},\"created_at\":\"2026-12-10T12:00:00Z\",\"updated_at\":\"2026-12-10T12:00:00Z\"}];export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:\"fixture-user\"}}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:async()=>({})},from:()=>({select:()=>({eq:()=>({order:async()=>({data:fixture,error:null})})})})}}",
  "@/components/ai/TrainingFeedback":'export default function Feedback(){return null}',
- "@/lib/clean-class-planning-pdf":'export async function exportCleanClassPlanningPdf(){};export async function exportCleanResourcePdf(){};export function isCleanClassPlanning(){return false}',
  "@/lib/planning-pdf":'export async function exportPlanningPdf(){}',
  "@/lib/school-planning-pdf":'export async function exportSchoolPlanningPdf(){}',
  "@/lib/parvularia-planning-pdf":'export async function exportParvulariaPlanningPdf(){}',
@@ -50,7 +49,7 @@ const server=createServer(async(req,res)=>{
      let raw="";for await(const part of req)raw+=part;const request=JSON.parse(raw);sent.push(request)
      if(request.outputIntent!=="planificacion"){
        if(failNextResource){failNextResource=false;res.statusCode=422;return res.end(JSON.stringify({error:"El documento no superó la revisión de estructura. Tus datos se conservan; vuelve a generar.",code:"RESOURCE_DRAFT_RETRY",retryable:true}))}
-       return res.end(JSON.stringify({text:"# Documento pedagógico de prueba\n\n## Objetivo del documento\nObjetivo para "+request.outputIntent,provider:"fixture"}))
+       return res.end(JSON.stringify({text:(request.outputIntent==="rubrica"?"# Rúbrica de evaluación":"# Documento pedagógico de prueba")+"\n\n## Objetivo del documento\nObjetivo para "+request.outputIntent+"\n\nGenerado por Eduai Platform . 2026",provider:"fixture"}))
      }
      await new Promise(r=>setTimeout(r,4300));return res.end(JSON.stringify({text:"# Planificación de prueba\nSesión 1 · 2027-05-03",provider:"fixture"}))
    }
@@ -172,6 +171,37 @@ try{
  assert.equal(sent.at(-1).outputIntent,"rubrica")
  assert.deepEqual(sent.at(-1).resourceOptions,{criteria:7,levels:3,formVersion:1,requirements:rubricRequirements})
  assert.equal(sent.at(-1).config.selectedOAIds.length,1)
+ // Real PDF exporter and direct download links with the shipped APK marker.
+ await page.evaluate(()=>document.documentElement.setAttribute("data-eduai-mobile-page","educador"))
+ await clickText("Exportar PDF")
+ await page.waitForSelector("#eduai-planning-pdf-download[open]")
+ const prepared=await page.evaluate(async()=>{
+   const links=[...document.querySelectorAll("#eduai-planning-pdf-download a")]
+   return Promise.all(links.map(async a=>{
+     const response=await fetch(a.href);const bytes=new Uint8Array(await response.arrayBuffer())
+     return {name:a.download,mime:response.headers.get("content-type"),magic:String.fromCharCode(...bytes.slice(0,5)),length:bytes.length}
+   }))
+ })
+ assert.equal(prepared.length,2)
+ assert.equal(prepared[0].mime,"application/pdf")
+ assert.equal(prepared[1].mime,"application/octet-stream")
+ assert.ok(prepared.every(x=>x.magic==="%PDF-"&&x.name.endsWith(".pdf")&&x.length>1000))
+ assert.equal(prepared[0].length,prepared[1].length)
+ const downloadDirectory=join(folder,"actual-downloads")
+ mkdirSync(downloadDirectory,{recursive:true})
+ const cdp=await page.createCDPSession()
+ await cdp.send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:downloadDirectory})
+ await page.click("#eduai-pdf-save")
+ const downloaded=join(downloadDirectory,prepared[0].name)
+ for(let i=0;i<60&&!existsSync(downloaded);i++)await new Promise(r=>setTimeout(r,100))
+ assert.ok(existsSync(downloaded),"actual PDF download from explicit link")
+ assert.equal(readFileSync(downloaded).subarray(0,5).toString(),"%PDF-")
+ await page.click("#eduai-planning-pdf-download button")
+ await page.waitForFunction(()=>!document.querySelector("#eduai-planning-pdf-download"))
+ await page.evaluate(()=>document.documentElement.removeAttribute("data-eduai-mobile-page"))
+ await clickText("Exportar PDF")
+ assert.equal(await page.$("#eduai-planning-pdf-download"),null)
+ console.log("PASS actual rubric PDF bytes, explicit download, compatible MIME, desktop path")
  // Navigate to each other resource, change an editable section count and verify
  // the real Planner transports that exact count without requiring a calendar.
  const resourceIntents=["indicadores","guia","tarea","adaptacion","interdisciplinario","actividad","secuencia","efemeride","feria","proyecto","evento","taller","campana","salida"]
