@@ -48,9 +48,9 @@ export default function GuideCatalog(){
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted2 sm:text-lg">Un espacio educativo para aprender, enseñar, investigar y crear. Conoce las herramientas, descubre sus funciones y aprende a usarlas paso a paso, sin iniciar sesión.</p>
           <a href="#explorar-herramientas" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-2xl bg-blue-600 px-5 text-sm font-bold text-white shadow-lg shadow-blue-500/15 hover:bg-blue-700">Explorar la guía <ArrowRight size={19} aria-hidden="true"/></a>
         </div>
-        <div className="grid gap-3 self-stretch sm:grid-cols-3 lg:grid-cols-1">
-          {featured.map((item)=><Link key={item.slug} href={"/acerca/"+item.slug} prefetch={false} className="flex min-w-0 items-center gap-3 rounded-2xl border border-medium bg-card-theme p-3 shadow-sm hover:border-blue-400">
-            <div className="w-[104px] shrink-0 overflow-hidden rounded-lg"><GuideArtwork entry={item}/></div>
+        <div className="grid gap-3 self-stretch md:grid-cols-3 lg:grid-cols-1">
+          {featured.map((item)=><Link key={item.slug} href={"/acerca/"+item.slug} prefetch={false} className="flex min-w-0 items-center gap-3 rounded-2xl border border-medium bg-card-theme p-3 shadow-sm hover:border-blue-400 md:flex-col md:items-start lg:flex-row lg:items-center">
+            <div className="w-[104px] shrink-0 overflow-hidden rounded-lg md:w-full lg:w-[104px]"><GuideArtwork entry={item}/></div>
             <div className="min-w-0"><p className="font-bold text-main">{item.title}</p><span className="text-xs font-medium text-muted2">Explorar funciones <ArrowRight size={12} className="inline" aria-hidden="true"/></span></div>
           </Link>)}
         </div>
