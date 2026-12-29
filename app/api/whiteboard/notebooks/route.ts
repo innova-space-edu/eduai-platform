@@ -89,6 +89,7 @@ export async function POST(request: Request) {
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) return NextResponse.json({ error: "Debes iniciar sesión." }, { status: 401, headers: NO_CACHE })
     const body = await request.json()
+    if(body?.notebook?.localOwnerId&&body.notebook.localOwnerId!==user.id)return NextResponse.json({error:"Este cuaderno pertenece a otra cuenta. Se conserva la copia local."},{status:403,headers:NO_CACHE})
     const pages = body?.notebook?.pages
     if (Array.isArray(pages) && (pages.length > 80 || pages.some(page =>
       page?.strokes?.length > 900 || page?.blocks?.length > 80
