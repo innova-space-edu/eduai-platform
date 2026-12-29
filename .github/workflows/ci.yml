@@ -88,6 +88,9 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+      - name: Whiteboard autosave serialization and retry regression
+        run: node --import tsx scripts/test-whiteboard-autosave.ts
+
       - name: Whiteboard browser component regression
         run: node scripts/test-whiteboard-browser.mjs
 
