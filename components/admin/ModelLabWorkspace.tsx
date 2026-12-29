@@ -38,7 +38,7 @@ const EduAILocalBridgePanel = dynamic(() => import("@/components/admin/EduAILoca
 const EduAIEfficiencyAdapterPanel = dynamic(() => import("@/components/admin/EduAIEfficiencyAdapterPanel"), { ssr: false, loading: LoadingPanel });
 const EduAIModelFactoryPanel = dynamic(() => import("@/components/admin/EduAIModelFactoryPanel"), { ssr: false, loading: LoadingPanel });
 const ModelCandidateLabPanel = dynamic(() => import("@/components/admin/ModelCandidateLabPanel"), { ssr: false, loading: LoadingPanel });
-const NanoLitePlayground = dynamic(() => import("@/components/admin/NanoLitePlayground"), { ssr: false, loading: LoadingPanel });
+const HybridLabChat = dynamic(() => import("@/components/admin/HybridLabChat"), { ssr: false, loading: LoadingPanel });
 const VideoProviderStatusPanel = dynamic(() => import("@/components/admin/VideoProviderStatusPanel"), { ssr: false, loading: LoadingPanel });
 
 const ICONS = {
@@ -107,7 +107,7 @@ function Overview({ select }: { select: (id: ModelLabSectionId) => void }) {
     { id: "dataset", title: "Dataset Factory", detail: "54 ejemplos sintéticos, revisión pendiente", icon: Database },
     { id: "training", title: "Model Factory", detail: "Entrenamiento, exportación y checkpoints", icon: GraduationCap },
     { id: "modelos", title: "Candidatos", detail: "Calidad, seguridad y promoción manual", icon: Layers },
-    { id: "nano-lite", title: "Nano vs Lite", detail: "Conversación real, comparación R2 y referencia matemática", icon: MessagesSquare },
+    { id: "nano-lite", title: "EDUAI Hybrid", detail: "Chat experimental D33.2 P6 e historial privado", icon: MessagesSquare },
   ] as const;
   return (
     <div className="space-y-5">
@@ -204,7 +204,7 @@ function SectionContent({ active, select }: SectionProps) {
     case "dataset": return <Dataset />;
     case "training": return <EduAIModelFactoryPanel />;
     case "modelos": return <div className="space-y-4"><LocalLLMReadinessPanel /><AIModelRegistryPanel /><ModelCandidateLabPanel /></div>;
-    case "nano-lite": return <NanoLitePlayground />;
+    case "nano-lite": return <HybridLabChat />;
     case "benchmark": return <LiteRTBenchmarkPanelV4 />;
     case "brain-ai": return <div className="space-y-4"><BrainAILabPanel /><BrainAIV6LearningPanel /><VoiceLabPanel /></div>;
     case "observabilidad": return <div className="space-y-4"><LocalAITelemetryPanel /><LocalAIModelMetricsPanel /><AICoreMetricsPanel /></div>;

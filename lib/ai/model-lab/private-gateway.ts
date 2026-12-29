@@ -15,7 +15,8 @@ export type LabInferenceResponse = {
   engine: string;
 };
 export class LabInferenceError extends Error {
-  constructor(message:string,public readonly status:number=503){super(message)}
+  readonly status:number;
+  constructor(message:string,status:number=503){super(message);this.status=status}
 }
 function config(){
   const input=process.env.EDUAI_MODEL_LAB_INFERENCE_URL?.trim();
@@ -47,11 +48,11 @@ async function callRemote(path:string,init:RequestInit,deadlineMs:number){
   try{
     const response=await fetch(cfg.base+path,{
       ...init,headers,
-      cache:"no-store",signal:controller.signal,
+      cache:"no-store",redirect:"error",signal:controller.signal,
     });
     if(!response.ok){
       if(response.status===401)throw new LabInferenceError("Credencial interna del laboratorio rechazada.",503);
-      if(response.status===404)throw new LabInferenceError("Adaptador no instalado en el Dell.",503);
+      if(response.status===404)throw new LabInferenceError("Motor o tarea no disponible en el Dell.",path.startsWith("/hybrid/")?404:503);
       if(response.status===429)throw new LabInferenceError("El motor está ocupado. Vuelve a intentarlo.",503);
       throw new LabInferenceError("Motor Nano/Lite no disponible (HTTP "+response.status+").",503);
     }
@@ -138,4 +139,77 @@ export async function verifyLabSubtraction(prompt:string,candidate?:string){
   },8000);
   try{return parseExactVerification(payload)}
   catch{throw new LabInferenceError("El Dell devolvió una comprobación inválida.",502)}
+}
+
+
+/** Version-matched experimental Hybrid using the existing private Dell bridge. */
+export const HYBRID_MODEL = "eduai-hybrid-d332-p6";
+export const HYBRID_VERSION = "D33.2";
+export const HYBRID_POLICY = "P6";
+export const HYBRID_AREAS = ["auto","general","matematica","ciencias","lenguaje","tecnologia","ingles","artes","historia","musica","parvularia","seguridad"] as const;
+export type HybridArea = typeof HYBRID_AREAS[number];
+export type HybridReply = {
+  model:typeof HYBRID_MODEL; version:typeof HYBRID_VERSION; policy:typeof HYBRID_POLICY;
+  area:string; route:string; engine:string; text:string; checkpoint:"K1"|null;
+  artifactSha256:string|null; latencyMs:number|null; promptTokens:number|null;
+  completionTokens:number|null; truncated:boolean;
+};
+export type HybridStatus = {
+  online:boolean; cpuAvailable:boolean; llmAvailable:boolean; llmLoaded:boolean; reason:string|null;
+};
+export type HybridJob = {state:"running";jobId:string}|{state:"completed";result:HybridReply}|{state:"unavailable"|"error"};
+const record=(v:unknown):Record<string,unknown>=>v!==null&&typeof v==="object"&&!Array.isArray(v)?v as Record<string,unknown>:{};
+const numeric=(v:unknown)=>typeof v==="number"&&Number.isFinite(v)&&v>=0?v:null;
+export function parseHybridReply(value:unknown):HybridReply{
+  const r=record(value);
+  if(r.model!==HYBRID_MODEL||r.version!==HYBRID_VERSION||r.policy!==HYBRID_POLICY||
+    typeof r.text!=="string"||!r.text.trim()||r.text.length>15000||
+    typeof r.route!=="string"||!(/^[a-z0-9_]{1,64}$/.test(r.route))||
+    typeof r.area!=="string"||!(HYBRID_AREAS as readonly string[]).includes(r.area)||typeof r.truncated!=="boolean")
+    throw new LabInferenceError("Respuesta Hybrid no válida; no se registró como respuesta del modelo.",502);
+  const llm=r.route==="model";
+  if(llm&&(r.checkpoint!=="K1"||r.engine!=="llama.cpp-gguf-cpu"||
+    typeof r.artifact_sha256!=="string"||!/^[a-f0-9]{64}$/.test(r.artifact_sha256)))
+    throw new LabInferenceError("El artefacto Hybrid no corresponde al candidato certificado.",502);
+  if(!llm&&(r.engine!=="python-p6"||r.checkpoint!==null||r.artifact_sha256!==null||
+    r.prompt_tokens!==0||r.completion_tokens!==0||r.truncated))
+    throw new LabInferenceError("Metadatos de ruta determinista no válidos.",502);
+  return {model:HYBRID_MODEL,version:HYBRID_VERSION,policy:HYBRID_POLICY,area:r.area,route:r.route,
+    engine:llm?"llama.cpp-gguf-cpu":"python-p6",text:r.text,checkpoint:llm?"K1":null,
+    artifactSha256:llm?r.artifact_sha256 as string:null,
+    latencyMs:numeric(r.latency_ms),promptTokens:numeric(r.prompt_tokens),
+    completionTokens:numeric(r.completion_tokens),truncated:r.truncated};
+}
+export async function probeHybrid():Promise<HybridStatus>{
+  try{
+    const r=record(await callRemote("/hybrid/status",{method:"GET"},4500));
+    if(r.model!==HYBRID_MODEL||r.version!==HYBRID_VERSION||r.policy!==HYBRID_POLICY||
+      typeof r.cpu_available!=="boolean"||typeof r.llm_available!=="boolean")
+      return {online:false,cpuAvailable:false,llmAvailable:false,llmLoaded:false,reason:"El Dell aún no anuncia D33.2 P6."};
+    return {online:true,cpuAvailable:r.cpu_available,llmAvailable:r.llm_available,
+      llmLoaded:r.llm_available&&r.llm_loaded===true,
+      reason:r.llm_available?null:"El núcleo CPU está disponible; falta certificar el artefacto K1 cuantizado."};
+  }catch{
+    return {online:false,cpuAvailable:false,llmAvailable:false,llmLoaded:false,
+      reason:configuredLabInference()?"Dell desconectado o Hybrid sin instalar.":"Puente privado Dell no configurado."};
+  }
+}
+export function parseHybridJob(value:unknown):HybridJob{
+  const r=record(value);
+  if(r.model!==HYBRID_MODEL)throw new LabInferenceError("Tarea de modelo inesperada.",502);
+  if(r.state==="completed")return {state:"completed",result:parseHybridReply(r.result)};
+  if(r.state==="unavailable"||r.state==="error")return {state:r.state};
+  if(r.state==="running"&&typeof r.job_id==="string"&&/^[A-Za-z0-9_-]{24,64}$/.test(r.job_id))
+    return {state:"running",jobId:r.job_id};
+  throw new LabInferenceError("Estado de inferencia Hybrid no válido.",502);
+}
+export async function enqueueHybrid(prompt:string,area:HybridArea,history:LabChatMessage[]):Promise<HybridJob>{
+  return parseHybridJob(await callRemote("/hybrid/jobs",{method:"POST",body:JSON.stringify({
+    model:HYBRID_MODEL,prompt,area,history,
+  })},12000));
+}
+export async function inspectHybrid(jobId:string):Promise<HybridJob>{
+  if(!/^[A-Za-z0-9_-]{24,64}$/.test(jobId))throw new LabInferenceError("Tarea inválida.",400);
+  const r=record(await callRemote("/hybrid/jobs/"+jobId,{method:"GET"},8000));
+  return parseHybridJob(r.state==="running"?{...r,job_id:jobId}:r);
 }
