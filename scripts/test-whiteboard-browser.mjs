@@ -326,10 +326,10 @@ try{
  await p.waitForFunction(()=>document.querySelector('[data-whiteboard-scroll]').scrollTop>0);
  const rail=await (await p.$('.edu-notebook-scroll-track')).boundingBox();assert(rail&&rail.height>30);
  await p.$eval('[data-whiteboard-scroll]',v=>v.scrollTop=0);
- const countBefore=await p.$eval('[data-whiteboard-stroke]',els=>els.length);
+ const countBefore=await p.$$eval('[data-whiteboard-stroke]',els=>els.length);
  await p.mouse.move(rail.x+rail.width/2,rail.y+5);await p.mouse.down();await p.mouse.move(rail.x+rail.width/2,rail.y+rail.height-12,{steps:5});await p.mouse.up();
  await p.waitForFunction(()=>document.querySelector('[data-whiteboard-scroll]').scrollTop>0);
- assert.equal(await p.$eval('[data-whiteboard-stroke]',els=>els.length),countBefore);
+ assert.equal(await p.$$eval('[data-whiteboard-stroke]',els=>els.length),countBefore);
  assert.equal(await p.$eval('button[aria-label="Lápiz"]',e=>e.getAttribute("aria-pressed")),"true");
  await p.click('button[data-presentation-toggle]');
  await p.waitForFunction(()=>document.querySelector('[data-whiteboard-shell]').dataset.whiteboardPresentationMode==="true");
@@ -338,8 +338,8 @@ try{
  await p.click('button[aria-label="Ajustar página completa"]');
  await dispatch([ev("pointerdown",1,100,200),ev("pointermove",1,150,240),ev("pointerup",1,150,240)]);
  await waitCount(0);await waitStrokes(countBefore+1);
- await p.waitForFunction(n=>window.__lastNotebook?.pages?.[0]?.strokes?.length===n,{timeout:10000},countBefore+1);
- await clickText("Salir de pantalla completa");
+ await p.waitForFunction(n=>{const book=window.__lastNotebook;return book?.pages?.find(page=>page.id===book.activePageId)?.strokes?.length===n},{timeout:10000},countBefore+1);
+ await p.click('button[data-presentation-exit]');
  await p.waitForFunction(()=>document.querySelector('[data-whiteboard-shell]').dataset.whiteboardPresentationMode==="false");
  await clickText("Bloquear edición");
  const touchAction=await p.$eval('[data-whiteboard-presentation="true"]',e=>getComputedStyle(e).touchAction);
