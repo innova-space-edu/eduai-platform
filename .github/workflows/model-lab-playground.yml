@@ -54,6 +54,6 @@ jobs:
             if docker exec hybrid-history-ci pg_isready -U postgres; then break; fi
             sleep 1
           done
-          printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key);' | docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1
+          printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); alter default privileges in schema public grant all privileges on tables to anon,authenticated,service_role;' | docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1
           docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1 < docs/EDUAI_HYBRID_ADMIN_HISTORY.sql
           docker exec -i hybrid-history-ci psql -U postgres -v ON_ERROR_STOP=1 < scripts/test-hybrid-history.sql

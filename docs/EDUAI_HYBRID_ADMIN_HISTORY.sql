@@ -22,7 +22,7 @@ create index if not exists eduai_hybrid_lab_history_idx on public.eduai_hybrid_l
 create index if not exists eduai_hybrid_lab_conversation_idx on public.eduai_hybrid_lab_turns(user_id,conversation_id,created_at desc,id desc);
 create unique index if not exists eduai_hybrid_lab_single_pending on public.eduai_hybrid_lab_turns(user_id) where state='pending';
 alter table public.eduai_hybrid_lab_turns enable row level security;
-revoke all on table public.eduai_hybrid_lab_turns from public,anon,authenticated;
+revoke all on table public.eduai_hybrid_lab_turns from public,anon,authenticated,service_role;
 grant select,insert,update on table public.eduai_hybrid_lab_turns to service_role;
 -- No client policies: only the existing server-only service-role client can
 -- access this table, after verifying admin role and filtering user_id.

@@ -22,6 +22,6 @@ assert.match(route,/\.eq\("user_id",user\)\.eq\("conversation_id",conversation\)
 assert.match(route,/remote_job_id:_,\.\.\.safe/);
 const sql=readFileSync("docs/EDUAI_HYBRID_ADMIN_HISTORY.sql","utf8");
 assert.match(sql,/enable row level security/i);
-assert.match(sql,/revoke all .*from public,anon,authenticated/i);
+assert.match(sql,/revoke all .*from public,anon,authenticated,service_role/i);
 assert.match(sql,/grant select,insert,update .*to service_role/i);
 console.log("PASS Hybrid identity, metadata, unsupported model, persisted owner and private history contract");
