@@ -45,8 +45,9 @@ function makeDraft(intent,options){
 }
 let verified=0
 try{
- for(const intent of Object.keys(api.RESOURCE_TEMPLATES)){
-  const baseOptions={criteria:7,levels:3}
+ for(const intent of Object.keys(api.RESOURCE_FORMS)){
+  const requirements=Object.fromEntries(api.RESOURCE_FORMS[intent].map(f=>[f.key,f.choices?.[0]||"Ejemplo pedagógico "+f.key]))
+  const baseOptions={criteria:7,levels:3,formVersion:1,requirements:{...requirements,unknown:"ignored"}}
   const selected=intent==="rubrica"?baseOptions:{...baseOptions,sectionRows:Object.fromEntries(api.RESOURCE_TEMPLATES[intent].sections.map((s,i)=>[String(i),Math.min(s.max,Math.max(s.min+(i===0?1:0),s.oa?oas.length:0))]))}
   const options=api.normalizeResourceOptions(selected,intent)
   const good=makeDraft(intent,options)
@@ -60,6 +61,8 @@ try{
   assert.equal(fixture.requests[0].schema.properties.tables.minItems,good.tables.length)
   assert.equal(result.data.outputIntent,intent)
   assert.deepEqual(result.data.resourceOptions,options)
+  assert.deepEqual(result.data.resourceOptions.requirements,requirements)
+  assert(fixture.requests[0].messages.some(m=>m.content.includes("Requisitos específicos del formulario")&&m.content.includes(JSON.stringify(requirements))))
   assert(api.isCleanResourceDocument(result.data.text))
   assert(result.data.text.endsWith(credit)&&result.data.text.includes("Docente de prueba"))
   assert(result.phases.includes("completed")&&result.phases.includes("validation"))
@@ -86,6 +89,13 @@ try{
   assert.equal(result.data.text,undefined)
   verified++
  }
+ fixture.requests=[]
+ let removed=await run("carta",{criteria:4,levels:4})
+ assert.equal(removed.status,400);assert.equal(removed.data.code,"RESOURCE_REMOVED")
+ assert.equal(fixture.requests.length,0)
+ let missing=await run("rubrica",{criteria:4,levels:4,formVersion:1,requirements:{}})
+ assert.equal(missing.status,400);assert.equal(missing.data.code,"RESOURCE_SELECTION_INVALID")
+ assert.equal(fixture.requests.length,0)
  // The gateway is not called when the rubric count cannot cover selected OA.
  const more=api.getPlannerOAOptions(curriculum,unit.id).slice(0,3)
  assert.equal(more.length,3)

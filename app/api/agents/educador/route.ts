@@ -1315,6 +1315,7 @@ export async function POST(req: NextRequest) {
     wantsEfemeride,
     wantsSecuencia,
   }))
+  if(body.outputIntent==="carta"||outputIntent==="carta")return NextResponse.json({error:"La creación de comunicados a apoderados ya no está disponible en Planificador. Los documentos guardados se conservan.",code:"RESOURCE_REMOVED"},{status:400})
   const cleanResourceIntent = nivel !== "parvularia" && isResourceIntent(outputIntent) ? outputIntent : null
   const resourceOptions=normalizeResourceOptions(body.resourceOptions,cleanResourceIntent||undefined)
   const designFormat = educadorDesignFormat(outputIntent)
