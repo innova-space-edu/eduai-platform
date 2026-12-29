@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import curriculum from "../data/mineduc/meta/asignaturas_por_curso.json"
-import { dictionaryLevels, dictionarySubjects, findConcepts, glossary, type DictionaryLevel } from "../components/whiteboard/notebook-glossary"
+import { dictionaryLevels, dictionarySubjects, findConcepts, glossary } from "../components/whiteboard/notebook-glossary"
 
 const norm = (text: string) => text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase()
 assert(glossary.length >= 500, "El diccionario debe ampliar sustancialmente el banco anterior")
@@ -30,13 +30,13 @@ for (const [query, title] of [
   ["hipotesis", "Hipótesis"],
   ["numero primo", "Número primo"],
   ["vo2 máx", "Consumo máximo de oxígeno"],
-  ["presente simple", ""], // no invented result, only defined terms
+  ["presente simple", "Present simple"],
   ["present perfect", "Present perfect"],
   ["silaba", "Sílaba"],
   ["costo de oportunidad", "Costo de oportunidad"],
   ["autonomia", "Autonomía"],
 ]) {
-  if (title) assert(findConcepts("", query).some(term => term.title === title), query)
+  assert(findConcepts("", query).some(term => term.title === title), query)
 }
 assert.equal(findConcepts("mitosis", "huso de division")[0].title, "Huso mitótico")
 assert(findConcepts("mitosis", "")[0].models.includes("mitosis"))
