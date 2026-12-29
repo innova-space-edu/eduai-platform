@@ -3,7 +3,7 @@ import {simulationRecordText, backgroundInk, appendSimulationChanges} from "./jo
 import {eraseInk} from "./ink-eraser"
 import {ClassPicker,ClassAgenda,ClassStage,ClassFlow,ClassTemplates,ClassUtilities} from "./ClassWorkspace"
 import {ClassSummaryDialog} from "./ClassStatistics"
-import {classResourcePreview,safeClassLink} from "./class-resource-preview"
+import {classResourcePreview as resolveClassResourcePreview,safeClassLink} from "./class-resource-preview"
 import "./class-workspace.css"
 import {readNotebookView,resolveNotebookView,notebookHref,chemistryHref,journalHref,classHistoryHref,replaceDestination,type NotebookView} from "./notebook-navigation"
 import {classRunFromNotebook,createClassRun,syncClassPlanning,makeStep,pauseStep,stageNames,chileDate,classSchoolYear,type ClassDraft,type ClassRun,type ClassStep,type StageKind} from "./class-session"
@@ -1150,7 +1150,7 @@ export default function WhiteboardMathStudio() {
     setLessonMode(v=>!v);setClassLocked(false);setPanelOpen(false);setTouchSettings(false);setTool("select");stopMathDemo();previousTap.current=null
     if(!lessonMode&&activeClass&&!activeStep)openPage(activeClass.steps[0].id)
   }
-  const openClassResource=(url:string)=>{const resource=activeStep?.resources.find(r=>r.url===url);if(!resource)return;const safe=safeClassLink(url);if(!safe)return;if(!classResourcePreview(safe,resource.kind)){window.open(safe,"_blank","noopener,noreferrer");return}setClassResourcePreview({url,revision:Date.now()});if(window.matchMedia("(max-width:1023px)").matches)setClassAgendaOpen(false)}
+  const openClassResource=(url:string)=>{const resource=activeStep?.resources.find(r=>r.url===url);if(!resource)return;const safe=safeClassLink(url);if(!safe)return;if(!resolveClassResourcePreview(safe,resource.kind)){window.open(safe,"_blank","noopener,noreferrer");return}setClassResourcePreview({url,revision:Date.now()});if(window.matchMedia("(max-width:1023px)").matches)setClassAgendaOpen(false)}
   const editClassResource=()=>{if(busy())return;setClassLocked(false);setClassEditRequest(v=>v+1);if(window.matchMedia("(max-width:1023px)").matches)setClassAgendaOpen(false)}
   const useClassTemplate=(action:"objective"|"question"|"activity"|"summary"|"challenge")=>{if(!activeClass||busy())return;if(action==="objective"){setClassObjective(v=>!v);return}const kind:StageKind=action==="question"?"pregunta":action==="activity"?"desarrollo":action==="summary"?"cierre":"pregunta";const found=action==="challenge"?activeClass.steps.find(s=>s.title==="Tarea o desafío"):action==="question"?activeClass.steps.find(s=>s.kind==="ticket-entrada"||s.kind==="pregunta"):activeClass.steps.find(s=>s.kind===kind);if(found)selectClassStep(found.id);else addClassStep(kind,action==="challenge"?"Tarea o desafío":undefined)}
   const exportJson = () => { const url=URL.createObjectURL(new Blob([JSON.stringify({format:"eduai-digital-notebook",version:4,notebook},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=`${notebook.title.replace(/\W+/g,"-")||"cuaderno"}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500) }
