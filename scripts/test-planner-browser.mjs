@@ -39,13 +39,21 @@ const css=(await postcss([tailwind({base:process.cwd(),optimize:false})]).proces
 const html='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/fixture.css"><div id="root"></div><script src="/fixture.js"></script></html>'
 
 let sent=[]
+let failNextResource=false
 const server=createServer(async(req,res)=>{
  const path=req.url?.split("?")[0]
  if(path==="/fixture.js"){res.setHeader("Content-Type","application/javascript");return res.end(jsBundle.text)}
  if(path==="/fixture.css"){res.setHeader("Content-Type","text/css");return res.end(css+"\n"+mathCSS.text)}
  if(path==="/api/agents/educador"){
    res.setHeader("Content-Type","application/json")
-   if(req.method==="POST"){let raw="";for await(const part of req)raw+=part;sent.push(JSON.parse(raw));await new Promise(r=>setTimeout(r,4300));return res.end(JSON.stringify({text:"# Planificación de prueba\nSesión 1 · 2027-05-03",provider:"fixture"}))}
+   if(req.method==="POST"){
+     let raw="";for await(const part of req)raw+=part;const request=JSON.parse(raw);sent.push(request)
+     if(request.outputIntent!=="planificacion"){
+       if(failNextResource){failNextResource=false;res.statusCode=422;return res.end(JSON.stringify({error:"El documento no superó la revisión de estructura. Tus datos se conservan; vuelve a generar.",code:"RESOURCE_DRAFT_RETRY",retryable:true}))}
+       return res.end(JSON.stringify({text:"# Documento pedagógico de prueba\n\n## Objetivo del documento\nObjetivo para "+request.outputIntent,provider:"fixture"}))
+     }
+     await new Promise(r=>setTimeout(r,4300));return res.end(JSON.stringify({text:"# Planificación de prueba\nSesión 1 · 2027-05-03",provider:"fixture"}))
+   }
    return res.end(JSON.stringify({run:{status:"running",phase_index:3,total_phases:6,phase_label:"Generando planificación",detail:"Prueba de progreso"}}))
  }
  res.setHeader("Content-Type","text/html");res.end(html)
@@ -115,16 +123,53 @@ try{
  await page.click("[data-planner-oa]")
  await clickText("Continuar")
  await page.waitForSelector('[aria-label="Número de criterios"]')
+ await page.select('[aria-label="Número de criterios"]',"10")
  await page.select('[aria-label="Niveles de logro"]',"3")
- await page.waitForFunction(()=>document.body.textContent.includes("Puntaje máximo: 12 puntos"))
+ await page.waitForFunction(()=>document.body.textContent.includes("Puntaje máximo: 30 puntos"))
+ await page.select('[aria-label="Número de criterios"]',"2")
+ await page.waitForFunction(()=>document.body.textContent.includes("Puntaje máximo: 6 puntos"))
+ await page.select('[aria-label="Número de criterios"]',"7")
+ await page.waitForFunction(()=>document.body.textContent.includes("Puntaje máximo: 21 puntos"))
  await page.type("textarea","Evaluar una presentación oral sobre profesiones.")
  await page.screenshot({path:join(folder,"rubric-config.png")})
  await clickText("Continuar")
+ failNextResource=true
+ await clickText("Generar documento")
+ await page.waitForFunction(()=>document.body.textContent.includes("Tus datos se conservan")&&document.body.textContent.includes("Detenido"))
+ assert.equal(await page.$('progress[aria-label="Avance de generación"]'),null)
+ assert.deepEqual(sent.at(-1).resourceOptions,{criteria:7,levels:3})
+ // A failed request retains the user's configuration and allows a direct retry.
  await clickText("Generar documento")
  await page.waitForFunction(()=>document.querySelector("progress")?.value===100)
  assert.equal(sent.at(-1).outputIntent,"rubrica")
- assert.deepEqual(sent.at(-1).resourceOptions,{criteria:4,levels:3})
+ assert.deepEqual(sent.at(-1).resourceOptions,{criteria:7,levels:3})
  assert.equal(sent.at(-1).config.selectedOAIds.length,1)
+ // Navigate to each other resource, change an editable section count and verify
+ // the real Planner transports that exact count without requiring a calendar.
+ const resourceIntents=["indicadores","guia","tarea","carta","adaptacion","interdisciplinario","actividad","secuencia","efemeride","feria","proyecto","evento","taller","campana","salida"]
+ for(const intent of resourceIntents){
+   await page.goto(base,{waitUntil:"networkidle0"})
+   await clickText("Educación Media")
+   await page.select('[aria-label="Asignatura o núcleo"]',"Inglés")
+   await page.select('[aria-label="Tipo de documento"]',intent)
+   await page.waitForFunction(()=>!document.querySelector('[aria-label="Fecha de inicio"]'))
+   await setInput('[aria-label="Profesor o profesora"]',"Docente de prueba")
+   await clickText("Continuar")
+   await page.waitForSelector("[data-planner-oa]")
+   await page.click("[data-planner-oa]")
+   await clickText("Continuar")
+   await page.waitForSelector('select[aria-label^="Cantidad de "]')
+   const field=await page.$eval('select[aria-label^="Cantidad de "]',el=>({label:el.getAttribute("aria-label"),value:el.options[el.options.length-1].value}))
+   await page.select('select[aria-label="'+field.label+'"]',field.value)
+   await page.type("textarea","Crear un recurso sobre comunicación oral con roles y evidencias.")
+   await clickText("Continuar")
+   await clickText("Generar documento")
+   await page.waitForFunction(()=>document.querySelector("progress")?.value===100)
+   assert.equal(sent.at(-1).outputIntent,intent)
+   assert.equal(sent.at(-1).resourceOptions.sectionRows["0"],Number(field.value))
+   assert.equal(sent.at(-1).config.selectedOAIds.length,1)
+ }
+ console.log("PASS all 16 planner resource modes: exact selectable counts, rubric levels, failed-generation retry and correct payload")
  await page.goto(base,{waitUntil:"networkidle0"})
  await clickText("Educación Media")
  await clickText("Feria científica")
