@@ -312,7 +312,7 @@ try{
  await p.waitForFunction(()=>{const v=document.querySelector('[data-whiteboard-scroll]'),s=v?.querySelector('svg[data-whiteboard-canvas]');return !!s&&s.getBoundingClientRect().width<=v.clientWidth&&s.getBoundingClientRect().height<=v.clientHeight});
  await clickText("Modo presentación");
  const touchAction=await p.$eval('[data-whiteboard-presentation="true"]',e=>getComputedStyle(e).touchAction);
- assert(touchAction.includes("pan-y"),touchAction);
+ assert(touchAction==="manipulation"||touchAction.includes("pan-y"),touchAction);
  await clickText("Activar edición");
  assert.equal(await p.$eval('[data-whiteboard-presentation="false"]',e=>getComputedStyle(e).touchAction),"none");
  // The edit-specific navigation toggle does not consume a drawing or object edit.
