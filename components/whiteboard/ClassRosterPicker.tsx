@@ -93,7 +93,7 @@ export function ClassRosterPicker({ course, schoolYear, roster, onRosterChange, 
 
   function saveManualRoster() {
     try {
-      const students = parseManualClassRoster(names, roster, () => "manual-" + crypto.randomUUID())
+      const students = parseManualClassRoster(names, roster, () => "manual-" + (typeof crypto.randomUUID === "function" ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("")))
       if (!students.length) {
         setStatus("Escribe al menos un nombre. La lista actual no cambió.")
         return
