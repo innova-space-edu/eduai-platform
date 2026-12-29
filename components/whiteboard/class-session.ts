@@ -37,10 +37,13 @@ export function parseClassPlanning(plan:PlanningSource):ClassDraft[]{
    if(match&&time&&cells[2])steps.push(blankStep(match,cells[2].replace(/｜/g,"|"),count(Number(time[1]),600)))
   }
   if(steps.length!==3||!objective)return []
-  const ticket=part.match(/^## Ticket de (entrada|salida)[^\S\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m)
-  if(ticket&&ticket[2].trim()){
-   const isEntry=ticket[1]==="entrada",host=steps[isEntry?0:2],minutes=Math.min(2,Math.max(0,host.minutes-1))
-   host.minutes-=minutes
+  const tickets=[...part.matchAll(/^## Ticket de (entrada|salida)[^\S\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/gm)]
+  for(const mode of ["entrada","salida"] as const){
+   const ticket=tickets.find(t=>t[1]===mode&&t[2].trim())
+   if(!ticket)continue
+   const isEntry=mode==="entrada",host=steps.find(s=>s.kind===(isEntry?"inicio":"cierre"))
+   if(!host)continue
+   const minutes=Math.min(2,Math.max(0,host.minutes-1));host.minutes-=minutes
    const step=blankStep(isEntry?"ticket-entrada":"ticket-salida",ticket[2].trim(),minutes)
    isEntry?steps.unshift(step):steps.push(step)
   }
