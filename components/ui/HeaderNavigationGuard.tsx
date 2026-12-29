@@ -156,6 +156,8 @@ export default function HeaderNavigationGuard() {
   const pathname = usePathname()
 
   useEffect(() => {
+    // The static guide contains links as documentation, not dashboard actions.
+    if (pathname === "/acerca" || pathname?.startsWith("/acerca/")) return
     let frame = 0
     const apply = () => {
       cancelAnimationFrame(frame)
