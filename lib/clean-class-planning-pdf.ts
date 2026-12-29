@@ -1,3 +1,4 @@
+import { savePlanningPdf } from "@/lib/planning-mobile-download"
 import { isCleanResourceDocument } from "@/lib/educador-resource-templates"
 import jsPDF from "jspdf"
 import { PLANNING_CREDIT } from "@/lib/clean-class-planning"
@@ -62,7 +63,7 @@ async function exportCleanDocument(content:string,download:boolean,resource:bool
     }else paragraph(s.replace(/^- /,"• "))
   }
   room(10);y+=3;font(false,9);doc.setTextColor(90,100,115);doc.text(PLANNING_CREDIT,x+w/2,y+4,{align:"center"})
-  if(download)doc.save(resource?"documento-pedagogico.pdf":"planificacion-docente.pdf")
+  if(download)savePlanningPdf(doc, resource?"documento-pedagogico.pdf":"planificacion-docente.pdf")
   return doc
 }
 

@@ -2,6 +2,7 @@
 
 import { toPng } from "html-to-image"
 import { jsPDF } from "jspdf"
+import { savePlanningPdf } from "@/lib/planning-mobile-download"
 import { buildVisualPlanningDocx, type VisualPlanningPage } from "@/lib/planning-visual-docx"
 import { useRouter } from "next/navigation"
 import {
@@ -1422,6 +1423,7 @@ export default function PlanningPreviewEditorPage() {
       for (const page of current.pages) pages.push(await captureVisualPage(page))
       if (!pages.length) throw new Error("No hay páginas para exportar.")
       const name = safeFileName(current.title)
+      let nativePrompt = false
       if (format === "docx") {
         const bytes = new Uint8Array(buildVisualPlanningDocx(pages))
         downloadBlob(new Blob([bytes.buffer], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), `${name}.docx`)
@@ -1433,9 +1435,10 @@ export default function PlanningPreviewEditorPage() {
           else pdf.addPage([width, height], orientation)
           pdf.addImage(dataUrl, "PNG", 0, 0, width, height, undefined, "FAST")
         }
-        pdf?.save(`${name}.pdf`)
+        if (!pdf) throw new Error("No hay páginas para exportar.")
+        nativePrompt = savePlanningPdf(pdf, `${name}.pdf`) === "native-prompt"
       }
-      flash(format === "docx" ? "Word visual descargado" : "PDF descargado")
+      flash(format === "docx" ? "Word visual descargado" : nativePrompt ? "PDF preparado para guardar en Android" : "PDF descargado")
     } catch (error) {
       console.error("Error al exportar planificación:", error)
       flash(format === "docx" ? "No se pudo generar Word" : "No se pudo generar el PDF")
