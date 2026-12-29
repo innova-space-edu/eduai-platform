@@ -295,7 +295,36 @@ try{
  const desktop=await p.evaluate(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();const a=rect('[data-class-left-panel]'),b=rect('[data-class-canvas-panel]'),c=rect('[data-class-right-panel]');return {left:a.width,canvas:b.width,right:c.width,ordered:a.right<=b.left&&b.right<=c.left,grid:getComputedStyle(document.querySelector('[data-class-grid]')).gridTemplateColumns}});
  assert(desktop.ordered&&desktop.canvas>desktop.left&&desktop.canvas>desktop.right,JSON.stringify(desktop));
  assert.equal(await p.$$eval('[data-class-templates] button',els=>els.length),5);
- assert.equal(await p.$$eval('[data-class-timer]',els=>els.length),1);
+ assert.equal(await p.$eval('[data-class-timer]',els=>els.length),1);
+ // Real scrollport must retain a positive viewport and expose the bottom/right edge at large zoom.
+ await p.setViewport({width:1280,height:720});
+ await p.waitForFunction(()=>{const v=document.querySelector('[data-whiteboard-scroll]');return v&&v.clientHeight>=110&&v.clientWidth>250});
+ const canvasBefore=await p.$eval('[data-class-canvas-panel]',e=>e.getBoundingClientRect().width);
+ await p.click('button[aria-label="Expandir"]');
+ await p.waitForFunction(()=>document.querySelector('[data-class-shell]')?.getAttribute("data-whiteboard-expanded")==="true");
+ const focus=await p.evaluate(()=>({canvas:document.querySelector('[data-class-canvas-panel]').getBoundingClientRect().width,left:!!document.querySelector('[data-class-left-panel]'),right:!!document.querySelector('[data-class-right-panel]')}));
+ assert(focus.left&&focus.right&&focus.canvas>canvasBefore,JSON.stringify({canvasBefore,...focus}));
+ await p.click('button[aria-label="Reducir"]');
+ for(let i=0;i<12;i++)await p.click('button[aria-label="Acercar"]');
+ const reached=await p.$eval('[data-whiteboard-scroll]',v=>{v.scrollTop=v.scrollHeight;v.scrollLeft=v.scrollWidth;return {h:v.clientHeight,w:v.clientWidth,vertical:v.scrollTop,horizontal:v.scrollLeft}});
+ assert(reached.h>=110&&reached.vertical>0&&reached.horizontal>0,JSON.stringify(reached));
+ await p.click('button[aria-label="Ajustar página completa"]');
+ await p.waitForFunction(()=>{const v=document.querySelector('[data-whiteboard-scroll]'),s=v?.querySelector('svg[data-whiteboard-canvas]');return !!s&&s.getBoundingClientRect().width<=v.clientWidth&&s.getBoundingClientRect().height<=v.clientHeight});
+ await clickText("Modo presentación");
+ const touchAction=await p.$eval('[data-whiteboard-presentation="true"]',e=>getComputedStyle(e).touchAction);
+ assert(touchAction.includes("pan-y"),touchAction);
+ await clickText("Activar edición");
+ assert.equal(await p.$eval('[data-whiteboard-presentation="false"]',e=>getComputedStyle(e).touchAction),"none");
+ // The edit-specific navigation toggle does not consume a drawing or object edit.
+ await p.click('button[aria-label="Navegar lienzo"]');
+ assert.equal(await p.$eval('button[aria-label="Navegar lienzo"]',e=>e.getAttribute("aria-pressed")),"true");
+ await p.click('button[aria-label="Navegar lienzo"]');
+ assert.equal(await p.$eval('button[aria-label="Navegar lienzo"]',e=>e.getAttribute("aria-pressed")),"false");
+ // Restore width-fit and desktop geometry for the existing participation and ink regressions.
+ await p.click('button[title="Ajustar al ancho"]');
+ await p.setViewport({width:1600,height:1200});
+ console.log("[guided-class-scroll] desktop zoom, bottom/right scroll, page fit, retained panels and presentation touch pan OK");
+
  await p.click('button[aria-label="Registrar participación"]');
  await p.waitForFunction(()=>document.querySelector('.edu-class-participation strong')?.textContent==='1');
  await p.click('button[aria-label="Restar participación"]');
