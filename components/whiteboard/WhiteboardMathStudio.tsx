@@ -185,7 +185,7 @@ function localLibrary(): Notebook[] {
   try { const parsed = JSON.parse(localStorage.getItem(LIBRARY) || firstLocal(OLD_LIBRARY) || "[]"); return Array.isArray(parsed) ? parsed.map(normalizeNotebook).filter(Boolean) as Notebook[] : [] } catch { return [] }
 }
 // Archive before replacing the current pointer. Never silently evict old/unsynced notebooks.
-function hasNewerLocal(notebook:Notebook){return localLibrary().some(entry=>entry.id===notebook.id&&entry.localOwnerId===notebook.localOwnerId&&Date.parse(entry.updatedAt)>Date.parse(notebook.updatedAt))}
+function hasNewerLocal(notebook:Notebook){try{const entries=JSON.parse(localStorage.getItem(LIBRARY)||firstLocal(OLD_LIBRARY)||"[]");return Array.isArray(entries)&&entries.some((entry:any)=>entry?.id===notebook.id&&entry.localOwnerId===notebook.localOwnerId&&Date.parse(entry.updatedAt)>Date.parse(notebook.updatedAt))}catch{return false}}
 function saveLocal(notebook:Notebook,requireArchive=false,makeCurrent=true){
  let archived=false,current=false
  try{
@@ -593,6 +593,7 @@ export default function WhiteboardMathStudio() {
   const autosave=useRef<NotebookAutosave<Notebook>|null>(null)
   if(!autosave.current)autosave.current=new NotebookAutosave(
     async snapshot=>{
+     if(!snapshot.localOwnerId)throw new NotebookSaveError("Inicia sesión para sincronizar la copia local.",false)
      if(hasNewerLocal(snapshot))throw new NotebookSaveError("Existe una copia local más reciente. Abre el cuaderno guardado antes de volver a sincronizar.",false)
      const response=await fetch("/api/whiteboard/notebooks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({notebook:wireNotebook(snapshot)}),signal:AbortSignal.timeout(30000)})
      const data=await response.json().catch(()=>null)
