@@ -329,13 +329,28 @@ try{
  await p.waitForFunction(()=>document.querySelector('.edu-class-participation strong')?.textContent==='1');
  await p.click('button[aria-label="Restar participación"]');
  await p.waitForFunction(()=>document.querySelector('.edu-class-participation strong')?.textContent==='0');
+ await p.click('button[aria-label="Sumar Todo claro"]');
+ await p.click('button[aria-label="Sumar Todo claro"]');
+ await p.click('button[aria-label="Sumar Hay dudas"]');
+ await p.waitForFunction(()=>document.querySelector('input[aria-label="Todo claro"]')?.value==="2");
+ await clickText("Seleccionar estudiante");
+ await clickText("Usar lista privada");
+ await p.type('[aria-label="Control privado del listado del curso"] textarea', "Estudiante de prueba Alfa");
+ await clickText("Guardar lista privada");
+ await p.waitForSelector('select[aria-label="Estudiante del curso"] option[value^="manual-"]');
+ const synthetic=await p.$eval('select[aria-label="Estudiante del curso"] option[value^="manual-"]',e=>e.value);
+ await p.select('select[aria-label="Estudiante del curso"]',synthetic);
+ await clickText("Registrar intervención");
+ await p.waitForFunction(()=>document.querySelector('.edu-class-participation strong')?.textContent==="1"&&!document.querySelector('[aria-label="Control privado del listado del curso"]'));
+ await p.waitForFunction(()=>{const r=window.__lastNotebook?.pages?.[0]?.blocks?.find(b=>b.kind==="page-settings")?.classRun;return r?.steps?.[0]?.understanding?.join(",")==="2,1,0"&&r.steps[0].interventions?.[0]?.name==="Estudiante de prueba Alfa"},{timeout:10000});
+
  await p.click('button[aria-label="Cerrar herramientas de clase"]');
  await p.waitForFunction(()=>!document.querySelector('[data-class-right-panel]'));
  await p.click('button[aria-label="Mostrar u ocultar temporizador y participación"]');
  await p.waitForSelector('[data-class-right-panel]');
  console.log('[guided-class-layout] desktop three columns, five functional templates, single timer and participation controls OK');
  assert((await p.$eval('[data-class-stage]',el=>el.textContent)).includes("¿Qué recuerdas de la clase anterior?"));
- await clickText("Editar actividad");
+ await clickText("Editar ticket");
  await p.type('textarea[aria-label="Respuesta preparada"]',"Una ecuación tiene incógnitas.");
  await clickText("Cerrar edición");
  assert(!(await p.$eval('[data-class-stage]',el=>el.textContent)).includes("Una ecuación tiene incógnitas."));
@@ -356,6 +371,9 @@ try{
  assert.equal(persisted.classRun.course,"1° medio A");
  assert.equal(persisted.pages.length,4);
  assert.equal(persisted.classRun.steps.reduce((n,s)=>n+s.minutes,0),45);
+ assert.deepEqual(persisted.classRun.steps[0].understanding,[2,1,0]);
+ assert.equal(persisted.classRun.steps[0].interventions[0].studentId,synthetic);
+
  // A compact viewport keeps the canvas primary; toggling either side panel does not stack content.
  await p.setViewport({width:390,height:844});
  await p.waitForFunction(()=>getComputedStyle(document.querySelector("[data-class-right-panel]")).position==="absolute");
@@ -368,6 +386,17 @@ try{
  await p.click('button[aria-label="Cerrar panel de clase"]');
  await p.waitForFunction(()=>!document.querySelector("[data-class-left-panel]"));
  console.log("[guided-class-layout] mobile drawer and canvas width OK");
+ await p.setViewport({width:1600,height:1200});
+ await p.click('button[aria-label="Mostrar u ocultar panel de clase"]');
+ await p.waitForSelector('[data-class-agenda="true"]');
+ p.once("dialog",dialog=>dialog.accept());
+ await clickText("Finalizar clase");
+ await p.waitForSelector('[aria-label="Resumen de clase finalizada"]');
+ assert((await p.$eval('[aria-label="Resumen de clase finalizada"]',e=>e.textContent)).includes("3 observaciones acumuladas"));
+ await p.waitForFunction(()=>!!window.__lastNotebook?.pages?.[0]?.blocks?.find(b=>b.kind==="page-settings")?.classRun?.finishedAt,{timeout:10000});
+ await p.click('button[aria-label="Cerrar resumen de clase"]');
+ console.log("[guided-class-record] semáforo, roster privado, guardado y resumen final OK");
+
  console.log("[guided-class-browser] saved planning, hidden/revealed answer, separate timer, stage navigation, existing ink tools and autosave OK");
  assert.deepEqual(multiErrors,[]);
  console.log("[whiteboard-multitouch] studio mounted; 40 synthetic contacts, cap, batch undo/redo, cancellation, independent objects/vertices and pinch OK");
