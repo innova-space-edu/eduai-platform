@@ -134,6 +134,26 @@ jobs:
       - name: QR Studio collection tests
         run: npx tsx scripts/test-qr-collections.ts
 
+      - name: EduAI Mobile download, QR and dashboard access
+        run: |
+          node scripts/test-mobile-download-page.mjs
+          node scripts/test-dashboard-app-link.mjs
+          node scripts/test-mobile-download-browser.mjs
+
+      - name: EduAI welcome carousel and login regression
+        run: node scripts/test-login-welcome-browser.mjs
+
+      - name: EduAI Mobile and login visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eduai-mobile-welcome-visual
+          path: |
+            ${{ runner.temp }}/login-welcome-browser
+            ${{ runner.temp }}/mobile-download-browser
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: TypeScript
         run: npx tsc --noEmit
 
