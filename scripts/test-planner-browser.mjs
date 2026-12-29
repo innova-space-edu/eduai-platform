@@ -112,7 +112,7 @@ try{
  }
  const fillResourceForm=async()=>{
   await page.waitForSelector("[data-resource-form]")
-  const fields=await page.$eval("[data-resource-field]",els=>els.map(el=>({key:el.dataset.resourceField,required:el.dataset.required==="true",choice:el.tagName==="SELECT"?el.options[1].value:null})))
+  const fields=await page.evaluate(()=>Array.from(document.querySelectorAll("[data-resource-field]"),el=>({key:el.dataset.resourceField,required:el.dataset.required==="true",choice:el.tagName==="SELECT"?el.options[1].value:null})))
   const values={}
   for(const f of fields){const sel=`[data-resource-field="${f.key}"]`;const value=f.choice||"Ejemplo pedagógico "+f.key;if(f.choice)await page.select(sel,value);else await setInput(sel,value);values[f.key]=value}
   return values
