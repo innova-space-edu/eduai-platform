@@ -295,7 +295,7 @@ try{
  const desktop=await p.evaluate(()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();const a=rect('[data-class-left-panel]'),b=rect('[data-class-canvas-panel]'),c=rect('[data-class-right-panel]');return {left:a.width,canvas:b.width,right:c.width,ordered:a.right<=b.left&&b.right<=c.left,grid:getComputedStyle(document.querySelector('[data-class-grid]')).gridTemplateColumns}});
  assert(desktop.ordered&&desktop.canvas>desktop.left&&desktop.canvas>desktop.right,JSON.stringify(desktop));
  assert.equal(await p.$$eval('[data-class-templates] button',els=>els.length),5);
- assert.equal(await p.$eval('[data-class-timer]',els=>els.length),1);
+ assert.equal(await p.$$eval('[data-class-timer]',els=>els.length),1);
  // Real scrollport must retain a positive viewport and expose the bottom/right edge at large zoom.
  await p.setViewport({width:1280,height:720});
  await p.waitForFunction(()=>{const v=document.querySelector('[data-whiteboard-scroll]');return v&&v.clientHeight>=110&&v.clientWidth>250});
