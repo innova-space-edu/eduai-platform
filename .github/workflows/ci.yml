@@ -140,6 +140,9 @@ jobs:
           node scripts/test-dashboard-app-link.mjs
           node scripts/test-mobile-download-browser.mjs
 
+      - name: Platform guide public-route security regression
+        run: node scripts/test-platform-guide-access.mjs
+
       - name: EduAI welcome carousel and login regression
         run: node scripts/test-login-welcome-browser.mjs
 
