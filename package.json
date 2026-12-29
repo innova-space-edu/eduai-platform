@@ -57,7 +57,7 @@
     "test:training": "node scripts/test-training-contributions.mjs && python training/eduai-local/campaign/test_campaign.py",
     "test:planning-export": "tsx scripts/test-planning-export-layout.ts",
     "test:school-calendar": "tsx scripts/test-chile-school-calendar.ts",
-    "test:whiteboard-smart": "tsx scripts/test-whiteboard-smart-math.ts",
+    "test:whiteboard-smart": "tsx scripts/test-whiteboard-smart-math.ts && tsx scripts/test-whiteboard-class-stats.ts && tsx scripts/test-notebook-curricular-glossary.ts && node --import tsx --test scripts/test-class-resource-preview.mjs scripts/test-whiteboard-class-roster.mjs",
     "test:curriculum:assessment": "node --experimental-strip-types scripts/test-curriculum-assessment.mjs && node --experimental-strip-types scripts/generate-curriculum-assessment.mjs",
     "curriculum:assessment:generate": "node --experimental-strip-types scripts/generate-curriculum-assessment.mjs --write",
     "test:claw-execution": "node --import tsx scripts/test-claw-execution.ts && node --import tsx scripts/test-claw-direct-tools.ts && node --import tsx scripts/test-claw-workflow.ts && node --import tsx scripts/test-claw-image-prompt.ts && node --import tsx scripts/test-claw-document-graphic.ts"

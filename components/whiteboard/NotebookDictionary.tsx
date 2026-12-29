@@ -1,7 +1,7 @@
 import React, { useRef, useState } from "react"
 import { BookOpen, Search, X, ExternalLink } from "lucide-react"
 import { biologyPoints } from "./biology-hotspots"
-import { findConcepts, type Concept } from "./notebook-glossary"
+import { dictionaryLevels, dictionarySubjects, findConcepts, type Concept, type DictionaryLevel } from "./notebook-glossary"
 import type { MathModel } from "./smart-math"
 
 export function NotebookDictionary({ model }: { model?: MathModel }) {
@@ -10,9 +10,12 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
   const [context, setContext] = useState<{ kind: string; points: Concept[] } | null>(null)
   const [query, setQuery] = useState("")
   const [picked, setPicked] = useState("")
+  const [level, setLevel] = useState<DictionaryLevel | "">("")
+  const [subject, setSubject] = useState("")
+  const subjects = React.useMemo(() => dictionarySubjects(level || undefined), [level])
   const results = React.useMemo(
-    () => (context ? findConcepts(context.kind, query, context.points) : []),
-    [context, query],
+    () => (context ? findConcepts(context.kind, query, context.points, { level: level || undefined, subject: subject || undefined }) : []),
+    [context, query, level, subject],
   )
   const current = results.find((t) => t.title === picked) ?? results[0]
   const external = useRef<HTMLAnchorElement>(null)
@@ -26,6 +29,8 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
     const selection = window.getSelection()?.toString().trim() || ""
     setQuery(selection.length < 48 && findConcepts(kind, selection, points).length ? selection : "")
     setPicked("")
+    setLevel("")
+    setSubject("")
     setContext({ kind, points })
     dialog.current?.showModal()
     if (!window.matchMedia("(pointer: coarse)").matches) input.current?.focus()
@@ -94,6 +99,42 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
               }}
             />
           </label>
+          <div className="grid gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <label className="min-w-0 text-xs font-semibold text-slate-600">
+                Nivel
+                <select
+                  aria-label="Filtrar por nivel"
+                  value={level}
+                  onChange={(e) => {
+                    const value = e.target.value as DictionaryLevel | ""
+                    setLevel(value)
+                    setSubject("")
+                    setPicked("")
+                  }}
+                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-xs font-normal text-slate-900"
+                >
+                  <option value="">Todos los niveles</option>
+                  {dictionaryLevels.map(value => <option value={value} key={value}>{value}</option>)}
+                </select>
+              </label>
+              <label className="min-w-0 text-xs font-semibold text-slate-600">
+                Asignatura
+                <select
+                  aria-label="Filtrar por asignatura"
+                  value={subject}
+                  onChange={(e) => { setSubject(e.target.value); setPicked("") }}
+                  className="mt-1 block w-full rounded-lg border border-slate-300 bg-white p-2 text-xs font-normal text-slate-900"
+                >
+                  <option value="">Todas las asignaturas</option>
+                  {subjects.map(value => <option value={value} key={value}>{value}</option>)}
+                </select>
+              </label>
+            </div>
+            <p className="text-xs leading-relaxed text-slate-500">
+              {results.length} {results.length === 1 ? "concepto" : "conceptos"} · Consulta temática orientativa, no una vinculación oficial a OA.
+            </p>
+          </div>
           <div aria-live="polite" className="rounded-xl bg-indigo-50 p-3 leading-relaxed">
             {current ? (
               <>
@@ -105,8 +146,9 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
               </>
             ) : (
               <div className="grid gap-1">
-                <p>No encontramos ese término en el diccionario EduAI.</p>
-                <a
+                <p>No encontramos ese término con los filtros seleccionados.</p>
+                {(level || subject) && <button type="button" className="text-left text-xs font-semibold text-indigo-700 underline" onClick={() => { setLevel(""); setSubject(""); setPicked("") }}>Quitar filtros</button>}
+                {query.trim() && <a
                   ref={external}
                   href={"https://es.wiktionary.org/w/index.php?" + new URLSearchParams({ search: query.trim() })}
                   target="_blank"
@@ -117,12 +159,12 @@ export function NotebookDictionary({ model }: { model?: MathModel }) {
                 >
                   <ExternalLink size={14} className="shrink-0" />
                   <span className="truncate">Buscar «{query.trim()}» en Wikcionario</span>
-                </a>
+                </a>}
               </div>
             )}
           </div>
           {context && results.length > 0 && (
-            <div key={query} className="max-h-[32dvh] min-h-24 overflow-y-auto overscroll-contain">
+            <div key={JSON.stringify([query,level,subject])} className="max-h-[32dvh] min-h-24 overflow-y-auto overscroll-contain">
               {([true, false] as const).map((local) => {
                 const list = results.filter((t) => t.models.includes(context.kind) === local)
                 return list.length ? (
