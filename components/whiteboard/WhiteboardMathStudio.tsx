@@ -86,7 +86,7 @@ type MathItem = Base & {kind:"math";model:MathModel}
 type Item = ShapeItem | GraphItem | Plot3DItem | ImageItem | TextItem | MathItem
 type Block = Item | Settings
 type Page = { id: string; title: string; strokes: Stroke[]; blocks: Block[]; activeBlockId: string | null; canvasHeight: number; createdAt: string; updatedAt: string }
-type Notebook = { localOwnerId?:string; classRun?:ClassRun; labEvents?:LabEvent[]; id: string; title: string; folder: string; pages: Page[]; activePageId: string; createdAt: string; updatedAt: string; cloudSyncedAt?: string | null }
+type Notebook = { localOwnerId?:string;localPending?:boolean; classRun?:ClassRun; labEvents?:LabEvent[]; id: string; title: string; folder: string; pages: Page[]; activePageId: string; createdAt: string; updatedAt: string; cloudSyncedAt?: string | null }
 type Saved = { id: string; title: string; folder: string; pageCount: number; updatedAt: string; source: "cloud" | "local" }
 type Interaction = { mode: "drag" | "resize" | "rotate" | "math-handle" | "vertex"; handle?:string; item: Item; start: Point; page: Page }
 
@@ -175,16 +175,17 @@ function normalizeNotebook(value: any): Notebook | null {
   if (!pages.length && Array.isArray(value.strokes)) { const p = normalizePage({ id: id(), title: "Página 1", strokes: value.strokes, blocks: [] }, 0); if (p) pages = [p] }
   if (!pages.length) return null
   const stored=Array.isArray(value.pages)?value.pages.flatMap((p:any)=>Array.isArray(p?.blocks)?p.blocks.filter((b:any)=>b?.kind==="page-settings"&&Array.isArray(b.labEvents)):[])[0]?.labEvents:undefined
-  return { localOwnerId:typeof value.localOwnerId==="string"?value.localOwnerId:undefined,classRun:classRunFromNotebook(value),labEvents:readEvents(value.labEvents??stored),id: typeof value.id === "string" ? value.id : id(), title: String(value.title || "Mi cuaderno digital"), folder: String(value.folder || "Mis cuadernos"), pages, activePageId: typeof value.activePageId === "string" && pages.some((p) => p.id === value.activePageId) ? value.activePageId : pages[0].id, createdAt: value.createdAt || now(), updatedAt: value.updatedAt || now(), cloudSyncedAt: typeof value.cloudSyncedAt === "string" ? value.cloudSyncedAt : null }
+  return { localOwnerId:typeof value.localOwnerId==="string"?value.localOwnerId:undefined,localPending:value.localPending===true,classRun:classRunFromNotebook(value),labEvents:readEvents(value.labEvents??stored),id: typeof value.id === "string" ? value.id : id(), title: String(value.title || "Mi cuaderno digital"), folder: String(value.folder || "Mis cuadernos"), pages, activePageId: typeof value.activePageId === "string" && pages.some((p) => p.id === value.activePageId) ? value.activePageId : pages[0].id, createdAt: value.createdAt || now(), updatedAt: value.updatedAt || now(), cloudSyncedAt: typeof value.cloudSyncedAt === "string" ? value.cloudSyncedAt : null }
 }
 function wireNotebook(snapshot:Notebook){
- return {...snapshot,classRun:undefined,labEvents:undefined,pages:snapshot.pages.map((page,i)=>i?page:{...page,blocks:page.blocks.map(block=>block.kind==="page-settings"?{...block,labEvents:snapshot.labEvents,classRun:snapshot.classRun}:block)})}
+ return {...snapshot,localPending:undefined,classRun:undefined,labEvents:undefined,pages:snapshot.pages.map((page,i)=>i?page:{...page,blocks:page.blocks.map(block=>block.kind==="page-settings"?{...block,labEvents:snapshot.labEvents,classRun:snapshot.classRun}:block)})}
 }
 function firstLocal(keys: string[]) { for (const key of keys) { const value = localStorage.getItem(key); if (value) return value } return null }
 function localLibrary(): Notebook[] {
   try { const parsed = JSON.parse(localStorage.getItem(LIBRARY) || firstLocal(OLD_LIBRARY) || "[]"); return Array.isArray(parsed) ? parsed.map(normalizeNotebook).filter(Boolean) as Notebook[] : [] } catch { return [] }
 }
 // Archive before replacing the current pointer. Never silently evict old/unsynced notebooks.
+function hasNewerLocal(notebook:Notebook){return localLibrary().some(entry=>entry.id===notebook.id&&entry.localOwnerId===notebook.localOwnerId&&Date.parse(entry.updatedAt)>Date.parse(notebook.updatedAt))}
 function saveLocal(notebook:Notebook,requireArchive=false,makeCurrent=true){
  let archived=false,current=false
  try{
@@ -547,7 +548,7 @@ export default function WhiteboardMathStudio() {
           if(!response.ok)throw Error("No se pudo abrir el cuaderno solicitado.")
           const remote=normalizeNotebook((await response.json()).notebook)
           if(!remote||remote.id!==requested.book)throw Error("Cuaderno incompatible.")
-          restored=local&&local.updatedAt>remote.updatedAt?local:remote
+          restored=local&&(local.localPending||local.updatedAt>remote.updatedAt)?local:remote
         }else restored=local
       }
       if(restored&&(restored.localOwnerId||restored.classRun?.ownerId)&&(restored.localOwnerId||restored.classRun?.ownerId)!==owner){if(requested.book)throw Error("No puedes abrir un cuaderno de otra cuenta.");restored=localLibrary().find(n=>(n.localOwnerId||n.classRun?.ownerId)===owner&&!!owner)||null}
@@ -567,7 +568,7 @@ export default function WhiteboardMathStudio() {
   function saveBeforeNavigation(){
     if(busy()||!hydrated||entryChoice)return false
     const snapshot={...notebook,localOwnerId:notebook.localOwnerId||accountId||undefined,labEvents:mergeLabLog(notebook.id,notebook.labEvents??[])}
-    if(!saveLocal(snapshot,true)){setSaveError("No se pudo conservar el cuaderno en el historial local. Libera espacio o exporta una copia antes de crear otro.");return false}
+    if(hasNewerLocal(snapshot)||!saveLocal(snapshot,true)){setSaveError("No se pudo conservar el cuaderno en el historial local. Libera espacio o exporta una copia antes de crear otro.");return false}
     queueSave(snapshot,0)
     return true
   }
@@ -586,17 +587,19 @@ export default function WhiteboardMathStudio() {
     return ()=>window.removeEventListener("pageshow",restoreLog)
   },[hydrated,notebook.id])
   const [saveError,setSaveError]=useState("")
-  const currentNotebook=useRef(notebook),currentOwner=useRef(accountId),lastAutoNotebook=useRef<Notebook|null>(null),saveReady=useRef(false),localFailed=useRef(false)
+  const currentNotebook=useRef(notebook),currentOwner=useRef(accountId),lastAutoNotebook=useRef<Notebook|null>(null),retriedArchived=useRef(false),saveReady=useRef(false),localFailed=useRef(false)
   currentNotebook.current=notebook;currentOwner.current=accountId
   saveReady.current=hydrated&&!entryChoice
   const autosave=useRef<NotebookAutosave<Notebook>|null>(null)
   if(!autosave.current)autosave.current=new NotebookAutosave(
     async snapshot=>{
+     if(hasNewerLocal(snapshot))throw new NotebookSaveError("Existe una copia local más reciente. Abre el cuaderno guardado antes de volver a sincronizar.",false)
      const response=await fetch("/api/whiteboard/notebooks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({notebook:wireNotebook(snapshot)}),signal:AbortSignal.timeout(30000)})
      const data=await response.json().catch(()=>null)
      if(!response.ok)throw new NotebookSaveError(data?.error||"No se pudo sincronizar el cuaderno.",response.status===408||response.status===429||response.status>=500)
     },
     (snapshot,status,message)=>{
+      if(status==="synced"&&!hasNewerLocal(snapshot))saveLocal({...snapshot,localPending:false,cloudSyncedAt:now()},false,saveReady.current&&currentNotebook.current.id===snapshot.id)
       if(!saveReady.current||currentNotebook.current.id!==snapshot.id)return
       setCloud(status);setSaveError(message)
       if(status==="error")localFailed.current=true
@@ -604,7 +607,8 @@ export default function WhiteboardMathStudio() {
     }
   )
   const queueSave=useCallback((snapshot:Notebook,delay:number)=>{
-    const owned={...snapshot,localOwnerId:snapshot.localOwnerId||currentOwner.current||undefined}
+    const owned={...snapshot,localOwnerId:snapshot.localOwnerId||currentOwner.current||undefined,localPending:true}
+    if(hasNewerLocal(owned)){setSaveError("Hay una copia local más reciente. No se ha reemplazado ni sincronizado.");setCloud("local");return -1}
     const local=saveLocal(owned,false,currentNotebook.current.id===owned.id)
     return autosave.current!.put(owned,local,delay)
   },[])
@@ -613,20 +617,21 @@ export default function WhiteboardMathStudio() {
     lastAutoNotebook.current=notebook
     queueSave({...notebook,localOwnerId:notebook.localOwnerId||accountId||undefined},900)
   },[hydrated,entryChoice,notebook,queueSave,interaction,activeStroke,accountId])
+  useEffect(()=>{if(!hydrated||entryChoice||!accountId||retriedArchived.current)return;retriedArchived.current=true;let delay=3000;for(const pending of localLibrary()){if(pending.id!==notebook.id&&pending.localOwnerId===accountId&&pending.localPending){autosave.current!.put(pending,true,delay);delay+=3000}}},[hydrated,entryChoice,accountId,notebook.id])
   useEffect(()=>{
     const retry=()=>autosave.current?.retryAll()
-    const persist=()=>{if(saveReady.current&&!saveLocal({...currentNotebook.current,localOwnerId:currentNotebook.current.localOwnerId||currentOwner.current||undefined}))localFailed.current=true}
+    const persist=()=>{if(!saveReady.current)return;const snapshot={...currentNotebook.current,localOwnerId:currentNotebook.current.localOwnerId||currentOwner.current||undefined,localPending:autosave.current?.isDirty(currentNotebook.current.id)??currentNotebook.current.localPending};if(hasNewerLocal(snapshot)||!saveLocal(snapshot))localFailed.current=true}
     const warn=(e:BeforeUnloadEvent)=>{persist();if(localFailed.current){e.preventDefault();e.returnValue=""}}
     const hidden=()=>{if(document.visibilityState==="hidden")persist()}
     window.addEventListener("online",retry);window.addEventListener("pagehide",persist);window.addEventListener("beforeunload",warn);document.addEventListener("visibilitychange",hidden)
-    return()=>{window.removeEventListener("online",retry);window.removeEventListener("pagehide",persist);window.removeEventListener("beforeunload",warn);document.removeEventListener("visibilitychange",hidden);autosave.current?.clearTimers()}
+    return()=>{window.removeEventListener("online",retry);window.removeEventListener("pagehide",persist);window.removeEventListener("beforeunload",warn);document.removeEventListener("visibilitychange",hidden);saveReady.current=false;autosave.current?.clearTimers()}
   },[])
   const [journalOpening,setJournalOpening]=useState(false)
   async function openJournal(){return openSavedRoute(journalUrl)}
   async function openSavedRoute(destination:string){
     if(journalOpening||busy()||!hydrated||entryChoice)return
     const snapshot={...notebook,labEvents:mergeLabLog(notebook.id,notebook.labEvents??[]),localOwnerId:notebook.localOwnerId||accountId||undefined}
-    if(!saveLocal(snapshot,true)){setSaveError("No se pudo guardar el cuaderno antes de salir.");return}
+    if(hasNewerLocal(snapshot)||!saveLocal(snapshot,true)){setSaveError("No se pudo guardar el cuaderno antes de salir; puede existir una copia local más reciente.");return}
     setJournalOpening(true)
     const revision=queueSave(snapshot,0)
     try{
@@ -1165,7 +1170,7 @@ export default function WhiteboardMathStudio() {
   const openClassResource=(url:string)=>{const resource=activeStep?.resources.find(r=>r.url===url);if(!resource)return;const safe=safeClassLink(url);if(!safe)return;if(!resolveClassResourcePreview(safe,resource.kind)){window.open(safe,"_blank","noopener,noreferrer");return}setClassDetailsOpen(true);setClassResourcePreview({url,revision:Date.now()});requestAnimationFrame(()=>scrollRef.current?.scrollTo({top:0}));if(window.matchMedia("(max-width:1023px)").matches)setClassAgendaOpen(false)}
   const editClassResource=()=>{if(busy())return;setClassDetailsOpen(true);requestAnimationFrame(()=>scrollRef.current?.scrollTo({top:0}));setClassLocked(false);setClassEditRequest(v=>v+1);if(window.matchMedia("(max-width:1023px)").matches)setClassAgendaOpen(false)}
   const useClassTemplate=(action:"objective"|"question"|"activity"|"summary"|"challenge")=>{if(!activeClass||busy())return;if(action==="objective"){setClassDetailsOpen(true);setClassObjective(v=>!v);return}const kind:StageKind=action==="question"?"pregunta":action==="activity"?"desarrollo":action==="summary"?"cierre":"pregunta";const found=action==="challenge"?activeClass.steps.find(s=>s.title==="Tarea o desafío"):action==="question"?activeClass.steps.find(s=>s.kind==="ticket-entrada"||s.kind==="pregunta"):activeClass.steps.find(s=>s.kind===kind);if(found)selectClassStep(found.id);else addClassStep(kind,action==="challenge"?"Tarea o desafío":undefined)}
-  const exportJson = () => { const {localOwnerId:_,...portable}=notebook;const url=URL.createObjectURL(new Blob([JSON.stringify({format:"eduai-digital-notebook",version:4,notebook:portable},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=`${notebook.title.replace(/\W+/g,"-")||"cuaderno"}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500) }
+  const exportJson = () => { const {localOwnerId:_,localPending:__,...portable}=notebook;const url=URL.createObjectURL(new Blob([JSON.stringify({format:"eduai-digital-notebook",version:4,notebook:portable},null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=`${notebook.title.replace(/\W+/g,"-")||"cuaderno"}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500) }
   const importMaterial = async (file?:File) => { if(!file||busy())return;try{if(file.type.startsWith("image/"))return await uploadImage(file);const data=JSON.parse(await file.text()),restored=normalizeNotebook(data.notebook||data);if(restored){if(restored.classRun)throw Error("Abre las clases guardadas desde su historial.");if(!saveBeforeNavigation())return;setNotebook({...restored,id:id(),localOwnerId:accountId||undefined,title:`${restored.title} (importado)`,updatedAt:now(),cloudSyncedAt:null});setLessonMode(false);setClassLocked(false);return}const imported=normalizePage(data.page||data,notebook.pages.length);if(!imported)throw new Error("Material incompatible.");const p={...imported,id:id(),title:`${imported.title} (importado)`};setNotebook((n)=>({...n,pages:[...n.pages,p],activePageId:p.id,updatedAt:now()}))}catch(e){alert(e instanceof Error?e.message:"No fue posible importar el material.")}finally{if(importRef.current)importRef.current.value=""} }
   const exportPage = async (format:"png"|"pdf") => { const svg=svgRef.current;if(!svg||exporting)return;setExporting(true);try{const copy=svg.cloneNode(true) as SVGSVGElement;copy.querySelectorAll("[data-selection]").forEach((n)=>n.remove());copy.setAttribute("width",String(W));copy.setAttribute("height",String(page.canvasHeight));const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:"image/svg+xml"})),image=new Image();await new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error("No fue posible preparar la página."));image.src=url});const scale=Math.min(2,5000/Math.max(W,page.canvasHeight)),canvas=document.createElement("canvas");canvas.width=W*scale;canvas.height=page.canvasHeight*scale;canvas.getContext("2d")?.drawImage(image,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);if(format==="png"){const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download=`${page.title}.png`;a.click()}else{const{jsPDF}=await import("jspdf"),pw=1000,ph=pw*page.canvasHeight/W,pdf=new jsPDF({orientation:pw>ph?"landscape":"portrait",unit:"px",format:[pw,ph]});pdf.addImage(canvas.toDataURL("image/jpeg",.9),"JPEG",0,0,pw,ph);pdf.save(`${page.title}.pdf`)}}catch(e){alert(e instanceof Error?e.message:"No fue posible exportar la página.")}finally{setExporting(false)} }
 
