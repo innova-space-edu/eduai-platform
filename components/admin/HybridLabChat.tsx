@@ -103,7 +103,7 @@ export default function HybridLabChat(){
       if(!res.ok)throw new Error(data.error||"No se pudo registrar la consulta.");
       if(!data.turn)throw new Error("Consulta no registrada.");
       setTurns(prev=>combine(prev,[data.turn as Turn]));setPrompt("");
-    }catch(e){if(alive.current){setError(e instanceof Error?e.message:"No se pudo enviar.")}}
+    }catch(e){if(alive.current){void refresh().finally(()=>{if(alive.current)setError(e instanceof Error?e.message:"No se pudo enviar.")})}}
     finally{if(alive.current)setSending(false)}
   }
   return <section className="flex min-h-[520px] flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#081526] text-slate-100">
@@ -148,7 +148,7 @@ export default function HybridLabChat(){
               {t.state==="pending"?<p className="flex items-center gap-2 text-sm text-slate-300"><LoaderCircle className="h-4 w-4 animate-spin"/>{temporary?"Esperando conexión con Dell…":"Procesando consulta real…"}</p>:t.state==="failed"?
                 <p className="text-sm text-amber-200">{ERRORS[t.error_code||""]||"Consulta no completada."}</p>:t.reply?
                 <>
-                  <div className="prose prose-invert prose-sm max-w-none break-words"><ReactMarkdown remarkPlugins={[remarkGfm,remarkMath]} rehypePlugins={[rehypeKatex]} skipHtml>{t.reply.text}</ReactMarkdown></div>
+                  <div className="prose prose-invert prose-sm max-w-none break-words"><ReactMarkdown remarkPlugins={[remarkGfm,remarkMath]} rehypePlugins={[rehypeKatex]} skipHtml components={{img:()=>null}}>{t.reply.text}</ReactMarkdown></div>
                   <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/10 pt-2 text-[10px] text-slate-400">
                     <span>{t.reply.version} · {t.reply.policy}</span><span>{t.reply.checkpoint||"Herramienta CPU"}</span><span>{t.reply.route}</span>
                     {t.reply.latencyMs!==null&&<span><Clock3 className="inline h-3 w-3"/> {Math.round(t.reply.latencyMs)} ms</span>}
@@ -170,6 +170,7 @@ export default function HybridLabChat(){
             <button type="submit" disabled={!canSend} className="flex min-h-12 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-extrabold text-slate-950 disabled:opacity-40" aria-label="Enviar pregunta"><Send className="h-4 w-4"/><span className="hidden sm:inline">Enviar</span></button>
           </div>
           {!ready&&<p className="text-xs text-slate-400">El envío se habilita cuando el servicio real y el historial privado estén disponibles.</p>}
+          {ready&&!status?.llmAvailable&&<p className="text-xs text-slate-400">En modo CPU, prueba una pregunta aislada en Nuevo chat; las conversaciones con contexto requieren el LLM certificado.</p>}
         </form>
       </div>
     </div>

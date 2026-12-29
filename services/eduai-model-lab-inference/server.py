@@ -145,6 +145,8 @@ def load_adapter(model_id: str):
 
 def generate(model_id: str, messages: list[dict[str, str]], max_tokens: int) -> dict[str, Any]:
     with _MODEL_LOCK:
+        from hybrid_runtime import release
+        release() # Keep only one LLM resident across old and Hybrid requests.
         import torch
         model, tokenizer, device = load_adapter(model_id)
         # Nano can be a base tokenizer without a chat template. Match the
@@ -301,7 +303,10 @@ async def hybrid_status(request: Request):
 def execute_hybrid_job(identifier, prompt, area, history):
     from hybrid_runtime import generate
     try:
-        result=generate(prompt,area,history)
+        with _MODEL_LOCK:
+            _ACTIVE.clear()
+            gc.collect()
+            result=generate(prompt,area,history)
         with _JOB_LOCK:
             job=_JOBS.get(identifier)
             if job is not None:job.update(state="completed",result=result,updated=time.monotonic())

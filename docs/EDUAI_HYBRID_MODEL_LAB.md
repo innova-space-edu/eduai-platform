@@ -64,9 +64,10 @@ y fija `EDUAI_HYBRID_APPROVED_MANIFEST_SHA256` al SHA exacto de su manifest.json
 - source_base_shards: arreglo de cuatro objetos {bytes,sha256}, tamaños
   5276436216, 5335161512, 5368717440, 3325995712 en orden
 - source_adapter_config_sha256, source_adapter_sha256: hashes anteriores
-- gguf_sha256, gguf_bytes: modelo local model.gguf
+- gguf_sha256, gguf_bytes: modelo local model.gguf (máximo 8 GiB)
+- llama_cpp_python_version: versión instalada y probada, debe coincidir con el runtime
 - tokenizer_files: mapa nombre -> sha256 de archivos locales de tokenizer/
-  (incluye tokenizer.json y tokenizer_config.json)
+  (incluye tokenizer.json y tokenizer_config.json; no se admiten archivos sin hash)
 - evaluation_sha256: SHA256 del informe de diagnóstico revisado
 - runtime_evaluation_reviewed: true, únicamente tras revisión explícita
 

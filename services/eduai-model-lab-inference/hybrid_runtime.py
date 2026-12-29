@@ -2,6 +2,7 @@
 from __future__ import annotations
 import hashlib
 import importlib.util
+import importlib.metadata
 import json
 import os
 from pathlib import Path
@@ -55,15 +56,17 @@ def _configuration():
         if any(not isinstance(s,dict) or s.get("bytes")!=sizes[i] or not HEX.fullmatch(str(s.get("sha256",""))) for i,s in enumerate(shards)):return None
         # The conversion and new runtime must pass a separately reviewed diagnostic before approval.
         if m.get("runtime_evaluation_reviewed") is not True:return None
+        if m.get("llama_cpp_python_version")!=importlib.metadata.version("llama-cpp-python"):return None
         if not HEX.fullmatch(str(m.get("gguf_sha256",""))) or not HEX.fullmatch(str(m.get("evaluation_sha256",""))):return None
         gguf=root/"model.gguf"
-        if not gguf.is_file() or gguf.stat().st_size!=m.get("gguf_bytes"):return None
+        if not gguf.is_file() or gguf.stat().st_size!=m.get("gguf_bytes") or not 0<gguf.stat().st_size<=8*1024**3:return None
         tokenfiles=m.get("tokenizer_files")
         if not isinstance(tokenfiles,dict) or not {"tokenizer.json","tokenizer_config.json"}.issubset(tokenfiles):return None
         if any(not isinstance(k,str) or not re.fullmatch(r"[A-Za-z0-9_.-]+",k) or k in (".","..") or not HEX.fullmatch(str(v)) for k,v in tokenfiles.items()):return None
         if not all((root/"tokenizer"/k).is_file() for k in tokenfiles):return None
+        if {p.name for p in (root/"tokenizer").iterdir()}!=set(tokenfiles):return None
         return root,m,expected
-    except (OSError,ValueError,TypeError,AttributeError):
+    except (OSError,ValueError,TypeError,AttributeError,importlib.metadata.PackageNotFoundError):
         return None
 
 def status():
@@ -113,6 +116,13 @@ def cpu_answer(prompt,area,history):
         "text":text,"latency_ms":round((time.monotonic()-start)*1000),
         "prompt_tokens":0,"completion_tokens":0,"truncated":False}
 
+def release():
+    with LOCK:
+        old=_ACTIVE.pop("model",None)
+        _ACTIVE.clear()
+        if old is not None:old.close()
+
+
 def _load():
     cfg=_configuration()
     if cfg is None:raise HybridUnavailable("LLM_NOT_CERTIFIED")
@@ -122,7 +132,7 @@ def _load():
     fingerprint=(manifest_sha,stat.st_size,stat.st_mtime_ns)
     if _ACTIVE.get("fingerprint")==fingerprint:
         return _ACTIVE["model"],_ACTIVE["tokenizer"],m
-    _ACTIVE.clear()
+    release()
     if _sha(gguf)!=m["gguf_sha256"]:raise HybridUnavailable("ARTIFACT_HASH_MISMATCH")
     folder=root/"tokenizer"
     if any(_sha(folder/k)!=v for k,v in m["tokenizer_files"].items()):
