@@ -2,7 +2,7 @@
 import { useEffect,useState,useRef } from "react";
 import { Download,RefreshCw,LoaderCircle,Clock3,Image as ImageIcon } from "lucide-react";
 
-const API="/api/admin/model-lab-image";
+const API="/api/admin/model-lab-hybrid?engine=image";
 type Mode="raw"|"guided";
 type Grade="C"|"P"|"E";
 type Receipt={success:true;imageUrl:string;originalPrompt:string;submittedPrompt:string;mode:Mode;seed:number;model:string;hosting:string;revisionCertified:false;policy:string;requestedWidth:number;requestedHeight:number;latencyMs:number;sha256:string;bytes:number;createdAt:string;training:false};
