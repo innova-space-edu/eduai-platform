@@ -2,7 +2,6 @@
 // Motor multiproveedor con límites por proveedor, fallback y reutilización persistente.
 
 import { createClient } from "@/lib/supabase/server"
-import { EDUAI_IMAGE_PROVIDER, EDUAI_IMAGE_MODEL, EDUAI_IMAGE_PROMPT_VERSION, buildEduAIImagePrompt, generateEduAIImage } from "@/lib/eduai-image-hybrid"
 import { recordImageProviderFailures, recordAdminIncident } from "@/lib/admin/edu-claw-incidents"
 import { createClient as createAdmin } from "@supabase/supabase-js"
 import { assertAICapabilityAllowed } from "@/lib/ai/access-policy"
@@ -78,7 +77,6 @@ const DEFAULT_PROVIDER_TIMEOUT_MS: Record<ConcreteProviderId, number> = {
   gemini: 10_000,
   together: 10_000,
   huggingface: 10_000,
-  [EDUAI_IMAGE_PROVIDER]: 20_000,
 }
 
 function envNumber(name: string, fallback: number, min: number, max: number): number {
@@ -822,8 +820,6 @@ async function runProvider(
   signal: AbortSignal
 ): Promise<ProviderResult> {
   switch (id) {
-    case EDUAI_IMAGE_PROVIDER:
-      return generateEduAIImage(prompt, width, height, signal)
     case "gemini":
       return tryGemini(prompt, width, height, style, signal)
     case "pollinations":
@@ -907,7 +903,7 @@ export async function POST(req: Request) {
   const width = clamp(Number(body?.width), 256, 1920, 1024)
   const height = clamp(Number(body?.height), 256, 1920, 768)
   const provider = (body?.provider || "auto") as ProviderId
-  const allowProviderFallback = provider === EDUAI_IMAGE_PROVIDER ? false : body?.source === "image-studio-pro" && body?.allowProviderFallback === true
+  const allowProviderFallback = body?.source === "image-studio-pro" && body?.allowProviderFallback === true
   const rawMode = String(body?.mode || "fast").toLowerCase()
   const mode: GenerationMode =
     rawMode === "pro" || rawMode === "quality"
@@ -926,10 +922,6 @@ export async function POST(req: Request) {
   // the existing public-URL bucket, gallery, asset index or reusable cache.
   const privateResult = source === "superagent" && body?.privateResult === true
   const requireStorage = !privateResult && (body?.requireStorage === true || source === "image-studio-pro")
-
-  if (provider === EDUAI_IMAGE_PROVIDER && source !== "manual" && source !== "image-studio-pro") {
-    return Response.json({ success: false, error: "EDUAI Image Hybrid está disponible únicamente por selección explícita en Image Studio." }, { status: 400 })
-  }
 
   if (!prompt) {
     return Response.json({ success: false, error: "Prompt requerido" }, { status: 400 })
@@ -965,7 +957,6 @@ export async function POST(req: Request) {
       textPriority,
       requireStorage,
       ...(privateResult?{privateResult:true}:{}),
-      ...(provider === EDUAI_IMAGE_PROVIDER ? { model: EDUAI_IMAGE_MODEL, promptPolicy: EDUAI_IMAGE_PROMPT_VERSION, hosting: "pollinations" } : {}),
     },
   })
 
@@ -1032,14 +1023,12 @@ export async function POST(req: Request) {
   })
 
   try {
-    const promptWasOptimized = provider === EDUAI_IMAGE_PROVIDER ? false : !customPrompt && shouldOptimizePrompt(mode, customPrompt)
-    const optimizedPrompt = provider === EDUAI_IMAGE_PROVIDER
-      ? buildEduAIImagePrompt(prompt, style, customPrompt)
-      : customPrompt
-        ? customPrompt
-        : promptWasOptimized
-          ? await optimizePrompt(prompt, style, educationalContext)
-          : basicPrompt(prompt, style)
+    const promptWasOptimized = !customPrompt && shouldOptimizePrompt(mode, customPrompt)
+    const optimizedPrompt = customPrompt
+      ? customPrompt
+      : promptWasOptimized
+        ? await optimizePrompt(prompt, style, educationalContext)
+        : basicPrompt(prompt, style)
 
     const baseOrder = provider === "auto" || !allowProviderFallback
       ? providerOrder(provider, mode)
