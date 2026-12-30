@@ -7,7 +7,6 @@ export const EDUAI_VISUAL_PROVIDER_OPTIONS = [
   { id: "together", label: "Together FLUX" },
   { id: "huggingface", label: "Hugging Face" },
   { id: "openrouter", label: "OpenRouter" },
-  { id: "eduai-image-hybrid", label: "EDUAI Image Hybrid · FLUX 4B (experimental)" },
 ] as const;
 
 export type EduAIVisualProvider = typeof EDUAI_VISUAL_PROVIDER_OPTIONS[number]["id"];
@@ -157,7 +156,7 @@ function visibleTextRules(plan: VisualPlan): string {
 
 export function compileForEduAI(plan: VisualPlan, provider: EduAIVisualProvider) {
   const compilerBackend =
-    provider === "pollinations" || provider === "together" || provider === "eduai-image-hybrid"
+    provider === "pollinations" || provider === "together"
       ? "flux"
       : "openai";
   const request = visual.compile(plan.visual_brief, compilerBackend) as {
