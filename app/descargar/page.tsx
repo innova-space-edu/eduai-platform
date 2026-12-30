@@ -15,45 +15,104 @@ export const metadata: Metadata = {
   alternates: { canonical: DOWNLOAD_PAGE_URL },
 }
 
-const RELEASE = {
+type Release = {
+  version: string
+  tag: string
+  date: string
+  size: string
+  sha256: string
+  url: string
+  sizeBytes?: number
+}
+
+// Keep the old official release available during the transition and count its
+// historical downloads even after users are directed to the new release.
+const LEGACY_RELEASE: Release = {
   version: "0.6",
+  tag: "android-v0.6",
   date: "23 de diciembre de 2026",
   size: "116 MB",
   sha256: "536ee8ac1eba0de54fc48bb3a00d2228eee69c3c40a7d76d047070aa5a2d1924",
+  url: "https://github.com/innova-space-edu/eduai-platform/releases/download/android-v0.6/EDUAI-Mobile-v0.6.apk",
+}
+const CURRENT_RELEASE: Release = {
+  version: "0.9",
+  tag: "android-v0.9",
+  date: "30 de diciembre de 2026",
+  size: "116 MB",
+  sizeBytes: 116406511,
+  sha256: "4626d9cb686165eb499d108eed8647ee8bfc0df3974ef103cadca69da028b1f0",
+  url: "https://github.com/innova-space-edu/eduai-platform/releases/download/android-v0.9/EDUAI-Mobile-v0.9.apk",
 }
 
-// Only explicitly configured HTTPS URLs on the official release repository are
-// accepted. Keep the download unavailable until the signed artifact is published.
-const EXPECTED_URL = "https://github.com/innova-space-edu/eduai-platform/releases/download/android-v0.6/EDUAI-Mobile-v0.6.apk"
-const downloadUrl = process.env.NEXT_PUBLIC_EDUAI_ANDROID_DOWNLOAD_URL === EXPECTED_URL ? EXPECTED_URL : null
-
-// Revalidate the public counter on demand, at most every ten minutes.
+// Revalidate publication and public counters on demand, at most every ten minutes.
 export const revalidate = 600
 
-async function getDownloadCount(): Promise<number | null> {
-  if (!downloadUrl) return null
+type ReleaseCheck = {
+  status: "verified" | "missing" | "invalid" | "unavailable"
+  count: number | null
+}
 
+async function checkRelease(candidate: Release): Promise<ReleaseCheck> {
   try {
-    const response = await fetch("https://api.github.com/repos/innova-space-edu/eduai-platform/releases/tags/android-v0.6", {
+    const response = await fetch("https://api.github.com/repos/innova-space-edu/eduai-platform/releases/tags/" + candidate.tag, {
       headers: { Accept: "application/vnd.github+json" },
       next: { revalidate: 600 },
       signal: AbortSignal.timeout(3500),
     })
-    if (!response.ok) return null
+    if (response.status === 404) return { status: "missing", count: null }
+    if (!response.ok) return { status: "unavailable", count: null }
 
     const release = await response.json() as {
       tag_name?: unknown
       draft?: unknown
-      assets?: Array<{ browser_download_url?: unknown; state?: unknown; download_count?: unknown }>
+      assets?: Array<{ browser_download_url?: unknown; state?: unknown; size?: unknown; digest?: unknown; download_count?: unknown }>
     }
-    if (release.tag_name !== "android-v0.6" || release.draft !== false || !Array.isArray(release.assets)) return null
-    const asset = release.assets.find((item) => item?.browser_download_url === EXPECTED_URL && item.state === "uploaded")
-    const count = asset?.download_count
-    return typeof count === "number" && Number.isSafeInteger(count) && count >= 0 ? count : null
+    if (release.tag_name !== candidate.tag || release.draft !== false || !Array.isArray(release.assets)) {
+      return { status: "invalid", count: null }
+    }
+    const matches = release.assets.filter(item => item?.browser_download_url === candidate.url && item.state === "uploaded")
+    if (matches.length !== 1) return { status: "invalid", count: null }
+    const asset = matches[0]
+    // A reported v0.9 asset must match the reviewed signed APK.
+    if (candidate.sizeBytes !== undefined &&
+        (asset.size !== candidate.sizeBytes || asset.digest !== "sha256:" + candidate.sha256)) {
+      return { status: "invalid", count: null }
+    }
+    const count = asset.download_count
+    return {
+      status: "verified",
+      count: typeof count === "number" && Number.isSafeInteger(count) && count >= 0 ? count : null,
+    }
   } catch {
-    // A temporary GitHub outage must not interrupt the page or its download link.
-    return null
+    return { status: "unavailable", count: null }
   }
+}
+
+async function getDownloadState() {
+  const configuredUrl = process.env.NEXT_PUBLIC_EDUAI_ANDROID_DOWNLOAD_URL
+  // Only these exact HTTPS URLs from the official repository are trusted. The
+  // previous configuration remains valid so there is no deployment/env race.
+  if (configuredUrl !== LEGACY_RELEASE.url && configuredUrl !== CURRENT_RELEASE.url) {
+    return { release: LEGACY_RELEASE, downloadUrl: null, downloadCount: null }
+  }
+  const [legacy, current] = await Promise.all([checkRelease(LEGACY_RELEASE), checkRelease(CURRENT_RELEASE)])
+  // An explicit v0.9 setting, made after publication, preserves its link during
+  // temporary API outages; a definite missing/invalid asset always falls back.
+  const release = current.status === "verified" ||
+    (configuredUrl === CURRENT_RELEASE.url && current.status === "unavailable")
+    ? CURRENT_RELEASE : LEGACY_RELEASE
+
+  let downloadCount: number | null = null
+  if (legacy.count !== null && current.count !== null) {
+    const total = legacy.count + current.count
+    if (Number.isSafeInteger(total)) downloadCount = total
+  } else if (legacy.count !== null && current.status === "missing" && configuredUrl === LEGACY_RELEASE.url) {
+    // Before publication there are no downloads of v0.9 yet. On any transient
+    // failure or invalid count, show unavailable instead of a misleading subtotal.
+    downloadCount = legacy.count
+  }
+  return { release, downloadUrl: release.url, downloadCount }
 }
 
 const features = [
@@ -69,7 +128,7 @@ const steps = [
 ]
 
 export default async function DownloadPage() {
-  const downloadCount = await getDownloadCount()
+  const { release: RELEASE, downloadUrl, downloadCount } = await getDownloadState()
 
   return (
     <main className="min-h-screen bg-app text-main">
@@ -157,7 +216,7 @@ export default async function DownloadPage() {
                   <p className="mt-0.5 text-3xl font-bold tabular-nums tracking-tight text-main">
                     {downloadCount === null ? <span aria-label="Conteo temporalmente no disponible">—</span> : new Intl.NumberFormat("es-CL").format(downloadCount)}
                   </p>
-                  <p className="mt-1 text-xs text-muted2">v{RELEASE.version} beta · {downloadCount === null ? "Consulta no disponible" : "Fuente: GitHub Releases"}</p>
+                  <p className="mt-1 text-xs text-muted2">v{RELEASE.version} beta · {downloadCount === null ? "Consulta no disponible" : "Total histórico: GitHub Releases"}</p>
                 </div>
               </aside>
             </div>
@@ -212,6 +271,12 @@ export default async function DownloadPage() {
             </div>
             <span className="rounded-full bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-800 dark:text-amber-300">Prueba pública</span>
           </div>
+          {RELEASE.version === CURRENT_RELEASE.version && (
+            <div className="mt-4 rounded-xl border border-blue-500/20 bg-blue-500/5 p-3 text-sm leading-relaxed text-sub">
+              <p className="font-semibold text-main">Novedades de v0.9</p>
+              <p className="mt-1">Corrige la descarga de PDF del Planificador en Android, verificada en un Motorola Moto G30. Si tienes la v0.6 oficial, instala esta actualización encima de la app, sin desinstalarla.</p>
+            </div>
+          )}
           <p className="mt-4 text-sm leading-relaxed text-muted2">Es una compilación de prueba, no una publicación de Google Play. Descárgala únicamente desde EduAI. Puede requerir una instalación nueva cuando se publique una versión con firma de distribución definitiva.</p>
           <details className="mt-4 rounded-xl border border-medium p-3">
             <summary className="cursor-pointer text-sm font-semibold text-sub">Verificar integridad del APK (SHA-256)</summary>
