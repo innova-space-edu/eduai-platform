@@ -4,6 +4,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
+import styles from "@/app/admin/model-lab/model-lab.module.css";
 import { Bot, Clock3, Download, FlaskConical, History, LoaderCircle, Plus, RefreshCw, Send, WifiOff } from "lucide-react";
 import ImageHybridLab from "./ImageHybridLab";
 import type { HybridReply, HybridStatus, HybridArea } from "@/lib/ai/model-lab/private-gateway";
@@ -107,8 +109,8 @@ function TextHybridLabChat(){
     }catch(e){if(alive.current){void refresh().finally(()=>{if(alive.current)setError(e instanceof Error?e.message:"No se pudo enviar.")})}}
     finally{if(alive.current)setSending(false)}
   }
-  return <section className="flex min-h-[520px] flex-col overflow-hidden rounded-[22px] border border-white/10 bg-[#081526] text-slate-100">
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+  return <section className={styles.labTextPanel + " flex min-w-0 flex-col rounded-[22px] border border-white/10 bg-[#081526] text-slate-100"}>
+    <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
       <div className="flex items-center gap-3"><span className="rounded-xl bg-cyan-400/10 p-2.5 text-cyan-300"><FlaskConical className="h-5 w-5"/></span>
         <div><h2 className="text-lg font-extrabold">EDUAI Hybrid</h2><p className="text-xs text-slate-400">D33.2 · P6 · Laboratorio experimental privado</p></div></div>
       <div className="flex items-center gap-2">
@@ -119,12 +121,12 @@ function TextHybridLabChat(){
         </span>
       </div>
     </header>
-    <div className={"text-xs leading-5 px-4 py-2 border-b border-white/10 "+(status?.llmAvailable?"text-slate-300":"text-amber-200")}>
+    <div className={"shrink-0 text-xs leading-5 px-4 py-2 border-b border-white/10 "+(status?.llmAvailable?"text-slate-300":"text-amber-200")}>
       {status?.reason||"Candidato experimental; la calidad del chat y del artefacto cuantizado debe verificarse de forma independiente."}
       {" "}Las conversaciones se guardan exclusivamente en tu historial privado; no se incorporan a entrenamiento automáticamente.
     </div>
-    <div className="grid min-h-0 flex-1 lg:grid-cols-[250px_minmax(0,1fr)]">
-      <aside className={(showHistory?"block":"hidden")+" border-b border-white/10 bg-[#0a1728] p-3 lg:block lg:border-b-0 lg:border-r"}>
+    <div className={styles.labChatGrid + " grid min-h-0 flex-1 lg:grid-cols-[250px_minmax(0,1fr)]"}>
+      <aside className={styles.labHistory + " " + (showHistory?"block":"hidden")+" min-h-0 border-b border-white/10 bg-[#0a1728] p-3 lg:block lg:border-b-0 lg:border-r"}>
         <button type="button" onClick={createChat} className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 py-2.5 text-sm font-extrabold text-slate-950"><Plus className="h-4 w-4"/>Nuevo chat</button>
         <div className="mt-4 mb-2 flex items-center justify-between text-xs font-bold text-slate-400"><span>HISTORIAL</span><History className="h-4 w-4"/></div>
         <div className="max-h-72 space-y-1 overflow-y-auto lg:max-h-[400px]">
@@ -137,8 +139,8 @@ function TextHybridLabChat(){
         <button type="button" disabled={!current.length} onClick={()=>exportHistory(current)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-2 py-2 text-xs disabled:opacity-40"><Download className="h-4 w-4"/>Exportar chat visible</button>
       </aside>
       <div className="flex min-h-0 min-w-0 flex-col">
-        <div ref={scroll} className="min-h-[300px] max-h-[52dvh] flex-1 space-y-5 overflow-y-auto px-4 py-5 sm:px-6" aria-live="polite">
-          {!current.length&&<div className="mx-auto flex min-h-[220px] max-w-md flex-col items-center justify-center text-center">
+        <div ref={scroll} className={styles.labMessages + " min-h-0 min-w-0 flex-1 space-y-5 px-4 py-5 sm:px-6"} aria-live="polite">
+          {!current.length&&<div className="mx-auto flex min-h-[100px] max-w-md flex-col items-center justify-center text-center">
             <span className="mb-4 rounded-2xl bg-cyan-400/10 p-4 text-cyan-200"><Bot className="h-9 w-9"/></span>
             <h3 className="text-lg font-bold">Prueba EDUAI Hybrid</h3><p className="mt-2 text-sm leading-6 text-slate-400">Escribe una pregunta educativa, observa las respuestas reales y vuelve al historial para analizar sus aciertos y errores. No hay respuestas simuladas.</p>
           </div>}
@@ -149,7 +151,7 @@ function TextHybridLabChat(){
               {t.state==="pending"?<p className="flex items-center gap-2 text-sm text-slate-300"><LoaderCircle className="h-4 w-4 animate-spin"/>{temporary?"Esperando conexión con Dell…":"Procesando consulta real…"}</p>:t.state==="failed"?
                 <p className="text-sm text-amber-200">{ERRORS[t.error_code||""]||"Consulta no completada."}</p>:t.reply?
                 <>
-                  <div className="prose prose-invert prose-sm max-w-none break-words"><ReactMarkdown remarkPlugins={[remarkGfm,remarkMath]} rehypePlugins={[rehypeKatex]} skipHtml components={{img:()=>null}}>{t.reply.text}</ReactMarkdown></div>
+                  <div className={styles.labReply + " prose prose-invert prose-sm max-w-none break-words"}><ReactMarkdown remarkPlugins={[remarkGfm,remarkMath]} rehypePlugins={[rehypeKatex]} skipHtml components={{img:()=>null}}>{t.reply.text}</ReactMarkdown></div>
                   <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/10 pt-2 text-[10px] text-slate-400">
                     <span>{t.reply.version} · {t.reply.policy}</span><span>{t.reply.checkpoint||"Herramienta CPU"}</span><span>{t.reply.route}</span>
                     {t.reply.latencyMs!==null&&<span><Clock3 className="inline h-3 w-3"/> {Math.round(t.reply.latencyMs)} ms</span>}
@@ -160,14 +162,14 @@ function TextHybridLabChat(){
             </div>
           </article>)}
         </div>
-        <form onSubmit={e=>{e.preventDefault();void send()}} className="mt-auto space-y-2 border-t border-white/10 bg-[#0a1728] p-3 sm:p-4">
+        <form onSubmit={e=>{e.preventDefault();void send()}} className="mt-auto shrink-0 space-y-2 border-t border-white/10 bg-[#0a1728] p-3 sm:p-4">
           {error&&<p role="alert" className="rounded-lg bg-amber-400/10 px-3 py-2 text-xs text-amber-200">{error}</p>}
           <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
             <label className="flex items-center gap-2">Área <select value={area} onChange={e=>setArea(e.target.value as HybridArea)} className="rounded-lg border border-white/10 bg-slate-900 p-1.5 text-slate-100">{AREAS.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
             <span>{prompt.length}/2500</span>
           </div>
           <div className="flex items-end gap-2">
-            <textarea aria-label="Tu pregunta" value={prompt} onChange={e=>setPrompt(e.target.value)} maxLength={2500} rows={2} placeholder="Escribe tu pregunta…" className="min-w-0 flex-1 resize-y rounded-xl border border-white/15 bg-[#071221] p-3 text-sm placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"/>
+            <textarea aria-label="Tu pregunta" value={prompt} onChange={e=>setPrompt(e.target.value)} maxLength={2500} rows={2} placeholder="Escribe tu pregunta…" className="min-w-0 max-h-[20dvh] flex-1 resize-y rounded-xl border border-white/15 bg-[#071221] p-3 text-sm placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"/>
             <button type="submit" disabled={!canSend} className="flex min-h-12 items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-extrabold text-slate-950 disabled:opacity-40" aria-label="Enviar pregunta"><Send className="h-4 w-4"/><span className="hidden sm:inline">Enviar</span></button>
           </div>
           {!ready&&<p className="text-xs text-slate-400">El envío se habilita cuando el servicio real y el historial privado estén disponibles.</p>}
@@ -182,12 +184,12 @@ function TextHybridLabChat(){
 export default function HybridLabChat(){
   const [active,setActive]=useState<"text"|"image">("text");
   const [imageOpened,setImageOpened]=useState(false);
-  return <div className="min-w-0 space-y-3">
-    <div className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-[#0a1728] p-2" role="group" aria-label="Modelos experimentales">
+  return <div className={styles.labHybrid + " min-w-0"}>
+    <div className="flex shrink-0 flex-wrap gap-2 rounded-xl border border-white/10 bg-[#0a1728] p-2" role="group" aria-label="Modelos experimentales">
       <button type="button" aria-pressed={active==="text"} onClick={()=>setActive("text")} className={"rounded-lg px-4 py-2 text-sm font-bold "+(active==="text"?"bg-cyan-400/15 text-cyan-200":"text-slate-400")}>EDUAI Hybrid · Texto</button>
       <button type="button" aria-pressed={active==="image"} onClick={()=>{setImageOpened(true);setActive("image")}} className={"rounded-lg px-4 py-2 text-sm font-bold "+(active==="image"?"bg-violet-400/15 text-violet-200":"text-slate-400")}>EDUAI Image Hybrid</button>
     </div>
-    <div hidden={active!=="text"}><TextHybridLabChat/></div>
-    {imageOpened&&<div hidden={active!=="image"}><ImageHybridLab/></div>}
+    <div className={styles.labMode} hidden={active!=="text"}><TextHybridLabChat/></div>
+    {imageOpened&&<div className={styles.labMode + " " + styles.labImageMode} hidden={active!=="image"}><ImageHybridLab/></div>}
   </div>
 }
