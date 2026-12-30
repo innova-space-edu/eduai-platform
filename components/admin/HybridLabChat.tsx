@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { Bot, Clock3, Download, FlaskConical, History, LoaderCircle, Plus, RefreshCw, Send, WifiOff } from "lucide-react";
+import ImageHybridLab from "./ImageHybridLab";
 import type { HybridReply, HybridStatus, HybridArea } from "@/lib/ai/model-lab/private-gateway";
 
 const API="/api/admin/model-lab-hybrid";
@@ -27,7 +28,7 @@ function exportHistory(turns:Turn[]){
   const url=URL.createObjectURL(new Blob([JSON.stringify({experiment:"EDUAI Hybrid D33.2 P6",conversations:turns},null,2)],{type:"application/json"}));
   const a=document.createElement("a");a.href=url;a.download="eduai-hybrid-historial-visible.json";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export default function HybridLabChat(){
+function TextHybridLabChat(){
   const [turns,setTurns]=useState<Turn[]>([]);
   const [conversation,setConversation]=useState("");
   const [prompt,setPrompt]=useState("");
@@ -175,4 +176,18 @@ export default function HybridLabChat(){
       </div>
     </div>
   </section>
+}
+
+/** Both experimental engines share the existing administrator laboratory. */
+export default function HybridLabChat(){
+  const [active,setActive]=useState<"text"|"image">("text");
+  const [imageOpened,setImageOpened]=useState(false);
+  return <div className="min-w-0 space-y-3">
+    <div className="flex flex-wrap gap-2 rounded-xl border border-white/10 bg-[#0a1728] p-2" role="group" aria-label="Modelos experimentales">
+      <button type="button" aria-pressed={active==="text"} onClick={()=>setActive("text")} className={"rounded-lg px-4 py-2 text-sm font-bold "+(active==="text"?"bg-cyan-400/15 text-cyan-200":"text-slate-400")}>EDUAI Hybrid · Texto</button>
+      <button type="button" aria-pressed={active==="image"} onClick={()=>{setImageOpened(true);setActive("image")}} className={"rounded-lg px-4 py-2 text-sm font-bold "+(active==="image"?"bg-violet-400/15 text-violet-200":"text-slate-400")}>EDUAI Image Hybrid</button>
+    </div>
+    <div hidden={active!=="text"}><TextHybridLabChat/></div>
+    {imageOpened&&<div hidden={active!=="image"}><ImageHybridLab/></div>}
+  </div>
 }
