@@ -1,10 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
 import Link from "next/link"
-import { Mail, Lock, Eye, EyeOff, AlertCircle } from "lucide-react"
+import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowLeft } from "lucide-react"
 import EduAIBrand from "@/components/branding/EduAIBrand"
 import LoginWelcomeCarousel from "@/components/auth/LoginWelcomeCarousel"
 // EDUAI_ANIMATED_BRAND_V1
@@ -18,7 +18,53 @@ export default function LoginPage() {
   const [showPass, setShowPass]           = useState(false)
   const [error, setError]                 = useState("")
   const [loading, setLoading]             = useState(false)
+  const [mobileLoginOpen, setMobileLoginOpen] = useState(false)
+  const previousMobileView = useRef(false)
+  const openedFromWelcome = useRef(false)
   const router = useRouter()
+
+  // Keep one form for both layouts. The hash also preserves direct links and device Back.
+  useEffect(() => {
+    const syncMobileView = () => {
+      setMobileLoginOpen(window.location.hash === "#iniciar-sesion")
+    }
+    if (window.location.hash === "#iniciar-sesion") syncMobileView()
+    window.addEventListener("popstate", syncMobileView)
+    window.addEventListener("hashchange", syncMobileView)
+    return () => {
+      window.removeEventListener("popstate", syncMobileView)
+      window.removeEventListener("hashchange", syncMobileView)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (previousMobileView.current === mobileLoginOpen) return
+    previousMobileView.current = mobileLoginOpen
+    if (!window.matchMedia("(max-width: 1023px)").matches) return
+    const target = document.getElementById(mobileLoginOpen ? "login-heading" : "mobile-enter-login")
+    target?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }, [mobileLoginOpen])
+
+  function openMobileLogin() {
+    if (window.location.hash !== "#iniciar-sesion") {
+      window.history.pushState(window.history.state, "", "#iniciar-sesion")
+      openedFromWelcome.current = true
+    }
+    setMobileLoginOpen(true)
+  }
+
+  function closeMobileLogin() {
+    if (openedFromWelcome.current && window.location.hash === "#iniciar-sesion") {
+      window.history.back()
+      return
+    }
+    // A direct deep link has no guaranteed welcome entry in the browser history.
+    if (window.location.hash === "#iniciar-sesion") {
+      window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search)
+    }
+    setMobileLoginOpen(false)
+  }
 
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault()
@@ -75,11 +121,16 @@ export default function LoginPage() {
       <div className="absolute bottom-1/4 left-1/3 w-[400px] h-[400px] rounded-full pointer-events-none"
         style={{ background: "radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%)" }} />
 
-      <div className="relative z-10 grid w-full max-w-6xl grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-8">
-        <div className="min-w-0">
-          <LoginWelcomeCarousel />
+      <div className="relative z-10 grid w-full max-w-md grid-cols-1 items-center gap-5 lg:max-w-6xl lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-8">
+        <div id="login-welcome" className={mobileLoginOpen ? "hidden min-w-0 lg:block" : "min-w-0"}>
+          <LoginWelcomeCarousel onEnter={openMobileLogin} />
+          <LegalFooter compact className="lg:hidden" />
         </div>
-        <div id="iniciar-sesion" className="min-w-0 scroll-mt-4">
+        <div id="iniciar-sesion" className={mobileLoginOpen ? "min-w-0 scroll-mt-4" : "hidden min-w-0 scroll-mt-4 lg:block"}>
+          <button type="button" onClick={closeMobileLogin} disabled={loading} aria-controls="login-welcome"
+            className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-medium bg-card-theme px-3 py-2 text-sm font-semibold text-main transition-colors hover:border-blue-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:opacity-50 lg:hidden">
+            <ArrowLeft size={17} aria-hidden="true" /> Volver a bienvenida
+          </button>
           <div className="mb-4 text-center">
             <EduAIBrand
               className="w-full"
@@ -97,7 +148,7 @@ export default function LoginPage() {
             borderColor: "var(--border-soft)",
             boxShadow: "var(--shadow-lg)",
           }}>
-          <h2 className="text-xl font-bold text-main mb-6">Iniciar sesión</h2>
+          <h2 id="login-heading" tabIndex={-1} className="text-xl font-bold text-main mb-6">Iniciar sesión</h2>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
