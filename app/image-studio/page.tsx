@@ -37,7 +37,6 @@ const PROVIDERS = [
   { id: "together",     label: "⚡ Together FLUX"      },
   { id: "huggingface",  label: "🤗 Hugging Face"       },
   { id: "openrouter",   label: "🔑 OpenRouter"         },
-  { id: "eduai-image-hybrid", label: "✧ EDUAI Image Hybrid · FLUX 4B (experimental)" },
 ]
 
 const MODES = [
@@ -682,7 +681,6 @@ export default function ImageStudioPage() {
                     </button>
                   ))}
                 </div>
-                {provider === "eduai-image-hybrid" && <p className="mt-2 text-[11px] text-muted2">FLUX.2 Klein 4B alojado en Pollinations, con guía EDUAI experimental. Usa la cuota de ese proveedor; no se cambia a otro modelo si falla. Aún no ejecutado en Dell.</p>}
               </div>
             </div>
 
