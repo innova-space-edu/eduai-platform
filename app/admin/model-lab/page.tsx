@@ -17,9 +17,9 @@ function getBuildFingerprint() {
 export default function AdminModelLabPage() {
   const build = getBuildFingerprint();
   return (
-    <main className={styles.darkLab + " flex min-h-[100dvh] flex-col px-3 py-3 text-white sm:px-5 lg:h-[calc(100dvh-4rem)] lg:min-h-0 lg:overflow-hidden"}>
+    <main className={styles.darkLab + " " + styles.labViewport + " flex min-h-[100dvh] flex-col px-3 py-3 text-white sm:px-5"}>
       <LiteRTPrewarm />
-      <div className="mx-auto flex min-h-0 w-full max-w-[1680px] flex-1 flex-col gap-3">
+      <div className="mx-auto flex min-h-0 w-full flex-1 flex-col gap-3">
         <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-[22px] border border-white/10 bg-[#081224] px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <div className="mb-1 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
@@ -39,7 +39,7 @@ export default function AdminModelLabPage() {
             </Link>
           </div>
         </header>
-        <div className="flex h-[calc(100dvh-13rem)] min-h-[440px] min-w-0 flex-col lg:h-auto lg:min-h-0 lg:flex-1">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
           <ModelLabWorkspace />
         </div>
       </div>

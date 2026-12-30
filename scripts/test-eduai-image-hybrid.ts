@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { buildEduAIImagePrompt, generateEduAIImage, EDUAI_IMAGE_MODEL } from "../lib/eduai-image-hybrid"
+import { buildEduAIImagePrompt, generateEduAIImage, generateOpenRouterEduAIImage, EDUAI_IMAGE_MODEL, EDUAI_IMAGE_FREE_MODEL } from "../lib/eduai-image-hybrid"
 
 async function main() {
   const original = 'Dos botas amarillas a la izquierda. Texto exacto "LEE CADA DÍA".'
@@ -45,12 +45,33 @@ async function main() {
   const none=await generateEduAIImage(guide,1024,576,canceled.signal,"fixture",mock)
   assert.equal(none.imageBase64,null)
   assert.equal(calls,1)
+  const authFail=await generateEduAIImage(guide,768,768,signal,"fixture",async()=>new Response("rejected",{status:401}),17)
+  assert.equal(authFail.providerStatus,401)
+  assert.ok(authFail.error?.includes("credencial"))
+  let openCalls=0
+  const mockOpen:typeof fetch=async(url,options)=>{openCalls++;assert.equal(url,"https://openrouter.ai/api/v1/images");const b=JSON.parse(String(options?.body));assert.equal(b.model,EDUAI_IMAGE_FREE_MODEL);assert.equal(b.seed,17);assert.equal(b.size,"768x768");assert.equal(b.provider.allow_fallbacks,false);assert.equal(b.provider.max_price.image,0);return Response.json({model:EDUAI_IMAGE_FREE_MODEL,data:[{b64_json:png}],usage:{cost:0}})}
+  const free=await generateOpenRouterEduAIImage(guide,17,"openrouter-free",false,signal,["fixture"],mockOpen)
+  assert.equal(free.imageBase64,"data:image/png;base64,"+png)
+  assert.equal(free.costUsd,0)
+  const noPaid=await generateOpenRouterEduAIImage(guide,17,"openrouter-paid",false,signal,["fixture"],mockOpen)
+  assert.equal(noPaid.imageBase64,null);assert.equal(openCalls,1)
+  const missingFree=await generateOpenRouterEduAIImage(guide,17,"openrouter-free",false,signal,["fixture"],async()=>{openCalls++;return new Response("no endpoint",{status:404})})
+  assert.equal(missingFree.imageBase64,null);assert.equal(openCalls,2);assert.ok(missingFree.error?.includes("Ninguna ruta de pago"))
+  const paid=await generateOpenRouterEduAIImage(guide,17,"openrouter-paid",true,signal,["fixture"],async(url,opt)=>{openCalls++;const b=JSON.parse(String(opt?.body));assert.equal(b.model,EDUAI_IMAGE_MODEL);assert.equal(b.provider.only[0],"black-forest-labs");assert.equal(b.provider.allow_fallbacks,false);assert.equal(b.provider.max_price.image,0.014);return Response.json({model:EDUAI_IMAGE_MODEL,data:[{b64_json:png}],usage:{cost:0.014}})})
+  assert.equal(paid.costUsd,0.014);assert.equal(openCalls,3)
+  const retryAuth=await generateOpenRouterEduAIImage(guide,17,"openrouter-free",false,signal,["bad","good"],async(url,opt)=>{const headers=opt?.headers as Record<string,string>;return headers.Authorization.endsWith("bad")?new Response("invalid",{status:401}):Response.json({model:EDUAI_IMAGE_FREE_MODEL,data:[{b64_json:png}]})})
+  assert.ok(retryAuth.imageBase64)
+  let forbiddenCalls=0
+  const forbidden=await generateOpenRouterEduAIImage(guide,17,"openrouter-free",false,signal,["bad","good"],async()=>{forbiddenCalls++;return new Response("forbidden",{status:403})})
+  assert.equal(forbidden.imageBase64,null);assert.equal(forbiddenCalls,1)
   const route=readFileSync("lib/ai/model-lab/image-lab-handler.ts","utf8")
   assert.ok(route.includes('auth.auth.getUser()'))
   assert.ok(route.includes('from("admin_emails")'))
   assert.ok(route.includes('assertAICapabilityAllowed'))
   assert.ok(route.includes('legalOrigin(req)'))
   assert.ok(route.includes('generateEduAIImage(submittedPrompt,768,768'))
+  assert.ok(route.includes('host==="openrouter-paid"&&!confirmPaid'))
+  assert.ok(readFileSync('components/admin/ImageHybridLab.tsx','utf8').includes('Autorizo esta única generación'))
   assert.ok(route.includes('Cache-Control":"private, no-store'))
   assert.ok(!readFileSync("app/api/agents/imagenes/route.ts","utf8").includes("eduai-image-hybrid"))
   assert.ok(!readFileSync("app/image-studio/page.tsx","utf8").includes("eduai-image-hybrid"))

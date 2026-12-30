@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { assertAICapabilityAllowed } from "@/lib/ai/access-policy"
 import { createHash } from "node:crypto"
-import { buildEduAIImagePrompt, generateEduAIImage, EDUAI_IMAGE_MODEL, EDUAI_IMAGE_PROMPT_VERSION } from "@/lib/eduai-image-hybrid"
+import { buildEduAIImagePrompt, generateEduAIImage, generateOpenRouterEduAIImage, EDUAI_IMAGE_MODEL, EDUAI_IMAGE_PROMPT_VERSION, IMAGE_LAB_HOSTS } from "@/lib/eduai-image-hybrid"
+import { getOpenRouterKeys } from "@/lib/image-config"
 
 const HEADERS = {"Cache-Control":"private, no-store, max-age=0","X-Content-Type-Options":"nosniff"}
 const response = (data: unknown,status=200) => NextResponse.json(data,{status,headers:HEADERS})
@@ -26,7 +27,8 @@ function legalOrigin(req: NextRequest) {
 }
 export async function getImageLab(){
   if(!await administrator()) return response({error:"Acceso solo para administración."},403)
-  return response({configured:Boolean(process.env.POLLINATIONS_API_KEY?.trim()),model:EDUAI_IMAGE_MODEL,hosting:"Pollinations",revisionCertified:false,policy:EDUAI_IMAGE_PROMPT_VERSION})
+  const pollinations=Boolean(process.env.POLLINATIONS_API_KEY?.trim()), openrouter=getOpenRouterKeys().length>0;
+  return response({configured:pollinations||openrouter,hosts:{"pollinations":pollinations,"openrouter-free":openrouter,"openrouter-paid":openrouter},model:EDUAI_IMAGE_MODEL,revisionCertified:false,policy:EDUAI_IMAGE_PROMPT_VERSION})
 }
 export async function postImageLab(req:NextRequest){
   const admin=await administrator()
@@ -45,9 +47,13 @@ export async function postImageLab(req:NextRequest){
   const prompt=typeof data.prompt==="string"?data.prompt.trim():""
   const mode=data.mode
   const seed=data.seed
+  const host=data.host
+  const confirmPaid=data.confirmPaid===true
   if(!prompt || prompt.length>2500 || (mode!=="raw"&&mode!=="guided") ||
-     typeof seed!=="number" || !Number.isSafeInteger(seed) || seed<0 || seed>2147483647)
-    return response({error:"Prompt, modo o semilla inválidos."},400)
+     typeof seed!=="number" || !Number.isSafeInteger(seed) || seed<0 || seed>2147483647 ||
+     typeof host!=="string" || !(IMAGE_LAB_HOSTS as readonly string[]).includes(host))
+    return response({error:"Prompt, modo, proveedor o semilla inválidos."},400)
+  if(host==="openrouter-paid"&&!confirmPaid)return response({error:"Confirma el coste de la prueba individual."},400)
   // A fixed model, resolution and one output keep measurements comparable.
   // No gallery, cache, external attachment, additional AI call or fallback.
   const submittedPrompt=mode==="guided"?buildEduAIImagePrompt(prompt,"as explicitly requested"):prompt
@@ -55,13 +61,15 @@ export async function postImageLab(req:NextRequest){
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),24_000)
   try {
-    const result=await generateEduAIImage(submittedPrompt,768,768,controller.signal,undefined,undefined,seed)
+    const result=host==="pollinations"
+      ? await generateEduAIImage(submittedPrompt,768,768,controller.signal,undefined,undefined,seed)
+      : await generateOpenRouterEduAIImage(submittedPrompt,seed,host as "openrouter-free"|"openrouter-paid",confirmPaid,controller.signal,getOpenRouterKeys())
     const latencyMs=Math.round(performance.now()-started)
-    if(!result.imageBase64) return response({error:result.error||"Generación no disponible.",latencyMs,mode,seed,model:EDUAI_IMAGE_MODEL},503)
+    if(!result.imageBase64) return response({error:result.error||"Generación no disponible.",latencyMs,mode,seed,host,model:result.model||EDUAI_IMAGE_MODEL,providerStatus:result.providerStatus??null},503)
     const bytes=Buffer.from(result.imageBase64.split(",")[1],"base64")
     return response({
       success:true,imageUrl:result.imageBase64,originalPrompt:prompt,submittedPrompt,mode,seed,
-      seedRequested:true,model:EDUAI_IMAGE_MODEL,hosting:"Pollinations",revisionCertified:false,
+      seedRequested:true,model:result.model||EDUAI_IMAGE_MODEL,host,hosting:result.label,revisionCertified:false,costUsd:result.costUsd??null,
       policy:mode==="guided"?EDUAI_IMAGE_PROMPT_VERSION:"raw",requestedWidth:768,requestedHeight:768,
       latencyMs,sha256:createHash("sha256").update(bytes).digest("hex"),bytes:bytes.length,
       createdAt:new Date().toISOString(),training:false

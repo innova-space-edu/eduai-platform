@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { ArrowLeft, FlaskConical, ShieldCheck } from "lucide-react";
 import HybridLabChat from "@/components/admin/HybridLabChat";
+import styles from "../model-lab.module.css";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export default function HybridLabPage(){
-  return <main className="min-h-screen bg-[#050e1b] px-3 py-5 text-white sm:px-6">
-    <div className="mx-auto max-w-[1540px] space-y-4">
-      <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#081526] p-4">
+  return <main className={styles.darkLab + " " + styles.labViewport + " flex min-h-[100dvh] flex-col px-3 py-3 text-white sm:px-5"}>
+    <div className="mx-auto flex min-h-0 min-w-0 w-full flex-1 flex-col gap-3">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#081526] p-4">
         <div className="flex items-center gap-3">
           <span className="rounded-xl bg-cyan-400/10 p-3 text-cyan-300"><FlaskConical className="h-5 w-5"/></span>
           <div><p className="text-[10px] font-black uppercase tracking-widest text-cyan-300">EDUAI Model Lab</p>
@@ -22,7 +23,7 @@ export default function HybridLabPage(){
           </Link>
         </div>
       </header>
-      <HybridLabChat/>
+      <div className={styles.labContent + " " + styles.labHybridContent + " min-h-0 min-w-0 flex-1"}><HybridLabChat/></div>
     </div>
   </main>;
 }
