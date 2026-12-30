@@ -39,6 +39,7 @@ const RATE_LIMITS: Record<string, { limit: number; windowSecs: number }> = {
   "/api/agents/paper":         { limit: 10, windowSecs: 60 },
   "/api/agents/paper/extract": { limit: 5, windowSecs: 60 },
   "/api/agents/imagenes":      { limit: 10, windowSecs: 60 },
+  "/api/admin/model-lab-image": { limit: 3, windowSecs: 60 },
   "/api/agents/gemini-image":  { limit: 10, windowSecs: 60 },
   "/api/agents/podcast-wav":   { limit: 5, windowSecs: 60 },
   "/api/agents/transcription": { limit: 5, windowSecs: 60 },
@@ -279,7 +280,7 @@ export async function proxy(request: NextRequest) {
     if (!allowed) return NextResponse.json({ tracked: false }, { status: 429 })
   }
 
-  if (isAgentAPI || isSuperagentAPI || isCreatorAPI || isWhiteboardAPI) {
+  if (isAgentAPI || isSuperagentAPI || isCreatorAPI || isWhiteboardAPI || pathname === "/api/admin/model-lab-image") {
     const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown"
     const identifier = user ? `user:${user.id}:${pathname}` : `ip:${ip}:${pathname}`
     const rateConfig = RATE_LIMITS[pathname] || (
