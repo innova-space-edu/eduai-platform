@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getImageLab, postImageLab } from "@/lib/ai/model-lab/image-lab-handler";
 import { createClient as sessionClient } from "@/lib/supabase/server";
 import { createClient as serviceClient } from "@supabase/supabase-js";
 import {
@@ -57,6 +58,7 @@ async function updateTurn(user:string,id:string,updates:Record<string,unknown>){
 function expired(t:Turn,ms:number){return Date.now()-Date.parse(t.created_at)>ms}
 function failed(code:string){return {state:"failed",reply:null,remote_job_id:null,error_code:code,completed_at:new Date().toISOString()}}
 export async function GET(req:NextRequest){
+  if(req.nextUrl.searchParams.get("engine")==="image") return getImageLab();
   const user=await identity();
   if(!user)return response({error:"Acceso solo para administración."},403);
   const turn=req.nextUrl.searchParams.get("turn");
@@ -99,6 +101,7 @@ export async function GET(req:NextRequest){
   }catch{return historyUnavailable()}
 }
 export async function POST(req:NextRequest){
+  if(req.nextUrl.searchParams.get("engine")==="image") return postImageLab(req);
   const user=await identity();
   if(!user)return response({error:"Acceso solo para administración."},403);
   if(!legalOrigin(req))return response({error:"Origen no permitido."},403);
