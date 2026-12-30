@@ -103,10 +103,35 @@ try {
   }
   const activeSlide = () => page.$eval('[aria-current="true"]', el => el.getAttribute("aria-label"))
   const waitSlide = text => page.waitForFunction(t => document.querySelector('[aria-current="true"]')?.getAttribute("aria-label").includes(t), {}, text)
-  for (const [width,height] of [[1440,900],[1024,768],[390,844],[320,568]]) {
+  const visible = selector => page.$eval(selector, el => {
+    const box=el.getBoundingClientRect()
+    return box.width>0 && box.height>0 && getComputedStyle(el).visibility!=="hidden"
+  })
+  const verifyWelcome = async () => {
+    assert(await visible("#login-welcome"), "Welcome must be shown")
+    assert(!await visible("#iniciar-sesion"), "Mobile sign-in form must not be placed below the welcome")
+    assert(await page.$eval("#mobile-enter-login", el => {
+      const r=el.getBoundingClientRect()
+      return r.height>=44 && r.top>=0 && r.bottom<=innerHeight && el.textContent.includes("Ingresar")
+    }), "The sign-in CTA must be visible without scrolling")
+    assert.equal(await page.$eval("#mobile-enter-login",el=>el.getAttribute("aria-controls")),"iniciar-sesion")
+  }
+  const openMobileForm = async () => {
+    await page.click("#mobile-enter-login")
+    await page.waitForFunction(()=>location.hash==="#iniciar-sesion" && document.activeElement?.id==="login-heading")
+    assert(await visible("#iniciar-sesion"))
+    assert(!await visible("#login-welcome"), "Welcome must not be above the open mobile form")
+    assert(await page.$eval("#login-email",el=>{const r=el.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight}))
+  }
+  for (const [width,height] of [[1440,900],[1024,768],[768,1024],[390,844],[320,568]]) {
     await page.setViewport({width,height})
-    await page.goto(base + "/login", {waitUntil:"networkidle0"})
-    await page.waitForSelector("#login-email")
+    await page.goto(base + "/login?viewport="+width, {waitUntil:"networkidle0"})
+    await page.waitForSelector("#welcome-heading",{visible:true})
+    if(width<1024) await verifyWelcome()
+    else {
+      assert(await visible("#iniciar-sesion"), "Desktop retains the visible form")
+      assert(!await visible("#mobile-enter-login"), "Desktop does not need the extra CTA")
+    }
     assert.match(await page.$eval("#welcome-heading", el => el.textContent), /Bienvenido a EduAI Platform/)
     assert.match(await activeSlide(), /Claw/)
     assert.equal(await page.$$eval('[aria-label="Diapositivas"] button', els => els.length),4)
@@ -116,7 +141,7 @@ try {
     if (width === 1440 || width === 390) await page.screenshot({path:join(folder,`welcome-claw-${width}.png`), fullPage:true})
     assert(await page.$('a[href="/register"]'))
     assert(await page.$("form button[type=submit]"))
-    assert.deepEqual(await page.$eval('img[src="/eduai-logo.svg"]',async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}),[110,110])
+    if(width>=1024) assert.deepEqual(await page.$eval('img[src="/eduai-logo.svg"]',async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}),[110,110])
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2),true, "Horizontal overflow at "+width)
     await page.click('button[aria-label="Diapositiva siguiente"]')
     await waitSlide("Planificación")
@@ -136,9 +161,19 @@ try {
     await verifyPreview("/login/welcome-agents.png")
     if (width === 1440 || width === 390) await page.screenshot({path:join(folder,`welcome-${width}.png`), fullPage:true})
     if (width < 1024) {
-      await page.click('a[href="#iniciar-sesion"]')
-      await page.waitForFunction(()=>location.hash==="#iniciar-sesion")
-      assert(await page.$eval("#login-email",el=>{const r=el.getBoundingClientRect();return r.top>=0 && r.bottom<=innerHeight}))
+      await openMobileForm()
+      assert.deepEqual(await page.$eval('img[src="/eduai-logo.svg"]',async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight]}),[110,110])
+      if(width===390) await page.screenshot({path:join(folder,"login-form-mobile.png"),fullPage:true})
+      // Physical/browser Back and the explicit return action both restore the welcome.
+      await page.evaluate(()=>history.back())
+      await page.waitForFunction(()=>location.hash!=="#iniciar-sesion" && document.activeElement?.id==="mobile-enter-login")
+      await verifyWelcome()
+      assert.match(await activeSlide(), /Planificación/, "Carousel position is preserved")
+      await openMobileForm()
+      await page.click('button[aria-controls="login-welcome"]')
+      await page.waitForFunction(()=>location.hash!=="#iniciar-sesion" && document.activeElement?.id==="mobile-enter-login")
+      await verifyWelcome()
+      await openMobileForm()
     }
     await page.type("#login-email","wrong@example.invalid")
     await page.type("#login-password","fixture-password")
@@ -151,8 +186,18 @@ try {
     assert.match(await page.$eval('[role="alert"]',el=>el.textContent), /Email o contraseña incorrectos/)
     assert.equal(await page.evaluate(()=>window.__credentials.email),"wrong@example.invalid")
   }
+  // A bookmarked sign-in link must still expose the form; returning must not leave EduAI.
+  await page.goto(base + "/login?direct=1#iniciar-sesion", {waitUntil:"networkidle0"})
+  await page.waitForSelector("#login-email",{visible:true})
+  assert(!await visible("#login-welcome"))
+  await page.click('button[aria-controls="login-welcome"]')
+  await page.waitForFunction(()=>location.hash==="" && document.activeElement?.id==="mobile-enter-login")
+  assert.equal(await page.evaluate(()=>location.search),"?direct=1")
+  await verifyWelcome()
   for (const [email,expected] of [["adult","/dashboard"],["minor","/autorizacion-pendiente"],["consent","/consentimiento"],["query-failure",null]]) {
-    await page.goto(base + "/login", {waitUntil:"networkidle0"})
+    await page.goto(base + "/login?auth="+email, {waitUntil:"networkidle0"})
+    await page.waitForSelector("#mobile-enter-login",{visible:true})
+    await openMobileForm()
     await page.type("#login-email",email+"@example.invalid")
     await page.type("#login-password","fixture-password")
     await page.click("form button[type=submit]")
@@ -165,7 +210,7 @@ try {
     }
   }
   assert.deepEqual(errors,[])
-  console.log("PASS: production login carousel with real screenshot decode, official logo, mobile/desktop layouts, guide/download links and isolated authentication/consent paths")
+  console.log("PASS: real login carousel, mobile welcome/Ingresar/Back/focus, direct link, desktop layout, official imagery, guide/download links and isolated authentication/consent paths")
 } finally {
   if (browser) await browser.close()
   await new Promise(r=>server.close(r))
