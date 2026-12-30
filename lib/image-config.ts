@@ -8,7 +8,6 @@ export type ProviderId =
   | "together"
   | "huggingface"
   | "openrouter"
-  | "eduai-image-hybrid"
 
 export type ConcreteProviderId = Exclude<ProviderId, "auto">
 
