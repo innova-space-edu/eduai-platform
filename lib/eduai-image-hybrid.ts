@@ -3,9 +3,8 @@
  * I07-r1 evaluated the open-weight FLUX.2 Klein 4B revision
  * e7b7dc27f91deacad38e78976d1f2b499d76a294 in Kaggle. Hosted inference is
  * the same published model ID, not a certified byte-exact checkpoint.
- * Only explicit user selection reaches this adapter.
+ * Only the authenticated administrative laboratory uses this adapter.
  */
-export const EDUAI_IMAGE_PROVIDER = "eduai-image-hybrid" as const
 export const EDUAI_IMAGE_MODEL = "black-forest-labs/flux.2-klein-4b" as const
 export const EDUAI_IMAGE_LABEL = "EDUAI Image Hybrid · Pollinations" as const
 export const EDUAI_IMAGE_PROMPT_VERSION = "i07-r1-guidance-v1" as const
@@ -29,7 +28,7 @@ export function buildEduAIImagePrompt(original: string, style: string, brief = "
 }
 
 function trustedImageData(value: unknown): string | null {
-  if (typeof value !== "string" || value.length < 16 || value.length > 12 * 1024 * 1024 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return null
+  if (typeof value !== "string" || value.length < 16 || value.length > 3_600_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(value)) return null
   const bytes = Buffer.from(value, "base64")
   const png = bytes.length > 24 && bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]))
   const jpeg = bytes.length > 4 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[bytes.length - 2] === 0xff && bytes[bytes.length - 1] === 0xd9
@@ -40,7 +39,7 @@ function trustedImageData(value: unknown): string | null {
 
 export async function generateEduAIImage(
   prompt: string, width: number, height: number, signal: AbortSignal,
-  apiKey = process.env.POLLINATIONS_API_KEY, fetcher: typeof fetch = fetch,
+  apiKey = process.env.POLLINATIONS_API_KEY, fetcher: typeof fetch = fetch, seed?: number,
 ): Promise<ImageResult> {
   const failure = (error: string): ImageResult => ({ imageBase64: null, label: EDUAI_IMAGE_LABEL, model: EDUAI_IMAGE_MODEL, error })
   if (!apiKey?.trim()) return failure("FLUX 4B no está disponible: falta la configuración de Pollinations.")
@@ -55,7 +54,7 @@ export async function generateEduAIImage(
     const response = await fetcher("https://gen.pollinations.ai/v1/images/generations", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ model: EDUAI_IMAGE_MODEL, prompt, n: 1, size: `${w}x${h}`, response_format: "b64_json", safe: true }),
+      body: JSON.stringify({ model: EDUAI_IMAGE_MODEL, prompt, n: 1, size: `${w}x${h}`, response_format: "b64_json", safe: true, ...(Number.isInteger(seed) ? { seed } : {}) }),
       signal,
       redirect: "error",
       cache: "no-store",
