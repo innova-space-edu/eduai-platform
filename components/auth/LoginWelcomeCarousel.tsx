@@ -78,7 +78,7 @@ function MobileArtwork() {
   )
 }
 
-export default function LoginWelcomeCarousel() {
+export default function LoginWelcomeCarousel({ onEnter }: { onEnter: () => void }) {
   const [active, setActive] = useState(0)
   const slide = slides[active]
   const Icon = slide.icon
@@ -86,7 +86,7 @@ export default function LoginWelcomeCarousel() {
   const controlClass = "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-400 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
 
   return (
-    <section aria-labelledby="welcome-heading" className="min-w-0 rounded-[28px] border border-medium bg-card-theme p-5 shadow-sm sm:p-8 lg:p-9">
+    <section aria-labelledby="welcome-heading" className="min-w-0 rounded-[28px] border border-medium bg-card-theme p-4 shadow-sm sm:p-6 lg:p-9">
       <span className="badge badge-blue gap-1.5">Tu espacio educativo con IA</span>
       <h1 id="welcome-heading" className="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-main sm:text-4xl">
         Bienvenido a <span className="gradient-text-blue">EduAI Platform</span>
@@ -95,11 +95,14 @@ export default function LoginWelcomeCarousel() {
         Un solo lugar para aprender, enseñar y crear.
       </p>
 
-      <a href="#iniciar-sesion" className="mt-3 inline-flex items-center gap-2 rounded-lg border border-medium px-3 py-2 text-sm font-semibold text-main focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:hidden">Ir al inicio de sesión <span aria-hidden="true">↓</span></a>
+      <button id="mobile-enter-login" type="button" onClick={onEnter} aria-controls="iniciar-sesion" aria-expanded={false}
+        className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:from-blue-800 hover:to-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 lg:hidden">
+        Ingresar <ArrowRight size={18} aria-hidden="true" />
+      </button>
 
-      <div role="region" aria-roledescription="carrusel" aria-label="Descubre EduAI" className="mt-5">
+      <div role="region" aria-roledescription="carrusel" aria-label="Descubre EduAI" className="mt-4 lg:mt-5">
         <div aria-live="polite" aria-atomic="true">
-          <div className="h-36 overflow-hidden rounded-2xl sm:h-52 lg:h-60" style={{ background: slide.background }}>
+          <div className="h-32 overflow-hidden rounded-2xl sm:h-48 lg:h-60" style={{ background: slide.background }}>
             {slide.screenshot ? (
               <figure className="relative flex h-full w-full items-center justify-center p-2 sm:p-3">
                 <Image
@@ -115,7 +118,7 @@ export default function LoginWelcomeCarousel() {
               </figure>
             ) : <MobileArtwork />}
           </div>
-          <div className="mt-4 min-h-[122px] sm:min-h-[116px]">
+          <div className="mt-3 min-h-[112px] sm:min-h-[116px] lg:mt-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-muted2">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: slide.accent + "18", color: slide.accent }}>
                 <Icon size={16} aria-hidden="true" />
