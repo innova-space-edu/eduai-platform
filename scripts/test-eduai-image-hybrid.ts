@@ -45,7 +45,7 @@ async function main() {
   const none=await generateEduAIImage(guide,1024,576,canceled.signal,"fixture",mock)
   assert.equal(none.imageBase64,null)
   assert.equal(calls,1)
-  const route=readFileSync("app/api/admin/model-lab-image/route.ts","utf8")
+  const route=readFileSync("lib/ai/model-lab/image-lab-handler.ts","utf8")
   assert.ok(route.includes('auth.auth.getUser()'))
   assert.ok(route.includes('from("admin_emails")'))
   assert.ok(route.includes('assertAICapabilityAllowed'))
@@ -57,7 +57,11 @@ async function main() {
   const chat=readFileSync("components/admin/HybridLabChat.tsx","utf8")
   assert.ok(chat.includes("<TextHybridLabChat/>"))
   assert.ok(chat.includes("<ImageHybridLab/>"))
-  assert.ok(readFileSync("proxy.ts","utf8").includes('"/api/admin/model-lab-image": { limit: 3'))
+  assert.ok(readFileSync("proxy.ts","utf8").includes('"__model_lab_image__":        { limit: 3'))
+  const shared=readFileSync("app/api/admin/model-lab-hybrid/route.ts","utf8")
+  assert.ok(shared.includes('searchParams.get("engine")==="image") return getImageLab()'))
+  assert.ok(shared.includes('searchParams.get("engine")==="image") return postImageLab(req)'))
+  assert.ok(readFileSync("components/admin/ImageHybridLab.tsx","utf8").includes("/api/admin/model-lab-hybrid?engine=image"))
   console.log("PASS EDUAI Image Hybrid: fixed model, prompt priority, private lab only, valid bytes, failure and UI wiring")
 }
 function cancelled(controller: AbortController){controller.abort()}
