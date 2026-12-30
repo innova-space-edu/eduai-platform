@@ -105,3 +105,73 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Lab viewport: use document scrolling on small/short screens, never clip.
+   On a sufficiently tall desktop, the workspace fills the viewport. */
+.labFrame {
+  min-width: 0;
+}
+.labHybrid {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.labMode[hidden] {
+  display: none !important;
+}
+.labReply {
+  overflow-wrap: anywhere;
+}
+.labReply :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+@media (min-width: 1024px) and (min-height: 760px) {
+  .labViewport {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .labFrame {
+    overflow: hidden;
+  }
+  .labContent {
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+  .labHybridContent {
+    display: flex;
+    flex-direction: column;
+  }
+  .labHybrid {
+    flex: 1;
+    min-height: 0;
+  }
+  .labMode {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+  }
+  .labTextPanel {
+    flex: 1;
+    /* Preserve the composer on unusually cramped desktop windows. */
+    min-height: 22rem;
+  }
+  .labChatGrid {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .labHistory,
+  .labMessages,
+  .labImageMode {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .labMessages {
+    overflow-x: auto;
+  }
+}
