@@ -1,7 +1,6 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { buildEduAIImagePrompt, generateEduAIImage, EDUAI_IMAGE_MODEL, EDUAI_IMAGE_PROVIDER } from "../lib/eduai-image-hybrid"
-import { providerOrder } from "../lib/image-config"
+import { buildEduAIImagePrompt, generateEduAIImage, EDUAI_IMAGE_MODEL } from "../lib/eduai-image-hybrid"
 
 async function main() {
   const original = 'Dos botas amarillas a la izquierda. Texto exacto "LEE CADA DÍA".'
@@ -10,8 +9,6 @@ async function main() {
   assert.ok(guide.indexOf(original) < guide.indexOf("three blue boots"))
   assert.ok(guide.includes("accents"))
   assert.equal(buildEduAIImagePrompt("x", "realistic", "x").split("\n").filter(x => x === "x").length, 1)
-  assert.deepEqual(providerOrder(EDUAI_IMAGE_PROVIDER, "quality"), [EDUAI_IMAGE_PROVIDER])
-  for (const mode of ["fast","quality","educational"] as const) assert.ok(!providerOrder("auto",mode).includes(EDUAI_IMAGE_PROVIDER))
   const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aF1sAAAAASUVORK5CYII="
   let calls = 0
   const signal = new AbortController().signal
@@ -25,9 +22,10 @@ async function main() {
     assert.equal(body.size, "1024x576")
     assert.equal(body.n, 1)
     assert.equal(body.safe, true)
+    assert.equal(body.seed,17)
     return Response.json({ model: EDUAI_IMAGE_MODEL, data: [{b64_json:png}] })
   }
-  const success = await generateEduAIImage(guide,1024,576,signal,"fixture",mock)
+  const success = await generateEduAIImage(guide,1024,576,signal,"fixture",mock,17)
   assert.equal(success.imageBase64, "data:image/png;base64,"+png)
   assert.equal(success.model, EDUAI_IMAGE_MODEL)
   assert.equal(calls, 1)
@@ -47,14 +45,20 @@ async function main() {
   const none=await generateEduAIImage(guide,1024,576,canceled.signal,"fixture",mock)
   assert.equal(none.imageBase64,null)
   assert.equal(calls,1)
-  const route=readFileSync("app/api/agents/imagenes/route.ts","utf8")
-  assert.ok(route.includes('provider === EDUAI_IMAGE_PROVIDER ? false'))
-  assert.ok(route.includes('provider === EDUAI_IMAGE_PROVIDER\n      ? buildEduAIImagePrompt'))
-  assert.ok(route.includes('case EDUAI_IMAGE_PROVIDER:'))
+  const route=readFileSync("app/api/admin/model-lab-image/route.ts","utf8")
+  assert.ok(route.includes('auth.auth.getUser()'))
+  assert.ok(route.includes('from("admin_emails")'))
   assert.ok(route.includes('assertAICapabilityAllowed'))
-  assert.ok(readFileSync("app/image-studio/page.tsx","utf8").includes('eduai-image-hybrid'))
-  assert.ok(readFileSync("lib/visual-design/eduai-adapter.ts","utf8").includes('eduai-image-hybrid'))
-  console.log("PASS EDUAI Image Hybrid: fixed model, prompt priority, no auto fallback, valid bytes, failure and UI wiring")
+  assert.ok(route.includes('legalOrigin(req)'))
+  assert.ok(route.includes('generateEduAIImage(submittedPrompt,768,768'))
+  assert.ok(route.includes('Cache-Control":"private, no-store'))
+  assert.ok(!readFileSync("app/api/agents/imagenes/route.ts","utf8").includes("eduai-image-hybrid"))
+  assert.ok(!readFileSync("app/image-studio/page.tsx","utf8").includes("eduai-image-hybrid"))
+  const chat=readFileSync("components/admin/HybridLabChat.tsx","utf8")
+  assert.ok(chat.includes("<TextHybridLabChat/>"))
+  assert.ok(chat.includes("<ImageHybridLab/>"))
+  assert.ok(readFileSync("proxy.ts","utf8").includes('"/api/admin/model-lab-image": { limit: 3'))
+  console.log("PASS EDUAI Image Hybrid: fixed model, prompt priority, private lab only, valid bytes, failure and UI wiring")
 }
 function cancelled(controller: AbortController){controller.abort()}
 main().catch(error=>{console.error(error);process.exitCode=1})
