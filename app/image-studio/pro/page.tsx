@@ -264,7 +264,7 @@ export default function ImageStudioProPage() {
           customPrompt,
           style: local.reference.engineStyle || current.style,
           width: format.width, height: format.height, provider,
-          allowProviderFallback: provider !== "eduai-image-hybrid" && allowFallback,
+          allowProviderFallback: allowFallback,
           mode: current.mode, source: "image-studio-pro",
           topic: current.plan.routing.primary_skill,
           educationalContext: JSON.stringify({
@@ -467,7 +467,6 @@ export default function ImageStudioProPage() {
                 <select value={provider} onChange={(event) => setProvider(event.target.value as EduAIVisualProvider)} className="w-full rounded-xl border border-soft bg-input-theme px-3 py-2.5 text-sm">
                   {EDUAI_VISUAL_PROVIDER_OPTIONS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
                 </select>
-                {provider === "eduai-image-hybrid" && <span className="block text-[11px] font-normal text-muted2">Alojado en Pollinations; usa su cuota, sin sustitución automática. Guía EDUAI I07-r1 experimental, no certificado en Dell.</span>}
               </label>
             </div>
 
