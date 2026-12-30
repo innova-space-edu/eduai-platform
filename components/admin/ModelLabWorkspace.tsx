@@ -252,7 +252,7 @@ export default function ModelLabWorkspace() {
   }
 
   return (
-    <div className="flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-[24px] border border-white/10 bg-[#050e1b] shadow-[0_20px_70px_rgba(0,0,0,0.30)]">
+    <div className={styles.labFrame + " flex min-h-0 min-w-0 flex-1 rounded-[24px] border border-white/10 bg-[#050e1b] shadow-[0_20px_70px_rgba(0,0,0,0.30)]"}>
       <aside className={"hidden min-h-0 shrink-0 flex-col border-r border-white/10 bg-[#071322] lg:flex " + (collapsed ? "w-[72px]" : "w-[248px]")}>
         <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3 py-3">
           {!collapsed && <span className="truncate text-xs font-black uppercase tracking-wider text-slate-200">Secciones</span>}
@@ -299,7 +299,7 @@ export default function ModelLabWorkspace() {
           )}
         </div>
         <div ref={contentRef} id={active} tabIndex={-1}
-          className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-3 pb-12 sm:p-5 sm:pb-12">
+          className={styles.labContent + (active === "nano-lite" ? " " + styles.labHybridContent : "") + " min-h-0 min-w-0 flex-1 p-3 sm:p-5"}>
           <SectionContent active={active} select={selectSection} />
         </div>
       </section>
